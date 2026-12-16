@@ -72,21 +72,21 @@
   /* Transitions */
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* AI Tech Blog Theme Variables (Light Mode: Crisp High-Contrast White & Black) */
-  --blog-bg: #ffffff;
-  --blog-surface: #f8fafc;
-  --blog-surface-elevated: #f1f5f9;
-  --blog-card: #ffffff;
-  --blog-text: #000000;
-  --blog-text-secondary: #334155;
-  --blog-text-muted: #64748b;
-  --blog-border: rgba(0, 0, 0, 0.16);
-  --blog-border-strong: #000000;
-  --blog-grid-line: rgba(0, 0, 0, 0.04);
+  /* Blog: uses the site palette; code panels stay dark in both themes */
+  --blog-bg: var(--bg-main);
+  --blog-surface: var(--bg-surface);
+  --blog-surface-elevated: var(--bg-surface-elevated);
+  --blog-card: var(--bg-surface);
+  --blog-text: var(--text-primary);
+  --blog-text-secondary: var(--text-secondary);
+  --blog-text-muted: var(--text-muted);
+  --blog-border: var(--border-subtle);
+  --blog-border-strong: var(--border-strong);
+  --blog-grid-line: transparent;
   --blog-accent-cyan: var(--primary);
   --blog-accent-emerald: var(--success);
-  --blog-btn-bg: #000000;
-  --blog-btn-text: #ffffff;
+  --blog-btn-bg: var(--primary-strong);
+  --blog-btn-text: var(--on-primary);
   --blog-code-bg: #0f172a;
   --blog-code-header: #1e293b;
   --blog-code-text: #f8fafc;
@@ -150,23 +150,23 @@
   --shadow-lg: 0 14px 32px -8px rgba(0, 0, 0, 0.6);
   --shadow-glow: var(--shadow-md);
 
-  /* AI Tech Blog Theme Variables (Dark Mode: Pure #000000 Black & #FFFFFF White) */
-  --blog-bg: #000000;
-  --blog-surface: #050505;
-  --blog-surface-elevated: #0b0b0b;
-  --blog-card: #040404;
-  --blog-text: #ffffff;
-  --blog-text-secondary: rgba(255, 255, 255, 0.8);
-  --blog-text-muted: rgba(255, 255, 255, 0.58);
-  --blog-border: rgba(255, 255, 255, 0.22);
-  --blog-border-strong: #ffffff;
-  --blog-grid-line: rgba(255, 255, 255, 0.03);
+  /* Blog: uses the site palette; code panels stay dark in both themes */
+  --blog-bg: var(--bg-main);
+  --blog-surface: var(--bg-surface);
+  --blog-surface-elevated: var(--bg-surface-elevated);
+  --blog-card: var(--bg-surface);
+  --blog-text: var(--text-primary);
+  --blog-text-secondary: var(--text-secondary);
+  --blog-text-muted: var(--text-muted);
+  --blog-border: var(--border-subtle);
+  --blog-border-strong: var(--border-strong);
+  --blog-grid-line: transparent;
   --blog-accent-cyan: var(--primary);
   --blog-accent-emerald: var(--success);
-  --blog-btn-bg: #ffffff;
-  --blog-btn-text: #000000;
-  --blog-code-bg: #000000;
-  --blog-code-header: #111111;
+  --blog-btn-bg: var(--primary-strong);
+  --blog-btn-text: var(--on-primary);
+  --blog-code-bg: #0b1020;
+  --blog-code-header: #141b2d;
   --blog-code-text: #e5e7eb;
   color-scheme: dark;
 }
@@ -176,6 +176,11 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* Form controls use the page font unless a component sets its own */
+button, input, select, textarea {
+  font-family: inherit;
 }
 
 html {

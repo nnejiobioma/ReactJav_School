@@ -13,11 +13,49 @@ import {
   ChevronUp,
   BookOpen,
   ArrowUpRight,
-  Radio,
   Share2,
   Send,
 } from 'lucide-react';
 import { BlogPost, Course } from '@/types';
+
+const LIST_ITEM = /^(\d+\.|-)\s+/;
+
+const paragraphStyle: React.CSSProperties = {
+  fontSize: '1.05rem',
+  color: 'var(--blog-text-secondary)',
+  lineHeight: 1.8,
+};
+
+/** Renders **bold** and `code` inside a line of article text. */
+function renderInline(text: string): React.ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={i} style={{ color: 'var(--blog-text)', fontWeight: 700 }}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={i}
+          style={{
+            fontFamily: 'var(--font-mono), monospace',
+            fontSize: '0.9em',
+            background: 'var(--blog-surface-elevated)',
+            border: '1px solid var(--blog-border)',
+            borderRadius: '0.3rem',
+            padding: '0.05rem 0.35rem',
+          }}
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
 
 export default function AIBlogArticlePage({
   initialPost = null,
@@ -63,10 +101,9 @@ export default function AIBlogArticlePage({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily: 'var(--font-mono), monospace',
         }}
       >
-        LOADING_AI_DISPATCH_STREAM...
+        Loading article…
       </div>
     );
   }
@@ -84,7 +121,6 @@ export default function AIBlogArticlePage({
             color: 'var(--blog-accent-cyan)',
             marginTop: '1.75rem',
             marginBottom: '0.65rem',
-            fontFamily: 'var(--font-mono), monospace',
           }}
         >
           {trimmed.replace('#### ', '')}
@@ -109,18 +145,29 @@ export default function AIBlogArticlePage({
         </h2>
       );
     }
+    // Lines that each start with "1." or "-" form a list; anything before them stays a paragraph
+    const lines = trimmed.split('\n').map((l) => l.trim()).filter(Boolean);
+    const firstItem = lines.findIndex((l) => LIST_ITEM.test(l));
+    if (firstItem >= 0 && lines.slice(firstItem).every((l) => LIST_ITEM.test(l))) {
+      const ordered = /^\d+\./.test(lines[firstItem]);
+      const items = lines.slice(firstItem).map((l) => l.replace(LIST_ITEM, ''));
+      const ListTag = ordered ? 'ol' : 'ul';
+      return (
+        <div key={idx} style={{ marginBottom: '1.25rem' }}>
+          {firstItem > 0 && (
+            <p style={{ ...paragraphStyle, marginBottom: '0.6rem' }}>{renderInline(lines.slice(0, firstItem).join(' '))}</p>
+          )}
+          <ListTag style={{ ...paragraphStyle, margin: 0, paddingLeft: '1.4rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+            {items.map((item, i) => (
+              <li key={i}>{renderInline(item)}</li>
+            ))}
+          </ListTag>
+        </div>
+      );
+    }
     return (
-      <p
-        key={idx}
-        style={{
-          fontSize: '1.05rem',
-          color: 'var(--blog-text-secondary)',
-          lineHeight: 1.8,
-          marginBottom: '1.25rem',
-          whiteSpace: 'pre-line',
-        }}
-      >
-        {trimmed}
+      <p key={idx} style={{ ...paragraphStyle, marginBottom: '1.25rem', whiteSpace: 'pre-line' }}>
+        {renderInline(trimmed)}
       </p>
     );
   });
@@ -135,11 +182,8 @@ export default function AIBlogArticlePage({
         marginLeft: 'calc(50% - 50vw)',
         marginRight: 'calc(50% - 50vw)',
         marginTop: '-2rem',
-        paddingTop: '2.5rem',
+        paddingTop: '3.5rem',
         paddingBottom: '6rem',
-        backgroundImage:
-          'linear-gradient(var(--blog-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--blog-grid-line) 1px, transparent 1px)',
-        backgroundSize: '40px 40px',
         transition: 'background-color 0.25s ease, color 0.25s ease',
       }}
     >
@@ -165,7 +209,6 @@ export default function AIBlogArticlePage({
               gap: '0.5rem',
               color: 'var(--blog-text)',
               textDecoration: 'none',
-              fontFamily: 'var(--font-mono), monospace',
               fontSize: '0.8rem',
               fontWeight: 700,
               padding: '0.45rem 0.9rem',
@@ -175,7 +218,7 @@ export default function AIBlogArticlePage({
             }}
           >
             <ArrowLeft size={14} />
-            <span>RETURN_TO_DISPATCH_INDEX</span>
+            <span>All articles</span>
           </Link>
 
           <div
@@ -183,20 +226,9 @@ export default function AIBlogArticlePage({
               display: 'flex',
               alignItems: 'center',
               gap: '0.75rem',
-              fontFamily: 'var(--font-mono), monospace',
               fontSize: '0.8125rem',
             }}
           >
-            <span
-              style={{
-                color: 'var(--blog-accent-emerald)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-              }}
-            >
-              <Radio size={13} /> {post.telemetry_id}
-            </span>
             <button
               onClick={handleShareUrl}
               style={{
@@ -205,7 +237,6 @@ export default function AIBlogArticlePage({
                 color: 'var(--blog-text)',
                 padding: '0.38rem 0.75rem',
                 borderRadius: '0.3rem',
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.8125rem',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -214,7 +245,7 @@ export default function AIBlogArticlePage({
               }}
             >
               <Share2 size={12} />
-              <span>{copiedUrl ? 'LINK_COPIED' : 'SHARE'}</span>
+              <span>{copiedUrl ? 'Link copied' : 'Share'}</span>
             </button>
           </div>
         </div>
@@ -227,7 +258,6 @@ export default function AIBlogArticlePage({
               color: 'var(--blog-btn-text)',
               padding: '0.28rem 0.75rem',
               borderRadius: '0.25rem',
-              fontFamily: 'var(--font-mono), monospace',
               fontSize: '0.75rem',
               fontWeight: 800,
               textTransform: 'uppercase',
@@ -320,13 +350,12 @@ export default function AIBlogArticlePage({
               display: 'flex',
               alignItems: 'center',
               gap: '1rem',
-              fontFamily: 'var(--font-mono), monospace',
               fontSize: '0.8125rem',
               color: 'var(--blog-text-secondary)',
             }}
           >
             <span>
-              PUBLISHED:{' '}
+              Published{' '}
               {new Date(post.published_at).toLocaleDateString('en-US', {
                 month: 'short',
                 day: 'numeric',
@@ -342,7 +371,7 @@ export default function AIBlogArticlePage({
                 gap: '0.3rem',
               }}
             >
-              <Clock size={13} /> {post.reading_time_minutes} MIN READ
+              <Clock size={13} /> {post.reading_time_minutes} min read
             </span>
           </div>
         </div>
@@ -390,7 +419,6 @@ export default function AIBlogArticlePage({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.82rem',
                 fontWeight: 800,
                 cursor: 'pointer',
@@ -399,7 +427,7 @@ export default function AIBlogArticlePage({
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Sparkles size={15} />
-                <span>[AI_EXECUTIVE_SYNTHESIS // TL;DR KEY TAKEAWAYS]</span>
+                <span>Key takeaways</span>
               </span>
               {tldrOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
@@ -523,13 +551,12 @@ export default function AIBlogArticlePage({
             <div>
               <span
                 style={{
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.8125rem',
                   color: 'var(--blog-accent-cyan)',
                   fontWeight: 700,
                 }}
               >
-                // BUILD_THESE_SKILLS_HANDS_ON
+                Build these skills
               </span>
               <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--blog-text)', margin: '0.25rem 0 0 0' }}>
                 Related ReactJav AI Courses
@@ -539,13 +566,12 @@ export default function AIBlogArticlePage({
               href="/courses"
               style={{
                 color: 'var(--blog-text)',
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.8125rem',
                 fontWeight: 700,
                 textDecoration: 'underline',
               }}
             >
-              VIEW ALL 14 AI COURSES &rarr;
+              View all courses &rarr;
             </Link>
           </div>
 
@@ -576,13 +602,12 @@ export default function AIBlogArticlePage({
                 <div>
                   <span
                     style={{
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.8125rem',
                       color: 'var(--blog-accent-emerald)',
                       fontWeight: 700,
                     }}
                   >
-                    [{course.level.toUpperCase()} // {course.duration_weeks} WEEKS]
+                    {course.level} · {course.duration_weeks} weeks
                   </span>
                   <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--blog-text)', margin: '0.35rem 0' }}>
                     {course.title}
@@ -596,14 +621,13 @@ export default function AIBlogArticlePage({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.35rem',
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.8125rem',
                     fontWeight: 800,
                     color: 'var(--blog-accent-cyan)',
                   }}
                 >
                   <BookOpen size={13} />
-                  <span>ENROLL / PREVIEW</span>
+                  <span>View course</span>
                   <ArrowUpRight size={13} />
                 </div>
               </Link>
@@ -616,14 +640,13 @@ export default function AIBlogArticlePage({
           <div style={{ marginBottom: '3rem' }}>
             <h3
               style={{
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.9rem',
                 fontWeight: 800,
                 color: 'var(--blog-text)',
                 marginBottom: '1rem',
               }}
             >
-              // CONTINUE_READING_DISPATCH_STREAM
+              Keep reading
             </h3>
             <div
               style={{
@@ -647,13 +670,12 @@ export default function AIBlogArticlePage({
                 >
                   <div
                     style={{
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.8125rem',
                       color: 'var(--blog-accent-cyan)',
                       marginBottom: '0.35rem',
                     }}
                   >
-                    {p.telemetry_id} // {p.category}
+                    {p.category}
                   </div>
                   <div style={{ fontSize: '0.95rem', fontWeight: 800, lineHeight: 1.35 }}>
                     {p.title}
@@ -679,16 +701,16 @@ export default function AIBlogArticlePage({
           }}
         >
           <div>
-            <div style={{ fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', color: 'var(--blog-accent-emerald)', fontWeight: 700 }}>
-              // WEEKLY_AI_BRIEFING
+            <div style={{ fontSize: '0.8125rem', color: 'var(--blog-accent-emerald)', fontWeight: 700 }}>
+              Weekly newsletter
             </div>
             <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--blog-text)' }}>
-              Subscribe to ReactJav AI Tech Dispatches & Job Alerts
+              Get the weekly ReactJav AI newsletter
             </div>
           </div>
           {newsletterSubscribed ? (
-            <span style={{ fontFamily: 'var(--font-mono), monospace', fontSize: '0.8rem', color: 'var(--blog-accent-emerald)' }}>
-              [SUBSCRIBED_SUCCESSFULLY]
+            <span style={{ fontSize: '0.8rem', color: 'var(--blog-accent-emerald)' }}>
+              You're subscribed.
             </span>
           ) : (
             <form
@@ -703,14 +725,13 @@ export default function AIBlogArticlePage({
                 required
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="you@domain.ai"
+                placeholder="you@example.com"
                 style={{
                   background: 'var(--blog-bg)',
                   border: '1px solid var(--blog-border)',
                   borderRadius: '0.35rem',
                   padding: '0.6rem 0.9rem',
                   color: 'var(--blog-text)',
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.82rem',
                 }}
               />
@@ -722,7 +743,6 @@ export default function AIBlogArticlePage({
                   border: '1px solid var(--blog-border-strong)',
                   borderRadius: '0.35rem',
                   padding: '0.6rem 1.1rem',
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.8125rem',
                   fontWeight: 800,
                   cursor: 'pointer',
@@ -731,7 +751,7 @@ export default function AIBlogArticlePage({
                   gap: '0.35rem',
                 }}
               >
-                <Send size={13} /> SUBSCRIBE
+                <Send size={13} /> Subscribe
               </button>
             </form>
           )}
