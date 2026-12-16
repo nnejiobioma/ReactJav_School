@@ -12,6 +12,126 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_llm_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "At heart, an LLM predicts what text comes next. Covered in Module 1."
+  },
+  "q_llm_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "Parameters are the model’s adjustable numbers. Covered in Module 1."
+  },
+  "q_llm_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "Models read and write text as tokens. Covered in Module 2."
+  },
+  "q_llm_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Embeddings store meaning as numbers. Covered in Module 2."
+  },
+  "q_llm_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "Attention links each word to the words that explain it. Covered in Module 2."
+  },
+  "q_llm_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "Low temperature favours the most likely words. Covered in Module 3."
+  },
+  "q_llm_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "The context window limits how much text the model can work with. Covered in Module 3."
+  },
+  "q_llm_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "RAG gives the model the right pages first. Covered in Module 4."
+  },
+  "q_llm_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "For facts that change, give the model the current documents. Covered in Module 4."
+  },
+  "q_llm_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Prompt injection is a key risk when AI reads outside content. Covered in Module 5."
+  },
+  "q_llm_01": {
+    "correct_option_index": 0,
+    "explanation": "Attention links each token to the tokens that explain it, such as linking \"it\" to \"animal\"."
+  },
+  "q_llm_03": {
+    "correct_option_index": 1,
+    "explanation": "A token is roughly three-quarters of an English word, so 100 tokens is about 75 words."
+  },
+  "q_llm_04": {
+    "correct_option_index": 2,
+    "explanation": "Tokenizers learned common pieces mostly from English text, so many other languages split into more tokens."
+  },
+  "q_llm_05": {
+    "correct_option_index": 3,
+    "explanation": "Embeddings place similar meanings close together, and \"doctor\" and \"nurse\" are closely related."
+  },
+  "q_llm_06": {
+    "correct_option_index": 0,
+    "explanation": "Without position information, \"dog bites man\" and \"man bites dog\" would look the same."
+  },
+  "q_llm_02": {
+    "correct_option_index": 1,
+    "explanation": "Low temperature makes the model favour the most likely tokens, so answers are focused and consistent."
+  },
+  "q_llm_07": {
+    "correct_option_index": 2,
+    "explanation": "Sampling adds controlled randomness, so likely tokens are chosen most often but not always."
+  },
+  "q_llm_08": {
+    "correct_option_index": 3,
+    "explanation": "Top-p cuts off the long tail of unlikely tokens."
+  },
+  "q_llm_09": {
+    "correct_option_index": 0,
+    "explanation": "When a conversation exceeds the context window, many apps drop or summarise the oldest messages."
+  },
+  "q_llm_10": {
+    "correct_option_index": 1,
+    "explanation": "Most services charge more for output tokens than input tokens."
+  },
+  "q_llm_11": {
+    "correct_option_index": 2,
+    "explanation": "Preparation means chunking, embedding and storing, so the right sections can be found quickly later."
+  },
+  "q_llm_12": {
+    "correct_option_index": 3,
+    "explanation": "Embeddings let RAG find text with the same meaning, even without shared words."
+  },
+  "q_llm_13": {
+    "correct_option_index": 0,
+    "explanation": "RAG grounds answers in your documents, which keeps them current and checkable."
+  },
+  "q_llm_14": {
+    "correct_option_index": 1,
+    "explanation": "For facts that change often, RAG is simpler, cheaper and more accurate than retraining."
+  },
+  "q_llm_15": {
+    "correct_option_index": 2,
+    "explanation": "Fine-tuning shapes behaviour well, but it is a poor way to add facts that must be accurate or that change."
+  },
+  "q_llm_16": {
+    "correct_option_index": 3,
+    "explanation": "The model writes a structured request; the app runs the tool and sends back the result."
+  },
+  "q_llm_17": {
+    "correct_option_index": 0,
+    "explanation": "Agents repeat plan, act and observe until the goal is reached."
+  },
+  "q_llm_18": {
+    "correct_option_index": 1,
+    "explanation": "Prompt injection hides instructions in content to try to take control of the AI."
+  },
+  "q_llm_19": {
+    "correct_option_index": 2,
+    "explanation": "Your own test set shows how a model handles your actual work."
+  },
+  "q_llm_20": {
+    "correct_option_index": 3,
+    "explanation": "Human approval for important actions prevents costly mistakes that can’t be undone."
+  },
   "q_pa_pre_1": {
     "correct_option_index": 0,
     "explanation": "AI chat tools build answers by predicting the next piece of text. Covered in Module 1."
@@ -539,14 +659,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   "q_aif_post_11": {
     "correct_option_index": 0,
     "explanation": "AI is powerful but not perfect, and people stay important. Covered in Modules 1 and 3."
-  },
-  "q_llm_01": {
-    "correct_option_index": 0,
-    "explanation": "Self-attention computes relevance scores between all pairs of tokens in the context window so the model understands context-dependent meaning."
-  },
-  "q_llm_02": {
-    "correct_option_index": 0,
-    "explanation": "Setting temperature to 0 selects the highest-probability token at each step, maximizing consistency and schema adherence."
   },
   "q_gpe_pre_1": {
     "correct_option_index": 0,
@@ -1551,6 +1663,126 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "llm_q_01": {
+    "correct_option_index": 0,
+    "explanation": "An LLM predicts what text comes next, one piece at a time."
+  },
+  "llm_q_02": {
+    "correct_option_index": 1,
+    "explanation": "Researchers at Google published the transformer in 2017."
+  },
+  "llm_q_03": {
+    "correct_option_index": 2,
+    "explanation": "Pre-training repeats predict, compare and adjust billions of times."
+  },
+  "llm_q_04": {
+    "correct_option_index": 3,
+    "explanation": "A base model continues text well but needs fine-tuning to act as an assistant."
+  },
+  "llm_q_05": {
+    "correct_option_index": 0,
+    "explanation": "RLHF trains the model towards the answers people prefer."
+  },
+  "llm_q_06": {
+    "correct_option_index": 1,
+    "explanation": "Its built-in knowledge stops at the end of its training data."
+  },
+  "llm_q_07": {
+    "correct_option_index": 2,
+    "explanation": "The tokenizer turns text into tokens the model can process."
+  },
+  "llm_q_08": {
+    "correct_option_index": 3,
+    "explanation": "A common rule of thumb is about 4 characters, or three-quarters of a word, per token."
+  },
+  "llm_q_09": {
+    "correct_option_index": 0,
+    "explanation": "Words are stored as chunks, so the model doesn’t directly see each letter."
+  },
+  "llm_q_10": {
+    "correct_option_index": 1,
+    "explanation": "Embeddings place similar meanings close together."
+  },
+  "llm_q_11": {
+    "correct_option_index": 2,
+    "explanation": "\"Wide\" describes the street, so attention links \"it\" to \"street\"."
+  },
+  "llm_q_12": {
+    "correct_option_index": 3,
+    "explanation": "Parallel processing made training at a huge scale practical."
+  },
+  "llm_q_13": {
+    "correct_option_index": 0,
+    "explanation": "It scores every possible next token, then one is chosen."
+  },
+  "llm_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Higher temperature gives less likely words more chance, which helps creativity."
+  },
+  "llm_q_15": {
+    "correct_option_index": 2,
+    "explanation": "The model stops when it reaches the maximum number of output tokens."
+  },
+  "llm_q_16": {
+    "correct_option_index": 3,
+    "explanation": "Everything the model works with counts towards the context window."
+  },
+  "llm_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Models can overlook details buried in the middle of long inputs."
+  },
+  "llm_q_18": {
+    "correct_option_index": 1,
+    "explanation": "App memory features add saved notes to the prompt; the model itself doesn’t learn."
+  },
+  "llm_q_19": {
+    "correct_option_index": 2,
+    "explanation": "RAG retrieves relevant text and adds it to the prompt before generating."
+  },
+  "llm_q_20": {
+    "correct_option_index": 3,
+    "explanation": "Documents are split into chunks so the right sections can be found."
+  },
+  "llm_q_21": {
+    "correct_option_index": 0,
+    "explanation": "If retrieval misses the right chunk, the model can’t use it."
+  },
+  "llm_q_22": {
+    "correct_option_index": 1,
+    "explanation": "Without access control, people could see documents they shouldn’t."
+  },
+  "llm_q_23": {
+    "correct_option_index": 2,
+    "explanation": "Tone and format problems are usually fixed fastest with clearer prompts and examples."
+  },
+  "llm_q_24": {
+    "correct_option_index": 3,
+    "explanation": "For a narrow, high-volume task, a fine-tuned smaller model can be accurate and much cheaper."
+  },
+  "llm_q_25": {
+    "correct_option_index": 0,
+    "explanation": "Running code gives exact answers instead of predicted ones."
+  },
+  "llm_q_26": {
+    "correct_option_index": 1,
+    "explanation": "Search adds recent information to the conversation, with sources."
+  },
+  "llm_q_27": {
+    "correct_option_index": 2,
+    "explanation": "Errors compound across steps, and real-world actions may be permanent."
+  },
+  "llm_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Open-weight models can be downloaded and run by others, within their licence."
+  },
+  "llm_q_29": {
+    "correct_option_index": 0,
+    "explanation": "Your own examples reveal how a model performs on your actual work."
+  },
+  "llm_q_30": {
+    "correct_option_index": 1,
+    "explanation": "A person reviewing each reply catches mistakes before customers see them."
+  },
   "cbt_pa_q1": {
     "correct_option_index": 0,
     "explanation": "An LLM, or large language model, is the system behind AI chat tools."
@@ -1691,24 +1923,4 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "Multimodal models process and reason across multiple modalities (text, vision, audio, video) seamlessly."
   },
-  "llm_q_01": {
-    "correct_option_index": 0,
-    "explanation": "Tokenizers segment text into sub-word tokens, which are then mapped to dense embedding vectors that capture semantic relationships."
-  },
-  "llm_q_02": {
-    "correct_option_index": 0,
-    "explanation": "RAG retrieves relevant document chunks via vector/hybrid search and injects them into the prompt context for accurate, citeable answers."
-  },
-  "llm_q_03": {
-    "correct_option_index": 0,
-    "explanation": "Every LLM has a finite context window (e.g., 8K, 128K, 1M tokens) bounding how many tokens it can attend to in a single call."
-  },
-  "llm_q_04": {
-    "correct_option_index": 0,
-    "explanation": "Lower temperature sharpens the probability distribution over next tokens, making outputs predictable and repeatable."
-  },
-  "llm_q_05": {
-    "correct_option_index": 0,
-    "explanation": "Unlike recurrent networks that process words sequentially, self-attention is permutation-invariant without positional encodings."
-  }
 };
