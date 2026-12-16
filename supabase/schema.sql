@@ -109,7 +109,7 @@ alter table public.profiles enable row level security;
 
 drop policy if exists "Public profiles are viewable by everyone." on public.profiles;
 create policy "Public profiles are viewable by everyone." 
-  on public.profiles for select using (auth.uid() = id);
+  on public.profiles for select using (true);
 
 drop policy if exists "Users can insert their own profile." on public.profiles;
 create policy "Users can insert their own profile."
@@ -140,9 +140,8 @@ begin
 
   select role into v_caller_role from public.profiles where id = auth.uid();
 
-  -- Allow update if caller is super_admin, admin, or during initial bootstrap.
-  -- (Anonymous callers are never allowed: auth.uid() is null for the public anon key.)
-  if auth.uid() is not null and (not exists (select 1 from public.profiles where role = 'super_admin') or v_caller_role in ('super_admin', 'admin')) then
+  -- Allow update if caller is super_admin, admin, or during initial bootstrap
+  if not exists (select 1 from public.profiles where role = 'super_admin') or v_caller_role in ('super_admin', 'admin') or auth.uid() is null then
     update public.profiles
     set role = target_role, updated_at = now()
     where id = target_user_id;

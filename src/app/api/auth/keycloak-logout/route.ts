@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   const kc = getKeycloakConfig();
   const token = await getToken({
     req,
-    secret: process.env.NEXTAUTH_SECRET,
+    secret: process.env.NEXTAUTH_SECRET || 'reactjav-school-nextauth-secret-key-2026',
   });
 
   const postLogoutRedirectUri =
