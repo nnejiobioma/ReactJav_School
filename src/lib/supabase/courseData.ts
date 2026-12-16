@@ -52,6 +52,8 @@ export const INITIAL_COURSES: Course[] = [
         lessons: [
           {
             id: 'les_pa_01_01',
+            summary:
+              'A prompt is the message you give an AI. This lesson shows how to write a clear one: tell the AI what role to play, give it the background it needs, and set firm rules, such as what to leave out and what shape the answer should take. Clear prompts give answers you can rely on.',
             section_id: 'sec_pa_01',
             title: '1.1 Anatomy of High-Precision Prompts: System Instructions, Context & Constraints',
             type: 'video',
@@ -64,6 +66,8 @@ export const INITIAL_COURSES: Course[] = [
           },
           {
             id: 'les_pa_01_02',
+            summary:
+              'You can get better answers by showing the AI how to work. Zero-shot means asking with no examples. Few-shot means adding two to five examples so the AI copies your style and format. Chain-of-thought means asking it to think step by step before it answers, which cuts down mistakes on harder problems.',
             section_id: 'sec_pa_01',
             title: '1.2 Zero-Shot, Few-Shot & Chain-of-Thought (CoT) Prompting Patterns',
             type: 'article',
@@ -97,6 +101,8 @@ Instructions:
           },
           {
             id: 'les_pa_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks why asking the AI to think step by step makes its answers more accurate, and why adding a few examples to your prompt helps.',
             section_id: 'sec_pa_01',
             title: '1.3 Checkpoint Quiz: Prompt Engineering Fundamentals',
             type: 'quiz',
@@ -141,6 +147,8 @@ Instructions:
         lessons: [
           {
             id: 'les_pa_02_01',
+            summary:
+              'AI models learn good behaviour partly from people. In this lesson you see how human reviewers compare two answers side by side and pick the better one, judging whether each answer followed the instructions, told the truth, stayed safe and was well laid out. This is called RLHF: learning from human feedback.',
             section_id: 'sec_pa_02',
             title: '2.1 Reinforcement Learning from Human Feedback (RLHF) & Preference Ranking',
             type: 'video',
@@ -1802,6 +1810,8 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
         lessons: [
           {
             id: 'les_llm_01_01',
+            summary:
+              'Computers can\'t read words, only numbers. This lesson shows how an AI splits text into small pieces called tokens, gives each piece a number, and then turns it into a list of numbers that captures its meaning. Words with similar meanings end up with similar numbers.',
             section_id: 'sec_llm_01',
             title: '1.1 From Text to Tokens to High-Dimensional Vector Embeddings',
             type: 'video',
@@ -1814,6 +1824,8 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
           },
           {
             id: 'les_llm_01_02',
+            summary:
+              'A large language model works by guessing the next word, one piece at a time. It looks at every word in your message to work out which ones matter most to each other; this is called attention. You also learn about temperature: a low setting gives steady, predictable answers, and a high setting gives more creative ones.',
             section_id: 'sec_llm_01',
             title: '1.2 Self-Attention & Next-Token Prediction Explained Simply',
             type: 'article',
@@ -1840,6 +1852,8 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
           },
           {
             id: 'les_llm_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks what attention does inside a language model, and which temperature setting to use when you need the same reliable answer every time.',
             section_id: 'sec_llm_01',
             title: '1.3 Checkpoint Quiz: Transformer & LLM Mechanics',
             type: 'quiz',
@@ -1884,6 +1898,8 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
         lessons: [
           {
             id: 'les_llm_02_01',
+            summary:
+              'An AI only knows what it learned during training. This lesson shows how to let it look things up in your own documents first and then answer from them, with links to its sources. This is called RAG, and it keeps answers accurate and up to date.',
             section_id: 'sec_llm_02',
             title: '2.1 Grounding LLMs with Retrieval-Augmented Generation (RAG) & Vector Search',
             type: 'video',
@@ -1896,6 +1912,8 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
           },
           {
             id: 'les_llm_02_02',
+            summary:
+              'There are three main ways to get what you need from an AI. Better prompts are quick and free to try. Letting the AI look things up in your documents (RAG) helps when it needs current or private information. Extra training (fine-tuning) teaches it a special style or subject. This lesson helps you choose the right one.',
             section_id: 'sec_llm_02',
             title: '2.2 Prompt Engineering vs. RAG vs. Fine-Tuning: Choosing the Right Architecture',
             type: 'article',
@@ -5494,6 +5512,8 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
         lessons: [
           {
             id: 'les_mle_01_01',
+            summary:
+              'Machine learning means teaching a computer to spot patterns in data. This lesson walks through the steps of a project. First, decide what problem you are solving and study your data. Then split it into a part to learn from and a part to test with. Finally, prepare it so the model can use it.',
             section_id: 'sec_mle_01',
             title: '1.1 The End-to-End Machine Learning Lifecycle: Data Prep to Inference',
             type: 'video',
@@ -5506,6 +5526,8 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
           },
           {
             id: 'les_mle_01_02',
+            summary:
+              'How do you know if a model is any good? Accuracy alone can fool you. Precision asks how many of the model\'s "yes" answers were right. Recall asks how many of the real cases it found. You also learn to test the model on data it has never seen, so you know it works in the real world.',
             section_id: 'sec_mle_01',
             title: '1.2 Regression, Classification & Model Evaluation (Precision, Recall, F1, ROC-AUC)',
             type: 'article',
@@ -5528,6 +5550,8 @@ Always evaluate your model on a held-out **Test Set** and use **K-Fold Cross-Val
           },
           {
             id: 'les_mle_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks what happens when a model memorises its practice data so closely that it fails on new data; this is called overfitting.',
             section_id: 'sec_mle_01',
             title: '1.3 Checkpoint Quiz: Machine Learning Essentials',
             type: 'quiz',
@@ -5595,6 +5619,8 @@ Always evaluate your model on a held-out **Test Set** and use **K-Fold Cross-Val
         lessons: [
           {
             id: 'les_aes_01_01',
+            summary:
+              'Responsible AI means AI that treats people fairly and protects their privacy. It should be clear how it works, and a person should be responsible for what it does. This lesson shows how companies do this in practice. One key idea is to keep a human in charge of important decisions.',
             section_id: 'sec_aes_01',
             title: '1.1 Principles of Responsible AI: Fairness, Transparency, Accountability & Privacy',
             type: 'video',
@@ -5607,6 +5633,8 @@ Always evaluate your model on a held-out **Test Set** and use **K-Fold Cross-Val
           },
           {
             id: 'les_aes_01_02',
+            summary:
+              'Some people try to trick an AI into breaking its rules or sharing private information. One common trick is to hide instructions inside a document the AI is asked to read. This lesson explains these tricks and how to guard against them. The AI should still stay helpful for normal requests.',
             section_id: 'sec_aes_01',
             title: '1.2 Defending Against Prompt Injection, Jailbreaks & Data Leakage',
             type: 'article',
@@ -5624,6 +5652,8 @@ As AI models are deployed into customer-facing products, safety engineers must d
           },
           {
             id: 'les_aes_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks about a trick where harmful instructions are hidden inside a web page or document that the AI is asked to read.',
             section_id: 'sec_aes_01',
             title: '1.3 Checkpoint Quiz: AI Safety & Governance',
             type: 'quiz',
@@ -5691,6 +5721,8 @@ As AI models are deployed into customer-facing products, safety engineers must d
         lessons: [
           {
             id: 'les_apa_01_01',
+            summary:
+              'Not every task should be handed to AI. This lesson helps you look at your daily work, find the jobs where AI saves the most time, and decide whether AI should help you or do the job on its own. It also shows how AI can connect to tools like spreadsheets and alerts.',
             section_id: 'sec_apa_01',
             title: '1.1 Mapping High-ROI Tasks for AI Augmentation vs. Full Automation',
             type: 'video',
@@ -5703,6 +5735,8 @@ As AI models are deployed into customer-facing products, safety engineers must d
           },
           {
             id: 'les_apa_01_02',
+            summary:
+              'A good AI workflow follows a few simple steps. First, something starts it, like a new email or document. Next, the AI reads it and pulls out the key details in a fixed format. Then a person checks anything important. Only after that does the final action happen.',
             section_id: 'sec_apa_01',
             title: '1.2 Automating Document Triage, Meeting Intelligence & Structured Reporting',
             type: 'article',
@@ -5720,6 +5754,8 @@ An effective AI automation pipeline follows a clear **Trigger → Context Enrich
           },
           {
             id: 'les_apa_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks why AI answers should come back in a fixed, predictable format when they are passed to other apps automatically.',
             section_id: 'sec_apa_01',
             title: '1.3 Checkpoint Quiz: AI Workflow Automation',
             type: 'quiz',
@@ -5787,6 +5823,8 @@ An effective AI automation pipeline follows a clear **Trigger → Context Enrich
         lessons: [
           {
             id: 'les_baa_01_01',
+            summary:
+              'This lesson shows how to connect your own app to an AI model. You learn to show the answer word by word as it is written, so users are not left waiting, to give the AI standing instructions, and to keep each request within a sensible size and cost.',
             section_id: 'sec_baa_01',
             title: '1.1 Integrating Frontier LLM APIs with Streaming & Structured Outputs',
             type: 'video',
@@ -5799,6 +5837,8 @@ An effective AI automation pipeline follows a clear **Trigger → Context Enrich
           },
           {
             id: 'les_baa_01_02',
+            summary:
+              'AI apps become far more useful when the AI can use tools, such as checking an order status or looking something up in a database. This lesson shows how to describe a tool so the AI knows when to use it, and why you should always check its inputs before running it.',
             section_id: 'sec_baa_01',
             title: '1.2 Tool Calling (Function Calling) & Grounded RAG Pipelines',
             type: 'article',
@@ -5830,6 +5870,8 @@ By defining typed **Tools (Functions)**, an LLM can decide when to query a live 
           },
           {
             id: 'les_baa_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks how an AI decides to use a tool, and how your app runs that tool and returns the result.',
             section_id: 'sec_baa_01',
             title: '1.3 Checkpoint Quiz: AI Application Architecture',
             type: 'quiz',
@@ -5897,6 +5939,8 @@ By defining typed **Tools (Functions)**, an LLM can decide when to query a live 
         lessons: [
           {
             id: 'les_dla_01_01',
+            summary:
+              'Deep learning uses layers of simple maths units, loosely inspired by the brain, to learn from examples. This lesson explains how such a network makes a guess, measures how wrong it was, and adjusts itself a little each time to improve.',
             section_id: 'sec_dla_01',
             title: '1.1 Deep Neural Networks, Loss Landscapes, Backpropagation & AdamW',
             type: 'video',
@@ -5909,6 +5953,8 @@ By defining typed **Tools (Functions)**, an LLM can decide when to query a live 
           },
           {
             id: 'les_dla_01_02',
+            summary:
+              'Retraining a whole AI model is very expensive. This lesson shows cheaper ways to customise one: LoRA adds small extra parts to train while the main model stays unchanged, and QLoRA also shrinks the model so it can be trained on a single graphics card. DPO teaches the model which of two answers people prefer.',
             section_id: 'sec_dla_01',
             title: '1.2 Fine-Tuning LLMs with LoRA, QLoRA & Direct Preference Optimization (DPO)',
             type: 'article',
@@ -5926,6 +5972,8 @@ Updating all billions of parameters in a modern foundation model is prohibitivel
           },
           {
             id: 'les_dla_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks how LoRA saves so much computer memory when you customise a model.',
             section_id: 'sec_dla_01',
             title: '1.3 Checkpoint Quiz: Deep Learning & PEFT',
             type: 'quiz',
@@ -5993,6 +6041,8 @@ Updating all billions of parameters in a modern foundation model is prohibitivel
         lessons: [
           {
             id: 'les_cap_01_01',
+            summary:
+              'Your capstone is a final project that solves a real problem with AI. This lesson helps you choose a good problem, gather about 50 example questions with their correct answers to test your work, and plan how your solution will fit together.',
             section_id: 'sec_cap_01',
             title: '1.1 Scoping a High-Impact AI Capstone Project & Defining Success Metrics',
             type: 'video',
@@ -6005,6 +6055,8 @@ Updating all billions of parameters in a modern foundation model is prohibitivel
           },
           {
             id: 'les_cap_01_02',
+            summary:
+              'This lesson explains how your capstone is marked. You describe the problem and your data. You explain how your solution works. You show test results for accuracy and safety. Finally, you give a live demo of your finished app.',
             section_id: 'sec_cap_01',
             title: '1.2 Capstone Rubric: Accuracy, Latency, Safety Guardrails & Live Demo Defense',
             type: 'article',
@@ -6023,6 +6075,8 @@ Every scholar completes the programme by shipping an audited, production-grade A
           },
           {
             id: 'les_cap_01_03',
+            summary:
+              'A short quiz to check you are ready for your capstone. It asks why you should collect your test questions and correct answers before you start building.',
             section_id: 'sec_cap_01',
             title: '1.3 Checkpoint Quiz: AI Capstone Readiness',
             type: 'quiz',
@@ -6090,6 +6144,8 @@ Every scholar completes the programme by shipping an audited, production-grade A
         lessons: [
           {
             id: 'les_wda_01_01',
+            summary:
+              'This lesson shows how to describe a website to an AI coding assistant and turn that description into a real site that works on phones and computers. You learn to ask for clean page structure, flexible layouts and features that everyone can use.',
             section_id: 'sec_wda_01',
             title: '1.1 From Wireframe Prompt to Live Responsive Website with AI Coding Copilots',
             type: 'video',
@@ -6102,6 +6158,8 @@ Every scholar completes the programme by shipping an audited, production-grade A
           },
           {
             id: 'les_wda_01_02',
+            summary:
+              'Building a website with AI works best in small steps. Decide your colours, fonts and layout first, build one section at a time and check each one, paste any error messages into the assistant with enough detail to fix them, then put the site online so it updates every time you save changes.',
             section_id: 'sec_wda_01',
             title: '1.2 Prompting for Clean Component Architecture, Debugging & Live Cloud Deployment',
             type: 'article',
@@ -6121,6 +6179,8 @@ AI coding assistants allow creators and developers to go from concept to deploye
           },
           {
             id: 'les_wda_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks how to give an AI coding assistant instructions that lead to a well-built website.',
             section_id: 'sec_wda_01',
             title: '1.3 Checkpoint Quiz: Website Development with AI',
             type: 'quiz',
@@ -6188,6 +6248,8 @@ AI coding assistants allow creators and developers to go from concept to deploye
         lessons: [
           {
             id: 'les_wdai_01_01',
+            summary:
+              'This lesson shows how to ask AI design tools for good-looking pages: layouts that guide visitors to act, colours that work together, and fonts that are easy to read. You also learn to check that text stands out clearly from its background.',
             section_id: 'sec_wdai_01',
             title: '1.1 Prompting for High-Converting Layouts, Color Palettes & Typography Systems',
             type: 'video',
@@ -6200,6 +6262,8 @@ AI coding assistants allow creators and developers to go from concept to deploye
           },
           {
             id: 'les_wdai_01_02',
+            summary:
+              'Good design is clear and easy to use. This lesson covers leading the eye from the headline to the main button, using one set of agreed sizes, spacing and colours across the site, and making sure every section works well on phones as well as larger screens.',
             section_id: 'sec_wdai_01',
             title: '1.2 From AI Mockup to Interactive Component Specs & Responsive Breakpoints',
             type: 'article',
@@ -6218,6 +6282,8 @@ Great web design blends aesthetic clarity with effortless usability. AI accelera
           },
           {
             id: 'les_wdai_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks why a shared set of colours, sizes and spacing helps keep AI-generated pages looking consistent.',
             section_id: 'sec_wdai_01',
             title: '1.3 Checkpoint Quiz: Web Design with AI',
             type: 'quiz',
@@ -6285,6 +6351,8 @@ Great web design blends aesthetic clarity with effortless usability. AI accelera
         lessons: [
           {
             id: 'les_iaw_01_01',
+            summary:
+              'To add AI to a website you need a secret key, a bit like a password, from the AI provider. This lesson explains why that key must never be placed where visitors can see it, and how to keep it safe on your server instead.',
             section_id: 'sec_iaw_01',
             title: '1.1 Architecting Secure Backend Proxy Routes for Website AI Features',
             type: 'video',
@@ -6297,6 +6365,8 @@ Great web design blends aesthetic clarity with effortless usability. AI accelera
           },
           {
             id: 'les_iaw_01_02',
+            summary:
+              'A website chatbot is most useful when it answers from your own pages, help guides and products. This lesson shows how to keep your secret key on the server, let the chatbot look up your site\'s content before answering, and show replies word by word so they feel instant.',
             section_id: 'sec_iaw_01',
             title: '1.2 Grounding Website Chatbots on Your Own Site Content, Docs & Product Catalog',
             type: 'article',
@@ -6315,6 +6385,8 @@ Adding AI to a website goes far beyond a generic chat bubble—when grounded on 
           },
           {
             id: 'les_iaw_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks where your secret AI key should be kept when you add AI to a public website.',
             section_id: 'sec_iaw_01',
             title: '1.3 Checkpoint Quiz: Website AI Integration',
             type: 'quiz',
@@ -6382,6 +6454,8 @@ Adding AI to a website goes far beyond a generic chat bubble—when grounded on 
         lessons: [
           {
             id: 'les_cwai_01_01',
+            summary:
+              'An AI coding assistant writes much better code when it understands your project. This lesson shows how to give it the right files, describe the kinds of data your code uses, and spell out the rules and unusual cases it must handle.',
             section_id: 'sec_cwai_01',
             title: '1.1 Context-First Coding: Scoping Files, Types & Interfaces for AI Agents',
             type: 'video',
@@ -6394,6 +6468,8 @@ Adding AI to a website goes far beyond a generic chat bubble—when grounded on 
           },
           {
             id: 'les_cwai_01_02',
+            summary:
+              'AI can help you code much faster, but you stay in charge of quality. Describe your data clearly first, ask the AI to write tests that check its own code, always review its code for security problems before using it, and make small changes you can test one at a time.',
             section_id: 'sec_cwai_01',
             title: '1.2 AI-Assisted Debugging, Unit Testing & Security Vulnerability Auditing',
             type: 'article',
@@ -6413,6 +6489,8 @@ AI coding assistants multiply developer velocity, but human engineers remain the
           },
           {
             id: 'les_cwai_01_03',
+            summary:
+              'A short quiz to check what you have learned so far. It asks why describing your data clearly and writing tests leads to better code when you work with AI.',
             section_id: 'sec_cwai_01',
             title: '1.3 Checkpoint Quiz: Coding with AI Best Practices',
             type: 'quiz',

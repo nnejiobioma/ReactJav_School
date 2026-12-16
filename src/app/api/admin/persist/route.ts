@@ -32,6 +32,7 @@ import {
   toCourseCatalog,
 } from '@/lib/server/publicData';
 import { preserveQuizAnswers, stripQuizAnswers, withQuizAnswers } from '@/lib/server/answers';
+import { withBuiltInLessonText } from '@/lib/server/lessonText';
 
 /**
  * Site persistence API.
@@ -464,8 +465,10 @@ async function saveCourse(data: any, supabase: SupabaseClient | null) {
   }
   const fromDb = await readSiteData(supabase, 'courses');
   // Built-in courses ship without answers, so fill them in before saving the list
-  const currentCourses: Course[] = withQuizAnswers(
-    isValidCourseList(fromDb, 'sec_aif_06') ? fromDb : readJsonFile<Course[]>(COURSES_FILE, INITIAL_COURSES)
+  const currentCourses: Course[] = withBuiltInLessonText(
+    withQuizAnswers(
+      isValidCourseList(fromDb, 'sec_aif_06') ? fromDb : readJsonFile<Course[]>(COURSES_FILE, INITIAL_COURSES)
+    )
   );
   // A save from an editor that never received the answers must not wipe them
   const [course] = preserveQuizAnswers([data], currentCourses);
