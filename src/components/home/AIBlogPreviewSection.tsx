@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Terminal, ArrowUpRight, Radio, Clock, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock, Sparkles } from 'lucide-react';
 import { BlogPost } from '@/types';
 
 /** Latest posts, passed in from the server-rendered home page. */
@@ -48,17 +48,16 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
               padding: '0.28rem 0.75rem',
               background: 'var(--blog-surface)',
               border: '1px solid var(--blog-accent-cyan)',
-              borderRadius: '0.3rem',
+              borderRadius: '9999px',
               color: 'var(--blog-accent-cyan)',
-              fontFamily: 'var(--font-mono), monospace',
+              textTransform: 'uppercase',
               fontSize: '0.75rem',
               fontWeight: 700,
               marginBottom: '0.75rem',
               letterSpacing: '0.06em',
             }}
           >
-            <Radio size={13} color="var(--blog-accent-emerald)" />
-            <span>// REACTJAV_AI_TECH_BLOG // LIVE_DISPATCHES</span>
+            <span>From the blog</span>
           </div>
 
           <h2
@@ -90,24 +89,11 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
 
         <Link
           href="/blog"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            background: 'var(--blog-btn-bg)',
-            color: 'var(--blog-btn-text)',
-            padding: '0.75rem 1.35rem',
-            borderRadius: '0.4rem',
-            fontFamily: 'var(--font-mono), monospace',
-            fontSize: '0.8rem',
-            fontWeight: 800,
-            textDecoration: 'none',
-            textTransform: 'uppercase',
-          }}
+          className="btn btn-outline"
+          style={{ gap: '0.5rem', fontWeight: 700, fontSize: '0.9rem', padding: '0.75rem 1.5rem', borderRadius: '9999px' }}
         >
-          <Terminal size={15} />
-          <span>OPEN AI TECH BLOG</span>
-          <ArrowUpRight size={15} />
+          <span>View all articles</span>
+          <ArrowRight size={16} />
         </Link>
       </div>
 
@@ -142,13 +128,14 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.8125rem',
-                  color: 'var(--blog-accent-cyan)',
+                  color: 'var(--blog-text-muted)',
                   marginBottom: '0.65rem',
                 }}
               >
-                <span>{post.telemetry_id}</span>
+                <span>
+                  {new Date(post.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                </span>
                 <span
                   style={{
                     color: 'var(--blog-text-muted)',
@@ -168,7 +155,6 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
                   color: 'var(--blog-btn-text)',
                   padding: '0.18rem 0.55rem',
                   borderRadius: '0.2rem',
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.8125rem',
                   fontWeight: 800,
                   marginBottom: '0.75rem',
@@ -208,14 +194,13 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
                 justifyContent: 'space-between',
                 paddingTop: '0.85rem',
                 borderTop: '1px solid var(--blog-border)',
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.8125rem',
                 fontWeight: 800,
                 color: 'var(--blog-accent-emerald)',
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                <Sparkles size={12} /> AI_TL;DR INCLUDED
+                <Sparkles size={12} /> Key takeaways included
               </span>
               <span
                 style={{
@@ -225,7 +210,7 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
                   gap: '0.25rem',
                 }}
               >
-                READ <ArrowUpRight size={13} color="var(--blog-accent-cyan)" />
+                Read <ArrowUpRight size={13} color="var(--blog-accent-cyan)" />
               </span>
             </div>
           </Link>

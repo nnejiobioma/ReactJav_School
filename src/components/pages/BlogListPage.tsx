@@ -17,7 +17,6 @@ import {
   Edit3,
   Trash2,
   X,
-  Radio,
   Code2,
   ShieldCheck,
   Briefcase,
@@ -33,7 +32,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>('All Dispatches');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All articles');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedTldrIds, setExpandedTldrIds] = useState<Record<string, boolean>>({
     blog_ai_reasoning_agents_01: true,
@@ -214,7 +213,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
 
   const filteredPosts = posts.filter((post) => {
     const matchesCategory =
-      selectedCategory === 'All Dispatches' || post.category === selectedCategory;
+      selectedCategory === 'All articles' || post.category === selectedCategory;
     const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
       !q ||
@@ -258,143 +257,56 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
         marginLeft: 'calc(50% - 50vw)',
         marginRight: 'calc(50% - 50vw)',
         marginTop: '-2rem',
-        paddingTop: '2.5rem',
+        paddingTop: '4.5rem',
         paddingBottom: '6rem',
-        backgroundImage:
-          'linear-gradient(var(--blog-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--blog-grid-line) 1px, transparent 1px)',
-        backgroundSize: '40px 40px',
         position: 'relative',
         transition: 'background-color 0.25s ease, color 0.25s ease',
       }}
     >
       <div className="container" style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 1.5rem' }}>
-        {/* ================= TOP TELEMETRY STATUS BAR ================= */}
-        <div
+        {/* ================= HEADER ================= */}
+        <header
           style={{
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-end',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '1rem',
-            padding: '0.75rem 1.15rem',
-            background: 'var(--blog-surface)',
-            border: '1px solid var(--blog-border)',
-            borderRadius: '0.5rem',
-            marginBottom: '2.5rem',
-            fontFamily: 'var(--font-mono), monospace',
-            fontSize: '0.76rem',
-            letterSpacing: '0.06em',
+            marginBottom: '1.75rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <span
+          <div style={{ maxWidth: '760px' }}>
+            <h1
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                color: 'var(--blog-accent-emerald)',
-                fontWeight: 700,
+                fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)',
+                fontWeight: 800,
+                color: 'var(--blog-text)',
+                lineHeight: 1.2,
+                margin: 0,
               }}
             >
-              <Radio size={14} color="var(--blog-accent-emerald)" />
-              <span>SYS.ONLINE // REACTJAV_AI_RESEARCH_LAB</span>
-            </span>
-            <span style={{ color: 'var(--blog-text-muted)' }}>|</span>
-            <span style={{ color: 'var(--blog-text-secondary)' }}>
-              STREAM: <strong style={{ color: 'var(--blog-accent-cyan)' }}>FRONTIER_AI_DISPATCHES</strong>
-            </span>
-            <span style={{ color: 'var(--blog-text-muted)' }}>|</span>
-            <span style={{ color: 'var(--blog-text-muted)' }}>
-              INDEXED_NODES: {posts.length} ARTICLES
-            </span>
+              Blog
+            </h1>
+            <p
+              style={{
+                fontSize: '1.05rem',
+                color: 'var(--blog-text-secondary)',
+                lineHeight: 1.55,
+                margin: '0.5rem 0 0',
+              }}
+            >
+              Guides and insights on large language models, prompt engineering, AI-assisted coding, RLHF data work and
+              AI careers.
+            </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            {canManageBlog && (
-              <button
-                onClick={openCreateModal}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  background: 'var(--blog-btn-bg)',
-                  color: 'var(--blog-btn-text)',
-                  border: '1px solid var(--blog-border-strong)',
-                  borderRadius: '0.35rem',
-                  padding: '0.38rem 0.85rem',
-                  fontSize: '0.75rem',
-                  fontWeight: 800,
-                  fontFamily: 'var(--font-mono), monospace',
-                  cursor: 'pointer',
-                  textTransform: 'uppercase',
-                }}
-              >
-                <Plus size={14} />
-                <span>+ Publish AI Dispatch</span>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* ================= HERO TERMINAL HEADER ================= */}
-        <div
-          style={{
-            borderLeft: '3px solid var(--blog-accent-cyan)',
-            paddingLeft: '1.5rem',
-            marginBottom: '2.75rem',
-          }}
-        >
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.28rem 0.75rem',
-              background: 'var(--blog-surface)',
-              border: '1px solid var(--blog-accent-cyan)',
-              borderRadius: '0.25rem',
-              color: 'var(--blog-accent-cyan)',
-              fontFamily: 'var(--font-mono), monospace',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              marginBottom: '1rem',
-            }}
-          >
-            <Terminal size={13} />
-            <span>// REACTJAV.COM AI TECHNOLOGY & ENGINEERING JOURNAL</span>
-          </div>
-
-          <h1
-            style={{
-              fontSize: 'clamp(2.2rem, 4.8vw, 3.75rem)',
-              fontWeight: 900,
-              color: 'var(--blog-text)',
-              lineHeight: 1.08,
-              letterSpacing: '-0.03em',
-              margin: '0 0 1rem 0',
-            }}
-          >
-            AI Intelligence, Prompt Architecture &{' '}
-            <span style={{ color: 'var(--blog-accent-cyan)' }}>
-              Frontier Systems.
-            </span>
-          </h1>
-
-          <p
-            style={{
-              fontSize: '1.08rem',
-              color: 'var(--blog-text-secondary)',
-              maxWidth: '780px',
-              lineHeight: 1.65,
-              margin: 0,
-            }}
-          >
-            Deep-dive technical dispatches on Large Language Models, Production Prompt Engineering,
-            AI-First Website & Software Coding, RLHF Data Alignment, and Global AI Career Signals.
-          </p>
-        </div>
+          {canManageBlog && (
+            <button onClick={openCreateModal} className="btn btn-primary">
+              <Plus size={16} />
+              <span>New article</span>
+            </button>
+          )}
+        </header>
 
         {/* ================= SEARCH & CATEGORY FILTER MATRIX ================= */}
         <div
@@ -425,14 +337,13 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="QUERY_INDEX // Search AI articles, prompt templates, LLMs, RAG, coding, or AI jobs..."
+              placeholder="Search articles, prompt templates, LLMs, RAG, coding or AI jobs"
               style={{
                 flex: 1,
                 background: 'transparent',
                 border: 'none',
                 outline: 'none',
                 color: 'var(--blog-text)',
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.88rem',
               }}
             />
@@ -444,17 +355,16 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                   border: 'none',
                   color: 'var(--blog-text-muted)',
                   cursor: 'pointer',
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.8125rem',
                 }}
               >
-                [CLEAR]
+                Clear
               </button>
             )}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            {['All Dispatches', ...BLOG_CATEGORIES].map((cat) => {
+            {['All articles', ...BLOG_CATEGORIES].map((cat) => {
               const active = selectedCategory === cat;
               return (
                 <button
@@ -473,7 +383,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     border: active
                       ? '1px solid var(--blog-border-strong)'
                       : '1px solid var(--blog-border)',
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.8125rem',
                     fontWeight: active ? 800 : 600,
                     cursor: 'pointer',
@@ -507,7 +416,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 padding: '0.65rem 1.25rem',
                 background: 'var(--blog-surface-elevated)',
                 borderBottom: '1px solid var(--blog-border)',
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.8125rem',
               }}
             >
@@ -521,7 +429,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                   }}
                 />
                 <span style={{ color: 'var(--blog-accent-cyan)', fontWeight: 700 }}>
-                  PINNED_FEATURED_DISPATCH // {featuredPost.telemetry_id}
+                  Featured article
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -570,7 +478,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                       padding: '0.25rem 0.7rem',
                       border: '1px solid var(--blog-border)',
                       borderRadius: '0.25rem',
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.8125rem',
                       color: 'var(--blog-text)',
                       marginBottom: '1rem',
@@ -629,7 +536,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        fontFamily: 'var(--font-mono), monospace',
                         fontSize: '0.8125rem',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -638,7 +544,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     >
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
                         <Sparkles size={14} />
-                        <span>[AI_NEURAL_TL;DR_SUMMARY // {featuredPost.tldr.length} KEY VECTORS]</span>
+                        <span>Key takeaways</span>
                       </span>
                       {expandedTldrIds[featuredPost.id] ? (
                         <ChevronUp size={15} />
@@ -701,11 +607,10 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                         style={{
                           fontSize: '0.8125rem',
                           color: 'var(--blog-text-muted)',
-                          fontFamily: 'var(--font-mono), monospace',
                         }}
                       >
                         <Clock size={11} style={{ display: 'inline', marginRight: '0.25rem' }} />
-                        {featuredPost.reading_time_minutes} MIN READ
+                        {featuredPost.reading_time_minutes} min read
                       </div>
                     </div>
                   </div>
@@ -720,14 +625,12 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                       color: 'var(--blog-btn-text)',
                       padding: '0.65rem 1.25rem',
                       borderRadius: '0.35rem',
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.8rem',
                       fontWeight: 800,
                       textDecoration: 'none',
-                      textTransform: 'uppercase',
                     }}
                   >
-                    <span>READ FULL DISPATCH</span>
+                    <span>Read article</span>
                     <ArrowUpRight size={16} />
                   </Link>
                 </div>
@@ -880,23 +783,21 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
         >
           <span
             style={{
-              fontFamily: 'var(--font-mono), monospace',
               fontSize: '0.82rem',
               fontWeight: 700,
               color: 'var(--blog-text)',
               letterSpacing: '0.06em',
             }}
           >
-            // LATEST_AI_TECHNICAL_DISPATCHES ({gridPosts.length})
+            Latest articles ({gridPosts.length})
           </span>
           <span
             style={{
-              fontFamily: 'var(--font-mono), monospace',
               fontSize: '0.8125rem',
               color: 'var(--blog-text-muted)',
             }}
           >
-            SORT: CHRONOLOGICAL_DESC
+            Newest first
           </span>
         </div>
 
@@ -933,16 +834,12 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     padding: '0.55rem 1rem',
                     background: 'var(--blog-surface-elevated)',
                     borderBottom: '1px solid var(--blog-border)',
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.8125rem',
                     color: 'var(--blog-text-secondary)',
                   }}
                 >
-                  <span style={{ color: 'var(--blog-accent-cyan)', fontWeight: 700 }}>
-                    {post.telemetry_id}
-                  </span>
+                  <span>{post.reading_time_minutes} min read</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span>{post.reading_time_minutes} MIN READ</span>
                     {canManageBlog && (
                       <>
                         <button aria-label="Edit Post"
@@ -1003,7 +900,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.4rem',
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.8125rem',
                       color: 'var(--blog-text)',
                       fontWeight: 700,
@@ -1064,14 +960,13 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        fontFamily: 'var(--font-mono), monospace',
                         fontSize: '0.8125rem',
                         fontWeight: 700,
                         cursor: 'pointer',
                         padding: 0,
                       }}
                     >
-                      <span>&gt;_ AI_TL;DR ({post.tldr.length} POINTS)</span>
+                      <span>Key takeaways ({post.tldr.length})</span>
                       {expandedTldrIds[post.id] ? (
                         <ChevronUp size={14} />
                       ) : (
@@ -1134,7 +1029,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               >
                 <span
                   style={{
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.8125rem',
                     color: 'var(--blog-text-muted)',
                   }}
@@ -1153,13 +1047,12 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     alignItems: 'center',
                     gap: '0.35rem',
                     color: 'var(--blog-text)',
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.8125rem',
                     fontWeight: 800,
                     textDecoration: 'none',
                   }}
                 >
-                  <span>EXECUTE_READ</span>
+                  <span>Read</span>
                   <ArrowUpRight size={14} color="var(--blog-accent-cyan)" />
                 </Link>
               </div>
@@ -1183,14 +1076,13 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
           <div>
             <div
               style={{
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.8125rem',
                 color: 'var(--blog-accent-emerald)',
                 fontWeight: 700,
                 marginBottom: '0.5rem',
               }}
             >
-              // SUBSCRIBE_TO_AI_DISPATCH_STREAM
+              Weekly newsletter
             </div>
             <h3
               style={{
@@ -1200,7 +1092,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 margin: '0 0 0.6rem 0',
               }}
             >
-              Get Weekly Frontier AI Briefings, Prompt Templates & Remote AI Job Alerts
+              Get the weekly ReactJav AI newsletter
             </h3>
             <p
               style={{
@@ -1210,7 +1102,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 lineHeight: 1.6,
               }}
             >
-              Zero fluff. Pure technical breakdowns on LLMs, AI coding workflows, data annotation
+              Practical breakdowns of LLMs, AI coding workflows, data annotation
               rubrics, and open AI roles sent straight to your inbox.
             </p>
           </div>
@@ -1224,11 +1116,10 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                   border: '1px solid var(--blog-accent-emerald)',
                   borderRadius: '0.45rem',
                   color: 'var(--blog-text)',
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.84rem',
                 }}
               >
-                [STATUS: CONFIRMED] // Node registered for weekly ReactJav AI Tech Dispatches.
+                You're subscribed. Look out for the weekly ReactJav AI newsletter.
               </div>
             ) : (
               <form
@@ -1243,7 +1134,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                   required
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="engineer@domain.ai"
+                  placeholder="you@example.com"
                   style={{
                     flex: 1,
                     minWidth: '220px',
@@ -1252,7 +1143,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     borderRadius: '0.4rem',
                     padding: '0.8rem 1rem',
                     color: 'var(--blog-text)',
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.86rem',
                   }}
                 />
@@ -1264,7 +1154,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     border: '1px solid var(--blog-border-strong)',
                     borderRadius: '0.4rem',
                     padding: '0.8rem 1.35rem',
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.82rem',
                     fontWeight: 800,
                     cursor: 'pointer',
@@ -1274,7 +1163,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                   }}
                 >
                   <Send size={14} />
-                  <span>SUBSCRIBE</span>
+                  <span>Subscribe</span>
                 </button>
               </form>
             )}
@@ -1322,13 +1211,12 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
             >
               <span
                 style={{
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.9rem',
                   fontWeight: 800,
                   color: 'var(--blog-accent-cyan)',
                 }}
               >
-                {editingPost ? '// EDIT_AI_DISPATCH' : '// PUBLISH_NEW_AI_DISPATCH'}
+                {editingPost ? 'Edit article' : 'New article'}
               </span>
               <button aria-label="Close editor"
                 onClick={() => setShowEditorModal(false)}
@@ -1347,8 +1235,8 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
 
             <form onSubmit={handleSavePost} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
-                  ARTICLE TITLE *
+                <label style={{ display: 'block', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
+                  Article title *
                 </label>
                 <input
                   type="text"
@@ -1369,8 +1257,8 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
-                    CATEGORY
+                  <label style={{ display: 'block', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
+                    Category
                   </label>
                   <select
                     value={formCategory}
@@ -1393,8 +1281,8 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
-                    TAGS (COMMA SEPARATED)
+                  <label style={{ display: 'block', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
+                    Tags (comma separated)
                   </label>
                   <input
                     type="text"
@@ -1414,8 +1302,8 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               </div>
 
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
-                  EXCERPT / SUMMARY *
+                <label style={{ display: 'block', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
+                  Excerpt / summary *
                 </label>
                 <textarea
                   rows={2}
@@ -1434,8 +1322,8 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               </div>
 
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
-                  AI TL;DR KEY POINTS (ONE PER LINE)
+                <label style={{ display: 'block', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
+                  Key takeaways (one per line)
                 </label>
                 <textarea
                   rows={3}
@@ -1448,15 +1336,14 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     borderRadius: '0.35rem',
                     padding: '0.65rem 0.85rem',
                     color: 'var(--blog-text)',
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.82rem',
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
-                  FULL ARTICLE CONTENT (SUPPORTS ### HEADINGS & PARAGRAPHS) *
+                <label style={{ display: 'block', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
+                  Full article (supports ### headings and paragraphs) *
                 </label>
                 <textarea
                   rows={7}
@@ -1477,8 +1364,8 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               </div>
 
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
-                  OPTIONAL CODE / PROMPT SNIPPET
+                <label style={{ display: 'block', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
+                  Optional code or prompt snippet
                 </label>
                 <textarea
                   rows={4}
@@ -1498,13 +1385,13 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '0.5rem' }}>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', cursor: 'pointer' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={formIsFeatured}
                     onChange={(e) => setFormIsFeatured(e.target.checked)}
                   />
-                  <span>PIN AS FEATURED HERO DISPATCH</span>
+                  <span>Pin as the featured article</span>
                 </label>
 
                 {saveError && (
@@ -1522,12 +1409,11 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                       color: 'var(--blog-text)',
                       padding: '0.65rem 1.2rem',
                       borderRadius: '0.35rem',
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.8125rem',
                       cursor: 'pointer',
                     }}
                   >
-                    CANCEL
+                    Cancel
                   </button>
                   <button
                     type="submit"
@@ -1539,13 +1425,12 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                       color: 'var(--blog-btn-text)',
                       padding: '0.65rem 1.4rem',
                       borderRadius: '0.35rem',
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.8125rem',
                       fontWeight: 800,
                       cursor: 'pointer',
                     }}
                   >
-                    {isSaving ? 'SAVING…' : editingPost ? 'UPDATE DISPATCH' : 'PUBLISH DISPATCH'}
+                    {isSaving ? 'Saving…' : editingPost ? 'Update article' : 'Publish article'}
                   </button>
                 </div>
               </div>

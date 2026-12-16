@@ -15,15 +15,21 @@ interface CourseCardProps {
 
 export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCardProps) {
   const [showCheckout, setShowCheckout] = useState(false);
-  // Re-render when the student's enrolments change (e.g. an approval arrives)
-  const [, setEnrollmentVersion] = useState(0);
+  // The signed-in user and their enrolments live in the browser, so read them after
+  // the first render; reading them during render makes the server and browser HTML differ.
+  const [currentUserId, setCurrentUserId] = useState<string | undefined>(userId);
+  const [isEnrolled, setIsEnrolled] = useState(false);
   useEffect(() => {
-    const refresh = () => setEnrollmentVersion((v) => v + 1);
+    // Refreshes when the student's enrolments change (e.g. an approval arrives)
+    const refresh = () => {
+      const id = userId || LocalDataService.getCurrentUser()?.id;
+      setCurrentUserId(id);
+      setIsEnrolled(id ? LocalDataService.isEnrolled(id, course.id) : false);
+    };
+    refresh();
     window.addEventListener(ENROLLMENTS_EVENT, refresh);
     return () => window.removeEventListener(ENROLLMENTS_EVENT, refresh);
-  }, []);
-  const currentUserId = userId || LocalDataService.getCurrentUser()?.id;
-  const isEnrolled = currentUserId ? LocalDataService.isEnrolled(currentUserId, course.id) : false;
+  }, [userId, course.id]);
 
   const handleEnrollClick = (e: React.MouseEvent) => {
     e.preventDefault();
