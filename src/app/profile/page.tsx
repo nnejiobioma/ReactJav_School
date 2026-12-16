@@ -447,7 +447,7 @@ export default function ProfileEditPage() {
                       background: 'var(--bg-surface-elevated)',
                     }}
                   />
-                  <button
+                  <button aria-label="Upload new photo"
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     style={{

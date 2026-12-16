@@ -932,7 +932,7 @@ export default function CurriculumEditor({
                     <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                       {sec.lessons?.length || 0} lessons
                     </span>
-                    <button
+                    <button aria-label="Edit Section Title"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleOpenEditSection(sec);
@@ -954,7 +954,7 @@ export default function CurriculumEditor({
                     >
                       <Pencil size={13} />
                     </button>
-                    <button
+                    <button aria-label="Delete Section"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleDeleteSection(sec.id);
@@ -1093,7 +1093,7 @@ export default function CurriculumEditor({
 
                         {/* Expand/Collapse Toggle if it has sub-lessons */}
                         {subLessons.length > 0 ? (
-                          <button
+                          <button aria-label={isExpanded ? 'Collapse Sub-lessons' : 'Expand Sub-lessons'}
                             onClick={() => toggleLessonExpanded(lesson.id)}
                             style={{
                               background: 'none',
@@ -1211,7 +1211,7 @@ export default function CurriculumEditor({
                         </button>
 
                         {/* Delete Main Lesson Button */}
-                        <button
+                        <button aria-label="Delete Lesson and its Sub-lessons"
                           onClick={() => handleDeleteLesson(activeSec.id, lesson.id)}
                           style={{
                             background: 'none',
@@ -1391,7 +1391,7 @@ export default function CurriculumEditor({
                                   <span>Edit</span>
                                 </button>
 
-                                <button
+                                <button aria-label="Delete Sub-lesson"
                                   onClick={() => handleDeleteSubLesson(activeSec.id, lesson.id, sub.id)}
                                   style={{
                                     background: 'none',

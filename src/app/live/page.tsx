@@ -393,7 +393,7 @@ export default function VirtualRoomsHubPage() {
                 <Video size={20} color="#ec4899" />
                 <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>Create Virtual Meeting Room</h3>
               </div>
-              <button onClick={() => setShowCreateModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
+              <button aria-label="Close" onClick={() => setShowCreateModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
                 <X size={20} />
               </button>
             </div>

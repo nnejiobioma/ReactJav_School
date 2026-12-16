@@ -335,7 +335,7 @@ export default function AdminCourseOutlineModal({
               <span>Full Studio</span>
             </Link>
 
-            <button
+            <button aria-label="Close"
               onClick={onClose}
               style={{
                 background: 'transparent',

@@ -710,7 +710,7 @@ export default function StudentDashboardPage() {
                         </Link>
 
                         {isCompleted && (
-                          <button
+                          <button aria-label="View Certificate"
                             onClick={() => setSelectedCertificateCourse(course)}
                             className="btn btn-success btn-sm"
                             title="View Certificate"
@@ -907,7 +907,7 @@ export default function StudentDashboardPage() {
             textAlign: 'center',
             boxShadow: 'var(--shadow-xl)',
           }}>
-            <button
+            <button aria-label="Close certificate"
               onClick={() => setSelectedCertificateCourse(null)}
               style={{
                 position: 'absolute',

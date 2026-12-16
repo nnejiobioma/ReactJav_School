@@ -192,7 +192,7 @@ export default function LessonSidebar({
                           </Link>
 
                           {/* Interactive Completion Toggle Checkbox */}
-                          <button
+                          <button aria-label={isCompleted ? 'Mark as Incomplete' : 'Mark as Completed'}
                             onClick={(e) => onToggleComplete(lesson.id, e)}
                             title={isCompleted ? 'Mark as Incomplete' : 'Mark as Completed'}
                             style={{
@@ -291,7 +291,7 @@ export default function LessonSidebar({
                                     </div>
                                   </Link>
 
-                                  <button
+                                  <button aria-label={isSubCompleted ? 'Mark as Incomplete' : 'Mark as Completed'}
                                     onClick={(e) => onToggleComplete(subLesson.id, e)}
                                     title={isSubCompleted ? 'Mark as Incomplete' : 'Mark as Completed'}
                                     style={{

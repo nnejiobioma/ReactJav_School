@@ -107,7 +107,7 @@ export default function TrackDetailsModal({ track, onClose, onBookTutoring }: Tr
             </div>
           </div>
 
-          <button
+          <button aria-label="Close"
             onClick={onClose}
             style={{
               background: 'transparent',

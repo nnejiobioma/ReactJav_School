@@ -157,7 +157,7 @@ export default function IDEToolbar({
           borderRadius: '0.6rem',
           border: '1px solid var(--border-subtle)',
         }}>
-          <button
+          <button aria-label="Decrease Font Size"
             onClick={() => onFontSizeChange(-1)}
             disabled={fontSize <= 11}
             title="Decrease Font Size"
@@ -176,7 +176,7 @@ export default function IDEToolbar({
           <span style={{ fontSize: '0.8125rem', fontWeight: 600, minWidth: '32px', textAlign: 'center', color: 'var(--text-muted)' }}>
             {fontSize}px
           </span>
-          <button
+          <button aria-label="Increase Font Size"
             onClick={() => onFontSizeChange(1)}
             disabled={fontSize >= 20}
             title="Increase Font Size"

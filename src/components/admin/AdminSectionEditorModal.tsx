@@ -147,7 +147,7 @@ export default function AdminSectionEditorModal({
             </div>
           </div>
 
-          <button
+          <button aria-label="Close"
             onClick={onClose}
             style={{
               background: 'none',

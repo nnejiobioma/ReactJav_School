@@ -119,7 +119,7 @@ export default function AdminEditModeBar() {
             </button>
 
             {/* Reset All Button */}
-            <button
+            <button aria-label="Reset all site sections to default factory copy"
               onClick={handleResetAll}
               style={{
                 background: 'none',
@@ -141,7 +141,7 @@ export default function AdminEditModeBar() {
         )}
 
         {/* Collapse toggle */}
-        <button
+        <button aria-label={isCollapsed ? 'Expand Admin Bar' : 'Collapse Admin Bar'}
           onClick={() => setIsCollapsed(!isCollapsed)}
           style={{
             background: 'none',
