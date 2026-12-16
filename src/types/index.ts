@@ -162,6 +162,10 @@ export interface Course {
   weekly_hours?: string;
   skills?: string[];
   sponsorship_note?: string;
+  /** CBT exam taken at the end of the course. */
+  final_exam_id?: string;
+  /** Raised when the built-in course is rewritten, so it replaces older saved copies. */
+  content_version?: number;
   is_now_open?: boolean;
   is_popular?: boolean;
   cohort_date?: string;

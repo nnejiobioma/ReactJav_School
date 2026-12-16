@@ -3,10 +3,23 @@ import type { Course, Lesson } from '@/types';
 import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 
 /**
- * Lesson summaries and tips that ship with the built-in courses. The saved course
- * list (database or file) can be older than these, so any lesson it has without a
- * summary or tip gets the built-in one. Text an admin has saved always wins.
+ * Built-in courses (shipped with the app) versus the saved course list (database
+ * or file). The saved list can be older than the built-in content, so:
+ * - a built-in course with a higher `content_version` replaces the saved copy
+ *   (used when a whole course is rewritten);
+ * - any lesson saved without a summary or tip gets the built-in one.
+ * Otherwise what an admin has saved always wins.
  */
+const BUILT_IN_BY_ID: Record<string, Course> = Object.fromEntries(INITIAL_COURSES.map((c) => [c.id, c]));
+
+/** Courses with any saved copy older than its built-in version replaced by the built-in one. */
+export function withNewerBuiltInCourses(courses: Course[]): Course[] {
+  return courses.map((course) => {
+    const builtIn = BUILT_IN_BY_ID[course.id];
+    return builtIn && (builtIn.content_version ?? 0) > (course.content_version ?? 0) ? builtIn : course;
+  });
+}
+
 type LessonText = Pick<Lesson, 'summary' | 'implementation_tip'>;
 
 const BUILT_IN_TEXT: Record<string, LessonText> = {};
