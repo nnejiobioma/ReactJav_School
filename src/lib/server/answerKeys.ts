@@ -12,6 +12,146 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_mle_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "Machine learning means learning patterns from examples. Covered in Module 1."
+  },
+  "q_mle_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "Learning from examples with the right answers is supervised learning. Covered in Module 1."
+  },
+  "q_mle_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "The label is the answer the model learns to predict. Covered in Module 2."
+  },
+  "q_mle_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "A test set gives an honest check on new data. Covered in Module 2."
+  },
+  "q_mle_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "Predicting a number is regression. Covered in Module 3."
+  },
+  "q_mle_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "On imbalanced data, accuracy hides failure. Covered in Module 4."
+  },
+  "q_mle_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Overfitting means memorising instead of learning the general pattern. Covered in Module 4."
+  },
+  "q_mle_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "Clustering finds groups without labels. Covered in Module 5."
+  },
+  "q_mle_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "A random forest combines many trees. Covered in Module 5."
+  },
+  "q_mle_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Drift happens when the world changes after training. Covered in Module 6."
+  },
+  "q_mle_02": {
+    "correct_option_index": 2,
+    "explanation": "Defining the problem first makes sure you build something useful."
+  },
+  "q_mle_03": {
+    "correct_option_index": 0,
+    "explanation": "Features are the clues; the label is the answer."
+  },
+  "q_mle_04": {
+    "correct_option_index": 1,
+    "explanation": "The column contains information from the future, so the model looks great in testing and fails in real use."
+  },
+  "q_mle_05": {
+    "correct_option_index": 3,
+    "explanation": "Scaling puts features on similar ranges so each one can count."
+  },
+  "q_mle_06": {
+    "correct_option_index": 2,
+    "explanation": "The test set is kept aside until the end for a fair final measurement."
+  },
+  "q_mle_07": {
+    "correct_option_index": 0,
+    "explanation": "Regression predicts a number, such as an amount of money."
+  },
+  "q_mle_08": {
+    "correct_option_index": 1,
+    "explanation": "This is called least squares: measure the errors and adjust the line to shrink them."
+  },
+  "q_mle_09": {
+    "correct_option_index": 2,
+    "explanation": "MAE is the average size of the errors, in the label’s units."
+  },
+  "q_mle_10": {
+    "correct_option_index": 3,
+    "explanation": "You can read a tree like a flowchart. Deep trees can overfit, though."
+  },
+  "q_mle_11": {
+    "correct_option_index": 1,
+    "explanation": "Nearest neighbours asks the most similar examples and goes with the majority."
+  },
+  "q_mle_12": {
+    "correct_option_index": 2,
+    "explanation": "Recall = true positives ÷ all real positives = 90 ÷ 100 = 90%."
+  },
+  "q_mle_13": {
+    "correct_option_index": 0,
+    "explanation": "Precision = TP ÷ (TP + FP)."
+  },
+  "q_mle_01": {
+    "correct_option_index": 1,
+    "explanation": "An overfitted model scores very well on training data but badly on new data."
+  },
+  "q_mle_14": {
+    "correct_option_index": 3,
+    "explanation": "A big gap between training and validation scores points to overfitting."
+  },
+  "q_mle_15": {
+    "correct_option_index": 0,
+    "explanation": "Every example is used for testing once, giving a more reliable score."
+  },
+  "q_mle_16": {
+    "correct_option_index": 2,
+    "explanation": "K-means alternates between assigning points and moving centres until nothing changes."
+  },
+  "q_mle_17": {
+    "correct_option_index": 0,
+    "explanation": "Distances are only fair when features are on similar scales."
+  },
+  "q_mle_18": {
+    "correct_option_index": 1,
+    "explanation": "Each input is multiplied by its weight before the results are added up."
+  },
+  "q_mle_19": {
+    "correct_option_index": 3,
+    "explanation": "Combining many different trees cancels out much of their individual error."
+  },
+  "q_mle_20": {
+    "correct_option_index": 0,
+    "explanation": "Neural networks excel at images, sound and text, especially with lots of data."
+  },
+  "q_mle_21": {
+    "correct_option_index": 2,
+    "explanation": "Models copy the patterns in their data, including unfair ones."
+  },
+  "q_mle_22": {
+    "correct_option_index": 0,
+    "explanation": "Proxies are features that indirectly stand in for a sensitive characteristic."
+  },
+  "q_mle_23": {
+    "correct_option_index": 3,
+    "explanation": "Human oversight and a way to appeal protect people from model mistakes."
+  },
+  "q_mle_24": {
+    "correct_option_index": 1,
+    "explanation": "When the world changes, past patterns stop matching reality."
+  },
+  "q_mle_25": {
+    "correct_option_index": 2,
+    "explanation": "Monitoring, retraining and testing keep the model working as things change."
+  },
   "q_llm_pre_1": {
     "correct_option_index": 0,
     "explanation": "At heart, an LLM predicts what text comes next. Covered in Module 1."
@@ -1620,10 +1760,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_mle_01": {
-    "correct_option_index": 0,
-    "explanation": "Overfitting occurs when a model captures random noise in the training set rather than generalizable underlying patterns."
-  },
   "q_aes_01": {
     "correct_option_index": 0,
     "explanation": "Indirect prompt injection embeds untrusted instructions inside retrieved data sources to hijack the model’s behavior."
@@ -1663,6 +1799,150 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "mle_q_01": {
+    "correct_option_index": 0,
+    "explanation": "Traditional programs follow hand-written rules; machine learning finds the pattern in examples."
+  },
+  "mle_q_02": {
+    "correct_option_index": 1,
+    "explanation": "The model is the learned pattern that turns inputs into predictions."
+  },
+  "mle_q_03": {
+    "correct_option_index": 2,
+    "explanation": "AI is the broad field; machine learning is part of it; deep learning is part of machine learning."
+  },
+  "mle_q_04": {
+    "correct_option_index": 3,
+    "explanation": "Machine learning suits repeated tasks with a real pattern and plenty of data."
+  },
+  "mle_q_05": {
+    "correct_option_index": 0,
+    "explanation": "Learning from rewards for actions is reinforcement learning."
+  },
+  "mle_q_06": {
+    "correct_option_index": 1,
+    "explanation": "Labelling is costly, and the model can only be as good as its labels."
+  },
+  "mle_q_07": {
+    "correct_option_index": 2,
+    "explanation": "Data work usually takes far more time than training models."
+  },
+  "mle_q_08": {
+    "correct_option_index": 3,
+    "explanation": "A baseline shows whether extra complexity actually helps."
+  },
+  "mle_q_09": {
+    "correct_option_index": 0,
+    "explanation": "Good features often matter more than the choice of model."
+  },
+  "mle_q_10": {
+    "correct_option_index": 1,
+    "explanation": "One-hot encoding turns categories into numbers without inventing an order."
+  },
+  "mle_q_11": {
+    "correct_option_index": 2,
+    "explanation": "Filling with the median is common; work it out from training data only."
+  },
+  "mle_q_12": {
+    "correct_option_index": 3,
+    "explanation": "For future predictions, test on later data than you trained on."
+  },
+  "mle_q_13": {
+    "correct_option_index": 0,
+    "explanation": "Training finds the parameter values that make the line fit best."
+  },
+  "mle_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Extrapolating far beyond your data is risky."
+  },
+  "mle_q_15": {
+    "correct_option_index": 2,
+    "explanation": "RMSE squares errors before averaging, so big errors count extra."
+  },
+  "mle_q_16": {
+    "correct_option_index": 3,
+    "explanation": "The threshold converts a probability into a decision."
+  },
+  "mle_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Classifiers divide the feature space into regions for each class."
+  },
+  "mle_q_18": {
+    "correct_option_index": 1,
+    "explanation": "Limiting the depth helps the tree learn general rules."
+  },
+  "mle_q_19": {
+    "correct_option_index": 2,
+    "explanation": "Precision = TP ÷ (TP + FP) = 90 ÷ 95, about 95%."
+  },
+  "mle_q_20": {
+    "correct_option_index": 3,
+    "explanation": "Missing a real case can be dangerous, so recall matters most here."
+  },
+  "mle_q_21": {
+    "correct_option_index": 0,
+    "explanation": "The threshold trades precision against recall."
+  },
+  "mle_q_22": {
+    "correct_option_index": 1,
+    "explanation": "F1 combines precision and recall and is high only when both are high."
+  },
+  "mle_q_23": {
+    "correct_option_index": 2,
+    "explanation": "Poor results everywhere suggest the model is too simple to capture the pattern."
+  },
+  "mle_q_24": {
+    "correct_option_index": 3,
+    "explanation": "More data, simpler models and regularisation all help prevent overfitting."
+  },
+  "mle_q_25": {
+    "correct_option_index": 0,
+    "explanation": "The model finds groups; people decide what they mean."
+  },
+  "mle_q_26": {
+    "correct_option_index": 1,
+    "explanation": "You choose k, the number of groups to find."
+  },
+  "mle_q_27": {
+    "correct_option_index": 2,
+    "explanation": "Anomaly detection flags items unlike the rest, without many labels."
+  },
+  "mle_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Deep networks have many layers between input and output."
+  },
+  "mle_q_29": {
+    "correct_option_index": 0,
+    "explanation": "After each prediction, backpropagation nudges the weights in the direction that reduces error."
+  },
+  "mle_q_30": {
+    "correct_option_index": 1,
+    "explanation": "Random forest trees are trained independently; boosted trees are trained in sequence."
+  },
+  "mle_q_31": {
+    "correct_option_index": 2,
+    "explanation": "Groups that are rare or absent in the data are served poorly."
+  },
+  "mle_q_32": {
+    "correct_option_index": 3,
+    "explanation": "Lawful reason, minimum data, protection and openness are common principles."
+  },
+  "mle_q_33": {
+    "correct_option_index": 0,
+    "explanation": "If simple rules work, machine learning adds cost and risk for no benefit."
+  },
+  "mle_q_34": {
+    "correct_option_index": 1,
+    "explanation": "Scoring a whole list on a schedule is batch prediction."
+  },
+  "mle_q_35": {
+    "correct_option_index": 2,
+    "explanation": "When behaviour changes, old patterns stop predicting the answer well."
+  },
+  "mle_q_36": {
+    "correct_option_index": 3,
+    "explanation": "With imbalanced data, recall and precision tell you far more."
+  },
   "llm_q_01": {
     "correct_option_index": 0,
     "explanation": "An LLM predicts what text comes next, one piece at a time."

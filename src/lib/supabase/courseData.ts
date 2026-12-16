@@ -45,7 +45,7 @@ export const INITIAL_COURSES: Course[] = [
     average_rating: 4.96,
     reviews_count: 640,
     final_exam_id: 'cbt_prompting_annotation_01',
-    content_version: 2,
+    content_version: 3,
     instructor: DEFAULT_INSTRUCTOR_PROFILE,
     sections: [
       {
@@ -55,13 +55,165 @@ export const INITIAL_COURSES: Course[] = [
         position: 1,
         lessons: [
           {
+            id: 'les_pa_00_00',
+            section_id: 'sec_pa_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each of the five modules, a suggested three-week study plan, how the quizzes and the final test work, and exactly what you need to do to pass.',
+            implementation_tip: 'Before you start, put two or three short study sessions in your diary for this week. A regular routine is the best way to finish the course.',
+            content: `### Welcome to AI Prompting and Data Annotation
+
+Welcome, and thank you for joining! This course teaches two connected skills. **Prompting** is how you get clear, reliable answers from AI tools such as ChatGPT, Claude and Gemini. **Data annotation** is the human work that trains and tests those tools: comparing answers, scoring them, spotting mistakes and writing better ones. Prompting is useful in almost any job, and annotation is paid work that AI companies hire people for.
+
+Please read this guide before you start. It explains how the course works, what is in each module, and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Explain in plain words how AI chat tools work, and why they sometimes get things wrong.
+- Write clear prompts using a simple structure, examples and step-by-step thinking.
+- Test a prompt and fix it when the answers aren't good enough.
+- Compare two AI answers and choose the better one, giving clear reasons.
+- Score answers with a rubric, spot made-up facts and write an ideal answer.
+- Write good training examples, test AI for unsafe answers, and follow annotation guidelines.
+- Know what annotation work involves and where to look for it.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Beginner. No coding or technical background needed |
+| **Length** | 3 weeks at about 1.5 to 2 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | 5 |
+| **Lessons** | This guide, 11 reading lessons and 5 quizzes |
+| **Reading time** | About 3.5 hours, plus time for practice tasks |
+| **Final test** | 30 questions, 45 minutes, 70% to pass |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. There are no live classes to attend, so you can study whenever it suits you.
+
+Every reading lesson has the same layout:
+
+1. **A short summary** at the top, telling you what the lesson covers.
+2. **The main lesson**, with examples, tables and before-and-after prompts.
+3. **A practice task.** You'll use a free AI chat tool such as ChatGPT, Claude or Gemini, and sometimes a spreadsheet such as Google Sheets or Excel.
+4. **Key points** that sum up the lesson.
+5. **A practical tip** to help you apply what you learned.
+
+Below each lesson you'll also find tabs for:
+
+- **Notes:** the key points and a "Words to know" list. These are ideal for revision.
+- **Your own study notes:** a space to write your thoughts. It saves automatically.
+- **Q&A:** where you can ask questions about the lesson.
+
+When you finish a reading lesson, click **Mark complete**. Quizzes are marked complete automatically when you pass. Your progress is shown in the course menu beside each lesson.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Time |
+|---|---|---|
+| **1. Getting started** | A starting quiz, how AI chat tools work, and what prompting and annotation involve | About 40 minutes |
+| **2. Writing good prompts** | The parts of a good prompt, using examples and step-by-step thinking, and testing and fixing prompts | About 55 minutes |
+| **3. Data annotation and RLHF** | What annotation is, how AI learns from it, and comparing two AI answers | About 40 minutes |
+| **4. Judging and improving AI answers** | Scoring with a rubric, spotting made-up facts, writing ideal answers and good training examples | About 40 minutes |
+| **5. Safety testing and working as an annotator** | Red-teaming, following guidelines, staying consistent and finding annotation work | About 40 minutes |
+
+The modules build on each other, so take them in order.
+
+#### 5. A suggested study plan
+
+| Week | Study | About |
+|---|---|---|
+| **Week 1** | This guide, Module 1 and Module 2 | 2 hours |
+| **Week 2** | Module 3 and Module 4 | 1.5 hours |
+| **Week 3** | Module 5, revision using the Notes tabs, and the final test | 2 hours |
+
+Short, regular sessions work better than one long one. If you fall behind, don't worry: there are no deadlines, and you can pick up wherever you left off.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz (lesson 1.1)** is not graded. It shows you what you already know. Choose "I'm not sure" whenever you don't know an answer, rather than guessing. Each explanation tells you which module covers that topic.
+
+**Module quizzes** come at the end of Modules 2 to 5:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, read the explanations, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 5:
+
+- **30 questions** covering all five modules, 6 from each.
+- **45 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 21 out of 30**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass AI Prompting and Data Annotation, you need to:
+
+1. **Complete every lesson**, marking each reading lesson complete.
+2. **Pass all four module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+We also strongly encourage you to do the **practice tasks**. They aren't graded, but prompting and annotation are practical skills: you only get good at them by doing them.
+
+#### 8. What you'll need
+
+- A phone, tablet or computer with an internet connection. A computer makes longer writing tasks easier.
+- Access to a free AI chat tool, such as ChatGPT, Claude or Gemini. A free account is enough.
+- For some practice tasks, a free spreadsheet app such as Google Sheets or Excel.
+- No coding or software installation is needed.
+
+**A note on privacy:** when you practise, don't paste passwords, card numbers or other people's personal information into AI tools.
+
+#### 9. Tips for success
+
+- **Take the starting quiz honestly.** It helps you see where to focus.
+- **Practise with your own tasks.** Use prompts from your real work or studies, not only the examples in the lessons.
+- **Keep your best prompts.** Save prompts that work well in a document so you can reuse them.
+- **Be careful and consistent.** Annotation rewards careful reading and clear reasons, more than speed.
+- **Revise before the final test.** Go through each lesson's Notes tab and retake any quiz you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson:** use the **Q&A** tab under that lesson.
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz** in lesson 1.1. Enjoy the course!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: 5 modules, 11 reading lessons and 5 quizzes, over about 3 weeks at 1.5 to 2 hours a week.
+- Each lesson has a summary, the main lesson, a practice task, key points and a tip. Use the Notes tab for revision.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 30 questions, a 45-minute timer and a 70% pass mark (at least 21 correct). It submits automatically when time runs out.
+- To pass: complete every lesson, pass every module quiz and pass the final test.
+- No coding is needed. Ask lesson questions in the Q&A tab, and account questions through the Contact page.
+
+#### Your checklist
+- Read this guide.
+- Take the starting quiz.
+- Work through Modules 1 to 5 in order, marking each lesson complete.
+- Pass each module quiz (70%).
+- Revise, then pass the final test (70%).`,
+            duration_seconds: 600,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
             id: 'les_pa_00_01',
             section_id: 'sec_pa_00',
             title: '1.1 Starting quiz: what do you already know?',
             type: 'quiz',
             summary: 'This quick check is not graded. It shows what you already know before you start. Choose "I’m not sure" whenever you are unsure, and read each explanation to see which module covers that topic.',
             duration_seconds: 600,
-            position: 1,
+            position: 2,
             is_free_preview: true,
             is_completed: false,
             quiz_questions: [
@@ -273,7 +425,7 @@ Compare the answers. Write down two ways the second answer is better, and one cl
 - **RLHF:** reinforcement learning from human feedback, training on people's choices between answers.
 - **Hallucination:** a made-up or false statement that the AI presents as fact.`,
             duration_seconds: 900,
-            position: 2,
+            position: 3,
             is_free_preview: true,
             is_completed: false,
           },
@@ -358,7 +510,7 @@ Write down why you are taking this course. For example: to use AI better at work
 - **Rubric:** a checklist or scoring guide used to judge an answer.
 - **Red-teaming:** deliberately testing an AI to find unsafe or wrong answers.`,
             duration_seconds: 720,
-            position: 3,
+            position: 4,
             is_free_preview: true,
             is_completed: false,
           },
@@ -3167,7 +3319,7 @@ Write a short profile you could use when applying: your languages, your educatio
     average_rating: 4.94,
     reviews_count: 520,
     final_exam_id: 'cbt_llm_intro_03',
-    content_version: 2,
+    content_version: 3,
     instructor: DEFAULT_INSTRUCTOR_PROFILE,
     sections: [
       {
@@ -3177,13 +3329,163 @@ Write a short profile you could use when applying: your languages, your educatio
         position: 1,
         lessons: [
           {
+            id: 'les_llm_00_00',
+            section_id: 'sec_llm_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each of the five modules, a suggested three-week study plan, how the quizzes and the final test work, and exactly what you need to do to pass.',
+            implementation_tip: 'Before you start, put two or three short study sessions in your diary for this week. A regular routine is the best way to finish the course.',
+            content: `### Welcome to Intro to Large Language Models
+
+Welcome, and thank you for joining! AI chat tools such as ChatGPT, Claude and Gemini are built on large language models, or LLMs. This course explains what is really happening inside them, in plain words and with no coding. By the end, you'll understand why they are so capable, why they sometimes get things wrong, and how to choose and use them wisely.
+
+Please read this guide before you start. It explains how the course works, what is in each module, and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Explain what a language model is and how it is trained.
+- Describe how text becomes tokens and numbers, and what embeddings and attention do.
+- Explain how a model chooses its words, and what settings such as temperature change.
+- Recognise the limits of LLMs: context windows, knowledge cut-offs, made-up facts and cost.
+- Explain how RAG lets an AI use your own documents, and when fine-tuning makes sense.
+- Understand tools and agents, choose and test a model for a task, and use AI safely.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Intermediate, but every term is explained. No coding needed |
+| **Length** | 3 weeks at about 1.5 to 2 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | 5 |
+| **Lessons** | This guide, 11 reading lessons and 5 quizzes |
+| **Reading time** | About 3.5 hours, plus time for practice tasks |
+| **Final test** | 30 questions, 45 minutes, 70% to pass |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. There are no live classes to attend, so you can study whenever it suits you.
+
+Every reading lesson has the same layout:
+
+1. **A short summary** at the top, telling you what the lesson covers.
+2. **The main lesson**, with examples and tables.
+3. **A practice task.** These need no coding: you'll use a free AI chat tool such as ChatGPT, Claude or Gemini, or a free online tokenizer.
+4. **Key points** that sum up the lesson.
+5. **A practical tip** to help you apply what you learned.
+
+Below each lesson you'll also find tabs for:
+
+- **Notes:** the key points and a "Words to know" list. These are ideal for revision.
+- **Your own study notes:** a space to write your thoughts. It saves automatically.
+- **Q&A:** where you can ask questions about the lesson.
+
+When you finish a reading lesson, click **Mark complete**. Quizzes are marked complete automatically when you pass. Your progress is shown in the course menu beside each lesson.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Time |
+|---|---|---|
+| **1. Getting started** | A starting quiz, what a language model is, and how a model is trained | About 40 minutes |
+| **2. How text becomes numbers** | Tokens, embeddings, and how attention and transformers work out what matters | About 55 minutes |
+| **3. How a model writes its answer** | Probabilities, temperature and randomness, and limits such as context windows, cut-offs, made-up facts and cost | About 40 minutes |
+| **4. Giving a model your own knowledge** | RAG (letting AI look things up in your documents), and choosing between better prompts, RAG and fine-tuning | About 40 minutes |
+| **5. Using language models well** | Tools and agents, choosing and testing a model, and using AI safely | About 40 minutes |
+
+The modules build on each other, so take them in order.
+
+#### 5. A suggested study plan
+
+| Week | Study | About |
+|---|---|---|
+| **Week 1** | This guide, Module 1 and Module 2 | 2 hours |
+| **Week 2** | Module 3 and Module 4 | 1.5 hours |
+| **Week 3** | Module 5, revision using the Notes tabs, and the final test | 2 hours |
+
+Short, regular sessions work better than one long one. If you fall behind, don't worry: there are no deadlines, and you can pick up wherever you left off.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz (lesson 1.1)** is not graded. It shows you what you already know. Choose "I'm not sure" whenever you don't know an answer, rather than guessing. Each explanation tells you which module covers that topic.
+
+**Module quizzes** come at the end of Modules 2 to 5:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, read the explanations, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 5:
+
+- **30 questions** covering all five modules, 6 from each.
+- **45 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 21 out of 30**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass Intro to Large Language Models, you need to:
+
+1. **Complete every lesson**, marking each reading lesson complete.
+2. **Pass all four module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+We also strongly encourage you to do the **practice tasks**. They aren't graded, but trying the ideas on a real AI tool is the best way to understand them.
+
+#### 8. What you'll need
+
+- A phone, tablet or computer with an internet connection.
+- Access to a free AI chat tool, such as ChatGPT, Claude or Gemini. A free account is enough.
+- No coding or software installation is needed.
+
+**A note on privacy:** when you do the practice tasks, don't paste passwords, card numbers or other people's personal information into AI tools.
+
+#### 9. Tips for success
+
+- **Take the starting quiz honestly.** It helps you see where to focus.
+- **Try things out.** When a lesson describes a behaviour, such as a made-up fact or a change in temperature, look for it in a real AI tool.
+- **Use the "Words to know" lists.** Terms like token, embedding and context window come up again and again.
+- **Keep one big idea in mind:** an LLM predicts likely text. Most of its strengths and mistakes follow from that.
+- **Revise before the final test.** Go through each lesson's Notes tab and retake any quiz you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson:** use the **Q&A** tab under that lesson.
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz** in lesson 1.1. Enjoy the course!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: 5 modules, 11 reading lessons and 5 quizzes, over about 3 weeks at 1.5 to 2 hours a week.
+- Each lesson has a summary, the main lesson, a practice task, key points and a tip. Use the Notes tab for revision.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 30 questions, a 45-minute timer and a 70% pass mark (at least 21 correct). It submits automatically when time runs out.
+- To pass: complete every lesson, pass every module quiz and pass the final test.
+- No coding is needed. Ask lesson questions in the Q&A tab, and account questions through the Contact page.
+
+#### Your checklist
+- Read this guide.
+- Take the starting quiz.
+- Work through Modules 1 to 5 in order, marking each lesson complete.
+- Pass each module quiz (70%).
+- Revise, then pass the final test (70%).`,
+            duration_seconds: 600,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
             id: 'les_llm_00_01',
             section_id: 'sec_llm_00',
             title: '1.1 Starting quiz: what do you already know?',
             type: 'quiz',
             summary: 'This quick check is not graded. It shows what you already know before you start. Choose "I’m not sure" whenever you are unsure, and read each explanation to see which module covers that topic.',
             duration_seconds: 600,
-            position: 1,
+            position: 2,
             is_free_preview: true,
             is_completed: false,
             quiz_questions: [
@@ -3384,7 +3686,7 @@ Type the start of three sentences into an AI chat tool and ask it to suggest fiv
 - **LLM:** large language model.
 - **Transformer:** the design used by modern LLMs, introduced in 2017.`,
             duration_seconds: 900,
-            position: 2,
+            position: 3,
             is_free_preview: true,
             is_completed: false,
           },
@@ -3459,7 +3761,7 @@ Ask an AI chat tool: "What is your knowledge cut-off date, and what does that me
 - **Base model:** the model after pre-training, before it is tuned into an assistant.
 - **Knowledge cut-off:** the date after which the model has no training data.`,
             duration_seconds: 900,
-            position: 3,
+            position: 4,
             is_free_preview: true,
             is_completed: false,
           },
@@ -8076,22 +8378,22 @@ Pick a task you do often, such as summarising articles or drafting messages. Wri
     instructor_id: 'usr_instructor_001',
     title: 'Machine Learning Essentials',
     slug: 'machine-learning-essentials',
-    description: 'Build a strong practical foundation in classical and modern Machine Learning. Master feature engineering, regression, classification, clustering, decision trees, model evaluation metrics, and overfitting prevention.',
+    description: 'Learn how machine learning really works, in plain words, with lots of pictures and no coding. See how computers learn from examples, how data is prepared, how models predict numbers and categories, how to tell whether a model is any good, and what overfitting is. Then meet clustering, neural networks and random forests, and finish with using machine learning fairly and keeping models working in the real world. Starts with a quick check of what you already know and ends with a timed final test.',
     category: 'AI Foundations',
     track: 'AI Foundations',
     level: 'Beginner',
-    outcome_hook: 'Train, evaluate, and validate predictive Machine Learning models on real-world tabular and structured datasets.',
-    duration_weeks: 10,
-    weekly_hours: '10-15 hrs/week',
+    outcome_hook: 'Understand how machine learning models learn, how to judge them, and when to trust them.',
+    duration_weeks: 4,
+    weekly_hours: '1.5-2 hrs/week',
     skills: [
-      'Supervised Learning',
-      'Unsupervised Clustering',
-      'Feature Engineering',
-      'Model Evaluation Metrics',
-      'Decision Trees & Ensembles',
-      'Data Preprocessing',
+      'Supervised & Unsupervised Learning',
+      'Data Preparation & Features',
+      'Regression & Classification',
+      'Model Evaluation (Precision, Recall, F1)',
+      'Overfitting & Cross-Validation',
+      'Clustering, Neural Networks & Ensembles',
+      'Responsible ML & Monitoring',
     ],
-    sponsorship_note: 'Sponsored / $5/mo',
     is_now_open: true,
     is_popular: true,
     cohort_date: 'Rolling Admissions',
@@ -8102,75 +8404,2228 @@ Pick a task you do often, such as summarising articles or drafting messages. Wri
     enrollments_count: 3890,
     average_rating: 4.93,
     reviews_count: 480,
+    final_exam_id: 'cbt_ml_essentials_05',
+    content_version: 3,
     instructor: DEFAULT_INSTRUCTOR_PROFILE,
     sections: [
       {
-        id: 'sec_mle_01',
+        id: 'sec_mle_00',
         course_id: 'crs_ml_essentials_05',
-        title: 'Module 1: Supervised & Unsupervised Learning Foundations',
+        title: 'Module 1: Getting started',
         position: 1,
         lessons: [
           {
-            id: 'les_mle_01_01',
-            summary:
-              'Machine learning means teaching a computer to spot patterns in data. This lesson walks through the steps of a project. First, decide what problem you are solving and study your data. Then split it into a part to learn from and a part to test with. Finally, prepare it so the model can use it.',
-            section_id: 'sec_mle_01',
-            title: '1.1 The End-to-End Machine Learning Lifecycle: Data Prep to Inference',
-            type: 'video',
-            video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-            content: 'Understand problem framing, exploratory data analysis, train/validation/test splits, and feature scaling.',
-            duration_seconds: 540,
+            id: 'les_mle_00_00',
+            section_id: 'sec_mle_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each of the six modules, a suggested four-week study plan, how the quizzes and the final test work, and exactly what you need to do to pass.',
+            implementation_tip: 'Before you start, put two or three short study sessions in your diary for this week. A regular routine is the best way to finish the course.',
+            content: `### Welcome to Machine Learning Essentials
+
+Welcome, and thank you for joining! Machine learning is behind spam filters, product recommendations, fraud alerts, medical scans and the AI chat tools you may already use. This course explains how it really works, in plain words and with lots of pictures. You don't need to know any coding or advanced maths. If you can read a table and a simple chart, you can do this course.
+
+Please read this guide before you start. It explains how the course works, what is in each module, and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Explain what machine learning is, and tell apart its three kinds: supervised, unsupervised and reinforcement learning.
+- Describe the steps of a machine learning project, from defining the problem to monitoring the model.
+- Understand how data is organised and prepared: features, labels, cleaning, scaling and splitting.
+- Explain how models predict numbers (regression) and categories (classification).
+- Judge whether a model is any good using accuracy, precision, recall and F1, and spot overfitting.
+- Understand clustering, neural networks and random forests at a practical level.
+- Recognise bias and privacy risks, and know how models are kept working after launch.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Beginner. No coding needed |
+| **Length** | 4 weeks at about 1.5 to 2 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | 6 |
+| **Lessons** | This guide, 13 reading lessons and 6 quizzes |
+| **Reading time** | About 6 hours, plus time for practice tasks |
+| **Final test** | 36 questions, 50 minutes, 70% to pass |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. There are no live classes to attend, so you can study whenever it suits you.
+
+Every reading lesson has the same layout:
+
+1. **A short summary** at the top, telling you what the lesson covers.
+2. **The main lesson**, with diagrams, tables and worked examples. Click any picture to see it larger.
+3. **A practice task.** These need no coding: you'll use pen and paper, a spreadsheet such as Google Sheets or Excel, or free web tools such as Google's Teachable Machine.
+4. **Key points** that sum up the lesson.
+5. **A practical tip** to help you apply what you learned.
+
+Below each lesson you'll also find tabs for:
+
+- **Notes:** the key points and a "Words to know" list. These are ideal for revision.
+- **Your own study notes:** a space to write your thoughts. It saves automatically.
+- **Q&A:** where you can ask questions about the lesson.
+
+When you finish a reading lesson, click **Mark complete**. Quizzes are marked complete automatically when you pass. Your progress is shown in the course menu beside each lesson.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Time |
+|---|---|---|
+| **1. Getting started** | A starting quiz, what machine learning is, and its three kinds | About 50 minutes |
+| **2. Data, the fuel of machine learning** | The steps of a project, features and labels, and preparing data: cleaning, scaling and splitting | About 1 hour 15 minutes |
+| **3. Supervised learning** | Regression (predicting numbers) and classification (predicting categories), including decision trees and nearest neighbours | About 1 hour |
+| **4. Checking a model** | Accuracy, precision, recall and F1, overfitting and underfitting, and cross-validation | About 1 hour |
+| **5. Beyond the basics** | Clustering with k-means, neural networks, and ensembles such as random forests | About 55 minutes |
+| **6. Machine learning in the real world** | Bias, privacy and human oversight, deploying and monitoring models, and a worked project that ties the course together | About 1 hour |
+
+The modules build on each other, so take them in order.
+
+#### 5. A suggested study plan
+
+| Week | Study | About |
+|---|---|---|
+| **Week 1** | This guide, Module 1 and Module 2 | 2 hours |
+| **Week 2** | Module 3 and Module 4 | 2 hours |
+| **Week 3** | Module 5 and Module 6 | 2 hours |
+| **Week 4** | Revise using the Notes tabs, then take the final test | 1.5 hours |
+
+Short, regular sessions work better than one long one. If you fall behind, don't worry: there are no deadlines, and you can pick up wherever you left off.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz (lesson 1.1)** is not graded. It shows you what you already know. Choose "I'm not sure" whenever you don't know an answer, rather than guessing. Each explanation tells you which module covers that topic.
+
+**Module quizzes** come at the end of Modules 2 to 6:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, read the explanations, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 6:
+
+- **36 questions** covering all six modules, 6 from each.
+- **50 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 26 out of 36**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass Machine Learning Essentials, you need to:
+
+1. **Complete every lesson**, marking each reading lesson complete.
+2. **Pass all five module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+We also strongly encourage you to do the **practice tasks**. They aren't graded, but they're the best way to make the ideas stick, and they make the quizzes and final test much easier.
+
+#### 8. What you'll need
+
+- A phone, tablet or computer with an internet connection. A larger screen makes the diagrams easier to read.
+- Pen and paper, or a notebook, for the hand exercises.
+- For some practice tasks: a free spreadsheet app (Google Sheets or Excel) and a web browser. No software needs to be installed, and no coding is needed.
+
+#### 9. Tips for success
+
+- **Take the starting quiz honestly.** It helps you see where to focus.
+- **Look closely at the pictures.** Each diagram explains an idea in one view; read the caption under it.
+- **Use the "Words to know" lists.** Machine learning has a lot of new terms, and the lists keep them in one place.
+- **Do the practice tasks**, even quickly. Working through an example by hand teaches more than reading about it.
+- **Link the ideas to your own life.** Ask yourself where you've seen each idea: a spam filter, a bank alert, a recommendation.
+- **Revise before the final test.** Go through each lesson's Notes tab and retake any quiz you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson:** use the **Q&A** tab under that lesson.
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz** in lesson 1.1. Enjoy the course!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: 6 modules, 13 reading lessons and 6 quizzes, over about 4 weeks at 1.5 to 2 hours a week.
+- Each lesson has a summary, the main lesson with diagrams, a practice task, key points and a tip. Use the Notes tab for revision.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 36 questions, a 50-minute timer and a 70% pass mark (at least 26 correct). It submits automatically when time runs out.
+- To pass: complete every lesson, pass every module quiz and pass the final test.
+- No coding is needed. Ask lesson questions in the Q&A tab, and account questions through the Contact page.
+
+#### Your checklist
+- Read this guide.
+- Take the starting quiz.
+- Work through Modules 1 to 6 in order, marking each lesson complete.
+- Pass each module quiz (70%).
+- Revise, then pass the final test (70%).`,
+            duration_seconds: 600,
             position: 1,
             is_free_preview: true,
             is_completed: false,
           },
           {
-            id: 'les_mle_01_02',
-            summary:
-              'How do you know if a model is any good? Accuracy alone can fool you. Precision asks how many of the model\'s "yes" answers were right. Recall asks how many of the real cases it found. You also learn to test the model on data it has never seen, so you know it works in the real world.',
-            section_id: 'sec_mle_01',
-            title: '1.2 Regression, Classification & Model Evaluation (Precision, Recall, F1, ROC-AUC)',
+            id: 'les_mle_00_01',
+            section_id: 'sec_mle_00',
+            title: '1.1 Starting quiz: what do you already know?',
+            type: 'quiz',
+            summary: 'This quick check is not graded. It shows what you already know before you start. Choose "I’m not sure" whenever you are unsure, and read each explanation to see which module covers that topic.',
+            duration_seconds: 600,
+            position: 2,
+            is_free_preview: true,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_mle_pre_1',
+                lesson_id: 'les_mle_00_01',
+                question: 'What is machine learning?',
+                options: [
+                  'A computer learning patterns from examples, not only fixed rules',
+                  'A robot that is trained to repair other machines',
+                  'A computer that memorises every fact it is given',
+                  'Software that helps people type, calculate and work much faster',
+                  'I’m not sure',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_mle_pre_2',
+                lesson_id: 'les_mle_00_01',
+                question: 'A spam filter learns from thousands of emails already marked "spam" or "not spam". What kind of learning is this?',
+                options: [
+                  'Unsupervised learning',
+                  'Supervised learning',
+                  'Reinforcement learning',
+                  'No learning at all',
+                  'I’m not sure',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_mle_pre_3',
+                lesson_id: 'les_mle_00_01',
+                question: 'In a table used to predict house prices, the price column is called the:',
+                options: [
+                  'Feature (or input)',
+                  'Row (or example)',
+                  'Label (or target)',
+                  'Cluster (or group)',
+                  'I’m not sure',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_mle_pre_4',
+                lesson_id: 'les_mle_00_01',
+                question: 'Why do we keep some data aside as a test set?',
+                options: [
+                  'To save storage space while training',
+                  'To make the training finish faster by using less data',
+                  'Because it contains the most errors',
+                  'To check the model on examples it hasn’t seen',
+                  'I’m not sure',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_mle_pre_5',
+                lesson_id: 'les_mle_00_01',
+                question: 'Predicting tomorrow’s temperature in degrees is an example of:',
+                options: [
+                  'Regression (predicting a number)',
+                  'Classification (predicting a category)',
+                  'Clustering',
+                  'Reinforcement learning',
+                  'I’m not sure',
+                ],
+                position: 5,
+              },
+              {
+                id: 'q_mle_pre_6',
+                lesson_id: 'les_mle_00_01',
+                question: 'Only 1 in 1,000 card payments is fraud. A model that always answers "not fraud" is 99.9% accurate. What does this show?',
+                options: [
+                  'The model is excellent and ready to use',
+                  'Accuracy can mislead when one outcome is rare',
+                  'Fraud is impossible to predict with data',
+                  'The fraud data must have been recorded wrongly',
+                  'I’m not sure',
+                ],
+                position: 6,
+              },
+              {
+                id: 'q_mle_pre_7',
+                lesson_id: 'les_mle_00_01',
+                question: 'A model scores almost perfectly on its training data but badly on new data. This is called:',
+                options: [
+                  'Underfitting',
+                  'Clustering',
+                  'Overfitting',
+                  'Scaling',
+                  'I’m not sure',
+                ],
+                position: 7,
+              },
+              {
+                id: 'q_mle_pre_8',
+                lesson_id: 'les_mle_00_01',
+                question: 'A shop wants to find natural groups among its customers, with no labels. Which method fits?',
+                options: [
+                  'Linear regression',
+                  'A confusion matrix',
+                  'A test set',
+                  'Clustering',
+                  'I’m not sure',
+                ],
+                position: 8,
+              },
+              {
+                id: 'q_mle_pre_9',
+                lesson_id: 'les_mle_00_01',
+                question: 'What is a random forest?',
+                options: [
+                  'Many decision trees whose predictions are combined',
+                  'A single, very large and detailed decision tree',
+                  'A map showing where the training data is stored',
+                  'A way of collecting data at random from the web',
+                  'I’m not sure',
+                ],
+                position: 9,
+              },
+              {
+                id: 'q_mle_pre_10',
+                lesson_id: 'les_mle_00_01',
+                question: 'A model gets worse months after launch because customer habits changed. This is called:',
+                options: [
+                  'Leakage',
+                  'Drift',
+                  'Scaling',
+                  'Encoding',
+                  'I’m not sure',
+                ],
+                position: 10,
+              },
+            ],
+          },
+          {
+            id: 'les_mle_00_02',
+            section_id: 'sec_mle_00',
+            title: '1.2 What machine learning is',
             type: 'article',
-            content: `### Evaluating Machine Learning Models Accurately
+            summary: 'Instead of writing every rule by hand, machine learning lets a computer learn patterns from examples, like a spam filter that learns from emails people have already sorted. This lesson explains what a model is, where the name comes from, how machine learning fits inside AI, and what kinds of problems it suits.',
+            implementation_tip: 'Before reaching for machine learning, ask: is there a real pattern, is there plenty of data, and can we live with some mistakes? If any answer is no, simple rules may be better.',
+            content: `### What machine learning is
 
-Accuracy alone can be misleading—especially on imbalanced datasets (such as fraud detection where 99% of transactions are legitimate).
+Every day, machine learning makes decisions around you. It decides which emails go to your spam folder, which videos appear next on your phone, whether a card payment looks like fraud and how long your ride will take to arrive. This lesson explains what machine learning actually is, in plain words.
 
-#### Core Evaluation Metrics:
-- **Precision**: Out of all positive predictions, how many were truly positive?
-- **Recall (Sensitivity)**: Out of all actual positive cases, how many did the model successfully catch?
-- **F1-Score**: The harmonic mean of Precision and Recall.
-- **RMSE & MAE**: Standard error metrics for continuous regression predictions.
+#### 1. Two ways to get answers from a computer
 
-#### Preventing Overfitting:
-Always evaluate your model on a held-out **Test Set** and use **K-Fold Cross-Validation** to ensure the model generalizes to unseen real-world data.`,
-            duration_seconds: 440,
+For most of computing history, people got answers from computers by writing **rules**. A programmer thinks through every situation and writes instructions: *if the email contains "WIN A PRIZE", move it to spam.*
+
+This works well when the rules are clear and don't change. But many real problems are too messy for hand-written rules. How would you write rules to recognise a cat in a photo, or to spot every new trick spammers invent?
+
+**Machine learning** flips the approach around. Instead of writing the rules, you give the computer lots of **examples with the right answers**, and it works out the rules for itself.
+
+![Traditional programming turns rules and data into answers. Machine learning turns data and answers into rules, called a model.](/lesson-images/machine-learning-essentials/rules-vs-learning.svg)
+
+The rules the computer works out are stored in a **model**. A model is like a recipe the computer has written for itself: give it a new input, and it produces an answer.
+
+#### 2. A simple example: a spam filter
+
+Imagine you collect thousands of emails, and a person marks each one as *spam* or *not spam*. You give these labelled examples to a machine learning program.
+
+![A spam filter learns patterns from emails labelled spam or not spam, then predicts the label of a new email.](/lesson-images/machine-learning-essentials/learning-from-examples.svg)
+
+The program notices patterns, for example:
+
+- Spam often contains words like "free", "winner" and "claim".
+- Spam often uses lots of capital letters and exclamation marks.
+- Real emails often mention names, meetings and invoices.
+
+Nobody wrote these rules. The program found them in the examples. When a new email arrives, the model uses the patterns to predict whether it is spam.
+
+And when spammers change their tricks, you don't rewrite the rules. You collect new examples and let the model learn again.
+
+#### 3. Where the name comes from
+
+The term "machine learning" was popularised in 1959 by Arthur Samuel, an American computer scientist. He wrote a program that played draughts (checkers) and improved by playing thousands of games against itself, until it could beat him. The program wasn't told the best moves. It **learned** them from experience.
+
+That is the key idea: a machine learning program gets better at a task by learning from data, rather than by being given every rule.
+
+#### 4. How machine learning fits with AI
+
+People often use "AI" and "machine learning" as if they mean the same thing. They overlap, but they aren't identical.
+
+![Nested circles: machine learning is a part of AI, deep learning is a part of machine learning, and LLMs and generative AI are a part of deep learning.](/lesson-images/machine-learning-essentials/ai-ml-dl.svg)
+
+| Term | What it means | Example |
+|---|---|---|
+| **Artificial intelligence (AI)** | Any computer system doing tasks that normally need human thinking | A chess program, a voice assistant |
+| **Machine learning (ML)** | AI that learns patterns from data instead of following only hand-written rules | A spam filter, a fraud detector |
+| **Deep learning** | Machine learning using large "neural networks" with many layers (Module 5) | Face recognition, speech-to-text |
+| **LLMs and generative AI** | Deep learning models that create new text, images or sound | ChatGPT, image generators |
+
+So every LLM is a machine learning model, but most machine learning models are not LLMs. Most machine learning in businesses today is quieter work: predicting prices, spotting fraud, forecasting demand or sorting messages.
+
+#### 5. What machine learning is good at
+
+Machine learning works best when:
+
+- **There is a pattern to find**, even if no person could write it down exactly.
+- **There is plenty of data** with examples of the pattern.
+- **The task repeats** many times, so automating it saves real effort.
+- **Small mistakes are acceptable**, or a person can check the important cases.
+
+It works badly when there is little data, when the situation changes completely and suddenly, or when every decision must be explained and perfect. You'll learn more about when *not* to use machine learning in Module 6.
+
+#### 6. Everyday examples
+
+| Where | What the model predicts | What it learned from |
+|---|---|---|
+| Your bank | Is this payment fraud? | Millions of past payments, some marked as fraud |
+| Ride-hailing apps | How long will this trip take? | Past trips, times, routes and traffic |
+| Video and music apps | What will you enjoy next? | What you and similar people watched or skipped |
+| Online shops | How many of this item will sell next week? | Past sales, seasons and promotions |
+| Phone cameras | Where are the faces in this picture? | Huge collections of labelled photos |
+
+#### Practice task
+
+List five apps or services you used this week. For each one, write down one thing it might predict using machine learning, and what examples it would need to learn from. For example: *a food delivery app predicts the delivery time, learning from past orders, distances and times of day.*
+
+#### Key points
+
+- Traditional programming: people write rules. Machine learning: the computer learns rules from examples.
+- The learned rules are stored in a **model**, which makes predictions on new inputs.
+- Machine learning is part of AI; deep learning is part of machine learning; LLMs are part of deep learning.
+- It works best for repeated tasks with a real pattern and plenty of data.`,
+            lecture_notes: `#### Key points
+- Machine learning means a computer learns patterns from examples instead of following only hand-written rules.
+- The result of learning is a model: give it a new input and it produces a prediction.
+- Example: a spam filter learns from emails labelled spam or not spam, then predicts labels for new emails.
+- The term was popularised by Arthur Samuel in 1959, with a draughts program that improved by playing itself.
+- AI is the broad field. Machine learning is part of AI. Deep learning is part of machine learning. LLMs and generative AI are part of deep learning.
+- Machine learning suits repeated tasks with a real pattern, plenty of data and tolerance for some mistakes.
+
+#### Words to know
+- **Model:** the set of learned rules that turns an input into a prediction.
+- **Training:** the process of learning a model from examples.
+- **Prediction:** the model's answer for a new input.
+- **Label:** the right answer attached to an example, such as "spam".`,
+            duration_seconds: 1200,
+            position: 3,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_00_03',
+            section_id: 'sec_mle_00',
+            title: '1.3 The three kinds of machine learning',
+            type: 'article',
+            summary: 'Machine learning comes in three kinds, depending on the feedback the computer gets. Supervised learning learns from examples with the right answers. Unsupervised learning finds groups without answers. Reinforcement learning learns by trial and reward. Worked examples show how to tell which kind a problem needs.',
+            implementation_tip: 'To pick the kind of learning, look at your data: answers included means supervised; rewards for actions means reinforcement; neither means unsupervised.',
+            content: `### The three kinds of machine learning
+
+Machine learning comes in three main kinds. They differ in one simple way: **what kind of feedback the computer gets while it learns.** Knowing which kind fits a problem is the first decision in any machine learning project.
+
+![The three kinds of machine learning: supervised learns from labelled examples, unsupervised finds groups on its own, and reinforcement learns from rewards.](/lesson-images/machine-learning-essentials/three-kinds.svg)
+
+#### 1. Supervised learning: learning with an answer key
+
+In **supervised learning**, every training example comes with the right answer, called a **label**. It is like studying with a textbook that has the answers in the back. The model makes a guess, checks it against the answer, and adjusts.
+
+Examples:
+
+- Photos labelled "cat" or "dog" → the model learns to tell cats from dogs.
+- Past house sales with their prices → the model learns to estimate house prices.
+- Loan applications marked "repaid" or "defaulted" → the model learns to predict repayment.
+
+Supervised learning has two main types, depending on what kind of answer you want:
+
+| Type | The answer is… | Examples |
+|---|---|---|
+| **Regression** | A number | House price, delivery time, tomorrow's temperature |
+| **Classification** | A category | Spam or not spam, which disease, which language |
+
+Supervised learning is by far the most common kind used in business. You will study regression and classification in Module 3.
+
+**The catch:** someone has to provide the labels. Labelling thousands of examples by hand takes time and money, and mistakes in the labels become mistakes in the model.
+
+#### 2. Unsupervised learning: finding patterns without answers
+
+In **unsupervised learning**, the examples have **no labels**. Nobody tells the computer what the right answer is. Instead, it looks for structure on its own, such as groups of similar items.
+
+Examples:
+
+- A shop gives the model its customers' shopping habits. The model finds groups such as "weekend bulk buyers" and "daily small shoppers", without being told those groups exist.
+- A bank looks for transactions that are unlike all the others, which may be worth investigating.
+- A news site groups thousands of articles into topics automatically.
+
+The computer finds the groups; people then look at them and decide what they mean. You'll practise this in Module 5.
+
+#### 3. Reinforcement learning: learning by trial and reward
+
+In **reinforcement learning**, a learner, called an **agent**, takes actions in an **environment** and receives **rewards** or penalties. Over many attempts, it learns which actions lead to the most reward.
+
+![An agent takes an action in an environment and gets back a reward and the new situation, over and over.](/lesson-images/machine-learning-essentials/reinforcement-loop.svg)
+
+Think of training a dog with treats. Nobody explains the rules; good behaviour simply gets rewarded.
+
+Examples:
+
+- **Games:** in 2016, DeepMind's AlphaGo beat one of the world's best players at the board game Go, partly by playing millions of games against itself.
+- **Robots** learning to walk or pick up objects, rewarded for progress.
+- **Chatbots:** the human feedback step you may have met in other courses (RLHF) uses reinforcement learning, with people's preferences as the reward.
+
+Reinforcement learning is powerful but tricky: it often needs a huge number of attempts, and if the reward is badly designed, the agent may find an unexpected shortcut that earns points without doing what you wanted.
+
+#### 4. Choosing the right kind
+
+Two questions are usually enough:
+
+![Flowchart: if your examples include the right answers, use supervised learning (regression for numbers, classification for categories). If not, use reinforcement learning when it learns from rewards, otherwise unsupervised learning.](/lesson-images/machine-learning-essentials/which-kind.svg)
+
+#### 5. Worked examples
+
+| Problem | Kind | Why |
+|---|---|---|
+| Estimate how many minutes a delivery will take | Supervised: regression | Past deliveries have known times; the answer is a number |
+| Decide whether a photo of a leaf shows a diseased plant | Supervised: classification | Experts can label photos; the answer is a category |
+| Split 50,000 customers into groups for marketing | Unsupervised | There are no "right" groups to learn from |
+| Teach a program to play a video game well | Reinforcement | The score is a natural reward |
+| Predict next month's electricity use for a building | Supervised: regression | Past months have known usage; the answer is a number |
+
+#### Practice task
+
+Classify each of these problems as supervised regression, supervised classification, unsupervised or reinforcement learning, and write one sentence explaining why:
+
+1. Predicting the selling price of used cars.
+2. Sorting customer reviews into positive, negative or mixed.
+3. Finding unusual patterns in a factory's machine sensor readings, with no examples of faults.
+4. Teaching a robot vacuum to clean a room efficiently.
+5. Predicting whether a student will pass an exam.
+
+#### Key points
+
+- **Supervised:** learns from labelled examples. Regression predicts numbers; classification predicts categories.
+- **Unsupervised:** finds groups and patterns in unlabelled data.
+- **Reinforcement:** learns by taking actions and receiving rewards.
+- Ask: do the examples include the right answers? Is the answer a number or a category?`,
+            lecture_notes: `#### Key points
+- The three kinds of machine learning differ in the feedback the computer gets while learning.
+- Supervised learning uses labelled examples. Regression predicts a number; classification predicts a category. It is the most common kind in business.
+- Labels cost time and money, and wrong labels teach the model wrong answers.
+- Unsupervised learning finds groups and unusual items in data without labels. People interpret the groups afterwards.
+- Reinforcement learning has an agent take actions in an environment and learn from rewards. It powers game-playing programs, robots and the human-feedback step for chatbots.
+- A badly designed reward can lead an agent to an unwanted shortcut.
+
+#### Quick decision guide
+1. Do the examples include the right answers? Yes → supervised. Number → regression. Category → classification.
+2. No answers, but rewards for actions → reinforcement.
+3. No answers and no rewards → unsupervised.
+
+#### Words to know
+- **Label:** the right answer attached to an example.
+- **Regression:** predicting a number.
+- **Classification:** predicting a category.
+- **Agent:** the learner in reinforcement learning.
+- **Reward:** the feedback signal an agent tries to maximise.`,
+            duration_seconds: 1200,
+            position: 4,
+            is_free_preview: true,
+            is_completed: false,
+          },
+        ],
+      },
+      {
+        id: 'sec_mle_01',
+        course_id: 'crs_ml_essentials_05',
+        title: 'Module 2: Data, the fuel of machine learning',
+        position: 2,
+        lessons: [
+          {
+            id: 'les_mle_01_01',
+            section_id: 'sec_mle_01',
+            title: '2.1 A machine learning project, step by step',
+            type: 'article',
+            summary: 'Every machine learning project follows the same seven steps: define the problem, collect data, explore and clean it, train models, evaluate them, deploy and monitor. This lesson walks through each step with a worked example and shows why most of the time goes on the data, not the model.',
+            implementation_tip: 'Write down what you are predicting, who will act on it and how you will measure success before touching any data. It saves weeks of work on the wrong problem.',
+            content: `### A machine learning project, step by step
+
+Training the model is only one step of a machine learning project, and often not the longest. Most of the time goes into understanding the problem, finding and preparing data, and checking that the model really works. This lesson walks through the whole journey, so the rest of the course has a map.
+
+![The machine learning project cycle: define the problem, collect data, explore and clean, train models, evaluate, deploy, monitor, and repeat as things change.](/lesson-images/machine-learning-essentials/project-cycle.svg)
+
+#### Step 1: Define the problem
+
+Start with the decision you want to improve, not with the technology. Good questions to answer first:
+
+- **What exactly will the model predict?** "Will this customer cancel their subscription in the next 30 days?" is clear. "Understand our customers" is not.
+- **Who will use the prediction, and what will they do with it?** A prediction nobody acts on is wasted effort.
+- **How will you know it's working?** Agree on a measure of success, such as "catch at least 70% of customers who are about to leave".
+- **What does a mistake cost?** Wrongly flagging a good payment as fraud annoys a customer. Missing a real fraud loses money. These costs shape every later choice.
+
+It also helps to ask: **could a simple rule do the job?** If so, use the rule (more on this in Module 6).
+
+#### Step 2: Collect data
+
+Next, find data that contains the information the model needs. This might come from your own records, such as sales, customer accounts or sensor readings, from public datasets, or from new data you collect.
+
+Ask:
+
+- Does the data include the **label**, the answer you want to predict?
+- Does it cover the situations the model will face, such as all regions, seasons and types of customer?
+- Are you **allowed** to use it? Personal data is protected by law in many countries, such as Nigeria's Data Protection Act 2023 and the EU's GDPR.
+
+#### Step 3: Explore and clean the data
+
+Before training anything, look closely at the data. This is called **exploratory data analysis**. You count, chart and summarise to answer questions like: How many examples are there? Are values missing? Are there strange outliers? Are some groups much smaller than others?
+
+Then you **clean** it: fix errors, deal with missing values and put everything in a form the model can use. This step often takes more time than any other. You'll learn how in lessons 2.2 and 2.3.
+
+#### Step 4: Train models
+
+Now you choose one or more types of model and let them learn from the **training data**. It's normal to try several: a simple one first as a **baseline**, then more complex ones to see if they do better.
+
+A baseline matters. If a simple model gets 80% right, a complex one that gets 81% may not be worth the extra cost and difficulty.
+
+#### Step 5: Evaluate
+
+Check how well each model works on data it has **never seen** during training. This tells you how it will perform in the real world. You'll learn the measures, such as accuracy, precision and recall, in Module 4.
+
+If no model is good enough, go back: perhaps you need more data, better features or a different approach. This back-and-forth is normal.
+
+#### Step 6: Deploy
+
+**Deploying** means putting the model into real use. It might run inside an app, score a list of customers every night, or power a website feature. At this stage, people who weren't involved in building it start relying on it, so it needs clear instructions and limits.
+
+#### Step 7: Monitor
+
+The world changes, and models that worked well can slowly get worse. Customer habits shift, prices rise, new products appear. **Monitoring** means regularly checking that the model is still accurate and fair, and retraining it when it isn't. You'll see this in Module 6.
+
+#### Where the time goes
+
+| Stage | Share of a typical project |
+|---|---|
+| Defining the problem and finding data | Large |
+| Exploring and cleaning data | Often the largest |
+| Training and tuning models | Smaller than most people expect |
+| Evaluating, deploying and monitoring | Large, and it never fully ends |
+
+Data scientists often joke that they spend most of their time cleaning data. It's only partly a joke: good data matters more than a clever model.
+
+#### A worked example
+
+**Problem:** A clinic wants to reduce missed appointments.
+
+1. **Define:** Predict which booked appointments are likely to be missed, so staff can send an extra reminder. Success: catch most likely no-shows without calling every patient.
+2. **Collect:** Two years of appointment records: day, time, how far ahead it was booked, whether the patient attended before, and whether they attended (the label).
+3. **Explore and clean:** Remove duplicate bookings, fix inconsistent clinic names, notice that Monday morning appointments are missed more often.
+4. **Train:** Start with a simple rule as a baseline ("patients who missed one before"), then a decision tree.
+5. **Evaluate:** Test on the most recent three months, which the model never saw.
+6. **Deploy:** Each evening, staff get a list of tomorrow's appointments most at risk.
+7. **Monitor:** Check every month whether the list is still catching most no-shows.
+
+#### Practice task
+
+Pick a problem from your own work or community where a prediction could help, such as which students need extra support, or which stock will run out. Write one or two sentences for each of the seven steps. Don't worry about the technical details; focus on the questions each step asks.`,
+            lecture_notes: `#### Key points
+- A project has seven steps: define the problem, collect data, explore and clean, train, evaluate, deploy, monitor. Then repeat as things change.
+- Define the problem first: what will be predicted, who acts on it, how success is measured and what mistakes cost.
+- Check that the data includes the label, covers real situations and can legally be used.
+- Exploring and cleaning data often takes the most time.
+- Train a simple baseline first, then compare more complex models against it.
+- Evaluate on data the model has never seen. Going back to earlier steps is normal.
+- After deployment, monitor and retrain, because the world changes.
+
+#### Words to know
+- **Exploratory data analysis:** counting, charting and summarising data to understand it before modelling.
+- **Baseline:** a simple model or rule used as a benchmark for comparison.
+- **Deploy:** put a model into real use.
+- **Monitor:** keep checking a deployed model's performance.`,
+            duration_seconds: 1200,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_01_04',
+            section_id: 'sec_mle_01',
+            title: '2.2 Data, features and labels',
+            type: 'article',
+            summary: 'Machine learning data is usually a table: each row is an example, the feature columns are the clues, and the label column is the answer to predict. This lesson covers the kinds of data, how to choose good features, how much data you need, data leakage, and why bad data makes bad models.',
+            implementation_tip: 'For every feature, ask: would I actually know this at the moment I need the prediction? If not, it is leakage and must go.',
+            content: `### Data, features and labels
+
+Machine learning runs on data. Before you can train any model, you need to know how data is organised, which parts the model learns from, and what makes data good or bad. This lesson covers all three.
+
+#### 1. Data as a table
+
+Most machine learning data can be pictured as a table, like a spreadsheet.
+
+![A table of houses. Size, bedrooms, area and age are the features; price is the label; each row is one house, one example.](/lesson-images/machine-learning-essentials/data-table.svg)
+
+- Each **row** is one **example** (also called a record or observation). Here, each row is one house.
+- Each **column** is one piece of information about the examples.
+- The **features** are the columns the model uses as inputs: size, bedrooms, area and age.
+- The **label** (also called the target) is the column the model learns to predict: the price.
+
+When the model is in use, it receives the features of a new house, which has no price yet, and predicts the label.
+
+#### 2. Kinds of data
+
+Features come in different forms.
+
+![Four kinds of data: numbers, categories, text and images. Computers turn all of them into numbers.](/lesson-images/machine-learning-essentials/data-types.svg)
+
+| Kind | Examples | How it's prepared for a model |
+|---|---|---|
+| **Numbers** | Age, price, temperature, distance | Often used directly, sometimes scaled (next lesson) |
+| **Categories** | City, colour, product type, yes/no | Turned into numbers, for example one column per category |
+| **Text** | Reviews, emails, support messages | Turned into numbers, for example by counting words or using embeddings |
+| **Images** | Photos, X-rays, scanned forms | Already numbers: each pixel is a brightness value |
+| **Dates and times** | Order date, login time | Split into useful parts: day of week, month, hour |
+
+Models can only work with numbers, so every kind of data is eventually turned into numbers.
+
+#### 3. Choosing good features
+
+A **feature** should contain information that helps predict the label. Choosing and creating useful features is called **feature engineering**, and it often matters more than which model you use.
+
+**Example: predicting delivery time for a food app.**
+
+| Possible feature | Useful? | Why |
+|---|---|---|
+| Distance from restaurant to customer | Very | Longer trips take longer |
+| Time of day | Very | Rush hour is slower |
+| Day of the week | Yes | Weekends may be busier |
+| Restaurant's average cooking time | Yes | Some kitchens are slower |
+| Customer's name | No | Has nothing to do with travel time |
+| Rider's phone colour | No | Pure noise |
+
+You can also **create** features from existing ones. From an order's date, you can make "is it a public holiday?". From a customer's join date, you can make "months as a customer".
+
+**A warning about leakage:** never use a feature that wouldn't be known at the moment of prediction. If you're predicting whether a loan will be repaid, a column called "number of missed repayments" contains the answer from the future. A model trained with it would look perfect in testing and fail completely in real use. This is called **data leakage**.
+
+#### 4. How much data is enough?
+
+There's no single answer, but some rules of thumb help:
+
+- **More complex problems need more data.** Telling cats from dogs needs fewer examples than recognising 1,000 kinds of animal.
+- **Every situation you care about needs examples.** If your data has only 20 rainy-day deliveries, the model won't learn rainy days well.
+- **Rare events need special care.** If only 1 in 1,000 payments is fraud, 10,000 payments contain only about 10 frauds, which is far too few to learn from.
+
+Often, more good data beats a cleverer model.
+
+#### 5. Good data and bad data
+
+![The same model gives wrong or unfair predictions from bad data and useful predictions from good data.](/lesson-images/machine-learning-essentials/garbage-in.svg)
+
+A model can only be as good as the data it learns from. Programmers call this **garbage in, garbage out**. Common problems:
+
+| Problem | Example | Effect on the model |
+|---|---|---|
+| **Missing values** | Half the customers have no age recorded | The model can't use the feature fully |
+| **Errors and typos** | "Lagso" instead of "Lagos"; an age of 290 | The model learns nonsense |
+| **Duplicates** | The same sale recorded twice | Some examples count double |
+| **Wrong labels** | Some spam marked "not spam" | The model learns the wrong answers |
+| **Out-of-date data** | Prices from five years ago | Predictions don't match today |
+| **Unrepresentative data** | Customers from only one city | The model fails elsewhere |
+| **Biased data** | Past decisions that were unfair to a group | The model repeats the unfairness (Module 6) |
+
+#### Practice task
+
+Imagine you want to predict whether a secondary school student will pass their final maths exam. Make a table with three columns: *possible feature*, *kind of data* and *useful or not?*. List at least eight features, such as attendance, mock exam score and favourite colour. Then mark one feature that could cause data leakage, and explain why.`,
+            lecture_notes: `#### Key points
+- Data is usually organised as a table: rows are examples, columns are pieces of information.
+- Features are the input columns; the label (target) is the column the model learns to predict.
+- Kinds of data: numbers, categories, text, images and dates. All are turned into numbers for the model.
+- Feature engineering means choosing and creating useful features. It often matters more than the choice of model.
+- Data leakage: using information that wouldn't be known at prediction time. It makes models look great in testing and fail in real use.
+- More complex problems, and rare events, need more data. Every important situation needs examples.
+- Garbage in, garbage out: missing values, errors, duplicates, wrong labels, old, unrepresentative or biased data all harm the model.
+
+#### Words to know
+- **Example (row):** one item in the data, such as one house.
+- **Feature:** an input column used to make a prediction.
+- **Label (target):** the answer the model learns to predict.
+- **Feature engineering:** choosing and creating useful features.
+- **Data leakage:** accidentally giving the model information from the future or from the answer itself.`,
+            duration_seconds: 1200,
             position: 2,
             is_free_preview: true,
             is_completed: false,
           },
           {
-            id: 'les_mle_01_03',
-            summary:
-              'A short quiz to check what you have learned so far. It asks what happens when a model memorises its practice data so closely that it fails on new data; this is called overfitting.',
+            id: 'les_mle_01_05',
             section_id: 'sec_mle_01',
-            title: '1.3 Checkpoint Quiz: Machine Learning Essentials',
-            type: 'quiz',
-            duration_seconds: 240,
+            title: '2.3 Preparing data: cleaning, scaling and splitting',
+            type: 'article',
+            summary: 'Real data is messy. This lesson shows how to clean it, fill in missing values, turn categories into numbers with one-hot encoding, and put numbers on similar scales. It then explains how to split data into training, validation and test sets so you can check the model honestly.',
+            implementation_tip: 'Keep a short log of every cleaning decision, such as "filled missing income with the median". You will need it to repeat the steps on new data.',
+            content: `### Preparing data: cleaning, scaling and splitting
+
+Raw data is almost never ready for a model. This lesson covers the three jobs that turn raw data into training data: **cleaning** it, putting numbers on a **common scale**, and **splitting** it so you can test the model fairly.
+
+#### 1. Cleaning the data
+
+![A small table before and after cleaning: a duplicate row removed, a missing age filled with the median, a typo and an impossible age fixed.](/lesson-images/machine-learning-essentials/cleaning.svg)
+
+Common cleaning jobs:
+
+| Problem | What to do |
+|---|---|
+| **Duplicate rows** | Remove the extra copies, so no example counts twice |
+| **Inconsistent spelling or format** | Make them match: "lagos", "Lagos " and "LAGOS" all become "Lagos"; dates all use one format |
+| **Typos** | Correct them where the right value is clear, such as "Lagso" → "Lagos" |
+| **Impossible values** | Investigate. An age of 290 is probably 29, but check with the source if you can. If you can't, treat it as missing |
+| **Outliers** | Values that are possible but extreme, like a ₦2 billion house. Keep them if they're real; remove them if they're mistakes |
+
+**Missing values** need a decision. The main options:
+
+1. **Remove the rows** with missing values. Simple, but you lose data, and if values are missing for a reason (for example, older customers skipping the age question), you can introduce bias.
+2. **Fill them in** (called **imputation**). For numbers, a common choice is the **median**, the middle value when all values are sorted, because it isn't pulled around by extremes the way the average is. For categories, use the most common value or a new category such as "Unknown".
+3. **Add a "was missing" flag** alongside the filled value. Sometimes the fact that a value is missing is itself useful information.
+
+Whatever you choose, write it down. Someone will ask later why the numbers look the way they do.
+
+#### 2. Turning categories into numbers
+
+Models need numbers, so categories like city must be converted. The most common method is **one-hot encoding**: one new column per category, holding 1 for yes and 0 for no.
+
+| City | → | City_Lagos | City_Abuja | City_Kano |
+|---|---|---|---|---|
+| Lagos | | 1 | 0 | 0 |
+| Kano | | 0 | 0 | 1 |
+| Abuja | | 0 | 1 | 0 |
+
+Why not just number them Lagos = 1, Abuja = 2, Kano = 3? Because the model would think Kano is "three times" Lagos, or that Abuja sits "between" them. One-hot encoding avoids inventing an order that doesn't exist.
+
+#### 3. Scaling numbers
+
+Features often use very different ranges. Age runs from about 18 to 80; income might run from ₦50,000 to ₦2,000,000.
+
+![Before scaling, income values are thousands of times larger than ages; after scaling both run from 0 to 1.](/lesson-images/machine-learning-essentials/scaling.svg)
+
+Many models compare examples by measuring distances between their numbers. Without scaling, a difference of ₦10,000 in income would completely drown out a difference of 40 years in age, simply because the numbers are bigger. **Scaling** puts features on a similar range so each can contribute.
+
+Two common methods:
+
+- **Min-max scaling:** squeeze every value into the range 0 to 1. The smallest becomes 0 and the largest becomes 1.
+- **Standardising:** shift and stretch values so the average is 0 and most values fall between about −2 and +2.
+
+Some models, such as decision trees (Module 3), don't need scaling, but it rarely hurts.
+
+#### 4. Splitting the data
+
+This is the most important idea in this lesson. **You must test a model on data it has never seen.**
+
+Why? A model could simply memorise its training examples. Testing it on those same examples would be like giving students the exact exam questions to study, then praising them for full marks. It tells you nothing about whether they understood.
+
+So before training, you split the data into separate parts:
+
+![Data split into 70% training, 15% validation and 15% test. The test set is kept hidden until the very end.](/lesson-images/machine-learning-essentials/train-test-split.svg)
+
+| Part | Typical share | Used for |
+|---|---|---|
+| **Training set** | 60–80% | The model learns from this |
+| **Validation set** | 10–20% | Comparing models and adjusting settings |
+| **Test set** | 10–20% | One final, honest check at the very end |
+
+The test set is like a sealed exam paper. If you keep peeking at it and adjusting your model to do better on it, it stops being a fair test.
+
+**Splitting tips:**
+
+- **Shuffle first**, so each part gets a fair mix, unless time order matters.
+- **For predictions about the future, split by time.** Train on older data and test on the most recent data. Otherwise the model gets to "see the future" in training.
+- **Keep related rows together.** If one customer has many rows, put all of them in the same part, or the model may recognise the customer rather than learn the pattern.
+- **Keep the mix balanced.** If 5% of examples are fraud, each part should have about 5% fraud. This is called a **stratified** split.
+
+#### 5. Prepare using training data only
+
+One subtle rule: work out cleaning and scaling choices, such as the median used to fill gaps or the min and max used for scaling, **from the training set only**, then apply the same numbers to the validation and test sets. Otherwise information from the test set leaks into training, and your results look better than they really are.
+
+#### Practice task
+
+Open a spreadsheet app and create a table of 10 made-up customers with columns *City*, *Age* and *Monthly spend (₦)*. Deliberately include one duplicate, one missing age, one misspelt city and one impossible age. Then:
+
+1. Clean it, writing down each decision.
+2. Fill the missing age with the median of the other ages.
+3. One-hot encode the city column.
+4. Decide which 7 rows would be training data and which 3 would be test data, and explain how you chose.`,
+            lecture_notes: `#### Key points
+- Cleaning: remove duplicates, make spelling and formats consistent, fix typos, investigate impossible values and outliers.
+- Missing values: remove rows, fill in (impute) with the median or most common value, and consider a "was missing" flag. Record your decisions.
+- One-hot encoding turns a category into one 0/1 column per value, without inventing an order.
+- Scaling puts features on similar ranges (min-max 0 to 1, or standardising), so big numbers don't drown out small ones.
+- Always test on unseen data. Split into training (learn), validation (compare and tune) and test (one final check).
+- Shuffle, split by time for future predictions, keep related rows together and keep the class mix balanced (stratify).
+- Work out cleaning and scaling values from the training set only, then apply them to the other sets.
+
+#### Words to know
+- **Imputation:** filling in missing values.
+- **Median:** the middle value when values are sorted.
+- **One-hot encoding:** one 0/1 column for each category.
+- **Scaling:** putting features on a similar numeric range.
+- **Training, validation and test sets:** the three parts of a data split.
+- **Stratified split:** a split that keeps the same mix of classes in each part.`,
+            duration_seconds: 1500,
             position: 3,
-            is_free_preview: true,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_01_03',
+            section_id: 'sec_mle_01',
+            title: '2.4 Module 2 quiz: data, the fuel of machine learning',
+            type: 'quiz',
+            summary: 'Five questions on project steps, features and labels, data leakage, scaling and data splits. You need 4 out of 5 to pass.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
             is_completed: false,
             quiz_questions: [
               {
-                id: 'q_mle_01',
+                id: 'q_mle_02',
                 lesson_id: 'les_mle_01_03',
-                question: 'What happens when a Machine Learning model overfits the training data?',
+                question: 'What is the first step in a machine learning project?',
                 options: [
-                  'It memorizes noise in the training set and performs poorly on unseen test data',
-                  'It trains faster and achieves 100% accuracy on all future data',
-                  'It automatically deletes duplicate columns',
-                  'It converts classification problems into clustering problems',
+                  'Choose the most powerful model available',
+                  'Collect as much data as you possibly can',
+                  'Define the problem and how success is measured',
+                  'Build and deploy a quick test version so users can try it',
                 ],
                 position: 1,
+              },
+              {
+                id: 'q_mle_03',
+                lesson_id: 'les_mle_01_03',
+                question: 'In a table of examples, what is a feature?',
+                options: [
+                  'An input column the model uses to predict',
+                  'The answer column the model must predict',
+                  'A mistake or gap somewhere in the data',
+                  'The score the model gets on the test set',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_mle_04',
+                lesson_id: 'les_mle_01_03',
+                question: 'A model predicting loan repayment uses a column recording missed repayments made after the loan was given. This is an example of:',
+                options: [
+                  'Scaling',
+                  'Data leakage',
+                  'One-hot encoding',
+                  'Clustering',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_mle_05',
+                lesson_id: 'les_mle_01_03',
+                question: 'Why do we scale features such as yearly income and number of children?',
+                options: [
+                  'So the data takes up less storage space',
+                  'So that personal information is hidden',
+                  'So that unusual values and outliers are removed from the data',
+                  'So large numbers don’t drown out small ones',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_mle_06',
+                lesson_id: 'les_mle_01_03',
+                question: 'What is the test set for?',
+                options: [
+                  'Training the model on as much data as possible',
+                  'Working out the values used to fill missing data',
+                  'A final, honest check on data never seen before',
+                  'Choosing between models while you build them',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_mle_02',
+        course_id: 'crs_ml_essentials_05',
+        title: 'Module 3: Supervised learning',
+        position: 3,
+        lessons: [
+          {
+            id: 'les_mle_02_01',
+            section_id: 'sec_mle_02',
+            title: '3.1 Regression: predicting numbers',
+            type: 'article',
+            summary: 'Regression predicts a number, such as a house price. This lesson shows how linear regression draws the line of best fit, how the computer finds that line by shrinking its errors, how to make and read a prediction, what to do when the pattern is curved, and how to measure the size of the errors.',
+            implementation_tip: 'Always plot your data before fitting a line. One chart can reveal curves, outliers and mistakes that numbers alone hide.',
+            content: `### Regression: predicting numbers
+
+**Regression** is supervised learning where the answer is a **number**: a price, a time, an amount or a temperature. It is one of the oldest and most useful ideas in machine learning, and the easiest place to see how a model "learns".
+
+#### 1. Looking for a pattern
+
+Suppose you have data on 16 recent house sales in one area: the size of each house and its price. Plot them on a chart, with size along the bottom and price up the side.
+
+![A scatter chart of house size against price, with a straight line of best fit through the points.](/lesson-images/machine-learning-essentials/regression-line.svg)
+
+*The data in these charts is made up for illustration.*
+
+You can see a clear pattern: bigger houses tend to cost more. The points don't sit exactly on a line, because price also depends on other things, but they roughly follow one. The orange line is the **line of best fit**: the straight line that comes closest to all the points at once.
+
+This is **linear regression**, the simplest regression model.
+
+#### 2. The model is just a rule
+
+A straight line can be written as a simple rule:
+
+> **price = starting amount + (amount per m² × size)**
+
+For the line in the chart, the rule is roughly:
+
+> **price = ₦5 million + (₦0.2 million × size in m²)**
+
+That rule *is* the model. The two numbers in it, ₦5 million and ₦0.2 million per m², are its **parameters**. Training means finding the parameter values that make the line fit the data best.
+
+Notice that the model is easy to read: each extra square metre adds about ₦200,000 to the price. Being easy to explain is a big strength of linear regression.
+
+#### 3. How the computer finds the best line
+
+How does the computer decide which line is "best"? It measures how wrong each line is.
+
+![The same chart with a dashed red gap from each point to the line. Each gap is a prediction error.](/lesson-images/machine-learning-essentials/regression-errors.svg)
+
+For every house, the gap between the real price (the dot) and the line's prediction is an **error**. Some points are above the line, some below. The computer:
+
+1. Tries a line.
+2. Measures all the errors.
+3. Squares each error (so negative and positive errors don't cancel out, and big misses count extra), then adds them up.
+4. Adjusts the line to make that total smaller.
+5. Repeats until it can't improve any more.
+
+The line with the smallest total squared error wins. This method is called **least squares**. The same basic idea of measure the error, adjust, repeat is how almost all machine learning models learn, including huge neural networks.
+
+#### 4. Making a prediction
+
+Once you have the line, predicting is easy. For a 120 m² house, find 120 on the bottom axis, go up to the line, and read across.
+
+![Using the line to predict: a 120 square metre house reads off at about 29 million naira.](/lesson-images/machine-learning-essentials/regression-predict.svg)
+
+Using the rule: ₦5m + (₦0.2m × 120) = ₦5m + ₦24m = **about ₦29 million**.
+
+Two cautions:
+
+- **It's an estimate, not a promise.** Real houses scatter around the line, so the true price could be several million either way.
+- **Don't go far outside your data.** The data covers houses from about 50 to 200 m². Predicting the price of a 1,000 m² mansion with this line would be guesswork. This is called **extrapolation**, and it's risky.
+
+#### 5. More than one feature
+
+Real prices depend on more than size. **Multiple linear regression** uses several features at once:
+
+> price = starting amount + (a × size) + (b × bedrooms) + (c × age) + (d × good location)
+
+Each feature gets its own parameter. Training finds them all together. With two features you'd be fitting a flat surface instead of a line; with more, it's hard to draw but works in exactly the same way.
+
+#### 6. When the pattern isn't straight
+
+Not every relationship is a straight line. A phone's resale value drops fast in the first year, then more slowly. In that case you can:
+
+- Add curved versions of features, such as size squared (**polynomial regression**).
+- Use models that can bend, such as decision trees or neural networks (Modules 3 and 5).
+
+But start with a straight line. It's simple, quick and easy to explain, and it's often surprisingly good.
+
+#### 7. Measuring a regression model
+
+Two common measures (more in Module 4):
+
+- **Mean absolute error (MAE):** the average size of the errors. "On average, our price estimates are off by ₦3.1 million." Easy to explain.
+- **Root mean squared error (RMSE):** like MAE, but big errors count extra. Useful when large misses are especially bad.
+
+Both are in the same units as the label (here, naira), which makes them easy to understand.
+
+#### Practice task
+
+You can do this in Google Sheets or Excel, with no coding.
+
+1. Make two columns, *Size (m²)* and *Price (₦m)*, and enter these 8 houses: 60 → 18, 75 → 21, 90 → 24, 100 → 27, 120 → 28, 140 → 33, 160 → 37, 180 → 41.
+2. Insert a scatter chart.
+3. Add a trendline: in Google Sheets, open *Chart editor → Customise → Series → Trendline*; in Excel, right-click the points and choose *Add Trendline*. Turn on "Show equation" (Excel: "Display equation on chart").
+4. Use the equation to predict the price of a 130 m² house.
+5. Write one sentence on why predicting a 500 m² house with this line would be risky.`,
+            lecture_notes: `#### Key points
+- Regression is supervised learning that predicts a number.
+- Linear regression fits a line of best fit through the data. The line is a simple rule: price = starting amount + (amount per m² × size).
+- The numbers in the rule are the model's parameters. Training finds the values that fit best.
+- Least squares: measure each error, square it, add them up, and adjust the line to make the total as small as possible. Measure, adjust, repeat is how most models learn.
+- Predictions are estimates. Avoid extrapolating far outside the range of your data.
+- Multiple regression uses several features. Curved patterns need polynomial features or more flexible models.
+- MAE is the average error size; RMSE counts big errors extra. Both are in the label's units.
+
+#### Words to know
+- **Regression:** predicting a number.
+- **Line of best fit:** the straight line that comes closest to the data points overall.
+- **Parameter:** a number inside the model that training adjusts.
+- **Error (residual):** the gap between the real value and the prediction.
+- **Extrapolation:** predicting outside the range of the training data.
+- **MAE / RMSE:** mean absolute error / root mean squared error.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_02_02',
+            section_id: 'sec_mle_02',
+            title: '3.2 Classification: predicting categories',
+            type: 'article',
+            summary: 'Classification predicts a category, such as spam or not spam. This lesson explains probabilities and thresholds, then three popular methods: decision trees, which ask yes/no questions; logistic regression, which draws a dividing line; and nearest neighbours, which copies the most similar examples.',
+            implementation_tip: 'Start with a simple model such as logistic regression or a small tree. Only try more complex models if they clearly beat it on the validation set.',
+            content: `### Classification: predicting categories
+
+**Classification** is supervised learning where the answer is a **category**: spam or not spam, approve or decline, which disease, which language. This lesson covers how classifiers work and three popular types: **decision trees**, **dividing lines** and **nearest neighbours**.
+
+#### 1. Classes and probabilities
+
+The categories a classifier chooses between are called **classes**.
+
+- With two classes, such as fraud or not fraud, it's **binary classification**.
+- With more, such as identifying which of 10 crops is in a photo, it's **multi-class classification**.
+
+Most classifiers don't just give a class. They give a **probability**, such as "82% likely to be spam". You then choose a **threshold**: above it, the email goes to spam. Moving the threshold changes the balance of mistakes, which you'll explore in Module 4.
+
+#### 2. Decision trees: a flowchart the model writes itself
+
+A **decision tree** makes a prediction by asking a series of yes/no questions, like a flowchart.
+
+![A decision tree for loan applications: questions about income, missed payments and guarantors lead to approve, refer to staff or decline.](/lesson-images/machine-learning-essentials/decision-tree.svg)
+
+To use the tree, start at the top and follow the answers down to a **leaf**, the final box with the prediction. An applicant earning above ₦300,000 a month who has never missed a loan payment lands on *Approve*.
+
+**How the tree is learned:** the computer looks through the training data and tries many possible questions. It picks the question that best separates the classes, for example the one that best splits people who repaid from people who didn't. Then it does the same inside each branch, and so on.
+
+**Strengths:**
+- Easy to understand and explain. You can show the tree to a manager or a customer.
+- Works with numbers and categories, with little preparation.
+
+**Weaknesses:**
+- A tree allowed to grow very deep can **memorise** the training data, with one leaf for almost every example. It then performs badly on new data. This is **overfitting** (Module 4), and it's usually controlled by limiting the tree's depth.
+- Small changes in the data can produce a quite different tree.
+
+In Module 5 you'll see how combining many trees, a **random forest**, fixes much of this.
+
+#### 3. Drawing a dividing line
+
+Another way to think about classification is to plot examples on a chart and draw a line separating the classes.
+
+![Customers who left and customers who stayed form two groups on a chart of months as a customer against complaints. A dashed line divides the chart into a will-leave area and a will-stay area.](/lesson-images/machine-learning-essentials/decision-boundary.svg)
+
+*The data in these charts is made up for illustration.*
+
+Here, each dot is a past customer of a phone company. Customers who complained a lot and hadn't been with the company long tended to leave (orange). The dashed line, called the **decision boundary**, splits the chart into two areas. A new customer who lands in the shaded area is predicted to leave.
+
+**Logistic regression** is a popular model that learns a straight boundary like this. Despite the name, it's used for classification. It's fast, simple and gives sensible probabilities, which makes it a common first choice and a good baseline.
+
+Some problems need a curved or more complex boundary. Decision trees, nearest neighbours and neural networks can all draw more flexible boundaries.
+
+#### 4. Nearest neighbours: ask the most similar examples
+
+**K-nearest neighbours** (k-NN) is the simplest classifier to understand. It doesn't build rules at all. To classify a new example, it:
+
+1. Finds the **k** training examples most similar to it, for example the 5 closest on the chart.
+2. Looks at their classes.
+3. Predicts the class most of them have.
+
+![A new customer, shown as a star, is classified by looking at its 5 nearest neighbours: 3 left and 2 stayed, so the prediction is will leave.](/lesson-images/machine-learning-essentials/knn.svg)
+
+It's like asking: "What happened to the customers most like this one?"
+
+**Things to know:**
+- **Choosing k matters.** With k = 1, one odd neighbour decides everything. With a very large k, the prediction just follows the majority class. Odd numbers like 3, 5 or 7 avoid ties between two classes.
+- **Scaling matters.** "Closest" is measured by distance, so features must be on similar scales (lesson 2.3).
+- **It can be slow** on large datasets, because it compares each new example with all stored examples.
+
+#### 5. Which classifier should you use?
+
+| Model | Good for | Watch out for |
+|---|---|---|
+| **Logistic regression** | A fast, explainable baseline | Only straight boundaries unless you add features |
+| **Decision tree** | Explaining decisions as simple rules | Overfitting if it grows too deep |
+| **K-nearest neighbours** | Small datasets; very intuitive | Needs scaling; slow on big data |
+| **Random forest / boosting** (Module 5) | Strong accuracy on table data | Harder to explain |
+| **Neural network** (Module 5) | Images, sound, text, huge datasets | Needs lots of data and computing power |
+
+In practice, people try a few, starting simple, and compare them on the validation set.
+
+#### Practice task
+
+Use Google's free **Teachable Machine** (search for "Teachable Machine" in your web browser). It lets you train a classifier with no coding.
+
+1. Choose *Image Project*.
+2. Create two classes, for example "thumbs up" and "thumbs down", and record about 50 images of each with your webcam.
+3. Click *Train Model*, then test it with new gestures.
+4. Try to make it fail: change the lighting, move further away or use the other hand.
+5. Write down what made it fail, and what extra training examples would fix it.
+
+If you can't use a webcam, do this on paper instead: using the loan decision tree above, decide the outcome for three applicants you make up, and write which questions each one passed through.`,
+            lecture_notes: `#### Key points
+- Classification predicts a category (class). Binary means two classes; multi-class means more.
+- Most classifiers output a probability; a threshold turns it into a decision.
+- Decision trees ask yes/no questions learned from the data. They're easy to explain but can overfit if too deep.
+- A decision boundary separates classes on a chart. Logistic regression learns a straight boundary and is a good baseline.
+- K-nearest neighbours predicts the majority class of the k most similar examples. Choose k sensibly, scale features, and expect it to be slow on big data.
+- Start simple, try a few models and compare them on the validation set.
+
+#### Words to know
+- **Class:** one of the categories a classifier can predict.
+- **Threshold:** the probability above which the model predicts the positive class.
+- **Decision tree:** a model that predicts by following yes/no questions to a leaf.
+- **Decision boundary:** the line or surface separating classes.
+- **Logistic regression:** a simple classifier that learns a straight boundary and gives probabilities.
+- **K-nearest neighbours (k-NN):** predicts using the k most similar training examples.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_02_03',
+            section_id: 'sec_mle_02',
+            title: '3.3 Module 3 quiz: supervised learning',
+            type: 'quiz',
+            summary: 'Five questions on regression, the line of best fit, measuring errors, decision trees and nearest neighbours. You need 4 out of 5 to pass.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_mle_07',
+                lesson_id: 'les_mle_02_03',
+                question: 'Which of these is a regression problem?',
+                options: [
+                  'Predicting next month’s electricity bill in naira',
+                  'Deciding whether an email is spam or not spam',
+                  'Grouping songs by style without labels',
+                  'Sorting photos into cats and dogs',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_mle_08',
+                lesson_id: 'les_mle_02_03',
+                question: 'How does linear regression find the line of best fit?',
+                options: [
+                  'It draws a line through the first and last points',
+                  'It shifts the line until the total squared error is smallest',
+                  'It tries random lines and keeps the first that looks right',
+                  'It draws the line through the average point at 45 degrees',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_mle_09',
+                lesson_id: 'les_mle_02_03',
+                question: 'A house price model has an MAE of ₦2 million. What does this mean?',
+                options: [
+                  'It makes about 2 million mistakes in total',
+                  'Every prediction is exactly ₦2 million too high',
+                  'Its predictions are about ₦2 million off, on average',
+                  'Every prediction is correct to within ₦2 million',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_mle_10',
+                lesson_id: 'les_mle_02_03',
+                question: 'What is a strength of decision trees?',
+                options: [
+                  'They can never overfit, however deep they grow',
+                  'They work well without any training data',
+                  'They give the highest accuracy on images',
+                  'They are easy to explain as yes/no questions',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_mle_11',
+                lesson_id: 'les_mle_02_03',
+                question: 'How does k-nearest neighbours classify a new example?',
+                options: [
+                  'It draws one straight line between the classes',
+                  'It takes the majority class of the k most similar examples',
+                  'It always predicts the most common class in the data',
+                  'It builds k separate decision trees and averages all of their answers',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_mle_03',
+        course_id: 'crs_ml_essentials_05',
+        title: 'Module 4: Checking a model',
+        position: 4,
+        lessons: [
+          {
+            id: 'les_mle_01_02',
+            section_id: 'sec_mle_03',
+            title: '4.1 Measuring performance: is the model any good?',
+            type: 'article',
+            summary: 'Accuracy alone can fool you: a model that never spots fraud can still be 99.9% accurate. This lesson explains the confusion matrix, precision, recall and F1 with worked numbers, how the threshold trades one against the other, and how to measure regression models and check every group fairly.',
+            implementation_tip: 'Before choosing a measure, ask which mistake is worse for your problem: a false alarm or a missed case. That tells you whether to favour precision or recall.',
+            content: `### Measuring performance: is the model any good?
+
+A model that is "95% accurate" sounds excellent. But is it? This lesson shows why accuracy alone can fool you, and introduces the measures professionals use instead: the **confusion matrix**, **precision**, **recall** and **F1** for classification, and **average error** for regression.
+
+#### 1. Accuracy, and why it can mislead
+
+**Accuracy** is the share of predictions that are correct. It's simple and often useful. But look at this:
+
+![When only 1 in 100 payments is fraud, a model that always says not fraud scores 99% accuracy but catches no fraud at all.](/lesson-images/machine-learning-essentials/accuracy-trap.svg)
+
+When one class is rare, as with fraud, disease or equipment failure, a model can get very high accuracy by **always predicting the common class**. It looks brilliant and is completely useless. Data like this is called **imbalanced**, and it's very common in real problems.
+
+So we need to look at the different *kinds* of mistakes.
+
+#### 2. The confusion matrix
+
+A **confusion matrix** is a table that counts every type of right and wrong answer. Here's one for a spam filter that checked 1,000 emails:
+
+![A confusion matrix for 1,000 emails: 90 spam caught, 10 spam missed, 5 good emails blocked and 895 good emails let through. Accuracy is 98.5%.](/lesson-images/machine-learning-essentials/confusion-matrix.svg)
+
+The four boxes have standard names. Here, "positive" means spam, the thing we're trying to find.
+
+| Box | Meaning | In this example |
+|---|---|---|
+| **True positive (TP)** | Predicted spam, really spam | 90 spam emails caught |
+| **False negative (FN)** | Predicted not spam, really spam | 10 spam emails missed |
+| **False positive (FP)** | Predicted spam, really not spam | 5 good emails wrongly blocked |
+| **True negative (TN)** | Predicted not spam, really not spam | 895 good emails let through |
+
+The two kinds of mistakes usually have very different costs:
+
+- A **false positive** in a spam filter: an important email from your boss lands in spam. Annoying, possibly costly.
+- A **false negative**: some spam reaches your inbox. Mildly irritating.
+
+In medicine it's often the reverse: missing a disease (false negative) can be far worse than a false alarm (false positive) that leads to another test.
+
+#### 3. Precision and recall
+
+Two measures focus on the positive class:
+
+![Precision: of the 95 emails flagged as spam, 90 really were, about 95%. Recall: of the 100 real spam emails, 90 were caught, 90%.](/lesson-images/machine-learning-essentials/precision-recall.svg)
+
+**Precision: when the model says "yes", how often is it right?**
+
+> Precision = true positives ÷ everything predicted positive = 90 ÷ (90 + 5) ≈ **95%**
+
+High precision means few false alarms.
+
+**Recall: of all the real "yes" cases, how many did the model find?**
+
+> Recall = true positives ÷ everything really positive = 90 ÷ (90 + 10) = **90%**
+
+High recall means few missed cases. Recall is also called **sensitivity**.
+
+**The trade-off.** You can usually raise one by lowering the other, by moving the model's threshold:
+
+- Flag an email as spam only when the model is *very* sure → fewer good emails blocked (higher precision), but more spam gets through (lower recall).
+- Flag anything slightly suspicious → more spam caught (higher recall), but more good emails blocked (lower precision).
+
+Which matters more depends on the cost of each mistake:
+
+| Situation | Usually prioritise | Why |
+|---|---|---|
+| Screening for a serious disease | **Recall** | Missing a sick patient is worse than an extra test |
+| Spam filter | **Precision** | Losing a real email is worse than seeing some spam |
+| Fraud alerts reviewed by staff | **Recall**, within staff capacity | Missed fraud costs money; staff can check alerts |
+| Recommending which customers get a costly offer | **Precision** | Each offer costs money, so you want to be right |
+
+#### 4. F1: one number for both
+
+The **F1 score** combines precision and recall into one number. It's high only when *both* are high. For our spam filter:
+
+> F1 = 2 × (precision × recall) ÷ (precision + recall) = 2 × (0.947 × 0.90) ÷ (0.947 + 0.90) ≈ **92%**
+
+F1 is useful for comparing models on imbalanced data, where accuracy misleads. The always-"not fraud" model from earlier has an F1 of 0, which exposes it instantly.
+
+#### 5. Measuring regression models
+
+For regression, where the model predicts numbers, you measure the size of the errors:
+
+| Measure | What it tells you | Example |
+|---|---|---|
+| **Mean absolute error (MAE)** | The average size of the errors | "Delivery times are off by 6 minutes on average" |
+| **Root mean squared error (RMSE)** | Like MAE, but large errors count extra | Higher than MAE when there are some big misses |
+| **Percentage error** | Errors as a share of the true value | "Off by 8% on average" |
+
+Always compare against a **baseline**: if simply predicting the average delivery time is off by 9 minutes, a model that's off by 6 is a real improvement. One that's off by 8.8 barely helps.
+
+#### 6. Test on unseen data, and on every group
+
+Every measure here must be calculated on data the model **did not train on**: the validation set while you're building, and the test set for the final result (lesson 2.3).
+
+It's also wise to check the measures **separately for important groups**, such as different regions, age groups or genders. A model can have a good overall score while performing badly for one group. You'll see why this matters in Module 6.
+
+#### Practice task
+
+A model screens 200 patients for a disease. 20 patients really have it.
+
+- The model flags 25 patients as having the disease.
+- Of those 25, 15 really have it.
+
+Work out:
+
+1. The four boxes of the confusion matrix (TP, FN, FP, TN).
+2. Precision and recall.
+3. Accuracy.
+4. In one or two sentences: is this a good model for disease screening? What would you change, precision or recall, and how?
+
+*(Check: TP = 15, FP = 10, FN = 5, TN = 170. Precision 60%, recall 75%, accuracy 92.5%.)*`,
+            lecture_notes: `#### Key points
+- Accuracy is the share of correct predictions. On imbalanced data it misleads: always predicting the common class can score 99% and be useless.
+- The confusion matrix counts true positives, false negatives, false positives and true negatives.
+- False positives and false negatives usually have different costs. Decide which matters more for your problem.
+- Precision = TP ÷ (TP + FP): when the model says yes, how often is it right?
+- Recall = TP ÷ (TP + FN): of the real yes cases, how many were found?
+- Moving the threshold trades precision against recall.
+- F1 combines precision and recall; it is high only when both are high.
+- Regression: MAE (average error), RMSE (punishes big errors), percentage error. Compare with a baseline.
+- Always measure on unseen data, and check important groups separately.
+
+#### Words to know
+- **Imbalanced data:** data where one class is much rarer than the other.
+- **Confusion matrix:** a table of correct and incorrect predictions by type.
+- **Precision:** the share of positive predictions that were right.
+- **Recall (sensitivity):** the share of real positives that were found.
+- **F1 score:** a single score combining precision and recall.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_03_02',
+            section_id: 'sec_mle_03',
+            title: '4.2 Overfitting, underfitting and cross-validation',
+            type: 'article',
+            summary: 'A good model learns the general pattern, not the noise. This lesson shows underfitting and overfitting side by side, how to spot them by comparing training and validation scores, how to fix each one, and how k-fold cross-validation gives a fairer score than a single split.',
+            implementation_tip: 'Always compare the training score with the validation score. A large gap is the clearest warning sign of overfitting.',
+            content: `### Overfitting, underfitting and cross-validation
+
+The goal of machine learning is not to do well on the training data. It's to do well on **new data the model has never seen**. The biggest threat to that goal is **overfitting**. This lesson explains what it is, how to spot it and how to prevent it.
+
+#### 1. Three ways to fit the same data
+
+Here are three models fitted to the same points:
+
+![Three fits to the same points: a straight line that underfits, a smooth curve that fits well, and a wiggly line that overfits by passing through every point.](/lesson-images/machine-learning-essentials/fit-three.svg)
+
+- **Underfitting (left):** the model is too simple to capture the pattern. A straight line can't follow a curve, so it's wrong on the training data *and* on new data.
+- **Good fit (middle):** the model captures the real pattern and ignores the random noise. It works on new data.
+- **Overfitting (right):** the model is so flexible that it bends to pass through every single training point, including the random noise. It scores perfectly on the training data but makes wild predictions between and beyond the points.
+
+#### 2. A student analogy
+
+Three students prepare for a maths exam using past papers:
+
+- **Student A** barely studies and only learns one formula. They do badly on the past papers and badly in the exam. *Underfitting.*
+- **Student B** learns the methods and practises understanding why they work. They do well on the past papers and well in the exam. *Good fit.*
+- **Student C** memorises the exact answers to every past paper. They score 100% on the past papers, then fail the exam, because the questions are different. *Overfitting.*
+
+A model that overfits is like Student C: it has memorised rather than learned.
+
+#### 3. How to spot it
+
+Compare the model's score on the **training data** with its score on the **validation data**:
+
+| Training score | Validation score | Diagnosis |
+|---|---|---|
+| Poor | Poor | **Underfitting:** model too simple, or features not useful |
+| Good | Good, and close to training | **Good fit** |
+| Excellent | Much worse | **Overfitting:** model memorising the training data |
+
+As you make a model more complex, for example by letting a decision tree grow deeper, training error keeps falling. But error on new data falls only up to a point, then rises again:
+
+![As a model gets more complex, training error keeps falling while test error falls and then rises again. The best model sits at the lowest test error, the sweet spot.](/lesson-images/machine-learning-essentials/complexity-curve.svg)
+
+The **sweet spot** is the complexity where error on new data is lowest. Everything to the left is underfitting; everything to the right is overfitting.
+
+#### 4. How to fix underfitting
+
+- Use a **more flexible model**, such as a deeper tree or a random forest instead of a straight line.
+- Add **better features** that carry more information (feature engineering, lesson 2.2).
+- **Train longer**, for models that learn step by step, such as neural networks.
+
+#### 5. How to prevent overfitting
+
+- **Get more data.** It's harder to memorise 100,000 examples than 100.
+- **Use a simpler model**, or limit its complexity: for example, cap a decision tree's depth or require each leaf to cover at least 20 examples.
+- **Remove useless features.** Every noisy feature is another chance to find a fake pattern.
+- **Regularisation:** add a penalty during training for being too complex, which nudges the model towards simpler patterns.
+- **Combine many models.** Random forests average many trees, which smooths out each tree's quirks (Module 5).
+- **Stop early.** For models that train step by step, stop when the validation score stops improving.
+
+#### 6. Cross-validation: a fairer test
+
+A single validation set has a weakness: by luck, it might be unusually easy or unusually hard, especially when you don't have much data. **Cross-validation** fixes this by testing several times on different parts of the data.
+
+In **5-fold cross-validation**, you split the training data into 5 equal parts, called **folds**. Then:
+
+![Five rounds of cross-validation. In each round a different fifth of the data is the test part and the other four fifths are used for training. The five scores are averaged.](/lesson-images/machine-learning-essentials/kfold.svg)
+
+1. Train on folds 2–5, test on fold 1.
+2. Train on folds 1 and 3–5, test on fold 2.
+3. …and so on, until every fold has been the test part once.
+4. **Average the five scores.**
+
+Every example gets used for testing exactly once, and the average score is much more reliable than a single test. If the five scores vary a lot, that's a warning sign too: the model's performance depends heavily on which data it sees.
+
+Cross-validation is used for **comparing models and choosing settings**. You still keep a separate **test set** aside for the final check.
+
+#### 7. Putting it together
+
+A typical workflow:
+
+1. Set aside a test set and don't touch it.
+2. Use cross-validation on the rest to compare a few models and settings.
+3. Watch the gap between training and validation scores to spot overfitting.
+4. Pick the best model, train it on all the non-test data, and measure it once on the test set.
+
+#### Practice task
+
+A data scientist trains three models to predict whether customers will buy a product. Here are their scores:
+
+| Model | Training accuracy | Validation accuracy |
+|---|---|---|
+| A: logistic regression | 71% | 70% |
+| B: decision tree, no depth limit | 100% | 66% |
+| C: random forest | 88% | 84% |
+
+1. Which model is overfitting? How can you tell?
+2. Which is most likely underfitting?
+3. Which would you choose, and why?
+4. Suggest two ways to improve model B.`,
+            lecture_notes: `#### Key points
+- The goal is good performance on new data, not on the training data.
+- Underfitting: too simple, poor on training and new data. Overfitting: memorises noise, excellent on training but poor on new data.
+- Diagnose by comparing training and validation scores. A big gap means overfitting.
+- As complexity rises, training error keeps falling, but test error falls then rises. Aim for the sweet spot.
+- Fix underfitting with more flexible models, better features or longer training.
+- Prevent overfitting with more data, simpler or limited models, fewer noisy features, regularisation, combining models and early stopping.
+- K-fold cross-validation tests on each fold in turn and averages the scores, giving a more reliable estimate. Keep a separate test set for the final check.
+
+#### Words to know
+- **Overfitting:** learning the noise in the training data, so performance on new data suffers.
+- **Underfitting:** a model too simple to capture the real pattern.
+- **Regularisation:** a training penalty that discourages over-complex models.
+- **Cross-validation:** repeatedly training and testing on different splits and averaging the results.
+- **Fold:** one of the equal parts used in cross-validation.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_03_03',
+            section_id: 'sec_mle_03',
+            title: '4.3 Module 4 quiz: checking a model',
+            type: 'quiz',
+            summary: 'Five questions on accuracy, precision, recall, overfitting and cross-validation. You need 4 out of 5 to pass.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_mle_12',
+                lesson_id: 'les_mle_03_03',
+                question: 'A disease test finds 90 of 100 sick people. What is its recall?',
+                options: [
+                  '10%',
+                  '50%',
+                  '90%',
+                  '100%',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_mle_13',
+                lesson_id: 'les_mle_03_03',
+                question: 'When the model says "yes", how often is it right? Which measure answers this?',
+                options: [
+                  'Precision',
+                  'Recall',
+                  'MAE',
+                  'Accuracy on the training set',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_mle_01',
+                lesson_id: 'les_mle_03_03',
+                question: 'What happens when a model overfits its training data?',
+                options: [
+                  'It does poorly on both its training data and new data',
+                  'It memorises training data, noise included, and fails on new data',
+                  'It trains faster, but it makes the same predictions as before it overfitted',
+                  'It stops making predictions until it is retrained',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_mle_14',
+                lesson_id: 'les_mle_03_03',
+                question: 'A model scores 99% on training data and 70% on validation data. What is the most likely problem?',
+                options: [
+                  'Underfitting',
+                  'The data is too clean',
+                  'The test set is too large',
+                  'Overfitting',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_mle_15',
+                lesson_id: 'les_mle_03_03',
+                question: 'What does 5-fold cross-validation do?',
+                options: [
+                  'Tests on each fifth of the data in turn and averages the scores',
+                  'Trains the model five times faster than a single split',
+                  'Removes the five most unusual examples before training',
+                  'Uses five different label columns, one at a time',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_mle_04',
+        course_id: 'crs_ml_essentials_05',
+        title: 'Module 5: Beyond the basics',
+        position: 5,
+        lessons: [
+          {
+            id: 'les_mle_04_01',
+            section_id: 'sec_mle_04',
+            title: '5.1 Unsupervised learning: finding groups with clustering',
+            type: 'article',
+            summary: 'Often data has no labels. Clustering finds natural groups in it, such as types of customers. This lesson shows step by step how k-means works, how to choose the number of groups, what to watch out for, and other uses of unsupervised learning such as spotting unusual transactions.',
+            implementation_tip: 'The model only finds the groups. Always look inside each group and check you can describe what its members have in common before acting on it.',
+            content: `### Unsupervised learning: finding groups with clustering
+
+So far, every model has learned from labelled examples. But often you have plenty of data and **no labels at all**: thousands of customers, but no column saying what "type" each one is. **Unsupervised learning** finds structure in data like this. Its most common form is **clustering**: grouping similar items together.
+
+#### 1. What clustering does
+
+Imagine a shop with 10,000 customers. For each one, it knows how often they visit and how much they spend per visit. Nobody has sorted them into groups. A clustering model looks at the data and finds natural groups of similar customers:
+
+![Shop customers plotted by visits per month and spend per visit form three groups: loyal big spenders, frequent bargain hunters and occasional visitors.](/lesson-images/machine-learning-essentials/customer-segments.svg)
+
+*The data in this chart is made up for illustration.*
+
+The model only finds *that* the groups exist. **People** then look at each group and give it a meaningful name, such as "loyal big spenders". The shop can now treat each group differently: perhaps a loyalty reward for big spenders and discount alerts for bargain hunters.
+
+#### 2. K-means: the most popular clustering method
+
+**K-means** groups data into **k** clusters, where you choose k. It works in a simple loop:
+
+![K-means in four steps: place three centres at random, join each point to its nearest centre, move each centre to the middle of its points, and repeat until nothing moves.](/lesson-images/machine-learning-essentials/kmeans-steps.svg)
+
+1. **Place k centres** at random positions. Here, k = 3.
+2. **Assign** each point to its nearest centre. This forms k groups.
+3. **Move** each centre to the middle (average position) of the points assigned to it.
+4. **Repeat** steps 2 and 3 until the centres stop moving.
+
+That's the whole method. Each round, the groups get tighter and more sensible. When nothing changes any more, you have your clusters.
+
+#### 3. Choosing k
+
+K-means needs you to choose the number of clusters. Some ways to decide:
+
+- **Business sense.** If the marketing team can only run four campaigns, k = 4 may be the practical choice.
+- **Try several values and compare.** As k increases, the points get closer to their centres, but beyond a certain k, adding more clusters barely helps. Plotting this often shows a bend in the line, called the **elbow**, which suggests a good k.
+- **Check the groups make sense.** Look at the members of each cluster. If you can't describe what a group has in common, the clustering may not be useful.
+
+#### 4. Things to watch out for
+
+- **Scale your features.** K-means uses distances, so a feature measured in naira would swamp one measured in visits (lesson 2.3).
+- **Different starting points can give different results.** Software usually runs k-means several times from different random starts and keeps the best result.
+- **K-means likes round, similar-sized groups.** Long, curved or very uneven groups may need other methods.
+- **Clusters aren't truth.** The algorithm will always find k groups, even in data with no real groups. Use judgement.
+
+#### 5. Other uses of unsupervised learning
+
+| Use | What it does | Example |
+|---|---|---|
+| **Customer segmentation** | Groups similar customers | Targeted marketing |
+| **Anomaly detection** | Flags items unlike all the others | Unusual bank transactions, faulty machine readings |
+| **Topic grouping** | Groups documents by subject | Sorting thousands of support messages into themes |
+| **Recommendations** | Finds items or people with similar patterns | "Customers like you also bought…" |
+| **Simplifying data** | Combines many columns into a few that capture most information | Making large datasets easier to chart and model |
+
+**Anomaly detection** deserves special mention. Fraud, cyber attacks and machine faults are rare and keep changing, so labelled examples are scarce. An unsupervised model can learn what "normal" looks like and flag anything unusual for a person to check.
+
+#### 6. Supervised or unsupervised?
+
+| | Supervised | Unsupervised |
+|---|---|---|
+| Needs labels? | Yes | No |
+| Goal | Predict a known answer | Discover structure |
+| Checking results | Compare predictions to true labels | Harder: needs human judgement |
+| Example | Will this customer leave? | What kinds of customers do we have? |
+
+They're often used together. A company might cluster its customers first, then build a separate supervised model for each group.
+
+#### Practice task
+
+Do k-means by hand. Draw these 9 points on squared paper (x, y):
+
+(1, 2), (2, 1), (2, 3), (7, 8), (8, 7), (8, 9), (8, 2), (9, 1), (9, 3)
+
+1. Place 3 starting centres at (1, 1), (5, 5) and (9, 9).
+2. Assign each point to its nearest centre, and colour the points by group.
+3. Move each centre to the average position of its points. (For example, the average of (1, 2), (2, 1) and (2, 3) is (1.7, 2).)
+4. Repeat until the groups stop changing.
+5. Describe the three groups you found.`,
+            lecture_notes: `#### Key points
+- Unsupervised learning finds structure in data without labels. Clustering groups similar items.
+- The model finds the groups; people interpret and name them.
+- K-means: place k centres, assign each point to its nearest centre, move centres to the middle of their points, repeat until stable.
+- Choose k using business sense, the elbow in the chart, and whether the groups make sense.
+- Scale features, run from several starting points, and remember k-means prefers round, similar-sized groups.
+- Clusters aren't truth: the method always finds k groups.
+- Other uses: anomaly detection, topic grouping, recommendations and simplifying data.
+
+#### Words to know
+- **Clustering:** grouping similar examples without labels.
+- **K-means:** a clustering method that alternates between assigning points to centres and moving centres.
+- **Centre (centroid):** the middle point of a cluster.
+- **Elbow method:** choosing k where adding more clusters stops helping much.
+- **Anomaly detection:** flagging examples that are unlike the rest.`,
+            duration_seconds: 1200,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_04_02',
+            section_id: 'sec_mle_04',
+            title: '5.2 Neural networks and ensembles',
+            type: 'article',
+            summary: 'Neural networks are built from simple units, connected in layers, that learn by adjusting their weights; they power deep learning and modern AI. Ensembles combine many models: random forests let many decision trees vote, and boosting adds trees that fix earlier mistakes. This lesson explains both and when to use each.',
+            implementation_tip: 'For data in spreadsheets, try a random forest or boosted trees before a neural network. Save neural networks for images, sound, text and very large datasets.',
+            content: `### Neural networks and ensembles: more powerful models
+
+The models so far, such as lines, trees and nearest neighbours, are simple and easy to explain. This lesson covers two families that are more powerful: **neural networks**, which drive deep learning and modern AI, and **ensembles**, which combine many simple models and are often the most accurate choice for data in tables.
+
+#### Part A: Neural networks
+
+#### 1. The artificial neuron
+
+A neural network is built from simple units called **artificial neurons**, loosely inspired by brain cells. One neuron does a very small job:
+
+![An artificial neuron: inputs such as size, bedrooms and location are each multiplied by a weight, added up, passed through an activation step and turned into an output.](/lesson-images/machine-learning-essentials/neuron.svg)
+
+1. It takes some **inputs**, such as a house's size, bedrooms and location score.
+2. It multiplies each input by a **weight**, a number saying how important that input is.
+3. It **adds up** the results.
+4. It passes the total through an **activation** step, which decides how strongly to pass the signal on. For example, it might pass on only positive totals and output zero for negative ones.
+5. It produces an **output**.
+
+On its own, one neuron is not much more powerful than the linear regression you met in Module 3.
+
+#### 2. Layers make the magic
+
+The power comes from connecting many neurons in **layers**:
+
+![A small neural network with an input layer of three neurons, two hidden layers of four neurons and one output neuron. Every neuron in one layer connects to every neuron in the next.](/lesson-images/machine-learning-essentials/network.svg)
+
+- The **input layer** receives the features.
+- **Hidden layers** in the middle combine the inputs in more and more complex ways.
+- The **output layer** gives the prediction.
+
+Each connection has its own weight. Even this small network has 32 connections; real networks have millions or billions.
+
+Why do layers help? Each layer builds on the one before. In a network that recognises faces in photos, early layers tend to detect simple things like edges, middle layers combine edges into shapes like eyes, and later layers combine shapes into whole faces. Nobody programs these steps; they emerge during training.
+
+A network with many hidden layers is called **deep**, which is where the name **deep learning** comes from.
+
+#### 3. How a network learns
+
+Training follows the same idea as regression in lesson 3.1:
+
+1. Feed in a training example and get the network's prediction.
+2. Measure the error against the true label.
+3. Work out how much each weight contributed to the error, and nudge every weight a little in the direction that reduces it. This process is called **backpropagation**.
+4. Repeat for many examples, many times over.
+
+After enough rounds, the weights settle into values that make good predictions.
+
+#### 4. When to use neural networks
+
+| Neural networks are great for… | Simpler models are often better for… |
+|---|---|
+| Images, video and medical scans | Data in tables (spreadsheets) |
+| Speech and sound | Small datasets (hundreds or a few thousand rows) |
+| Text and language (LLMs are neural networks) | When decisions must be explained |
+| Very large datasets | When computing power or budget is limited |
+
+Neural networks need lots of data and computing power, and they're hard to explain: you can't easily say *why* a network made a particular decision.
+
+#### Part B: Ensembles
+
+#### 5. The wisdom of crowds
+
+An **ensemble** combines the predictions of many models. The idea is like asking several experts instead of one: each makes different mistakes, and the mistakes tend to cancel out.
+
+#### 6. Random forests
+
+A **random forest** is an ensemble of many decision trees.
+
+![Three decision trees each vote on whether an email is spam. Two say spam and one says not spam, so the random forest's final answer is spam, two votes to one.](/lesson-images/machine-learning-essentials/random-forest.svg)
+
+1. Train many trees, often hundreds. Each tree sees a **random sample** of the training rows and considers a **random selection** of features at each question. This makes the trees different from each other.
+2. To predict, let every tree make its prediction.
+3. For classification, take the **majority vote**. For regression, take the **average**.
+
+A single deep tree overfits easily (lesson 4.2), but because each tree in a forest overfits in a *different* way, averaging them cancels much of it out. Random forests are accurate, hard to break and need little tuning, which makes them a favourite first serious model for table data.
+
+#### 7. Boosting
+
+**Gradient boosting** is another kind of ensemble. Instead of training trees independently, it trains them **one after another**, and each new tree focuses on correcting the mistakes of the trees before it. Popular tools include XGBoost and LightGBM.
+
+Boosted trees are often the most accurate models for data in tables, and they're a common choice in industry and data science competitions. They need a bit more care in tuning, because they can overfit if too many trees are added.
+
+#### 8. Choosing between them
+
+| Model | Accuracy on table data | Explainability | Data needed |
+|---|---|---|---|
+| Linear / logistic regression | Good baseline | Very easy | Little |
+| Single decision tree | Moderate | Very easy | Little |
+| Random forest | High | Moderate | Moderate |
+| Gradient boosting | Often highest | Moderate | Moderate |
+| Neural network | High, with lots of data | Hard | A lot |
+
+#### Practice task
+
+Be an ensemble. Ask five friends or family members, separately, to estimate something that's hard to guess, such as the number of sweets in a jar, the weight of a bag or the length of a room. Write down each guess, then work out the average.
+
+1. Was the average closer to the true value than most individual guesses?
+2. Why might averaging help?
+3. When might it *not* help? (Hint: what if everyone made the same mistake?)
+
+Connect your answer to why random forests use *different* random samples for each tree.`,
+            lecture_notes: `#### Key points
+- An artificial neuron multiplies inputs by weights, adds them up, applies an activation and produces an output.
+- Neural networks stack neurons in layers: input, hidden and output. Many hidden layers make a deep network (deep learning).
+- Layers build up from simple patterns to complex ones, learned automatically.
+- Training: predict, measure the error, adjust every weight slightly (backpropagation), repeat.
+- Neural networks excel at images, sound, text and huge datasets, but need lots of data and computing power and are hard to explain.
+- Ensembles combine many models so their mistakes cancel out.
+- Random forests: many varied trees vote (classification) or average (regression). Accurate and robust.
+- Gradient boosting: trees trained one after another, each correcting earlier mistakes. Often the most accurate on table data.
+
+#### Words to know
+- **Neuron:** a unit that weights, sums and transforms its inputs.
+- **Weight:** a number on a connection showing how important an input is.
+- **Hidden layer:** a layer between input and output.
+- **Backpropagation:** the method for adjusting all weights to reduce error.
+- **Ensemble:** a combination of several models.
+- **Random forest:** an ensemble of decision trees trained on random samples.
+- **Gradient boosting:** an ensemble where each new tree corrects the previous ones.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_04_03',
+            section_id: 'sec_mle_04',
+            title: '5.3 Module 5 quiz: beyond the basics',
+            type: 'quiz',
+            summary: 'Five questions on clustering, k-means, neural networks and ensembles. You need 4 out of 5 to pass.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_mle_16',
+                lesson_id: 'les_mle_04_03',
+                question: 'What does k-means do after assigning each point to its nearest centre?',
+                options: [
+                  'It deletes the points that are far away from every one of the centres',
+                  'It gives each point a label taken from its centre',
+                  'It moves each centre to the middle of its points, then repeats',
+                  'It stops, because the clusters are now final',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_mle_17',
+                lesson_id: 'les_mle_04_03',
+                question: 'Why should features be scaled before k-means?',
+                options: [
+                  'It uses distances, so large-number features would dominate',
+                  'It can only work with numbers between 0 and 1',
+                  'Scaling adds the labels that k-means needs',
+                  'Scaling decides how many clusters there should be',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_mle_18',
+                lesson_id: 'les_mle_04_03',
+                question: 'In an artificial neuron, what does a weight do?',
+                options: [
+                  'Stores the final answer',
+                  'Sets how important each input is',
+                  'Counts the number of layers',
+                  'Measures the size of the dataset used for training',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_mle_19',
+                lesson_id: 'les_mle_04_03',
+                question: 'How does a random forest make a classification?',
+                options: [
+                  'It uses only its single most accurate tree',
+                  'It picks one tree’s answer at random',
+                  'It uses the answer of its deepest tree',
+                  'Many trees vote and the majority wins',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_mle_20',
+                lesson_id: 'les_mle_04_03',
+                question: 'For which task is a neural network usually the best choice?',
+                options: [
+                  'Recognising objects in photos',
+                  'A table of 200 rows',
+                  'A decision that must be fully explained',
+                  'A task with a simple fixed rule',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_mle_05',
+        course_id: 'crs_ml_essentials_05',
+        title: 'Module 6: Machine learning in the real world',
+        position: 6,
+        lessons: [
+          {
+            id: 'les_mle_05_01',
+            section_id: 'sec_mle_05',
+            title: '6.1 Using machine learning responsibly',
+            type: 'article',
+            summary: 'Models learn from data, so unfairness in the data becomes unfairness in the predictions. This lesson covers the four main sources of bias with real cases, how to reduce them, privacy laws such as Nigeria’s Data Protection Act, explaining decisions, keeping people in charge, and when not to use machine learning at all.',
+            implementation_tip: 'Always check a model’s results for each important group separately. A good overall score can hide very poor results for one group.',
+            content: `### Using machine learning responsibly
+
+Machine learning models now help decide who gets a loan, which job applicants are interviewed and which patients are seen first. When a model is unfair or wrong, real people pay the price, often many people at once. This lesson covers the main risks and how to reduce them, and when not to use machine learning at all.
+
+#### 1. How bias gets into a model
+
+A model learns patterns from data. If the data reflects unfairness, the model learns the unfairness too, and then repeats it automatically, at scale.
+
+![Four ways bias gets into a model: unfair past decisions, missing groups, labels that carry opinions, and proxy features, all feeding into the model and leading to unfair results.](/lesson-images/machine-learning-essentials/bias-sources.svg)
+
+| Source of bias | What happens | Example |
+|---|---|---|
+| **Unfair past decisions** | The labels record old unfairness | If a bank lent less to women in the past, a model trained on those decisions learns to do the same |
+| **Missing groups** | Some people are rare or absent in the data | A skin-condition app trained mostly on light skin works poorly on dark skin |
+| **Labels that carry opinions** | People's judgements become "truth" | If managers rated some staff unfairly, a model predicting "good employee" copies those ratings |
+| **Proxies** | A harmless-looking feature stands in for a sensitive one | Postcode can stand in for ethnicity or income; removing "ethnicity" alone doesn't fix this |
+
+Two real cases show how this happens:
+
+- **Hiring:** in 2018, Reuters reported that Amazon had scrapped an experimental tool for ranking job applicants. It had learned from ten years of mostly male applicants and marked down CVs that included the word "women's", as in "women's chess club captain".
+- **Face analysis:** the 2018 *Gender Shades* study by researchers Joy Buolamwini and Timnit Gebru found that commercial gender-classification systems made far more errors on darker-skinned women than on lighter-skinned men, because of unbalanced training data.
+
+Nobody designed these systems to be unfair. The unfairness came from the data.
+
+#### 2. Reducing bias
+
+- **Check who's in the data.** Are all the groups your model will serve well represented?
+- **Measure performance for each group separately** (lesson 4.1). A good overall score can hide a poor score for one group.
+- **Question the labels.** Do they record facts, or past human judgements that might be unfair?
+- **Look for proxies.** Ask whether any feature could stand in for a protected characteristic.
+- **Involve people affected.** Users and communities often spot problems that builders miss.
+- **Keep checking after launch**, because bias can appear as the data changes.
+
+#### 3. Privacy and consent
+
+Machine learning often uses personal data: names, locations, health records, purchases. Many countries regulate this, including Nigeria through its **Data Protection Act 2023**, and the European Union through the **GDPR**. Common principles:
+
+- **Have a lawful reason** to use the data, often the person's consent.
+- **Use only what you need** for the task.
+- **Protect it**: limit who can access it and store it securely.
+- **Remove names and identifiers** where you can.
+- **Be open** with people about how their data is used.
+
+A model can also reveal private information indirectly. For example, a shopping-habits model might infer that someone is pregnant before they've told anyone.
+
+#### 4. Explaining decisions
+
+If a model refuses someone a loan, they deserve to know why, and in many places they have a legal right to an explanation. Simple models such as decision trees and linear regression are easy to explain. Complex models need extra tools that estimate which features most affected a decision.
+
+When stakes are high, consider whether a slightly less accurate but explainable model is the better choice.
+
+#### 5. Keeping people in charge
+
+For important decisions, the model should **support** a person, not replace them:
+
+- Use the model to **prioritise** cases for human review, not to make the final decision alone.
+- Give staff the **power and time to overrule** the model.
+- Provide a way for affected people to **question or appeal** a decision.
+
+#### 6. When not to use machine learning
+
+Machine learning isn't always the right tool. This flowchart covers the key questions:
+
+![Flowchart: if simple, clear rules solve the problem, use the rules. If you lack enough good data, collect better data first. If mistakes could seriously harm people, use ML only with strong testing and human review. Otherwise machine learning is likely a good fit.](/lesson-images/machine-learning-essentials/should-you-use-ml.svg)
+
+Other warning signs:
+
+- **The situation changes completely and often**, so past data won't predict the future.
+- **There's no way to check** whether the predictions are right.
+- **People affected would object** if they knew a model was being used, and you can't justify it to them.
+
+#### 7. A responsible-ML checklist
+
+Before using a model, be able to answer:
+
+1. What decision does it support, and who is affected?
+2. Is the data lawful, representative and as fair as possible?
+3. How does it perform for each important group?
+4. Can its decisions be explained to the people affected?
+5. Who reviews its decisions, and can they overrule it?
+6. How can people appeal?
+7. How will it be monitored after launch?
+
+#### Practice task
+
+A university wants to use machine learning to decide which applicants get scholarships, using past scholarship decisions as training data. Write half a page covering:
+
+1. Two ways bias could get into this model.
+2. One feature that might act as a proxy for a sensitive characteristic.
+3. Three safeguards you would require before it's used.
+4. Whether you think machine learning should make the final decision, and why.`,
+            lecture_notes: `#### Key points
+- Models learn from data, so unfairness in data becomes unfairness in predictions, repeated at scale.
+- Bias sources: unfair past decisions, missing groups, labels that carry opinions, and proxy features.
+- Real cases: Amazon's scrapped hiring tool (reported 2018) and the Gender Shades study (2018).
+- Reduce bias by checking representation, measuring each group separately, questioning labels, looking for proxies, involving affected people and monitoring.
+- Privacy: lawful reason, minimum data, protection, removing identifiers, openness. Laws include Nigeria's Data Protection Act 2023 and the EU's GDPR.
+- High-stakes decisions need explanations and human oversight, with a way to appeal.
+- Don't use ML when simple rules work, data is poor, the situation changes completely, results can't be checked, or harm can't be justified.
+
+#### Words to know
+- **Bias (in ML):** systematic unfairness in a model's predictions.
+- **Proxy:** a feature that indirectly stands in for another, often sensitive, characteristic.
+- **Human oversight:** people reviewing and able to overrule a model's decisions.
+- **Explainability:** being able to say why a model made a decision.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_05_02',
+            section_id: 'sec_mle_05',
+            title: '6.2 From model to real use, with a worked project',
+            type: 'article',
+            summary: 'A model only helps once it is in use. This lesson covers ways to deploy a model, why models get worse as the world changes (drift), and how to monitor and retrain them. It ends with a complete worked project, predicting which customers will leave, that ties every module together.',
+            implementation_tip: 'Decide what you will monitor and the alert level before launch day, not after something goes wrong.',
+            content: `### From model to real use: deploying, monitoring and a worked project
+
+A model sitting on a data scientist's laptop helps nobody. This final lesson covers what happens when a model goes into real use, why models get worse over time, and how to keep them working. It finishes with a complete worked project that ties the whole course together.
+
+#### 1. Deploying a model
+
+**Deploying** means making the model's predictions available where they're needed. Common patterns:
+
+| Pattern | How it works | Example |
+|---|---|---|
+| **Batch** | The model scores a whole list at set times | Every night, score all customers for their risk of leaving |
+| **Real-time** | The model answers each request instantly | Check each card payment for fraud as it happens |
+| **On the device** | The model runs on a phone or machine, not a server | A camera app detecting faces offline |
+
+Before deployment, agree:
+
+- **Who uses the predictions, and how.** A risk score is useless if staff don't know what to do with it.
+- **What happens when the model is unsure or fails.** There should always be a sensible fallback.
+- **How decisions are recorded**, so problems can be investigated later.
+
+#### 2. Why models get worse: data drift
+
+A model learns patterns from the past. When the world changes, those patterns stop matching reality, and performance falls. This is called **drift**.
+
+![Monthly accuracy stays above 90%, drops below the 85% alert level after customer habits change in month 7, and recovers after the model is retrained in month 11.](/lesson-images/machine-learning-essentials/drift.svg)
+
+*The data in this chart is made up for illustration.*
+
+Two kinds of drift:
+
+- **Data drift:** the inputs change. A delivery app's model was trained before a new road opened, so its distances and times no longer match.
+- **Concept drift:** the relationship between inputs and answer changes. During the COVID-19 pandemic, shopping habits changed suddenly, and many demand-forecasting models stopped working, because the old patterns no longer applied.
+
+Drift is normal. The question isn't *whether* a model will drift, but *when*, and whether you'll notice.
+
+#### 3. Monitoring and retraining
+
+Looking after a model is a cycle that never really ends:
+
+![A cycle: train the model, deploy it, make predictions on new data, monitor the results, retrain with fresh data, and deploy again.](/lesson-images/machine-learning-essentials/deploy-monitor.svg)
+
+What to monitor:
+
+- **Performance:** once the true answers arrive (did the customer actually leave?), compare them with the predictions. Track accuracy, precision, recall or error over time.
+- **Inputs:** are the features changing compared with the training data? This can warn you before performance drops, which matters when true answers take months to arrive.
+- **Fairness:** does performance stay acceptable for every important group?
+- **Usage:** are people using and trusting the predictions?
+
+Set an **alert level**, such as "investigate if accuracy falls below 85%", and plan to **retrain** on recent data regularly, or whenever the alert fires. Always test a retrained model before it replaces the old one.
+
+#### 4. A worked project: predicting which customers will leave
+
+Let's bring the whole course together. A mobile network wants to reduce the number of customers who leave, called **churn**.
+
+![Eight steps of the worked project: problem, data, label, prepare, model, check, use and monitor.](/lesson-images/machine-learning-essentials/churn-project.svg)
+
+**1. Problem.** Each week, predict which customers are likely to leave in the next 3 months, so the customer care team can call them with help or an offer. Success: the team's call list should include most of the customers who would have left. (Module 2, lesson 2.1)
+
+**2. Data.** Two years of customer records: months as a customer, monthly spend, data used, dropped calls, complaints, payment delays and plan type. The company checks it may lawfully use this data for this purpose. (Lesson 2.2)
+
+**3. Label.** For each customer at a past date: did they leave within the next 3 months? Yes or no. This makes it **supervised classification**. Only about 1 in 10 customers left, so the data is **imbalanced**. (Lessons 1.3 and 4.1)
+
+**4. Prepare.** Remove duplicate accounts, fill missing spend values with the median, one-hot encode plan type, and scale numbers. Because this is a prediction about the future, split **by time**: train on older months, validate and test on the most recent ones. Check carefully for **leakage**: a column like "account closed date" must be removed, because it gives away the answer. (Lessons 2.2 and 2.3)
+
+**5. Model.** Start with logistic regression as a **baseline**. Then try a decision tree and a random forest, comparing them with cross-validation. The random forest does best without overfitting. (Modules 3, 4 and 5)
+
+**6. Check.** Accuracy is misleading here: always predicting "stays" would be 90% accurate. Focus on **recall**, catching customers who would leave, while keeping **precision** high enough that the team's calls aren't mostly wasted. Check the results for each region and age group. Measure once on the hidden test set. (Lessons 4.1 and 4.2)
+
+**7. Use.** Every Monday, the care team receives the 500 customers with the highest risk scores, along with the main reasons, such as "many dropped calls". Staff decide what to offer; the model only prioritises. (Lesson 6.1)
+
+**8. Monitor.** Each month, check how many flagged customers actually left, and how many who left were never flagged. When performance drops below the alert level, for example after a competitor launches a cheaper plan, retrain on recent data. (This lesson)
+
+#### 5. Where to go next
+
+You now understand the core ideas of machine learning. Paths from here:
+
+- **No code:** practise with Teachable Machine, or the built-in analysis and forecasting tools in spreadsheet apps.
+- **Learning to code:** Python is the most popular language for machine learning. The **scikit-learn** library includes every model in this course, from linear regression and decision trees to k-means and random forests.
+- **Going deeper:** the *Intro to Large Language Models* course explains the neural networks behind modern AI chat tools.
+
+#### Practice task
+
+Plan your own machine learning project, using the worked example as a template. Choose a real problem from your work, school or community. Write one short paragraph for each of the eight steps: problem, data, label, prepare, model, check, use and monitor. Include at least one risk of bias or leakage, and how you would deal with it.`,
+            lecture_notes: `#### Key points
+- Deployment patterns: batch (scheduled lists), real-time (instant answers) and on-device.
+- Before deploying, agree who uses the predictions and how, the fallback when it fails, and how decisions are recorded.
+- Drift: models get worse as the world changes. Data drift means the inputs change; concept drift means the relationship changes.
+- Monitor performance, inputs, fairness and usage. Set alert levels and retrain regularly, testing each new model first.
+- The worked churn project brought the course together: problem, data, label, prepare (time split, no leakage), model (baseline then forest), check (recall and precision, by group), use (human-led), monitor (retrain on drift).
+- Next steps: no-code tools, Python with scikit-learn, or the LLM course.
+
+#### Words to know
+- **Deploy:** make a model's predictions available for real use.
+- **Batch / real-time prediction:** scoring lists on a schedule / answering each request instantly.
+- **Drift:** a fall in model performance as the world changes.
+- **Data drift / concept drift:** changes in the inputs / changes in the input-answer relationship.
+- **Churn:** customers leaving a service.
+- **Retraining:** training the model again on more recent data.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_mle_05_03',
+            section_id: 'sec_mle_05',
+            title: '6.3 Module 6 quiz: machine learning in the real world',
+            type: 'quiz',
+            summary: 'Five questions on bias, privacy, human oversight, drift and monitoring. You need 4 out of 5 to pass. When you finish, take the final test.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_mle_21',
+                lesson_id: 'les_mle_05_03',
+                question: 'A hiring model is trained on ten years of past hiring decisions that favoured men. What is the likely result?',
+                options: [
+                  'It will be perfectly fair',
+                  'It will hire nobody',
+                  'It may learn to favour men too',
+                  'It will only hire women, to balance out the past',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_mle_22',
+                lesson_id: 'les_mle_05_03',
+                question: 'Why doesn’t removing the "ethnicity" column always remove ethnic bias?',
+                options: [
+                  'Other features, such as postcode, can act as proxies',
+                  'Removed columns are kept in the model’s memory',
+                  'The model adds the missing column back by itself',
+                  'Bias comes only from the model’s settings, not data',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_mle_23',
+                lesson_id: 'les_mle_05_03',
+                question: 'For an important decision such as a loan, what is good practice?',
+                options: [
+                  'Let the model decide alone, since it is consistent',
+                  'Hide the model so people can’t try to game it',
+                  'Use the most complex model for the best accuracy',
+                  'The model supports a person, who can overrule it',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_mle_24',
+                lesson_id: 'les_mle_05_03',
+                question: 'A demand-forecasting model stopped working when shopping habits suddenly changed. This is:',
+                options: [
+                  'Data leakage',
+                  'Drift',
+                  'Underfitting',
+                  'One-hot encoding',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_mle_25',
+                lesson_id: 'les_mle_05_03',
+                question: 'What should happen when a monitored model’s accuracy falls below its alert level?',
+                options: [
+                  'Ignore it, because small drops are normal',
+                  'Raise the alert level so it stops firing',
+                  'Investigate, retrain on recent data and test before swapping',
+                  'Switch the model off for good and go back to guessing by hand',
+                ],
+                position: 5,
               },
             ],
           },
