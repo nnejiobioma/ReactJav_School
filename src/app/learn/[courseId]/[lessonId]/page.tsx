@@ -8,15 +8,14 @@ import {
   ArrowLeft, 
   ArrowRight, 
   CheckCircle2, 
+  ChevronRight,
   Circle, 
+  Clock,
   BookOpen, 
   MessageSquare, 
   Download, 
-  Share2, 
   Lock,
   CreditCard,
-  Printer, 
-  Mail, 
   GraduationCap, 
   Award, 
   FileText, 
@@ -394,83 +393,67 @@ export default function CoursePlayerPage() {
   return (
     <AccessGuard level="authenticated" pageTitle="Interactive Learning Classroom">
       <div className="container" style={{ paddingTop: '1.5rem', paddingBottom: '4rem' }}>
-      {/* Top Breadcrumb Navigation */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginBottom: '1.5rem',
-        flexWrap: 'wrap',
-        gap: '1rem',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <Link href={`/courses/${course.slug}`} className="btn btn-secondary btn-sm">
-            <ArrowLeft size={16} />
-            <span>Course Outline</span>
-          </Link>
-          <span style={{ color: 'var(--text-muted)' }}>/</span>
-          <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-            {course.title}
-          </span>
-          {parentLesson && (
-            <>
-              <span style={{ color: 'var(--text-muted)' }}>/</span>
-              <Link
-                href={`/learn/${course.id}/${parentLesson.id}`}
-                style={{ fontSize: '0.875rem', color: 'var(--primary)', textDecoration: 'none' }}
-                title="Go to parent lesson"
-              >
-                {parentLesson.title}
-              </Link>
-            </>
-          )}
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {prevLesson && (
-            <Link
-              href={`/learn/${course.id}/${prevLesson.id}`}
-              className="btn btn-secondary btn-sm"
-              title={prevLesson.title}
-            >
-              <ArrowLeft size={14} />
-              <span>Previous</span>
-            </Link>
-          )}
-
-          <button
-            onClick={() => handleToggleComplete(currentLesson.id)}
-            className={`btn btn-sm ${isCompleted ? 'btn-success' : 'btn-secondary'}`}
-          >
-            {isCompleted ? <CheckCircle2 size={16} /> : <Circle size={16} />}
-            <span>{isCompleted ? 'Completed' : 'Mark Complete'}</span>
-          </button>
-
-          {nextLesson && (
-            <button onClick={handleNextLesson} className="btn btn-primary btn-sm">
-              <span>Next Lesson</span>
-              <ArrowRight size={14} />
-            </button>
-          )}
-
-          <button
-            onClick={() => {
-              setAutoPrintRecord(false);
-              setIsRecordModalOpen(true);
-            }}
-            className="btn btn-secondary btn-sm"
-            title="View & manage student academic record and transcript"
-          >
-            <GraduationCap size={15} color="var(--primary)" />
-            <span>Academic Record</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main Layout: Stage on Left, Curriculum Sidebar on Right */}
+      {/* Main Layout: Lesson on Left, Curriculum Sidebar on Right */}
       <div className="lesson-player-layout">
-        {/* Left Column: Media Stage & Content */}
+        {/* Left Column: Title, Lesson Content, Navigation, Tabs */}
         <div>
+          {/* Breadcrumb + Lesson Title */}
+          <header style={{ marginBottom: '1.5rem' }}>
+            <nav
+              aria-label="Breadcrumb"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                flexWrap: 'wrap',
+                fontSize: '0.8125rem',
+                color: 'var(--text-muted)',
+                marginBottom: '0.75rem',
+              }}
+            >
+              <Link href={`/courses/${course.slug}`} style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>
+                {course.title}
+              </Link>
+              {parentLesson && (
+                <>
+                  <ChevronRight size={14} aria-hidden="true" />
+                  <Link
+                    href={`/learn/${course.id}/${parentLesson.id}`}
+                    style={{ color: 'var(--primary)', textDecoration: 'none' }}
+                  >
+                    {parentLesson.title}
+                  </Link>
+                </>
+              )}
+              <ChevronRight size={14} aria-hidden="true" />
+              <span>
+                Lesson {currentIdx + 1} of {allLessons.length}
+              </span>
+            </nav>
+
+            <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.25, margin: 0 }}>
+              {currentLesson.title}
+            </h1>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.75rem', flexWrap: 'wrap', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+              <span className="badge badge-primary">
+                {currentLesson.type === 'video' ? 'Video' : currentLesson.type === 'quiz' ? 'Quiz' : 'Reading'}
+              </span>
+              {currentLesson.duration_seconds > 0 && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <Clock size={14} aria-hidden="true" />
+                  {Math.max(1, Math.round(currentLesson.duration_seconds / 60))} min
+                </span>
+              )}
+              {isCompleted && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: 'var(--success)', fontWeight: 600 }}>
+                  <CheckCircle2 size={14} aria-hidden="true" />
+                  Completed
+                </span>
+              )}
+            </div>
+          </header>
+
           {/* Lesson Stage */}
           <div style={{ marginBottom: '2rem' }}>
             {/* Auto-Resume / Save State Notification Banner */}
@@ -554,22 +537,8 @@ export default function CoursePlayerPage() {
 
             {currentLesson.type === 'article' && (
               <div className="glass-card" style={{ padding: '2.5rem' }}>
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '0.75rem',
-                  marginBottom: '1.25rem',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span className="badge badge-cyan">Article Reading</span>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                      Approx {Math.round(currentLesson.duration_seconds / 60)} min read
-                    </span>
-                  </div>
-
-                  {canEdit && (
+                {canEdit && (
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1.25rem' }}>
                     <button
                       onClick={() => setEditingSection('notes')}
                       className="btn btn-secondary btn-sm"
@@ -586,8 +555,8 @@ export default function CoursePlayerPage() {
                       <Edit3 size={14} />
                       <span>Edit Content & Add Pictures</span>
                     </button>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <RichContentRenderer content={currentLesson.content} />
 
@@ -600,40 +569,54 @@ export default function CoursePlayerPage() {
                   />
                 )}
 
-                <div style={{ marginTop: '2.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'flex-end' }}>
-                  <button
-                    onClick={() => {
-                      handleToggleComplete(currentLesson.id);
-                      if (nextLesson) handleNextLesson();
-                    }}
-                    className="btn btn-primary"
-                  >
-                    <span>Mark Read & Next</span>
-                    <ArrowRight size={16} />
-                  </button>
-                </div>
               </div>
             )}
           </div>
 
-          {/* Lesson Title & Info */}
-          <div style={{ marginBottom: '2rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-              {parentLesson ? (
-                <span className="badge badge-indigo" style={{ background: 'color-mix(in srgb, var(--primary) 15%, transparent)', color: 'var(--primary)', border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)' }}>
-                  Sub-lesson of {parentLesson.title}
-                </span>
-              ) : (
-                <span className="badge badge-primary">Main Lesson</span>
+          {/* Lesson Navigation: Previous / Mark complete / Next */}
+          <nav
+            aria-label="Lesson navigation"
+            className="lesson-nav-bar"
+          >
+            <div className="lesson-nav-side">
+              {prevLesson && (
+                <Link
+                  href={`/learn/${course.id}/${prevLesson.id}`}
+                  className="btn btn-secondary"
+                  title={prevLesson.title}
+                >
+                  <ArrowLeft size={16} />
+                  <span>Previous</span>
+                </Link>
               )}
             </div>
-            <h1 style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
-              {currentLesson.title}
-            </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-              Part of {course.title}
-            </p>
-          </div>
+
+            <button
+              onClick={() => handleToggleComplete(currentLesson.id)}
+              className={`btn ${isCompleted ? 'btn-success' : 'btn-secondary'}`}
+              aria-pressed={isCompleted}
+            >
+              {isCompleted ? <CheckCircle2 size={16} /> : <Circle size={16} />}
+              <span>{isCompleted ? 'Completed' : 'Mark complete'}</span>
+            </button>
+
+            <div className="lesson-nav-side" style={{ justifyContent: 'flex-end' }}>
+              {nextLesson && (
+                <button
+                  onClick={() => {
+                    // Readings have no player to finish, so moving on marks them complete
+                    if (currentLesson.type === 'article' && !isCompleted) handleToggleComplete(currentLesson.id);
+                    handleNextLesson();
+                  }}
+                  className="btn btn-primary"
+                  title={nextLesson.title}
+                >
+                  <span>Next lesson</span>
+                  <ArrowRight size={16} />
+                </button>
+              )}
+            </div>
+          </nav>
 
           {/* Tab Navigation: 4 Explicit Sections */}
           <div className="responsive-tabs-bar">
@@ -655,7 +638,7 @@ export default function CoursePlayerPage() {
               }}
             >
               <FileText size={16} color={activeTab === 'summary' ? 'var(--primary)' : undefined} />
-              <span>Summary & Key Takeaways</span>
+              <span>Summary</span>
             </button>
 
             <button
@@ -676,7 +659,7 @@ export default function CoursePlayerPage() {
               }}
             >
               <BookOpen size={16} color={activeTab === 'notes' ? 'var(--primary)' : undefined} />
-              <span>Lecture Notes & Key Concepts</span>
+              <span>Notes</span>
             </button>
 
             <button
@@ -697,7 +680,7 @@ export default function CoursePlayerPage() {
               }}
             >
               <MessageSquare size={16} color={activeTab === 'qa' ? 'var(--primary)' : undefined} />
-              <span>Discussion / Q&A ({qaItems.length})</span>
+              <span>Q&A ({qaItems.length})</span>
             </button>
 
             <button
@@ -718,7 +701,7 @@ export default function CoursePlayerPage() {
               }}
             >
               <Download size={16} color={activeTab === 'resources' ? 'var(--primary)' : undefined} />
-              <span>Downloadable Resources ({resources.length})</span>
+              <span>Resources ({resources.length})</span>
             </button>
           </div>
 
@@ -1065,176 +1048,50 @@ export default function CoursePlayerPage() {
             </div>
           )}
 
-          {/* END OF COURSE & STUDENT ACADEMIC RECORD MANAGEMENT SECTION */}
-          <div 
-            className="glass-card" 
-            style={{ 
-              marginTop: '2.5rem', 
-              padding: '2rem', 
-              border: '1px solid var(--border-accent)',
-              background: 'linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%)',
-              borderRadius: '1rem',
-              position: 'relative',
-              overflow: 'hidden',
-            }}
-          >
-            {/* Top decorative tag */}
-            <div style={{
-              position: 'absolute',
-              top: 0,
-              right: 0,
-              background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 25%, transparent) 0%, color-mix(in srgb, var(--primary) 10%, transparent) 100%)',
-              padding: '0.4rem 1.25rem',
-              borderBottomLeftRadius: '0.75rem',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              color: 'var(--primary)',
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-            }}>
-              Academic Transcript Center
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.25rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-              <div style={{
-                width: '52px',
-                height: '52px',
-                borderRadius: '14px',
-                background: 'var(--grad-primary)',
+          {/* End of course: record and certification */}
+          {(!nextLesson || stats.percentage === 100) && (
+            <section
+              className="glass-card"
+              aria-labelledby="course-finish-heading"
+              style={{
+                marginTop: '2rem',
+                padding: '1.5rem',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                color: '#ffffff',
-                boxShadow: 'var(--shadow-md)',
-                flexShrink: 0,
-              }}>
-                <GraduationCap size={28} />
-              </div>
-
-              <div style={{ flexGrow: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.25rem' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                    Student Academic Record & Official Transcript
-                  </h3>
-                  {stats.percentage === 100 && (
-                    <span className="badge badge-emerald">Course Completed</span>
-                  )}
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '1rem',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                <GraduationCap size={28} color="var(--primary)" aria-hidden="true" />
+                <div>
+                  <h2 id="course-finish-heading" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+                    {stats.percentage === 100 ? 'Course complete' : 'You have reached the last lesson'}
+                  </h2>
+                  <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0' }}>
+                    {stats.completedLessons} of {stats.totalLessons} lessons complete ({stats.percentage}%)
+                  </p>
                 </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', lineHeight: 1.5 }}>
-                  {stats.percentage === 100
-                    ? 'Congratulations! You have completed all curriculum modules in this course. Your official academic record, CDT assessment scores, and proctored verification hashes are ready for management.'
-                    : !nextLesson 
-                    ? 'You have reached the final module of this curriculum! Review your cumulative coursework, print your official academic record, or dispatch it via email.'
-                    : 'Manage your verified academic standing, review complete course activity and CDT assessment scores, or generate printable official transcripts anytime.'}
-                </p>
               </div>
-            </div>
-
-            {/* Quick Metrics Bar */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
-              gap: '0.85rem',
-              marginBottom: '1.5rem',
-            }}>
-              <div style={{
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '0.65rem',
-                padding: '0.85rem 1rem',
-              }}>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
-                  Candidate ID
-                </span>
-                <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--primary)', fontFamily: 'var(--font-mono)' }}>
-                  {currentUser ? `RJ-2026-ENG-${(currentUser.id || 'usr_001').slice(-5).toUpperCase()}` : 'RJ-2026-ENG-001'}
-                </span>
-              </div>
-
-              <div style={{
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '0.65rem',
-                padding: '0.85rem 1rem',
-              }}>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
-                  Curriculum Progress
-                </span>
-                <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  {stats.completedLessons} of {stats.totalLessons} Lessons ({stats.percentage}%)
-                </span>
-              </div>
-
-              <div style={{
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '0.65rem',
-                padding: '0.85rem 1rem',
-              }}>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
-                  Verification Status
-                </span>
-                <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--accent-emerald)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                  <ShieldCheck size={14} /> Verified Fellow
-                </span>
-              </div>
-            </div>
-
-            {/* Actions Toolbar */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1rem',
-              paddingTop: '1.25rem',
-              borderTop: '1px solid var(--border-subtle)',
-            }}>
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
                 <button
                   onClick={() => {
                     setAutoPrintRecord(false);
                     setIsRecordModalOpen(true);
                   }}
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-secondary btn-sm"
                 >
                   <FileText size={15} />
-                  <span>View & Manage Record</span>
+                  <span>View record</span>
                 </button>
-
-                <button
-                  onClick={() => {
-                    setAutoPrintRecord(true);
-                    setIsRecordModalOpen(true);
-                  }}
-                  className="btn btn-secondary btn-sm"
-                >
-                  <Printer size={15} />
-                  <span>Print Record (PDF)</span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    setAutoPrintRecord(false);
-                    setIsRecordModalOpen(true);
-                  }}
-                  className="btn btn-secondary btn-sm"
-                >
-                  <Mail size={15} />
-                  <span>Send via Email</span>
-                </button>
+                <Link href="/cbt" className="btn btn-primary btn-sm">
+                  <Award size={15} />
+                  <span>Take certification exam</span>
+                </Link>
               </div>
-
-              <Link
-                href="/cbt"
-                className="btn btn-secondary btn-sm"
-                style={{ color: 'var(--accent-amber)', borderColor: 'color-mix(in srgb, var(--warning) 30%, transparent)' }}
-              >
-                <Award size={15} />
-                <span>Take CDT Certification Exam</span>
-              </Link>
-            </div>
-          </div>
+            </section>
+          )}
         </div>
 
         {/* Right Column: Sticky Curriculum Sidebar */}
