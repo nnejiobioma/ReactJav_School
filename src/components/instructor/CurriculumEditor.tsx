@@ -1755,7 +1755,6 @@ export default function CurriculumEditor({
           bottom: '2rem',
           right: '2rem',
           background: 'rgba(16, 185, 129, 0.95)',
-          backdropFilter: 'blur(10px)',
           color: '#ffffff',
           padding: '0.75rem 1.25rem',
           borderRadius: '0.75rem',

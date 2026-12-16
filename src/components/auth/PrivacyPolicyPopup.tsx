@@ -79,8 +79,6 @@ export default function PrivacyPolicyPopup() {
         inset: 0,
         zIndex: 9999,
         background: 'rgba(7, 11, 20, 0.85)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

@@ -88,8 +88,6 @@ export default function ProgrammeCheckoutModal({
       position: 'fixed',
       inset: 0,
       background: 'rgba(5, 7, 15, 0.85)',
-      backdropFilter: 'blur(12px)',
-      WebkitBackdropFilter: 'blur(12px)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',

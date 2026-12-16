@@ -610,7 +610,6 @@ export default function RichContentRenderer({
             inset: 0,
             zIndex: 100000,
             background: 'rgba(5, 8, 20, 0.9)',
-            backdropFilter: 'blur(8px)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',

@@ -44,7 +44,6 @@ export default function LandingHero({
         width: 'min(900px, 90vw)',
         height: '450px',
         background: 'radial-gradient(ellipse at center, rgba(37, 99, 235, 0.1) 0%, rgba(79, 70, 229, 0.05) 45%, transparent 75%)',
-        filter: 'blur(80px)',
         pointerEvents: 'none',
         zIndex: 0,
       }} />

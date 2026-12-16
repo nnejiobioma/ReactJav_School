@@ -34,8 +34,6 @@ export default function CookieConsentBanner() {
         maxWidth: '860px',
         zIndex: 9990,
         background: 'rgba(15, 23, 42, 0.92)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
         border: '1px solid rgba(129, 140, 248, 0.3)',
         borderRadius: '1.25rem',
         padding: '1.25rem 1.5rem',

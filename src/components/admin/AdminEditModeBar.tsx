@@ -70,7 +70,6 @@ export default function AdminEditModeBar() {
           background: 'rgba(15, 23, 42, 0.92)',
           border: '1px solid rgba(99, 102, 241, 0.45)',
           boxShadow: '0 10px 30px -4px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.3)',
-          backdropFilter: 'blur(12px)',
           display: 'flex',
           alignItems: 'center',
           gap: '0.75rem',
