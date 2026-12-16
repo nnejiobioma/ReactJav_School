@@ -28,7 +28,7 @@ export default function LandingHero({
         transform: 'translateX(-50%)',
         width: 'min(900px, 90vw)',
         height: '450px',
-        background: 'radial-gradient(ellipse at center, rgba(37, 99, 235, 0.1) 0%, rgba(79, 70, 229, 0.05) 45%, transparent 75%)',
+        background: 'radial-gradient(ellipse at center, color-mix(in srgb, var(--primary) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 5%, transparent) 45%, transparent 75%)',
         pointerEvents: 'none',
         zIndex: 0,
       }} />
@@ -104,9 +104,7 @@ export default function LandingHero({
         }}>
           {content.title_prefix}{' '}
           <span style={{
-            background: 'linear-gradient(135deg, #818cf8 0%, #a855f7 40%, #ec4899 80%, #38bdf8 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
+            color: 'var(--primary)',
           }}>
             {content.title_highlight}
           </span>
@@ -141,7 +139,7 @@ export default function LandingHero({
               fontWeight: 800,
               gap: '0.6rem',
               borderRadius: '9999px',
-              boxShadow: '0 8px 25px -4px rgba(124, 58, 237, 0.55)',
+              boxShadow: 'var(--shadow-md)',
             }}
           >
             <span>Explore Programmes</span>
@@ -183,9 +181,9 @@ export default function LandingHero({
         }}>
           {/* Rating */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <div style={{ display: 'flex', color: '#f59e0b' }}>
+            <div style={{ display: 'flex', color: 'var(--warning)' }}>
               {[...Array(5)].map((_, i) => (
-                <Star key={i} size={15} fill="#f59e0b" color="#f59e0b" />
+                <Star key={i} size={15} fill="#f59e0b" color="var(--warning)" />
               ))}
             </div>
             <span style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-primary)' }}>
@@ -200,7 +198,7 @@ export default function LandingHero({
 
           {/* Verification Badge */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-            <CheckCircle2 size={16} color="#10b981" />
+            <CheckCircle2 size={16} color="var(--success)" />
             <span style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
               100% Production-Grade Portfolios
             </span>
@@ -239,7 +237,7 @@ export default function LandingHero({
               width: '3rem',
               height: '3rem',
               borderRadius: '0.85rem',
-              background: 'rgba(56, 189, 248, 0.12)',
+              background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -271,7 +269,7 @@ export default function LandingHero({
               width: '3rem',
               height: '3rem',
               borderRadius: '0.85rem',
-              background: 'rgba(16, 185, 129, 0.12)',
+              background: 'color-mix(in srgb, var(--success) 12%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -303,7 +301,7 @@ export default function LandingHero({
               width: '3rem',
               height: '3rem',
               borderRadius: '0.85rem',
-              background: 'rgba(139, 92, 246, 0.12)',
+              background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -335,7 +333,7 @@ export default function LandingHero({
               width: '3rem',
               height: '3rem',
               borderRadius: '0.85rem',
-              background: 'rgba(245, 158, 11, 0.12)',
+              background: 'color-mix(in srgb, var(--warning) 12%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

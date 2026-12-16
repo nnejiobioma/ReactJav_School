@@ -313,11 +313,11 @@ export default function StudentRecordModal({
                   width: '68px',
                   height: '68px',
                   borderRadius: '16px',
-                  background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                  background: 'var(--primary-strong)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 8px 20px rgba(99, 102, 241, 0.35)',
+                  boxShadow: 'var(--shadow-md)',
                   color: '#ffffff',
                 }}>
                   <GraduationCap size={38} />
@@ -371,12 +371,12 @@ export default function StudentRecordModal({
                 <div style={{
                   width: '46px',
                   height: '46px',
-                  background: '#ffffff',
+                  background: 'var(--bg-surface)',
                   borderRadius: '6px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#0f172a',
+                  color: 'var(--text-primary)',
                   boxShadow: '0 2px 5px rgba(0,0,0,0.1)',
                 }}>
                   <QrCode size={36} />
@@ -730,7 +730,7 @@ export default function StudentRecordModal({
                           className="print-border"
                           style={{
                             borderBottom: index < enrolledCourses.length - 1 ? '1px solid var(--border-subtle)' : 'none',
-                            background: index % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.015)',
+                            background: index % 2 === 0 ? 'transparent' : 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
                           }}
                         >
                           <td style={{ padding: '0.85rem 1rem' }}>
@@ -827,8 +827,8 @@ export default function StudentRecordModal({
                   className="print-bg-subtle print-border"
                   style={{
                     padding: '0.75rem 1rem',
-                    background: 'rgba(16, 185, 129, 0.06)',
-                    border: '1px solid rgba(16, 185, 129, 0.25)',
+                    background: 'color-mix(in srgb, var(--success) 6%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
                     borderRadius: '0.65rem',
                     marginBottom: '1rem',
                     display: 'flex',
@@ -842,7 +842,7 @@ export default function StudentRecordModal({
                     className="print-muted-text"
                     style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}
                   >
-                    <strong style={{ color: '#34d399' }}>Dual-Signoff Rule:</strong> Attendance sessions are valid and accepted <em>only</em> if both the Student Fellow and Instructor have checked the verification box. Single-signature sessions are invalid.
+                    <strong style={{ color: 'var(--success)' }}>Dual-Signoff Rule:</strong> Attendance sessions are valid and accepted <em>only</em> if both the Student Fellow and Instructor have checked the verification box. Single-signature sessions are invalid.
                   </p>
                   <span 
                     className="badge badge-emerald print-badge-passed"
@@ -914,7 +914,7 @@ export default function StudentRecordModal({
                               className="print-border"
                               style={{
                                 borderBottom: index < tutoringSessions.length - 1 ? '1px solid var(--border-subtle)' : 'none',
-                                background: index % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.015)',
+                                background: index % 2 === 0 ? 'transparent' : 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
                               }}
                             >
                               <td style={{ padding: '0.85rem 1rem' }}>
@@ -1079,7 +1079,7 @@ export default function StudentRecordModal({
                             className="print-border"
                             style={{
                               borderBottom: index < cbtAttempts.length - 1 ? '1px solid var(--border-subtle)' : 'none',
-                              background: index % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.015)',
+                              background: index % 2 === 0 ? 'transparent' : 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
                             }}
                           >
                             <td style={{ padding: '0.85rem 1rem' }}>
@@ -1138,7 +1138,7 @@ export default function StudentRecordModal({
                                   fontFamily: 'var(--font-mono)',
                                   fontSize: '0.8125rem',
                                   color: 'var(--primary)',
-                                  background: 'rgba(99, 102, 241, 0.1)',
+                                  background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
                                   padding: '0.2rem 0.5rem',
                                   borderRadius: '4px',
                                   display: 'inline-block',
@@ -1346,7 +1346,7 @@ export default function StudentRecordModal({
                 padding: '0.75rem',
                 borderRadius: '0.75rem',
                 border: '2px dashed var(--border-accent)',
-                background: 'rgba(99, 102, 241, 0.05)',
+                background: 'color-mix(in srgb, var(--primary) 5%, transparent)',
               }}>
                 <span style={{
                   fontSize: '0.75rem',
@@ -1441,7 +1441,7 @@ export default function StudentRecordModal({
                   width: '56px',
                   height: '56px',
                   borderRadius: '50%',
-                  background: 'rgba(16, 185, 129, 0.15)',
+                  background: 'color-mix(in srgb, var(--success) 15%, transparent)',
                   border: '2px solid var(--accent-emerald)',
                   display: 'flex',
                   alignItems: 'center',

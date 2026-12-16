@@ -98,14 +98,14 @@ export default function PrivacyPolicyPage() {
 
       {/* Main Header Card */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(139, 92, 246, 0.08) 50%, var(--bg-surface) 100%)',
+        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--primary) 8%, transparent) 50%, var(--bg-surface) 100%)',
         border: '1px solid var(--border-accent)',
         borderRadius: '1.5rem',
         padding: 'clamp(2rem, 4vw, 3rem)',
         marginBottom: '2.5rem',
         position: 'relative',
         overflow: 'hidden',
-        boxShadow: 'var(--shadow-lg), 0 0 35px rgba(124, 58, 237, 0.12)',
+        boxShadow: 'var(--shadow-md)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
           <span style={{
@@ -114,15 +114,15 @@ export default function PrivacyPolicyPage() {
             gap: '0.4rem',
             padding: '0.3rem 0.85rem',
             borderRadius: '9999px',
-            background: 'rgba(168, 85, 247, 0.15)',
-            border: '1px solid rgba(168, 85, 247, 0.35)',
-            color: '#c084fc',
+            background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
+            color: 'var(--primary)',
             fontSize: '0.75rem',
             fontWeight: 800,
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
           }}>
-            <ShieldCheck size={14} color="#a855f7" />
+            <ShieldCheck size={14} color="var(--primary)" />
             <span>Student Data Protection Charter</span>
           </span>
           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -168,7 +168,7 @@ export default function PrivacyPolicyPage() {
           </div>
           <div>
             <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Last Reviewed & Updated</span>
-            <strong style={{ color: '#10b981' }}>{lastUpdatedDate}</strong>
+            <strong style={{ color: 'var(--success)' }}>{lastUpdatedDate}</strong>
           </div>
           <div>
             <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Compliance Framework</span>
@@ -179,8 +179,8 @@ export default function PrivacyPolicyPage() {
 
       {/* Mandatory Acceptance Summary Box */}
       <div style={{
-        background: 'rgba(16, 185, 129, 0.08)',
-        border: '1px solid rgba(16, 185, 129, 0.35)',
+        background: 'color-mix(in srgb, var(--success) 8%, transparent)',
+        border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
         borderRadius: '1.1rem',
         padding: '1.25rem 1.5rem',
         marginBottom: '2.5rem',
@@ -188,7 +188,7 @@ export default function PrivacyPolicyPage() {
         alignItems: 'flex-start',
         gap: '1rem',
       }}>
-        <CheckCircle2 size={24} color="#10b981" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
+        <CheckCircle2 size={24} color="var(--success)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
         <div>
           <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
             Mandatory Acceptance Notice for All Learners & Faculty
@@ -347,7 +347,7 @@ export default function PrivacyPolicyPage() {
         {/* Section 5 */}
         <section id="cbt-proctoring" style={{ scrollMarginTop: '6rem' }}>
           <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Clock size={22} color="#f59e0b" />
+            <Clock size={22} color="var(--warning)" />
             <span>5. Proctored CBT & Assessment Integrity</span>
           </h2>
           <p>
@@ -363,15 +363,15 @@ export default function PrivacyPolicyPage() {
         {/* Section 6 */}
         <section id="minors" style={{ scrollMarginTop: '6rem' }}>
           <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Users size={22} color="#10b981" />
+            <Users size={22} color="var(--success)" />
             <span>6. Children & Minors Privacy (COPPA & GDPR-K Compliance)</span>
           </h2>
           <p>
             ReactJav Academy proudly offers foundational coding tracks for younger learners (Zone 01: Junior Dev, ages 5–10; and Zone 02: Teens, ages 11–17). In compliance with the Children’s Online Privacy Protection Act (COPPA) and international child privacy regulations:
           </p>
           <div style={{
-            background: 'rgba(16, 185, 129, 0.08)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
+            background: 'color-mix(in srgb, var(--success) 8%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
             borderRadius: '0.85rem',
             padding: '1.25rem',
             marginTop: '0.75rem',
@@ -436,7 +436,7 @@ export default function PrivacyPolicyPage() {
         {/* Section 10 */}
         <section id="your-rights" style={{ scrollMarginTop: '6rem' }}>
           <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <CheckCircle2 size={22} color="#10b981" />
+            <CheckCircle2 size={22} color="var(--success)" />
             <span>10. Your Statutory Rights & Data Portability</span>
           </h2>
           <p>As a ReactJav scholar or parent, you enjoy comprehensive data protection rights:</p>
@@ -495,7 +495,7 @@ export default function PrivacyPolicyPage() {
         marginTop: '4rem',
         padding: '2.5rem 2rem',
         borderRadius: '1.5rem',
-        background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(139, 92, 246, 0.12) 100%)',
+        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--primary) 12%, transparent) 100%)',
         border: '1px solid var(--border-accent)',
         textAlign: 'center',
       }}>

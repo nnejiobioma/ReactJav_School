@@ -62,7 +62,7 @@ export default function AdminEditableSection({
       style={{
         position: 'relative',
         borderRadius: '1rem',
-        outline: showEditControls && isHovered ? '2px dashed rgba(99, 102, 241, 0.65)' : 'none',
+        outline: showEditControls && isHovered ? '2px dashed color-mix(in srgb, var(--primary) 65%, transparent)' : 'none',
         outlineOffset: '6px',
         transition: 'outline 0.2s ease',
         ...style,
@@ -91,10 +91,10 @@ export default function AdminEditableSection({
             }}
             className="btn btn-sm"
             style={{
-              background: 'linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)',
+              background: 'var(--primary-strong)',
               color: '#ffffff',
-              border: '1px solid rgba(255, 255, 255, 0.3)',
-              boxShadow: '0 4px 16px -2px rgba(79, 70, 229, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.15)',
+              border: '1px solid var(--border-subtle)',
+              boxShadow: 'var(--shadow-md)',
               padding: '0.35rem 0.75rem',
               fontSize: '0.765rem',
               fontWeight: 700,
@@ -108,11 +108,11 @@ export default function AdminEditableSection({
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'scale(1.04)';
-              e.currentTarget.style.boxShadow = '0 6px 20px -2px rgba(79, 70, 229, 0.75)';
+              e.currentTarget.style.boxShadow = 'var(--shadow-md)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'scale(1)';
-              e.currentTarget.style.boxShadow = '0 4px 16px -2px rgba(79, 70, 229, 0.55)';
+              e.currentTarget.style.boxShadow = 'var(--shadow-md)';
             }}
             title={`Click to edit ${sectionTitle}`}
           >

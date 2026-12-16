@@ -176,8 +176,8 @@ function SubscribeContent() {
           gap: '0.5rem',
           padding: '0.4rem 1.1rem',
           borderRadius: '9999px',
-          background: 'rgba(37, 99, 235, 0.1)',
-          border: '1px solid rgba(37, 99, 235, 0.25)',
+          background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
           fontSize: '0.85rem',
           color: 'var(--primary)',
           fontWeight: 600,
@@ -228,7 +228,7 @@ function SubscribeContent() {
           maxWidth: '680px',
           margin: '0 auto 3rem',
           background: 'var(--bg-surface)',
-          border: '1px solid rgba(245, 158, 11, 0.4)',
+          border: '1px solid color-mix(in srgb, var(--warning) 40%, transparent)',
           borderRadius: '1.25rem',
           padding: '3rem 2.5rem',
           textAlign: 'center',
@@ -239,8 +239,8 @@ function SubscribeContent() {
             width: '64px',
             height: '64px',
             borderRadius: '50%',
-            background: 'rgba(245, 158, 11, 0.15)',
-            border: '1px solid rgba(245, 158, 11, 0.4)',
+            background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--warning) 40%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -297,7 +297,7 @@ function SubscribeContent() {
           maxWidth: '780px',
           margin: '0 auto 2.5rem',
           background: 'var(--bg-surface)',
-          border: '1px solid rgba(16, 185, 129, 0.4)',
+          border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)',
           borderRadius: '1.25rem',
           padding: '1.75rem 2rem',
           boxShadow: 'var(--shadow-md)',
@@ -546,7 +546,7 @@ function SubscribeContent() {
             />
 
             {submitError && (
-              <p role="alert" style={{ color: 'var(--accent-rose, #f43f5e)', fontSize: '0.9rem', marginTop: '1rem' }}>
+              <p role="alert" style={{ color: 'var(--accent-rose, var(--danger))', fontSize: '0.9rem', marginTop: '1rem' }}>
                 {submitError}
               </p>
             )}

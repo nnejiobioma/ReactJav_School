@@ -78,14 +78,14 @@ export default function VirtualRoomsHubPage() {
           gap: '0.5rem',
           padding: '0.35rem 1rem',
           borderRadius: '9999px',
-          background: 'rgba(236, 72, 153, 0.1)',
-          border: '1px solid rgba(236, 72, 153, 0.3)',
+          background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
           marginBottom: '1rem',
           fontSize: '0.85rem',
-          color: '#f472b6',
+          color: 'var(--primary)',
           fontWeight: 600,
         }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#ec4899', boxShadow: '0 0 10px #ec4899' }} />
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--primary-strong)', boxShadow: 'var(--shadow-md)' }} />
           <span>Interactive Virtual Classroom & Office Hours Space</span>
         </div>
 
@@ -115,8 +115,8 @@ export default function VirtualRoomsHubPage() {
         <div style={{
           padding: '1.75rem 2rem',
           borderRadius: '1.25rem',
-          background: 'linear-gradient(135deg, rgba(236, 72, 153, 0.12) 0%, rgba(16, 185, 129, 0.1) 100%)',
-          border: '1px solid rgba(236, 72, 153, 0.35)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--success) 10%, transparent) 100%)',
+          border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
           marginBottom: '2.5rem',
           boxShadow: 'var(--shadow-md)',
           display: 'flex',
@@ -147,14 +147,14 @@ export default function VirtualRoomsHubPage() {
               href={`/live/${rooms.find(r => r.id.startsWith('room_tutoring_'))?.id || activeRooms[0]?.id || 'room_arch_office_hours_01'}`}
               className="btn btn-primary"
               style={{
-                background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)',
+                background: 'var(--primary-strong)',
                 fontWeight: 700,
                 fontSize: '0.9rem',
                 padding: '0.75rem 1.4rem',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                boxShadow: '0 4px 16px rgba(236, 72, 153, 0.35)',
+                boxShadow: 'var(--shadow-md)',
               }}
             >
               <Video size={18} />
@@ -181,9 +181,9 @@ export default function VirtualRoomsHubPage() {
             alignItems: 'center',
             gap: '0.4rem',
             padding: '0.3rem 0.75rem',
-            background: 'rgba(236, 72, 153, 0.15)',
+            background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
             borderRadius: '9999px',
-            color: '#f472b6',
+            color: 'var(--primary)',
             fontSize: '0.8rem',
             fontWeight: 700,
           }}>
@@ -195,7 +195,7 @@ export default function VirtualRoomsHubPage() {
         <button
           onClick={() => setShowCreateModal(true)}
           className="btn btn-primary"
-          style={{ background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)', boxShadow: '0 4px 18px rgba(236, 72, 153, 0.35)' }}
+          style={{ background: 'var(--primary-strong)', boxShadow: 'var(--shadow-md)' }}
         >
           <Plus size={16} />
           <span>Create Virtual Room</span>
@@ -205,7 +205,7 @@ export default function VirtualRoomsHubPage() {
       {/* Active Live Rooms Grid */}
       <div style={{ marginBottom: '4rem' }}>
         <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981', display: 'inline-block', boxShadow: '0 0 10px #10b981' }} />
+          <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--success-strong)', display: 'inline-block', boxShadow: 'var(--shadow-md)' }} />
           <span>Active Sessions In Progress</span>
         </h2>
 
@@ -223,7 +223,7 @@ export default function VirtualRoomsHubPage() {
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 padding: '1.75rem',
-                border: '1px solid rgba(236, 72, 153, 0.3)',
+                border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
                 boxShadow: 'var(--shadow-md)',
                 position: 'relative',
               }}
@@ -231,13 +231,13 @@ export default function VirtualRoomsHubPage() {
               <div>
                 {/* Live Pill & Participants */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                  <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.2)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.4)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#ef4444' }} />
+                  <span className="badge" style={{ background: 'color-mix(in srgb, var(--danger) 20%, transparent)', color: 'var(--danger)', border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--danger-strong)' }} />
                     LIVE NOW
                   </span>
 
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <Users size={14} color="#f472b6" />
+                    <Users size={14} color="var(--primary)" />
                     <strong>{room.participant_count}</strong> participants inside
                   </span>
                 </div>
@@ -299,7 +299,7 @@ export default function VirtualRoomsHubPage() {
                 className="btn btn-primary"
                 style={{
                   width: '100%',
-                  background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)',
+                  background: 'var(--primary-strong)',
                 }}
               >
                 <Video size={16} />
@@ -385,12 +385,12 @@ export default function VirtualRoomsHubPage() {
             width: '100%',
             maxWidth: '560px',
             background: 'var(--bg-surface-elevated)',
-            border: '2px solid rgba(236, 72, 153, 0.4)',
+            border: '2px solid color-mix(in srgb, var(--primary) 40%, transparent)',
             padding: '2rem',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Video size={20} color="#ec4899" />
+                <Video size={20} color="var(--primary)" />
                 <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>Create Virtual Meeting Room</h3>
               </div>
               <button aria-label="Close" onClick={() => setShowCreateModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
@@ -464,7 +464,7 @@ export default function VirtualRoomsHubPage() {
                   type="submit"
                   disabled={!title.trim()}
                   className="btn btn-primary btn-sm"
-                  style={{ background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)' }}
+                  style={{ background: 'var(--primary-strong)' }}
                 >
                   <span>Launch Room Immediately</span>
                 </button>

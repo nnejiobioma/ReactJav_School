@@ -99,8 +99,8 @@ export default function QuizRunner({
               onClick={() => setIsEditingQuestions(true)}
               className="btn btn-primary"
               style={{
-                background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-                borderColor: '#d97706',
+                background: 'var(--warning-strong)',
+                borderColor: 'var(--warning)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
@@ -214,7 +214,7 @@ export default function QuizRunner({
           width: '4.5rem',
           height: '4.5rem',
           borderRadius: '50%',
-          background: isPassed ? 'rgba(16, 185, 129, 0.2)' : 'rgba(244, 63, 94, 0.2)',
+          background: isPassed ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'color-mix(in srgb, var(--danger) 20%, transparent)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -281,9 +281,9 @@ export default function QuizRunner({
                 fontWeight: 600,
                 padding: '0.2rem 0.55rem',
                 borderRadius: '9999px',
-                background: 'rgba(99, 102, 241, 0.12)',
-                color: '#a5b4fc',
-                border: '1px solid rgba(99, 102, 241, 0.3)',
+                background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+                color: 'var(--primary)',
+                border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
               }}
               title="Questions are randomly drawn from a larger module question bank so retakes vary"
             >
@@ -302,8 +302,8 @@ export default function QuizRunner({
                 fontSize: '0.8125rem',
                 padding: '0.25rem 0.65rem',
                 color: 'var(--accent-amber)',
-                borderColor: 'rgba(245, 158, 11, 0.35)',
-                background: 'rgba(245, 158, 11, 0.08)',
+                borderColor: 'color-mix(in srgb, var(--warning) 35%, transparent)',
+                background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
                 marginLeft: '0.25rem',
               }}
               title="Edit Checkpoint Assessment questions"

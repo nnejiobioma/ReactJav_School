@@ -36,35 +36,35 @@ export default function HeroSection({
         gap: '0.6rem',
         padding: '0.45rem 1.25rem',
         borderRadius: '9999px',
-        background: 'linear-gradient(90deg, rgba(239, 68, 68, 0.12) 0%, rgba(99, 102, 241, 0.12) 100%)',
-        border: '1px solid rgba(239, 68, 68, 0.35)',
+        background: 'linear-gradient(90deg, color-mix(in srgb, var(--danger) 12%, transparent) 0%, color-mix(in srgb, var(--primary) 12%, transparent) 100%)',
+        border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
         marginBottom: '1.75rem',
         fontSize: '0.85rem',
-        color: '#fca5a5',
+        color: 'var(--danger)',
         fontWeight: 600,
-        boxShadow: '0 0 25px rgba(239, 68, 68, 0.15)',
+        boxShadow: 'var(--shadow-md)',
       }}>
         <div style={{
           display: 'flex',
           alignItems: 'center',
           gap: '0.35rem',
-          color: '#f87171',
+          color: 'var(--danger)',
           fontWeight: 700,
           textTransform: 'uppercase',
           fontSize: '0.75rem',
           letterSpacing: '0.05em',
         }}>
-          <Flame size={14} color="#ef4444" />
+          <Flame size={14} color="var(--danger)" />
           <span>{content.announcement_badge}</span>
         </div>
-        <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
-        <span style={{ color: '#e2e8f0' }}>
+        <span style={{ color: 'color-mix(in srgb, var(--text-primary) 20%, transparent)' }}>•</span>
+        <span style={{ color: 'var(--text-primary)' }}>
           {content.announcement_text}
         </span>
         <a
           href="#programmes-catalog"
           style={{
-            color: '#60a5fa',
+            color: 'var(--primary)',
             textDecoration: 'none',
             fontWeight: 700,
             display: 'inline-flex',
@@ -107,9 +107,7 @@ export default function HeroSection({
       }}>
         {content.title_prefix}{' '}
         <span style={{
-          background: 'linear-gradient(135deg, #0284c7 0%, #6366f1 50%, #db2777 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
+          color: 'var(--primary)',
         }}>
           {content.title_highlight}
         </span>
@@ -179,7 +177,7 @@ export default function HeroSection({
             type="button"
             onClick={() => setSearchQuery(tag === searchQuery ? '' : tag)}
             style={{
-              background: searchQuery === tag ? 'var(--primary)' : 'var(--bg-surface)',
+              background: searchQuery === tag ? 'var(--primary-strong)' : 'var(--bg-surface)',
               border: searchQuery === tag ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
               color: searchQuery === tag ? '#ffffff' : 'var(--text-secondary)',
               padding: '0.25rem 0.75rem',
@@ -217,7 +215,7 @@ export default function HeroSection({
             width: '2.75rem',
             height: '2.75rem',
             borderRadius: '0.75rem',
-            background: 'rgba(56, 189, 248, 0.12)',
+            background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -248,7 +246,7 @@ export default function HeroSection({
             width: '2.75rem',
             height: '2.75rem',
             borderRadius: '0.75rem',
-            background: 'rgba(16, 185, 129, 0.12)',
+            background: 'color-mix(in srgb, var(--success) 12%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -279,7 +277,7 @@ export default function HeroSection({
             width: '2.75rem',
             height: '2.75rem',
             borderRadius: '0.75rem',
-            background: 'rgba(139, 92, 246, 0.12)',
+            background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -310,7 +308,7 @@ export default function HeroSection({
             width: '2.75rem',
             height: '2.75rem',
             borderRadius: '0.75rem',
-            background: 'rgba(245, 158, 11, 0.12)',
+            background: 'color-mix(in srgb, var(--warning) 12%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

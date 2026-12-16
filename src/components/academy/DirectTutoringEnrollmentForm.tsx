@@ -271,21 +271,21 @@ export default function DirectTutoringEnrollmentForm({
       {errorMessage && (
         <div
           style={{
-            background: 'rgba(239, 68, 68, 0.12)',
-            border: '1px solid rgba(239, 68, 68, 0.4)',
+            background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
             borderRadius: '0.85rem',
             padding: '1rem 1.25rem',
             display: 'flex',
             alignItems: 'flex-start',
             gap: '0.75rem',
-            color: '#fca5a5',
+            color: 'var(--danger)',
             fontSize: '0.875rem',
             lineHeight: 1.5,
           }}
         >
           <AlertCircle size={20} color="var(--accent-rose)" style={{ flexShrink: 0, marginTop: '2px' }} />
           <div>
-            <strong style={{ color: '#ffffff', display: 'block', marginBottom: '0.2rem' }}>
+            <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.2rem' }}>
               Action Required to Continue:
             </strong>
             <span>{errorMessage}</span>
@@ -458,7 +458,7 @@ export default function DirectTutoringEnrollmentForm({
                 fontWeight: 600,
                 cursor: 'pointer',
                 border: frequency === freq ? '2px solid var(--primary)' : '1px solid var(--border-subtle)',
-                background: frequency === freq ? 'rgba(79, 70, 229, 0.12)' : 'var(--bg-surface-elevated)',
+                background: frequency === freq ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'var(--bg-surface-elevated)',
                 color: frequency === freq ? 'var(--primary)' : 'var(--text-secondary)',
                 textAlign: 'center',
                 transition: 'all 0.15s ease',
@@ -492,8 +492,8 @@ export default function DirectTutoringEnrollmentForm({
       {isMinor ? (
         <div
           style={{
-            background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, var(--bg-surface-elevated) 100%)',
-            border: '2px solid rgba(245, 158, 11, 0.4)',
+            background: 'linear-gradient(135deg, color-mix(in srgb, var(--warning) 5%, transparent) 0%, var(--bg-surface-elevated) 100%)',
+            border: '2px solid color-mix(in srgb, var(--warning) 40%, transparent)',
             borderRadius: '1.25rem',
             padding: '1.5rem',
             display: 'flex',
@@ -508,20 +508,20 @@ export default function DirectTutoringEnrollmentForm({
                   width: '32px',
                   height: '32px',
                   borderRadius: '50%',
-                  background: 'rgba(245, 158, 11, 0.15)',
+                  background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#fbbf24',
+                  color: 'var(--warning)',
                 }}
               >
                 <HeartHandshake size={18} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#ffffff' }}>
+                <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                   Parent / Guardian Authorization & Consent
                 </h4>
-                <span style={{ fontSize: '0.8125rem', color: '#fbbf24', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--warning)', fontWeight: 600 }}>
                   Mandatory for Minor Scholars (Age {age || 'under 18'})
                 </span>
               </div>
@@ -534,9 +534,9 @@ export default function DirectTutoringEnrollmentForm({
                 textTransform: 'uppercase',
                 padding: '0.25rem 0.65rem',
                 borderRadius: '9999px',
-                background: 'rgba(245, 158, 11, 0.15)',
-                color: '#fbbf24',
-                border: '1px solid rgba(245, 158, 11, 0.3)',
+                background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+                color: 'var(--warning)',
+                border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
               }}
             >
               Minor Protection Policy
@@ -612,10 +612,10 @@ export default function DirectTutoringEnrollmentForm({
           <div
             style={{
               background: parentalConsentApproved
-                ? 'rgba(16, 185, 129, 0.08)'
-                : 'rgba(15, 23, 42, 0.65)',
+                ? 'color-mix(in srgb, var(--success) 8%, transparent)'
+                : 'var(--bg-surface)',
               border: parentalConsentApproved
-                ? '1px solid rgba(16, 185, 129, 0.4)'
+                ? '1px solid color-mix(in srgb, var(--success) 40%, transparent)'
                 : '1px solid var(--border-subtle)',
               borderRadius: '0.85rem',
               padding: '1.25rem',
@@ -650,20 +650,20 @@ export default function DirectTutoringEnrollmentForm({
                   fontWeight: 500,
                 }}
               >
-                <strong style={{ color: '#ffffff', display: 'block', marginBottom: '0.25rem' }}>
+                <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.25rem' }}>
                   Parental Consent & Academic Mentorship Agreement
                 </strong>
                 I,{' '}
-                <strong style={{ color: '#38bdf8' }}>{parentName || '[Parent / Guardian Name]'}</strong>, hereby
+                <strong style={{ color: 'var(--primary)' }}>{parentName || '[Parent / Guardian Name]'}</strong>, hereby
                 confirm that I am the {parentRelationship.toLowerCase()} / legal guardian of{' '}
-                <strong style={{ color: '#34d399' }}>{learnerName || '[Learner Name]'}</strong> (Age{' '}
+                <strong style={{ color: 'var(--success)' }}>{learnerName || '[Learner Name]'}</strong> (Age{' '}
                 {age || 'under 18'}). I grant full consent for my child to participate in 1-on-1 Direct Tutoring
                 sessions at ReactJav Academy, including real-time code pairing, screen sharing, and audio/video
                 interaction with certified faculty mentors under the ReactJav Minor Safety and Dual Sign-off Policy.
               </label>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-subtle)' }}>
               <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 * Consent is electronically timestamped and archived with the Bursar and Registrar.
               </span>
@@ -701,7 +701,7 @@ export default function DirectTutoringEnrollmentForm({
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <ShieldCheck size={18} color="var(--accent-emerald)" />
-            <h4 style={{ margin: 0, fontSize: '0.925rem', fontWeight: 800, color: '#ffffff' }}>
+            <h4 style={{ margin: 0, fontSize: '0.925rem', fontWeight: 800, color: 'var(--text-primary)' }}>
               Scholar Direct Contact Information (Adult Self-Enrollment)
             </h4>
           </div>
@@ -765,8 +765,8 @@ export default function DirectTutoringEnrollmentForm({
             fontSize: '1rem',
             fontWeight: 800,
             background: isMinor && !parentalConsentApproved
-              ? 'rgba(100, 116, 139, 0.4)'
-              : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+              ? 'var(--border-strong)'
+              : 'var(--primary-strong)',
             color: '#ffffff',
             border: 'none',
             borderRadius: '0.85rem',
@@ -777,7 +777,7 @@ export default function DirectTutoringEnrollmentForm({
             cursor: isMinor && !parentalConsentApproved ? 'not-allowed' : 'pointer',
             boxShadow: isMinor && !parentalConsentApproved
               ? 'none'
-              : '0 4px 14px -2px rgba(16, 185, 129, 0.4)',
+              : 'var(--shadow-md)',
             transition: 'all 0.2s ease',
           }}
         >
@@ -811,7 +811,7 @@ export default function DirectTutoringEnrollmentForm({
             position: 'fixed',
             inset: 0,
             zIndex: 300,
-            background: 'rgba(15, 23, 42, 0.85)',
+            background: 'var(--bg-surface)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -836,7 +836,7 @@ export default function DirectTutoringEnrollmentForm({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
               <ShieldCheck size={24} color="var(--accent-emerald)" />
-              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#ffffff' }}>
+              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 ReactJav Minor Safety & Safeguarding Standards
               </h3>
             </div>
@@ -847,16 +847,16 @@ export default function DirectTutoringEnrollmentForm({
               </p>
               <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 <li>
-                  <strong style={{ color: '#ffffff' }}>Faculty Vetting:</strong> All instructors pass identity checks, background screening, and specialized pedagogical training for kids and teens.
+                  <strong style={{ color: 'var(--text-primary)' }}>Faculty Vetting:</strong> All instructors pass identity checks, background screening, and specialized pedagogical training for kids and teens.
                 </li>
                 <li>
-                  <strong style={{ color: '#ffffff' }}>Dual Sign-Off Rule:</strong> Attendance and lesson minutes are verifiable only when both student and instructor acknowledge the ledger.
+                  <strong style={{ color: 'var(--text-primary)' }}>Dual Sign-Off Rule:</strong> Attendance and lesson minutes are verifiable only when both student and instructor acknowledge the ledger.
                 </li>
                 <li>
-                  <strong style={{ color: '#ffffff' }}>Parent Transparency:</strong> Parents can request session recordings, view attendance transcripts, and message instructors directly.
+                  <strong style={{ color: 'var(--text-primary)' }}>Parent Transparency:</strong> Parents can request session recordings, view attendance transcripts, and message instructors directly.
                 </li>
                 <li>
-                  <strong style={{ color: '#ffffff' }}>Data Privacy:</strong> Student projects and credentials are held under strict zero-commercial-disclosure student privacy protocols.
+                  <strong style={{ color: 'var(--text-primary)' }}>Data Privacy:</strong> Student projects and credentials are held under strict zero-commercial-disclosure student privacy protocols.
                 </li>
               </ul>
             </div>
@@ -869,7 +869,7 @@ export default function DirectTutoringEnrollmentForm({
               }}
               className="btn btn-primary"
               style={{
-                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                background: 'var(--primary-strong)',
                 padding: '0.75rem',
                 fontWeight: 700,
               }}

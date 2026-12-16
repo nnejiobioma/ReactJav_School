@@ -85,8 +85,8 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
       <>
         {/* Intranet Verified Campus Header Bar */}
         <div style={{
-          background: isStudent ? 'rgba(16, 185, 129, 0.08)' : 'rgba(99, 102, 241, 0.08)',
-          borderBottom: isStudent ? '1px solid rgba(16, 185, 129, 0.25)' : '1px solid rgba(99, 102, 241, 0.25)',
+          background: isStudent ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'color-mix(in srgb, var(--primary) 8%, transparent)',
+          borderBottom: isStudent ? '1px solid color-mix(in srgb, var(--success) 25%, transparent)' : '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
           padding: '0.45rem 1rem',
           fontSize: '0.8125rem',
           backdropFilter: 'blur(10px)',
@@ -103,7 +103,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.35rem',
-                color: isStudent ? '#34d399' : '#a5b4fc',
+                color: isStudent ? 'var(--success)' : 'var(--primary)',
                 fontWeight: 600,
               }}>
                 <ShieldCheck size={15} />
@@ -157,7 +157,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
           maxWidth: '740px',
           margin: '0 auto',
           padding: '3rem 2.5rem',
-          border: '1px solid rgba(245, 158, 11, 0.35)',
+          border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
           background: 'var(--bg-surface)',
           borderRadius: '1.25rem',
           boxShadow: 'var(--shadow-lg)',
@@ -170,8 +170,8 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
               gap: '0.5rem',
               padding: '0.4rem 1rem',
               borderRadius: '9999px',
-              background: 'rgba(245, 158, 11, 0.15)',
-              border: '1px solid rgba(245, 158, 11, 0.4)',
+              background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--warning) 40%, transparent)',
               color: 'var(--accent-amber)',
               fontSize: '0.8rem',
               fontWeight: 600,
@@ -249,12 +249,12 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
               <CheckCircle2 size={18} color="var(--accent-emerald)" />
               <span style={{ fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 600 }}>1. Payment Received</span>
             </div>
-            <span style={{ color: 'var(--border-subtle)' }}>→</span>
+            <span style={{ color: 'var(--text-muted)' }}>→</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Clock size={18} color="#f59e0b" />
-              <span style={{ fontSize: '0.8rem', color: '#fbbf24', fontWeight: 600 }}>2. Admin Clearance Grant</span>
+              <Clock size={18} color="var(--warning)" />
+              <span style={{ fontSize: '0.8rem', color: 'var(--warning)', fontWeight: 600 }}>2. Admin Clearance Grant</span>
             </div>
-            <span style={{ color: 'var(--border-subtle)' }}>→</span>
+            <span style={{ color: 'var(--text-muted)' }}>→</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Lock size={18} color="var(--text-muted)" />
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>3. Full Intranet Access</span>
@@ -264,7 +264,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
 
           {/* Action links */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <Link href="/academy" className="btn btn-primary btn-sm" style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}>
+            <Link href="/academy" className="btn btn-primary btn-sm" style={{ background: 'var(--primary-strong)' }}>
               <GraduationCap size={16} />
               <span>Enrol in Direct Tutoring</span>
             </Link>
@@ -293,14 +293,14 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
           margin: '0 auto',
           padding: '3rem 2rem',
           textAlign: 'center',
-          border: '1px solid rgba(239, 68, 68, 0.3)',
+          border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
         }}>
           <div style={{
             width: '60px',
             height: '60px',
             borderRadius: '50%',
-            background: 'rgba(239, 68, 68, 0.15)',
-            border: '1px solid rgba(239, 68, 68, 0.4)',
+            background: 'color-mix(in srgb, var(--danger) 15%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -309,7 +309,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
             <ShieldAlert size={30} color="var(--accent-red)" />
           </div>
 
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
             Clearance Verification Declined
           </h2>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
@@ -352,8 +352,8 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
             gap: '0.5rem',
             padding: '0.4rem 1rem',
             borderRadius: '9999px',
-            background: 'rgba(79, 70, 229, 0.12)',
-            border: '1px solid rgba(79, 70, 229, 0.3)',
+            background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
             color: 'var(--primary)',
             fontSize: '0.8rem',
             fontWeight: 600,
@@ -401,7 +401,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
               width: '36px',
               height: '36px',
               borderRadius: '0.5rem',
-              background: 'rgba(245, 158, 11, 0.15)',
+              background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -427,7 +427,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
               width: '36px',
               height: '36px',
               borderRadius: '0.5rem',
-              background: 'rgba(236, 72, 153, 0.15)',
+              background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -453,7 +453,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
               width: '36px',
               height: '36px',
               borderRadius: '0.5rem',
-              background: 'rgba(99, 102, 241, 0.15)',
+              background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -472,7 +472,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
 
         {/* How Access Works (4 Steps) */}
         <div style={{
-          background: 'rgba(255, 255, 255, 0.02)',
+          background: 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
           border: '1px solid var(--border-subtle)',
           borderRadius: '1rem',
           padding: '1.5rem',
@@ -490,13 +490,13 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
               <span style={{ color: 'var(--primary)', fontWeight: 700, display: 'block' }}>Step 2: Pay Tuition</span>
               Submit card or wire payment to receive reference.
             </div>
-            <div style={{ fontSize: '0.8rem', color: '#fbbf24', fontWeight: 700, display: 'block' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--warning)', fontWeight: 700, display: 'block' }}>
               Step 3: Admin Clearance
               <span style={{ display: 'block', fontWeight: 400, color: 'var(--text-secondary)' }}>
                 Bursar & Admin grant admission to student.
               </span>
             </div>
-            <div style={{ fontSize: '0.8rem', color: '#34d399', fontWeight: 700, display: 'block' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--success)', fontWeight: 700, display: 'block' }}>
               Step 4: Intranet Key
               <span style={{ display: 'block', fontWeight: 400, color: 'var(--text-secondary)' }}>
                 Unrestricted 24/7 access to all campus facilities.
@@ -507,8 +507,8 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
 
         {/* Direct Tutoring Alternative Pathway Callout */}
         <div style={{
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(99, 102, 241, 0.08) 100%)',
-          border: '1px solid rgba(16, 185, 129, 0.35)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 8%, transparent) 100%)',
+          border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
           borderRadius: '1rem',
           padding: '1.5rem',
           marginBottom: '2rem',
@@ -536,7 +536,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
             href="/academy"
             className="btn btn-primary btn-sm"
             style={{
-              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+              background: 'var(--primary-strong)',
               fontWeight: 700,
               padding: '0.65rem 1.25rem',
               display: 'inline-flex',

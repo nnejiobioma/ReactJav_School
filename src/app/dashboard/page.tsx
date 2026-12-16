@@ -140,7 +140,7 @@ export default function StudentDashboardPage() {
                 <Link
                   href="/instructor"
                   className="btn btn-primary btn-sm"
-                  style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', gap: '0.45rem', fontWeight: 700 }}
+                  style={{ background: 'var(--primary-strong)', gap: '0.45rem', fontWeight: 700 }}
                 >
                   <GraduationCap size={15} />
                   <span>Open Instructor Studio</span>
@@ -240,8 +240,8 @@ export default function StudentDashboardPage() {
           marginBottom: '2.5rem',
           padding: '1.5rem 1.75rem',
           borderRadius: '1rem',
-          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(16, 185, 129, 0.08) 100%)',
-          border: '1px solid rgba(99, 102, 241, 0.3)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--success) 8%, transparent) 100%)',
+          border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -254,7 +254,7 @@ export default function StudentDashboardPage() {
               width: '46px',
               height: '46px',
               borderRadius: '50%',
-              background: 'rgba(99, 102, 241, 0.2)',
+              background: 'color-mix(in srgb, var(--primary) 20%, transparent)',
               border: '1px solid var(--primary)',
               display: 'flex',
               alignItems: 'center',
@@ -277,7 +277,7 @@ export default function StudentDashboardPage() {
                 {lastCheckpoint.lesson_title}
               </h3>
               {lastCheckpoint.last_position_seconds > 0 && !lastCheckpoint.is_completed && (
-                <span style={{ fontSize: '0.8rem', color: '#a5b4fc', marginTop: '0.25rem', display: 'inline-block' }}>
+                <span style={{ fontSize: '0.8rem', color: 'var(--primary)', marginTop: '0.25rem', display: 'inline-block' }}>
                   Stopped at playback position: <span style={{ fontFamily: 'monospace', fontWeight: 700 }}>{formatTimeMMSS(lastCheckpoint.last_position_seconds)}</span>
                 </span>
               )}
@@ -293,7 +293,7 @@ export default function StudentDashboardPage() {
               gap: '0.5rem',
               borderRadius: '0.75rem',
               background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%)',
-              boxShadow: '0 4px 14px rgba(99, 102, 241, 0.4)',
+              boxShadow: 'var(--shadow-md)',
             }}
           >
             <PlayCircle size={18} />
@@ -309,8 +309,8 @@ export default function StudentDashboardPage() {
         return (
           <div style={{
             marginBottom: '3.5rem',
-            background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(99, 102, 241, 0.05) 100%)',
-            border: '1px solid rgba(16, 185, 129, 0.35)',
+            background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 8%, transparent) 0%, color-mix(in srgb, var(--primary) 5%, transparent) 100%)',
+            border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
             borderRadius: '1.25rem',
             padding: '2rem',
             boxShadow: 'var(--shadow-md)',
@@ -324,7 +324,7 @@ export default function StudentDashboardPage() {
               gap: '1rem',
               marginBottom: '1.5rem',
               paddingBottom: '1.25rem',
-              borderBottom: '1px solid rgba(16, 185, 129, 0.2)',
+              borderBottom: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
             }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
@@ -334,12 +334,12 @@ export default function StudentDashboardPage() {
                   <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                     Cadence: {currentUser.tutoring_frequency || '2x per week'}
                   </span>
-                  <span style={{ color: 'var(--border-subtle)' }}>•</span>
+                  <span style={{ color: 'var(--text-muted)' }}>•</span>
                   <span style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.3rem',
-                    color: '#34d399',
+                    color: 'var(--success)',
                     fontSize: '0.8125rem',
                     fontWeight: 700,
                   }}>
@@ -361,7 +361,7 @@ export default function StudentDashboardPage() {
                   href="/live"
                   className="btn btn-primary btn-sm"
                   style={{
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                    background: 'var(--primary-strong)',
                     fontWeight: 700,
                     fontSize: '0.85rem',
                     padding: '0.55rem 1.15rem',
@@ -433,7 +433,7 @@ export default function StudentDashboardPage() {
                       width: '36px',
                       height: '36px',
                       borderRadius: '0.5rem',
-                      background: 'rgba(99, 102, 241, 0.15)',
+                      background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -473,7 +473,7 @@ export default function StudentDashboardPage() {
                       width: '36px',
                       height: '36px',
                       borderRadius: '0.5rem',
-                      background: 'rgba(236, 72, 153, 0.15)',
+                      background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -513,7 +513,7 @@ export default function StudentDashboardPage() {
                       width: '36px',
                       height: '36px',
                       borderRadius: '0.5rem',
-                      background: 'rgba(245, 158, 11, 0.15)',
+                      background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -553,7 +553,7 @@ export default function StudentDashboardPage() {
                       width: '36px',
                       height: '36px',
                       borderRadius: '0.5rem',
-                      background: 'rgba(16, 185, 129, 0.15)',
+                      background: 'color-mix(in srgb, var(--success) 15%, transparent)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -611,12 +611,12 @@ export default function StudentDashboardPage() {
                       width: '24px',
                       height: '24px',
                       borderRadius: '50%',
-                      background: idx === 0 ? 'rgba(16, 185, 129, 0.2)' : 'var(--bg-surface)',
-                      border: idx === 0 ? '1px solid #10b981' : '1px solid var(--border-subtle)',
+                      background: idx === 0 ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'var(--bg-surface)',
+                      border: idx === 0 ? '1px solid var(--success)' : '1px solid var(--border-subtle)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: idx === 0 ? '#10b981' : 'var(--text-muted)',
+                      color: idx === 0 ? 'var(--success)' : 'var(--text-muted)',
                       fontSize: '0.75rem',
                       fontWeight: 700,
                       flexShrink: 0,
@@ -669,7 +669,7 @@ export default function StudentDashboardPage() {
                     <div style={{
                       position: 'absolute',
                       inset: 0,
-                      background: 'linear-gradient(180deg, transparent 0%, rgba(10,13,20,0.85) 100%)',
+                      background: 'linear-gradient(180deg, transparent 0%, var(--bg-surface) 100%)',
                     }} />
                     <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
                       {isCompleted ? (
@@ -697,7 +697,7 @@ export default function StudentDashboardPage() {
                           <span style={{ color: 'var(--text-secondary)' }}>
                             {stats.completedLessons} of {stats.totalLessons} lessons
                           </span>
-                          <span style={{ fontWeight: 700, color: '#a5b4fc' }}>{stats.percentage}%</span>
+                          <span style={{ fontWeight: 700, color: 'var(--primary)' }}>{stats.percentage}%</span>
                         </div>
                         <div className="progress-track">
                           <div className="progress-fill" style={{ width: `${stats.percentage}%` }} />
@@ -790,12 +790,12 @@ export default function StudentDashboardPage() {
                 width: '56px',
                 height: '56px',
                 borderRadius: '14px',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                background: 'var(--primary-strong)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#fff',
-                boxShadow: '0 8px 16px rgba(99, 102, 241, 0.3)',
+                boxShadow: 'var(--shadow-md)',
               }}>
                 <GraduationCap size={30} />
               </div>
@@ -906,7 +906,7 @@ export default function StudentDashboardPage() {
             width: '100%',
             maxWidth: '750px',
             background: 'linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%)',
-            border: '2px solid rgba(139, 92, 246, 0.5)',
+            border: '2px solid color-mix(in srgb, var(--primary) 50%, transparent)',
             padding: '3rem 2.5rem',
             position: 'relative',
             textAlign: 'center',
@@ -937,7 +937,7 @@ export default function StudentDashboardPage() {
               borderRadius: '50%',
               background: 'var(--grad-primary)',
               margin: '0 auto 1.25rem',
-              boxShadow: '0 0 25px rgba(99, 102, 241, 0.6)',
+              boxShadow: 'var(--shadow-md)',
             }}>
               <GraduationCap size={32} color="#ffffff" />
             </div>

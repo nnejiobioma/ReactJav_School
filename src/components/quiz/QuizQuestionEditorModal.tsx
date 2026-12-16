@@ -209,9 +209,9 @@ export default function QuizQuestionEditorModal({
       <div 
         className="glass-card responsive-modal-card"
         style={{
-          border: '1px solid rgba(245, 158, 11, 0.35)',
-          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.7), 0 0 32px rgba(245, 158, 11, 0.15)',
-          background: 'linear-gradient(180deg, rgba(20, 24, 39, 0.98) 0%, rgba(13, 16, 28, 0.98) 100%)',
+          border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
+          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.7), 0 0 32px color-mix(in srgb, var(--warning) 15%, transparent)',
+          background: 'var(--bg-surface)',
         }}
       >
         {/* Modal Header */}
@@ -221,25 +221,25 @@ export default function QuizQuestionEditorModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: 'rgba(255, 255, 255, 0.02)',
+          background: 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
             <div style={{
               width: '42px',
               height: '42px',
               borderRadius: '10px',
-              background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+              background: 'var(--warning-strong)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: '#ffffff',
-              boxShadow: '0 4px 12px rgba(245, 158, 11, 0.35)',
+              boxShadow: 'var(--shadow-md)',
             }}>
               <HelpCircle size={22} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                   Checkpoint Assessment Builder
                 </h3>
                 <span className="badge badge-amber" style={{ fontSize: '0.8125rem', padding: '0.15rem 0.5rem' }}>
@@ -257,8 +257,8 @@ export default function QuizQuestionEditorModal({
               onClick={handleAddQuestion}
               className="btn btn-primary btn-sm"
               style={{
-                background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-                borderColor: '#d97706',
+                background: 'var(--warning-strong)',
+                borderColor: 'var(--warning)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.35rem',
@@ -271,7 +271,7 @@ export default function QuizQuestionEditorModal({
             <button aria-label="Close builder"
               onClick={onClose}
               style={{
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: 'color-mix(in srgb, var(--text-primary) 5%, transparent)',
                 border: '1px solid var(--border-subtle)',
                 borderRadius: '0.5rem',
                 width: '34px',
@@ -292,13 +292,13 @@ export default function QuizQuestionEditorModal({
         {/* Validation Alert */}
         {validationError && (
           <div style={{
-            background: 'rgba(239, 68, 68, 0.15)',
-            borderBottom: '1px solid rgba(239, 68, 68, 0.3)',
+            background: 'color-mix(in srgb, var(--danger) 15%, transparent)',
+            borderBottom: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
             padding: '0.65rem 1.5rem',
             display: 'flex',
             alignItems: 'center',
             gap: '0.5rem',
-            color: '#fca5a5',
+            color: 'var(--danger)',
             fontSize: '0.85rem',
           }}>
             <AlertCircle size={16} />
@@ -312,7 +312,7 @@ export default function QuizQuestionEditorModal({
           <div 
             className="quiz-modal-sidebar"
             style={{
-              background: 'rgba(0, 0, 0, 0.25)',
+              background: 'var(--bg-inset)',
               borderRight: '1px solid var(--border-subtle)',
               padding: '1rem',
               overflowY: 'auto',
@@ -363,7 +363,7 @@ export default function QuizQuestionEditorModal({
                   style={{
                     padding: '0.75rem 0.85rem',
                     borderRadius: '0.65rem',
-                    background: isActive ? 'rgba(245, 158, 11, 0.15)' : 'rgba(255, 255, 255, 0.03)',
+                    background: isActive ? 'color-mix(in srgb, var(--warning) 15%, transparent)' : 'color-mix(in srgb, var(--text-primary) 3%, transparent)',
                     border: isActive ? '1px solid var(--accent-amber)' : '1px solid var(--border-subtle)',
                     cursor: 'pointer',
                     transition: 'all 0.18s ease',
@@ -376,7 +376,7 @@ export default function QuizQuestionEditorModal({
                     <span style={{
                       fontSize: '0.8rem',
                       fontWeight: 700,
-                      color: isActive ? 'var(--accent-amber)' : '#ffffff',
+                      color: isActive ? 'var(--accent-amber)' : 'var(--text-primary)',
                     }}>
                       Question #{idx + 1}
                     </span>
@@ -420,7 +420,7 @@ export default function QuizQuestionEditorModal({
                 gap: '0.75rem',
               }}>
                 <div>
-                  <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                  <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                     Editing Question #{activeQuestionIdx + 1}
                   </h4>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
@@ -466,9 +466,9 @@ export default function QuizQuestionEditorModal({
                     type="button"
                     onClick={() => handleDeleteQuestion(activeQuestionIdx)}
                     style={{
-                      background: 'rgba(239, 68, 68, 0.1)',
-                      border: '1px solid rgba(239, 68, 68, 0.3)',
-                      color: '#f87171',
+                      background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+                      color: 'var(--danger)',
                       borderRadius: '0.4rem',
                       padding: '0.35rem 0.65rem',
                       cursor: 'pointer',
@@ -487,7 +487,7 @@ export default function QuizQuestionEditorModal({
 
               {/* Question Prompt Field */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.4rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
                   Question Prompt / Problem Statement
                 </label>
                 <textarea
@@ -501,7 +501,7 @@ export default function QuizQuestionEditorModal({
                     borderRadius: '0.65rem',
                     background: 'var(--bg-surface)',
                     border: '1px solid var(--border-subtle)',
-                    color: '#ffffff',
+                    color: 'var(--text-primary)',
                     fontSize: '0.95rem',
                     lineHeight: 1.5,
                   }}
@@ -513,7 +513,7 @@ export default function QuizQuestionEditorModal({
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
                   <div>
-                    <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', display: 'block' }}>
+                    <label style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', display: 'block' }}>
                       Answer Options (Select the correct option with the radio button)
                     </label>
                     <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -542,8 +542,8 @@ export default function QuizQuestionEditorModal({
                           display: 'flex',
                           alignItems: 'center',
                           gap: '0.75rem',
-                          background: isCorrect ? 'rgba(16, 185, 129, 0.08)' : 'var(--bg-surface)',
-                          border: isCorrect ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid var(--border-subtle)',
+                          background: isCorrect ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'var(--bg-surface)',
+                          border: isCorrect ? '1px solid color-mix(in srgb, var(--success) 40%, transparent)' : '1px solid var(--border-subtle)',
                           borderRadius: '0.65rem',
                           padding: '0.6rem 0.85rem',
                         }}
@@ -567,7 +567,7 @@ export default function QuizQuestionEditorModal({
                             name={`correct_opt_${activeQuestionIdx}`}
                             checked={isCorrect}
                             onChange={() => handleUpdateCurrentQuestion('correct_option_index', optIdx)}
-                            style={{ accentColor: '#10b981', width: '16px', height: '16px', cursor: 'pointer' }}
+                            style={{ accentColor: 'var(--success)', width: '16px', height: '16px', cursor: 'pointer' }}
                           />
                           <span>Option {String.fromCharCode(65 + optIdx)}</span>
                         </label>
@@ -582,9 +582,9 @@ export default function QuizQuestionEditorModal({
                             flexGrow: 1,
                             padding: '0.45rem 0.75rem',
                             borderRadius: '0.4rem',
-                            background: 'rgba(0,0,0,0.3)',
-                            border: isCorrect ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid var(--border-subtle)',
-                            color: '#ffffff',
+                            background: 'var(--bg-inset)',
+                            border: isCorrect ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid var(--border-subtle)',
+                            color: 'var(--text-primary)',
                             fontSize: '0.875rem',
                           }}
                           placeholder={`Option ${String.fromCharCode(65 + optIdx)} text...`}
@@ -619,7 +619,7 @@ export default function QuizQuestionEditorModal({
                               alignItems: 'center',
                             }}
                             title="Remove this option"
-                            onMouseEnter={(e) => (e.currentTarget.style.color = '#ef4444')}
+                            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--danger)')}
                             onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
                           >
                             <X size={16} />
@@ -633,7 +633,7 @@ export default function QuizQuestionEditorModal({
 
               {/* Explanation Field */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.4rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
                   Explanation / Answer Rationale
                 </label>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
@@ -650,7 +650,7 @@ export default function QuizQuestionEditorModal({
                     borderRadius: '0.5rem',
                     background: 'var(--bg-surface)',
                     border: '1px solid var(--border-subtle)',
-                    color: '#c7d2fe',
+                    color: 'var(--primary)',
                     fontSize: '0.85rem',
                     lineHeight: 1.5,
                   }}
@@ -668,10 +668,10 @@ export default function QuizQuestionEditorModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: 'rgba(255, 255, 255, 0.02)',
+          background: 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
         }}>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-            Total Questions configured: <strong style={{ color: '#ffffff' }}>{questions.length}</strong>
+            Total Questions configured: <strong style={{ color: 'var(--text-primary)' }}>{questions.length}</strong>
           </span>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -688,12 +688,12 @@ export default function QuizQuestionEditorModal({
               onClick={handleSaveAll}
               className="btn btn-primary"
               style={{
-                background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-                borderColor: '#d97706',
+                background: 'var(--warning-strong)',
+                borderColor: 'var(--warning)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                boxShadow: '0 4px 14px rgba(245, 158, 11, 0.4)',
+                boxShadow: 'var(--shadow-md)',
               }}
             >
               <Save size={16} />

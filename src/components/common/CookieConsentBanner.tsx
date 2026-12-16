@@ -33,11 +33,11 @@ export default function CookieConsentBanner() {
         width: 'calc(100% - 2.5rem)',
         maxWidth: '860px',
         zIndex: 9990,
-        background: 'rgba(15, 23, 42, 0.92)',
-        border: '1px solid rgba(129, 140, 248, 0.3)',
+        background: 'var(--bg-surface)',
+        border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
         borderRadius: '1.25rem',
         padding: '1.25rem 1.5rem',
-        boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.15)',
+        boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 30px color-mix(in srgb, var(--primary) 15%, transparent)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -52,8 +52,8 @@ export default function CookieConsentBanner() {
             width: '2.5rem',
             height: '2.5rem',
             borderRadius: '0.75rem',
-            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25))',
-            border: '1px solid rgba(129, 140, 248, 0.3)',
+            background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 25%, transparent), color-mix(in srgb, var(--primary) 25%, transparent))',
+            border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -61,11 +61,11 @@ export default function CookieConsentBanner() {
             marginTop: '2px',
           }}
         >
-          <Cookie size={20} color="#a5b4fc" />
+          <Cookie size={20} color="var(--primary)" />
         </div>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-            <span style={{ fontSize: '0.92rem', fontWeight: 700, color: '#ffffff' }}>
+            <span style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               We Value Your Privacy & Learning Experience
             </span>
             <span
@@ -74,8 +74,8 @@ export default function CookieConsentBanner() {
                 fontWeight: 700,
                 padding: '0.15rem 0.5rem',
                 borderRadius: '9999px',
-                background: 'rgba(99, 102, 241, 0.2)',
-                color: '#a5b4fc',
+                background: 'color-mix(in srgb, var(--primary) 20%, transparent)',
+                color: 'var(--primary)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
               }}
@@ -95,14 +95,14 @@ export default function CookieConsentBanner() {
             and remember IDE settings. Learn more in our{' '}
             <Link
               href="/cookies"
-              style={{ color: '#a5b4fc', textDecoration: 'underline', fontWeight: 600 }}
+              style={{ color: 'var(--primary)', textDecoration: 'underline', fontWeight: 600 }}
             >
               Cookie Policy
             </Link>{' '}
             and{' '}
             <Link
               href="/privacy"
-              style={{ color: '#a5b4fc', textDecoration: 'underline', fontWeight: 600 }}
+              style={{ color: 'var(--primary)', textDecoration: 'underline', fontWeight: 600 }}
             >
               Privacy Policy
             </Link>.

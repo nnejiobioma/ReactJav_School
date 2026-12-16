@@ -109,9 +109,9 @@ export default function AdminAccessPage() {
             gap: '0.4rem',
             padding: '0.35rem 0.85rem',
             borderRadius: '9999px',
-            background: 'rgba(245, 158, 11, 0.1)',
-            border: '1px solid rgba(245, 158, 11, 0.3)',
-            color: '#fbbf24',
+            background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
+            color: 'var(--warning)',
             fontSize: '0.75rem',
             fontWeight: 700,
             textTransform: 'uppercase',
@@ -122,7 +122,7 @@ export default function AdminAccessPage() {
             <span>Registrar & Academic Bursar Console</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
             Student Subscription & Intranet Clearance
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
@@ -171,8 +171,8 @@ export default function AdminAccessPage() {
           <span>Tuition & Bursar Clearance</span>
           {pendingCount > 0 && (
             <span style={{
-              background: 'rgba(245, 158, 11, 0.2)',
-              color: '#fbbf24',
+              background: 'color-mix(in srgb, var(--warning) 20%, transparent)',
+              color: 'var(--warning)',
               fontSize: '0.8125rem',
               padding: '0.15rem 0.5rem',
               borderRadius: '9999px',
@@ -231,8 +231,8 @@ export default function AdminAccessPage() {
       ) : activeTab === 'attendance' ? (
         <div>
           <div style={{
-            background: 'rgba(16, 185, 129, 0.08)',
-            border: '1px solid rgba(16, 185, 129, 0.25)',
+            background: 'color-mix(in srgb, var(--success) 8%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
             borderRadius: '1rem',
             padding: '1.25rem 1.5rem',
             marginBottom: '2rem',
@@ -243,7 +243,7 @@ export default function AdminAccessPage() {
             gap: '1rem'
           }}>
             <div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.25rem' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
                 Dean & Bursar Attendance Verification Audit
               </h3>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0 }}>
@@ -266,9 +266,9 @@ export default function AdminAccessPage() {
         <div style={{
           padding: '0.85rem 1.25rem',
           borderRadius: '0.75rem',
-          background: 'rgba(16, 185, 129, 0.15)',
-          border: '1px solid rgba(16, 185, 129, 0.4)',
-          color: '#34d399',
+          background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)',
+          color: 'var(--success)',
           fontSize: '0.85rem',
           fontWeight: 600,
           marginBottom: '1.5rem',
@@ -296,7 +296,7 @@ export default function AdminAccessPage() {
             </span>
             <Clock size={18} color="var(--accent-amber)" />
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#fbbf24' }}>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--warning)' }}>
             {pendingCount}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
@@ -311,7 +311,7 @@ export default function AdminAccessPage() {
             </span>
             <Users size={18} color="var(--accent-emerald)" />
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#34d399' }}>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--success)' }}>
             {activeCount}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
@@ -326,7 +326,7 @@ export default function AdminAccessPage() {
             </span>
             <DollarSign size={18} color="var(--primary)" />
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff' }}>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             ${totalRevenue.toLocaleString()}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
@@ -341,7 +341,7 @@ export default function AdminAccessPage() {
             </span>
             <ShieldCheck size={18} color="var(--text-muted)" />
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#a5b4fc' }}>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--primary)' }}>
             {totalRequests}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
@@ -374,7 +374,7 @@ export default function AdminAccessPage() {
                 padding: '0.4rem 0.85rem',
                 borderRadius: '0.5rem',
                 border: 'none',
-                background: filterStatus === tab.id ? 'var(--primary)' : 'transparent',
+                background: filterStatus === tab.id ? 'var(--primary-strong)' : 'transparent',
                 color: filterStatus === tab.id ? '#ffffff' : 'var(--text-secondary)',
                 fontSize: '0.8rem',
                 fontWeight: 600,
@@ -426,7 +426,7 @@ export default function AdminAccessPage() {
                         style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover' }}
                       />
                       <div>
-                        <span style={{ fontWeight: 700, color: '#ffffff', display: 'block' }}>
+                        <span style={{ fontWeight: 700, color: 'var(--text-primary)', display: 'block' }}>
                           {req.user_name}
                         </span>
                         <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -438,7 +438,7 @@ export default function AdminAccessPage() {
 
                   {/* Plan */}
                   <td style={{ padding: '1.25rem' }}>
-                    <span style={{ fontWeight: 600, color: '#ffffff' }}>{req.plan_name}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{req.plan_name}</span>
                     <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                       ${req.amount_paid} tuition paid
                     </span>
@@ -446,7 +446,7 @@ export default function AdminAccessPage() {
 
                   {/* Payment Details */}
                   <td style={{ padding: '1.25rem' }}>
-                    <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#a5b4fc', display: 'block' }}>
+                    <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--primary)', display: 'block' }}>
                       {req.payment_reference}
                     </span>
                     <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
@@ -524,7 +524,7 @@ export default function AdminAccessPage() {
                       <button
                         onClick={() => handleGrant(req.id, req.user_name)}
                         className="btn btn-secondary btn-sm"
-                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.8125rem', color: '#a5b4fc' }}
+                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.8125rem', color: 'var(--primary)' }}
                       >
                         <RefreshCw size={12} />
                         <span>Re-evaluate & Grant</span>

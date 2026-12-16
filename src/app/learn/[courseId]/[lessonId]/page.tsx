@@ -177,7 +177,7 @@ export default function CoursePlayerPage() {
   if (!course || !currentLesson) {
     return (
       <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-        <h2 style={{ marginBottom: '1rem', color: '#ffffff' }}>Loading Learning Session...</h2>
+        <h2 style={{ marginBottom: '1rem', color: 'var(--text-primary)' }}>Loading Learning Session...</h2>
       </div>
     );
   }
@@ -210,8 +210,8 @@ export default function CoursePlayerPage() {
             width: '4.5rem',
             height: '4.5rem',
             borderRadius: '1.25rem',
-            background: 'rgba(245, 158, 11, 0.12)',
-            border: '1px solid rgba(245, 158, 11, 0.3)',
+            background: 'color-mix(in srgb, var(--warning) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -226,11 +226,11 @@ export default function CoursePlayerPage() {
             gap: '0.4rem',
             padding: '0.3rem 0.8rem',
             borderRadius: '9999px',
-            background: 'rgba(245, 158, 11, 0.1)',
-            border: '1px solid rgba(245, 158, 11, 0.25)',
+            background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
             fontSize: '0.75rem',
             fontWeight: 700,
-            color: '#fbbf24',
+            color: 'var(--warning)',
             marginBottom: '1rem',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
@@ -239,7 +239,7 @@ export default function CoursePlayerPage() {
             <span>Programme Tuition Required</span>
           </div>
 
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
             Lesson Access Locked
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
@@ -479,8 +479,8 @@ export default function CoursePlayerPage() {
                 marginBottom: '1rem',
                 padding: '0.75rem 1.25rem',
                 borderRadius: '0.75rem',
-                background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%)',
-                border: '1px solid rgba(99, 102, 241, 0.35)',
+                background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 15%, transparent) 0%, color-mix(in srgb, var(--success) 10%, transparent) 100%)',
+                border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -492,11 +492,11 @@ export default function CoursePlayerPage() {
                     width: '8px',
                     height: '8px',
                     borderRadius: '50%',
-                    background: '#10b981',
-                    boxShadow: '0 0 8px #10b981',
+                    background: 'var(--success-strong)',
+                    boxShadow: 'var(--shadow-md)',
                   }} />
-                  <span style={{ fontSize: '0.875rem', color: '#ffffff', fontWeight: 600 }}>
-                    Resuming playback at <span style={{ color: '#a5b4fc', fontFamily: 'monospace' }}>{formatTimeMMSS(lastPosition)}</span> where you stopped.
+                  <span style={{ fontSize: '0.875rem', color: 'var(--text-primary)', fontWeight: 600 }}>
+                    Resuming playback at <span style={{ color: 'var(--primary)', fontFamily: 'monospace' }}>{formatTimeMMSS(lastPosition)}</span> where you stopped.
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
@@ -578,8 +578,8 @@ export default function CoursePlayerPage() {
                         alignItems: 'center',
                         gap: '0.4rem',
                         color: 'var(--primary)',
-                        borderColor: 'rgba(99, 102, 241, 0.35)',
-                        background: 'rgba(99, 102, 241, 0.08)',
+                        borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)',
+                        background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
                       }}
                       title="Edit Article Rich Text & Pictures"
                     >
@@ -620,14 +620,14 @@ export default function CoursePlayerPage() {
           <div style={{ marginBottom: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
               {parentLesson ? (
-                <span className="badge badge-indigo" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#a5b4fc', border: '1px solid rgba(99, 102, 241, 0.3)' }}>
+                <span className="badge badge-indigo" style={{ background: 'color-mix(in srgb, var(--primary) 15%, transparent)', color: 'var(--primary)', border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)' }}>
                   Sub-lesson of {parentLesson.title}
                 </span>
               ) : (
                 <span className="badge badge-primary">Main Lesson</span>
               )}
             </div>
-            <h1 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.75rem' }}>
+            <h1 style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
               {currentLesson.title}
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
@@ -645,7 +645,7 @@ export default function CoursePlayerPage() {
                 padding: '0.75rem 0.5rem',
                 fontSize: '0.9rem',
                 fontWeight: 600,
-                color: activeTab === 'summary' ? '#ffffff' : 'var(--text-muted)',
+                color: activeTab === 'summary' ? 'var(--text-primary)' : 'var(--text-muted)',
                 borderBottom: activeTab === 'summary' ? '2px solid var(--primary)' : '2px solid transparent',
                 cursor: 'pointer',
                 display: 'flex',
@@ -666,7 +666,7 @@ export default function CoursePlayerPage() {
                 padding: '0.75rem 0.5rem',
                 fontSize: '0.9rem',
                 fontWeight: 600,
-                color: activeTab === 'notes' ? '#ffffff' : 'var(--text-muted)',
+                color: activeTab === 'notes' ? 'var(--text-primary)' : 'var(--text-muted)',
                 borderBottom: activeTab === 'notes' ? '2px solid var(--primary)' : '2px solid transparent',
                 cursor: 'pointer',
                 display: 'flex',
@@ -687,7 +687,7 @@ export default function CoursePlayerPage() {
                 padding: '0.75rem 0.5rem',
                 fontSize: '0.9rem',
                 fontWeight: 600,
-                color: activeTab === 'qa' ? '#ffffff' : 'var(--text-muted)',
+                color: activeTab === 'qa' ? 'var(--text-primary)' : 'var(--text-muted)',
                 borderBottom: activeTab === 'qa' ? '2px solid var(--primary)' : '2px solid transparent',
                 cursor: 'pointer',
                 display: 'flex',
@@ -708,7 +708,7 @@ export default function CoursePlayerPage() {
                 padding: '0.75rem 0.5rem',
                 fontSize: '0.9rem',
                 fontWeight: 600,
-                color: activeTab === 'resources' ? '#ffffff' : 'var(--text-muted)',
+                color: activeTab === 'resources' ? 'var(--text-primary)' : 'var(--text-muted)',
                 borderBottom: activeTab === 'resources' ? '2px solid var(--primary)' : '2px solid transparent',
                 cursor: 'pointer',
                 display: 'flex',
@@ -726,7 +726,7 @@ export default function CoursePlayerPage() {
           {activeTab === 'summary' && (
             <div className="glass-card" style={{ padding: '1.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-                <h3 style={{ fontSize: '1.1rem', color: '#ffffff', margin: 0 }}>
+                <h3 style={{ fontSize: '1.1rem', color: 'var(--text-primary)', margin: 0 }}>
                   Summary & Key Takeaways
                 </h3>
                 {canEdit && (
@@ -738,8 +738,8 @@ export default function CoursePlayerPage() {
                       alignItems: 'center',
                       gap: '0.4rem',
                       color: 'var(--primary)',
-                      borderColor: 'rgba(99, 102, 241, 0.35)',
-                      background: 'rgba(99, 102, 241, 0.08)',
+                      borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)',
+                      background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
                     }}
                     title="Edit Summary & Key Takeaways"
                   >
@@ -757,7 +757,7 @@ export default function CoursePlayerPage() {
                 borderRadius: '0.65rem',
                 borderLeft: '4px solid var(--primary)',
                 fontSize: '0.875rem',
-                color: '#c7d2fe',
+                color: 'var(--primary)',
                 lineHeight: 1.6,
               }}>
                 <strong>Implementation Tip:</strong> {tipContent}
@@ -770,7 +770,7 @@ export default function CoursePlayerPage() {
             <div className="glass-card" style={{ padding: '1.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.1rem', color: '#ffffff', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.1rem', color: 'var(--text-primary)', margin: 0 }}>
                     Lecture Notes & Key Concepts
                   </h3>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -786,8 +786,8 @@ export default function CoursePlayerPage() {
                       alignItems: 'center',
                       gap: '0.4rem',
                       color: 'var(--primary)',
-                      borderColor: 'rgba(99, 102, 241, 0.35)',
-                      background: 'rgba(99, 102, 241, 0.08)',
+                      borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)',
+                      background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
                     }}
                     title="Edit Lecture Notes & Key Concepts"
                   >
@@ -807,7 +807,7 @@ export default function CoursePlayerPage() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <BookOpen size={17} color="var(--primary)" />
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                       My Personal Study Notes & Workspace
                     </h4>
                   </div>
@@ -846,7 +846,7 @@ export default function CoursePlayerPage() {
                   style={{
                     width: '100%',
                     padding: '1rem',
-                    background: 'rgba(10, 13, 20, 0.7)',
+                    background: 'var(--bg-surface)',
                     border: '1px solid var(--border-subtle)',
                     borderRadius: '0.75rem',
                     color: 'var(--text-primary)',
@@ -866,7 +866,7 @@ export default function CoursePlayerPage() {
             <div className="glass-card" style={{ padding: '1.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.1rem', color: '#ffffff', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.1rem', color: 'var(--text-primary)', margin: 0 }}>
                     Discussion / Q&A ({qaItems.length})
                   </h3>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -884,8 +884,8 @@ export default function CoursePlayerPage() {
                         alignItems: 'center',
                         gap: '0.4rem',
                         color: 'var(--primary)',
-                        borderColor: 'rgba(99, 102, 241, 0.35)',
-                        background: 'rgba(99, 102, 241, 0.08)',
+                        borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)',
+                        background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
                       }}
                       title="Edit & Manage Q&A Threads"
                     >
@@ -917,7 +917,7 @@ export default function CoursePlayerPage() {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                        <span style={{ fontWeight: 600, fontSize: '0.85rem', color: '#ffffff' }}>{item.user_name}</span>
+                        <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>{item.user_name}</span>
                         <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{item.time_ago}</span>
                       </div>
                       {canEdit && (
@@ -947,7 +947,7 @@ export default function CoursePlayerPage() {
                       <div style={{
                         marginTop: '0.75rem',
                         padding: '0.75rem 1rem',
-                        background: 'rgba(99, 102, 241, 0.08)',
+                        background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
                         borderRadius: '0.5rem',
                         borderLeft: '3px solid var(--primary)',
                       }}>
@@ -972,7 +972,7 @@ export default function CoursePlayerPage() {
             <div className="glass-card" style={{ padding: '1.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.1rem', color: '#ffffff', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.1rem', color: 'var(--text-primary)', margin: 0 }}>
                     Downloadable Resources ({resources.length})
                   </h3>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -988,8 +988,8 @@ export default function CoursePlayerPage() {
                       alignItems: 'center',
                       gap: '0.4rem',
                       color: 'var(--primary)',
-                      borderColor: 'rgba(99, 102, 241, 0.35)',
-                      background: 'rgba(99, 102, 241, 0.08)',
+                      borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)',
+                      background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
                     }}
                     title="Edit & Add Downloadable Resources"
                   >
@@ -1020,7 +1020,7 @@ export default function CoursePlayerPage() {
                         width: '36px',
                         height: '36px',
                         borderRadius: '8px',
-                        background: 'rgba(99, 102, 241, 0.1)',
+                        background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1029,7 +1029,7 @@ export default function CoursePlayerPage() {
                         <FileText size={18} />
                       </div>
                       <div>
-                        <span style={{ fontSize: '0.875rem', fontWeight: 600, color: '#ffffff', display: 'block' }}>
+                        <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block' }}>
                           {res.name}
                         </span>
                         <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -1083,7 +1083,7 @@ export default function CoursePlayerPage() {
               position: 'absolute',
               top: 0,
               right: 0,
-              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(139, 92, 246, 0.1) 100%)',
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 25%, transparent) 0%, color-mix(in srgb, var(--primary) 10%, transparent) 100%)',
               padding: '0.4rem 1.25rem',
               borderBottomLeftRadius: '0.75rem',
               fontSize: '0.75rem',
@@ -1105,7 +1105,7 @@ export default function CoursePlayerPage() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#ffffff',
-                boxShadow: '0 8px 16px rgba(99, 102, 241, 0.35)',
+                boxShadow: 'var(--shadow-md)',
                 flexShrink: 0,
               }}>
                 <GraduationCap size={28} />
@@ -1228,7 +1228,7 @@ export default function CoursePlayerPage() {
               <Link
                 href="/cbt"
                 className="btn btn-secondary btn-sm"
-                style={{ color: 'var(--accent-amber)', borderColor: 'rgba(245, 158, 11, 0.3)' }}
+                style={{ color: 'var(--accent-amber)', borderColor: 'color-mix(in srgb, var(--warning) 30%, transparent)' }}
               >
                 <Award size={15} />
                 <span>Take CDT Certification Exam</span>
@@ -1297,7 +1297,7 @@ export default function CoursePlayerPage() {
               maxWidth: '520px',
               padding: '1.75rem',
               borderRadius: '1rem',
-              border: '1px solid rgba(99, 102, 241, 0.35)',
+              border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
               boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
             }}
           >
@@ -1308,7 +1308,7 @@ export default function CoursePlayerPage() {
               <button aria-label="Close"
                 onClick={() => setIsAskModalOpen(false)}
                 style={{
-                  background: 'rgba(255,255,255,0.05)',
+                  background: 'color-mix(in srgb, var(--text-primary) 5%, transparent)',
                   border: '1px solid var(--border-subtle)',
                   borderRadius: '0.4rem',
                   color: 'var(--text-muted)',
@@ -1337,7 +1337,7 @@ export default function CoursePlayerPage() {
                     borderRadius: '0.5rem',
                     background: 'var(--bg-surface)',
                     border: '1px solid var(--border-subtle)',
-                    color: '#ffffff',
+                    color: 'var(--text-primary)',
                     fontSize: '0.9rem',
                     lineHeight: 1.5,
                   }}

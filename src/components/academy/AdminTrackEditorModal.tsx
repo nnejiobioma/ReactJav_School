@@ -82,7 +82,7 @@ export default function AdminTrackEditorModal({
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(5, 8, 16, 0.82)',
+        background: 'var(--bg-surface)',
         backdropFilter: 'blur(10px)',
         display: 'flex',
         alignItems: 'center',
@@ -102,7 +102,7 @@ export default function AdminTrackEditorModal({
           padding: 0,
           borderRadius: '1.25rem',
           border: '1px solid var(--border-accent)',
-          boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(16, 185, 129, 0.2)',
+          boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.8), 0 0 40px color-mix(in srgb, var(--success) 20%, transparent)',
           overflow: 'hidden',
           background: 'var(--bg-surface)',
         }}
@@ -125,7 +125,7 @@ export default function AdminTrackEditorModal({
                 width: '34px',
                 height: '34px',
                 borderRadius: '0.5rem',
-                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                background: 'var(--success-strong)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -177,9 +177,9 @@ export default function AdminTrackEditorModal({
               style={{
                 padding: '0.75rem 1rem',
                 borderRadius: '0.5rem',
-                background: 'rgba(16, 185, 129, 0.15)',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
-                color: '#34d399',
+                background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+                color: 'var(--success)',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 display: 'flex',
@@ -372,8 +372,8 @@ export default function AdminTrackEditorModal({
               onClick={handleSave}
               className="btn btn-primary btn-sm"
               style={{
-                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                boxShadow: '0 4px 14px -2px rgba(16, 185, 129, 0.4)',
+                background: 'var(--primary-strong)',
+                boxShadow: 'var(--shadow-md)',
                 gap: '0.35rem',
                 fontWeight: 700,
               }}

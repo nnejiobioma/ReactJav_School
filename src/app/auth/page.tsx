@@ -422,9 +422,9 @@ function AuthContent() {
           gap: '0.4rem',
           padding: '0.25rem 0.75rem',
           borderRadius: '9999px',
-          background: isFirebaseConfigured() ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.12)',
-          border: isFirebaseConfigured() ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(245, 158, 11, 0.3)',
-          color: isFirebaseConfigured() ? '#10b981' : '#fbbf24',
+          background: isFirebaseConfigured() ? 'color-mix(in srgb, var(--success) 12%, transparent)' : 'color-mix(in srgb, var(--warning) 12%, transparent)',
+          border: isFirebaseConfigured() ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
+          color: isFirebaseConfigured() ? 'var(--success)' : 'var(--warning)',
           fontSize: '0.75rem',
           fontWeight: 700,
           marginTop: '0.75rem',
@@ -467,8 +467,8 @@ function AuthContent() {
               width: '56px',
               height: '56px',
               borderRadius: '0.75rem',
-              background: 'rgba(99, 102, 241, 0.25)',
-              border: '1px solid rgba(99, 102, 241, 0.4)',
+              background: 'color-mix(in srgb, var(--primary) 25%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--primary) 40%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -588,7 +588,7 @@ function AuthContent() {
               onClick={handleSignOut}
               className="btn btn-secondary btn-sm"
               title="Sign Out"
-              style={{ color: '#ef4444' }}
+              style={{ color: 'var(--danger)' }}
             >
               <LogOut size={14} />
               <span>Sign Out</span>
@@ -655,9 +655,9 @@ function AuthContent() {
           gap: '0.75rem',
           padding: '0.85rem 1rem',
           borderRadius: '0.75rem',
-          background: 'rgba(239, 68, 68, 0.12)',
-          border: '1px solid rgba(239, 68, 68, 0.35)',
-          color: '#fca5a5',
+          background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
+          color: 'var(--danger)',
           fontSize: '0.86rem',
           marginBottom: '1.5rem',
         }}>
@@ -676,7 +676,7 @@ function AuthContent() {
                 width: '2.5rem',
                 height: '2.5rem',
                 borderRadius: '0.65rem',
-                background: 'rgba(99, 102, 241, 0.15)',
+                background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -699,9 +699,9 @@ function AuthContent() {
                 <div style={{
                   padding: '1.25rem',
                   borderRadius: '0.75rem',
-                  background: 'rgba(16, 185, 129, 0.12)',
-                  border: '1px solid rgba(16, 185, 129, 0.35)',
-                  color: '#10b981',
+                  background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+                  color: 'var(--success)',
                   fontSize: '0.88rem',
                   lineHeight: 1.5,
                   display: 'flex',
@@ -721,13 +721,13 @@ function AuthContent() {
                 <div style={{
                   padding: '1.1rem 1.25rem',
                   borderRadius: '0.75rem',
-                  background: 'rgba(245, 158, 11, 0.08)',
-                  border: '1px solid rgba(245, 158, 11, 0.25)',
+                  background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
                   fontSize: '0.82rem',
                   lineHeight: 1.55,
                   color: 'var(--text-secondary)',
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: '#d97706', marginBottom: '0.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '0.5rem' }}>
                     <AlertCircle size={16} />
                     <span>If the reset email does not appear in your inbox:</span>
                   </div>
@@ -835,7 +835,7 @@ function AuthContent() {
                 width: '2.5rem',
                 height: '2.5rem',
                 borderRadius: '0.65rem',
-                background: 'rgba(168, 85, 247, 0.15)',
+                background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -857,9 +857,9 @@ function AuthContent() {
               <div style={{
                 padding: '1.25rem',
                 borderRadius: '0.75rem',
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
-                color: '#10b981',
+                background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+                color: 'var(--success)',
                 fontSize: '0.88rem',
                 marginBottom: '1.5rem',
                 display: 'flex',
@@ -892,7 +892,7 @@ function AuthContent() {
                 {(requiresRecentLogin || (!oobCodeParam && !!currentUser)) && (
                   <div>
                     <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block', marginBottom: '0.4rem' }}>
-                      Current Password {requiresRecentLogin && <span style={{ color: '#d97706', fontWeight: 700 }}>* (Required to verify identity)</span>}
+                      Current Password {requiresRecentLogin && <span style={{ color: 'var(--warning)', fontWeight: 700 }}>* (Required to verify identity)</span>}
                     </label>
                     <input
                       type="password"
@@ -960,12 +960,12 @@ function AuthContent() {
                   <div style={{
                     padding: '1rem',
                     borderRadius: '0.75rem',
-                    background: 'rgba(245, 158, 11, 0.1)',
-                    border: '1px solid rgba(245, 158, 11, 0.3)',
+                    background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
                     fontSize: '0.82rem',
                     marginTop: '0.25rem',
                   }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: '#d97706', marginBottom: '0.35rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '0.35rem' }}>
                       <AlertCircle size={15} />
                       <span>Don't know your current password?</span>
                     </div>
@@ -1321,7 +1321,7 @@ function AuthContent() {
           position: 'fixed',
           bottom: '2rem',
           right: '2rem',
-          background: 'rgba(99, 102, 241, 0.95)',
+          background: 'var(--primary-strong)',
           color: '#ffffff',
           padding: '0.75rem 1.25rem',
           borderRadius: '0.75rem',

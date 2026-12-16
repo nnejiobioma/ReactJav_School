@@ -103,7 +103,7 @@ export default function ProgrammeCheckoutModal({
             position: 'absolute',
             top: '1.25rem',
             right: '1.25rem',
-            background: 'rgba(255, 255, 255, 0.08)',
+            background: 'color-mix(in srgb, var(--text-primary) 8%, transparent)',
             border: 'none',
             color: 'var(--text-secondary)',
             borderRadius: '50%',
@@ -141,8 +141,8 @@ export default function ProgrammeCheckoutModal({
 
             {/* Price & Summary Box */}
             <div style={{
-              background: 'rgba(99, 102, 241, 0.08)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
+              background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
               borderRadius: '1rem',
               padding: '1.25rem',
               marginBottom: '1.5rem',
@@ -153,10 +153,10 @@ export default function ProgrammeCheckoutModal({
               gap: '1rem',
             }}>
               <div>
-                <span style={{ fontSize: '0.75rem', color: '#a5b4fc', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>
                   Programme Tuition Fee
                 </span>
-                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#ffffff', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
                   {formattedPrice}
                 </div>
                 <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -169,7 +169,7 @@ export default function ProgrammeCheckoutModal({
                   <Clock size={14} color="var(--primary)" />
                   <span>{course.duration_weeks || 12} Weeks Intensive</span>
                 </div>
-                <div style={{ display: 'block', fontSize: '0.8125rem', color: '#34d399', marginTop: '0.25rem' }}>
+                <div style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--success)', marginTop: '0.25rem' }}>
                   Reference: <code>{paymentRef}</code>
                 </div>
               </div>
@@ -188,19 +188,19 @@ export default function ProgrammeCheckoutModal({
               flexDirection: 'column',
               gap: '0.5rem',
             }}>
-              <span style={{ fontWeight: 700, color: '#ffffff', marginBottom: '0.2rem' }}>
+              <span style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.2rem' }}>
                 What your enrolment includes:
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <CheckCircle2 size={15} color="#10b981" />
+                <CheckCircle2 size={15} color="var(--success)" />
                 <span>All {course.sections?.length || 8} structured curriculum modules, code repositories & video tutorials</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <CheckCircle2 size={15} color="#10b981" />
+                <CheckCircle2 size={15} color="var(--success)" />
                 <span><strong>Campus Intranet Clearance</strong> (IDE Sandbox, CBT Exam Hub, Live Pairing Studio)</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <CheckCircle2 size={15} color="#10b981" />
+                <CheckCircle2 size={15} color="var(--success)" />
                 <span>Verified Certificate of Programme Completion upon coursework submission</span>
               </div>
             </div>
@@ -213,7 +213,7 @@ export default function ProgrammeCheckoutModal({
                 onTransferRefChange={setTransferRef}
               />
               {submitError && (
-                <p role="alert" style={{ color: 'var(--accent-rose, #f43f5e)', fontSize: '0.9rem', margin: '0.75rem 0 0' }}>
+                <p role="alert" style={{ color: 'var(--accent-rose, var(--danger))', fontSize: '0.9rem', margin: '0.75rem 0 0' }}>
                   {submitError}
                 </p>
               )}
@@ -259,8 +259,8 @@ export default function ProgrammeCheckoutModal({
               width: '4.5rem',
               height: '4.5rem',
               borderRadius: '50%',
-              background: 'rgba(245, 158, 11, 0.15)',
-              border: '2px solid rgba(245, 158, 11, 0.45)',
+              background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+              border: '2px solid color-mix(in srgb, var(--warning) 45%, transparent)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',

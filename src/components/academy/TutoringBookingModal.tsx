@@ -34,7 +34,7 @@ export default function TutoringBookingModal({ initialTrack, isOpen, onClose }: 
         position: 'fixed',
         inset: 0,
         zIndex: 200,
-        background: 'rgba(15, 23, 42, 0.75)',
+        background: 'var(--bg-surface)',
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
         display: 'flex',

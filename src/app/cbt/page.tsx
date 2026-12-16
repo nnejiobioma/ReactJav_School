@@ -60,11 +60,11 @@ export default function CBTExamCenterPage() {
           gap: '0.5rem',
           padding: '0.35rem 1rem',
           borderRadius: '9999px',
-          background: 'rgba(245, 158, 11, 0.1)',
-          border: '1px solid rgba(245, 158, 11, 0.3)',
+          background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
           marginBottom: '1rem',
           fontSize: '0.85rem',
-          color: '#fcd34d',
+          color: 'var(--warning)',
           fontWeight: 600,
         }}>
           <Timer size={16} color="var(--accent-amber)" />
@@ -135,11 +135,11 @@ export default function CBTExamCenterPage() {
 
           <div style={{
             padding: '0.5rem 1rem',
-            background: 'rgba(16, 185, 129, 0.1)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
+            background: 'color-mix(in srgb, var(--success) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
             borderRadius: '0.5rem',
             fontSize: '0.8rem',
-            color: '#6ee7b7',
+            color: 'var(--success)',
             display: 'flex',
             alignItems: 'center',
             gap: '0.4rem',
@@ -248,9 +248,9 @@ export default function CBTExamCenterPage() {
                       fontSize: '0.8rem',
                       marginBottom: '1rem',
                       padding: '0.4rem 0.75rem',
-                      background: highestScore >= exam.passing_score_percent ? 'rgba(16, 185, 129, 0.1)' : 'rgba(244, 63, 94, 0.1)',
+                      background: highestScore >= exam.passing_score_percent ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'color-mix(in srgb, var(--danger) 10%, transparent)',
                       borderRadius: '0.5rem',
-                      color: highestScore >= exam.passing_score_percent ? '#10b981' : '#f43f5e',
+                      color: highestScore >= exam.passing_score_percent ? 'var(--success)' : 'var(--danger)',
                     }}>
                       <span>Highest Attempt Score:</span>
                       <span style={{ fontWeight: 700 }}>{highestScore}%</span>
@@ -358,7 +358,7 @@ export default function CBTExamCenterPage() {
             width: '100%',
             maxWidth: '600px',
             background: 'var(--bg-surface-elevated)',
-            border: '2px solid rgba(245, 158, 11, 0.5)',
+            border: '2px solid color-mix(in srgb, var(--warning) 50%, transparent)',
             padding: '2rem',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
@@ -366,7 +366,7 @@ export default function CBTExamCenterPage() {
                 width: '3rem',
                 height: '3rem',
                 borderRadius: '0.75rem',
-                background: 'rgba(245, 158, 11, 0.15)',
+                background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -422,7 +422,7 @@ export default function CBTExamCenterPage() {
               <button
                 onClick={() => handleStartExam(selectedExamForModal.id)}
                 className="btn btn-primary btn-sm"
-                style={{ background: 'var(--grad-amber)', color: '#000000', fontWeight: 700 }}
+                style={{ background: 'var(--grad-amber)', color: 'var(--text-primary)', fontWeight: 700 }}
               >
                 <span>I Understand • Begin Examination</span>
                 <ArrowRight size={16} />

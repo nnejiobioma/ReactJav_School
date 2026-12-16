@@ -178,7 +178,7 @@ export default function VideoPlayer({
           position: 'absolute',
           top: '1rem',
           right: '1rem',
-          background: 'rgba(16, 185, 129, 0.9)',
+          background: 'var(--success-strong)',
           color: '#ffffff',
           padding: '0.35rem 0.75rem',
           borderRadius: '9999px',
@@ -187,7 +187,7 @@ export default function VideoPlayer({
           gap: '0.4rem',
           fontSize: '0.8125rem',
           fontWeight: 700,
-          boxShadow: '0 4px 12px rgba(16, 185, 129, 0.4)',
+          boxShadow: 'var(--shadow-md)',
           zIndex: 10,
         }}>
           <CheckCircle2 size={14} />
@@ -217,7 +217,7 @@ export default function VideoPlayer({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 0 35px rgba(99, 102, 241, 0.6)',
+            boxShadow: 'var(--shadow-md)',
             transition: 'transform 0.2s ease',
           }}>
             <Play size={28} color="#ffffff" style={{ marginLeft: '4px' }} />
@@ -233,7 +233,7 @@ export default function VideoPlayer({
           left: 0,
           right: 0,
           padding: '1.25rem',
-          background: 'linear-gradient(180deg, transparent 0%, rgba(10,13,20,0.95) 100%)',
+          background: 'linear-gradient(180deg, transparent 0%, var(--bg-surface) 100%)',
           display: 'flex',
           flexDirection: 'column',
           gap: '0.6rem',
@@ -252,7 +252,7 @@ export default function VideoPlayer({
           onChange={handleSeek}
           style={{
             width: '100%',
-            accentColor: '#8b5cf6',
+            accentColor: 'var(--primary)',
             cursor: 'pointer',
             height: '5px',
           }}
@@ -311,7 +311,7 @@ export default function VideoPlayer({
                 step="0.05"
                 value={isMuted ? 0 : volume}
                 onChange={handleVolumeChange}
-                style={{ width: '60px', accentColor: '#8b5cf6', height: '4px' }}
+                style={{ width: '60px', accentColor: 'var(--primary)', height: '4px' }}
               />
             </div>
 

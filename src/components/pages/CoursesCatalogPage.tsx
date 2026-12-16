@@ -148,9 +148,9 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: isActive ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
-                  background: isActive ? 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)' : 'var(--bg-surface)',
+                  background: isActive ? 'var(--primary-strong)' : 'var(--bg-surface)',
                   color: isActive ? '#ffffff' : 'var(--text-secondary)',
-                  boxShadow: isActive ? '0 4px 15px rgba(37, 99, 235, 0.35)' : 'none',
+                  boxShadow: isActive ? 'var(--shadow-md)' : 'none',
                   transition: 'all 0.2s ease',
                 }}
               >
@@ -204,7 +204,7 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
                 style={{
                   padding: '0.3rem 0.75rem',
                   borderRadius: '0.5rem',
-                  background: selectedStatus === status ? 'rgba(99, 102, 241, 0.2)' : 'transparent',
+                  background: selectedStatus === status ? 'color-mix(in srgb, var(--primary) 20%, transparent)' : 'transparent',
                   color: selectedStatus === status ? 'var(--primary)' : 'var(--text-muted)',
                   border: selectedStatus === status ? '1px solid var(--border-accent)' : '1px solid transparent',
                   cursor: 'pointer',

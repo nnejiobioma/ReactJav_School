@@ -65,7 +65,7 @@ export default function CBTResultPage() {
   if (!attempt) {
     return (
       <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-        <h2 style={{ color: '#ffffff', marginBottom: '1rem' }}>Transcript Not Found</h2>
+        <h2 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Transcript Not Found</h2>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
           The specified CBT examination record could not be retrieved.
         </p>
@@ -93,20 +93,20 @@ export default function CBTResultPage() {
         marginBottom: '2.5rem',
         textAlign: 'center',
         background: attempt.passed
-          ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(10, 13, 20, 0.95) 100%)'
-          : 'linear-gradient(135deg, rgba(244, 63, 94, 0.15) 0%, rgba(10, 13, 20, 0.95) 100%)',
-        border: attempt.passed ? '2px solid rgba(16, 185, 129, 0.4)' : '2px solid rgba(244, 63, 94, 0.4)',
+          ? 'linear-gradient(135deg, color-mix(in srgb, var(--success) 15%, transparent) 0%, var(--bg-surface) 100%)'
+          : 'linear-gradient(135deg, color-mix(in srgb, var(--danger) 15%, transparent) 0%, var(--bg-surface) 100%)',
+        border: attempt.passed ? '2px solid color-mix(in srgb, var(--success) 40%, transparent)' : '2px solid color-mix(in srgb, var(--danger) 40%, transparent)',
       }}>
         <div style={{
           width: '5rem',
           height: '5rem',
           borderRadius: '50%',
-          background: attempt.passed ? 'rgba(16, 185, 129, 0.2)' : 'rgba(244, 63, 94, 0.2)',
+          background: attempt.passed ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'color-mix(in srgb, var(--danger) 20%, transparent)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           margin: '0 auto 1.5rem',
-          boxShadow: attempt.passed ? '0 0 30px rgba(16, 185, 129, 0.4)' : '0 0 30px rgba(244, 63, 94, 0.4)',
+          boxShadow: attempt.passed ? 'var(--shadow-md)' : 'var(--shadow-md)',
         }}>
           {attempt.passed ? (
             <Award size={40} color="var(--accent-emerald)" />
@@ -119,7 +119,7 @@ export default function CBTResultPage() {
           {attempt.passed ? 'Examination Passed' : 'Minimum Threshold Not Met'}
         </span>
 
-        <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.5rem' }}>
+        <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
           Score: {attempt.score}%
         </h1>
 
@@ -137,27 +137,27 @@ export default function CBTResultPage() {
           gap: '2rem',
           marginBottom: '2rem',
           padding: '1rem',
-          background: 'rgba(0,0,0,0.3)',
+          background: 'var(--bg-inset)',
           borderRadius: '0.75rem',
           maxWidth: '650px',
           margin: '0 auto 2rem',
         }}>
           <div>
-            <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
+            <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
               {attempt.correct_count} / {attempt.total_questions}
             </span>
             <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Correct Answers</span>
           </div>
 
           <div>
-            <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
+            <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
               {attempt.answered_count}
             </span>
             <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Questions Answered</span>
           </div>
 
           <div>
-            <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
+            <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
               {formatDuration(attempt.time_spent_seconds)}
             </span>
             <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Time Elapsed</span>
@@ -169,7 +169,7 @@ export default function CBTResultPage() {
           <button
             onClick={() => setShowSlipModal(true)}
             className="btn btn-primary"
-            style={{ boxShadow: '0 4px 20px rgba(99, 102, 241, 0.4)' }}
+            style={{ boxShadow: 'var(--shadow-md)' }}
           >
             <Printer size={16} />
             <span>Print Official CBT Result Slip</span>
@@ -195,7 +195,7 @@ export default function CBTResultPage() {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
               <BarChart2 size={20} color="var(--primary)" />
-              <h2 style={{ fontSize: '1.35rem', color: '#ffffff' }}>
+              <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)' }}>
                 Itemized Question Review & Explanations
               </h2>
             </div>
@@ -228,7 +228,7 @@ export default function CBTResultPage() {
                     marginBottom: '1rem',
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#ffffff' }}>
+                      <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                         Question {idx + 1}
                       </span>
                       <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
@@ -241,7 +241,7 @@ export default function CBTResultPage() {
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.1rem', color: '#ffffff', marginBottom: '1.25rem', lineHeight: 1.4 }}>
+                  <h3 style={{ fontSize: '1.1rem', color: 'var(--text-primary)', marginBottom: '1.25rem', lineHeight: 1.4 }}>
                     {q.question}
                   </h3>
 
@@ -257,13 +257,13 @@ export default function CBTResultPage() {
                       let optColor = 'var(--text-secondary)';
 
                       if (isOptionCorrect) {
-                        optBg = 'rgba(16, 185, 129, 0.15)';
+                        optBg = 'color-mix(in srgb, var(--success) 15%, transparent)';
                         optBorder = '1px solid var(--accent-emerald)';
-                        optColor = '#6ee7b7';
+                        optColor = 'var(--success)';
                       } else if (isOptionSelected && !isOptionCorrect) {
-                        optBg = 'rgba(244, 63, 94, 0.15)';
+                        optBg = 'color-mix(in srgb, var(--danger) 15%, transparent)';
                         optBorder = '1px solid var(--accent-rose)';
-                        optColor = '#fda4af';
+                        optColor = 'var(--danger)';
                       }
 
                       return (
@@ -312,7 +312,7 @@ export default function CBTResultPage() {
                     color: 'var(--text-secondary)',
                     lineHeight: 1.5,
                   }}>
-                    <strong style={{ color: '#ffffff', display: 'block', marginBottom: '0.2rem' }}>
+                    <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.2rem' }}>
                       Explanation:
                     </strong>
                     {review.explanation}
@@ -340,22 +340,22 @@ export default function CBTResultPage() {
           <div className="glass-card animate-fade-in" style={{
             width: '100%',
             maxWidth: '720px',
-            background: '#ffffff',
-            color: '#0f172a',
+            background: 'var(--bg-surface)',
+            color: 'var(--text-primary)',
             padding: '3rem',
             position: 'relative',
             boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
-            border: '3px double #cbd5e1',
+            border: '3px double var(--border-strong)',
           }}>
             {/* Print Header */}
-            <div style={{ textAlign: 'center', borderBottom: '2px solid #0f172a', paddingBottom: '1.25rem', marginBottom: '2rem' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#4f46e5' }}>
+            <div style={{ textAlign: 'center', borderBottom: '2px solid var(--border-subtle)', paddingBottom: '1.25rem', marginBottom: '2rem' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--primary)' }}>
                 ReactJav Standardized Examination Board
               </span>
-              <h2 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#0f172a', margin: '0.25rem 0' }}>
+              <h2 style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.25rem 0' }}>
                 OFFICIAL CBT RESULT TRANSCRIPT
               </h2>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                 Computer-Based Testing Assessment System • Verified Credential Slip
               </span>
             </div>
@@ -367,29 +367,29 @@ export default function CBTResultPage() {
               gap: '1.25rem',
               marginBottom: '2rem',
               fontSize: '0.875rem',
-              borderBottom: '1px solid #e2e8f0',
+              borderBottom: '1px solid var(--border-strong)',
               paddingBottom: '1.5rem',
             }}>
               <div>
-                <span style={{ color: '#64748b', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>Candidate Full Name</span>
-                <strong style={{ fontSize: '1rem', color: '#0f172a' }}>{currentUser?.full_name}</strong>
+                <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>Candidate Full Name</span>
+                <strong style={{ fontSize: '1rem', color: 'var(--text-primary)' }}>{currentUser?.full_name}</strong>
               </div>
 
               <div>
-                <span style={{ color: '#64748b', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>Candidate ID</span>
-                <strong style={{ fontFamily: 'var(--font-mono)', color: '#0f172a' }}>
+                <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>Candidate ID</span>
+                <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-primary)' }}>
                   {currentUser?.id?.toUpperCase() || 'RJ-CAND-2026'}
                 </strong>
               </div>
 
               <div>
-                <span style={{ color: '#64748b', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>Examination Title</span>
-                <strong style={{ color: '#0f172a' }}>{attempt.exam_title}</strong>
+                <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>Examination Title</span>
+                <strong style={{ color: 'var(--text-primary)' }}>{attempt.exam_title}</strong>
               </div>
 
               <div>
-                <span style={{ color: '#64748b', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>Examination Date</span>
-                <strong style={{ color: '#0f172a' }}>
+                <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>Examination Date</span>
+                <strong style={{ color: 'var(--text-primary)' }}>
                   {new Date(attempt.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                 </strong>
               </div>
@@ -397,8 +397,8 @@ export default function CBTResultPage() {
 
             {/* Performance Summary Box */}
             <div style={{
-              background: '#f8fafc',
-              border: '1px solid #e2e8f0',
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border-strong)',
               borderRadius: '0.5rem',
               padding: '1.5rem',
               display: 'grid',
@@ -407,37 +407,37 @@ export default function CBTResultPage() {
               marginBottom: '2rem',
             }}>
               <div>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', display: 'block' }}>
+                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                   {attempt.total_questions}
                 </span>
-                <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>Total Items</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Total Items</span>
               </div>
 
               <div>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#059669', display: 'block' }}>
+                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--success)', display: 'block' }}>
                   {attempt.correct_count}
                 </span>
-                <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>Score Raw</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Score Raw</span>
               </div>
 
               <div>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: attempt.passed ? '#059669' : '#e11d48', display: 'block' }}>
+                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: attempt.passed ? 'var(--success)' : 'var(--danger)', display: 'block' }}>
                   {attempt.score}%
                 </span>
-                <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>Percentage</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Percentage</span>
               </div>
 
               <div>
                 <span style={{
                   fontSize: '1.2rem',
                   fontWeight: 800,
-                  color: attempt.passed ? '#059669' : '#e11d48',
+                  color: attempt.passed ? 'var(--success)' : 'var(--danger)',
                   display: 'block',
                   textTransform: 'uppercase',
                 }}>
                   {attempt.passed ? 'PASSED' : 'FAILED'}
                 </span>
-                <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>Final Status</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Final Status</span>
               </div>
             </div>
 
@@ -446,20 +446,20 @@ export default function CBTResultPage() {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              borderTop: '2px solid #e2e8f0',
+              borderTop: '2px solid var(--border-strong)',
               paddingTop: '1.25rem',
               fontSize: '0.8125rem',
-              color: '#64748b',
+              color: 'var(--text-muted)',
             }}>
               <div>
-                <span style={{ fontFamily: 'var(--font-mono)', letterSpacing: '0.1em', fontWeight: 700, color: '#0f172a', display: 'block' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', letterSpacing: '0.1em', fontWeight: 700, color: 'var(--text-primary)', display: 'block' }}>
                   VERIFY: RJ-CBT-{attempt.id.toUpperCase()}
                 </span>
                 <span>Digitally Certified by ReactJav Testing Engine</span>
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <span style={{ fontWeight: 700, color: '#0f172a', display: 'block' }}>
+                <span style={{ fontWeight: 700, color: 'var(--text-primary)', display: 'block' }}>
                   Certified Registrar
                 </span>
                 <span>Office of Academic Accreditation</span>
@@ -471,7 +471,7 @@ export default function CBTResultPage() {
               <button
                 onClick={() => setShowSlipModal(false)}
                 className="btn btn-secondary btn-sm"
-                style={{ color: '#0f172a', background: '#e2e8f0' }}
+                style={{ color: 'var(--text-primary)', background: 'var(--bg-surface-elevated)' }}
               >
                 Close Slip
               </button>

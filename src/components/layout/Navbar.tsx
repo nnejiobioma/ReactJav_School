@@ -167,7 +167,7 @@ export default function Navbar() {
               href="/courses"
               className="btn btn-sm"
               style={{
-                background: pathname.startsWith('/courses') ? 'rgba(79, 70, 229, 0.12)' : 'transparent',
+                background: pathname.startsWith('/courses') ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
                 color: pathname.startsWith('/courses') ? 'var(--primary)' : 'var(--text-secondary)',
                 fontSize: '0.84rem',
                 padding: '0.48rem 0.75rem',
@@ -188,7 +188,7 @@ export default function Navbar() {
               href="/academy"
               className="btn btn-sm"
               style={{
-                background: (pathname.startsWith('/academy') || pathname.startsWith('/tutoring')) ? 'rgba(16, 185, 129, 0.14)' : 'transparent',
+                background: (pathname.startsWith('/academy') || pathname.startsWith('/tutoring')) ? 'color-mix(in srgb, var(--success) 14%, transparent)' : 'transparent',
                 color: (pathname.startsWith('/academy') || pathname.startsWith('/tutoring')) ? 'var(--accent-emerald)' : 'var(--text-secondary)',
                 fontSize: '0.84rem',
                 padding: '0.48rem 0.75rem',
@@ -212,7 +212,7 @@ export default function Navbar() {
               href="/blog"
               className="btn btn-sm"
               style={{
-                background: pathname.startsWith('/blog') ? 'rgba(79, 70, 229, 0.12)' : 'transparent',
+                background: pathname.startsWith('/blog') ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
                 color: pathname.startsWith('/blog') ? 'var(--primary)' : 'var(--text-secondary)',
                 fontSize: '0.84rem',
                 padding: '0.48rem 0.75rem',
@@ -233,7 +233,7 @@ export default function Navbar() {
               href="/about"
               className="btn btn-sm"
               style={{
-                background: pathname === '/about' ? 'rgba(79, 70, 229, 0.12)' : 'transparent',
+                background: pathname === '/about' ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
                 color: pathname === '/about' ? 'var(--primary)' : 'var(--text-secondary)',
                 fontSize: '0.84rem',
                 padding: '0.48rem 0.75rem',
@@ -253,7 +253,7 @@ export default function Navbar() {
               href="/contact"
               className="btn btn-sm"
               style={{
-                background: pathname === '/contact' ? 'rgba(79, 70, 229, 0.12)' : 'transparent',
+                background: pathname === '/contact' ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
                 color: pathname === '/contact' ? 'var(--primary)' : 'var(--text-secondary)',
                 fontSize: '0.84rem',
                 padding: '0.48rem 0.75rem',
@@ -280,7 +280,7 @@ export default function Navbar() {
                   onClick={() => setShowIntranetMenu(!showIntranetMenu)}
                   className="btn btn-sm"
                   style={{
-                    background: isIntranetActive ? 'rgba(79, 70, 229, 0.16)' : 'var(--bg-surface)',
+                    background: isIntranetActive ? 'color-mix(in srgb, var(--primary) 16%, transparent)' : 'var(--bg-surface)',
                     color: isIntranetActive ? 'var(--primary)' : 'var(--text-primary)',
                     fontWeight: 600,
                     fontSize: '0.84rem',
@@ -289,7 +289,7 @@ export default function Navbar() {
                     alignItems: 'center',
                     gap: '0.45rem',
                     borderRadius: '0.85rem',
-                    border: isIntranetActive ? '1px solid rgba(79, 70, 229, 0.35)' : '1px solid var(--border-subtle)',
+                    border: isIntranetActive ? '1px solid color-mix(in srgb, var(--primary) 35%, transparent)' : '1px solid var(--border-subtle)',
                     boxShadow: 'var(--shadow-sm)',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
@@ -352,7 +352,7 @@ export default function Navbar() {
                     color: pathname === '/intranet' ? 'var(--primary)' : 'var(--text-primary)',
                     textDecoration: 'none',
                     fontSize: '0.85rem',
-                    background: pathname === '/intranet' ? 'rgba(79, 70, 229, 0.12)' : 'transparent',
+                    background: pathname === '/intranet' ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
                     marginBottom: '0.15rem',
                   }}
                 >
@@ -375,7 +375,7 @@ export default function Navbar() {
                     color: pathname.startsWith('/dashboard') ? 'var(--primary)' : 'var(--text-primary)',
                     textDecoration: 'none',
                     fontSize: '0.85rem',
-                    background: pathname.startsWith('/dashboard') ? 'rgba(79, 70, 229, 0.12)' : 'transparent',
+                    background: pathname.startsWith('/dashboard') ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
                     marginBottom: '0.15rem',
                   }}
                 >
@@ -398,7 +398,7 @@ export default function Navbar() {
                     color: pathname.startsWith('/intranet/ide') ? 'var(--accent-emerald)' : 'var(--text-primary)',
                     textDecoration: 'none',
                     fontSize: '0.85rem',
-                    background: pathname.startsWith('/intranet/ide') ? 'rgba(16, 185, 129, 0.12)' : 'transparent',
+                    background: pathname.startsWith('/intranet/ide') ? 'color-mix(in srgb, var(--success) 12%, transparent)' : 'transparent',
                     marginBottom: '0.15rem',
                   }}
                 >
@@ -421,7 +421,7 @@ export default function Navbar() {
                     color: pathname.startsWith('/cbt') ? 'var(--accent-amber)' : 'var(--text-primary)',
                     textDecoration: 'none',
                     fontSize: '0.85rem',
-                    background: pathname.startsWith('/cbt') ? 'rgba(217, 119, 6, 0.12)' : 'transparent',
+                    background: pathname.startsWith('/cbt') ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'transparent',
                     marginBottom: '0.15rem',
                   }}
                 >
@@ -444,7 +444,7 @@ export default function Navbar() {
                     color: pathname.startsWith('/live') ? 'var(--accent-pink)' : 'var(--text-primary)',
                     textDecoration: 'none',
                     fontSize: '0.85rem',
-                    background: pathname.startsWith('/live') ? 'rgba(219, 39, 119, 0.12)' : 'transparent',
+                    background: pathname.startsWith('/live') ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
                     marginBottom: '0.15rem',
                   }}
                 >
@@ -467,7 +467,7 @@ export default function Navbar() {
                     color: pathname.startsWith('/tutoring/attendance') ? 'var(--accent-emerald)' : 'var(--text-primary)',
                     textDecoration: 'none',
                     fontSize: '0.85rem',
-                    background: pathname.startsWith('/tutoring/attendance') ? 'rgba(16, 185, 129, 0.12)' : 'transparent',
+                    background: pathname.startsWith('/tutoring/attendance') ? 'color-mix(in srgb, var(--success) 12%, transparent)' : 'transparent',
                     marginBottom: '0.15rem',
                   }}
                 >
@@ -494,7 +494,7 @@ export default function Navbar() {
                       borderTop: '1px solid var(--border-subtle)',
                       marginTop: '0.25rem',
                       paddingTop: '0.55rem',
-                      background: pathname.startsWith('/instructor') ? 'rgba(16, 185, 129, 0.14)' : 'transparent',
+                      background: pathname.startsWith('/instructor') ? 'color-mix(in srgb, var(--success) 14%, transparent)' : 'transparent',
                     }}
                   >
                     <GraduationCap size={18} color="var(--accent-emerald)" />
@@ -524,7 +524,7 @@ export default function Navbar() {
                       borderTop: '1px solid var(--border-subtle)',
                       marginTop: '0.25rem',
                       paddingTop: '0.55rem',
-                      background: pathname.startsWith('/admin/access') ? 'rgba(217, 119, 6, 0.12)' : 'transparent',
+                      background: pathname.startsWith('/admin/access') ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'transparent',
                     }}
                   >
                     <UserCheck size={18} color="var(--accent-amber)" />
@@ -591,7 +591,7 @@ export default function Navbar() {
                     width: '8px',
                     height: '8px',
                     borderRadius: '50%',
-                    background: '#10b981',
+                    background: 'var(--success-strong)',
                     border: '1.5px solid var(--bg-surface)',
                   }} />
                 </div>
@@ -646,10 +646,10 @@ export default function Navbar() {
                     padding: '0.25rem 0.5rem',
                     borderRadius: '0.4rem',
                     background: currentUser?.tutoring_enrolled || currentUser?.admin_granted || currentUser?.role !== 'student'
-                      ? 'rgba(16, 185, 129, 0.15)'
+                      ? 'color-mix(in srgb, var(--success) 15%, transparent)'
                       : currentUser?.subscription_status === 'pending_approval'
-                        ? 'rgba(245, 158, 11, 0.15)'
-                        : 'rgba(255, 255, 255, 0.05)',
+                        ? 'color-mix(in srgb, var(--warning) 15%, transparent)'
+                        : 'color-mix(in srgb, var(--text-primary) 5%, transparent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -659,9 +659,9 @@ export default function Navbar() {
                     <span style={{
                       fontWeight: 600,
                       color: currentUser?.tutoring_enrolled || currentUser?.admin_granted || currentUser?.role !== 'student'
-                        ? '#34d399'
+                        ? 'var(--success)'
                         : currentUser?.subscription_status === 'pending_approval'
-                          ? '#fbbf24'
+                          ? 'var(--warning)'
                           : 'var(--text-secondary)'
                     }}>
                       {currentUser?.tutoring_enrolled
@@ -697,7 +697,7 @@ export default function Navbar() {
                       textDecoration: 'none',
                       borderRadius: '0.5rem',
                       fontWeight: 700,
-                      background: pathname === '/profile' ? 'rgba(99, 102, 241, 0.16)' : 'rgba(99, 102, 241, 0.08)',
+                      background: pathname === '/profile' ? 'color-mix(in srgb, var(--primary) 16%, transparent)' : 'color-mix(in srgb, var(--primary) 8%, transparent)',
                       border: '1px solid var(--border-accent)',
                       marginBottom: '0.35rem',
                     }}
@@ -723,7 +723,7 @@ export default function Navbar() {
                         textDecoration: 'none',
                         borderRadius: '0.5rem',
                         fontWeight: 600,
-                        background: 'rgba(16, 185, 129, 0.1)',
+                        background: 'color-mix(in srgb, var(--success) 10%, transparent)',
                         marginBottom: '0.3rem',
                       }}
                     >
@@ -796,7 +796,7 @@ export default function Navbar() {
                       padding: '0.5rem 0.75rem',
                       borderRadius: '0.5rem',
                       background: 'transparent',
-                      color: '#f87171',
+                      color: 'var(--danger)',
                       border: 'none',
                       cursor: 'pointer',
                       fontSize: '0.82rem',
@@ -922,7 +922,7 @@ export default function Navbar() {
                       setMobileMenuOpen(false);
                     }}
                     className="btn btn-secondary btn-sm"
-                    style={{ color: '#f87171', justifyContent: 'center', gap: '0.45rem', fontSize: '0.82rem' }}
+                    style={{ color: 'var(--danger)', justifyContent: 'center', gap: '0.45rem', fontSize: '0.82rem' }}
                   >
                     <LogOut size={14} />
                     <span>Sign Out</span>
@@ -1004,7 +1004,7 @@ export default function Navbar() {
                   href="/instructor"
                   onClick={() => setMobileMenuOpen(false)}
                   className="mobile-nav-link touch-target"
-                  style={{ color: 'var(--accent-emerald)', background: 'rgba(16, 185, 129, 0.12)' }}
+                  style={{ color: 'var(--accent-emerald)', background: 'color-mix(in srgb, var(--success) 12%, transparent)' }}
                 >
                   <GraduationCap size={17} color="var(--accent-emerald)" /> Instructor Studio & Curricula
                 </Link>
