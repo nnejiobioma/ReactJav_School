@@ -12,6 +12,146 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_aes_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "AI ethics is about getting AI’s benefits while preventing its harms. Covered in Module 1."
+  },
+  "q_aes_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "AI copies patterns in past decisions, including unfair ones. Covered in Module 2."
+  },
+  "q_aes_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "Proxies can carry the same information. Covered in Module 2."
+  },
+  "q_aes_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Health data needs extra protection. Covered in Module 3."
+  },
+  "q_aes_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "General questions are usually fine; personal and secret data are not. Covered in Module 3."
+  },
+  "q_aes_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "AI can invent sources that look real. Covered in Module 4."
+  },
+  "q_aes_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Prompt injection hides instructions in content the AI reads. Covered in Module 4."
+  },
+  "q_aes_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "Organisations stay responsible for their AI tools. Covered in Module 5."
+  },
+  "q_aes_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "Social scoring is an unacceptable risk. Covered in Module 5."
+  },
+  "q_aes_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Presenting AI’s work as your own is dishonest. Covered in Module 6."
+  },
+  "q_aes_02": {
+    "correct_option_index": 1,
+    "explanation": "An unfair measure taught the algorithm to under-serve patients who had historically received less care."
+  },
+  "q_aes_03": {
+    "correct_option_index": 0,
+    "explanation": "For example, more patrols in an area record more incidents there, which strengthens the original prediction."
+  },
+  "q_aes_04": {
+    "correct_option_index": 3,
+    "explanation": "The rule flags rates below 80% of the highest group’s rate for investigation, not as proof."
+  },
+  "q_aes_05": {
+    "correct_option_index": 2,
+    "explanation": "Equal outcomes, equal mistakes and equal accuracy often can’t all be met, so choosing is a values decision."
+  },
+  "q_aes_06": {
+    "correct_option_index": 1,
+    "explanation": "Groups missing from the data get worse results, as the Gender Shades study showed."
+  },
+  "q_aes_07": {
+    "correct_option_index": 1,
+    "explanation": "The NDPC enforces the Act and handles complaints."
+  },
+  "q_aes_08": {
+    "correct_option_index": 2,
+    "explanation": "Consent must be freely given, specific, informed and clear, and easy to withdraw."
+  },
+  "q_aes_09": {
+    "correct_option_index": 0,
+    "explanation": "Collecting less data means less to protect and less that can go wrong."
+  },
+  "q_aes_10": {
+    "correct_option_index": 3,
+    "explanation": "Remove personal and sensitive details, and use an approved tool."
+  },
+  "q_aes_11": {
+    "correct_option_index": 0,
+    "explanation": "Unapproved AI use is a common cause of data leaks."
+  },
+  "q_aes_12": {
+    "correct_option_index": 1,
+    "explanation": "Tone gives no clue; only checking tells right from wrong."
+  },
+  "q_aes_13": {
+    "correct_option_index": 2,
+    "explanation": "Over-trusting the machine makes human oversight fail quietly."
+  },
+  "q_aes_01": {
+    "correct_option_index": 0,
+    "explanation": "The AI reads content containing hidden instructions and may follow them, without the user seeing."
+  },
+  "q_aes_14": {
+    "correct_option_index": 3,
+    "explanation": "Limiting tools and requiring approval stops hidden instructions from causing harm."
+  },
+  "q_aes_15": {
+    "correct_option_index": 1,
+    "explanation": "Verify through a channel you already trust; urgency and secrecy are classic scam signs."
+  },
+  "q_aes_16": {
+    "correct_option_index": 2,
+    "explanation": "A good explanation gives the main reasons, in plain words, and says how to challenge it."
+  },
+  "q_aes_17": {
+    "correct_option_index": 0,
+    "explanation": "Organisations stay responsible for what their AI tools say and do."
+  },
+  "q_aes_18": {
+    "correct_option_index": 3,
+    "explanation": "Hiring is listed as a high-risk area, needing risk management, documentation and human oversight."
+  },
+  "q_aes_19": {
+    "correct_option_index": 1,
+    "explanation": "The Act covers providers anywhere whose AI is used in the EU."
+  },
+  "q_aes_20": {
+    "correct_option_index": 2,
+    "explanation": "The strategy sets out plans and priorities; AI-specific bills had not yet become law."
+  },
+  "q_aes_21": {
+    "correct_option_index": 2,
+    "explanation": "Studies found detectors often wrongly flag genuine writing, especially by non-native English speakers."
+  },
+  "q_aes_22": {
+    "correct_option_index": 0,
+    "explanation": "AI can draft, but you are the author of anything you send."
+  },
+  "q_aes_23": {
+    "correct_option_index": 3,
+    "explanation": "Policies set out approved tools, forbidden data, allowed uses, checking, reporting and review."
+  },
+  "q_aes_24": {
+    "correct_option_index": 1,
+    "explanation": "The chatbot gives no medical advice; symptoms and emergencies go to a person."
+  },
+  "q_aes_25": {
+    "correct_option_index": 2,
+    "explanation": "Testing across languages and groups checks for unfair performance before launch."
+  },
   "q_mle_pre_1": {
     "correct_option_index": 0,
     "explanation": "Machine learning means learning patterns from examples. Covered in Module 1."
@@ -1760,10 +1900,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_aes_01": {
-    "correct_option_index": 0,
-    "explanation": "Indirect prompt injection embeds untrusted instructions inside retrieved data sources to hijack the model’s behavior."
-  },
   "q_apa_01": {
     "correct_option_index": 0,
     "explanation": "Downstream automation steps rely on deterministic keys and types so they can map AI outputs directly into database columns or API payloads."
@@ -1799,6 +1935,150 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "aes_q_01": {
+    "correct_option_index": 0,
+    "explanation": "Scale and speed mean a single flaw can affect many people at once."
+  },
+  "aes_q_02": {
+    "correct_option_index": 1,
+    "explanation": "Families were wrongly accused of fraud, and the government resigned in 2021."
+  },
+  "aes_q_03": {
+    "correct_option_index": 2,
+    "explanation": "Accountability means someone owns the system and answers for its mistakes."
+  },
+  "aes_q_04": {
+    "correct_option_index": 3,
+    "explanation": "The more serious the effect on a person, the more real human involvement is needed."
+  },
+  "aes_q_05": {
+    "correct_option_index": 0,
+    "explanation": "When principles conflict, weigh them openly and limit the risk."
+  },
+  "aes_q_06": {
+    "correct_option_index": 1,
+    "explanation": "Sometimes a simple rule, form or person does the job better and more fairly."
+  },
+  "aes_q_07": {
+    "correct_option_index": 2,
+    "explanation": "It learned from ten years of mostly male CVs."
+  },
+  "aes_q_08": {
+    "correct_option_index": 3,
+    "explanation": "Groups that are rare in the data get worse results."
+  },
+  "aes_q_09": {
+    "correct_option_index": 0,
+    "explanation": "Where people live can reveal ethnicity, even when ethnicity itself is removed."
+  },
+  "aes_q_10": {
+    "correct_option_index": 1,
+    "explanation": "Rates below 80% of the highest group’s rate should be investigated."
+  },
+  "aes_q_11": {
+    "correct_option_index": 2,
+    "explanation": "A false positive wrongly says “yes”."
+  },
+  "aes_q_12": {
+    "correct_option_index": 3,
+    "explanation": "Choosing a fairness definition is a values decision, not only a technical one."
+  },
+  "aes_q_13": {
+    "correct_option_index": 0,
+    "explanation": "Information about an identifiable living person is personal data."
+  },
+  "aes_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Religious beliefs, health and biometrics are among the categories needing extra protection."
+  },
+  "aes_q_15": {
+    "correct_option_index": 2,
+    "explanation": "Data should be used only for the purpose it was collected for."
+  },
+  "aes_q_16": {
+    "correct_option_index": 3,
+    "explanation": "Data protection laws protect people from purely automated decisions with serious effects."
+  },
+  "aes_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Secrets and sensitive identifiers should never go into AI tools."
+  },
+  "aes_q_18": {
+    "correct_option_index": 1,
+    "explanation": "Replace names, remove ID numbers and make details less exact."
+  },
+  "aes_q_19": {
+    "correct_option_index": 2,
+    "explanation": "AI can produce made-up facts, sources and quotes that sound real."
+  },
+  "aes_q_20": {
+    "correct_option_index": 3,
+    "explanation": "For health, money, law and safety, confirm with an expert or official source."
+  },
+  "aes_q_21": {
+    "correct_option_index": 0,
+    "explanation": "Giving the source and allowing “I don’t know” reduces invention."
+  },
+  "aes_q_22": {
+    "correct_option_index": 1,
+    "explanation": "Jailbreaks use role-play or tricky wording to get around safety rules."
+  },
+  "aes_q_23": {
+    "correct_option_index": 2,
+    "explanation": "An assistant that can act might follow instructions the user never saw."
+  },
+  "aes_q_24": {
+    "correct_option_index": 3,
+    "explanation": "Deepfaked executives on a video call led to transfers of about US$25 million."
+  },
+  "aes_q_25": {
+    "correct_option_index": 0,
+    "explanation": "People should know when they are talking to AI."
+  },
+  "aes_q_26": {
+    "correct_option_index": 1,
+    "explanation": "Model cards help others understand and check a model."
+  },
+  "aes_q_27": {
+    "correct_option_index": 2,
+    "explanation": "“The computer did it” is never an acceptable answer."
+  },
+  "aes_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Good redress means a clear way to challenge, review by a person, and fixing affected cases."
+  },
+  "aes_q_29": {
+    "correct_option_index": 0,
+    "explanation": "Limited-risk AI has transparency duties."
+  },
+  "aes_q_30": {
+    "correct_option_index": 1,
+    "explanation": "The EU agreed to delay them to give organisations more time to prepare."
+  },
+  "aes_q_31": {
+    "correct_option_index": 2,
+    "explanation": "Declaring AI use builds trust; keeping drafts protects you."
+  },
+  "aes_q_32": {
+    "correct_option_index": 3,
+    "explanation": "Try tasks yourself and ask AI to explain, to keep your skills."
+  },
+  "aes_q_33": {
+    "correct_option_index": 0,
+    "explanation": "Billions of requests add up; use AI where it adds value."
+  },
+  "aes_q_34": {
+    "correct_option_index": 1,
+    "explanation": "Safety means planning for mistakes, with a safe fallback."
+  },
+  "aes_q_35": {
+    "correct_option_index": 2,
+    "explanation": "A pilot limits the harm if something goes wrong."
+  },
+  "aes_q_36": {
+    "correct_option_index": 3,
+    "explanation": "Responsible AI is ongoing, not a one-off project."
+  },
   "mle_q_01": {
     "correct_option_index": 0,
     "explanation": "Traditional programs follow hand-written rules; machine learning finds the pattern in examples."
