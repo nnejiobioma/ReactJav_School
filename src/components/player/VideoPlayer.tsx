@@ -233,7 +233,7 @@ export default function VideoPlayer({
           left: 0,
           right: 0,
           padding: '1.25rem',
-          background: 'linear-gradient(180deg, transparent 0%, var(--bg-surface) 100%)',
+          background: 'linear-gradient(180deg, transparent 0%, rgba(10,13,20,0.95) 100%)',
           display: 'flex',
           flexDirection: 'column',
           gap: '0.6rem',

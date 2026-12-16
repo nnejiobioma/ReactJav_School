@@ -112,7 +112,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
         <div style={{
           position: 'absolute',
           inset: 0,
-          background: 'linear-gradient(180deg, var(--bg-inset) 0%, var(--bg-surface) 100%)',
+          background: 'linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.45) 100%)',
         }} />
 
         {/* Top Badges: Status & Track */}
@@ -153,10 +153,9 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
               fontWeight: 700,
               padding: '0.22rem 0.6rem',
               borderRadius: '9999px',
-              background: 'color-mix(in srgb, var(--success) 20%, transparent)',
-              color: 'var(--success)',
-              border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)',
-              backdropFilter: 'blur(8px)',
+              background: 'var(--success-strong)',
+              color: '#ffffff',
+              border: '1px solid transparent',
               display: 'flex',
               alignItems: 'center',
               gap: '0.35rem',
@@ -165,8 +164,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
                 width: '6px',
                 height: '6px',
                 borderRadius: '50%',
-                background: 'var(--success-strong)',
-                boxShadow: 'var(--shadow-md)',
+                background: '#ffffff',
               }} />
               NOW OPEN
             </span>
@@ -176,10 +174,9 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
               fontWeight: 700,
               padding: '0.22rem 0.6rem',
               borderRadius: '9999px',
-              background: 'color-mix(in srgb, var(--danger) 20%, transparent)',
-              color: 'var(--danger)',
-              border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
-              backdropFilter: 'blur(8px)',
+              background: 'var(--danger-strong)',
+              color: '#ffffff',
+              border: '1px solid transparent',
               display: 'flex',
               alignItems: 'center',
               gap: '0.3rem',

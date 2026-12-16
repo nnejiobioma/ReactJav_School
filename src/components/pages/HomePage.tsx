@@ -4,10 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import LandingHero from '@/components/home/LandingHero';
 import WhyChooseReactJav from '@/components/home/WhyChooseReactJav';
-import InteractiveCampusPreview from '@/components/home/InteractiveCampusPreview';
 import FeaturedProgrammesSection from '@/components/home/FeaturedProgrammesSection';
 import AIBlogPreviewSection from '@/components/home/AIBlogPreviewSection';
-import REACTJavTrackOverview from '@/components/home/REACTJavTrackOverview';
 import REACTJavLearningModel from '@/components/home/REACTJavLearningModel';
 import REACTJavTestimonials from '@/components/home/REACTJavTestimonials';
 import REACTJavFaq from '@/components/home/REACTJavFaq';
@@ -19,15 +17,8 @@ import { useSiteData } from '@/components/common/SiteDataProvider';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { 
   Sparkles, 
-  ArrowRight, 
-  Flame, 
-  BookOpen, 
-  ShieldCheck, 
-  Building, 
-  MessageSquare,
   Mail 
 } from 'lucide-react';
-import { getTutoringWhatsAppUrl } from '@/data/academyTracks';
 
 export default function HomePage({
   initialCourses,
@@ -66,9 +57,6 @@ export default function HomePage({
     };
   }, []);
 
-  // Flagship Spotlight Course
-  const flagshipCourse = courses.find(c => c.id === 'crs_ai_prompting_annotation_01') || courses[0];
-
   return (
     <div className="container" style={{ paddingBottom: '6rem' }}>
       {/* 1. High-Converting Landing Hero with Platform Mockup & Trust Stats */}
@@ -80,391 +68,10 @@ export default function HomePage({
         <LandingHero content={siteContent.hero} />
       </AdminEditableSection>
 
-      {/* 2. Why Choose ReactJav / Value Propositions with Interactive Feature Cards */}
-      <WhyChooseReactJav />
-
-      {/* 3. Interactive Platform Preview / Product Demo Mockup (Intranet & CBT Experience) */}
-      <InteractiveCampusPreview />
-
-      {/* 4. Curated Featured Programmes Showcase (Top 3-4 Courses + Link to Full /courses Catalog) */}
+      {/* 2. Programmes: what people come for */}
       <FeaturedProgrammesSection courses={courses} userId={currentUser?.id} />
 
-      {/* 4b. Pure-Black Technical AI Blog & Dispatches Preview */}
-      <AIBlogPreviewSection posts={latestPosts} />
-
-      {/* 5. Flagship Programme Spotlight Banner */}
-      {flagshipCourse && (
-        <AdminEditableSection
-          sectionKey="flagship"
-          sectionTitle="Flagship Programme Spotlight Banner"
-          onEdit={() => setActiveEditModal({ key: 'flagship', title: 'Flagship Programme Spotlight Banner' })}
-        >
-          <div style={{
-            margin: '4rem 0',
-            padding: 'clamp(1.5rem, 3vw, 2.75rem)',
-            borderRadius: '1.75rem',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            boxShadow: 'var(--shadow-md)',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: '2.5rem',
-            alignItems: 'center',
-            position: 'relative',
-            overflow: 'hidden',
-          }}>
-            {/* Background Glow */}
-            <div style={{
-              position: 'absolute',
-              top: 0,
-              right: 0,
-              width: '380px',
-              height: '380px',
-              background: 'radial-gradient(circle, color-mix(in srgb, var(--primary) 6%, transparent) 0%, color-mix(in srgb, var(--primary) 3%, transparent) 50%, transparent 70%)',
-              pointerEvents: 'none',
-            }} />
-
-            <div>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.35rem 0.85rem',
-                borderRadius: '9999px',
-                background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
-                border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
-                color: 'var(--danger)',
-                fontSize: '0.75rem',
-                fontWeight: 800,
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                marginBottom: '1rem',
-              }}>
-                <Flame size={13} color="var(--danger)" />
-                <span>{siteContent.flagship?.badge || 'Flagship Programme • High Demand'}</span>
-              </div>
-
-              <h2 style={{
-                fontSize: 'clamp(1.6rem, 3vw, 2.25rem)',
-                fontWeight: 900,
-                color: 'var(--text-primary)',
-                lineHeight: 1.25,
-                marginBottom: '0.75rem',
-              }}>
-                {siteContent.flagship?.title || flagshipCourse.title}
-              </h2>
-
-              <p style={{
-                fontSize: '0.98rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.6,
-                marginBottom: '1.5rem',
-                maxWidth: '560px',
-              }}>
-                {siteContent.flagship?.description || flagshipCourse.outcome_hook || flagshipCourse.description}
-              </p>
-
-              <div style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '1.25rem',
-                marginBottom: '1.75rem',
-                fontSize: '0.85rem',
-              }}>
-                <div>
-                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Next Intake</span>
-                  <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>
-                    {siteContent.flagship?.next_intake || flagshipCourse.cohort_date || 'April 2026'}
-                  </span>
-                </div>
-                <div style={{ width: '1px', background: 'var(--border-subtle)' }} />
-                <div>
-                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Duration</span>
-                  <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>
-                    {siteContent.flagship?.duration || (flagshipCourse.duration_weeks ? `${flagshipCourse.duration_weeks} Weeks` : 'Self-Paced')}
-                  </span>
-                </div>
-                <div style={{ width: '1px', background: 'var(--border-subtle)' }} />
-                <div>
-                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Sponsorship</span>
-                  <span style={{ color: 'var(--success)', fontWeight: 800 }}>
-                    {siteContent.flagship?.sponsorship || flagshipCourse.sponsorship_note || 'Sponsored'}
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-                <Link
-                  href={`/courses/${flagshipCourse.slug}`}
-                  className="btn btn-primary"
-                  style={{
-                    padding: '0.75rem 1.6rem',
-                    fontSize: '0.925rem',
-                    fontWeight: 700,
-                    gap: '0.5rem',
-                    borderRadius: '0.75rem',
-                  }}
-                >
-                  <span>{siteContent.flagship?.cta_primary_text || 'Explore Full Syllabus'}</span>
-                  <ArrowRight size={15} />
-                </Link>
-                <Link
-                  href="/subscribe"
-                  className="btn btn-outline"
-                  style={{
-                    padding: '0.75rem 1.5rem',
-                    fontSize: '0.925rem',
-                    borderRadius: '0.75rem',
-                  }}
-                >
-                  <span>{siteContent.flagship?.cta_secondary_text || 'Check Eligibility & Grants'}</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Image Graphic */}
-            <div style={{
-              position: 'relative',
-              borderRadius: '1.25rem',
-              overflow: 'hidden',
-              boxShadow: '0 16px 36px rgba(0, 0, 0, 0.5)',
-              border: '1px solid var(--border-subtle)',
-              maxHeight: '300px',
-            }}>
-              <img
-                src={siteContent.flagship?.thumbnail_url || flagshipCourse.thumbnail_url}
-                alt={siteContent.flagship?.title || flagshipCourse.title}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  display: 'block',
-                }}
-              />
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(180deg, transparent 40%, var(--bg-surface) 100%)',
-              }} />
-              <div style={{
-                position: 'absolute',
-                bottom: '1rem',
-                left: '1rem',
-                right: '1rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}>
-                <span className="badge badge-emerald">
-                  {siteContent.flagship?.partner_badge || 'Industry Partnered'}
-                </span>
-                <span style={{ fontSize: '0.8125rem', color: 'var(--text-primary)', fontWeight: 600 }}>
-                  {siteContent.flagship?.enrolled_count_text || '8,400+ Enrolled'}
-                </span>
-              </div>
-            </div>
-          </div>
-        </AdminEditableSection>
-      )}
-
-      {/* 6. Explore Career Pathways Section */}
-      <REACTJavTrackOverview onSelectTrack={() => {
-        window.location.href = '/courses';
-      }} />
-
-      {/* 7. Partition Architecture Gateway Card: Public Catalog vs Campus Intranet */}
-      <AdminEditableSection
-        sectionKey="partition_gateway"
-        sectionTitle="Partition Architecture Gateway"
-        onEdit={() => setActiveEditModal({ key: 'partition_gateway', title: 'Partition Architecture Gateway' })}
-      >
-        <div style={{
-          margin: '4.5rem 0',
-          padding: '2.5rem',
-          borderRadius: '1.5rem',
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--border-subtle)',
-          boxShadow: 'var(--shadow-md)',
-        }}>
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span style={{
-              fontSize: '0.78rem',
-              color: 'var(--text-muted)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              fontWeight: 700,
-            }}>
-              {siteContent.partition_gateway?.eyebrow || 'Platform Partition Architecture'}
-            </span>
-            <h2 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.35rem)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.35rem' }}>
-              {siteContent.partition_gateway?.title_prefix || 'Choose Your Destination:'}{' '}
-              <span className="text-gradient">
-                {siteContent.partition_gateway?.title_public_highlight || 'Public Catalog'}
-              </span>{' '}
-              or{' '}
-              <span style={{ color: 'var(--success)' }}>
-                {siteContent.partition_gateway?.title_intranet_highlight || 'Campus Intranet'}
-              </span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '620px', margin: '0.65rem auto 0', lineHeight: 1.55 }}>
-              {siteContent.partition_gateway?.subtitle || 'Explore open syllabi publicly or access the gated internal campus for certified testing and live collaboration.'}
-            </p>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: 'clamp(1rem, 2.5vw, 1.75rem)',
-          }}>
-            {/* Partition 1: Public Catalog */}
-            <div style={{
-              background: 'var(--bg-surface-elevated)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: '1.25rem',
-              padding: '2rem 1.75rem',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-            }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '0.75rem',
-                    background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}>
-                    <BookOpen size={22} color="var(--primary)" />
-                  </div>
-                  <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                      {siteContent.partition_gateway?.public_title || 'Part 1: The Public Catalog'}
-                    </h3>
-                    <span className="badge badge-primary" style={{ fontSize: '0.8125rem', marginTop: '0.2rem' }}>
-                      {siteContent.partition_gateway?.public_badge || 'Open to All Visitors'}
-                    </span>
-                  </div>
-                </div>
-
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                  {siteContent.partition_gateway?.public_description || 'Browse full engineering course outlines, syllabi breakdowns, lesson objectives, instructor profiles, and free preview lectures without login requirements.'}
-                </p>
-
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.75rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  {(siteContent.partition_gateway?.public_bullets || [
-                    'Unlimited course catalog exploration',
-                    'Syllabus & curriculum inspection',
-                    'Transparent tuition plan comparisons',
-                  ]).map((bullet, idx) => (
-                    <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                      <span style={{ color: 'var(--primary)', fontWeight: 800 }}>✓</span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div style={{ display: 'flex', gap: '0.75rem' }}>
-                <Link
-                  href="/courses"
-                  className="btn btn-secondary btn-sm"
-                  style={{ flex: 1, justifyContent: 'center' }}
-                >
-                  <span>{siteContent.partition_gateway?.public_cta_1_text || 'Browse Curricula'}</span>
-                </Link>
-                <Link
-                  href="/subscribe"
-                  className="btn btn-outline btn-sm"
-                  style={{ flex: 1, justifyContent: 'center' }}
-                >
-                  <span>{siteContent.partition_gateway?.public_cta_2_text || 'Tuition & Plans'}</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Partition 2: Campus Intranet */}
-            <div style={{
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: '1.25rem',
-              padding: '2rem 1.75rem',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              boxShadow: 'var(--shadow-md)',
-            }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '0.75rem',
-                    background: 'color-mix(in srgb, var(--success) 15%, transparent)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}>
-                    <ShieldCheck size={22} color="var(--accent-emerald)" />
-                  </div>
-                  <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                      {siteContent.partition_gateway?.intranet_title || 'Part 2: The Campus Intranet'}
-                    </h3>
-                    <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', marginTop: '0.2rem' }}>
-                      {currentUser?.admin_granted || currentUser?.role !== 'student' 
-                        ? 'Access Granted' 
-                        : (siteContent.partition_gateway?.intranet_badge || 'Gated: Subscription & Admin Clearance')}
-                    </span>
-                  </div>
-                </div>
-
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                  {siteContent.partition_gateway?.intranet_description || 'Private internal facility containing timed CBT examinations with certificate printouts, live virtual rooms with 1080p screen sharing, and code archives.'}
-                </p>
-
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.75rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  {(siteContent.partition_gateway?.intranet_bullets || [
-                    'Timed 60-min CBT Examination Center',
-                    'Live Virtual Meeting Rooms & Breakout Pods',
-                    'Enrolled Course Player & Internal Code Sandbox',
-                  ]).map((bullet, idx) => (
-                    <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                      <span style={{ color: 'var(--success)' }}>🔒</span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div style={{ display: 'flex', gap: '0.75rem' }}>
-                <Link
-                  href="/intranet"
-                  className="btn btn-primary btn-sm"
-                  style={{ flex: 1, justifyContent: 'center', gap: '0.4rem', background: 'var(--primary-strong)', color: '#ffffff' }}
-                >
-                  <Building size={14} />
-                  <span>{siteContent.partition_gateway?.intranet_cta_text || 'Enter Campus Intranet'}</span>
-                  <ArrowRight size={14} />
-                </Link>
-                {currentUser?.role === 'student' && !currentUser?.admin_granted && (
-                  <Link
-                    href="/subscribe"
-                    className="btn btn-outline btn-sm"
-                    style={{ flex: 1, justifyContent: 'center' }}
-                  >
-                    <span>Pay Tuition</span>
-                  </Link>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </AdminEditableSection>
-
-      {/* 8. The REACTJav Learning Framework & Hub Ecosystem */}
+      {/* 3. How it works */}
       <AdminEditableSection
         sectionKey="learning_model"
         sectionTitle="REACTJav Learning Framework Pillars"
@@ -473,7 +80,10 @@ export default function HomePage({
         <REACTJavLearningModel content={siteContent.learning_model} />
       </AdminEditableSection>
 
-      {/* 9. Direct 1-on-1 Tutoring & Academy Tracks Spotlight */}
+      {/* 4. Why ReactJav */}
+      <WhyChooseReactJav />
+
+      {/* 5. Direct 1-on-1 Tutoring Spotlight */}
       <AdminEditableSection
         sectionKey="direct_tutoring"
         sectionTitle="Direct 1-on-1 Tutoring & Academy Spotlight"
@@ -617,7 +227,7 @@ export default function HomePage({
         </div>
       </AdminEditableSection>
 
-      {/* 10. Transformation in Action - Learner Voices */}
+      {/* 6. Learner stories */}
       <AdminEditableSection
         sectionKey="testimonials"
         sectionTitle="Learner Voices & Proven Career Outcomes"
@@ -626,7 +236,7 @@ export default function HomePage({
         <REACTJavTestimonials content={siteContent.testimonials} />
       </AdminEditableSection>
 
-      {/* 12. Frequently Asked Questions */}
+      {/* 7. Frequently asked questions */}
       <AdminEditableSection
         sectionKey="faq"
         sectionTitle="Frequently Asked Questions (FAQ)"
@@ -635,7 +245,10 @@ export default function HomePage({
         <REACTJavFaq content={siteContent.faq} />
       </AdminEditableSection>
 
-      {/* 13. Bottom High-Converting CTA Banner - "Ready to Do Hard Things?" */}
+      {/* 8. Latest from the blog */}
+      <AIBlogPreviewSection posts={latestPosts} />
+
+      {/* 9. Final call to action */}
       <AdminEditableSection
         sectionKey="bottom_cta"
         sectionTitle="Bottom Call-To-Action Banner"
