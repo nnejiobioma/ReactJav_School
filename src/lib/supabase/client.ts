@@ -1,4 +1,3 @@
-import { createClient as createSupabaseClient, SupabaseClient } from '@supabase/supabase-js';
 import { 
   Course, 
   LessonProgress, 
@@ -38,7 +37,13 @@ import { DEFAULT_SITE_CONTENT, withSiteContentDefaults } from './defaultSiteCont
 import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { toValidUuid } from '@/lib/utils';
-import { auth as firebaseAuth } from '@/lib/firebase/config';
+import type { Auth as FirebaseAuth } from 'firebase/auth';
+
+/*
+ * This file is loaded on every page, so it must not import the Firebase or
+ * Supabase SDKs directly: both are loaded on demand (see getAuthHeaders and
+ * fetchSupabaseSiteData), which keeps them out of the shared page bundle.
+ */
 
 const FALLBACK_SUPABASE_URL = 'https://jfhmqodrjnsabpyxbgnn.supabase.co';
 const FALLBACK_SUPABASE_ANON_KEY =
@@ -71,37 +76,33 @@ export const isSupabaseConfigured = (): boolean => {
   );
 };
 
-let clientInstance: SupabaseClient | null = null;
-
-export const createClient = (): SupabaseClient | null => {
-  if (!isSupabaseConfigured()) return null;
-  if (!clientInstance) {
-    clientInstance = createSupabaseClient(supabaseUrl!, supabaseAnonKey!, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-        detectSessionInUrl: false,
-        storageKey: 'reactjav_sb_isolated',
-      },
-      global: {
-        headers: {
-          apikey: supabaseAnonKey!,
-          Authorization: `Bearer ${supabaseAnonKey!}`,
-        },
-      },
-    });
-  }
-  return clientInstance;
-};
+/** Public Supabase project settings, for the lazily loaded browser client. */
+export function getSupabasePublicConfig() {
+  return { url: supabaseUrl, anonKey: supabaseAnonKey };
+}
 
 /**
  * Auth headers proving who the current user is, for calls to our own API routes.
  * Firebase users send their ID token; Keycloak users are identified by the
  * NextAuth session cookie, which the browser sends automatically.
  */
+let loadedFirebaseAuth: FirebaseAuth | null = null;
+
+/** Called by lib/firebase/config once Firebase starts, e.g. on the sign-in page. */
+export function registerFirebaseAuth(auth: FirebaseAuth): void {
+  loadedFirebaseAuth = auth;
+}
+
 async function getAuthHeaders(): Promise<Record<string, string>> {
-  if (typeof window === 'undefined' || !firebaseAuth) return {};
+  if (typeof window === 'undefined') return {};
   try {
+    let firebaseAuth = loadedFirebaseAuth;
+    if (!firebaseAuth) {
+      // Visitors who aren't signed in have no token, so don't download Firebase for them
+      if (!LocalDataService.getCurrentUser()) return {};
+      firebaseAuth = (await import('@/lib/firebase/config')).auth;
+    }
+    if (!firebaseAuth) return {};
     await firebaseAuth.authStateReady();
     const fbUser = firebaseAuth.currentUser;
     if (!fbUser) return {};
@@ -2332,9 +2333,11 @@ export class LocalDataService {
   }
 
   private static async fetchSupabaseSiteData(): Promise<Record<string, any>> {
-    const supabase = createClient();
-    if (!isSupabaseConfigured() || !supabase) return {};
+    if (!isSupabaseConfigured()) return {};
     try {
+      const { createClient } = await import('./browserClient');
+      const supabase = createClient();
+      if (!supabase) return {};
       const { data, error } = await supabase.from('site_data').select('key, data');
       if (error || !data) return {};
       const out: Record<string, any> = {};

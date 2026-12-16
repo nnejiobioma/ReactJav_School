@@ -28,7 +28,8 @@ import {
 import ThemeSelector from '@/components/theme/ThemeSelector';
 import { Profile, UserRole } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
-import { signOutUser } from '@/lib/supabase/auth';
+/** Sign-out code (and the auth SDKs it uses) loads only when someone signs out. */
+const signOutUser = async () => (await import('@/lib/supabase/auth')).signOutUser();
 import { getKeycloakAdminConsoleUrl } from '@/lib/keycloak/client';
 
 export default function Navbar() {
