@@ -335,11 +335,11 @@ export default function ProfileEditPage() {
                   gap: '0.35rem',
                   fontSize: '0.8125rem',
                   fontWeight: 700,
-                  color: '#10b981',
-                  background: 'rgba(16, 185, 129, 0.12)',
+                  color: 'var(--success)',
+                  background: 'color-mix(in srgb, var(--success) 12%, transparent)',
                   padding: '0.15rem 0.6rem',
                   borderRadius: '9999px',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
+                  border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
                 }}>
                   <ShieldCheck size={12} />
                   <span>Verified Identity</span>
@@ -373,9 +373,9 @@ export default function ProfileEditPage() {
             gap: '0.75rem',
             padding: '1rem 1.25rem',
             borderRadius: '0.85rem',
-            background: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid rgba(16, 185, 129, 0.35)',
-            color: '#10b981',
+            background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+            color: 'var(--success)',
             fontSize: '0.9rem',
             fontWeight: 600,
             marginBottom: '1.75rem',
@@ -393,9 +393,9 @@ export default function ProfileEditPage() {
             gap: '0.75rem',
             padding: '1rem 1.25rem',
             borderRadius: '0.85rem',
-            background: 'rgba(239, 68, 68, 0.12)',
-            border: '1px solid rgba(239, 68, 68, 0.35)',
-            color: '#f87171',
+            background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
+            color: 'var(--danger)',
             fontSize: '0.9rem',
             fontWeight: 600,
             marginBottom: '1.75rem',
@@ -443,7 +443,7 @@ export default function ProfileEditPage() {
                       borderRadius: '50%',
                       objectFit: 'cover',
                       border: '3px solid var(--primary)',
-                      boxShadow: 'var(--shadow-md), 0 0 25px rgba(99, 102, 241, 0.25)',
+                      boxShadow: 'var(--shadow-md)',
                       background: 'var(--bg-surface-elevated)',
                     }}
                   />
@@ -457,7 +457,7 @@ export default function ProfileEditPage() {
                       width: '36px',
                       height: '36px',
                       borderRadius: '50%',
-                      background: 'var(--primary)',
+                      background: 'var(--primary-strong)',
                       border: '2px solid var(--bg-surface)',
                       display: 'flex',
                       alignItems: 'center',
@@ -618,7 +618,7 @@ export default function ProfileEditPage() {
                       width: '52px',
                       height: '52px',
                       borderRadius: '50%',
-                      background: 'rgba(99, 102, 241, 0.15)',
+                      background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                       color: 'var(--primary)',
                       display: 'flex',
                       alignItems: 'center',
@@ -678,7 +678,7 @@ export default function ProfileEditPage() {
                               padding: '0.45rem 0.85rem',
                               borderRadius: '0.5rem',
                               border: selectedGeneratorStyle === style.id ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
-                              background: selectedGeneratorStyle === style.id ? 'rgba(99, 102, 241, 0.15)' : 'var(--bg-surface)',
+                              background: selectedGeneratorStyle === style.id ? 'color-mix(in srgb, var(--primary) 15%, transparent)' : 'var(--bg-surface)',
                               color: selectedGeneratorStyle === style.id ? 'var(--primary)' : 'var(--text-secondary)',
                               fontSize: '0.82rem',
                               fontWeight: 600,
@@ -810,7 +810,7 @@ export default function ProfileEditPage() {
               {/* Full Name */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem', color: 'var(--text-primary)' }}>
-                  Full Legal / Display Name <span style={{ color: '#ef4444' }}>*</span>
+                  Full Legal / Display Name <span style={{ color: 'var(--danger)' }}>*</span>
                 </label>
                 <div style={{ position: 'relative' }}>
                   <User size={16} style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />

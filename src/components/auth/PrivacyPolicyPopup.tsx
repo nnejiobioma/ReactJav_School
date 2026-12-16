@@ -79,7 +79,7 @@ export default function PrivacyPolicyPopup() {
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(7, 11, 20, 0.85)',
+        background: 'var(--bg-surface)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -89,13 +89,13 @@ export default function PrivacyPolicyPopup() {
     >
       <div
         style={{
-          background: 'linear-gradient(135deg, rgba(23, 23, 43, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%)',
-          border: '1px solid rgba(129, 140, 248, 0.35)',
+          background: 'var(--bg-surface)',
+          border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
           borderRadius: '1.5rem',
           maxWidth: '560px',
           width: '100%',
           padding: 'clamp(1.75rem, 4vw, 2.5rem)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 50px rgba(99, 102, 241, 0.2)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 50px color-mix(in srgb, var(--primary) 20%, transparent)',
           position: 'relative',
         }}
       >
@@ -106,15 +106,15 @@ export default function PrivacyPolicyPopup() {
               width: '3rem',
               height: '3rem',
               borderRadius: '1rem',
-              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25))',
-              border: '1px solid rgba(129, 140, 248, 0.35)',
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 25%, transparent), color-mix(in srgb, var(--primary) 25%, transparent))',
+              border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 0 20px rgba(124, 58, 237, 0.2)',
+              boxShadow: 'var(--shadow-md)',
             }}
           >
-            <ShieldCheck size={26} color="#a5b4fc" />
+            <ShieldCheck size={26} color="var(--primary)" />
           </div>
           <div>
             <span
@@ -124,9 +124,9 @@ export default function PrivacyPolicyPopup() {
                 fontWeight: 700,
                 padding: '0.2rem 0.65rem',
                 borderRadius: '9999px',
-                background: 'rgba(99, 102, 241, 0.15)',
-                border: '1px solid rgba(129, 140, 248, 0.3)',
-                color: '#c084fc',
+                background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
+                color: 'var(--primary)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 marginBottom: '0.2rem',
@@ -134,7 +134,7 @@ export default function PrivacyPolicyPopup() {
             >
               Action Required on Login
             </span>
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
               Updated Privacy Policy Consent
             </h2>
           </div>
@@ -142,7 +142,7 @@ export default function PrivacyPolicyPopup() {
 
         {/* Description */}
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-          Welcome back, <strong style={{ color: '#ffffff' }}>{currentUser.full_name || currentUser.email}</strong>. 
+          Welcome back, <strong style={{ color: 'var(--text-primary)' }}>{currentUser.full_name || currentUser.email}</strong>. 
           ReactJav has updated its institutional Privacy Policy to safeguard student data, proctored computer-based testing records, 
           and campus intranet communications. To continue accessing your dashboard and courses, please accept our privacy terms.
         </p>
@@ -150,8 +150,8 @@ export default function PrivacyPolicyPopup() {
         {/* Highlights List */}
         <div
           style={{
-            background: 'rgba(99, 102, 241, 0.06)',
-            border: '1px solid rgba(129, 140, 248, 0.2)',
+            background: 'color-mix(in srgb, var(--primary) 6%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
             borderRadius: '0.85rem',
             padding: '1rem',
             marginBottom: '1.5rem',
@@ -161,15 +161,15 @@ export default function PrivacyPolicyPopup() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-            <CheckCircle2 size={16} color="#34d399" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <CheckCircle2 size={16} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <span><strong>No Sale of Data:</strong> Your educational profile, lab code, and student records are never sold or rented to third-party advertisers.</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-            <CheckCircle2 size={16} color="#34d399" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <CheckCircle2 size={16} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <span><strong>Assessment Security:</strong> Proctored CBT examination telemetry is encrypted and retained strictly for grade validation.</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-            <CheckCircle2 size={16} color="#34d399" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <CheckCircle2 size={16} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <span><strong>Row-Level Security:</strong> Strict database isolation ensures other students cannot view your private coursework.</span>
           </div>
         </div>
@@ -216,7 +216,7 @@ export default function PrivacyPolicyPopup() {
             style={{
               width: '18px',
               height: '18px',
-              accentColor: '#6366f1',
+              accentColor: 'var(--primary)',
               marginTop: '2px',
               cursor: 'pointer',
               flexShrink: 0,
@@ -233,7 +233,7 @@ export default function PrivacyPolicyPopup() {
             }}
           >
             I have read and accept the{' '}
-            <strong style={{ color: '#ffffff' }}>ReactJav Privacy Policy</strong>. 
+            <strong style={{ color: 'var(--text-primary)' }}>ReactJav Privacy Policy</strong>. 
             I understand that continued access to learning resources, coursework, and the campus intranet requires accepting these terms.
           </label>
         </div>
@@ -243,7 +243,7 @@ export default function PrivacyPolicyPopup() {
           <button
             onClick={handleDeclineSignOut}
             className="btn btn-secondary btn-sm"
-            style={{ color: '#f87171', gap: '0.4rem' }}
+            style={{ color: 'var(--danger)', gap: '0.4rem' }}
           >
             <LogOut size={14} />
             <span>Decline & Sign Out</span>

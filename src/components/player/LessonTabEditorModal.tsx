@@ -234,9 +234,9 @@ export default function LessonTabEditorModal({
         className="glass-card responsive-modal-card"
         style={{
           maxWidth: '900px',
-          border: '1px solid rgba(99, 102, 241, 0.35)',
-          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.6), 0 0 32px rgba(99, 102, 241, 0.15)',
-          background: 'linear-gradient(180deg, rgba(20, 24, 39, 0.98) 0%, rgba(13, 16, 28, 0.98) 100%)',
+          border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
+          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.6), 0 0 32px color-mix(in srgb, var(--primary) 15%, transparent)',
+          background: 'var(--bg-surface)',
         }}
       >
         {/* Modal Header */}
@@ -246,25 +246,25 @@ export default function LessonTabEditorModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: 'rgba(255, 255, 255, 0.02)',
+          background: 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
             <div style={{
               width: '40px',
               height: '40px',
               borderRadius: '10px',
-              background: 'linear-gradient(135deg, var(--primary) 0%, #a855f7 100%)',
+              background: 'var(--primary-strong)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: '#ffffff',
-              boxShadow: '0 4px 12px rgba(99, 102, 241, 0.35)',
+              boxShadow: 'var(--shadow-md)',
             }}>
               <Sparkles size={20} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                   Edit Lesson Materials
                 </h3>
                 <span className="badge badge-primary" style={{ fontSize: '0.8125rem', padding: '0.15rem 0.5rem' }}>
@@ -280,7 +280,7 @@ export default function LessonTabEditorModal({
           <button aria-label="Close editor"
             onClick={onClose}
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
+              background: 'color-mix(in srgb, var(--text-primary) 5%, transparent)',
               border: '1px solid var(--border-subtle)',
               borderRadius: '0.5rem',
               width: '34px',
@@ -301,7 +301,7 @@ export default function LessonTabEditorModal({
         {/* Section Navigation Tabs */}
         <div style={{
           display: 'flex',
-          background: 'rgba(0, 0, 0, 0.25)',
+          background: 'var(--bg-inset)',
           borderBottom: '1px solid var(--border-subtle)',
           padding: '0 1.25rem',
           overflowX: 'auto',
@@ -314,7 +314,7 @@ export default function LessonTabEditorModal({
               background: 'none',
               border: 'none',
               borderBottom: activeSection === 'summary' ? '2px solid var(--primary)' : '2px solid transparent',
-              color: activeSection === 'summary' ? '#ffffff' : 'var(--text-muted)',
+              color: activeSection === 'summary' ? 'var(--text-primary)' : 'var(--text-muted)',
               fontWeight: 600,
               fontSize: '0.85rem',
               display: 'flex',
@@ -335,7 +335,7 @@ export default function LessonTabEditorModal({
               background: 'none',
               border: 'none',
               borderBottom: activeSection === 'notes' ? '2px solid var(--primary)' : '2px solid transparent',
-              color: activeSection === 'notes' ? '#ffffff' : 'var(--text-muted)',
+              color: activeSection === 'notes' ? 'var(--text-primary)' : 'var(--text-muted)',
               fontWeight: 600,
               fontSize: '0.85rem',
               display: 'flex',
@@ -356,7 +356,7 @@ export default function LessonTabEditorModal({
               background: 'none',
               border: 'none',
               borderBottom: activeSection === 'qa' ? '2px solid var(--primary)' : '2px solid transparent',
-              color: activeSection === 'qa' ? '#ffffff' : 'var(--text-muted)',
+              color: activeSection === 'qa' ? 'var(--text-primary)' : 'var(--text-muted)',
               fontWeight: 600,
               fontSize: '0.85rem',
               display: 'flex',
@@ -377,7 +377,7 @@ export default function LessonTabEditorModal({
               background: 'none',
               border: 'none',
               borderBottom: activeSection === 'resources' ? '2px solid var(--primary)' : '2px solid transparent',
-              color: activeSection === 'resources' ? '#ffffff' : 'var(--text-muted)',
+              color: activeSection === 'resources' ? 'var(--text-primary)' : 'var(--text-muted)',
               fontWeight: 600,
               fontSize: '0.85rem',
               display: 'flex',
@@ -413,7 +413,7 @@ export default function LessonTabEditorModal({
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.5rem' }}>
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
                   Implementation Tip / Pro-Tip Callout
                 </label>
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
@@ -430,7 +430,7 @@ export default function LessonTabEditorModal({
                     borderRadius: '0.65rem',
                     background: 'var(--bg-surface)',
                     border: '1px solid var(--border-subtle)',
-                    color: '#c7d2fe',
+                    color: 'var(--primary)',
                     fontSize: '0.9rem',
                     lineHeight: 1.5,
                     fontFamily: 'inherit',
@@ -461,7 +461,7 @@ export default function LessonTabEditorModal({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+                  <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                     Manage Lesson Q&A Threads ({qaItems.length})
                   </h4>
                   <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
@@ -507,9 +507,9 @@ export default function LessonTabEditorModal({
                               width: '100%',
                               padding: '0.4rem 0.65rem',
                               borderRadius: '0.4rem',
-                              background: 'rgba(0,0,0,0.3)',
+                              background: 'var(--bg-inset)',
                               border: '1px solid var(--border-subtle)',
-                              color: '#ffffff',
+                              color: 'var(--text-primary)',
                               fontSize: '0.85rem',
                             }}
                           />
@@ -527,9 +527,9 @@ export default function LessonTabEditorModal({
                               width: '100%',
                               padding: '0.4rem 0.65rem',
                               borderRadius: '0.4rem',
-                              background: 'rgba(0,0,0,0.3)',
+                              background: 'var(--bg-inset)',
                               border: '1px solid var(--border-subtle)',
-                              color: '#ffffff',
+                              color: 'var(--text-primary)',
                               fontSize: '0.85rem',
                             }}
                           />
@@ -540,9 +540,9 @@ export default function LessonTabEditorModal({
                         type="button"
                         onClick={() => handleDeleteQaItem(item.id)}
                         style={{
-                          background: 'rgba(239, 68, 68, 0.1)',
-                          border: '1px solid rgba(239, 68, 68, 0.3)',
-                          color: '#f87171',
+                          background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+                          border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+                          color: 'var(--danger)',
                           borderRadius: '0.4rem',
                           padding: '0.4rem 0.6rem',
                           cursor: 'pointer',
@@ -571,9 +571,9 @@ export default function LessonTabEditorModal({
                           width: '100%',
                           padding: '0.6rem 0.75rem',
                           borderRadius: '0.5rem',
-                          background: 'rgba(0,0,0,0.3)',
+                          background: 'var(--bg-inset)',
                           border: '1px solid var(--border-subtle)',
-                          color: '#ffffff',
+                          color: 'var(--text-primary)',
                           fontSize: '0.875rem',
                           lineHeight: 1.5,
                         }}
@@ -581,7 +581,7 @@ export default function LessonTabEditorModal({
                     </div>
 
                     <div style={{
-                      background: 'rgba(99, 102, 241, 0.06)',
+                      background: 'color-mix(in srgb, var(--primary) 6%, transparent)',
                       padding: '0.85rem',
                       borderRadius: '0.5rem',
                       borderLeft: '3px solid var(--primary)',
@@ -596,7 +596,7 @@ export default function LessonTabEditorModal({
                           onChange={(e) => handleUpdateQaItem(item.id, 'answered_by', e.target.value)}
                           placeholder="Answered by title"
                           style={{
-                            background: 'rgba(0,0,0,0.25)',
+                            background: 'var(--bg-inset)',
                             border: '1px solid var(--border-subtle)',
                             color: 'var(--primary)',
                             fontSize: '0.8125rem',
@@ -616,8 +616,8 @@ export default function LessonTabEditorModal({
                           width: '100%',
                           padding: '0.5rem 0.75rem',
                           borderRadius: '0.4rem',
-                          background: 'rgba(0,0,0,0.25)',
-                          border: '1px solid rgba(99, 102, 241, 0.2)',
+                          background: 'var(--bg-inset)',
+                          border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
                           color: 'var(--text-primary)',
                           fontSize: '0.825rem',
                           lineHeight: 1.5,
@@ -635,7 +635,7 @@ export default function LessonTabEditorModal({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+                  <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                     Downloadable Resources ({resources.length})
                   </h4>
                   <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
@@ -680,9 +680,9 @@ export default function LessonTabEditorModal({
                             width: '100%',
                             padding: '0.45rem 0.65rem',
                             borderRadius: '0.4rem',
-                            background: 'rgba(0,0,0,0.3)',
+                            background: 'var(--bg-inset)',
                             border: '1px solid var(--border-subtle)',
-                            color: '#ffffff',
+                            color: 'var(--text-primary)',
                             fontSize: '0.85rem',
                             fontWeight: 600,
                           }}
@@ -703,7 +703,7 @@ export default function LessonTabEditorModal({
                             width: '100%',
                             padding: '0.45rem 0.65rem',
                             borderRadius: '0.4rem',
-                            background: 'rgba(0,0,0,0.3)',
+                            background: 'var(--bg-inset)',
                             border: '1px solid var(--border-subtle)',
                             color: 'var(--text-secondary)',
                             fontSize: '0.8rem',
@@ -725,7 +725,7 @@ export default function LessonTabEditorModal({
                             width: '100%',
                             padding: '0.45rem 0.65rem',
                             borderRadius: '0.4rem',
-                            background: 'rgba(0,0,0,0.3)',
+                            background: 'var(--bg-inset)',
                             border: '1px solid var(--border-subtle)',
                             color: 'var(--text-secondary)',
                             fontSize: '0.8rem',
@@ -738,9 +738,9 @@ export default function LessonTabEditorModal({
                           type="button"
                           onClick={() => handleDeleteResource(res.id)}
                           style={{
-                            background: 'rgba(239, 68, 68, 0.1)',
-                            border: '1px solid rgba(239, 68, 68, 0.3)',
-                            color: '#f87171',
+                            background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+                            border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+                            color: 'var(--danger)',
                             borderRadius: '0.4rem',
                             width: '34px',
                             height: '34px',
@@ -770,7 +770,7 @@ export default function LessonTabEditorModal({
                           width: '100%',
                           padding: '0.4rem 0.65rem',
                           borderRadius: '0.4rem',
-                          background: 'rgba(0,0,0,0.3)',
+                          background: 'var(--bg-inset)',
                           border: '1px solid var(--border-subtle)',
                           color: 'var(--primary)',
                           fontSize: '0.8rem',
@@ -791,7 +791,7 @@ export default function LessonTabEditorModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: 'rgba(255, 255, 255, 0.02)',
+          background: 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             {isSavedToast && (
@@ -819,7 +819,7 @@ export default function LessonTabEditorModal({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                boxShadow: '0 4px 14px rgba(99, 102, 241, 0.4)',
+                boxShadow: 'var(--shadow-md)',
               }}
             >
               <Save size={16} />

@@ -120,7 +120,7 @@ export default function HomePage({
               right: 0,
               width: '380px',
               height: '380px',
-              background: 'radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, rgba(79, 70, 229, 0.03) 50%, transparent 70%)',
+              background: 'radial-gradient(circle, color-mix(in srgb, var(--primary) 6%, transparent) 0%, color-mix(in srgb, var(--primary) 3%, transparent) 50%, transparent 70%)',
               pointerEvents: 'none',
             }} />
 
@@ -131,16 +131,16 @@ export default function HomePage({
                 gap: '0.4rem',
                 padding: '0.35rem 0.85rem',
                 borderRadius: '9999px',
-                background: 'rgba(239, 68, 68, 0.1)',
-                border: '1px solid rgba(239, 68, 68, 0.25)',
-                color: '#dc2626',
+                background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
+                color: 'var(--danger)',
                 fontSize: '0.75rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 letterSpacing: '0.06em',
                 marginBottom: '1rem',
               }}>
-                <Flame size={13} color="#dc2626" />
+                <Flame size={13} color="var(--danger)" />
                 <span>{siteContent.flagship?.badge || 'Flagship Programme • High Demand'}</span>
               </div>
 
@@ -187,7 +187,7 @@ export default function HomePage({
                 <div style={{ width: '1px', background: 'var(--border-subtle)' }} />
                 <div>
                   <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Sponsorship</span>
-                  <span style={{ color: '#059669', fontWeight: 800 }}>
+                  <span style={{ color: 'var(--success)', fontWeight: 800 }}>
                     {siteContent.flagship?.sponsorship || flagshipCourse.sponsorship_note || 'Sponsored'}
                   </span>
                 </div>
@@ -228,7 +228,7 @@ export default function HomePage({
               borderRadius: '1.25rem',
               overflow: 'hidden',
               boxShadow: '0 16px 36px rgba(0, 0, 0, 0.5)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              border: '1px solid var(--border-subtle)',
               maxHeight: '300px',
             }}>
               <img
@@ -244,7 +244,7 @@ export default function HomePage({
               <div style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(180deg, transparent 40%, rgba(10, 13, 22, 0.85) 100%)',
+                background: 'linear-gradient(180deg, transparent 40%, var(--bg-surface) 100%)',
               }} />
               <div style={{
                 position: 'absolute',
@@ -258,7 +258,7 @@ export default function HomePage({
                 <span className="badge badge-emerald">
                   {siteContent.flagship?.partner_badge || 'Industry Partnered'}
                 </span>
-                <span style={{ fontSize: '0.8125rem', color: '#ffffff', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                   {siteContent.flagship?.enrolled_count_text || '8,400+ Enrolled'}
                 </span>
               </div>
@@ -302,7 +302,7 @@ export default function HomePage({
                 {siteContent.partition_gateway?.title_public_highlight || 'Public Catalog'}
               </span>{' '}
               or{' '}
-              <span style={{ color: '#10b981' }}>
+              <span style={{ color: 'var(--success)' }}>
                 {siteContent.partition_gateway?.title_intranet_highlight || 'Campus Intranet'}
               </span>
             </h2>
@@ -332,7 +332,7 @@ export default function HomePage({
                     width: '42px',
                     height: '42px',
                     borderRadius: '0.75rem',
-                    background: 'rgba(99, 102, 241, 0.15)',
+                    background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -402,7 +402,7 @@ export default function HomePage({
                     width: '42px',
                     height: '42px',
                     borderRadius: '0.75rem',
-                    background: 'rgba(16, 185, 129, 0.15)',
+                    background: 'color-mix(in srgb, var(--success) 15%, transparent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -432,7 +432,7 @@ export default function HomePage({
                     'Enrolled Course Player & Internal Code Sandbox',
                   ]).map((bullet, idx) => (
                     <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                      <span style={{ color: '#10b981' }}>🔒</span>
+                      <span style={{ color: 'var(--success)' }}>🔒</span>
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -443,7 +443,7 @@ export default function HomePage({
                 <Link
                   href="/intranet"
                   className="btn btn-primary btn-sm"
-                  style={{ flex: 1, justifyContent: 'center', gap: '0.4rem', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff' }}
+                  style={{ flex: 1, justifyContent: 'center', gap: '0.4rem', background: 'var(--primary-strong)', color: '#ffffff' }}
                 >
                   <Building size={14} />
                   <span>{siteContent.partition_gateway?.intranet_cta_text || 'Enter Campus Intranet'}</span>
@@ -581,14 +581,14 @@ export default function HomePage({
                   padding: '0.85rem 2rem',
                   fontSize: '0.95rem',
                   fontWeight: 700,
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                  background: 'var(--primary-strong)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '0.75rem',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.5rem',
-                  boxShadow: '0 4px 14px -2px rgba(16, 185, 129, 0.4)',
+                  boxShadow: 'var(--shadow-md)',
                 }}
               >
                 <Sparkles size={16} />
@@ -662,9 +662,7 @@ export default function HomePage({
           }}>
             {siteContent.bottom_cta?.title_prefix || 'Ready to'}{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
+              color: 'var(--primary)',
             }}>
               {siteContent.bottom_cta?.title_highlight || 'Do Hard Things'}
             </span>?
@@ -688,8 +686,8 @@ export default function HomePage({
                 fontWeight: 800,
                 gap: '0.55rem',
                 borderRadius: '9999px',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-                boxShadow: '0 8px 25px -4px rgba(124, 58, 237, 0.5)',
+                background: 'var(--primary-strong)',
+                boxShadow: 'var(--shadow-md)',
               }}
             >
               <Sparkles size={17} />

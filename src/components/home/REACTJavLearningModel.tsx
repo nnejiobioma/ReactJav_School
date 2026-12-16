@@ -14,17 +14,17 @@ export default function REACTJavLearningModel({
   content = DEFAULT_SITE_CONTENT.learning_model,
 }: REACTJavLearningModelProps) {
   const iconList = [
-    <Target key="1" size={24} color="#f43f5e" />,
-    <MapPin key="2" size={24} color="#38bdf8" />,
-    <Users key="3" size={24} color="#818cf8" />,
-    <HeartHandshake key="4" size={24} color="#10b981" />,
+    <Target key="1" size={24} color="var(--danger)" />,
+    <MapPin key="2" size={24} color="var(--primary)" />,
+    <Users key="3" size={24} color="var(--primary)" />,
+    <HeartHandshake key="4" size={24} color="var(--success)" />,
   ];
 
   const colorList = [
-    { bg: 'rgba(244, 63, 94, 0.15)', border: 'rgba(244, 63, 94, 0.3)' },
-    { bg: 'rgba(56, 189, 248, 0.15)', border: 'rgba(56, 189, 248, 0.3)' },
-    { bg: 'rgba(99, 102, 241, 0.15)', border: 'rgba(99, 102, 241, 0.3)' },
-    { bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.3)' },
+    { bg: 'color-mix(in srgb, var(--danger) 15%, transparent)', border: 'color-mix(in srgb, var(--danger) 30%, transparent)' },
+    { bg: 'color-mix(in srgb, var(--primary) 15%, transparent)', border: 'color-mix(in srgb, var(--primary) 30%, transparent)' },
+    { bg: 'color-mix(in srgb, var(--primary) 15%, transparent)', border: 'color-mix(in srgb, var(--primary) 30%, transparent)' },
+    { bg: 'color-mix(in srgb, var(--success) 15%, transparent)', border: 'color-mix(in srgb, var(--success) 30%, transparent)' },
   ];
 
   return (
@@ -44,7 +44,7 @@ export default function REACTJavLearningModel({
         right: '10%',
         width: '400px',
         height: '400px',
-        background: 'radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, color-mix(in srgb, var(--primary) 12%, transparent) 0%, transparent 70%)',
         pointerEvents: 'none',
       }} />
 
@@ -55,8 +55,8 @@ export default function REACTJavLearningModel({
           gap: '0.45rem',
           padding: '0.3rem 0.85rem',
           borderRadius: '9999px',
-          background: 'rgba(244, 63, 94, 0.1)',
-          border: '1px solid rgba(244, 63, 94, 0.3)',
+          background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
           color: 'var(--accent-rose)',
           fontSize: '0.78rem',
           fontWeight: 700,
@@ -180,7 +180,7 @@ export default function REACTJavLearningModel({
             width: '42px',
             height: '42px',
             borderRadius: '0.75rem',
-            background: 'rgba(79, 70, 229, 0.15)',
+            background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

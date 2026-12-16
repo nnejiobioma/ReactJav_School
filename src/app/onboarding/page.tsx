@@ -148,9 +148,9 @@ function OnboardingContent() {
           gap: '0.5rem',
           padding: '0.35rem 0.85rem',
           borderRadius: '9999px',
-          background: 'rgba(99, 102, 241, 0.12)',
-          border: '1px solid rgba(99, 102, 241, 0.3)',
-          color: '#a5b4fc',
+          background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
+          color: 'var(--primary)',
           fontSize: '0.78rem',
           fontWeight: 700,
           textTransform: 'uppercase',
@@ -161,7 +161,7 @@ function OnboardingContent() {
           <span>Step 1 of 2: Student Registration Profile</span>
         </div>
 
-        <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
+        <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
           {enrollmentType === 'tutoring'
             ? 'Direct Tutoring Enrolment Profile'
             : 'Complete Your Student Registration'}
@@ -190,9 +190,9 @@ function OnboardingContent() {
               ? '2px solid var(--primary)'
               : '1px solid var(--border-subtle)',
             background: enrollmentType === 'programme'
-              ? 'rgba(99, 102, 241, 0.12)'
+              ? 'color-mix(in srgb, var(--primary) 12%, transparent)'
               : 'var(--bg-surface)',
-            color: enrollmentType === 'programme' ? '#ffffff' : 'var(--text-secondary)',
+            color: enrollmentType === 'programme' ? 'var(--text-primary)' : 'var(--text-secondary)',
             cursor: 'pointer',
             textAlign: 'left',
             display: 'flex',
@@ -205,7 +205,7 @@ function OnboardingContent() {
             width: '36px',
             height: '36px',
             borderRadius: '50%',
-            background: enrollmentType === 'programme' ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)',
+            background: enrollmentType === 'programme' ? 'var(--primary-strong)' : 'color-mix(in srgb, var(--text-primary) 5%, transparent)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -234,9 +234,9 @@ function OnboardingContent() {
               ? '2px solid var(--accent-emerald)'
               : '1px solid var(--border-subtle)',
             background: enrollmentType === 'tutoring'
-              ? 'rgba(16, 185, 129, 0.12)'
+              ? 'color-mix(in srgb, var(--success) 12%, transparent)'
               : 'var(--bg-surface)',
-            color: enrollmentType === 'tutoring' ? '#ffffff' : 'var(--text-secondary)',
+            color: enrollmentType === 'tutoring' ? 'var(--text-primary)' : 'var(--text-secondary)',
             cursor: 'pointer',
             textAlign: 'left',
             display: 'flex',
@@ -249,7 +249,7 @@ function OnboardingContent() {
             width: '36px',
             height: '36px',
             borderRadius: '50%',
-            background: enrollmentType === 'tutoring' ? 'var(--accent-emerald)' : 'rgba(255, 255, 255, 0.05)',
+            background: enrollmentType === 'tutoring' ? 'var(--success-strong)' : 'color-mix(in srgb, var(--text-primary) 5%, transparent)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -278,8 +278,8 @@ function OnboardingContent() {
           marginBottom: '2rem',
         }}>
           <div style={{
-            background: 'rgba(99, 102, 241, 0.15)',
-            border: '1px solid rgba(99, 102, 241, 0.4)',
+            background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 40%, transparent)',
             borderRadius: '0.85rem',
             padding: '0.85rem 1rem',
             display: 'flex',
@@ -290,7 +290,7 @@ function OnboardingContent() {
               width: '1.75rem',
               height: '1.75rem',
               borderRadius: '50%',
-              background: 'var(--primary)',
+              background: 'var(--primary-strong)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
@@ -301,10 +301,10 @@ function OnboardingContent() {
               1
             </div>
             <div>
-              <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>
+              <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 Student Registration
               </span>
-              <span style={{ fontSize: '0.8125rem', color: '#a5b4fc' }}>Current step</span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--primary)' }}>Current step</span>
             </div>
           </div>
 
@@ -358,9 +358,9 @@ function OnboardingContent() {
               gap: '0.75rem',
               padding: '0.85rem 1.25rem',
               borderRadius: '0.75rem',
-              background: 'rgba(239, 68, 68, 0.12)',
-              border: '1px solid rgba(239, 68, 68, 0.35)',
-              color: '#fca5a5',
+              background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
+              color: 'var(--danger)',
               fontSize: '0.86rem',
               marginBottom: '1.5rem',
             }}>
@@ -376,9 +376,9 @@ function OnboardingContent() {
               gap: '0.75rem',
               padding: '1rem 1.25rem',
               borderRadius: '0.75rem',
-              background: 'rgba(16, 185, 129, 0.15)',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
-              color: '#34d399',
+              background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)',
+              color: 'var(--success)',
               fontSize: '0.9rem',
               marginBottom: '1.5rem',
             }}>
@@ -389,7 +389,7 @@ function OnboardingContent() {
 
           <form onSubmit={handleSubmitProgramme} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <User size={18} color="var(--primary)" />
                 <span>1. Personal & Contact Details</span>
               </h3>
@@ -456,7 +456,7 @@ function OnboardingContent() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '1.5rem' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Compass size={18} color="var(--primary)" />
                 <span>2. Educational Background & Career Goal</span>
               </h3>
@@ -549,8 +549,8 @@ function OnboardingContent() {
             </div>
 
             <div style={{
-              background: 'rgba(99, 102, 241, 0.08)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
+              background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
               borderRadius: '0.75rem',
               padding: '0.9rem 1.15rem',
               display: 'flex',

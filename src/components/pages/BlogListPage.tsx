@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { BlogPost, BlogCategory, Profile } from '@/types';
 import { BLOG_CATEGORIES } from '@/data/blogPosts';
-import { LocalDataService, isFaculty } from '@/lib/supabase/client';
+import { LocalDataService, isAdmin } from '@/lib/supabase/client';
 
 export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[] }) {
   // Posts come from the server; faculty edits are saved there for every visitor
@@ -67,7 +67,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
     const user = LocalDataService.getCurrentUser();
     setCurrentUser(user);
     // Publish posts the old editor kept only in this browser
-    if (isFaculty(user)) LocalDataService.publishLegacyBlogPosts();
+    if (isAdmin(user)) LocalDataService.publishLegacyBlogPosts();
 
     const handlePosts = () => setPosts(LocalDataService.getBlogPosts());
     const handleStorage = () => setCurrentUser(LocalDataService.getCurrentUser());
@@ -79,7 +79,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
     };
   }, [initialPosts]);
 
-  const canManageBlog = isFaculty(currentUser);
+  const canManageBlog = isAdmin(currentUser);
 
   const toggleTldr = (id: string) => {
     setExpandedTldrIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -240,9 +240,9 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
       case 'AI Coding & Web Dev':
         return <Code2 size={13} color="var(--blog-accent-cyan)" />;
       case 'AI Ethics, Safety & RLHF':
-        return <ShieldCheck size={13} color="#a855f7" />;
+        return <ShieldCheck size={13} color="var(--primary)" />;
       case 'AI Jobs & Careers':
-        return <Briefcase size={13} color="#f59e0b" />;
+        return <Briefcase size={13} color="var(--warning)" />;
       default:
         return <Terminal size={13} color="var(--blog-accent-cyan)" />;
     }
@@ -310,27 +310,29 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <button
-              onClick={openCreateModal}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                background: 'var(--blog-btn-bg)',
-                color: 'var(--blog-btn-text)',
-                border: '1px solid var(--blog-border-strong)',
-                borderRadius: '0.35rem',
-                padding: '0.38rem 0.85rem',
-                fontSize: '0.75rem',
-                fontWeight: 800,
-                fontFamily: 'var(--font-mono), monospace',
-                cursor: 'pointer',
-                textTransform: 'uppercase',
-              }}
-            >
-              <Plus size={14} />
-              <span>+ Publish AI Dispatch</span>
-            </button>
+            {canManageBlog && (
+              <button
+                onClick={openCreateModal}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  background: 'var(--blog-btn-bg)',
+                  color: 'var(--blog-btn-text)',
+                  border: '1px solid var(--blog-border-strong)',
+                  borderRadius: '0.35rem',
+                  padding: '0.38rem 0.85rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 800,
+                  fontFamily: 'var(--font-mono), monospace',
+                  cursor: 'pointer',
+                  textTransform: 'uppercase',
+                }}
+              >
+                <Plus size={14} />
+                <span>+ Publish AI Dispatch</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -962,7 +964,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                           style={{
                             background: 'transparent',
                             border: 'none',
-                            color: '#f87171',
+                            color: 'var(--danger)',
                             cursor: 'pointer',
                             padding: '0.1rem',
                           }}
@@ -1218,7 +1220,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               <div
                 style={{
                   padding: '1rem 1.25rem',
-                  background: 'rgba(16, 185, 129, 0.12)',
+                  background: 'color-mix(in srgb, var(--success) 12%, transparent)',
                   border: '1px solid var(--blog-accent-emerald)',
                   borderRadius: '0.45rem',
                   color: 'var(--blog-text)',
@@ -1506,7 +1508,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 </label>
 
                 {saveError && (
-                  <p role="alert" style={{ color: '#f87171', fontSize: '0.8125rem', margin: 0 }}>
+                  <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.8125rem', margin: 0 }}>
                     {saveError}
                   </p>
                 )}

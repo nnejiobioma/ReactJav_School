@@ -83,11 +83,11 @@ export default function Footer() {
                   gap: '0.4rem',
                   fontSize: '0.8125rem',
                   fontWeight: 700,
-                  color: '#f43f5e',
-                  background: 'rgba(244, 63, 94, 0.1)',
+                  color: 'var(--danger)',
+                  background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
                   padding: '0.25rem 0.65rem',
                   borderRadius: '9999px',
-                  border: '1px solid rgba(244, 63, 94, 0.25)',
+                  border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
                 }}>
                   <Sparkles size={12} />
                   <span>{footerContent.mission_badge}</span>
@@ -169,15 +169,15 @@ export default function Footer() {
                 </h4>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <HeartHandshake size={15} color="#10b981" />
+                    <HeartHandshake size={15} color="var(--success)" />
                     <span>{footerContent.alliance_1}</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Globe size={15} color="#38bdf8" />
+                    <Globe size={15} color="var(--primary)" />
                     <span>{footerContent.alliance_2}</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <ShieldCheck size={15} color="#818cf8" />
+                    <ShieldCheck size={15} color="var(--primary)" />
                     <span>{footerContent.alliance_3}</span>
                   </li>
                 </ul>

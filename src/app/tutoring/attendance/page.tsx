@@ -47,7 +47,7 @@ export default function TutoringAttendancePage() {
             <span>Direct Tutoring Academy</span>
           </Link>
 
-          <span style={{ color: 'var(--border-subtle)' }}>/</span>
+          <span style={{ color: 'var(--text-muted)' }}>/</span>
 
           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             Attendance Tracker

@@ -67,9 +67,9 @@ export default function AdminEditModeBar() {
         style={{
           padding: isCollapsed ? '0.45rem 0.85rem' : '0.65rem 1rem',
           borderRadius: '9999px',
-          background: 'rgba(15, 23, 42, 0.92)',
-          border: '1px solid rgba(99, 102, 241, 0.45)',
-          boxShadow: '0 10px 30px -4px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.3)',
+          background: 'var(--bg-surface)',
+          border: '1px solid color-mix(in srgb, var(--primary) 45%, transparent)',
+          boxShadow: '0 10px 30px -4px rgba(0, 0, 0, 0.6), 0 0 20px color-mix(in srgb, var(--primary) 30%, transparent)',
           display: 'flex',
           alignItems: 'center',
           gap: '0.75rem',
@@ -82,18 +82,18 @@ export default function AdminEditModeBar() {
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              backgroundColor: isEditMode ? '#10b981' : '#f59e0b',
-              boxShadow: isEditMode ? '0 0 8px #10b981' : 'none',
+              backgroundColor: isEditMode ? 'var(--success-strong)' : 'var(--warning-strong)',
+              boxShadow: isEditMode ? 'var(--shadow-md)' : 'none',
             }}
           />
-          <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#ffffff', letterSpacing: '0.02em' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.02em' }}>
             Admin {isEditMode ? 'Edit Mode' : 'Clean Preview'}
           </span>
         </div>
 
         {!isCollapsed && (
           <>
-            <div style={{ width: '1px', height: '18px', background: 'rgba(255, 255, 255, 0.15)' }} />
+            <div style={{ width: '1px', height: '18px', background: 'color-mix(in srgb, var(--text-primary) 15%, transparent)' }} />
 
             {/* Toggle Button */}
             <button
@@ -104,9 +104,9 @@ export default function AdminEditModeBar() {
                 fontSize: '0.8125rem',
                 fontWeight: 700,
                 borderRadius: '9999px',
-                background: isEditMode ? 'rgba(99, 102, 241, 0.25)' : 'rgba(255, 255, 255, 0.1)',
-                border: isEditMode ? '1px solid var(--primary)' : '1px solid rgba(255, 255, 255, 0.2)',
-                color: isEditMode ? '#a5b4fc' : 'var(--text-secondary)',
+                background: isEditMode ? 'color-mix(in srgb, var(--primary) 25%, transparent)' : 'color-mix(in srgb, var(--text-primary) 10%, transparent)',
+                border: isEditMode ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
+                color: isEditMode ? 'var(--primary)' : 'var(--text-secondary)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.35rem',
@@ -132,7 +132,7 @@ export default function AdminEditModeBar() {
                 transition: 'color 0.15s ease',
               }}
               title="Reset all site sections to default factory copy"
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#ef4444')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--danger)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
             >
               <RotateCcw size={13} />

@@ -684,8 +684,8 @@ export default function CurriculumEditor({
             className="btn btn-secondary btn-sm"
             style={{
               gap: '0.4rem',
-              borderColor: showCourseDetailsPanel ? 'var(--primary)' : 'rgba(99, 102, 241, 0.35)',
-              color: '#a5b4fc',
+              borderColor: showCourseDetailsPanel ? 'var(--primary)' : 'color-mix(in srgb, var(--primary) 35%, transparent)',
+              color: 'var(--primary)',
             }}
           >
             <ImageIcon size={15} color="var(--accent-emerald)" />
@@ -874,16 +874,16 @@ export default function CurriculumEditor({
                     padding: '0.75rem 1rem',
                     borderRadius: '0.65rem',
                     background: isDropTarget
-                      ? 'rgba(99, 102, 241, 0.25)'
+                      ? 'color-mix(in srgb, var(--primary) 25%, transparent)'
                       : isSelected
-                      ? 'rgba(99, 102, 241, 0.15)'
+                      ? 'color-mix(in srgb, var(--primary) 15%, transparent)'
                       : 'var(--bg-surface)',
                     border: isDropTarget
                       ? '2px dashed var(--primary)'
                       : isSelected
                       ? '1px solid var(--primary)'
                       : '1px solid var(--border-subtle)',
-                    boxShadow: isDropTarget ? '0 0 12px rgba(99, 102, 241, 0.4)' : 'none',
+                    boxShadow: isDropTarget ? 'var(--shadow-md)' : 'none',
                     opacity: isDragging ? 0.35 : 1,
                     cursor: 'pointer',
                     transition: 'all 0.18s ease',
@@ -971,7 +971,7 @@ export default function CurriculumEditor({
                         transition: 'color 0.2s ease',
                       }}
                       title="Delete Section"
-                      onMouseEnter={(e) => (e.currentTarget.style.color = '#ef4444')}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--danger)')}
                       onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
                     >
                       <Trash2 size={14} />
@@ -1004,8 +1004,8 @@ export default function CurriculumEditor({
                       padding: '0.25rem 0.55rem',
                       fontSize: '0.8125rem',
                       gap: '0.3rem',
-                      background: 'rgba(99, 102, 241, 0.1)',
-                      borderColor: 'rgba(99, 102, 241, 0.25)',
+                      background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+                      borderColor: 'color-mix(in srgb, var(--primary) 25%, transparent)',
                       color: 'var(--primary)',
                     }}
                     title="Edit Section Title"
@@ -1049,9 +1049,9 @@ export default function CurriculumEditor({
                       display: 'flex',
                       flexDirection: 'column',
                       borderRadius: '0.75rem',
-                      background: isLessonDropTarget ? 'rgba(99, 102, 241, 0.18)' : 'var(--bg-surface)',
+                      background: isLessonDropTarget ? 'color-mix(in srgb, var(--primary) 18%, transparent)' : 'var(--bg-surface)',
                       border: isLessonDropTarget ? '2px dashed var(--primary)' : '1px solid var(--border-subtle)',
-                      boxShadow: isLessonDropTarget ? '0 0 14px rgba(99, 102, 241, 0.45)' : 'none',
+                      boxShadow: isLessonDropTarget ? 'var(--shadow-md)' : 'none',
                       opacity: isLessonDragging ? 0.35 : 1,
                       overflow: 'hidden',
                       transition: 'all 0.18s ease',
@@ -1162,8 +1162,8 @@ export default function CurriculumEditor({
                             padding: '0.32rem 0.6rem',
                             fontSize: '0.8125rem',
                             gap: '0.3rem',
-                            background: 'rgba(5, 150, 105, 0.1)',
-                            borderColor: 'rgba(5, 150, 105, 0.25)',
+                            background: 'color-mix(in srgb, var(--success) 10%, transparent)',
+                            borderColor: 'color-mix(in srgb, var(--success) 25%, transparent)',
                             color: 'var(--accent-emerald)',
                           }}
                           title="Add a sub-lesson under this main lesson"
@@ -1181,8 +1181,8 @@ export default function CurriculumEditor({
                               padding: '0.32rem 0.65rem',
                               fontSize: '0.8125rem',
                               gap: '0.35rem',
-                              background: 'rgba(245, 158, 11, 0.1)',
-                              borderColor: 'rgba(245, 158, 11, 0.35)',
+                              background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+                              borderColor: 'color-mix(in srgb, var(--warning) 35%, transparent)',
                               color: 'var(--accent-amber)',
                             }}
                             title="Edit Checkpoint Assessment Questions"
@@ -1200,8 +1200,8 @@ export default function CurriculumEditor({
                             padding: '0.32rem 0.6rem',
                             fontSize: '0.8125rem',
                             gap: '0.3rem',
-                            background: 'rgba(99, 102, 241, 0.1)',
-                            borderColor: 'rgba(99, 102, 241, 0.25)',
+                            background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+                            borderColor: 'color-mix(in srgb, var(--primary) 25%, transparent)',
                             color: 'var(--primary)',
                           }}
                           title="Edit Lesson Details"
@@ -1225,7 +1225,7 @@ export default function CurriculumEditor({
                             transition: 'color 0.2s ease',
                           }}
                           title="Delete Lesson and its Sub-lessons"
-                          onMouseEnter={(e) => (e.currentTarget.style.color = '#ef4444')}
+                          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--danger)')}
                           onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
                         >
                           <Trash2 size={15} />
@@ -1288,9 +1288,9 @@ export default function CurriculumEditor({
                                 justifyContent: 'space-between',
                                 padding: '0.55rem 0.85rem',
                                 borderRadius: '0.55rem',
-                                background: isSubDropTarget ? 'rgba(5, 150, 105, 0.18)' : 'var(--bg-surface)',
+                                background: isSubDropTarget ? 'color-mix(in srgb, var(--success) 18%, transparent)' : 'var(--bg-surface)',
                                 border: isSubDropTarget ? '2px dashed var(--accent-emerald)' : '1px solid var(--border-subtle)',
-                                boxShadow: isSubDropTarget ? '0 0 12px rgba(5, 150, 105, 0.4)' : 'none',
+                                boxShadow: isSubDropTarget ? 'var(--shadow-md)' : 'none',
                                 opacity: isSubDragging ? 0.35 : 1,
                                 gap: '0.5rem',
                                 transition: 'all 0.18s ease',
@@ -1363,8 +1363,8 @@ export default function CurriculumEditor({
                                       padding: '0.25rem 0.55rem',
                                       fontSize: '0.8125rem',
                                       gap: '0.25rem',
-                                      background: 'rgba(245, 158, 11, 0.1)',
-                                      borderColor: 'rgba(245, 158, 11, 0.3)',
+                                      background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+                                      borderColor: 'color-mix(in srgb, var(--warning) 30%, transparent)',
                                       color: 'var(--accent-amber)',
                                     }}
                                     title="Edit Checkpoint Assessment Questions"
@@ -1381,8 +1381,8 @@ export default function CurriculumEditor({
                                     padding: '0.25rem 0.5rem',
                                     fontSize: '0.8125rem',
                                     gap: '0.25rem',
-                                    background: 'rgba(99, 102, 241, 0.08)',
-                                    borderColor: 'rgba(99, 102, 241, 0.2)',
+                                    background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+                                    borderColor: 'color-mix(in srgb, var(--primary) 25%, transparent)',
                                     color: 'var(--primary)',
                                   }}
                                   title="Edit Sub-lesson"
@@ -1405,7 +1405,7 @@ export default function CurriculumEditor({
                                     transition: 'color 0.2s ease',
                                   }}
                                   title="Delete Sub-lesson"
-                                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ef4444')}
+                                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--danger)')}
                                   onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
                                 >
                                   <Trash2 size={13} />
@@ -1461,7 +1461,7 @@ export default function CurriculumEditor({
                 width: '32px',
                 height: '32px',
                 borderRadius: '0.5rem',
-                background: parentLessonForSubLesson ? 'rgba(5, 150, 105, 0.15)' : 'rgba(99, 102, 241, 0.15)',
+                background: parentLessonForSubLesson ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'color-mix(in srgb, var(--primary) 15%, transparent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1562,8 +1562,8 @@ export default function CurriculumEditor({
 
               {lessonType === 'quiz' && (
                 <div style={{
-                  background: 'rgba(245, 158, 11, 0.08)',
-                  border: '1px solid rgba(245, 158, 11, 0.3)',
+                  background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
                   borderRadius: '0.65rem',
                   padding: '1rem',
                   display: 'flex',
@@ -1572,7 +1572,7 @@ export default function CurriculumEditor({
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <div>
-                      <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <HelpCircle size={15} color="var(--accent-amber)" />
                         <span>Checkpoint Assessment Questions ({quizQuestions.length})</span>
                       </span>
@@ -1590,8 +1590,8 @@ export default function CurriculumEditor({
                         alignItems: 'center',
                         gap: '0.35rem',
                         color: 'var(--accent-amber)',
-                        borderColor: 'rgba(245, 158, 11, 0.4)',
-                        background: 'rgba(245, 158, 11, 0.1)',
+                        borderColor: 'color-mix(in srgb, var(--warning) 40%, transparent)',
+                        background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
                       }}
                     >
                       <Pencil size={13} />
@@ -1612,7 +1612,7 @@ export default function CurriculumEditor({
                           alignItems: 'center',
                           justifyContent: 'space-between',
                         }}>
-                          <span style={{ color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '340px' }}>
+                          <span style={{ color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '340px' }}>
                             <strong>Q{idx + 1}:</strong> {q.question}
                           </span>
                           <span style={{ fontSize: '0.8125rem', color: 'var(--accent-amber)', flexShrink: 0, marginLeft: '0.5rem' }}>
@@ -1631,7 +1631,7 @@ export default function CurriculumEditor({
                   id="previewCheckbox"
                   checked={lessonPreview}
                   onChange={(e) => setLessonPreview(e.target.checked)}
-                  style={{ accentColor: '#6366f1', width: '16px', height: '16px' }}
+                  style={{ accentColor: 'var(--primary)', width: '16px', height: '16px' }}
                 />
                 <label htmlFor="previewCheckbox" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', cursor: 'pointer' }}>
                   Allow as Free Preview (accessible without purchase)
@@ -1692,7 +1692,7 @@ export default function CurriculumEditor({
                 width: '32px',
                 height: '32px',
                 borderRadius: '0.5rem',
-                background: 'rgba(99, 102, 241, 0.15)',
+                background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1754,7 +1754,7 @@ export default function CurriculumEditor({
           position: 'fixed',
           bottom: '2rem',
           right: '2rem',
-          background: 'rgba(16, 185, 129, 0.95)',
+          background: 'var(--success-strong)',
           color: '#ffffff',
           padding: '0.75rem 1.25rem',
           borderRadius: '0.75rem',

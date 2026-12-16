@@ -73,7 +73,7 @@ export default function REACTJavTestimonials({ content }: REACTJavTestimonialsPr
               }}>
                 <div style={{ display: 'flex', gap: '0.2rem' }}>
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} fill="#f59e0b" color="#f59e0b" />
+                    <Star key={i} size={14} fill="#f59e0b" color="var(--warning)" />
                   ))}
                 </div>
                 <span style={{

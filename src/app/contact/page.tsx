@@ -94,7 +94,7 @@ function ContactPageContent() {
       email: 'reactjav@gmail.com',
       desc: 'Questions about tracks, course syllabi, prerequisites, and enrollment start dates.',
       icon: GraduationCap,
-      color: '#38bdf8',
+      color: 'var(--primary)',
       actionText: 'reactjav@gmail.com',
       actionHref: 'mailto:reactjav@gmail.com?subject=Admissions%20Inquiry',
     },
@@ -103,7 +103,7 @@ function ContactPageContent() {
       email: TUTORING_WHATSAPP_DISPLAY,
       desc: 'Chat directly with our academic mentors and student advisors for rapid guidance.',
       icon: MessageSquare,
-      color: '#10b981',
+      color: 'var(--success)',
       actionText: 'Chat on WhatsApp',
       actionHref: whatsappUrl,
       isExternal: true,
@@ -113,7 +113,7 @@ function ContactPageContent() {
       email: 'reactjav@gmail.com',
       desc: 'Apply for foundation sponsorships, corporate subsidized tuition, and fee waivers.',
       icon: HeartHandshake,
-      color: '#f59e0b',
+      color: 'var(--warning)',
       actionText: 'reactjav@gmail.com',
       actionHref: 'mailto:reactjav@gmail.com?subject=Scholarship%20Grant%20Inquiry',
     },
@@ -122,7 +122,7 @@ function ContactPageContent() {
       email: 'reactjav@gmail.com',
       desc: 'CBT examination scores, employer credential verification, and transcript records.',
       icon: ShieldCheck,
-      color: '#c084fc',
+      color: 'var(--primary)',
       actionText: 'reactjav@gmail.com',
       actionHref: 'mailto:reactjav@gmail.com?subject=Credential%20Verification%20Request',
     },
@@ -202,7 +202,7 @@ function ContactPageContent() {
         >
           <span>Home</span>
         </Link>
-        <span style={{ color: 'var(--border-subtle)' }}>/</span>
+        <span style={{ color: 'var(--text-muted)' }}>/</span>
         <span style={{ fontSize: '0.82rem', color: 'var(--primary)', fontWeight: 700 }}>
           Contact Us
         </span>
@@ -218,8 +218,8 @@ function ContactPageContent() {
           gap: '0.5rem',
           padding: '0.4rem 1.1rem',
           borderRadius: '9999px',
-          background: 'rgba(79, 70, 229, 0.1)',
-          border: '1px solid rgba(79, 70, 229, 0.28)',
+          background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--primary) 28%, transparent)',
           color: 'var(--primary)',
           fontSize: '0.78rem',
           fontWeight: 700,
@@ -276,8 +276,8 @@ function ContactPageContent() {
               padding: '0.25rem 0.65rem',
               fontSize: '0.8125rem',
               borderRadius: '9999px',
-              background: copiedEmail ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-surface-elevated)',
-              color: copiedEmail ? '#10b981' : 'var(--text-secondary)',
+              background: copiedEmail ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'var(--bg-surface-elevated)',
+              color: copiedEmail ? 'var(--success)' : 'var(--text-secondary)',
               border: '1px solid var(--border-subtle)',
               cursor: 'pointer',
               gap: '0.35rem',
@@ -323,8 +323,8 @@ function ContactPageContent() {
                     width: '3.2rem',
                     height: '3.2rem',
                     borderRadius: '0.85rem',
-                    background: `${ch.color}15`,
-                    border: `1px solid ${ch.color}35`,
+                    background: `color-mix(in srgb, ${ch.color} 8%, transparent)`,
+                    border: `1px solid color-mix(in srgb, ${ch.color} 21%, transparent)`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -412,20 +412,20 @@ function ContactPageContent() {
                 padding: '2.5rem 1.5rem',
                 textAlign: 'center',
                 borderRadius: '1.25rem',
-                background: 'rgba(16, 185, 129, 0.08)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
+                background: 'color-mix(in srgb, var(--success) 8%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
               }}>
                 <div style={{
                   width: '3.75rem',
                   height: '3.75rem',
                   borderRadius: '50%',
-                  background: 'rgba(16, 185, 129, 0.15)',
+                  background: 'color-mix(in srgb, var(--success) 15%, transparent)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   marginBottom: '1.25rem',
                 }}>
-                  <CheckCircle2 size={36} color="#10b981" />
+                  <CheckCircle2 size={36} color="var(--success)" />
                 </div>
                 <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
                   Inquiry Dispatched Successfully!
@@ -457,7 +457,7 @@ function ContactPageContent() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary btn-sm"
-                    style={{ background: '#10b981', borderColor: '#10b981', gap: '0.45rem' }}
+                    style={{ background: 'var(--primary-strong)', borderColor: 'var(--success)', gap: '0.45rem' }}
                     id="contact-instant-whatsapp"
                   >
                     <MessageSquare size={14} />
@@ -471,8 +471,8 @@ function ContactPageContent() {
                   <div style={{
                     padding: '0.85rem 1.15rem',
                     borderRadius: '0.85rem',
-                    background: 'rgba(16, 185, 129, 0.1)',
-                    border: '1px solid rgba(16, 185, 129, 0.3)',
+                    background: 'color-mix(in srgb, var(--success) 10%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.65rem',
@@ -488,7 +488,7 @@ function ContactPageContent() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem' }}>
                   <div>
                     <label htmlFor="contact-name" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                      Full Name <span style={{ color: '#f43f5e' }}>*</span>
+                      Full Name <span style={{ color: 'var(--danger)' }}>*</span>
                     </label>
                     <input
                       type="text"
@@ -512,7 +512,7 @@ function ContactPageContent() {
 
                   <div>
                     <label htmlFor="contact-email" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                      Email Address <span style={{ color: '#f43f5e' }}>*</span>
+                      Email Address <span style={{ color: 'var(--danger)' }}>*</span>
                     </label>
                     <input
                       type="email"
@@ -561,7 +561,7 @@ function ContactPageContent() {
 
                   <div>
                     <label htmlFor="contact-department" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                      Inquiry Department <span style={{ color: '#f43f5e' }}>*</span>
+                      Inquiry Department <span style={{ color: 'var(--danger)' }}>*</span>
                     </label>
                     <select
                       id="contact-department"
@@ -613,7 +613,7 @@ function ContactPageContent() {
 
                 <div>
                   <label htmlFor="contact-message" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                    Your Message <span style={{ color: '#f43f5e' }}>*</span>
+                    Your Message <span style={{ color: 'var(--danger)' }}>*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -674,7 +674,7 @@ function ContactPageContent() {
                   width: '2.5rem',
                   height: '2.5rem',
                   borderRadius: '0.65rem',
-                  background: 'rgba(79, 70, 229, 0.12)',
+                  background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -710,7 +710,7 @@ function ContactPageContent() {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                  <ShieldCheck size={17} color="#c084fc" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
+                  <ShieldCheck size={17} color="var(--primary)" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
                   <div>
                     <strong style={{ color: 'var(--text-primary)' }}>24-Hour SLA Commitment:</strong>
                     <div>Every technical ticket and inquiry receives a verified human response within 24 hours.</div>
@@ -723,12 +723,12 @@ function ContactPageContent() {
             <div className="glass-card" style={{
               padding: '2rem',
               borderRadius: '1.25rem',
-              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.05) 100%)',
-              border: '1px solid rgba(16, 185, 129, 0.35)',
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 12%, transparent) 0%, color-mix(in srgb, var(--success) 5%, transparent) 100%)',
+              border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
               boxShadow: 'var(--shadow-sm)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-                <MessageSquare size={20} color="#10b981" />
+                <MessageSquare size={20} color="var(--success)" />
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                   Prefer Live WhatsApp Chat?
                 </h3>
@@ -742,7 +742,7 @@ function ContactPageContent() {
                 rel="noopener noreferrer"
                 className="btn btn-sm"
                 style={{
-                  background: '#10b981',
+                  background: 'var(--primary-strong)',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: '0.86rem',
@@ -888,8 +888,8 @@ function ContactPageContent() {
         <div style={{
           padding: '3.5rem 2rem',
           borderRadius: '1.75rem',
-          background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(16, 185, 129, 0.08) 100%)',
-          border: '1px solid rgba(37, 99, 235, 0.25)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, transparent) 0%, color-mix(in srgb, var(--success) 8%, transparent) 100%)',
+          border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
           boxShadow: 'var(--shadow-md)',
         }}>
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>

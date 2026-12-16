@@ -220,8 +220,8 @@ export default function TutoringAttendanceTracker({
       {/* Header Banner */}
       {showHeaderBanner && (
         <div style={{
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(99, 102, 241, 0.08) 100%)',
-          border: '1px solid rgba(16, 185, 129, 0.35)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 8%, transparent) 100%)',
+          border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
           borderRadius: '1.25rem',
           padding: '1.75rem 2rem',
           marginBottom: '2rem',
@@ -240,8 +240,8 @@ export default function TutoringAttendanceTracker({
               <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                 Dual-Signoff Protocol
               </span>
-              <span style={{ color: 'var(--border-subtle)' }}>•</span>
-              <span style={{ fontSize: '0.8125rem', color: '#34d399', fontWeight: 700 }}>
+              <span style={{ color: 'var(--text-muted)' }}>•</span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--success)', fontWeight: 700 }}>
                 Audit Level: Strict Mutual Validation
               </span>
             </div>
@@ -260,7 +260,7 @@ export default function TutoringAttendanceTracker({
                 onClick={handleOpenAddSessionModal}
                 className="btn btn-primary btn-sm"
                 style={{
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                  background: 'var(--primary-strong)',
                   fontWeight: 700,
                   fontSize: '0.82rem',
                   gap: '0.4rem',
@@ -310,7 +310,7 @@ export default function TutoringAttendanceTracker({
                 key={m.month}
                 onClick={() => setSelectedMonth(m.month)}
                 style={{
-                  background: selectedMonth === m.month ? 'var(--primary)' : 'var(--bg-surface-elevated)',
+                  background: selectedMonth === m.month ? 'var(--primary-strong)' : 'var(--bg-surface-elevated)',
                   color: selectedMonth === m.month ? '#ffffff' : 'var(--text-secondary)',
                   border: selectedMonth === m.month ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
                   borderRadius: '0.6rem',
@@ -361,13 +361,13 @@ export default function TutoringAttendanceTracker({
 
         {/* Dual Signoff Legend Badge */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.8125rem' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: '#34d399', fontWeight: 600 }}>
-            <CheckCircle2 size={13} color="#10b981" />
+          <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--success)', fontWeight: 600 }}>
+            <CheckCircle2 size={13} color="var(--success)" />
             <span>Both Checked = Valid</span>
           </span>
-          <span style={{ color: 'var(--border-subtle)' }}>•</span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: '#fbbf24', fontWeight: 600 }}>
-            <AlertCircle size={13} color="#f59e0b" />
+          <span style={{ color: 'var(--text-muted)' }}>•</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--warning)', fontWeight: 600 }}>
+            <AlertCircle size={13} color="var(--warning)" />
             <span>One Checked = Invalid / Pending</span>
           </span>
         </div>
@@ -401,19 +401,19 @@ export default function TutoringAttendanceTracker({
 
           {/* Card 2: Valid Accepted Sessions */}
           <div style={{
-            background: 'rgba(16, 185, 129, 0.06)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
+            background: 'color-mix(in srgb, var(--success) 6%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
             borderRadius: '0.875rem',
             padding: '1.25rem',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-              <span style={{ fontSize: '0.75rem', color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--success)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
                 Accepted & Valid Sessions
               </span>
-              <ShieldCheck size={16} color="#10b981" />
+              <ShieldCheck size={16} color="var(--success)" />
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#10b981' }}>
+              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--success)' }}>
                 {monthlySummary.valid_sessions}
               </span>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -424,19 +424,19 @@ export default function TutoringAttendanceTracker({
 
           {/* Card 3: Pending / Invalid Sessions */}
           <div style={{
-            background: monthlySummary.pending_sessions > 0 ? 'rgba(245, 158, 11, 0.08)' : 'var(--bg-surface)',
-            border: monthlySummary.pending_sessions > 0 ? '1px solid rgba(245, 158, 11, 0.35)' : '1px solid var(--border-subtle)',
+            background: monthlySummary.pending_sessions > 0 ? 'color-mix(in srgb, var(--warning) 8%, transparent)' : 'var(--bg-surface)',
+            border: monthlySummary.pending_sessions > 0 ? '1px solid color-mix(in srgb, var(--warning) 35%, transparent)' : '1px solid var(--border-subtle)',
             borderRadius: '0.875rem',
             padding: '1.25rem',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-              <span style={{ fontSize: '0.75rem', color: monthlySummary.pending_sessions > 0 ? '#fbbf24' : 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.75rem', color: monthlySummary.pending_sessions > 0 ? 'var(--warning)' : 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
                 Incomplete / Single Sign-off
               </span>
-              <AlertCircle size={16} color={monthlySummary.pending_sessions > 0 ? '#f59e0b' : 'var(--text-muted)'} />
+              <AlertCircle size={16} color={monthlySummary.pending_sessions > 0 ? 'var(--warning)' : 'var(--text-muted)'} />
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: monthlySummary.pending_sessions > 0 ? '#f59e0b' : 'var(--text-secondary)' }}>
+              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: monthlySummary.pending_sessions > 0 ? 'var(--warning)' : 'var(--text-secondary)' }}>
                 {monthlySummary.pending_sessions}
               </span>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>awaiting second signature</span>
@@ -459,14 +459,14 @@ export default function TutoringAttendanceTracker({
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: monthlySummary.attendance_percentage >= 80 ? '#10b981' : '#f59e0b' }}>
+              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: monthlySummary.attendance_percentage >= 80 ? 'var(--success)' : 'var(--warning)' }}>
                 {monthlySummary.attendance_percentage}%
               </span>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>verified attendance</span>
             </div>
             {/* Progress bar */}
             <div style={{ width: '100%', height: '5px', background: 'var(--bg-surface-elevated)', borderRadius: '9999px', marginTop: '0.6rem', overflow: 'hidden' }}>
-              <div style={{ width: `${monthlySummary.attendance_percentage}%`, height: '100%', background: monthlySummary.attendance_percentage >= 80 ? '#10b981' : '#f59e0b', borderRadius: '9999px' }} />
+              <div style={{ width: `${monthlySummary.attendance_percentage}%`, height: '100%', background: monthlySummary.attendance_percentage >= 80 ? 'var(--success-strong)' : 'var(--warning-strong)', borderRadius: '9999px' }} />
             </div>
           </div>
         </div>
@@ -532,9 +532,9 @@ export default function TutoringAttendanceTracker({
                     flexDirection: 'column',
                     gap: '1rem',
                     background: isValid 
-                      ? 'rgba(16, 185, 129, 0.02)' 
+                      ? 'color-mix(in srgb, var(--success) 2%, transparent)' 
                       : (isStudentChecked || isInstructorChecked)
-                      ? 'rgba(245, 158, 11, 0.03)'
+                      ? 'color-mix(in srgb, var(--warning) 3%, transparent)'
                       : 'transparent',
                     transition: 'background 0.2s',
                   }}
@@ -550,7 +550,7 @@ export default function TutoringAttendanceTracker({
                           fontSize: '0.8125rem',
                           fontWeight: 700,
                           color: 'var(--primary)',
-                          background: 'rgba(99, 102, 241, 0.1)',
+                          background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
                           padding: '0.2rem 0.6rem',
                           borderRadius: '0.4rem',
                         }}>
@@ -562,7 +562,7 @@ export default function TutoringAttendanceTracker({
                           {sess.session_time}
                         </span>
 
-                        <span style={{ color: 'var(--border-subtle)' }}>•</span>
+                        <span style={{ color: 'var(--text-muted)' }}>•</span>
 
                         <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                           {sess.track_name}
@@ -589,9 +589,9 @@ export default function TutoringAttendanceTracker({
                           gap: '0.45rem',
                           padding: '0.45rem 0.9rem',
                           borderRadius: '9999px',
-                          background: 'rgba(16, 185, 129, 0.15)',
-                          border: '1px solid rgba(16, 185, 129, 0.4)',
-                          color: '#34d399',
+                          background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+                          border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)',
+                          color: 'var(--success)',
                           fontSize: '0.8rem',
                           fontWeight: 800,
                         }}>
@@ -605,9 +605,9 @@ export default function TutoringAttendanceTracker({
                           gap: '0.45rem',
                           padding: '0.45rem 0.9rem',
                           borderRadius: '9999px',
-                          background: 'rgba(245, 158, 11, 0.15)',
-                          border: '1px solid rgba(245, 158, 11, 0.4)',
-                          color: '#fbbf24',
+                          background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+                          border: '1px solid color-mix(in srgb, var(--warning) 40%, transparent)',
+                          color: 'var(--warning)',
                           fontSize: '0.8rem',
                           fontWeight: 800,
                         }}>
@@ -655,8 +655,8 @@ export default function TutoringAttendanceTracker({
                       justifyContent: 'space-between',
                       padding: '0.75rem',
                       borderRadius: '0.65rem',
-                      background: isStudentChecked ? 'rgba(16, 185, 129, 0.08)' : 'var(--bg-surface)',
-                      border: isStudentChecked ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid var(--border-subtle)',
+                      background: isStudentChecked ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'var(--bg-surface)',
+                      border: isStudentChecked ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid var(--border-subtle)',
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                         <img
@@ -672,7 +672,7 @@ export default function TutoringAttendanceTracker({
                             {sess.student_name}
                           </span>
                           {isStudentChecked && sess.student_checked_at && (
-                            <span style={{ fontSize: '0.8125rem', color: '#10b981', display: 'block' }}>
+                            <span style={{ fontSize: '0.8125rem', color: 'var(--success)', display: 'block' }}>
                               Signed: {new Date(sess.student_checked_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           )}
@@ -695,11 +695,11 @@ export default function TutoringAttendanceTracker({
                           style={{
                             width: '20px',
                             height: '20px',
-                            accentColor: '#10b981',
+                            accentColor: 'var(--success)',
                             cursor: (activeRole === 'student' || activeRole === 'admin' || activeRole === 'super_admin') ? 'pointer' : 'not-allowed',
                           }}
                         />
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: isStudentChecked ? '#10b981' : 'var(--text-muted)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: isStudentChecked ? 'var(--success)' : 'var(--text-muted)' }}>
                           {isStudentChecked ? 'Confirmed' : 'Sign Off'}
                         </span>
                       </label>
@@ -712,8 +712,8 @@ export default function TutoringAttendanceTracker({
                       justifyContent: 'space-between',
                       padding: '0.75rem',
                       borderRadius: '0.65rem',
-                      background: isInstructorChecked ? 'rgba(16, 185, 129, 0.08)' : 'var(--bg-surface)',
-                      border: isInstructorChecked ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid var(--border-subtle)',
+                      background: isInstructorChecked ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'var(--bg-surface)',
+                      border: isInstructorChecked ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid var(--border-subtle)',
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                         <img
@@ -729,7 +729,7 @@ export default function TutoringAttendanceTracker({
                             {sess.instructor_name}
                           </span>
                           {isInstructorChecked && sess.instructor_checked_at && (
-                            <span style={{ fontSize: '0.8125rem', color: '#10b981', display: 'block' }}>
+                            <span style={{ fontSize: '0.8125rem', color: 'var(--success)', display: 'block' }}>
                               Verified: {new Date(sess.instructor_checked_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           )}
@@ -752,11 +752,11 @@ export default function TutoringAttendanceTracker({
                           style={{
                             width: '20px',
                             height: '20px',
-                            accentColor: '#10b981',
+                            accentColor: 'var(--success)',
                             cursor: (activeRole === 'instructor' || activeRole === 'admin' || activeRole === 'super_admin') ? 'pointer' : 'not-allowed',
                           }}
                         />
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: isInstructorChecked ? '#10b981' : 'var(--text-muted)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: isInstructorChecked ? 'var(--success)' : 'var(--text-muted)' }}>
                           {isInstructorChecked ? 'Verified' : 'Sign Off'}
                         </span>
                       </label>
@@ -783,7 +783,7 @@ export default function TutoringAttendanceTracker({
           position: 'fixed',
           inset: 0,
           zIndex: 300,
-          background: 'rgba(15, 23, 42, 0.75)',
+          background: 'var(--bg-surface)',
           backdropFilter: 'blur(8px)',
           display: 'flex',
           alignItems: 'center',
@@ -814,7 +814,7 @@ export default function TutoringAttendanceTracker({
                     <Users size={14} color="var(--primary)" />
                     <span>Select Active Direct Tutoring Student *</span>
                   </label>
-                  <span style={{ fontSize: '0.8125rem', color: '#10b981', fontWeight: 700, background: 'rgba(16, 185, 129, 0.1)', padding: '0.15rem 0.5rem', borderRadius: '9999px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--success)', fontWeight: 700, background: 'color-mix(in srgb, var(--success) 10%, transparent)', padding: '0.15rem 0.5rem', borderRadius: '9999px', border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)' }}>
                     {activeTutoringStudents.length} Active Scholars
                   </span>
                 </div>
@@ -861,8 +861,8 @@ export default function TutoringAttendanceTracker({
                     <div style={{
                       marginTop: '0.6rem',
                       padding: '0.75rem 0.9rem',
-                      background: 'rgba(99, 102, 241, 0.05)',
-                      border: '1px solid rgba(99, 102, 241, 0.25)',
+                      background: 'color-mix(in srgb, var(--primary) 5%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
                       borderRadius: '0.65rem',
                       display: 'flex',
                       alignItems: 'center',
@@ -899,7 +899,7 @@ export default function TutoringAttendanceTracker({
                           {selectedStudent.tutoring_frequency && (
                             <>
                               <span>•</span>
-                              <span style={{ color: '#10b981', fontWeight: 600 }}>{selectedStudent.tutoring_frequency}</span>
+                              <span style={{ color: 'var(--success)', fontWeight: 600 }}>{selectedStudent.tutoring_frequency}</span>
                             </>
                           )}
                         </div>
@@ -993,7 +993,7 @@ export default function TutoringAttendanceTracker({
                 <button
                   type="submit"
                   className="btn btn-primary"
-                  style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
+                  style={{ background: 'var(--primary-strong)' }}
                 >
                   Save to Attendance Ledger
                 </button>

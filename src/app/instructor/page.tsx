@@ -215,7 +215,7 @@ export default function InstructorDashboardPage() {
                 Faculty RBAC Clearance: Active
               </span>
             </div>
-            <h1 style={{ fontSize: '2rem', color: '#ffffff' }}>Instructor Dashboard & Studio</h1>
+            <h1 style={{ fontSize: '2rem', color: 'var(--text-primary)' }}>Instructor Dashboard & Studio</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
               Author catalog courses, manage 1-on-1 direct learning tracks, log attendance, and review student rosters.
             </p>
@@ -233,7 +233,7 @@ export default function InstructorDashboardPage() {
             <button
               onClick={() => setShowCreateTrackModal(true)}
               className="btn btn-secondary"
-              style={{ gap: '0.45rem', color: 'var(--accent-emerald)', borderColor: 'rgba(16, 185, 129, 0.35)' }}
+              style={{ gap: '0.45rem', color: 'var(--accent-emerald)', borderColor: 'color-mix(in srgb, var(--success) 35%, transparent)' }}
             >
               <GraduationCap size={18} color="var(--accent-emerald)" />
               <span>New 1-on-1 Track</span>
@@ -261,7 +261,7 @@ export default function InstructorDashboardPage() {
               padding: '0.6rem 1.25rem',
               borderRadius: '0.65rem',
               border: 'none',
-              background: activeTab === 'courses' ? 'var(--primary)' : 'transparent',
+              background: activeTab === 'courses' ? 'var(--primary-strong)' : 'transparent',
               color: activeTab === 'courses' ? '#ffffff' : 'var(--text-secondary)',
               fontWeight: 700,
               fontSize: '0.85rem',
@@ -283,7 +283,7 @@ export default function InstructorDashboardPage() {
               padding: '0.6rem 1.25rem',
               borderRadius: '0.65rem',
               border: 'none',
-              background: activeTab === 'tracks' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'transparent',
+              background: activeTab === 'tracks' ? 'var(--primary-strong)' : 'transparent',
               color: activeTab === 'tracks' ? '#ffffff' : 'var(--text-secondary)',
               fontWeight: 700,
               fontSize: '0.85rem',
@@ -305,7 +305,7 @@ export default function InstructorDashboardPage() {
               padding: '0.6rem 1.25rem',
               borderRadius: '0.65rem',
               border: 'none',
-              background: activeTab === 'attendance' ? 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)' : 'transparent',
+              background: activeTab === 'attendance' ? 'var(--primary-strong)' : 'transparent',
               color: activeTab === 'attendance' ? '#ffffff' : 'var(--text-secondary)',
               fontWeight: 700,
               fontSize: '0.85rem',
@@ -330,7 +330,7 @@ export default function InstructorDashboardPage() {
               padding: '0.6rem 1.25rem',
               borderRadius: '0.65rem',
               border: 'none',
-              background: activeTab === 'students' ? 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)' : 'transparent',
+              background: activeTab === 'students' ? 'var(--primary-strong)' : 'transparent',
               color: activeTab === 'students' ? '#ffffff' : 'var(--text-secondary)',
               fontWeight: 700,
               fontSize: '0.85rem',
@@ -366,7 +366,7 @@ export default function InstructorDashboardPage() {
                   width: '3rem',
                   height: '3rem',
                   borderRadius: '0.75rem',
-                  background: 'rgba(99, 102, 241, 0.15)',
+                  background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -374,7 +374,7 @@ export default function InstructorDashboardPage() {
                   <BookOpen size={24} color="var(--primary)" />
                 </div>
                 <div>
-                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
+                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                     {courses.length}
                   </span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Curricula Created</span>
@@ -386,7 +386,7 @@ export default function InstructorDashboardPage() {
                   width: '3rem',
                   height: '3rem',
                   borderRadius: '0.75rem',
-                  background: 'rgba(16, 185, 129, 0.15)',
+                  background: 'color-mix(in srgb, var(--success) 15%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -394,7 +394,7 @@ export default function InstructorDashboardPage() {
                   <Users size={24} color="var(--accent-emerald)" />
                 </div>
                 <div>
-                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
+                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                     {totalStudents.toLocaleString()}
                   </span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Catalog Enrollments</span>
@@ -406,7 +406,7 @@ export default function InstructorDashboardPage() {
                   width: '3rem',
                   height: '3rem',
                   borderRadius: '0.75rem',
-                  background: 'rgba(245, 158, 11, 0.15)',
+                  background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -414,7 +414,7 @@ export default function InstructorDashboardPage() {
                   <DollarSign size={24} color="var(--accent-amber)" />
                 </div>
                 <div>
-                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
+                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                     {formatCurrency(totalRevenue)}
                   </span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Simulated Revenue</span>
@@ -426,7 +426,7 @@ export default function InstructorDashboardPage() {
                   width: '3rem',
                   height: '3rem',
                   borderRadius: '0.75rem',
-                  background: 'rgba(6, 182, 212, 0.15)',
+                  background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -434,7 +434,7 @@ export default function InstructorDashboardPage() {
                   <Star size={24} color="var(--accent-cyan)" />
                 </div>
                 <div>
-                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
+                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                     4.92 / 5.0
                   </span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Average Rating</span>
@@ -445,7 +445,7 @@ export default function InstructorDashboardPage() {
             {/* Courses List */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
-                <h2 style={{ fontSize: '1.3rem', color: '#ffffff', margin: 0 }}>
+                <h2 style={{ fontSize: '1.3rem', color: 'var(--text-primary)', margin: 0 }}>
                   Your Authored Catalog Courses
                 </h2>
                 <button
@@ -487,7 +487,7 @@ export default function InstructorDashboardPage() {
                             {course.category} • {course.level}
                           </span>
                         </div>
-                        <h3 style={{ fontSize: '1.05rem', color: '#ffffff', marginBottom: '0.2rem' }}>
+                        <h3 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: '0.2rem' }}>
                           {course.title}
                         </h3>
                         <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -535,7 +535,7 @@ export default function InstructorDashboardPage() {
               marginBottom: '1.5rem',
             }}>
               <div>
-                <h2 style={{ fontSize: '1.35rem', color: '#ffffff', margin: '0 0 0.35rem 0' }}>
+                <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', margin: '0 0 0.35rem 0' }}>
                   1-on-1 Direct Learning Pathways & Curricula
                 </h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
@@ -547,7 +547,7 @@ export default function InstructorDashboardPage() {
                 <button
                   onClick={() => setShowCreateTrackModal(true)}
                   className="btn btn-primary btn-sm"
-                  style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', gap: '0.4rem', fontWeight: 700 }}
+                  style={{ background: 'var(--primary-strong)', gap: '0.4rem', fontWeight: 700 }}
                 >
                   <Plus size={15} />
                   <span>Create 1-on-1 Track</span>
@@ -586,14 +586,14 @@ export default function InstructorDashboardPage() {
                       <span className={track.zone === 'zone-01' ? 'badge badge-primary' : 'badge badge-purple'}>
                         {track.zone === 'zone-01' ? 'Zone 01 • Foundation' : 'Zone 02 • Professional'}
                       </span>
-                      <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-emerald)', background: 'rgba(16, 185, 129, 0.1)', padding: '0.2rem 0.6rem', borderRadius: '0.4rem', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-emerald)', background: 'color-mix(in srgb, var(--success) 10%, transparent)', padding: '0.2rem 0.6rem', borderRadius: '0.4rem', border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)' }}>
                         {track.tier}
                       </span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.45rem' }}>
                       <span style={{ fontSize: '1.4rem' }}>{track.icon || '🚀'}</span>
-                      <h3 style={{ fontSize: '1.2rem', color: '#ffffff', margin: 0, fontWeight: 800 }}>
+                      <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', margin: 0, fontWeight: 800 }}>
                         {track.name}
                       </h3>
                     </div>
@@ -685,8 +685,8 @@ export default function InstructorDashboardPage() {
             <div style={{
               padding: '1.25rem 1.5rem',
               borderRadius: '1rem',
-              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(16, 185, 129, 0.12) 100%)',
-              border: '1px solid rgba(99, 102, 241, 0.3)',
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--success) 12%, transparent) 100%)',
+              border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
               marginBottom: '2rem',
               display: 'flex',
               alignItems: 'center',
@@ -699,7 +699,7 @@ export default function InstructorDashboardPage() {
                   width: '42px',
                   height: '42px',
                   borderRadius: '0.75rem',
-                  background: 'rgba(99, 102, 241, 0.2)',
+                  background: 'color-mix(in srgb, var(--primary) 20%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -709,7 +709,7 @@ export default function InstructorDashboardPage() {
                 </div>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                       Faculty Student Roster
                     </h3>
                     <span className="badge badge-amber" style={{ fontSize: '0.8125rem' }}>
@@ -724,11 +724,11 @@ export default function InstructorDashboardPage() {
 
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <div style={{ padding: '0.4rem 0.8rem', background: 'var(--bg-surface)', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
-                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>{students.length}</span>
+                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>{students.length}</span>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Scholars</span>
                 </div>
                 <div style={{ padding: '0.4rem 0.8rem', background: 'var(--bg-surface)', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
-                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#34d399', display: 'block' }}>{tutoringFellowsCount}</span>
+                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--success)', display: 'block' }}>{tutoringFellowsCount}</span>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>1-on-1 Fellows</span>
                 </div>
               </div>
@@ -776,7 +776,7 @@ export default function InstructorDashboardPage() {
                     padding: '0.4rem 0.85rem',
                     borderRadius: '0.55rem',
                     border: studentFilter === 'all' ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
-                    background: studentFilter === 'all' ? 'var(--primary)' : 'var(--bg-surface-elevated)',
+                    background: studentFilter === 'all' ? 'var(--primary-strong)' : 'var(--bg-surface-elevated)',
                     color: studentFilter === 'all' ? '#ffffff' : 'var(--text-secondary)',
                     fontSize: '0.8rem',
                     fontWeight: 600,
@@ -791,8 +791,8 @@ export default function InstructorDashboardPage() {
                     padding: '0.4rem 0.85rem',
                     borderRadius: '0.55rem',
                     border: studentFilter === 'tutoring' ? '1px solid var(--accent-emerald)' : '1px solid var(--border-subtle)',
-                    background: studentFilter === 'tutoring' ? 'rgba(16, 185, 129, 0.2)' : 'var(--bg-surface-elevated)',
-                    color: studentFilter === 'tutoring' ? '#34d399' : 'var(--text-secondary)',
+                    background: studentFilter === 'tutoring' ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'var(--bg-surface-elevated)',
+                    color: studentFilter === 'tutoring' ? 'var(--success)' : 'var(--text-secondary)',
                     fontSize: '0.8rem',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -806,8 +806,8 @@ export default function InstructorDashboardPage() {
                     padding: '0.4rem 0.85rem',
                     borderRadius: '0.55rem',
                     border: studentFilter === 'catalog' ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
-                    background: studentFilter === 'catalog' ? 'rgba(99, 102, 241, 0.2)' : 'var(--bg-surface-elevated)',
-                    color: studentFilter === 'catalog' ? '#a5b4fc' : 'var(--text-secondary)',
+                    background: studentFilter === 'catalog' ? 'color-mix(in srgb, var(--primary) 20%, transparent)' : 'var(--bg-surface-elevated)',
+                    color: studentFilter === 'catalog' ? 'var(--primary)' : 'var(--text-secondary)',
                     fontSize: '0.8rem',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -896,7 +896,7 @@ export default function InstructorDashboardPage() {
                           </td>
 
                           <td style={{ padding: '0.85rem 1rem' }}>
-                            <span style={{ fontSize: '0.8125rem', color: st.registration_completed ? '#34d399' : 'var(--text-muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                            <span style={{ fontSize: '0.8125rem', color: st.registration_completed ? 'var(--success)' : 'var(--text-muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                               {st.registration_completed ? <Check size={13} /> : null}
                               {st.registration_completed ? 'Completed' : 'Pending'}
                             </span>
@@ -1192,7 +1192,7 @@ export default function InstructorDashboardPage() {
                   onClick={handleCreateTrack}
                   disabled={!newTrackName.trim()}
                   className="btn btn-primary btn-sm"
-                  style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
+                  style={{ background: 'var(--primary-strong)' }}
                 >
                   Save & Publish Track
                 </button>

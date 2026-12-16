@@ -154,7 +154,7 @@ export default function AcademyPage() {
           width: '550px',
           height: '550px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(79, 70, 229, 0.18) 0%, rgba(79, 70, 229, 0) 70%)',
+          background: 'radial-gradient(circle, color-mix(in srgb, var(--primary) 18%, transparent) 0%, color-mix(in srgb, var(--primary) 0%, transparent) 70%)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -167,7 +167,7 @@ export default function AcademyPage() {
           width: '600px',
           height: '600px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0) 70%)',
+          background: 'radial-gradient(circle, color-mix(in srgb, var(--success) 12%, transparent) 0%, color-mix(in srgb, var(--success) 0%, transparent) 70%)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -222,9 +222,7 @@ export default function AcademyPage() {
               <br />
               <span
                 style={{
-                  background: 'var(--grad-primary)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
+                  color: 'var(--primary)',
                 }}
               >
                 {heroData.title_highlight}
@@ -252,14 +250,14 @@ export default function AcademyPage() {
                   padding: '0.9rem 2.25rem',
                   fontSize: '1rem',
                   fontWeight: 700,
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                  background: 'var(--primary-strong)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '0.85rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem',
-                  boxShadow: '0 4px 16px -2px rgba(16, 185, 129, 0.45)',
+                  boxShadow: 'var(--shadow-md)',
                   cursor: 'pointer',
                 }}
               >
@@ -603,7 +601,7 @@ export default function AcademyPage() {
             style={{
               padding: '3.5rem 2rem',
               borderRadius: '1.75rem',
-              background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%)',
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent) 0%, color-mix(in srgb, var(--success) 8%, transparent) 100%)',
               border: '1px solid var(--border-accent)',
               textAlign: 'center',
               boxShadow: 'var(--shadow-md)',
@@ -620,7 +618,7 @@ export default function AcademyPage() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 1.5rem',
-                boxShadow: '0 4px 16px rgba(79, 70, 229, 0.35)',
+                boxShadow: 'var(--shadow-md)',
               }}
             >
               <GraduationCap size={32} />
@@ -658,7 +656,7 @@ export default function AcademyPage() {
                   padding: '0.9rem 2.25rem',
                   fontSize: '1rem',
                   fontWeight: 700,
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                  background: 'var(--primary-strong)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '0.75rem',
@@ -666,7 +664,7 @@ export default function AcademyPage() {
                   alignItems: 'center',
                   gap: '0.5rem',
                   cursor: 'pointer',
-                  boxShadow: '0 4px 14px -2px rgba(16, 185, 129, 0.4)',
+                  boxShadow: 'var(--shadow-md)',
                 }}
               >
                 <Sparkles size={17} />

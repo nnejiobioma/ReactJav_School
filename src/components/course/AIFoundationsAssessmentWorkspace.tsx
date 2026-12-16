@@ -748,7 +748,7 @@ What surprised me most during the hallucination stress-test was how confidently 
           className="glass-card animate-fade-in"
           style={{
             padding: '2rem',
-            border: passedBoth ? '2px solid #10b981' : '2px solid #f59e0b',
+            border: passedBoth ? '2px solid var(--success)' : '2px solid var(--warning)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
@@ -768,7 +768,7 @@ What surprised me most during the hallucination stress-test was how confidently 
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               <div style={{ padding: '0.85rem 1.25rem', borderRadius: '0.75rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
                 <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', fontWeight: 700 }}>AUTOMATED CHECKS (50% WT)</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: automatedCompositePercent >= 70 ? '#10b981' : '#f59e0b' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: automatedCompositePercent >= 70 ? 'var(--success)' : 'var(--warning)' }}>
                   {automatedCompositePercent}%
                 </div>
                 <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
@@ -778,7 +778,7 @@ What surprised me most during the hallucination stress-test was how confidently 
 
               <div style={{ padding: '0.85rem 1.25rem', borderRadius: '0.75rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
                 <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', fontWeight: 700 }}>4-LEVEL RUBRIC (50% WT)</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: rubricCompositePercent >= 70 ? '#10b981' : '#f59e0b' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: rubricCompositePercent >= 70 ? 'var(--success)' : 'var(--warning)' }}>
                   {rubricCompositePercent}%
                 </div>
                 <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
@@ -829,8 +829,8 @@ What surprised me most during the hallucination stress-test was how confidently 
               style={{
                 padding: '1.5rem',
                 borderRadius: '0.85rem',
-                background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(37, 99, 235, 0.12) 100%)',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
+                background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 12%, transparent) 0%, color-mix(in srgb, var(--primary) 12%, transparent) 100%)',
+                border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
@@ -840,7 +840,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                       width: '56px',
                       height: '56px',
                       borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #059669 0%, #2563eb 100%)',
+                      background: 'linear-gradient(135deg, var(--success-strong) 0%, var(--primary-strong) 100%)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -851,7 +851,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                     <Award size={28} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#059669', textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--success)', textTransform: 'uppercase' }}>
                       Verified Credential & Open Badge Unlocked
                     </div>
                     <h4 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--text-primary)', margin: '0.2rem 0' }}>
@@ -869,7 +869,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   className="btn btn-secondary btn-sm"
                   style={{ gap: '0.4rem', fontWeight: 700 }}
                 >
-                  {copiedBadge ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
+                  {copiedBadge ? <Check size={15} color="var(--success)" /> : <Copy size={15} />}
                   <span>{copiedBadge ? 'Open Badge Metadata Copied!' : 'Copy Open Badge JSON Metadata'}</span>
                 </button>
               </div>

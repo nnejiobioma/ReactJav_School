@@ -68,11 +68,11 @@ const PRESET_AI_ILLUSTRATIONS = [
 ];
 
 const TEXT_COLORS = [
-  { name: 'Indigo', hex: '#818cf8' },
-  { name: 'Emerald', hex: '#34d399' },
-  { name: 'Amber', hex: '#fbbf24' },
-  { name: 'Cyan', hex: '#22d3ee' },
-  { name: 'Rose', hex: '#fb7185' },
+  { name: 'Indigo', hex: 'var(--primary)' },
+  { name: 'Emerald', hex: 'var(--success)' },
+  { name: 'Amber', hex: 'var(--warning)' },
+  { name: 'Cyan', hex: 'var(--primary)' },
+  { name: 'Rose', hex: 'var(--danger)' },
 ];
 
 /**
@@ -268,7 +268,7 @@ export default function RichContentEditor({
   };
 
   const toolBtnStyle: React.CSSProperties = {
-    background: 'rgba(255, 255, 255, 0.04)',
+    background: 'color-mix(in srgb, var(--text-primary) 4%, transparent)',
     border: '1px solid var(--border-subtle)',
     color: 'var(--text-primary)',
     borderRadius: '0.4rem',
@@ -413,7 +413,7 @@ export default function RichContentEditor({
             style={toolBtnStyle}
             title="Highlight Text"
           >
-            <Highlighter size={14} color="#fbbf24" />
+            <Highlighter size={14} color="var(--warning)" />
           </button>
 
           {/* Text Color Picker */}
@@ -424,7 +424,7 @@ export default function RichContentEditor({
               style={toolBtnStyle}
               title="Text Color"
             >
-              <Palette size={14} color="#a5b4fc" />
+              <Palette size={14} color="var(--primary)" />
             </button>
             {showColorMenu && (
               <div
@@ -456,7 +456,7 @@ export default function RichContentEditor({
                       height: '22px',
                       borderRadius: '50%',
                       background: c.hex,
-                      border: '2px solid rgba(255,255,255,0.4)',
+                      border: '2px solid var(--border-subtle)',
                       cursor: 'pointer',
                     }}
                   />
@@ -547,15 +547,15 @@ export default function RichContentEditor({
             style={{
               ...toolBtnStyle,
               background: showImagePanel
-                ? 'var(--primary)'
-                : 'linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(16, 185, 129, 0.2) 100%)',
-              borderColor: 'rgba(99, 102, 241, 0.45)',
+                ? 'var(--primary-strong)'
+                : 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 20%, transparent) 0%, color-mix(in srgb, var(--success) 20%, transparent) 100%)',
+              borderColor: 'color-mix(in srgb, var(--primary) 45%, transparent)',
               color: '#ffffff',
               padding: '0.35rem 0.7rem',
             }}
             title="Upload or Insert Picture / Illustration"
           >
-            <ImageIcon size={14} color="#34d399" />
+            <ImageIcon size={14} color="var(--success)" />
             <span>+ Add Picture</span>
           </button>
         </div>
@@ -577,7 +577,7 @@ export default function RichContentEditor({
             onClick={() => setViewMode('write')}
             style={{
               border: 'none',
-              background: viewMode === 'write' ? 'var(--primary)' : 'transparent',
+              background: viewMode === 'write' ? 'var(--primary-strong)' : 'transparent',
               color: viewMode === 'write' ? '#ffffff' : 'var(--text-secondary)',
               borderRadius: '0.3rem',
               padding: '0.25rem 0.55rem',
@@ -597,7 +597,7 @@ export default function RichContentEditor({
             onClick={() => setViewMode('split')}
             style={{
               border: 'none',
-              background: viewMode === 'split' ? 'var(--primary)' : 'transparent',
+              background: viewMode === 'split' ? 'var(--primary-strong)' : 'transparent',
               color: viewMode === 'split' ? '#ffffff' : 'var(--text-secondary)',
               borderRadius: '0.3rem',
               padding: '0.25rem 0.55rem',
@@ -617,7 +617,7 @@ export default function RichContentEditor({
             onClick={() => setViewMode('preview')}
             style={{
               border: 'none',
-              background: viewMode === 'preview' ? 'var(--primary)' : 'transparent',
+              background: viewMode === 'preview' ? 'var(--primary-strong)' : 'transparent',
               color: viewMode === 'preview' ? '#ffffff' : 'var(--text-secondary)',
               borderRadius: '0.3rem',
               padding: '0.25rem 0.55rem',
@@ -640,7 +640,7 @@ export default function RichContentEditor({
         <div
           style={{
             padding: '0.85rem 1rem',
-            background: 'rgba(99, 102, 241, 0.08)',
+            background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
             borderBottom: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'flex-end',
@@ -703,7 +703,7 @@ export default function RichContentEditor({
         <div
           style={{
             padding: '1rem',
-            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.06) 100%)',
+            background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, transparent) 0%, color-mix(in srgb, var(--success) 6%, transparent) 100%)',
             borderBottom: '1px solid var(--border-subtle)',
             display: 'flex',
             flexDirection: 'column',
@@ -763,8 +763,8 @@ export default function RichContentEditor({
                       fontWeight: 700,
                       cursor: 'pointer',
                       border: imageWidthInput === w ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
-                      background: imageWidthInput === w ? 'rgba(99, 102, 241, 0.2)' : 'var(--bg-surface)',
-                      color: imageWidthInput === w ? '#ffffff' : 'var(--text-secondary)',
+                      background: imageWidthInput === w ? 'color-mix(in srgb, var(--primary) 20%, transparent)' : 'var(--bg-surface)',
+                      color: imageWidthInput === w ? 'var(--text-primary)' : 'var(--text-secondary)',
                     }}
                   >
                     {w === '45%' ? 'Small (45%)' : w === '70%' ? 'Medium (70%)' : 'Full Width (100%)'}
@@ -794,8 +794,8 @@ export default function RichContentEditor({
                   width: '100%',
                   justifyContent: 'center',
                   padding: '0.55rem 0.85rem',
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  borderColor: '#059669',
+                  background: 'var(--primary-strong)',
+                  borderColor: 'var(--success)',
                   gap: '0.45rem',
                 }}
               >
@@ -909,7 +909,7 @@ export default function RichContentEditor({
           <div
             style={{
               padding: '1.15rem 1.25rem',
-              background: 'rgba(255, 255, 255, 0.015)',
+              background: 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
               minHeight: `${minRows * 24}px`,
               maxHeight: '560px',
               overflowY: 'auto',
@@ -981,7 +981,7 @@ export default function RichContentEditor({
                     fontSize: '0.8125rem',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    background: img.width === w ? 'var(--primary)' : 'rgba(255,255,255,0.06)',
+                    background: img.width === w ? 'var(--primary-strong)' : 'color-mix(in srgb, var(--text-primary) 6%, transparent)',
                     color: img.width === w ? '#ffffff' : 'var(--text-muted)',
                   }}
                   title={`Resize image to ${w}`}
@@ -995,7 +995,7 @@ export default function RichContentEditor({
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#f87171',
+                  color: 'var(--danger)',
                   cursor: 'pointer',
                   padding: '0.1rem',
                   display: 'flex',

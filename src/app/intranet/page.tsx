@@ -66,7 +66,7 @@ export default function IntranetHubPage() {
           gap: '1.5rem',
           padding: '2.5rem',
           borderRadius: '1.25rem',
-          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, var(--bg-surface) 100%)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent) 0%, var(--bg-surface) 100%)',
           border: '1px solid var(--border-accent)',
           marginBottom: '2.5rem',
           boxShadow: 'var(--shadow-lg)',
@@ -78,9 +78,9 @@ export default function IntranetHubPage() {
               gap: '0.5rem',
               padding: '0.35rem 0.85rem',
               borderRadius: '9999px',
-              background: 'rgba(16, 185, 129, 0.15)',
-              border: '1px solid rgba(16, 185, 129, 0.35)',
-              color: '#34d399',
+              background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+              color: 'var(--success)',
               fontSize: '0.8125rem',
               fontWeight: 600,
               marginBottom: '0.75rem',
@@ -116,7 +116,7 @@ export default function IntranetHubPage() {
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', display: 'block' }}>
                   {currentUser?.full_name || 'Enrolled Student'}
                 </span>
-                <span style={{ fontSize: '0.8125rem', color: '#10b981', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--success)', fontWeight: 600 }}>
                   {currentUser?.tutoring_enrolled 
                     ? `● Tutoring Fellow (${currentUser.tutoring_track_name || 'Active'})`
                     : `● Cleared Fellow (${currentUser?.subscription_plan || 'Annual Pass'})`}
@@ -169,8 +169,8 @@ export default function IntranetHubPage() {
           return (
             <div style={{
               borderRadius: '1.25rem',
-              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(79, 70, 229, 0.08) 100%)',
-              border: '1px solid rgba(16, 185, 129, 0.35)',
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 8%, transparent) 100%)',
+              border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
               marginBottom: '2.5rem',
               boxShadow: 'var(--shadow-md)',
               padding: '2rem',
@@ -183,7 +183,7 @@ export default function IntranetHubPage() {
                 gap: '1.5rem',
                 marginBottom: '1.5rem',
                 paddingBottom: '1.25rem',
-                borderBottom: '1px solid rgba(16, 185, 129, 0.2)',
+                borderBottom: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
               }}>
                 <div style={{ maxWidth: '640px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
@@ -193,8 +193,8 @@ export default function IntranetHubPage() {
                     <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                       Pacing: {currentUser.tutoring_frequency || '2x per week'}
                     </span>
-                    <span style={{ color: 'var(--border-subtle)' }}>•</span>
-                    <span style={{ fontSize: '0.8125rem', color: '#34d399', fontWeight: 700 }}>
+                    <span style={{ color: 'var(--text-muted)' }}>•</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--success)', fontWeight: 700 }}>
                       Intranet Clearance: 100% Guaranteed
                     </span>
                   </div>
@@ -211,7 +211,7 @@ export default function IntranetHubPage() {
                     href="/live"
                     className="btn btn-primary btn-sm"
                     style={{
-                      background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                      background: 'var(--primary-strong)',
                       padding: '0.65rem 1.25rem',
                       fontWeight: 700,
                       fontSize: '0.85rem',
@@ -314,12 +314,12 @@ export default function IntranetHubPage() {
                         width: '20px',
                         height: '20px',
                         borderRadius: '50%',
-                        background: i === 0 ? 'rgba(16, 185, 129, 0.2)' : 'var(--bg-surface)',
-                        border: i === 0 ? '1px solid #10b981' : '1px solid var(--border-subtle)',
+                        background: i === 0 ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'var(--bg-surface)',
+                        border: i === 0 ? '1px solid var(--success)' : '1px solid var(--border-subtle)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: i === 0 ? '#10b981' : 'var(--text-muted)',
+                        color: i === 0 ? 'var(--success)' : 'var(--text-muted)',
                         fontSize: '0.75rem',
                         fontWeight: 700,
                         flexShrink: 0,
@@ -350,7 +350,7 @@ export default function IntranetHubPage() {
           {/* Card 0: Instructor Studio (Faculty Only) */}
           {(currentUser?.role === 'instructor' || currentUser?.role === 'admin' || currentUser?.role === 'super_admin') && (
             <Link href="/instructor" style={{ textDecoration: 'none' }} className="glass-card">
-              <div style={{ padding: '1.75rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', border: '1px solid rgba(16, 185, 129, 0.4)' }}>
+              <div style={{ padding: '1.75rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)' }}>
                 <div>
                   <div style={{
                     display: 'flex',
@@ -362,7 +362,7 @@ export default function IntranetHubPage() {
                       width: '44px',
                       height: '44px',
                       borderRadius: '0.75rem',
-                      background: 'rgba(16, 185, 129, 0.15)',
+                      background: 'color-mix(in srgb, var(--success) 15%, transparent)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -404,7 +404,7 @@ export default function IntranetHubPage() {
                     width: '44px',
                     height: '44px',
                     borderRadius: '0.75rem',
-                    background: 'rgba(245, 158, 11, 0.15)',
+                    background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -445,14 +445,14 @@ export default function IntranetHubPage() {
                     width: '44px',
                     height: '44px',
                     borderRadius: '0.75rem',
-                    background: 'rgba(236, 72, 153, 0.15)',
+                    background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}>
-                    <Video size={22} color="#ec4899" />
+                    <Video size={22} color="var(--primary)" />
                   </div>
-                  <span className="badge" style={{ background: 'rgba(236,72,153,0.2)', color: '#f472b6' }}>
+                  <span className="badge" style={{ background: 'color-mix(in srgb, var(--primary) 20%, transparent)', color: 'var(--primary)' }}>
                     {rooms.length} Active Pods
                   </span>
                 </div>
@@ -465,7 +465,7 @@ export default function IntranetHubPage() {
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#f472b6', fontSize: '0.85rem', fontWeight: 600 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 600 }}>
                 <span>Enter Live Pods</span>
                 <ArrowRight size={14} />
               </div>
@@ -486,7 +486,7 @@ export default function IntranetHubPage() {
                     width: '44px',
                     height: '44px',
                     borderRadius: '0.75rem',
-                    background: 'rgba(99, 102, 241, 0.15)',
+                    background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -506,7 +506,7 @@ export default function IntranetHubPage() {
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#a5b4fc', fontSize: '0.85rem', fontWeight: 600 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 600 }}>
                 <span>Resume Course Player</span>
                 <ArrowRight size={14} />
               </div>
@@ -527,7 +527,7 @@ export default function IntranetHubPage() {
                     width: '44px',
                     height: '44px',
                     borderRadius: '0.75rem',
-                    background: 'rgba(16, 185, 129, 0.15)',
+                    background: 'color-mix(in srgb, var(--success) 15%, transparent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -547,7 +547,7 @@ export default function IntranetHubPage() {
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#34d399', fontSize: '0.85rem', fontWeight: 600 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--success)', fontSize: '0.85rem', fontWeight: 600 }}>
                 <span>View My Records</span>
                 <ArrowRight size={14} />
               </div>
@@ -568,7 +568,7 @@ export default function IntranetHubPage() {
                     width: '44px',
                     height: '44px',
                     borderRadius: '0.75rem',
-                    background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.2) 100%)',
+                    background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 20%, transparent) 0%, color-mix(in srgb, var(--success) 20%, transparent) 100%)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

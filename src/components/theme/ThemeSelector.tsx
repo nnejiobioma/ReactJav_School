@@ -86,27 +86,27 @@ export default function ThemeSelector() {
       label: 'Light Mode',
       description: 'Bright, clean high-contrast canvas',
       icon: Sun,
-      color: '#d97706',
+      color: 'var(--warning)',
     },
     {
       mode: 'dark',
       label: 'Dark Mode',
       description: 'Deep cyber luxury aesthetic',
       icon: Moon,
-      color: '#818cf8',
+      color: 'var(--primary)',
     },
     {
       mode: 'system',
       label: 'System Preference',
       description: `Follows device OS (${resolvedTheme === 'dark' ? 'Dark' : 'Light'} detected)`,
       icon: Laptop,
-      color: '#06b6d4',
+      color: 'var(--primary)',
     },
   ];
 
   // Active trigger icon
   const ActiveIcon = !mounted ? Laptop : themeMode === 'light' ? Sun : themeMode === 'dark' ? Moon : Laptop;
-  const activeColor = !mounted ? '#06b6d4' : themeMode === 'light' ? '#d97706' : themeMode === 'dark' ? '#818cf8' : '#06b6d4';
+  const activeColor = !mounted ? 'var(--primary)' : themeMode === 'light' ? 'var(--warning)' : themeMode === 'dark' ? 'var(--primary)' : 'var(--primary)';
 
   return (
     <div ref={containerRef} style={{ position: 'relative' }}>
@@ -205,7 +205,7 @@ export default function ThemeSelector() {
                       width: '30px',
                       height: '30px',
                       borderRadius: '0.5rem',
-                      background: isSelected ? 'rgba(99, 102, 241, 0.15)' : 'rgba(0,0,0,0.04)',
+                      background: isSelected ? 'color-mix(in srgb, var(--primary) 15%, transparent)' : 'var(--bg-inset)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',

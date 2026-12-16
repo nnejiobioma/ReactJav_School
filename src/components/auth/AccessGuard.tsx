@@ -90,8 +90,8 @@ export default function AccessGuard({
             width: '4.5rem',
             height: '4.5rem',
             borderRadius: '1.25rem',
-            background: 'rgba(99, 102, 241, 0.12)',
-            border: '1px solid rgba(99, 102, 241, 0.3)',
+            background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -106,11 +106,11 @@ export default function AccessGuard({
             gap: '0.4rem',
             padding: '0.3rem 0.8rem',
             borderRadius: '9999px',
-            background: 'rgba(99, 102, 241, 0.1)',
-            border: '1px solid rgba(99, 102, 241, 0.25)',
+            background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
             fontSize: '0.75rem',
             fontWeight: 700,
-            color: '#a5b4fc',
+            color: 'var(--primary)',
             marginBottom: '1rem',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
@@ -119,7 +119,7 @@ export default function AccessGuard({
             <span>Authentication Required</span>
           </div>
 
-          <h1 style={{ fontSize: '1.85rem', color: '#ffffff', marginBottom: '0.75rem' }}>
+          <h1 style={{ fontSize: '1.85rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
             Sign In to Access {pageTitle}
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
@@ -154,14 +154,14 @@ export default function AccessGuard({
             width: '4.5rem',
             height: '4.5rem',
             borderRadius: '1.25rem',
-            background: 'rgba(239, 68, 68, 0.12)',
-            border: '1px solid rgba(239, 68, 68, 0.3)',
+            background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: '1.5rem',
           }}>
-            <ShieldAlert size={36} color="#ef4444" />
+            <ShieldAlert size={36} color="var(--danger)" />
           </div>
 
           <div style={{
@@ -170,11 +170,11 @@ export default function AccessGuard({
             gap: '0.4rem',
             padding: '0.3rem 0.8rem',
             borderRadius: '9999px',
-            background: 'rgba(239, 68, 68, 0.1)',
-            border: '1px solid rgba(239, 68, 68, 0.25)',
+            background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
             fontSize: '0.75rem',
             fontWeight: 700,
-            color: '#f87171',
+            color: 'var(--danger)',
             marginBottom: '1rem',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
@@ -189,7 +189,7 @@ export default function AccessGuard({
             </span>
           </div>
 
-          <h1 style={{ fontSize: '1.85rem', color: '#ffffff', marginBottom: '0.75rem' }}>
+          <h1 style={{ fontSize: '1.85rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
             Access Not Granted
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '520px', margin: '0 auto 2rem' }}>
@@ -240,8 +240,8 @@ export default function AccessGuard({
             width: '4.5rem',
             height: '4.5rem',
             borderRadius: '1.25rem',
-            background: 'rgba(99, 102, 241, 0.12)',
-            border: '1px solid rgba(99, 102, 241, 0.3)',
+            background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -256,11 +256,11 @@ export default function AccessGuard({
             gap: '0.4rem',
             padding: '0.3rem 0.8rem',
             borderRadius: '9999px',
-            background: 'rgba(99, 102, 241, 0.1)',
-            border: '1px solid rgba(99, 102, 241, 0.25)',
+            background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
             fontSize: '0.75rem',
             fontWeight: 700,
-            color: '#a5b4fc',
+            color: 'var(--primary)',
             marginBottom: '1rem',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
@@ -269,7 +269,7 @@ export default function AccessGuard({
             <span>Registration Profile Required</span>
           </div>
 
-          <h1 style={{ fontSize: '1.85rem', color: '#ffffff', marginBottom: '0.75rem' }}>
+          <h1 style={{ fontSize: '1.85rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
             Complete Your Student Registration
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
@@ -299,14 +299,14 @@ export default function AccessGuard({
               width: '4.5rem',
               height: '4.5rem',
               borderRadius: '1.25rem',
-              background: 'rgba(239, 68, 68, 0.12)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
+              background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               marginBottom: '1.5rem',
             }}>
-              <ShieldAlert size={36} color="#ef4444" />
+              <ShieldAlert size={36} color="var(--danger)" />
             </div>
 
             <div style={{
@@ -315,11 +315,11 @@ export default function AccessGuard({
               gap: '0.4rem',
               padding: '0.3rem 0.8rem',
               borderRadius: '9999px',
-              background: 'rgba(239, 68, 68, 0.1)',
-              border: '1px solid rgba(239, 68, 68, 0.25)',
+              background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
               fontSize: '0.75rem',
               fontWeight: 700,
-              color: '#f87171',
+              color: 'var(--danger)',
               marginBottom: '1rem',
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
@@ -328,7 +328,7 @@ export default function AccessGuard({
               <span>Instructor Clearance Required</span>
             </div>
 
-            <h1 style={{ fontSize: '1.85rem', color: '#ffffff', marginBottom: '0.75rem' }}>
+            <h1 style={{ fontSize: '1.85rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
               Faculty Privileges Required
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '500px', margin: '0 auto 1.5rem' }}>
@@ -346,7 +346,7 @@ export default function AccessGuard({
               fontSize: '0.85rem',
               color: 'var(--text-secondary)',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#ffffff', fontWeight: 600, marginBottom: '0.3rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.3rem' }}>
                 <GraduationCap size={16} color="var(--primary)" />
                 <span>Want to publish courses on ReactJav?</span>
               </div>
@@ -379,8 +379,8 @@ export default function AccessGuard({
               width: '4.5rem',
               height: '4.5rem',
               borderRadius: '1.25rem',
-              background: 'rgba(245, 158, 11, 0.12)',
-              border: '1px solid rgba(245, 158, 11, 0.3)',
+              background: 'color-mix(in srgb, var(--warning) 12%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -395,11 +395,11 @@ export default function AccessGuard({
               gap: '0.4rem',
               padding: '0.3rem 0.8rem',
               borderRadius: '9999px',
-              background: 'rgba(245, 158, 11, 0.1)',
-              border: '1px solid rgba(245, 158, 11, 0.25)',
+              background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
               fontSize: '0.75rem',
               fontWeight: 700,
-              color: '#fbbf24',
+              color: 'var(--warning)',
               marginBottom: '1rem',
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
@@ -408,7 +408,7 @@ export default function AccessGuard({
               <span>Administrative Clearance Level 4</span>
             </div>
 
-            <h1 style={{ fontSize: '1.85rem', color: '#ffffff', marginBottom: '0.75rem' }}>
+            <h1 style={{ fontSize: '1.85rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
               Registrar Clearance Desk Restricted
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '500px', margin: '0 auto 1.5rem' }}>
@@ -442,14 +442,14 @@ export default function AccessGuard({
               width: '4.5rem',
               height: '4.5rem',
               borderRadius: '1.25rem',
-              background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2))',
-              border: '1px solid rgba(168, 85, 247, 0.4)',
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 20%, transparent), color-mix(in srgb, var(--primary) 20%, transparent))',
+              border: '1px solid color-mix(in srgb, var(--primary) 40%, transparent)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               marginBottom: '1.5rem',
             }}>
-              <ShieldAlert size={36} color="#c084fc" />
+              <ShieldAlert size={36} color="var(--primary)" />
             </div>
 
             <div style={{
@@ -458,11 +458,11 @@ export default function AccessGuard({
               gap: '0.4rem',
               padding: '0.3rem 0.8rem',
               borderRadius: '9999px',
-              background: 'rgba(168, 85, 247, 0.12)',
-              border: '1px solid rgba(168, 85, 247, 0.3)',
+              background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
               fontSize: '0.75rem',
               fontWeight: 700,
-              color: '#d8b4fe',
+              color: 'var(--primary)',
               marginBottom: '1rem',
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
@@ -471,7 +471,7 @@ export default function AccessGuard({
               <span>Super Administrator Clearance Level 5</span>
             </div>
 
-            <h1 style={{ fontSize: '1.85rem', color: '#ffffff', marginBottom: '0.75rem' }}>
+            <h1 style={{ fontSize: '1.85rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
               Root Executive Console Restricted
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '500px', margin: '0 auto 1.5rem' }}>
@@ -505,8 +505,8 @@ export default function AccessGuard({
               width: '4.5rem',
               height: '4.5rem',
               borderRadius: '1.25rem',
-              background: 'rgba(99, 102, 241, 0.12)',
-              border: '1px solid rgba(99, 102, 241, 0.3)',
+              background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -521,11 +521,11 @@ export default function AccessGuard({
               gap: '0.4rem',
               padding: '0.3rem 0.8rem',
               borderRadius: '9999px',
-              background: clearance.status === 'pending_approval' ? 'rgba(245, 158, 11, 0.12)' : 'rgba(99, 102, 241, 0.1)',
-              border: clearance.status === 'pending_approval' ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid rgba(99, 102, 241, 0.25)',
+              background: clearance.status === 'pending_approval' ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'color-mix(in srgb, var(--primary) 10%, transparent)',
+              border: clearance.status === 'pending_approval' ? '1px solid color-mix(in srgb, var(--warning) 30%, transparent)' : '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
               fontSize: '0.75rem',
               fontWeight: 700,
-              color: clearance.status === 'pending_approval' ? '#fbbf24' : '#a5b4fc',
+              color: clearance.status === 'pending_approval' ? 'var(--warning)' : 'var(--primary)',
               marginBottom: '1rem',
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
@@ -534,7 +534,7 @@ export default function AccessGuard({
               <span>{clearance.status === 'pending_approval' ? 'Clearance Pending Approval' : 'Intranet Fellowship Required'}</span>
             </div>
 
-            <h1 style={{ fontSize: '1.85rem', color: '#ffffff', marginBottom: '0.75rem' }}>
+            <h1 style={{ fontSize: '1.85rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
               Campus Intranet Clearance Required
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '520px', margin: '0 auto 2rem' }}>

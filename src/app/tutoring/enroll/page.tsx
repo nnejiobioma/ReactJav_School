@@ -48,10 +48,10 @@ function TutoringEnrollContent() {
             gap: '0.5rem',
             padding: '0.4rem 1.1rem',
             borderRadius: '9999px',
-            background: 'rgba(16, 185, 129, 0.1)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
+            background: 'color-mix(in srgb, var(--success) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
             fontSize: '0.85rem',
-            color: '#34d399',
+            color: 'var(--success)',
             fontWeight: 600,
             marginBottom: '1rem',
           }}
@@ -117,13 +117,13 @@ function TutoringEnrollContent() {
             style={{
               padding: '1.75rem',
               borderRadius: '1.25rem',
-              border: '1px solid rgba(245, 158, 11, 0.35)',
-              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, var(--bg-surface) 100%)',
+              border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--warning) 5%, transparent) 0%, var(--bg-surface) 100%)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-              <HeartHandshake size={20} color="#fbbf24" />
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>
+              <HeartHandshake size={20} color="var(--warning)" />
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 Minor Safety & Parental Consent
               </h3>
             </div>
@@ -157,7 +157,7 @@ function TutoringEnrollContent() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
               <ShieldCheck size={20} color="var(--accent-emerald)" />
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 The Dual Sign-Off Guarantee
               </h3>
             </div>

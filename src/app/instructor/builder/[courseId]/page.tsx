@@ -28,7 +28,7 @@ export default function CourseBuilderPage() {
     <AccessGuard level="instructor" pageTitle="Curriculum Course Builder">
       {!course ? (
         <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-          <h2 style={{ marginBottom: '1rem', color: '#ffffff' }}>Loading Course Curriculum...</h2>
+          <h2 style={{ marginBottom: '1rem', color: 'var(--text-primary)' }}>Loading Course Curriculum...</h2>
         </div>
       ) : (
         <div className="container" style={{ padding: '2.5rem 1.5rem 6rem' }}>

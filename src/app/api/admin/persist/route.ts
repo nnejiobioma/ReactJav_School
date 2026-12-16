@@ -796,9 +796,9 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
       return NextResponse.json({ success: fileOk || databaseOk, type: 'courses' });
     }
 
-    // Blog posts: instructors and above
+    // Blog posts: admins only
     if (type === 'blogPost' || type === 'blogPostDelete') {
-      if (!hasRoleAtLeast(caller, 'instructor')) return forbidden();
+      if (!hasRoleAtLeast(caller, 'admin')) return forbidden();
       return type === 'blogPost' ? saveBlogPost(data, supabase) : deleteBlogPost(data, supabase);
     }
 

@@ -43,12 +43,12 @@ export default function LessonSidebar({
 
   const getLessonIcon = (type: Lesson['type'], isCompleted: boolean, isActive: boolean) => {
     if (type === 'quiz') {
-      return <HelpCircle size={17} color={isActive ? '#a5b4fc' : 'var(--accent-amber)'} />;
+      return <HelpCircle size={17} color={isActive ? 'var(--primary)' : 'var(--accent-amber)'} />;
     }
     if (type === 'article') {
-      return <FileText size={17} color={isActive ? '#a5b4fc' : 'var(--accent-cyan)'} />;
+      return <FileText size={17} color={isActive ? 'var(--primary)' : 'var(--accent-cyan)'} />;
     }
-    return <PlayCircle size={17} color={isActive ? '#a5b4fc' : 'var(--primary)'} />;
+    return <PlayCircle size={17} color={isActive ? 'var(--primary)' : 'var(--primary)'} />;
   };
 
   return (
@@ -67,7 +67,7 @@ export default function LessonSidebar({
           <span style={{ color: 'var(--text-secondary)' }}>
             Course Progress ({stats.completedLessons} of {stats.totalLessons})
           </span>
-          <span style={{ fontWeight: 700, color: '#a5b4fc' }}>{stats.percentage}%</span>
+          <span style={{ fontWeight: 700, color: 'var(--primary)' }}>{stats.percentage}%</span>
         </div>
 
         <div className="progress-track">
@@ -143,7 +143,7 @@ export default function LessonSidebar({
                             justifyContent: 'space-between',
                             padding: '0.55rem 0.75rem',
                             borderRadius: '0.5rem',
-                            background: isActive ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
+                            background: isActive ? 'color-mix(in srgb, var(--primary) 15%, transparent)' : 'transparent',
                             border: isActive ? '1px solid var(--border-accent)' : '1px solid transparent',
                             transition: 'all 0.2s ease',
                           }}
@@ -182,7 +182,7 @@ export default function LessonSidebar({
                                 <Clock size={11} />
                                 {formatDuration(lesson.duration_seconds)}
                                 {hasSubLessons && (
-                                  <span style={{ color: '#a5b4fc', fontWeight: 600 }}>• {lesson.sub_lessons?.length} sub-lessons</span>
+                                  <span style={{ color: 'var(--primary)', fontWeight: 600 }}>• {lesson.sub_lessons?.length} sub-lessons</span>
                                 )}
                                 {lesson.is_free_preview && (
                                   <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>• Preview</span>
@@ -218,7 +218,7 @@ export default function LessonSidebar({
                           <div style={{
                             marginLeft: '1.25rem',
                             paddingLeft: '0.65rem',
-                            borderLeft: '2px solid rgba(99, 102, 241, 0.25)',
+                            borderLeft: '2px solid color-mix(in srgb, var(--primary) 25%, transparent)',
                             marginTop: '0.2rem',
                             marginBottom: '0.35rem',
                             display: 'flex',
@@ -238,7 +238,7 @@ export default function LessonSidebar({
                                     justifyContent: 'space-between',
                                     padding: '0.4rem 0.6rem',
                                     borderRadius: '0.375rem',
-                                    background: isSubActive ? 'rgba(99, 102, 241, 0.2)' : 'rgba(255, 255, 255, 0.02)',
+                                    background: isSubActive ? 'color-mix(in srgb, var(--primary) 20%, transparent)' : 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
                                     border: isSubActive ? '1px solid var(--border-accent)' : '1px solid transparent',
                                     transition: 'all 0.2s ease',
                                   }}
@@ -271,7 +271,7 @@ export default function LessonSidebar({
                                         overflow: 'hidden',
                                         textOverflow: 'ellipsis',
                                         whiteSpace: 'nowrap',
-                                        color: isSubActive ? '#ffffff' : 'var(--text-secondary)',
+                                        color: isSubActive ? 'var(--text-primary)' : 'var(--text-secondary)',
                                       }}>
                                         {subLesson.title}
                                       </span>

@@ -76,7 +76,7 @@ export default function InteractiveCampusPreview() {
         right: '15%',
         width: '400px',
         height: '400px',
-        background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(79, 70, 229, 0.04) 50%, transparent 70%)',
+        background: 'radial-gradient(circle, color-mix(in srgb, var(--primary) 8%, transparent) 0%, color-mix(in srgb, var(--primary) 4%, transparent) 50%, transparent 70%)',
         pointerEvents: 'none',
       }} />
 
@@ -88,8 +88,8 @@ export default function InteractiveCampusPreview() {
           gap: '0.45rem',
           padding: '0.35rem 0.9rem',
           borderRadius: '9999px',
-          background: 'rgba(37, 99, 235, 0.08)',
-          border: '1px solid rgba(37, 99, 235, 0.22)',
+          background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
           color: 'var(--primary)',
           fontSize: '0.78rem',
           fontWeight: 700,
@@ -147,10 +147,10 @@ export default function InteractiveCampusPreview() {
               fontSize: '0.88rem',
               fontWeight: 700,
               cursor: 'pointer',
-              border: activeTab === 'cbt' ? '1px solid #059669' : '1px solid transparent',
-              background: activeTab === 'cbt' ? 'linear-gradient(135deg, #059669 0%, #047857 100%)' : 'transparent',
+              border: activeTab === 'cbt' ? '1px solid var(--success)' : '1px solid transparent',
+              background: activeTab === 'cbt' ? 'var(--success-strong)' : 'transparent',
               color: activeTab === 'cbt' ? '#ffffff' : 'var(--text-secondary)',
-              boxShadow: activeTab === 'cbt' ? '0 4px 14px rgba(5, 150, 105, 0.3)' : 'none',
+              boxShadow: activeTab === 'cbt' ? 'var(--shadow-md)' : 'none',
               transition: 'all 0.2s ease',
             }}
           >
@@ -174,7 +174,7 @@ export default function InteractiveCampusPreview() {
               border: activeTab === 'ide' ? '1px solid var(--primary)' : '1px solid transparent',
               background: activeTab === 'ide' ? 'var(--grad-primary)' : 'transparent',
               color: activeTab === 'ide' ? '#ffffff' : 'var(--text-secondary)',
-              boxShadow: activeTab === 'ide' ? '0 4px 14px rgba(37, 99, 235, 0.3)' : 'none',
+              boxShadow: activeTab === 'ide' ? 'var(--shadow-md)' : 'none',
               transition: 'all 0.2s ease',
             }}
           >
@@ -195,10 +195,10 @@ export default function InteractiveCampusPreview() {
               fontSize: '0.88rem',
               fontWeight: 700,
               cursor: 'pointer',
-              border: activeTab === 'live' ? '1px solid #db2777' : '1px solid transparent',
-              background: activeTab === 'live' ? 'linear-gradient(135deg, #db2777 0%, #be185d 100%)' : 'transparent',
+              border: activeTab === 'live' ? '1px solid var(--primary)' : '1px solid transparent',
+              background: activeTab === 'live' ? 'var(--primary-strong)' : 'transparent',
               color: activeTab === 'live' ? '#ffffff' : 'var(--text-secondary)',
-              boxShadow: activeTab === 'live' ? '0 4px 14px rgba(219, 39, 119, 0.3)' : 'none',
+              boxShadow: activeTab === 'live' ? 'var(--shadow-md)' : 'none',
               transition: 'all 0.2s ease',
             }}
           >
@@ -228,9 +228,9 @@ export default function InteractiveCampusPreview() {
           borderBottom: '1px solid var(--border-subtle)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#ef4444' }} />
-            <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#f59e0b' }} />
-            <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#10b981' }} />
+            <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'var(--danger-strong)' }} />
+            <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'var(--warning-strong)' }} />
+            <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'var(--success-strong)' }} />
             <span style={{
               marginLeft: '0.75rem',
               color: 'var(--text-muted)',
@@ -246,9 +246,9 @@ export default function InteractiveCampusPreview() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <span style={{
               fontSize: '0.8125rem',
-              color: '#059669',
-              background: 'rgba(5, 150, 105, 0.1)',
-              border: '1px solid rgba(5, 150, 105, 0.22)',
+              color: 'var(--success)',
+              background: 'color-mix(in srgb, var(--success) 10%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
               padding: '0.25rem 0.75rem',
               borderRadius: '9999px',
               fontWeight: 700,
@@ -256,7 +256,7 @@ export default function InteractiveCampusPreview() {
               alignItems: 'center',
               gap: '0.35rem',
             }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#059669' }} />
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--success-strong)' }} />
               Live Simulated Session
             </span>
             <Link
@@ -294,7 +294,7 @@ export default function InteractiveCampusPreview() {
               marginBottom: '1.75rem',
             }}>
               <div>
-                <span style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--success)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Proctored Certification Assessment
                 </span>
                 <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.2rem 0 0' }}>
@@ -310,9 +310,9 @@ export default function InteractiveCampusPreview() {
                 <div style={{
                   padding: '0.45rem 0.95rem',
                   borderRadius: '0.65rem',
-                  background: 'rgba(239, 68, 68, 0.1)',
-                  border: '1px solid rgba(239, 68, 68, 0.25)',
-                  color: '#dc2626',
+                  background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
+                  color: 'var(--danger)',
                   fontWeight: 800,
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.85rem',
@@ -369,10 +369,10 @@ export default function InteractiveCampusPreview() {
                         padding: '1.1rem 1.35rem',
                         borderRadius: '0.85rem',
                         background: isSelected 
-                          ? (isCorrectOption ? 'rgba(5, 150, 105, 0.08)' : 'rgba(239, 68, 68, 0.08)')
+                          ? (isCorrectOption ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'color-mix(in srgb, var(--danger) 8%, transparent)')
                           : 'var(--bg-surface)',
                         border: isSelected
-                          ? (isCorrectOption ? '2px solid #059669' : '2px solid #dc2626')
+                          ? (isCorrectOption ? '2px solid var(--success)' : '2px solid var(--danger)')
                           : '1px solid var(--border-subtle)',
                         boxShadow: isSelected ? 'var(--shadow-sm)' : 'none',
                         cursor: 'pointer',
@@ -393,7 +393,7 @@ export default function InteractiveCampusPreview() {
                           fontSize: '0.82rem',
                           fontWeight: 800,
                           background: isSelected 
-                            ? (isCorrectOption ? '#059669' : '#dc2626')
+                            ? (isCorrectOption ? 'var(--success-strong)' : 'var(--danger-strong)')
                             : 'var(--bg-surface-elevated)',
                           color: isSelected ? '#ffffff' : 'var(--text-primary)',
                           border: isSelected ? 'none' : '1px solid var(--border-subtle)',
@@ -401,13 +401,13 @@ export default function InteractiveCampusPreview() {
                         }}>
                           {String.fromCharCode(65 + idx)}
                         </div>
-                        <code style={{ fontSize: '0.88rem', fontWeight: 600, color: isSelected ? (isCorrectOption ? '#047857' : '#b91c1c') : 'var(--text-primary)' }}>
+                        <code style={{ fontSize: '0.88rem', fontWeight: 600, color: isSelected ? (isCorrectOption ? 'var(--success)' : 'var(--danger)') : 'var(--text-primary)' }}>
                           {option.text}
                         </code>
                       </div>
 
                       {showCorrectness && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', fontWeight: 800, color: isCorrectOption ? '#059669' : '#dc2626' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', fontWeight: 800, color: isCorrectOption ? 'var(--success)' : 'var(--danger)' }}>
                           {isCorrectOption ? <CheckCircle2 size={17} /> : <AlertCircle size={17} />}
                           <span>{isCorrectOption ? 'VERIFIED CORRECT' : 'INCORRECT'}</span>
                         </div>
@@ -422,8 +422,8 @@ export default function InteractiveCampusPreview() {
                 <div style={{
                   padding: '1.1rem 1.35rem',
                   borderRadius: '0.85rem',
-                  background: cbtQuestion.options[selectedOption].isCorrect ? 'rgba(5, 150, 105, 0.08)' : 'rgba(239, 68, 68, 0.08)',
-                  border: cbtQuestion.options[selectedOption].isCorrect ? '1px solid rgba(5, 150, 105, 0.25)' : '1px solid rgba(239, 68, 68, 0.25)',
+                  background: cbtQuestion.options[selectedOption].isCorrect ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'color-mix(in srgb, var(--danger) 8%, transparent)',
+                  border: cbtQuestion.options[selectedOption].isCorrect ? '1px solid color-mix(in srgb, var(--success) 25%, transparent)' : '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
                   color: 'var(--text-secondary)',
                   fontSize: '0.9rem',
                   lineHeight: 1.55,
@@ -431,9 +431,9 @@ export default function InteractiveCampusPreview() {
                   alignItems: 'center',
                   gap: '0.85rem',
                 }}>
-                  <ShieldCheck size={22} color={cbtQuestion.options[selectedOption].isCorrect ? '#059669' : '#dc2626'} style={{ flexShrink: 0 }} />
+                  <ShieldCheck size={22} color={cbtQuestion.options[selectedOption].isCorrect ? 'var(--success)' : 'var(--danger)'} style={{ flexShrink: 0 }} />
                   <div>
-                    <strong style={{ color: cbtQuestion.options[selectedOption].isCorrect ? '#047857' : '#b91c1c' }}>
+                    <strong style={{ color: cbtQuestion.options[selectedOption].isCorrect ? 'var(--success)' : 'var(--danger)' }}>
                       {cbtQuestion.options[selectedOption].isCorrect ? 'Automated Grading Explanation: ' : 'Review Note: '}
                     </strong>
                     {cbtQuestion.options[selectedOption].explanation}
@@ -475,7 +475,7 @@ export default function InteractiveCampusPreview() {
             display: 'grid',
             gridTemplateColumns: 'clamp(180px, 20vw, 240px) 1fr',
             minHeight: '380px',
-            color: '#e2e8f0',
+            color: 'var(--text-primary)',
             fontFamily: 'var(--font-mono)',
           }}>
             {/* File Tree Sidebar */}
@@ -509,40 +509,40 @@ export default function InteractiveCampusPreview() {
 
               <div style={{ marginTop: '2.5rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
                 <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>ACTIVE TRACK</span>
-                <span style={{ color: '#059669', fontWeight: 700, fontSize: '0.8125rem' }}>ai-prompting-llm-lab</span>
+                <span style={{ color: 'var(--success)', fontWeight: 700, fontSize: '0.8125rem' }}>ai-prompting-llm-lab</span>
               </div>
             </div>
 
             {/* Code Viewport & Simulated Terminal */}
-            <div style={{ display: 'flex', flexDirection: 'column', background: '#0a0d1a' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', background: 'var(--bg-surface)' }}>
               {/* Code Lines */}
               <div style={{ padding: '1.25rem', fontSize: '0.8rem', lineHeight: 1.6, flex: 1, overflowX: 'auto', color: '#f8fafc' }}>
-                <div style={{ color: '#94a3b8' }}>// Structured Prompt & RLHF Response Evaluation Pipeline</div>
-                <div><span style={{ color: '#818cf8' }}>export async function</span> <span style={{ color: '#38bdf8' }}>evaluateCompletion</span>(prompt: string, completion: string) {'{'}</div>
-                <div>&nbsp;&nbsp;<span style={{ color: '#818cf8' }}>const</span> rubric = {'{'}</div>
-                <div>&nbsp;&nbsp;&nbsp;&nbsp;instructionFollowing: <span style={{ color: '#34d399' }}>true</span>,</div>
-                <div>&nbsp;&nbsp;&nbsp;&nbsp;factualityGrounded: <span style={{ color: '#34d399' }}>true</span>,</div>
-                <div>&nbsp;&nbsp;&nbsp;&nbsp;temperature: <span style={{ color: '#f59e0b' }}>0.0</span>,</div>
+                <div style={{ color: 'var(--text-muted)' }}>// Structured Prompt & RLHF Response Evaluation Pipeline</div>
+                <div><span style={{ color: 'var(--primary)' }}>export async function</span> <span style={{ color: 'var(--primary)' }}>evaluateCompletion</span>(prompt: string, completion: string) {'{'}</div>
+                <div>&nbsp;&nbsp;<span style={{ color: 'var(--primary)' }}>const</span> rubric = {'{'}</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;instructionFollowing: <span style={{ color: 'var(--success)' }}>true</span>,</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;factualityGrounded: <span style={{ color: 'var(--success)' }}>true</span>,</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;temperature: <span style={{ color: 'var(--warning)' }}>0.0</span>,</div>
                 <div>&nbsp;&nbsp;{'}'};</div>
-                <div>&nbsp;&nbsp;<span style={{ color: '#f43f5e' }}>return</span> {'{ status: "golden_verified", rubric }'};</div>
+                <div>&nbsp;&nbsp;<span style={{ color: 'var(--danger)' }}>return</span> {'{ status: "golden_verified", rubric }'};</div>
                 <div>{'}'}</div>
               </div>
 
               {/* Terminal Output */}
               <div style={{
                 background: '#05070f',
-                borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                borderTop: '1px solid var(--border-subtle)',
                 padding: '0.85rem 1.25rem',
                 fontSize: '0.8125rem',
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#10b981', marginBottom: '0.35rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--success)', marginBottom: '0.35rem' }}>
                   <Terminal size={14} />
                   <span>$ ai-eval run --suite rlhf-annotation</span>
                 </div>
-                <div style={{ color: '#cbd5e1' }}>Running 12 prompt & RLHF quality checks across LLM outputs...</div>
-                <div style={{ color: '#34d399' }}>✓ [PROMPT_01] JSON schema & constraint adherence: PASS (100%)</div>
-                <div style={{ color: '#34d399' }}>✓ [RLHF_02] Zero extrinsic hallucinations detected: PASS</div>
-                <div style={{ color: '#60a5fa', marginTop: '0.35rem' }}>
+                <div style={{ color: 'var(--text-secondary)' }}>Running 12 prompt & RLHF quality checks across LLM outputs...</div>
+                <div style={{ color: 'var(--success)' }}>✓ [PROMPT_01] JSON schema & constraint adherence: PASS (100%)</div>
+                <div style={{ color: 'var(--success)' }}>✓ [RLHF_02] Zero extrinsic hallucinations detected: PASS</div>
+                <div style={{ color: 'var(--primary)', marginTop: '0.35rem' }}>
                   All AI evaluation benchmarks satisfied. Golden dataset ready for export.
                 </div>
               </div>
@@ -563,7 +563,7 @@ export default function InteractiveCampusPreview() {
               <div style={{
                 borderRadius: '1rem',
                 overflow: 'hidden',
-                background: '#090d16',
+                background: 'var(--bg-surface)',
                 border: '1px solid var(--border-subtle)',
                 position: 'relative',
               }}>
@@ -575,7 +575,7 @@ export default function InteractiveCampusPreview() {
                 <div style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(180deg, transparent 40%, rgba(10, 13, 22, 0.95) 100%)',
+                  background: 'linear-gradient(180deg, transparent 40%, var(--bg-surface) 100%)',
                 }} />
 
                 <div style={{ position: 'absolute', top: '1rem', left: '1rem', display: 'flex', gap: '0.5rem' }}>
@@ -584,9 +584,9 @@ export default function InteractiveCampusPreview() {
                   </span>
                   <span style={{
                     fontSize: '0.8125rem',
-                    background: 'rgba(239, 68, 68, 0.25)',
-                    border: '1px solid rgba(239, 68, 68, 0.5)',
-                    color: '#f87171',
+                    background: 'color-mix(in srgb, var(--danger) 25%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--danger) 50%, transparent)',
+                    color: 'var(--danger)',
                     padding: '0.2rem 0.6rem',
                     borderRadius: '9999px',
                     fontWeight: 700,
@@ -600,14 +600,14 @@ export default function InteractiveCampusPreview() {
                     <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
                       Live Lab: RLHF Data Annotation & LLM Evaluation
                     </span>
-                    <span style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                       Mentor: Principal AI Scientist (ReactJav Core)
                     </span>
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Mic size={15} color="#10b981" />
+                    <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'color-mix(in srgb, var(--text-primary) 10%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Mic size={15} color="var(--success)" />
                     </div>
                   </div>
                 </div>
@@ -627,7 +627,7 @@ export default function InteractiveCampusPreview() {
                   <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     Active Participants (4/6)
                   </span>
-                  <span style={{ fontSize: '0.8125rem', color: '#059669', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--success)', fontWeight: 700 }}>
                     Dual-Audio Latency 14ms
                   </span>
                 </div>
@@ -638,7 +638,7 @@ export default function InteractiveCampusPreview() {
                     <span>"Notice how Response A grounds every factual claim in the source passage, whereas Response B introduces an unverified date."</span>
                   </div>
                   <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.65rem 0.85rem', borderRadius: '0.5rem', color: 'var(--text-primary)' }}>
-                    <strong style={{ color: '#d97706' }}>Fellow Amara: </strong>
+                    <strong style={{ color: 'var(--warning)' }}>Fellow Amara: </strong>
                     <span>"Got it! That makes ranking Response A as the golden completion straightforward under the RLHF factuality rubric."</span>
                   </div>
                 </div>

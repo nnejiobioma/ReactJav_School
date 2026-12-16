@@ -173,13 +173,13 @@ function parseInlineFormatting(text: string): React.ReactNode[] {
         <code
           key={`code-${keyCounter++}`}
           style={{
-            background: 'rgba(99, 102, 241, 0.14)',
-            color: '#a5b4fc',
+            background: 'color-mix(in srgb, var(--primary) 14%, transparent)',
+            color: 'var(--primary)',
             padding: '0.15rem 0.45rem',
             borderRadius: '0.35rem',
             fontSize: '0.88em',
             fontFamily: 'monospace',
-            border: '1px solid rgba(99, 102, 241, 0.25)',
+            border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
           }}
         >
           {match[9]}
@@ -235,7 +235,7 @@ function parseInlineFormatting(text: string): React.ReactNode[] {
         <mark
           key={`m-${keyCounter++}`}
           style={{
-            background: 'rgba(245, 158, 11, 0.25)',
+            background: 'color-mix(in srgb, var(--warning) 25%, transparent)',
             color: 'var(--text-primary)',
             padding: '0.1rem 0.35rem',
             borderRadius: '0.25rem',
@@ -307,18 +307,18 @@ export default function RichContentRenderer({
             borderRadius: '0.75rem',
             overflow: 'hidden',
             border: '1px solid var(--border-subtle)',
-            background: 'rgba(10, 14, 26, 0.92)',
+            background: 'var(--bg-surface)',
           }}
         >
           {lang && (
             <div
               style={{
                 padding: '0.4rem 0.9rem',
-                background: 'rgba(255, 255, 255, 0.04)',
+                background: 'color-mix(in srgb, var(--text-primary) 4%, transparent)',
                 borderBottom: '1px solid var(--border-subtle)',
                 fontSize: '0.75rem',
                 fontWeight: 700,
-                color: '#a5b4fc',
+                color: 'var(--primary)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.06em',
                 fontFamily: 'monospace',
@@ -334,7 +334,7 @@ export default function RichContentRenderer({
               overflowX: 'auto',
               fontSize: '0.86rem',
               lineHeight: 1.6,
-              color: '#e2e8f0',
+              color: 'var(--text-primary)',
               fontFamily: 'monospace',
             }}
           >
@@ -449,7 +449,7 @@ export default function RichContentRenderer({
                     key={rIdx}
                     style={{
                       borderBottom: rIdx < bodyRows.length - 1 ? '1px solid var(--border-subtle)' : 'none',
-                      background: rIdx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)',
+                      background: rIdx % 2 === 0 ? 'transparent' : 'color-mix(in srgb, var(--text-primary) 2%, transparent)',
                     }}
                   >
                     {row.map((cell, cIdx) => (
@@ -489,7 +489,7 @@ export default function RichContentRenderer({
             margin: '1.1rem 0',
             padding: '0.95rem 1.25rem',
             borderRadius: '0.65rem',
-            background: 'rgba(99, 102, 241, 0.08)',
+            background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
             borderLeft: '4px solid var(--primary)',
             color: 'var(--text-primary)',
             fontSize: '0.95rem',
@@ -609,7 +609,7 @@ export default function RichContentRenderer({
             position: 'fixed',
             inset: 0,
             zIndex: 100000,
-            background: 'rgba(5, 8, 20, 0.9)',
+            background: 'var(--bg-surface)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -625,9 +625,9 @@ export default function RichContentRenderer({
               position: 'absolute',
               top: '1.5rem',
               right: '1.5rem',
-              background: 'rgba(255, 255, 255, 0.1)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              color: '#ffffff',
+              background: 'color-mix(in srgb, var(--text-primary) 10%, transparent)',
+              border: '1px solid var(--border-subtle)',
+              color: 'var(--text-primary)',
               borderRadius: '50%',
               width: '40px',
               height: '40px',
@@ -652,7 +652,7 @@ export default function RichContentRenderer({
             }}
           />
           {zoomedImage.alt && (
-            <p style={{ color: '#e2e8f0', marginTop: '0.85rem', fontSize: '0.9rem' }}>
+            <p style={{ color: 'var(--text-primary)', marginTop: '0.85rem', fontSize: '0.9rem' }}>
               {zoomedImage.alt}
             </p>
           )}

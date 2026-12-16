@@ -86,7 +86,7 @@ export default function AdminSectionEditorModal({
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(5, 8, 16, 0.82)',
+        background: 'var(--bg-surface)',
         backdropFilter: 'blur(10px)',
         display: 'flex',
         alignItems: 'center',
@@ -106,7 +106,7 @@ export default function AdminSectionEditorModal({
           padding: 0,
           borderRadius: '1.25rem',
           border: '1px solid var(--border-accent)',
-          boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(99, 102, 241, 0.2)',
+          boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.8), 0 0 40px color-mix(in srgb, var(--primary) 20%, transparent)',
           overflow: 'hidden',
           background: 'var(--bg-surface)',
         }}
@@ -129,7 +129,7 @@ export default function AdminSectionEditorModal({
                 width: '32px',
                 height: '32px',
                 borderRadius: '0.5rem',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)',
+                background: 'var(--primary-strong)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -180,9 +180,9 @@ export default function AdminSectionEditorModal({
               style={{
                 padding: '0.75rem 1rem',
                 borderRadius: '0.5rem',
-                background: 'rgba(16, 185, 129, 0.15)',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
-                color: '#34d399',
+                background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+                color: 'var(--success)',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 display: 'flex',
@@ -591,7 +591,7 @@ export default function AdminSectionEditorModal({
 
               {/* Campus Intranet Card */}
               <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '1rem' }}>
-                <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#10b981', display: 'block', marginBottom: '0.5rem' }}>
+                <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--success)', display: 'block', marginBottom: '0.5rem' }}>
                   Part 2: The Campus Intranet
                 </span>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '0.75rem' }}>
@@ -1630,8 +1630,8 @@ export default function AdminSectionEditorModal({
               onClick={handleSave}
               className="btn btn-primary btn-sm"
               style={{
-                background: 'linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)',
-                boxShadow: '0 4px 14px -2px rgba(79, 70, 229, 0.5)',
+                background: 'var(--primary-strong)',
+                boxShadow: 'var(--shadow-md)',
                 gap: '0.35rem',
                 fontWeight: 700,
               }}

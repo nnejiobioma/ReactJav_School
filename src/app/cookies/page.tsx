@@ -57,8 +57,8 @@ export default function CookiePolicyPage() {
     {
       name: 'Essential & Authentication Cookies',
       badge: 'Strictly Required',
-      badgeColor: '#34d399',
-      badgeBg: 'rgba(16, 185, 129, 0.12)',
+      badgeColor: 'var(--success)',
+      badgeBg: 'color-mix(in srgb, var(--success) 12%, transparent)',
       description: 'These cookies are strictly required to provide you with secure access to the ReactJav learning portal, maintain your authenticated student/instructor session, prevent CSRF attacks, and manage user login state.',
       examples: [
         { name: 'sb-auth-token', purpose: 'Stores Supabase authentication session token', duration: 'Session / 30 Days' },
@@ -69,8 +69,8 @@ export default function CookiePolicyPage() {
     {
       name: 'Functional & Platform Preferences',
       badge: 'Recommended',
-      badgeColor: '#818cf8',
-      badgeBg: 'rgba(99, 102, 241, 0.12)',
+      badgeColor: 'var(--primary)',
+      badgeBg: 'color-mix(in srgb, var(--primary) 12%, transparent)',
       description: 'Used to remember your interface preferences such as dark/light system theme, Cloud IDE layout settings, editor font preferences, and active course language filters.',
       examples: [
         { name: 'app-theme', purpose: 'Remembers Dark or Light UI theme selection', duration: 'Permanent / Local' },
@@ -81,8 +81,8 @@ export default function CookiePolicyPage() {
     {
       name: 'Academic Progress & Examination Cookies',
       badge: 'Required for Courses',
-      badgeColor: '#c084fc',
-      badgeBg: 'rgba(168, 85, 247, 0.12)',
+      badgeColor: 'var(--primary)',
+      badgeBg: 'color-mix(in srgb, var(--primary) 12%, transparent)',
       description: 'Ensures your video streaming position is saved when resuming lectures, keeps temporary drafts of laboratory exercises, and maintains timed CBT examination timers.',
       examples: [
         { name: 'cbt_session_guard', purpose: 'Validates exam attempt continuity and prevents duplicate submission', duration: 'Examination Window' },
@@ -92,8 +92,8 @@ export default function CookiePolicyPage() {
     {
       name: 'Performance & Error Telemetry',
       badge: 'Optional',
-      badgeColor: '#fbbf24',
-      badgeBg: 'rgba(245, 158, 11, 0.12)',
+      badgeColor: 'var(--warning)',
+      badgeBg: 'color-mix(in srgb, var(--warning) 12%, transparent)',
       description: 'Aggregates anonymous website speed metrics, Core Web Vitals (LCP, FID), and system crash reports via Vercel Speed Insights to ensure fast video streaming and responsive web IDE execution.',
       examples: [
         { name: '_va_speed_insights', purpose: 'Anonymous performance metrics and latency telemetry', duration: 'Session' },
@@ -151,14 +151,14 @@ export default function CookiePolicyPage() {
 
       {/* Main Header Card */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.14) 0%, rgba(139, 92, 246, 0.08) 50%, var(--bg-surface) 100%)',
+        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent) 0%, color-mix(in srgb, var(--primary) 8%, transparent) 50%, var(--bg-surface) 100%)',
         border: '1px solid var(--border-accent)',
         borderRadius: '1.5rem',
         padding: 'clamp(2rem, 4vw, 3rem)',
         marginBottom: '2.5rem',
         position: 'relative',
         overflow: 'hidden',
-        boxShadow: 'var(--shadow-lg), 0 0 35px rgba(124, 58, 237, 0.12)',
+        boxShadow: 'var(--shadow-md)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
           <span style={{
@@ -167,9 +167,9 @@ export default function CookiePolicyPage() {
             gap: '0.4rem',
             padding: '0.3rem 0.85rem',
             borderRadius: '9999px',
-            background: 'rgba(99, 102, 241, 0.15)',
-            border: '1px solid rgba(129, 140, 248, 0.35)',
-            color: '#a5b4fc',
+            background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
+            color: 'var(--primary)',
             fontSize: '0.75rem',
             fontWeight: 700,
             textTransform: 'uppercase',
@@ -184,9 +184,9 @@ export default function CookiePolicyPage() {
             gap: '0.35rem',
             padding: '0.3rem 0.75rem',
             borderRadius: '9999px',
-            background: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            color: '#34d399',
+            background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
+            color: 'var(--success)',
             fontSize: '0.8125rem',
             fontWeight: 600,
           }}>
@@ -198,7 +198,7 @@ export default function CookiePolicyPage() {
         <h1 style={{
           fontSize: 'clamp(2rem, 4vw, 2.75rem)',
           fontWeight: 800,
-          color: '#ffffff',
+          color: 'var(--text-primary)',
           lineHeight: 1.15,
           marginBottom: '1rem',
           letterSpacing: '-0.02em',
@@ -229,37 +229,37 @@ export default function CookiePolicyPage() {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <Clock size={15} color="var(--primary)" />
-            <span>Last Updated: <strong style={{ color: '#ffffff' }}>{lastUpdatedDate}</strong></span>
+            <span>Last Updated: <strong style={{ color: 'var(--text-primary)' }}>{lastUpdatedDate}</strong></span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <Building size={15} color="var(--primary)" />
-            <span>Institution: <strong style={{ color: '#ffffff' }}>ReactJav School</strong></span>
+            <span>Institution: <strong style={{ color: 'var(--text-primary)' }}>ReactJav School</strong></span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <FileText size={15} color="var(--primary)" />
-            <span>Related: <Link href="/privacy" style={{ color: '#a5b4fc', textDecoration: 'underline' }}>Privacy Policy</Link></span>
+            <span>Related: <Link href="/privacy" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Privacy Policy</Link></span>
           </div>
         </div>
       </div>
 
       {/* Interactive Cookie Preference Manager */}
       <div style={{
-        background: 'rgba(99, 102, 241, 0.08)',
-        border: '1px solid rgba(129, 140, 248, 0.25)',
+        background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+        border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
         borderRadius: '1.25rem',
         padding: '1.75rem',
         marginBottom: '3rem',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ width: '2.5rem', height: '2.5rem', borderRadius: '0.75rem', background: 'rgba(99, 102, 241, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <SlidersHorizontal size={20} color="#a5b4fc" />
+            <div style={{ width: '2.5rem', height: '2.5rem', borderRadius: '0.75rem', background: 'color-mix(in srgb, var(--primary) 20%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <SlidersHorizontal size={20} color="var(--primary)" />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 Your Cookie Consent Status
               </h2>
-              <span style={{ fontSize: '0.82rem', color: accepted ? '#34d399' : 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.82rem', color: accepted ? 'var(--success)' : 'var(--text-muted)' }}>
                 {accepted ? 'Cookies Accepted for this Browser' : 'No Consent Recorded Yet'}
               </span>
             </div>
@@ -280,9 +280,9 @@ export default function CookiePolicyPage() {
           <div style={{
             padding: '0.75rem 1rem',
             borderRadius: '0.5rem',
-            background: 'rgba(16, 185, 129, 0.15)',
-            border: '1px solid rgba(16, 185, 129, 0.35)',
-            color: '#34d399',
+            background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+            color: 'var(--success)',
             fontSize: '0.84rem',
             display: 'flex',
             alignItems: 'center',
@@ -295,7 +295,7 @@ export default function CookiePolicyPage() {
       </div>
 
       {/* Cookie Categories Details */}
-      <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#ffffff', marginBottom: '1.5rem' }}>
+      <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1.5rem' }}>
         Categories of Cookies We Use
       </h2>
 
@@ -303,7 +303,7 @@ export default function CookiePolicyPage() {
         {cookieCategories.map((cat, idx) => (
           <div key={idx} className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 {cat.name}
               </h3>
               <span style={{
@@ -333,16 +333,16 @@ export default function CookiePolicyPage() {
             }}>
               <table style={{ width: '100%', minWidth: '480px', borderCollapse: 'collapse', fontSize: '0.82rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ background: 'rgba(255, 255, 255, 0.03)', borderBottom: '1px solid var(--border-subtle)' }}>
-                    <th style={{ padding: '0.75rem 1rem', color: '#ffffff', fontWeight: 600 }}>Cookie Identifier</th>
-                    <th style={{ padding: '0.75rem 1rem', color: '#ffffff', fontWeight: 600 }}>Purpose</th>
-                    <th style={{ padding: '0.75rem 1rem', color: '#ffffff', fontWeight: 600 }}>Lifespan</th>
+                  <tr style={{ background: 'color-mix(in srgb, var(--text-primary) 3%, transparent)', borderBottom: '1px solid var(--border-subtle)' }}>
+                    <th style={{ padding: '0.75rem 1rem', color: 'var(--text-primary)', fontWeight: 600 }}>Cookie Identifier</th>
+                    <th style={{ padding: '0.75rem 1rem', color: 'var(--text-primary)', fontWeight: 600 }}>Purpose</th>
+                    <th style={{ padding: '0.75rem 1rem', color: 'var(--text-primary)', fontWeight: 600 }}>Lifespan</th>
                   </tr>
                 </thead>
                 <tbody>
                   {cat.examples.map((item, i) => (
                     <tr key={i} style={{ borderBottom: i !== cat.examples.length - 1 ? '1px solid var(--border-subtle)' : 'none' }}>
-                      <td style={{ padding: '0.75rem 1rem', color: '#a5b4fc', fontFamily: 'monospace', fontWeight: 600 }}>{item.name}</td>
+                      <td style={{ padding: '0.75rem 1rem', color: 'var(--primary)', fontFamily: 'monospace', fontWeight: 600 }}>{item.name}</td>
                       <td style={{ padding: '0.75rem 1rem', color: 'var(--text-secondary)' }}>{item.purpose}</td>
                       <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{item.duration}</td>
                     </tr>
@@ -356,21 +356,21 @@ export default function CookiePolicyPage() {
 
       {/* How to Manage Cookies in Browser */}
       <div className="glass-card" style={{ padding: '2rem', marginBottom: '3rem' }}>
-        <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', marginBottom: '1rem' }}>
+        <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1rem' }}>
           How You Can Control or Block Cookies
         </h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
           Most web browsers allow you to manage or delete cookies through browser settings. However, disabling <strong>Essential Cookies</strong> will prevent you from signing in to your student account, accessing proctored exams, or maintaining an active learning session.
         </p>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>
-          For further details regarding personal data handling, user rights, and contact details for our Data Protection Officer, please consult our full <Link href="/privacy" style={{ color: '#a5b4fc', textDecoration: 'underline' }}>Privacy Policy</Link>.
+          For further details regarding personal data handling, user rights, and contact details for our Data Protection Officer, please consult our full <Link href="/privacy" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Privacy Policy</Link>.
         </p>
       </div>
 
       {/* Bottom CTA */}
       <div style={{
         padding: '2rem',
-        background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.15) 0%, rgba(99, 102, 241, 0.05) 100%)',
+        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 15%, transparent) 0%, color-mix(in srgb, var(--primary) 5%, transparent) 100%)',
         border: '1px solid var(--border-accent)',
         borderRadius: '1.25rem',
         display: 'flex',
@@ -380,7 +380,7 @@ export default function CookiePolicyPage() {
         gap: '1.5rem',
       }}>
         <div>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.35rem' }}>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
             Have questions about cookies or data compliance?
           </h3>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: 0 }}>

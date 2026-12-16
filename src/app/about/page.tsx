@@ -37,10 +37,10 @@ export default function AboutPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const stats = [
-    { value: '350,000+', label: 'Learners & Builders Using AI', icon: Users, color: '#38bdf8' },
-    { value: '14 Courses', label: 'Beginner to AI Engineering Tracks', icon: Rocket, color: '#10b981' },
-    { value: '54+', label: 'Global AI Hubs & Learning Pods', icon: Globe, color: '#c084fc' },
-    { value: '$0 Upfront', label: 'Free AI Foundations & Grants', icon: HeartHandshake, color: '#f59e0b' },
+    { value: '350,000+', label: 'Learners & Builders Using AI', icon: Users, color: 'var(--primary)' },
+    { value: '14 Courses', label: 'Beginner to AI Engineering Tracks', icon: Rocket, color: 'var(--success)' },
+    { value: '54+', label: 'Global AI Hubs & Learning Pods', icon: Globe, color: 'var(--primary)' },
+    { value: '$0 Upfront', label: 'Free AI Foundations & Grants', icon: HeartHandshake, color: 'var(--warning)' },
   ];
 
   const pillars = [
@@ -51,8 +51,8 @@ export default function AboutPage() {
         'We demystify AI without jargon. Starting from AI Foundations (zero coding required), anyone can learn what AI is, how models learn from data, how to spot hallucinations, and how to apply AI responsibly.',
       tag: 'AI LITERACY & FOUNDATIONS',
       icon: Terminal,
-      accent: 'rgba(79, 70, 229, 0.15)',
-      borderColor: 'rgba(79, 70, 229, 0.35)',
+      accent: 'color-mix(in srgb, var(--primary) 15%, transparent)',
+      borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)',
       iconColor: 'var(--primary)',
     },
     {
@@ -62,9 +62,9 @@ export default function AboutPage() {
         'Beyond consuming chatbots, we teach learners and engineers how to design AI-first websites, integrate LLM APIs, build RAG pipelines, and ship production AI-powered applications.',
       tag: 'AI ENGINEERING & BUILDING',
       icon: Cpu,
-      accent: 'rgba(16, 185, 129, 0.15)',
-      borderColor: 'rgba(16, 185, 129, 0.35)',
-      iconColor: '#10b981',
+      accent: 'color-mix(in srgb, var(--success) 15%, transparent)',
+      borderColor: 'color-mix(in srgb, var(--success) 35%, transparent)',
+      iconColor: 'var(--success)',
     },
     {
       id: 'pillar-3',
@@ -73,8 +73,8 @@ export default function AboutPage() {
         'Great AI keeps humans in the loop. Every course emphasizes data quality, bias auditing, privacy protection, and independent verification so people stay in charge of every decision.',
       tag: 'ETHICS & VERIFICATION',
       icon: ShieldCheck,
-      accent: 'rgba(192, 132, 252, 0.15)',
-      borderColor: 'rgba(192, 132, 252, 0.35)',
+      accent: 'color-mix(in srgb, var(--primary) 15%, transparent)',
+      borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)',
       iconColor: 'var(--accent-purple)',
     },
     {
@@ -84,9 +84,9 @@ export default function AboutPage() {
         'Our authentic assessments, randomized question-bank checks, and timed Computer-Based Testing (CBT) validate real AI mastery with Open Badges and verifiable certificates.',
       tag: 'VERIFIED CREDENTIALS',
       icon: Award,
-      accent: 'rgba(245, 158, 11, 0.15)',
-      borderColor: 'rgba(245, 158, 11, 0.35)',
-      iconColor: '#f59e0b',
+      accent: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+      borderColor: 'color-mix(in srgb, var(--warning) 35%, transparent)',
+      iconColor: 'var(--warning)',
     },
   ];
 
@@ -188,7 +188,7 @@ export default function AboutPage() {
         >
           <span>Home</span>
         </Link>
-        <span style={{ color: 'var(--border-subtle)' }}>/</span>
+        <span style={{ color: 'var(--text-muted)' }}>/</span>
         <span style={{ fontSize: '0.82rem', color: 'var(--primary)', fontWeight: 700 }}>
           About ReactJav
         </span>
@@ -204,8 +204,8 @@ export default function AboutPage() {
           gap: '0.5rem',
           padding: '0.4rem 1.1rem',
           borderRadius: '9999px',
-          background: 'rgba(79, 70, 229, 0.1)',
-          border: '1px solid rgba(79, 70, 229, 0.28)',
+          background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--primary) 28%, transparent)',
           color: 'var(--primary)',
           fontSize: '0.78rem',
           fontWeight: 700,
@@ -293,8 +293,8 @@ export default function AboutPage() {
                   width: '3.25rem',
                   height: '3.25rem',
                   borderRadius: '0.85rem',
-                  background: `${s.color}15`,
-                  border: `1px solid ${s.color}35`,
+                  background: `color-mix(in srgb, ${s.color} 8%, transparent)`,
+                  border: `1px solid color-mix(in srgb, ${s.color} 21%, transparent)`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -371,19 +371,19 @@ export default function AboutPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="#10b981" style={{ marginTop: '0.15rem', flexShrink: 0 }} />
+                <CheckCircle2 size={18} color="var(--success)" style={{ marginTop: '0.15rem', flexShrink: 0 }} />
                 <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                   AI for Everyone: Free, no-coding AI Foundations with plain-language written lessons.
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="#10b981" style={{ marginTop: '0.15rem', flexShrink: 0 }} />
+                <CheckCircle2 size={18} color="var(--success)" style={{ marginTop: '0.15rem', flexShrink: 0 }} />
                 <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                   Builders &amp; Innovators: Web Design with AI, Coding with AI, and AI App Integration.
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="#10b981" style={{ marginTop: '0.15rem', flexShrink: 0 }} />
+                <CheckCircle2 size={18} color="var(--success)" style={{ marginTop: '0.15rem', flexShrink: 0 }} />
                 <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                   Open Badges &amp; Verified Competence: Real-world audits, hallucination tests, and proctored CBT.
                 </span>
@@ -449,8 +449,8 @@ export default function AboutPage() {
               <div style={{
                 padding: '1.1rem',
                 borderRadius: '0.85rem',
-                background: 'rgba(168, 85, 247, 0.08)',
-                border: '1px solid rgba(168, 85, 247, 0.25)',
+                background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-purple)', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.35rem' }}>
                   <ShieldCheck size={15} />
@@ -464,10 +464,10 @@ export default function AboutPage() {
               <div style={{
                 padding: '1.1rem',
                 borderRadius: '0.85rem',
-                background: 'rgba(16, 185, 129, 0.08)',
-                border: '1px solid rgba(16, 185, 129, 0.25)',
+                background: 'color-mix(in srgb, var(--success) 8%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#10b981', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.35rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--success)', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.35rem' }}>
                   <GraduationCap size={15} />
                   <span>Partition 3: 1-on-1 Faculty Mentorship</span>
                 </div>
@@ -585,7 +585,7 @@ export default function AboutPage() {
         <div className="glass-card" style={{
           padding: '3rem 2rem',
           borderRadius: '1.5rem',
-          background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 5%, transparent) 0%, color-mix(in srgb, var(--success) 5%, transparent) 100%)',
           border: '1px solid var(--border-subtle)',
         }}>
           <div style={{ textAlign: 'center', maxWidth: '650px', margin: '0 auto 2.5rem' }}>
@@ -623,12 +623,12 @@ export default function AboutPage() {
                     borderRadius: '0.75rem',
                     fontWeight: 700,
                     fontSize: '0.84rem',
-                    background: isActive ? 'var(--primary)' : 'var(--bg-surface)',
+                    background: isActive ? 'var(--primary-strong)' : 'var(--bg-surface)',
                     color: isActive ? '#ffffff' : 'var(--text-secondary)',
                     border: isActive ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
                     gap: '0.45rem',
                     cursor: 'pointer',
-                    boxShadow: isActive ? '0 4px 14px rgba(79, 70, 229, 0.25)' : 'none',
+                    boxShadow: isActive ? 'var(--shadow-md)' : 'none',
                     transition: 'all 0.2s ease',
                   }}
                   id={`about-tab-${tab.id}`}
@@ -846,13 +846,13 @@ export default function AboutPage() {
                 <div style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(to top, rgba(10, 15, 29, 0.75) 0%, transparent 60%)',
+                  background: 'linear-gradient(to top, var(--bg-surface) 0%, transparent 60%)',
                 }} />
                 <span style={{
                   position: 'absolute',
                   bottom: '0.75rem',
                   left: '1rem',
-                  background: 'rgba(37, 99, 235, 0.9)',
+                  background: 'var(--primary-strong)',
                   color: '#ffffff',
                   fontSize: '0.75rem',
                   fontWeight: 700,
@@ -1048,8 +1048,8 @@ export default function AboutPage() {
         <div style={{
           padding: '4rem 2rem',
           borderRadius: '1.75rem',
-          background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(124, 58, 237, 0.12) 50%, rgba(16, 185, 129, 0.08) 100%)',
-          border: '1px solid rgba(37, 99, 235, 0.3)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--primary) 12%, transparent) 50%, color-mix(in srgb, var(--success) 8%, transparent) 100%)',
+          border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
           boxShadow: 'var(--shadow-lg)',
           position: 'relative',
           overflow: 'hidden',
@@ -1060,8 +1060,8 @@ export default function AboutPage() {
             gap: '0.45rem',
             padding: '0.35rem 0.9rem',
             borderRadius: '9999px',
-            background: 'rgba(37, 99, 235, 0.2)',
-            border: '1px solid rgba(37, 99, 235, 0.4)',
+            background: 'color-mix(in srgb, var(--primary) 20%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 40%, transparent)',
             color: 'var(--primary)',
             fontSize: '0.78rem',
             fontWeight: 800,

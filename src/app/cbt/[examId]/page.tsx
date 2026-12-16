@@ -156,7 +156,7 @@ export default function CBTActiveExamRunnerPage() {
     return (
       <AccessGuard level="authenticated" pageTitle="CBT Active Examination">
         <div className="container" style={{ padding: '2rem 1.5rem 5rem', maxWidth: '1000px' }}>
-          <h2 style={{ color: '#ffffff', marginBottom: '1rem' }}>Initializing CBT Hall...</h2>
+          <h2 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Initializing CBT Hall...</h2>
         </div>
       </AccessGuard>
     );
@@ -172,7 +172,7 @@ export default function CBTActiveExamRunnerPage() {
     <AccessGuard level="authenticated" pageTitle="CBT Active Examination">
       <div style={{
         minHeight: '100vh',
-        background: '#070a10',
+        background: 'var(--bg-surface)',
         display: 'flex',
         flexDirection: 'column',
       }}>
@@ -181,7 +181,7 @@ export default function CBTActiveExamRunnerPage() {
           position: 'sticky',
           top: 0,
           zIndex: 100,
-          background: 'rgba(10, 14, 23, 0.95)',
+          background: 'var(--bg-surface)',
           borderBottom: '1px solid var(--border-subtle)',
           padding: '0.75rem 1.5rem',
         }}>
@@ -200,7 +200,7 @@ export default function CBTActiveExamRunnerPage() {
               <span style={{ fontSize: '0.75rem', color: 'var(--accent-amber)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Standardized CBT Examination
               </span>
-              <h2 style={{ fontSize: '1.1rem', color: '#ffffff', lineHeight: 1.2 }}>
+              <h2 style={{ fontSize: '1.1rem', color: 'var(--text-primary)', lineHeight: 1.2 }}>
                 {exam.title}
               </h2>
               <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -215,7 +215,7 @@ export default function CBTActiveExamRunnerPage() {
               gap: '0.75rem',
               padding: '0.5rem 1.25rem',
               borderRadius: '0.75rem',
-              background: isTimeCritical ? 'rgba(244, 63, 94, 0.2)' : 'var(--bg-surface-elevated)',
+              background: isTimeCritical ? 'color-mix(in srgb, var(--danger) 20%, transparent)' : 'var(--bg-surface-elevated)',
               border: isTimeCritical ? '2px solid var(--accent-rose)' : '1px solid var(--border-accent)',
               animation: isTimeCritical ? 'pulseGlow 1.5s infinite' : 'none',
             }}>
@@ -225,7 +225,7 @@ export default function CBTActiveExamRunnerPage() {
                   fontSize: '1.4rem',
                   fontWeight: 800,
                   fontFamily: 'var(--font-mono)',
-                  color: isTimeCritical ? '#fda4af' : '#ffffff',
+                  color: isTimeCritical ? 'var(--danger)' : 'var(--text-primary)',
                   lineHeight: 1,
                   display: 'block',
                 }}>
@@ -244,7 +244,7 @@ export default function CBTActiveExamRunnerPage() {
               style={{
                 background: 'var(--grad-emerald)',
                 color: '#ffffff',
-                boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)',
+                boxShadow: 'var(--shadow-md)',
                 padding: '0.6rem 1.25rem',
               }}
             >
@@ -271,7 +271,7 @@ export default function CBTActiveExamRunnerPage() {
                 <span style={{
                   fontSize: '1.1rem',
                   fontWeight: 800,
-                  color: '#ffffff',
+                  color: 'var(--text-primary)',
                   background: 'var(--bg-surface-elevated)',
                   padding: '0.3rem 0.8rem',
                   borderRadius: '0.5rem',
@@ -301,7 +301,7 @@ export default function CBTActiveExamRunnerPage() {
             <h3 style={{
               fontSize: '1.35rem',
               fontWeight: 700,
-              color: '#ffffff',
+              color: 'var(--text-primary)',
               lineHeight: 1.5,
               marginBottom: '2rem',
             }}>
@@ -321,7 +321,7 @@ export default function CBTActiveExamRunnerPage() {
                     style={{
                       padding: '1.1rem 1.25rem',
                       borderRadius: '0.75rem',
-                      background: isSelected ? 'rgba(99, 102, 241, 0.15)' : 'var(--bg-surface)',
+                      background: isSelected ? 'color-mix(in srgb, var(--primary) 15%, transparent)' : 'var(--bg-surface)',
                       border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border-subtle)',
                       display: 'flex',
                       alignItems: 'center',
@@ -334,7 +334,7 @@ export default function CBTActiveExamRunnerPage() {
                       width: '2rem',
                       height: '2rem',
                       borderRadius: '0.5rem',
-                      background: isSelected ? 'var(--primary)' : 'rgba(255,255,255,0.08)',
+                      background: isSelected ? 'var(--primary-strong)' : 'color-mix(in srgb, var(--text-primary) 8%, transparent)',
                       color: '#ffffff',
                       fontWeight: 800,
                       fontSize: '0.85rem',
@@ -346,7 +346,7 @@ export default function CBTActiveExamRunnerPage() {
                       {letter}
                     </span>
 
-                    <span style={{ fontSize: '1rem', color: isSelected ? '#ffffff' : 'var(--text-primary)', lineHeight: 1.4 }}>
+                    <span style={{ fontSize: '1rem', color: isSelected ? 'var(--text-primary)' : 'var(--text-primary)', lineHeight: 1.4 }}>
                       {opt}
                     </span>
                   </div>
@@ -400,7 +400,7 @@ export default function CBTActiveExamRunnerPage() {
           {/* Right Column: Question Navigator Palette */}
           <aside className="glass-card" style={{ padding: '1.5rem', position: 'sticky', top: '5.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-              <h4 style={{ fontSize: '1rem', color: '#ffffff', fontWeight: 700 }}>
+              <h4 style={{ fontSize: '1rem', color: 'var(--text-primary)', fontWeight: 700 }}>
                 Question Palette
               </h4>
               <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -425,15 +425,15 @@ export default function CBTActiveExamRunnerPage() {
                 let borderColor = 'var(--border-subtle)';
 
                 if (isAnswered) {
-                  bgColor = 'rgba(16, 185, 129, 0.2)';
-                  textColor = '#6ee7b7';
-                  borderColor = 'rgba(16, 185, 129, 0.4)';
+                  bgColor = 'color-mix(in srgb, var(--success) 20%, transparent)';
+                  textColor = 'var(--success)';
+                  borderColor = 'color-mix(in srgb, var(--success) 40%, transparent)';
                 }
 
                 if (isQFlagged) {
-                  bgColor = 'rgba(245, 158, 11, 0.2)';
-                  textColor = '#fcd34d';
-                  borderColor = 'rgba(245, 158, 11, 0.5)';
+                  bgColor = 'color-mix(in srgb, var(--warning) 20%, transparent)';
+                  textColor = 'var(--warning)';
+                  borderColor = 'color-mix(in srgb, var(--warning) 50%, transparent)';
                 }
 
                 if (isCurrent) {
@@ -456,7 +456,7 @@ export default function CBTActiveExamRunnerPage() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: isCurrent ? '0 0 10px rgba(99, 102, 241, 0.5)' : 'none',
+                      boxShadow: isCurrent ? 'var(--shadow-md)' : 'none',
                       transition: 'all 0.15s ease',
                     }}
                   >
@@ -477,12 +477,12 @@ export default function CBTActiveExamRunnerPage() {
               color: 'var(--text-secondary)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ width: '12px', height: '12px', borderRadius: '3px', background: 'rgba(16, 185, 129, 0.4)', border: '1px solid #10b981' }} />
+                <span style={{ width: '12px', height: '12px', borderRadius: '3px', background: 'color-mix(in srgb, var(--success) 40%, transparent)', border: '1px solid var(--success)' }} />
                 <span>Answered ({answeredCount})</span>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ width: '12px', height: '12px', borderRadius: '3px', background: 'rgba(245, 158, 11, 0.4)', border: '1px solid #f59e0b' }} />
+                <span style={{ width: '12px', height: '12px', borderRadius: '3px', background: 'color-mix(in srgb, var(--warning) 40%, transparent)', border: '1px solid var(--warning)' }} />
                 <span>Flagged for Review ({flagged.size})</span>
               </div>
 
@@ -537,7 +537,7 @@ export default function CBTActiveExamRunnerPage() {
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Total Questions:</span>
-                  <span style={{ fontWeight: 700, color: '#ffffff' }}>{exam.questions.length}</span>
+                  <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{exam.questions.length}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Questions Answered:</span>

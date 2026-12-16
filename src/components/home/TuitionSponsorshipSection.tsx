@@ -86,9 +86,9 @@ export default function TuitionSponsorshipSection() {
           gap: '0.45rem',
           padding: '0.3rem 0.85rem',
           borderRadius: '9999px',
-          background: 'rgba(16, 185, 129, 0.12)',
-          border: '1px solid rgba(16, 185, 129, 0.35)',
-          color: '#10b981',
+          background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+          color: 'var(--success)',
           fontSize: '0.78rem',
           fontWeight: 700,
           marginBottom: '1rem',
@@ -150,7 +150,7 @@ export default function TuitionSponsorshipSection() {
                 top: '-0.85rem',
                 left: '50%',
                 transform: 'translateX(-50%)',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                background: 'var(--primary-strong)',
                 color: '#ffffff',
                 fontSize: '0.75rem',
                 fontWeight: 800,
@@ -158,7 +158,7 @@ export default function TuitionSponsorshipSection() {
                 letterSpacing: '0.06em',
                 padding: '0.3rem 1rem',
                 borderRadius: '9999px',
-                boxShadow: '0 4px 14px rgba(124, 58, 237, 0.45)',
+                boxShadow: 'var(--shadow-md)',
               }}>
                 Recommended For Certified Fellows
               </div>
@@ -174,7 +174,7 @@ export default function TuitionSponsorshipSection() {
                   letterSpacing: '0.05em',
                   padding: '0.25rem 0.65rem',
                   borderRadius: '9999px',
-                  background: tier.highlighted ? 'rgba(124, 58, 237, 0.15)' : 'var(--bg-surface-elevated)',
+                  background: tier.highlighted ? 'color-mix(in srgb, var(--primary) 15%, transparent)' : 'var(--bg-surface-elevated)',
                   color: tier.highlighted ? 'var(--primary)' : 'var(--text-muted)',
                   border: '1px solid var(--border-subtle)',
                 }}>
@@ -199,7 +199,7 @@ export default function TuitionSponsorshipSection() {
                 <div style={{ fontSize: '2.4rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1 }}>
                   {tier.price}
                 </div>
-                <div style={{ fontSize: '0.8rem', color: tier.highlighted ? '#10b981' : 'var(--text-muted)', fontWeight: 600, marginTop: '0.35rem' }}>
+                <div style={{ fontSize: '0.8rem', color: tier.highlighted ? 'var(--success)' : 'var(--text-muted)', fontWeight: 600, marginTop: '0.35rem' }}>
                   {tier.period}
                 </div>
               </div>
@@ -214,7 +214,7 @@ export default function TuitionSponsorshipSection() {
               }}>
                 {tier.features.map((feat, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', color: 'var(--text-secondary)' }}>
-                    <CheckCircle2 size={16} color={tier.highlighted ? 'var(--primary)' : '#10b981'} style={{ flexShrink: 0, marginTop: '0.15rem' }} />
+                    <CheckCircle2 size={16} color={tier.highlighted ? 'var(--primary)' : 'var(--success)'} style={{ flexShrink: 0, marginTop: '0.15rem' }} />
                     <span style={{ lineHeight: 1.4 }}>{feat}</span>
                   </div>
                 ))}
@@ -233,7 +233,7 @@ export default function TuitionSponsorshipSection() {
                   fontWeight: 700,
                   fontSize: '0.925rem',
                   borderRadius: '0.75rem',
-                  boxShadow: tier.highlighted ? '0 6px 20px -3px rgba(37, 99, 235, 0.4)' : 'none',
+                  boxShadow: tier.highlighted ? 'var(--shadow-md)' : 'none',
                 }}
               >
                 <span>{tier.ctaText}</span>
@@ -257,7 +257,7 @@ export default function TuitionSponsorshipSection() {
         gap: '1rem',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-          <ShieldCheck size={24} color="#10b981" />
+          <ShieldCheck size={24} color="var(--success)" />
           <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
             <strong>Have questions about sponsorship grants or need an institutional invoice?</strong> Chat with our admissions officers to review grant requirements.
           </div>

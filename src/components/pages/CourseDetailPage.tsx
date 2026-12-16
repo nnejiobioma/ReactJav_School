@@ -195,7 +195,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Star size={18} fill="#f59e0b" color="#f59e0b" />
+                <Star size={18} fill="#f59e0b" color="var(--warning)" />
                 <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{course.average_rating || 4.9}</span>
                 <span style={{ color: 'var(--text-muted)' }}>({course.reviews_count || 120} ratings)</span>
               </div>
@@ -238,7 +238,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                     <Link
                       href={`/learn/${course.id}/${firstPreviewLesson.id}`}
                       className="btn btn-primary btn-sm"
-                      style={{ borderRadius: '9999px', boxShadow: '0 0 25px rgba(99,102,241,0.7)' }}
+                      style={{ borderRadius: '9999px', boxShadow: 'var(--shadow-md)' }}
                     >
                       <PlayCircle size={18} />
                       <span>Watch Free Preview</span>
@@ -407,7 +407,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                         }}
                         style={{
                           background: 'transparent',
-                          border: '1px solid rgba(99, 102, 241, 0.3)',
+                          border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
                           borderRadius: '0.35rem',
                           color: 'var(--primary)',
                           padding: '0.15rem 0.45rem',
@@ -493,7 +493,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                         <div style={{
                           marginLeft: '1.5rem',
                           paddingLeft: '0.75rem',
-                          borderLeft: '2px solid rgba(99, 102, 241, 0.25)',
+                          borderLeft: '2px solid color-mix(in srgb, var(--primary) 25%, transparent)',
                           display: 'flex',
                           flexDirection: 'column',
                           gap: '0.35rem',

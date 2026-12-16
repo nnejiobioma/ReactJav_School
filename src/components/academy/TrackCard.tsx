@@ -56,10 +56,10 @@ export default function TrackCard({
             borderRadius: '9999px',
             fontSize: '0.8125rem',
             fontWeight: 800,
-            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+            background: 'var(--primary-strong)',
             color: '#ffffff',
-            border: '1px solid rgba(255, 255, 255, 0.3)',
-            boxShadow: '0 4px 12px rgba(16, 185, 129, 0.4)',
+            border: '1px solid var(--border-subtle)',
+            boxShadow: 'var(--shadow-md)',
             cursor: 'pointer',
           }}
           title="Edit this track as Admin"
@@ -98,7 +98,7 @@ export default function TrackCard({
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 color: 'var(--primary)',
-                background: 'rgba(79, 70, 229, 0.08)',
+                background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
                 padding: '0.2rem 0.5rem',
                 borderRadius: '0.4rem',
               }}
@@ -199,7 +199,7 @@ export default function TrackCard({
               padding: '0.65rem 1rem',
               fontSize: '0.85rem',
               fontWeight: 700,
-              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+              background: 'var(--primary-strong)',
               color: '#ffffff',
               border: 'none',
               borderRadius: '0.75rem',
@@ -207,7 +207,7 @@ export default function TrackCard({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '0.4rem',
-              boxShadow: '0 4px 12px -2px rgba(16, 185, 129, 0.35)',
+              boxShadow: 'var(--shadow-md)',
               cursor: 'pointer',
             }}
           >

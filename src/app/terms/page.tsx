@@ -103,14 +103,14 @@ export default function TermsOfServicePage() {
 
       {/* Main Header Card */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(139, 92, 246, 0.08) 50%, var(--bg-surface) 100%)',
+        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--primary) 8%, transparent) 50%, var(--bg-surface) 100%)',
         border: '1px solid var(--border-accent)',
         borderRadius: '1.5rem',
         padding: 'clamp(2rem, 4vw, 3rem)',
         marginBottom: '2.5rem',
         position: 'relative',
         overflow: 'hidden',
-        boxShadow: 'var(--shadow-lg), 0 0 35px rgba(124, 58, 237, 0.12)',
+        boxShadow: 'var(--shadow-md)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
           <span style={{
@@ -119,9 +119,9 @@ export default function TermsOfServicePage() {
             gap: '0.4rem',
             padding: '0.3rem 0.85rem',
             borderRadius: '9999px',
-            background: 'rgba(99, 102, 241, 0.15)',
-            border: '1px solid rgba(129, 140, 248, 0.35)',
-            color: '#a5b4fc',
+            background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
+            color: 'var(--primary)',
             fontSize: '0.75rem',
             fontWeight: 700,
             textTransform: 'uppercase',
@@ -136,9 +136,9 @@ export default function TermsOfServicePage() {
             gap: '0.35rem',
             padding: '0.3rem 0.75rem',
             borderRadius: '9999px',
-            background: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            color: '#34d399',
+            background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
+            color: 'var(--success)',
             fontSize: '0.8125rem',
             fontWeight: 600,
           }}>
@@ -150,7 +150,7 @@ export default function TermsOfServicePage() {
         <h1 style={{
           fontSize: 'clamp(2rem, 4vw, 2.75rem)',
           fontWeight: 800,
-          color: '#ffffff',
+          color: 'var(--text-primary)',
           lineHeight: 1.15,
           marginBottom: '1rem',
           letterSpacing: '-0.02em',
@@ -182,23 +182,23 @@ export default function TermsOfServicePage() {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <Clock size={15} color="var(--primary)" />
-            <span>Effective Date: <strong style={{ color: '#ffffff' }}>{effectiveDate}</strong></span>
+            <span>Effective Date: <strong style={{ color: 'var(--text-primary)' }}>{effectiveDate}</strong></span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <Building size={15} color="var(--primary)" />
-            <span>Institution: <strong style={{ color: '#ffffff' }}>ReactJav Institute of Software Engineering</strong></span>
+            <span>Institution: <strong style={{ color: 'var(--text-primary)' }}>ReactJav Institute of Software Engineering</strong></span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <FileText size={15} color="var(--primary)" />
-            <span>Related: <Link href="/privacy" style={{ color: '#a5b4fc', textDecoration: 'underline' }}>Privacy Policy</Link></span>
+            <span>Related: <Link href="/privacy" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Privacy Policy</Link></span>
           </div>
         </div>
       </div>
 
       {/* Mandatory Acceptance Notice Banner */}
       <div style={{
-        background: 'rgba(99, 102, 241, 0.08)',
-        border: '1px solid rgba(129, 140, 248, 0.25)',
+        background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+        border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
         borderRadius: '1rem',
         padding: '1.25rem 1.5rem',
         marginBottom: '2.5rem',
@@ -210,16 +210,16 @@ export default function TermsOfServicePage() {
           width: '2.5rem',
           height: '2.5rem',
           borderRadius: '0.75rem',
-          background: 'rgba(99, 102, 241, 0.2)',
+          background: 'color-mix(in srgb, var(--primary) 20%, transparent)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           flexShrink: 0,
         }}>
-          <Lock size={20} color="#a5b4fc" />
+          <Lock size={20} color="var(--primary)" />
         </div>
         <div>
-          <h2 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.35rem' }}>
+          <h2 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
             Mandatory Acceptance Requirement
           </h2>
           <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>
@@ -263,7 +263,7 @@ export default function TermsOfServicePage() {
                 padding: '0.25rem 0',
                 transition: 'color 0.2s',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#a5b4fc')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--primary)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
             >
               {sec.title}
@@ -279,10 +279,10 @@ export default function TermsOfServicePage() {
         <section id="acceptance" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <CheckCircle2 size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <CheckCircle2 size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 1. Acceptance of Terms & Educational Agreement
               </h2>
             </div>
@@ -290,7 +290,7 @@ export default function TermsOfServicePage() {
               These Terms of Service (the &quot;Terms&quot;) govern your access to and use of all websites, learning portals, interactive coding workspaces, campus intranet channels, automated grading systems, and educational services operated by ReactJav School (collectively, the &quot;Platform&quot;).
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>
-              By registering an account, submitting an application, clicking &quot;I Agree&quot;, or participating in classes, you acknowledge that you have read, understood, and agree to be bound by these Terms and our <Link href="/privacy" style={{ color: '#a5b4fc', textDecoration: 'underline' }}>Privacy Policy</Link>. If you do not agree, you are not authorized to access ReactJav services and account registration will be denied.
+              By registering an account, submitting an application, clicking &quot;I Agree&quot;, or participating in classes, you acknowledge that you have read, understood, and agree to be bound by these Terms and our <Link href="/privacy" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Privacy Policy</Link>. If you do not agree, you are not authorized to access ReactJav services and account registration will be denied.
             </p>
           </div>
         </section>
@@ -299,10 +299,10 @@ export default function TermsOfServicePage() {
         <section id="eligibility" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Users size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Users size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 2. Eligibility & Account Security
               </h2>
             </div>
@@ -322,10 +322,10 @@ export default function TermsOfServicePage() {
         <section id="honor-code" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Award size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Award size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 3. Academic Integrity & Student Honor Code
               </h2>
             </div>
@@ -344,10 +344,10 @@ export default function TermsOfServicePage() {
         <section id="intranet-conduct" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Globe size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Globe size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 4. Campus Intranet, Live Rooms & Cloud IDE Conduct
               </h2>
             </div>
@@ -361,15 +361,15 @@ export default function TermsOfServicePage() {
               marginBottom: '1rem',
             }}>
               <div style={{ padding: '1rem', background: 'var(--bg-surface)', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)' }}>
-                <strong style={{ display: 'block', color: '#ffffff', fontSize: '0.88rem', marginBottom: '0.25rem' }}>Respectful Community</strong>
+                <strong style={{ display: 'block', color: 'var(--text-primary)', fontSize: '0.88rem', marginBottom: '0.25rem' }}>Respectful Community</strong>
                 <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Zero tolerance for harassment, hate speech, bullying, or intimidation of fellow learners or staff.</span>
               </div>
               <div style={{ padding: '1rem', background: 'var(--bg-surface)', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)' }}>
-                <strong style={{ display: 'block', color: '#ffffff', fontSize: '0.88rem', marginBottom: '0.25rem' }}>No System Abuse</strong>
+                <strong style={{ display: 'block', color: 'var(--text-primary)', fontSize: '0.88rem', marginBottom: '0.25rem' }}>No System Abuse</strong>
                 <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>No cryptocurrency mining, denial-of-service testing, or port scanning against ReactJav sandbox servers.</span>
               </div>
               <div style={{ padding: '1rem', background: 'var(--bg-surface)', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)' }}>
-                <strong style={{ display: 'block', color: '#ffffff', fontSize: '0.88rem', marginBottom: '0.25rem' }}>No Spam or Solicitations</strong>
+                <strong style={{ display: 'block', color: 'var(--text-primary)', fontSize: '0.88rem', marginBottom: '0.25rem' }}>No Spam or Solicitations</strong>
                 <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Intranet channels cannot be used for commercial advertising, marketing campaigns, or unauthorized recruitment.</span>
               </div>
             </div>
@@ -380,10 +380,10 @@ export default function TermsOfServicePage() {
         <section id="cbt-testing" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <GraduationCap size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <GraduationCap size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 5. Computer-Based Testing (CBT) & Certification Rules
               </h2>
             </div>
@@ -402,10 +402,10 @@ export default function TermsOfServicePage() {
         <section id="tuition-billing" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <CreditCard size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <CreditCard size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 6. Tuition Fees, Subscriptions & Payment Processing
               </h2>
             </div>
@@ -425,10 +425,10 @@ export default function TermsOfServicePage() {
         <section id="refunds-withdrawal" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Scale size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Scale size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 7. Cancellation, Refund & Academic Withdrawal
               </h2>
             </div>
@@ -447,10 +447,10 @@ export default function TermsOfServicePage() {
         <section id="intellectual-property" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Sparkles size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Sparkles size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 8. Intellectual Property & Code Ownership
               </h2>
             </div>
@@ -467,10 +467,10 @@ export default function TermsOfServicePage() {
         <section id="termination" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(239, 68, 68, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Ban size={18} color="#ef4444" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--danger) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Ban size={18} color="var(--danger)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 9. Suspension & Disciplinary Termination
               </h2>
             </div>
@@ -490,10 +490,10 @@ export default function TermsOfServicePage() {
         <section id="disclaimers" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <AlertCircle size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <AlertCircle size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 10. Career Disclaimers & Limitation of Liability
               </h2>
             </div>
@@ -510,10 +510,10 @@ export default function TermsOfServicePage() {
         <section id="governing-law" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Scale size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Scale size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 11. Governing Law & Dispute Resolution
               </h2>
             </div>
@@ -521,7 +521,7 @@ export default function TermsOfServicePage() {
               These Terms and any non-contractual obligations arising out of or in connection with them shall be governed by and construed in accordance with applicable laws without regard to conflict of law principles.
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>
-              Prior to initiating formal dispute proceedings, student and institution agree to engage in a good-faith informal resolution period of thirty (30) days by contacting school leadership at <strong style={{ color: '#ffffff' }}>reactjav@gmail.com</strong>.
+              Prior to initiating formal dispute proceedings, student and institution agree to engage in a good-faith informal resolution period of thirty (30) days by contacting school leadership at <strong style={{ color: 'var(--text-primary)' }}>reactjav@gmail.com</strong>.
             </p>
           </div>
         </section>
@@ -530,10 +530,10 @@ export default function TermsOfServicePage() {
         <section id="contact" style={{ scrollMarginTop: '2rem' }}>
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Mail size={18} color="#a5b4fc" />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Mail size={18} color="var(--primary)" />
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 12. Legal Inquiries & School Administration
               </h2>
             </div>
@@ -551,11 +551,11 @@ export default function TermsOfServicePage() {
             }}>
               <div>
                 <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em', display: 'block', marginBottom: '0.25rem' }}>Legal & Compliance</span>
-                <strong style={{ color: '#ffffff', fontSize: '0.92rem' }}>reactjav@gmail.com</strong>
+                <strong style={{ color: 'var(--text-primary)', fontSize: '0.92rem' }}>reactjav@gmail.com</strong>
               </div>
               <div>
                 <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em', display: 'block', marginBottom: '0.25rem' }}>Office of the Registrar</span>
-                <strong style={{ color: '#ffffff', fontSize: '0.92rem' }}>reactjav@gmail.com</strong>
+                <strong style={{ color: 'var(--text-primary)', fontSize: '0.92rem' }}>reactjav@gmail.com</strong>
               </div>
               <div>
                 <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em', display: 'block', marginBottom: '0.25rem' }}>Institutional Headquarters</span>
@@ -571,7 +571,7 @@ export default function TermsOfServicePage() {
       <div style={{
         marginTop: '3.5rem',
         padding: '2rem',
-        background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.15) 0%, rgba(99, 102, 241, 0.05) 100%)',
+        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 15%, transparent) 0%, color-mix(in srgb, var(--primary) 5%, transparent) 100%)',
         border: '1px solid var(--border-accent)',
         borderRadius: '1.25rem',
         display: 'flex',
@@ -581,7 +581,7 @@ export default function TermsOfServicePage() {
         gap: '1.5rem',
       }}>
         <div>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.35rem' }}>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
             Ready to Begin Your Engineering Journey?
           </h3>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: 0 }}>

@@ -36,8 +36,8 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
             gap: '0.45rem',
             padding: '0.3rem 0.85rem',
             borderRadius: '9999px',
-            background: 'rgba(37, 99, 235, 0.1)',
-            border: '1px solid rgba(37, 99, 235, 0.3)',
+            background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
             color: 'var(--primary)',
             fontSize: '0.78rem',
             fontWeight: 700,
@@ -45,7 +45,7 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
             textTransform: 'uppercase',
             letterSpacing: '0.08em',
           }}>
-            <Flame size={13} color="#ef4444" />
+            <Flame size={13} color="var(--danger)" />
             <span>Curated For 2026 Admissions</span>
           </div>
 
@@ -140,7 +140,7 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
             padding: '0.9rem 2rem',
             borderRadius: '9999px',
             whiteSpace: 'nowrap',
-            boxShadow: '0 8px 25px -4px rgba(37, 99, 235, 0.4)',
+            boxShadow: 'var(--shadow-md)',
           }}
         >
           <span>Browse all {totalCount} programmes</span>

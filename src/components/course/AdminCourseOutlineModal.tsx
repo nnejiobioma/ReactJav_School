@@ -185,7 +185,7 @@ export default function AdminCourseOutlineModal({
         position: 'fixed',
         inset: 0,
         zIndex: 99999,
-        background: 'rgba(5, 8, 22, 0.85)',
+        background: 'var(--bg-surface)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -206,7 +206,7 @@ export default function AdminCourseOutlineModal({
           maxHeight: '94dvh',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(99, 102, 241, 0.25)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent)',
           overflow: 'hidden',
         }}
       >
@@ -229,11 +229,11 @@ export default function AdminCourseOutlineModal({
                 width: '2.5rem',
                 height: '2.5rem',
                 borderRadius: '0.65rem',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)',
+                background: 'var(--primary-strong)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 14px -2px rgba(79, 70, 229, 0.5)',
+                boxShadow: 'var(--shadow-md)',
               }}
             >
               <Pencil size={18} color="#ffffff" />
@@ -249,9 +249,9 @@ export default function AdminCourseOutlineModal({
                     fontWeight: 700,
                     padding: '0.15rem 0.55rem',
                     borderRadius: '9999px',
-                    background: 'rgba(99, 102, 241, 0.15)',
+                    background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
                     color: 'var(--primary)',
-                    border: '1px solid rgba(99, 102, 241, 0.3)',
+                    border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
                   }}
                 >
                   Admin CMS
@@ -284,7 +284,7 @@ export default function AdminCourseOutlineModal({
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: 'none',
-                  background: activeTab === 'curriculum' ? 'var(--primary)' : 'transparent',
+                  background: activeTab === 'curriculum' ? 'var(--primary-strong)' : 'transparent',
                   color: activeTab === 'curriculum' ? '#ffffff' : 'var(--text-secondary)',
                   display: 'flex',
                   alignItems: 'center',
@@ -306,7 +306,7 @@ export default function AdminCourseOutlineModal({
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: 'none',
-                  background: activeTab === 'details' ? 'var(--primary)' : 'transparent',
+                  background: activeTab === 'details' ? 'var(--primary-strong)' : 'transparent',
                   color: activeTab === 'details' ? '#ffffff' : 'var(--text-secondary)',
                   display: 'flex',
                   alignItems: 'center',
@@ -360,8 +360,8 @@ export default function AdminCourseOutlineModal({
             <div>
               <div
                 style={{
-                  background: 'rgba(99, 102, 241, 0.08)',
-                  border: '1px solid rgba(99, 102, 241, 0.2)',
+                  background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
                   borderRadius: '0.75rem',
                   padding: '0.85rem 1.25rem',
                   marginBottom: '1.25rem',
@@ -421,10 +421,10 @@ export default function AdminCourseOutlineModal({
                     className="form-input"
                     value={formData.slug || ''}
                     onChange={(e) => handleSlugChange(e.target.value)}
-                    style={slugError ? { borderColor: '#ef4444' } : undefined}
+                    style={slugError ? { borderColor: 'var(--danger)' } : undefined}
                   />
                   {slugError && (
-                    <span style={{ color: '#ef4444', fontSize: '0.8125rem', display: 'block', marginTop: '0.25rem' }}>
+                    <span style={{ color: 'var(--danger)', fontSize: '0.8125rem', display: 'block', marginTop: '0.25rem' }}>
                       {slugError}
                     </span>
                   )}

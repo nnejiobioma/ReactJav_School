@@ -117,7 +117,7 @@ export default function RegistrarStudentCourses({ requests, onRevoke }: Registra
               ) : (
                 <ul style={{ listStyle: 'none', margin: '0 0 0.75rem', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   {s.approved.map((r) => (
-                    <li key={r.id} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.75rem', padding: '0.6rem 0.75rem', borderRadius: '0.6rem', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
+                    <li key={r.id} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.75rem', padding: '0.6rem 0.75rem', borderRadius: '0.6rem', background: 'color-mix(in srgb, var(--success) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)' }}>
                       <div style={{ minWidth: 0 }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>
                           {r.kind === 'tutoring' ? <GraduationCap size={15} aria-hidden="true" /> : <BookOpen size={15} aria-hidden="true" />}

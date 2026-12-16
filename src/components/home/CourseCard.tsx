@@ -36,36 +36,36 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
 
   const trackBadgeColors: Record<string, { bg: string; text: string; border: string }> = {
     'AI & Data': {
-      bg: 'rgba(56, 189, 248, 0.12)',
-      text: '#38bdf8',
-      border: 'rgba(56, 189, 248, 0.3)',
+      bg: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+      text: 'var(--primary)',
+      border: 'color-mix(in srgb, var(--primary) 30%, transparent)',
     },
     'Software Engineering': {
-      bg: 'rgba(99, 102, 241, 0.12)',
-      text: '#818cf8',
-      border: 'rgba(99, 102, 241, 0.3)',
+      bg: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+      text: 'var(--primary)',
+      border: 'color-mix(in srgb, var(--primary) 30%, transparent)',
     },
     'Creative & Design': {
-      bg: 'rgba(236, 72, 153, 0.12)',
-      text: '#f472b6',
-      border: 'rgba(236, 72, 153, 0.3)',
+      bg: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+      text: 'var(--primary)',
+      border: 'color-mix(in srgb, var(--primary) 30%, transparent)',
     },
     'Entrepreneurship': {
-      bg: 'rgba(245, 158, 11, 0.12)',
-      text: '#fbbf24',
-      border: 'rgba(245, 158, 11, 0.3)',
+      bg: 'color-mix(in srgb, var(--warning) 12%, transparent)',
+      text: 'var(--warning)',
+      border: 'color-mix(in srgb, var(--warning) 30%, transparent)',
     },
     'Game Development': {
-      bg: 'rgba(16, 185, 129, 0.12)',
-      text: '#34d399',
-      border: 'rgba(16, 185, 129, 0.3)',
+      bg: 'color-mix(in srgb, var(--success) 12%, transparent)',
+      text: 'var(--success)',
+      border: 'color-mix(in srgb, var(--success) 30%, transparent)',
     },
   };
 
   const trackStyle = trackBadgeColors[course.track || 'Software Engineering'] || {
     bg: 'rgba(99, 102, 241, 0.12)',
     text: '#818cf8',
-    border: 'rgba(99, 102, 241, 0.3)',
+    border: 'color-mix(in srgb, var(--primary) 30%, transparent)',
   };
 
   return (
@@ -112,7 +112,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
         <div style={{
           position: 'absolute',
           inset: 0,
-          background: 'linear-gradient(180deg, rgba(10, 13, 20, 0.1) 0%, rgba(13, 17, 28, 0.9) 100%)',
+          background: 'linear-gradient(180deg, var(--bg-inset) 0%, var(--bg-surface) 100%)',
         }} />
 
         {/* Top Badges: Status & Track */}
@@ -135,8 +135,8 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
             padding: '0.25rem 0.65rem',
             borderRadius: '9999px',
             // Solid dark chip: readable on light and dark course images alike
-            background: 'rgba(15, 23, 42, 0.82)',
-            color: '#ffffff',
+            background: 'var(--bg-surface)',
+            color: 'var(--text-primary)',
             border: `1px solid ${trackStyle.border}`,
             maxWidth: '65%',
             overflow: 'hidden',
@@ -153,9 +153,9 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
               fontWeight: 700,
               padding: '0.22rem 0.6rem',
               borderRadius: '9999px',
-              background: 'rgba(16, 185, 129, 0.2)',
-              color: '#34d399',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
+              background: 'color-mix(in srgb, var(--success) 20%, transparent)',
+              color: 'var(--success)',
+              border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)',
               backdropFilter: 'blur(8px)',
               display: 'flex',
               alignItems: 'center',
@@ -165,8 +165,8 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
                 width: '6px',
                 height: '6px',
                 borderRadius: '50%',
-                background: '#10b981',
-                boxShadow: '0 0 8px #10b981',
+                background: 'var(--success-strong)',
+                boxShadow: 'var(--shadow-md)',
               }} />
               NOW OPEN
             </span>
@@ -176,15 +176,15 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
               fontWeight: 700,
               padding: '0.22rem 0.6rem',
               borderRadius: '9999px',
-              background: 'rgba(239, 68, 68, 0.2)',
-              color: '#f87171',
-              border: '1px solid rgba(239, 68, 68, 0.4)',
+              background: 'color-mix(in srgb, var(--danger) 20%, transparent)',
+              color: 'var(--danger)',
+              border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
               backdropFilter: 'blur(8px)',
               display: 'flex',
               alignItems: 'center',
               gap: '0.3rem',
             }}>
-              <Flame size={12} color="#ef4444" />
+              <Flame size={12} color="var(--danger)" />
               POPULAR
             </span>
           ) : (
@@ -193,9 +193,9 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
               fontWeight: 600,
               padding: '0.22rem 0.6rem',
               borderRadius: '9999px',
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#94a3b8',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: 'color-mix(in srgb, var(--text-primary) 8%, transparent)',
+              color: 'var(--text-muted)',
+              border: '1px solid var(--border-subtle)',
               backdropFilter: 'blur(8px)',
             }}>
               {course.level}
@@ -215,12 +215,12 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
           fontSize: '0.8125rem',
         }}>
           <span style={{
-            color: '#e2e8f0',
+            color: '#ffffff',
             fontWeight: 600,
             background: 'rgba(0,0,0,0.6)',
             padding: '0.18rem 0.55rem',
             borderRadius: '0.4rem',
-            border: '1px solid rgba(255,255,255,0.1)',
+            border: '1px solid var(--border-subtle)',
             backdropFilter: 'blur(6px)',
           }}>
             {course.cohort_date ? `Next Cohort: ${course.cohort_date}` : 'Self-Paced'}
@@ -228,12 +228,12 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
 
           {isEnrolled && (
             <span style={{
-              color: '#34d399',
+              color: 'var(--success)',
               fontWeight: 700,
-              background: 'rgba(16, 185, 129, 0.25)',
+              background: 'color-mix(in srgb, var(--success) 25%, transparent)',
               padding: '0.18rem 0.55rem',
               borderRadius: '0.4rem',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
+              border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)',
               display: 'flex',
               alignItems: 'center',
               gap: '0.3rem',
@@ -390,7 +390,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
                 justifyContent: 'center',
                 fontSize: '0.86rem',
                 padding: '0.65rem 0.85rem',
-                background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)',
+                background: 'var(--primary-strong)',
               }}
             >
               <Sparkles size={14} />
@@ -405,7 +405,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
                 justifyContent: 'center',
                 fontSize: '0.86rem',
                 padding: '0.65rem 0.85rem',
-                background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
+                background: 'var(--primary-strong)',
               }}
             >
               <span>Resume</span>
