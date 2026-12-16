@@ -25,13 +25,16 @@ export default function AIBlogArticlePage({
   initialPost = null,
   initialRelatedCourses = [],
   initialOtherPosts = [],
+  slug: slugProp,
 }: {
   initialPost?: BlogPost | null;
   initialRelatedCourses?: Course[];
   initialOtherPosts?: BlogPost[];
+  /** Set by the blog 404 page, where route params are not available. */
+  slug?: string;
 }) {
   const params = useParams();
-  const slug = typeof params?.slug === 'string' ? params.slug : '';
+  const slug = slugProp ?? (typeof params?.slug === 'string' ? params.slug : '');
 
   // Server-rendered for built-in posts; posts edited in this browser load after
   const [post, setPost] = useState<BlogPost | null>(initialPost);
@@ -44,27 +47,19 @@ export default function AIBlogArticlePage({
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
 
   useEffect(() => {
+    // Posts edited or published in this browser replace the server copy
     const found = LocalDataService.getBlogPostBySlug(slug);
+    if (!found) return;
     const allPosts = LocalDataService.getBlogPosts();
-    const shownPost = found || allPosts[0];
-
     const pickRelated = (allCourses: Course[]) => {
-      if (!found) return allCourses.slice(0, 3);
       const matchedCourses = allCourses.filter((c) => found.related_course_slugs?.includes(c.slug));
       return matchedCourses.length > 0 ? matchedCourses : allCourses.slice(0, 3);
     };
 
-    if (found) {
-      setPost(found);
-      setOtherPosts(allPosts.filter((p) => p.id !== found.id).slice(0, 3));
-    } else if (allPosts.length > 0) {
-      setPost(allPosts[0]);
-      setOtherPosts(allPosts.slice(1, 4));
-    }
-    if (shownPost) {
-      setRelatedCourses(pickRelated(LocalDataService.getCourses()));
-      LocalDataService.loadCourseCatalog().then((courses) => setRelatedCourses(pickRelated(courses)));
-    }
+    setPost(found);
+    setOtherPosts(allPosts.filter((p) => p.id !== found.id).slice(0, 3));
+    setRelatedCourses(pickRelated(LocalDataService.getCourses()));
+    LocalDataService.loadCourseCatalog().then((courses) => setRelatedCourses(pickRelated(courses)));
   }, [slug]);
 
   const handleCopyCode = (code: string) => {

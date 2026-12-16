@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import CourseDetailPage from '@/components/pages/CourseDetailPage';
 import { findCatalogCourse, getCourseCatalog } from '@/lib/server/publicData';
 
@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const course = await findCatalogCourse(slug);
-  if (!course) return { title: 'Course • ReactJav AI Academy', robots: { index: false } };
+  if (!course) return { title: 'Course not found • ReactJav AI Academy' };
   const description = course.outcome_hook || course.description;
   return {
     title: `${course.title} • ReactJav AI Academy`,
@@ -30,9 +30,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function Page({ params }: Params) {
   const { slug } = await params;
   const course = await findCatalogCourse(slug);
+  // Every course, drafts included, is saved on the server, so an unknown slug is a real 404
+  if (!course) notFound();
   // Former slugs move permanently to the current address
   if (course && course.slug && course.slug !== slug && course.id !== slug) {
     permanentRedirect(`/courses/${course.slug}`);
   }
-  return <CourseDetailPage initialCourse={course || null} />;
+  return <CourseDetailPage initialCourse={course} />;
 }
