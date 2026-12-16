@@ -25,7 +25,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { Course, Profile, CBTAttempt, MonthlyAttendanceSummary, TutoringAttendanceSession } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
+import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatDuration } from '@/lib/utils';
 
@@ -63,18 +63,18 @@ export default function StudentRecordModal({
     setCurrentUser(user);
     if (!user) return;
 
-    const enrolledIds = LocalDataService.getEnrollments(user.id);
-    const allCourses = LocalDataService.getCourses();
-
-    const enrolled = enrolledIds
-      .map((id) => allCourses.find((c) => c.id === id))
-      .filter((c): c is Course => !!c)
-      .map((course) => {
-        const stats = LocalDataService.getCourseStats(course.id, user.id);
-        return { course, stats };
-      });
-
-    setEnrolledCourses(enrolled);
+    const loadEnrolled = () => {
+      const allCourses = LocalDataService.getCourses();
+      setEnrolledCourses(
+        LocalDataService.getEnrollments(user.id)
+          .map((id) => allCourses.find((c) => c.id === id))
+          .filter((c): c is Course => !!c)
+          .map((course) => ({ course, stats: LocalDataService.getCourseStats(course.id, user.id) }))
+      );
+    };
+    loadEnrolled();
+    window.addEventListener(ENROLLMENTS_EVENT, loadEnrolled);
+    const stopListening = () => window.removeEventListener(ENROLLMENTS_EVENT, loadEnrolled);
 
     const attempts = LocalDataService.getCBTAttempts(user.id);
     setCbtAttempts(attempts);
@@ -92,8 +92,12 @@ export default function StudentRecordModal({
       const timer = setTimeout(() => {
         window.print();
       }, 600);
-      return () => clearTimeout(timer);
+      return () => {
+        clearTimeout(timer);
+        stopListening();
+      };
     }
+    return stopListening;
   }, [isOpen, autoPrint]);
 
   if (!isOpen || !currentUser) return null;

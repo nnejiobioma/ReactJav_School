@@ -27,7 +27,7 @@ import {
   User
 } from 'lucide-react';
 import { Course, Profile, LearningCheckpoint } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
+import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatDuration, formatTimeMMSS } from '@/lib/utils';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
@@ -58,18 +58,23 @@ export default function StudentDashboardPage() {
       if (updatedCp) setLastCheckpoint(updatedCp);
     });
 
-    const enrolledIds = LocalDataService.getEnrollments(user.id);
-    const allCourses = LocalDataService.getCourses();
-
-    const enrolled = enrolledIds
-      .map((id) => allCourses.find((c) => c.id === id))
-      .filter((c): c is Course => !!c)
-      .map((course) => {
-        const stats = LocalDataService.getCourseStats(course.id, user.id);
-        return { course, stats };
-      });
-
-    setEnrolledCourses(enrolled);
+    // Re-read when an approval arrives from the server or the course list changes
+    const loadEnrolled = () => {
+      const latestUser = LocalDataService.getCurrentUser() || user;
+      setCurrentUser(latestUser);
+      const enrolledIds = LocalDataService.getEnrollments(latestUser.id);
+      const allCourses = LocalDataService.getCourses();
+      setEnrolledCourses(
+        enrolledIds
+          .map((id) => allCourses.find((c) => c.id === id))
+          .filter((c): c is Course => !!c)
+          .map((course) => ({ course, stats: LocalDataService.getCourseStats(course.id, latestUser.id) }))
+      );
+    };
+    loadEnrolled();
+    const events = [ENROLLMENTS_EVENT, 'storage', 'reactjav-courses-updated'];
+    events.forEach((e) => window.addEventListener(e, loadEnrolled));
+    return () => events.forEach((e) => window.removeEventListener(e, loadEnrolled));
   }, []);
 
   const totalCompletedLessons = enrolledCourses.reduce((acc, curr) => acc + curr.stats.completedLessons, 0);
