@@ -77,7 +77,6 @@ export default function InteractiveCampusPreview() {
         width: '400px',
         height: '400px',
         background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(79, 70, 229, 0.04) 50%, transparent 70%)',
-        filter: 'blur(70px)',
         pointerEvents: 'none',
       }} />
 

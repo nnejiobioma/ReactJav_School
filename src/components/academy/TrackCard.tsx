@@ -23,8 +23,6 @@ export default function TrackCard({
     <div
       style={{
         background: 'var(--bg-surface)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
         border: '1px solid var(--border-subtle)',
         borderLeft: '4px solid var(--primary)',
         borderRadius: '1.25rem',

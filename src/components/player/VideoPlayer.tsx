@@ -179,7 +179,6 @@ export default function VideoPlayer({
           top: '1rem',
           right: '1rem',
           background: 'rgba(16, 185, 129, 0.9)',
-          backdropFilter: 'blur(8px)',
           color: '#ffffff',
           padding: '0.35rem 0.75rem',
           borderRadius: '9999px',

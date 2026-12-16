@@ -153,7 +153,6 @@ export default function AcademyPage() {
           height: '550px',
           borderRadius: '50%',
           background: 'radial-gradient(circle, rgba(79, 70, 229, 0.18) 0%, rgba(79, 70, 229, 0) 70%)',
-          filter: 'blur(80px)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -167,7 +166,6 @@ export default function AcademyPage() {
           height: '600px',
           borderRadius: '50%',
           background: 'radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0) 70%)',
-          filter: 'blur(90px)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -452,8 +450,6 @@ export default function AcademyPage() {
             style={{
               borderRadius: '1.75rem',
               background: 'var(--bg-surface)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
               border: '1px solid var(--border-subtle)',
               boxShadow: 'var(--shadow-md)',
               overflow: 'hidden',

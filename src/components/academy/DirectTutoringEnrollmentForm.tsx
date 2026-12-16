@@ -812,7 +812,6 @@ export default function DirectTutoringEnrollmentForm({
             inset: 0,
             zIndex: 300,
             background: 'rgba(15, 23, 42, 0.85)',
-            backdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

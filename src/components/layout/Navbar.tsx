@@ -111,8 +111,6 @@ export default function Navbar() {
       top: 0,
       zIndex: 100,
       background: 'var(--bg-glass)',
-      backdropFilter: 'blur(16px)',
-      WebkitBackdropFilter: 'blur(16px)',
       borderBottom: '1px solid var(--border-subtle)',
       width: '100%',
     }}>

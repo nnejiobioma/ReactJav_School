@@ -114,7 +114,6 @@ export default function HomePage() {
               width: '380px',
               height: '380px',
               background: 'radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, rgba(79, 70, 229, 0.03) 50%, transparent 70%)',
-              filter: 'blur(60px)',
               pointerEvents: 'none',
             }} />
 

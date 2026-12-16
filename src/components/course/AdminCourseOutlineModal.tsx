@@ -186,7 +186,6 @@ export default function AdminCourseOutlineModal({
         inset: 0,
         zIndex: 99999,
         background: 'rgba(5, 8, 22, 0.85)',
-        backdropFilter: 'blur(10px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

@@ -196,7 +196,6 @@ export default function StudentRecordModal({
           position: 'fixed',
           inset: 0,
           background: 'rgba(5, 7, 12, 0.88)',
-          backdropFilter: 'blur(10px)',
           zIndex: 9999,
           display: 'flex',
           justifyContent: 'center',

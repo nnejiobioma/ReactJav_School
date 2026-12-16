@@ -45,7 +45,6 @@ export default function REACTJavLearningModel({
         width: '400px',
         height: '400px',
         background: 'radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%)',
-        filter: 'blur(60px)',
         pointerEvents: 'none',
       }} />
 

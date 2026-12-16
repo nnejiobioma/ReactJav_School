@@ -174,7 +174,6 @@ export default function CBTActiveExamRunnerPage() {
           top: 0,
           zIndex: 100,
           background: 'rgba(10, 14, 23, 0.95)',
-          backdropFilter: 'blur(16px)',
           borderBottom: '1px solid var(--border-subtle)',
           padding: '0.75rem 1.5rem',
         }}>
@@ -493,7 +492,6 @@ export default function CBTActiveExamRunnerPage() {
             position: 'fixed',
             inset: 0,
             background: 'rgba(0,0,0,0.85)',
-            backdropFilter: 'blur(10px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

@@ -104,7 +104,6 @@ export default function AdminEditableSection({
               gap: '0.35rem',
               cursor: 'pointer',
               letterSpacing: '0.02em',
-              backdropFilter: 'blur(8px)',
               transition: 'transform 0.15s ease, box-shadow 0.15s ease',
             }}
             onMouseEnter={(e) => {
