@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import { getToken } from 'next-auth/jwt';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { verifyFirebaseToken } from '@/lib/firebase/admin';
+import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { toValidUuid } from '@/lib/utils';
 import { UserRole } from '@/types';
 
@@ -52,15 +52,46 @@ export function getSupabaseServiceClient(): SupabaseClient | null {
   return serviceClient;
 }
 
+// Google's public keys for Firebase ID tokens (cached and refreshed by jose).
+// Verifying with these instead of firebase-admin keeps this route free of
+// firebase-admin, which fails to load in Vercel's Turbopack function bundles.
+const FIREBASE_JWKS = createRemoteJWKSet(
+  new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
+);
+
+/**
+ * Verifies a Firebase ID token as documented at
+ * https://firebase.google.com/docs/auth/admin/verify-id-tokens#verify_id_tokens_using_a_third-party_jwt_library
+ * (RS256 signature from Google's keys, audience = project id,
+ * issuer = securetoken.google.com/<project id>, not expired, non-empty subject).
+ */
+async function verifyFirebaseIdToken(idToken: string): Promise<{ uid: string; email: string } | null> {
+  // Tokens are issued for the project the browser signs in to
+  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_ADMIN_PROJECT_ID;
+  if (!projectId) return null;
+  try {
+    const { payload } = await jwtVerify(idToken, FIREBASE_JWKS, {
+      algorithms: ['RS256'],
+      audience: projectId,
+      issuer: `https://securetoken.google.com/${projectId}`,
+    });
+    const uid = typeof payload.sub === 'string' ? payload.sub : '';
+    const email = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
+    const authTime = typeof payload.auth_time === 'number' ? payload.auth_time : NaN;
+    if (!uid || !email || !(authTime <= Date.now() / 1000 + 60)) return null;
+    return { uid, email };
+  } catch {
+    return null;
+  }
+}
+
 async function identify(req: NextRequest): Promise<{ uid: string; email: string } | null> {
   // 1. Firebase ID token
   const header = req.headers.get('authorization') || '';
   const match = header.match(/^Bearer\s+(.+)$/i);
   if (match) {
-    const decoded = await verifyFirebaseToken(match[1].trim());
-    if (decoded?.email) {
-      return { uid: decoded.uid, email: decoded.email.trim().toLowerCase() };
-    }
+    const verified = await verifyFirebaseIdToken(match[1].trim());
+    if (verified) return verified;
   }
 
   // 2. Keycloak via NextAuth session cookie. Only trusted when the signing
