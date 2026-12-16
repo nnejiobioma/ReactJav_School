@@ -295,7 +295,7 @@ export default function AIBlogPage() {
                 border: '1px solid var(--blog-border-strong)',
                 borderRadius: '0.35rem',
                 padding: '0.38rem 0.85rem',
-                fontSize: '0.74rem',
+                fontSize: '0.75rem',
                 fontWeight: 800,
                 fontFamily: 'var(--font-mono), monospace',
                 cursor: 'pointer',
@@ -327,7 +327,7 @@ export default function AIBlogPage() {
               borderRadius: '0.25rem',
               color: 'var(--blog-accent-cyan)',
               fontFamily: 'var(--font-mono), monospace',
-              fontSize: '0.73rem',
+              fontSize: '0.75rem',
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.08em',
@@ -417,7 +417,7 @@ export default function AIBlogPage() {
                   color: 'var(--blog-text-muted)',
                   cursor: 'pointer',
                   fontFamily: 'var(--font-mono), monospace',
-                  fontSize: '0.75rem',
+                  fontSize: '0.8125rem',
                 }}
               >
                 [CLEAR]
@@ -446,7 +446,7 @@ export default function AIBlogPage() {
                       ? '1px solid var(--blog-border-strong)'
                       : '1px solid var(--blog-border)',
                     fontFamily: 'var(--font-mono), monospace',
-                    fontSize: '0.76rem',
+                    fontSize: '0.8125rem',
                     fontWeight: active ? 800 : 600,
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
@@ -480,7 +480,7 @@ export default function AIBlogPage() {
                 background: 'var(--blog-surface-elevated)',
                 borderBottom: '1px solid var(--blog-border)',
                 fontFamily: 'var(--font-mono), monospace',
-                fontSize: '0.74rem',
+                fontSize: '0.8125rem',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
@@ -514,7 +514,7 @@ export default function AIBlogPage() {
                       padding: '0.2rem 0.55rem',
                       borderRadius: '0.25rem',
                       cursor: 'pointer',
-                      fontSize: '0.7rem',
+                      fontSize: '0.8125rem',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.3rem',
@@ -543,7 +543,7 @@ export default function AIBlogPage() {
                       border: '1px solid var(--blog-border)',
                       borderRadius: '0.25rem',
                       fontFamily: 'var(--font-mono), monospace',
-                      fontSize: '0.72rem',
+                      fontSize: '0.8125rem',
                       color: 'var(--blog-text)',
                       marginBottom: '1rem',
                     }}
@@ -602,7 +602,7 @@ export default function AIBlogPage() {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         fontFamily: 'var(--font-mono), monospace',
-                        fontSize: '0.76rem',
+                        fontSize: '0.8125rem',
                         fontWeight: 700,
                         cursor: 'pointer',
                         padding: 0,
@@ -671,7 +671,7 @@ export default function AIBlogPage() {
                       </div>
                       <div
                         style={{
-                          fontSize: '0.72rem',
+                          fontSize: '0.8125rem',
                           color: 'var(--blog-text-muted)',
                           fontFamily: 'var(--font-mono), monospace',
                         }}
@@ -758,7 +758,7 @@ export default function AIBlogPage() {
                             padding: '0.18rem 0.55rem',
                             borderRadius: '0.2rem',
                             fontFamily: 'var(--font-mono), monospace',
-                            fontSize: '0.68rem',
+                            fontSize: '0.8125rem',
                           }}
                         >
                           #{tag}
@@ -786,7 +786,7 @@ export default function AIBlogPage() {
                         background: 'var(--blog-code-header)',
                         borderBottom: '1px solid rgba(255,255,255,0.14)',
                         fontFamily: 'var(--font-mono), monospace',
-                        fontSize: '0.7rem',
+                        fontSize: '0.8125rem',
                         color: '#10b981',
                       }}
                     >
@@ -804,7 +804,7 @@ export default function AIBlogPage() {
                           alignItems: 'center',
                           gap: '0.3rem',
                           fontFamily: 'var(--font-mono), monospace',
-                          fontSize: '0.68rem',
+                          fontSize: '0.8125rem',
                         }}
                       >
                         {copiedId === featuredPost.id ? (
@@ -822,7 +822,7 @@ export default function AIBlogPage() {
                       style={{
                         margin: 0,
                         padding: '0.9rem',
-                        fontSize: '0.74rem',
+                        fontSize: '0.8125rem',
                         lineHeight: 1.5,
                         color: 'var(--blog-code-text)',
                         fontFamily: 'var(--font-mono), monospace',
@@ -864,7 +864,7 @@ export default function AIBlogPage() {
           <span
             style={{
               fontFamily: 'var(--font-mono), monospace',
-              fontSize: '0.74rem',
+              fontSize: '0.8125rem',
               color: 'var(--blog-text-muted)',
             }}
           >
@@ -906,7 +906,7 @@ export default function AIBlogPage() {
                     background: 'var(--blog-surface-elevated)',
                     borderBottom: '1px solid var(--blog-border)',
                     fontFamily: 'var(--font-mono), monospace',
-                    fontSize: '0.7rem',
+                    fontSize: '0.8125rem',
                     color: 'var(--blog-text-secondary)',
                   }}
                 >
@@ -976,7 +976,7 @@ export default function AIBlogPage() {
                       alignItems: 'center',
                       gap: '0.4rem',
                       fontFamily: 'var(--font-mono), monospace',
-                      fontSize: '0.68rem',
+                      fontSize: '0.8125rem',
                       color: 'var(--blog-text)',
                       fontWeight: 700,
                     }}
@@ -1037,7 +1037,7 @@ export default function AIBlogPage() {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         fontFamily: 'var(--font-mono), monospace',
-                        fontSize: '0.71rem',
+                        fontSize: '0.8125rem',
                         fontWeight: 700,
                         cursor: 'pointer',
                         padding: 0,
@@ -1056,7 +1056,7 @@ export default function AIBlogPage() {
                         style={{
                           margin: '0.65rem 0 0 0',
                           paddingLeft: '1rem',
-                          fontSize: '0.78rem',
+                          fontSize: '0.8125rem',
                           color: 'var(--blog-text-secondary)',
                           lineHeight: 1.5,
                           display: 'flex',
@@ -1077,7 +1077,7 @@ export default function AIBlogPage() {
                       <span
                         key={tag}
                         style={{
-                          fontSize: '0.68rem',
+                          fontSize: '0.8125rem',
                           fontFamily: 'var(--font-mono), monospace',
                           color: 'var(--blog-text-secondary)',
                           background: 'var(--blog-surface)',
@@ -1107,7 +1107,7 @@ export default function AIBlogPage() {
                 <span
                   style={{
                     fontFamily: 'var(--font-mono), monospace',
-                    fontSize: '0.72rem',
+                    fontSize: '0.8125rem',
                     color: 'var(--blog-text-muted)',
                   }}
                 >
@@ -1126,7 +1126,7 @@ export default function AIBlogPage() {
                     gap: '0.35rem',
                     color: 'var(--blog-text)',
                     fontFamily: 'var(--font-mono), monospace',
-                    fontSize: '0.75rem',
+                    fontSize: '0.8125rem',
                     fontWeight: 800,
                     textDecoration: 'none',
                   }}
@@ -1156,7 +1156,7 @@ export default function AIBlogPage() {
             <div
               style={{
                 fontFamily: 'var(--font-mono), monospace',
-                fontSize: '0.74rem',
+                fontSize: '0.8125rem',
                 color: 'var(--blog-accent-emerald)',
                 fontWeight: 700,
                 marginBottom: '0.5rem',
@@ -1319,7 +1319,7 @@ export default function AIBlogPage() {
 
             <form onSubmit={handleSavePost} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
                   ARTICLE TITLE *
                 </label>
                 <input
@@ -1341,7 +1341,7 @@ export default function AIBlogPage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
                     CATEGORY
                   </label>
                   <select
@@ -1365,7 +1365,7 @@ export default function AIBlogPage() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
                     TAGS (COMMA SEPARATED)
                   </label>
                   <input
@@ -1386,7 +1386,7 @@ export default function AIBlogPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
                   EXCERPT / SUMMARY *
                 </label>
                 <textarea
@@ -1406,7 +1406,7 @@ export default function AIBlogPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
                   AI TL;DR KEY POINTS (ONE PER LINE)
                 </label>
                 <textarea
@@ -1427,7 +1427,7 @@ export default function AIBlogPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
                   FULL ARTICLE CONTENT (SUPPORTS ### HEADINGS & PARAGRAPHS) *
                 </label>
                 <textarea
@@ -1449,7 +1449,7 @@ export default function AIBlogPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
                   OPTIONAL CODE / PROMPT SNIPPET
                 </label>
                 <textarea
@@ -1470,7 +1470,7 @@ export default function AIBlogPage() {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '0.5rem' }}>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono), monospace', fontSize: '0.78rem', cursor: 'pointer' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono), monospace', fontSize: '0.8125rem', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={formIsFeatured}
@@ -1490,7 +1490,7 @@ export default function AIBlogPage() {
                       padding: '0.65rem 1.2rem',
                       borderRadius: '0.35rem',
                       fontFamily: 'var(--font-mono), monospace',
-                      fontSize: '0.78rem',
+                      fontSize: '0.8125rem',
                       cursor: 'pointer',
                     }}
                   >
@@ -1505,7 +1505,7 @@ export default function AIBlogPage() {
                       padding: '0.65rem 1.4rem',
                       borderRadius: '0.35rem',
                       fontFamily: 'var(--font-mono), monospace',
-                      fontSize: '0.78rem',
+                      fontSize: '0.8125rem',
                       fontWeight: 800,
                       cursor: 'pointer',
                     }}

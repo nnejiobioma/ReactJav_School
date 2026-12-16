@@ -121,7 +121,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
         }}>
           {/* Track Tag */}
           <span style={{
-            fontSize: '0.725rem',
+            fontSize: '0.75rem',
             fontWeight: 700,
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
@@ -138,7 +138,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
           {/* Status Badge */}
           {course.is_now_open ? (
             <span style={{
-              fontSize: '0.7rem',
+              fontSize: '0.8125rem',
               fontWeight: 700,
               padding: '0.22rem 0.6rem',
               borderRadius: '9999px',
@@ -161,7 +161,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
             </span>
           ) : course.is_popular ? (
             <span style={{
-              fontSize: '0.7rem',
+              fontSize: '0.8125rem',
               fontWeight: 700,
               padding: '0.22rem 0.6rem',
               borderRadius: '9999px',
@@ -178,7 +178,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
             </span>
           ) : (
             <span style={{
-              fontSize: '0.7rem',
+              fontSize: '0.8125rem',
               fontWeight: 600,
               padding: '0.22rem 0.6rem',
               borderRadius: '9999px',
@@ -201,7 +201,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          fontSize: '0.75rem',
+          fontSize: '0.8125rem',
         }}>
           <span style={{
             color: '#e2e8f0',
@@ -320,7 +320,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
                 <span
                   key={skill}
                   style={{
-                    fontSize: '0.75rem',
+                    fontSize: '0.8125rem',
                     color: 'var(--text-secondary)',
                     background: 'var(--bg-surface-elevated)',
                     padding: '0.25rem 0.6rem',
@@ -334,7 +334,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
               ))}
               {course.skills.length > 4 && (
                 <span style={{
-                  fontSize: '0.75rem',
+                  fontSize: '0.8125rem',
                   color: 'var(--text-muted)',
                   padding: '0.25rem 0.4rem',
                 }}>

@@ -144,7 +144,7 @@ export default function TerminalOutput({
               <Table2 size={14} />
               <span>Table Results</span>
               {result?.tableData && (
-                <span className="badge badge-emerald" style={{ fontSize: '0.625rem', padding: '0.05rem 0.35rem' }}>
+                <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.05rem 0.35rem' }}>
                   {result.tableData.rowCount}
                 </span>
               )}
@@ -160,7 +160,7 @@ export default function TerminalOutput({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               color: 'var(--primary)',
               fontWeight: 600,
             }}>
@@ -172,7 +172,7 @@ export default function TerminalOutput({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               color: result.hasError ? 'var(--accent-rose)' : 'var(--accent-emerald)',
               fontWeight: 600,
             }}>
@@ -180,7 +180,7 @@ export default function TerminalOutput({
               <span>{result.hasError ? 'Execution Error' : 'Success'} ({result.executionTimeMs}ms)</span>
             </span>
           ) : (
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
               Terminal Ready
             </span>
           )}
@@ -193,7 +193,7 @@ export default function TerminalOutput({
             className="btn btn-secondary btn-sm"
             style={{
               padding: '0.25rem 0.55rem',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               borderRadius: '0.4rem',
               opacity: result ? 1 : 0.4,
               cursor: result ? 'pointer' : 'default',
@@ -210,7 +210,7 @@ export default function TerminalOutput({
             className="btn btn-secondary btn-sm"
             style={{
               padding: '0.25rem 0.55rem',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               borderRadius: '0.4rem',
               opacity: result ? 1 : 0.4,
               cursor: result ? 'pointer' : 'default',
@@ -295,7 +295,7 @@ export default function TerminalOutput({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.75rem',
-                  fontSize: '0.72rem',
+                  fontSize: '0.8125rem',
                   color: 'var(--text-muted)',
                 }}>
                   <span>Timestamp: {result?.timestamp}</span>
@@ -319,14 +319,14 @@ export default function TerminalOutput({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               color: 'var(--text-muted)',
             }}>
               <span>Live Application Sandboxed Container</span>
               <button
                 onClick={() => setIframeKey(k => k + 1)}
                 className="btn btn-secondary btn-sm"
-                style={{ padding: '0.2rem 0.5rem', fontSize: '0.72rem', gap: '0.3rem' }}
+                style={{ padding: '0.2rem 0.5rem', fontSize: '0.8125rem', gap: '0.3rem' }}
               >
                 <RefreshCw size={11} />
                 <span>Reload Frame</span>
@@ -356,7 +356,7 @@ export default function TerminalOutput({
                   <span style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                     Query Result: {result.tableData.rowCount} records returned
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     {result.executionTimeMs}ms execution
                   </span>
                 </div>
@@ -372,7 +372,7 @@ export default function TerminalOutput({
                     <thead>
                       <tr style={{ background: 'var(--bg-surface-elevated)', borderBottom: '1px solid var(--border-subtle)' }}>
                         {result.tableData.columns.map((col) => (
-                          <th key={col} style={{ padding: '0.65rem 0.95rem', fontWeight: 700, color: 'var(--text-primary)', textTransform: 'uppercase', fontSize: '0.72rem', letterSpacing: '0.05em' }}>
+                          <th key={col} style={{ padding: '0.65rem 0.95rem', fontWeight: 700, color: 'var(--text-primary)', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '0.05em' }}>
                             {col}
                           </th>
                         ))}

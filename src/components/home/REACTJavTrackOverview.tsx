@@ -145,7 +145,7 @@ export default function REACTJavTrackOverview({ onSelectTrack }: REACTJavTrackOv
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.3rem',
-                  fontSize: '0.725rem',
+                  fontSize: '0.8125rem',
                   fontWeight: 700,
                   color: track.accentColor,
                   background: track.badgeColor,
@@ -178,7 +178,7 @@ export default function REACTJavTrackOverview({ onSelectTrack }: REACTJavTrackOv
 
               <div style={{ marginBottom: '1.25rem' }}>
                 <span style={{
-                  fontSize: '0.72rem',
+                  fontSize: '0.75rem',
                   textTransform: 'uppercase',
                   letterSpacing: '0.06em',
                   color: 'var(--text-muted)',
@@ -193,7 +193,7 @@ export default function REACTJavTrackOverview({ onSelectTrack }: REACTJavTrackOv
                     <span
                       key={role}
                       style={{
-                        fontSize: '0.72rem',
+                        fontSize: '0.8125rem',
                         color: 'var(--text-secondary)',
                         background: 'var(--bg-surface-elevated)',
                         padding: '0.2rem 0.5rem',

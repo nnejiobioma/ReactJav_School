@@ -166,21 +166,21 @@ export default function HomePage() {
                 fontSize: '0.85rem',
               }}>
                 <div>
-                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Next Intake</span>
+                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Next Intake</span>
                   <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>
                     {siteContent.flagship?.next_intake || flagshipCourse.cohort_date || 'April 2026'}
                   </span>
                 </div>
                 <div style={{ width: '1px', background: 'var(--border-subtle)' }} />
                 <div>
-                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Duration</span>
+                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Duration</span>
                   <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>
                     {siteContent.flagship?.duration || (flagshipCourse.duration_weeks ? `${flagshipCourse.duration_weeks} Weeks` : 'Self-Paced')}
                   </span>
                 </div>
                 <div style={{ width: '1px', background: 'var(--border-subtle)' }} />
                 <div>
-                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Sponsorship</span>
+                  <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Sponsorship</span>
                   <span style={{ color: '#059669', fontWeight: 800 }}>
                     {siteContent.flagship?.sponsorship || flagshipCourse.sponsorship_note || 'Sponsored'}
                   </span>
@@ -252,7 +252,7 @@ export default function HomePage() {
                 <span className="badge badge-emerald">
                   {siteContent.flagship?.partner_badge || 'Industry Partnered'}
                 </span>
-                <span style={{ fontSize: '0.75rem', color: '#ffffff', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.8125rem', color: '#ffffff', fontWeight: 600 }}>
                   {siteContent.flagship?.enrolled_count_text || '8,400+ Enrolled'}
                 </span>
               </div>
@@ -337,7 +337,7 @@ export default function HomePage() {
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                       {siteContent.partition_gateway?.public_title || 'Part 1: The Public Catalog'}
                     </h3>
-                    <span className="badge badge-primary" style={{ fontSize: '0.68rem', marginTop: '0.2rem' }}>
+                    <span className="badge badge-primary" style={{ fontSize: '0.8125rem', marginTop: '0.2rem' }}>
                       {siteContent.partition_gateway?.public_badge || 'Open to All Visitors'}
                     </span>
                   </div>
@@ -407,7 +407,7 @@ export default function HomePage() {
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                       {siteContent.partition_gateway?.intranet_title || 'Part 2: The Campus Intranet'}
                     </h3>
-                    <span className="badge badge-emerald" style={{ fontSize: '0.68rem', marginTop: '0.2rem' }}>
+                    <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', marginTop: '0.2rem' }}>
                       {currentUser?.admin_granted || currentUser?.role !== 'student' 
                         ? 'Access Granted' 
                         : (siteContent.partition_gateway?.intranet_badge || 'Gated: Subscription & Admin Clearance')}
@@ -485,7 +485,7 @@ export default function HomePage() {
         }}>
           <div style={{ maxWidth: '960px', margin: '0 auto' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-              <span className="badge badge-emerald" style={{ fontSize: '0.72rem', padding: '0.25rem 0.65rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.25rem 0.65rem' }}>
                 {siteContent.direct_tutoring?.badge || '1-on-1 Direct Tutoring'}
               </span>
               <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>

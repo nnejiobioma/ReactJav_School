@@ -166,7 +166,7 @@ export default function ThemeSelector() {
             marginBottom: '0.4rem',
           }}>
             <p style={{
-              fontSize: '0.72rem',
+              fontSize: '0.75rem',
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.08em',
@@ -222,7 +222,7 @@ export default function ThemeSelector() {
                         {opt.label}
                       </span>
                       <span style={{
-                        fontSize: '0.7rem',
+                        fontSize: '0.8125rem',
                         color: 'var(--text-muted)',
                         display: 'block',
                       }}>

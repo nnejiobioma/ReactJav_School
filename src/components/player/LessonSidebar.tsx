@@ -63,7 +63,7 @@ export default function LessonSidebar({
           {course.title}
         </h3>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.4rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', marginBottom: '0.4rem' }}>
           <span style={{ color: 'var(--text-secondary)' }}>
             Course Progress ({stats.completedLessons} of {stats.totalLessons})
           </span>
@@ -120,7 +120,7 @@ export default function LessonSidebar({
                     {section.title}
                   </span>
                 </div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                   {completedCount}/{allSecLessons.length}
                 </span>
               </button>
@@ -173,7 +173,7 @@ export default function LessonSidebar({
                                 {lesson.title}
                               </span>
                               <span style={{
-                                fontSize: '0.7rem',
+                                fontSize: '0.8125rem',
                                 color: 'var(--text-muted)',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -265,7 +265,7 @@ export default function LessonSidebar({
                                     {getLessonIcon(subLesson.type, isSubCompleted, isSubActive)}
                                     <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                       <span style={{
-                                        fontSize: '0.785rem',
+                                        fontSize: '0.8125rem',
                                         fontWeight: isSubActive ? 600 : 400,
                                         display: 'block',
                                         overflow: 'hidden',
@@ -276,7 +276,7 @@ export default function LessonSidebar({
                                         {subLesson.title}
                                       </span>
                                       <span style={{
-                                        fontSize: '0.675rem',
+                                        fontSize: '0.8125rem',
                                         color: 'var(--text-muted)',
                                         display: 'flex',
                                         alignItems: 'center',

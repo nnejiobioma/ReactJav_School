@@ -127,10 +127,10 @@ export default function VirtualRoomsHubPage() {
         }}>
           <div style={{ maxWidth: '640px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-              <span className="badge badge-emerald" style={{ fontSize: '0.68rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                 1-on-1 Mentorship Clearance Active
               </span>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                 Track: {currentUser.tutoring_track_name}
               </span>
             </div>
@@ -247,7 +247,7 @@ export default function VirtualRoomsHubPage() {
                 </h3>
 
                 {room.course_title && (
-                  <span style={{ fontSize: '0.75rem', color: 'var(--accent-purple)', fontWeight: 600, display: 'block', marginBottom: '0.75rem' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--accent-purple)', fontWeight: 600, display: 'block', marginBottom: '0.75rem' }}>
                     {room.course_title}
                   </span>
                 )}
@@ -272,7 +272,7 @@ export default function VirtualRoomsHubPage() {
                     style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--primary)' }}
                   />
                   <div>
-                    <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Meeting Host</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>Meeting Host</span>
                     <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)' }}>{room.instructor_name}</span>
                   </div>
                 </div>
@@ -281,7 +281,7 @@ export default function VirtualRoomsHubPage() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.5rem' }}>
                   {room.tags.map((tag, tIdx) => (
                     <span key={tIdx} style={{
-                      fontSize: '0.7rem',
+                      fontSize: '0.8125rem',
                       background: 'var(--bg-surface)',
                       border: '1px solid var(--border-subtle)',
                       padding: '0.2rem 0.5rem',

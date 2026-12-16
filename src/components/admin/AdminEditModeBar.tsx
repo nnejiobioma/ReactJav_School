@@ -102,7 +102,7 @@ export default function AdminEditModeBar() {
               className="btn btn-sm"
               style={{
                 padding: '0.28rem 0.7rem',
-                fontSize: '0.75rem',
+                fontSize: '0.8125rem',
                 fontWeight: 700,
                 borderRadius: '9999px',
                 background: isEditMode ? 'rgba(99, 102, 241, 0.25)' : 'rgba(255, 255, 255, 0.1)',

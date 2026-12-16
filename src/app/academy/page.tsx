@@ -527,7 +527,7 @@ export default function AcademyPage() {
             <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 3.5rem' }}>
               <span
                 className="badge badge-primary"
-                style={{ fontSize: '0.72rem', padding: '0.3rem 0.8rem', marginBottom: '0.75rem' }}
+                style={{ fontSize: '0.8125rem', padding: '0.3rem 0.8rem', marginBottom: '0.75rem' }}
               >
                 {perksData.badge}
               </span>

@@ -246,7 +246,7 @@ export default function AdminCourseOutlineModal({
                 </h3>
                 <span
                   style={{
-                    fontSize: '0.72rem',
+                    fontSize: '0.8125rem',
                     fontWeight: 700,
                     padding: '0.15rem 0.55rem',
                     borderRadius: '9999px',
@@ -379,7 +379,7 @@ export default function AdminCourseOutlineModal({
                     Add sections, edit lesson titles, configure video URLs & lecture markdown, add sub-lessons, and drag to reorder.
                   </span>
                 </div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--accent-emerald)', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--accent-emerald)', fontWeight: 700 }}>
                   ✓ Auto-saved to server disk
                 </span>
               </div>
@@ -411,7 +411,7 @@ export default function AdminCourseOutlineModal({
                     <button
                       type="button"
                       onClick={handleRegenerateSlug}
-                      style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 700 }}
+                      style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontSize: '0.8125rem', fontWeight: 700 }}
                     >
                       Regenerate from title
                     </button>
@@ -425,12 +425,12 @@ export default function AdminCourseOutlineModal({
                     style={slugError ? { borderColor: '#ef4444' } : undefined}
                   />
                   {slugError && (
-                    <span style={{ color: '#ef4444', fontSize: '0.75rem', display: 'block', marginTop: '0.25rem' }}>
+                    <span style={{ color: '#ef4444', fontSize: '0.8125rem', display: 'block', marginTop: '0.25rem' }}>
                       {slugError}
                     </span>
                   )}
                   {!slugError && formData.slug && formData.slug !== course.slug && (
-                    <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', display: 'block', marginTop: '0.25rem' }}>
+                    <span style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', display: 'block', marginTop: '0.25rem' }}>
                       /courses/{formData.slug} — the old link will redirect here.
                     </span>
                   )}

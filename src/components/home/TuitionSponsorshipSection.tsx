@@ -168,7 +168,7 @@ export default function TuitionSponsorshipSection() {
               {/* Badge & Title */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                 <span style={{
-                  fontSize: '0.72rem',
+                  fontSize: '0.75rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',

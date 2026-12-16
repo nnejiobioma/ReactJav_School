@@ -169,7 +169,7 @@ export default function AdminAccessPage() {
             <span style={{
               background: 'rgba(245, 158, 11, 0.2)',
               color: '#fbbf24',
-              fontSize: '0.72rem',
+              fontSize: '0.8125rem',
               padding: '0.15rem 0.5rem',
               borderRadius: '9999px',
               fontWeight: 700,
@@ -272,7 +272,7 @@ export default function AdminAccessPage() {
           <div style={{ fontSize: '2rem', fontWeight: 800, color: '#fbbf24' }}>
             {pendingCount}
           </div>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
             Requires Bursar verification
           </span>
         </div>
@@ -287,7 +287,7 @@ export default function AdminAccessPage() {
           <div style={{ fontSize: '2rem', fontWeight: 800, color: '#34d399' }}>
             {activeCount}
           </div>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
             Granted full campus access
           </span>
         </div>
@@ -302,7 +302,7 @@ export default function AdminAccessPage() {
           <div style={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff' }}>
             ${totalRevenue.toLocaleString()}
           </div>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
             Active & Pending admissions
           </span>
         </div>
@@ -317,7 +317,7 @@ export default function AdminAccessPage() {
           <div style={{ fontSize: '2rem', fontWeight: 800, color: '#a5b4fc' }}>
             {totalRequests}
           </div>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
             All-time enrollment ledger
           </span>
         </div>
@@ -402,7 +402,7 @@ export default function AdminAccessPage() {
                         <span style={{ fontWeight: 700, color: '#ffffff', display: 'block' }}>
                           {req.user_name}
                         </span>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                           {req.user_email}
                         </span>
                       </div>
@@ -412,7 +412,7 @@ export default function AdminAccessPage() {
                   {/* Plan */}
                   <td style={{ padding: '1.25rem' }}>
                     <span style={{ fontWeight: 600, color: '#ffffff' }}>{req.plan_name}</span>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                       ${req.amount_paid} tuition paid
                     </span>
                   </td>
@@ -422,7 +422,7 @@ export default function AdminAccessPage() {
                     <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#a5b4fc', display: 'block' }}>
                       {req.payment_reference}
                     </span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
                       {req.payment_method.replace('_', ' ')}
                     </span>
                   </td>
@@ -430,7 +430,7 @@ export default function AdminAccessPage() {
                   {/* Date */}
                   <td style={{ padding: '1.25rem', color: 'var(--text-secondary)' }}>
                     {new Date(req.payment_date).toLocaleDateString()}
-                    <span style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                    <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                       {new Date(req.payment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </td>
@@ -461,7 +461,7 @@ export default function AdminAccessPage() {
                         <button
                           onClick={() => handleGrant(req.id, req.user_name)}
                           className="btn btn-primary btn-sm"
-                          style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem' }}
+                          style={{ padding: '0.35rem 0.75rem', fontSize: '0.8125rem' }}
                         >
                           <ShieldCheck size={14} />
                           <span>Grant Access</span>
@@ -470,7 +470,7 @@ export default function AdminAccessPage() {
                         <button
                           onClick={() => handleReject(req.id, req.user_name)}
                           className="btn btn-secondary btn-sm"
-                          style={{ padding: '0.35rem 0.6rem', fontSize: '0.78rem', color: 'var(--accent-red)' }}
+                          style={{ padding: '0.35rem 0.6rem', fontSize: '0.8125rem', color: 'var(--accent-red)' }}
                         >
                           <XCircle size={14} />
                           <span>Decline</span>
@@ -482,7 +482,7 @@ export default function AdminAccessPage() {
                       <button
                         onClick={() => handleRevoke(req.user_id, req.user_name)}
                         className="btn btn-secondary btn-sm"
-                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}
+                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                       >
                         <span>Revoke Pass</span>
                       </button>
@@ -492,7 +492,7 @@ export default function AdminAccessPage() {
                       <button
                         onClick={() => handleGrant(req.id, req.user_name)}
                         className="btn btn-secondary btn-sm"
-                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', color: '#a5b4fc' }}
+                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.8125rem', color: '#a5b4fc' }}
                       >
                         <RefreshCw size={12} />
                         <span>Re-evaluate & Grant</span>

@@ -139,7 +139,7 @@ export default function TermsOfServicePage() {
             background: 'rgba(16, 185, 129, 0.12)',
             border: '1px solid rgba(16, 185, 129, 0.3)',
             color: '#34d399',
-            fontSize: '0.75rem',
+            fontSize: '0.8125rem',
             fontWeight: 600,
           }}>
             <CheckCircle2 size={12} />

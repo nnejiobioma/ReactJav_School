@@ -131,7 +131,7 @@ export default function REACTJavLearningModel({
 
                 <span style={{
                   display: 'block',
-                  fontSize: '0.72rem',
+                  fontSize: '0.75rem',
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.08em',

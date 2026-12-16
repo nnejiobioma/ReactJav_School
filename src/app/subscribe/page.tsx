@@ -437,7 +437,7 @@ function SubscribeContent() {
                     </div>
                   )}
                   {tutoringDetails.parentConsent && tutoringDetails.parentName && (
-                    <div style={{ fontSize: '0.78rem', color: 'var(--accent-emerald)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: '0.8125rem', color: 'var(--accent-emerald)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.2rem' }}>
                       <ShieldCheck size={14} />
                       <span>Parental Consent Approved & On File: {tutoringDetails.parentName}</span>
                     </div>
@@ -451,7 +451,7 @@ function SubscribeContent() {
               <span style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--accent-emerald)' }}>
                 {formatCurrency(payableAmount)}
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>Monthly / Term Fellowship</span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>Monthly / Term Fellowship</span>
             </div>
           </div>
 
@@ -481,7 +481,7 @@ function SubscribeContent() {
           <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '0.25rem' }}>
             <Link
               href="/tutoring"
-              style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textDecoration: 'underline' }}
+              style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', textDecoration: 'underline' }}
             >
               Change tutoring track
             </Link>
@@ -575,7 +575,7 @@ function SubscribeContent() {
 
             <Link
               href="/courses"
-              style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textDecoration: 'underline' }}
+              style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', textDecoration: 'underline' }}
             >
               Browse all programmes
             </Link>
@@ -630,10 +630,10 @@ function SubscribeContent() {
             </div>
 
             <div style={{ textAlign: 'left' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--accent-emerald)', fontWeight: 600, display: 'block' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--accent-emerald)', fontWeight: 600, display: 'block' }}>
                 256-Bit SSL Encrypted
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 Instant Access Activation
               </span>
             </div>
@@ -791,7 +791,7 @@ function SubscribeContent() {
                   Account: <strong>94820199201 (ReactJav LMS Campus)</strong><br />
                   Memo: <strong>{currentUser?.email || 'student-tuition'}</strong>
                 </p>
-                <p style={{ color: 'var(--accent-amber)', fontSize: '0.78rem', marginTop: '0.5rem' }}>
+                <p style={{ color: 'var(--accent-amber)', fontSize: '0.8125rem', marginTop: '0.5rem' }}>
                   * Wire transfers generate a verification reference and are confirmed by Bursar during admin clearance.
                 </p>
               </div>
@@ -811,7 +811,7 @@ function SubscribeContent() {
                   className="form-input"
                   style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}
                 />
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
+                <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
                   Enter scholarship code issued by faculty dean or sponsor.
                 </p>
               </div>
@@ -843,7 +843,7 @@ function SubscribeContent() {
             </div>
 
             <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 Security Guarantee: 256-bit encrypted checkout. Instant activation of curriculum materials and campus tools.
               </span>
             </div>

@@ -136,10 +136,10 @@ export default function ProgrammeCheckoutModal({
           <div style={{ padding: '2rem' }}>
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-              <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>
+              <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                 {course.track || 'Engineering Track'}
               </span>
-              <span className="badge badge-emerald" style={{ fontSize: '0.7rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                 Cohort Enrollment Open
               </span>
             </div>
@@ -171,7 +171,7 @@ export default function ProgrammeCheckoutModal({
                 <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#ffffff', marginTop: '0.2rem' }}>
                   {formattedPrice}
                 </div>
-                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                   One-time cohort tuition fee (Includes Intranet & Certification)
                 </span>
               </div>
@@ -181,7 +181,7 @@ export default function ProgrammeCheckoutModal({
                   <Clock size={14} color="var(--primary)" />
                   <span>{course.duration_weeks || 12} Weeks Intensive</span>
                 </div>
-                <div style={{ display: 'block', fontSize: '0.75rem', color: '#34d399', marginTop: '0.25rem' }}>
+                <div style={{ display: 'block', fontSize: '0.8125rem', color: '#34d399', marginTop: '0.25rem' }}>
                   Reference: <code>{paymentRef}</code>
                 </div>
               </div>
@@ -305,7 +305,7 @@ export default function ProgrammeCheckoutModal({
                 gap: '0.75rem',
               }}>
                 <div>
-                  <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
                     Card Number
                   </label>
                   <input
@@ -318,7 +318,7 @@ export default function ProgrammeCheckoutModal({
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
-                    <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
+                    <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
                       Expiry Date
                     </label>
                     <input
@@ -330,7 +330,7 @@ export default function ProgrammeCheckoutModal({
                     />
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
+                    <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
                       CVV / CVC
                     </label>
                     <input
@@ -353,7 +353,7 @@ export default function ProgrammeCheckoutModal({
                 padding: '1.25rem',
                 marginBottom: '1.5rem',
               }}>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.5rem' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.5rem' }}>
                   Bursar Bank Account Details:
                 </span>
                 <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '0.75rem' }}>
@@ -364,7 +364,7 @@ export default function ProgrammeCheckoutModal({
                     Account: 1029384756
                   </p>
                 </div>
-                <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
+                <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
                   Enter Bank Transaction Reference
                 </label>
                 <input
@@ -448,7 +448,7 @@ export default function ProgrammeCheckoutModal({
               <CheckCircle2 size={40} color="#10b981" />
             </div>
 
-            <span className="badge badge-emerald" style={{ fontSize: '0.75rem', marginBottom: '0.75rem' }}>
+            <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', marginBottom: '0.75rem' }}>
               Payment Confirmed & Clearance Granted
             </span>
 

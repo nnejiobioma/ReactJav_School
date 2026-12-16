@@ -177,7 +177,7 @@ export default function CampusIDEPage() {
               className="btn btn-secondary btn-sm"
               style={{
                 padding: '0.35rem 0.65rem',
-                fontSize: '0.78rem',
+                fontSize: '0.8125rem',
                 gap: '0.4rem',
                 borderRadius: '0.5rem',
               }}
@@ -203,7 +203,7 @@ export default function CampusIDEPage() {
               <h1 style={{ fontSize: '1rem', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
                 Campus Engineering IDE & Sandbox
               </h1>
-              <span className="badge badge-emerald" style={{ fontSize: '0.65rem', padding: '0.1rem 0.4rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.1rem 0.4rem' }}>
                 Secure Intranet Workstation
               </span>
             </div>
@@ -215,7 +215,7 @@ export default function CampusIDEPage() {
               onClick={() => setShowInstructions(!showInstructions)}
               className="btn btn-secondary btn-sm"
               style={{
-                fontSize: '0.75rem',
+                fontSize: '0.8125rem',
                 padding: '0.3rem 0.65rem',
                 gap: '0.35rem',
                 color: showInstructions ? 'var(--primary)' : 'var(--text-secondary)',
@@ -229,7 +229,7 @@ export default function CampusIDEPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              fontSize: '0.72rem',
+              fontSize: '0.8125rem',
               color: 'var(--text-muted)',
               background: 'var(--bg-surface-elevated)',
               padding: '0.3rem 0.65rem',
@@ -282,13 +282,13 @@ export default function CampusIDEPage() {
             }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                  <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--primary)', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--primary)', fontWeight: 700 }}>
                     {currentTemplate.category}
                   </span>
                   <span className={`badge ${
                     currentTemplate.difficulty === 'Beginner' ? 'badge-emerald' :
                     currentTemplate.difficulty === 'Intermediate' ? 'badge-primary' : 'badge-amber'
-                  }`} style={{ fontSize: '0.625rem' }}>
+                  }`} style={{ fontSize: '0.8125rem' }}>
                     {currentTemplate.difficulty}
                   </span>
                 </div>
@@ -336,7 +336,7 @@ export default function CampusIDEPage() {
                 marginTop: 'auto',
                 paddingTop: '1rem',
                 borderTop: '1px solid var(--border-subtle)',
-                fontSize: '0.72rem',
+                fontSize: '0.8125rem',
                 color: 'var(--text-muted)',
               }}>
                 <div style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Pro Shortcuts:</div>

@@ -138,7 +138,7 @@ export default function AdminTrackEditorModal({
               <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                 Edit Academy Track: {track.name}
               </h3>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 Direct 1-on-1 Tutoring Syllabus & Meta Editor (Admin)
               </span>
             </div>

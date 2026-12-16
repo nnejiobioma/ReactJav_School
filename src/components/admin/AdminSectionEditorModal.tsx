@@ -141,7 +141,7 @@ export default function AdminSectionEditorModal({
               <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                 Edit Section: {sectionTitle}
               </h3>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 Administrator Content Management System (Live In-Place Editor)
               </span>
             </div>

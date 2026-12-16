@@ -187,7 +187,7 @@ export default function StudentDashboardPage() {
             <Flame size={22} color="var(--accent-amber)" />
             <div>
               <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>5 Days</span>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Learning Streak</span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Learning Streak</span>
             </div>
           </div>
 
@@ -205,7 +205,7 @@ export default function StudentDashboardPage() {
               <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                 {totalCompletedLessons}
               </span>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Lessons Mastered</span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Lessons Mastered</span>
             </div>
           </div>
 
@@ -223,7 +223,7 @@ export default function StudentDashboardPage() {
               <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                 {totalCertificates}
               </span>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Certificates</span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Certificates</span>
             </div>
           </div>
         </div>
@@ -261,10 +261,10 @@ export default function StudentDashboardPage() {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem', flexWrap: 'wrap' }}>
-                <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>
+                <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                   Pick Up Where You Left Off
                 </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                   {lastCheckpoint.course_title}
                 </span>
               </div>
@@ -323,10 +323,10 @@ export default function StudentDashboardPage() {
             }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-                  <span className="badge badge-emerald" style={{ fontSize: '0.72rem', padding: '0.2rem 0.6rem' }}>
+                  <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.2rem 0.6rem' }}>
                     1-on-1 Direct Tutoring Fellow
                   </span>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                     Cadence: {currentUser.tutoring_frequency || '2x per week'}
                   </span>
                   <span style={{ color: 'var(--border-subtle)' }}>•</span>
@@ -335,7 +335,7 @@ export default function StudentDashboardPage() {
                     alignItems: 'center',
                     gap: '0.3rem',
                     color: '#34d399',
-                    fontSize: '0.75rem',
+                    fontSize: '0.8125rem',
                     fontWeight: 700,
                   }}>
                     <ShieldCheck size={14} />
@@ -439,11 +439,11 @@ export default function StudentDashboardPage() {
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
                       Campus Intranet Hub
                     </h4>
-                    <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                       Private bulletins, internal academic records, and university announcements.
                     </p>
                   </div>
-                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--primary)', fontSize: '0.78rem', fontWeight: 600 }}>
+                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--primary)', fontSize: '0.8125rem', fontWeight: 600 }}>
                     <span>Enter Intranet Hub</span>
                     <ArrowRight size={13} />
                   </div>
@@ -479,11 +479,11 @@ export default function StudentDashboardPage() {
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
                       1-on-1 Live Mentoring
                     </h4>
-                    <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                       Hardware 1080p screen share, shared code whiteboard, and direct faculty pairing.
                     </p>
                   </div>
-                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-pink)', fontSize: '0.78rem', fontWeight: 600 }}>
+                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-pink)', fontSize: '0.8125rem', fontWeight: 600 }}>
                     <span>Open Live Room</span>
                     <ArrowRight size={13} />
                   </div>
@@ -519,11 +519,11 @@ export default function StudentDashboardPage() {
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
                       CBT Examination Center
                     </h4>
-                    <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                       Timed standardized assessments, objective evaluations, and digital test slips.
                     </p>
                   </div>
-                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-amber)', fontSize: '0.78rem', fontWeight: 600 }}>
+                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-amber)', fontSize: '0.8125rem', fontWeight: 600 }}>
                     <span>Take CBT Assessment</span>
                     <ArrowRight size={13} />
                   </div>
@@ -559,11 +559,11 @@ export default function StudentDashboardPage() {
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
                       Engineering IDE Sandbox
                     </h4>
-                    <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                       Multi-file compiler, real-time preview, and playground for coursework code.
                     </p>
                   </div>
-                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-emerald)', fontSize: '0.78rem', fontWeight: 600 }}>
+                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-emerald)', fontSize: '0.8125rem', fontWeight: 600 }}>
                     <span>Open Code Sandbox</span>
                     <ArrowRight size={13} />
                   </div>
@@ -582,7 +582,7 @@ export default function StudentDashboardPage() {
                 <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                   Curriculum Modules & Study Milestones for {tutoringTrack.name}
                 </h4>
-                <span className="badge badge-emerald" style={{ fontSize: '0.72rem' }}>
+                <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                   Award: {tutoringTrack.certification}
                 </span>
               </div>
@@ -688,7 +688,7 @@ export default function StudentDashboardPage() {
                     <div>
                       {/* Progress Bar */}
                       <div style={{ marginBottom: '1rem' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
                           <span style={{ color: 'var(--text-secondary)' }}>
                             {stats.completedLessons} of {stats.totalLessons} lessons
                           </span>
@@ -841,7 +841,7 @@ export default function StudentDashboardPage() {
               <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--primary)' }}>
                 3.92 GPA
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--accent-emerald)', display: 'block', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--accent-emerald)', display: 'block', fontWeight: 600 }}>
                 First Class Honours
               </span>
             </div>
@@ -853,7 +853,7 @@ export default function StudentDashboardPage() {
               <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 {totalCompletedLessons} Lessons
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                 Across {enrolledCourses.length} Curricula
               </span>
             </div>
@@ -865,7 +865,7 @@ export default function StudentDashboardPage() {
               <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--accent-emerald)' }}>
                 3 Passed (90% Avg)
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                 Proctor Verified
               </span>
             </div>
@@ -877,7 +877,7 @@ export default function StudentDashboardPage() {
               <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--accent-amber)' }}>
                 48 Labs Logged
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                 Python & WebAssembly Active
               </span>
             </div>

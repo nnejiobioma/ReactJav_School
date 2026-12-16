@@ -373,7 +373,7 @@ What surprised me most during the hallucination stress-test was how confidently 
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.85rem' }}>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     System Name (e.g., Maps, Spam Filter, Voice Assistant)
                   </label>
                   <input
@@ -388,7 +388,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     What It Does (Input &rarr; Output)
                   </label>
                   <input
@@ -403,7 +403,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     What Data It Uses
                   </label>
                   <input
@@ -418,7 +418,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     How It Likely Learned
                   </label>
                   <input
@@ -433,7 +433,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     One Concrete Benefit
                   </label>
                   <input
@@ -448,7 +448,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     One Specific Risk
                   </label>
                   <input
@@ -500,7 +500,7 @@ What surprised me most during the hallucination stress-test was how confidently 
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.85rem' }}>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     Prompt / Question Asked
                   </label>
                   <input
@@ -515,7 +515,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     Screenshot Filename / Evidence Link
                   </label>
                   <input
@@ -530,7 +530,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     Chatbot Response Summary
                   </label>
                   <input
@@ -545,7 +545,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     How You Verified the Output (4-Step Verification Habit)
                   </label>
                   <input
@@ -560,7 +560,7 @@ What surprised me most during the hallucination stress-test was how confidently 
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+                  <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
                     What You Found (Verified Fact vs. Hallucination)
                   </label>
                   <input
@@ -612,7 +612,7 @@ What surprised me most during the hallucination stress-test was how confidently 
 
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
           <div style={{ flex: 1, minWidth: '220px' }}>
-            <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+            <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
               Submission Format (Written Formats Only — No Video Required)
             </label>
             <select
@@ -625,7 +625,7 @@ What surprised me most during the hallucination stress-test was how confidently 
             </select>
           </div>
           <div style={{ flex: 2, minWidth: '260px' }}>
-            <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+            <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
               {explainerFormat === 'written'
                 ? 'One-Page Written Document Link / Reference (Optional)'
                 : 'One-Page Infographic Link / Image Reference (Optional)'}
@@ -640,7 +640,7 @@ What surprised me most during the hallucination stress-test was how confidently 
         </div>
 
         <div style={{ marginBottom: '0.85rem' }}>
-          <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.35rem' }}>
+          <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.35rem' }}>
             {explainerMode === 'standard'
               ? 'One-Page Plain-Language Explainer Text (Include the 10 core glossary terms naturally):'
               : 'One-Page Critique of a Published AI Model Card (Analyze Training Data, Limits & Intended Use):'}
@@ -654,7 +654,7 @@ What surprised me most during the hallucination stress-test was how confidently 
           />
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.78rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.8125rem' }}>
           <span style={{ fontWeight: 700, color: 'var(--text-secondary)' }}>
             Automated 10-Term Glossary Check ({matchedGlossaryTerms.length}/{REQUIRED_GLOSSARY_TERMS.length}):
           </span>
@@ -664,7 +664,7 @@ What surprised me most during the hallucination stress-test was how confidently 
               <span
                 key={term}
                 className={`badge ${present ? 'badge-emerald' : 'badge-amber'}`}
-                style={{ fontSize: '0.7rem' }}
+                style={{ fontSize: '0.8125rem' }}
               >
                 {present ? '✓' : '○'} {term}
               </span>
@@ -717,7 +717,7 @@ What surprised me most during the hallucination stress-test was how confidently 
             </span>
           </label>
           <div style={{ marginTop: '0.75rem' }}>
-            <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
+            <label style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>
               Short Course Feedback Survey (Optional): What part of the 7-hour course helped you most?
             </label>
             <input
@@ -767,21 +767,21 @@ What surprised me most during the hallucination stress-test was how confidently 
 
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               <div style={{ padding: '0.85rem 1.25rem', borderRadius: '0.75rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>AUTOMATED CHECKS (50% WT)</div>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', fontWeight: 700 }}>AUTOMATED CHECKS (50% WT)</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 900, color: automatedCompositePercent >= 70 ? '#10b981' : '#f59e0b' }}>
                   {automatedCompositePercent}%
                 </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
                   Module Quizzes (25%): {moduleQuizzesPercent}% | Validator (25%): {submissionValidationPercent}%
                 </div>
               </div>
 
               <div style={{ padding: '0.85rem 1.25rem', borderRadius: '0.75rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>4-LEVEL RUBRIC (50% WT)</div>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', fontWeight: 700 }}>4-LEVEL RUBRIC (50% WT)</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 900, color: rubricCompositePercent >= 70 ? '#10b981' : '#f59e0b' }}>
                   {rubricCompositePercent}%
                 </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
                   Level: {getRubricLevelLabel(rubricCompositePercent)}
                 </div>
               </div>
@@ -791,33 +791,33 @@ What surprised me most during the hallucination stress-test was how confidently 
           {/* 4-Level Rubric Breakdown Table */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem', marginBottom: '1.75rem' }}>
             <div style={{ padding: '1rem', borderRadius: '0.65rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--primary)' }}>1. Accuracy of AI Concepts</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--primary)' }}>1. Accuracy of AI Concepts</div>
               <div style={{ fontSize: '1.1rem', fontWeight: 900, margin: '0.25rem 0' }}>{getRubricLevelLabel(rubricAccuracy)}</div>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: 0 }}>
+              <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
                 Definitions and explanations are correct, with AI/ML/GenAI distinctions clear.
               </p>
             </div>
 
             <div style={{ padding: '1rem', borderRadius: '0.65rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--primary)' }}>2. Clarity for the Audience</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--primary)' }}>2. Clarity for the Audience</div>
               <div style={{ fontSize: '1.1rem', fontWeight: 900, margin: '0.25rem 0' }}>{getRubricLevelLabel(rubricClarity)}</div>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: 0 }}>
+              <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
                 A non-technical reader ({audiencePerson.split('—')[0].trim()}) can understand the explainer without extra help.
               </p>
             </div>
 
             <div style={{ padding: '1rem', borderRadius: '0.65rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--primary)' }}>3. Critical Thinking About Risks</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--primary)' }}>3. Critical Thinking About Risks</div>
               <div style={{ fontSize: '1.1rem', fontWeight: 900, margin: '0.25rem 0' }}>{getRubricLevelLabel(rubricCriticalThinking)}</div>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: 0 }}>
+              <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
                 Risks are specific to each system, not generic, and chatbot verification is credible.
               </p>
             </div>
 
             <div style={{ padding: '1rem', borderRadius: '0.65rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--primary)' }}>4. Reflection</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--primary)' }}>4. Reflection</div>
               <div style={{ fontSize: '1.1rem', fontWeight: 900, margin: '0.25rem 0' }}>{getRubricLevelLabel(rubricReflection)}</div>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: 0 }}>
+              <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
                 Connects learning to personal decisions about future responsible AI use.
               </p>
             </div>

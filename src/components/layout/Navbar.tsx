@@ -204,7 +204,7 @@ export default function Navbar() {
             >
               <GraduationCap size={15} color="var(--accent-emerald)" />
               <span>Direct Tutoring</span>
-              <span className="badge badge-emerald" style={{ fontSize: '0.6rem', padding: '0.08rem 0.35rem', flexShrink: 0 }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.08rem 0.35rem', flexShrink: 0 }}>
                 1-on-1
               </span>
             </Link>
@@ -333,10 +333,10 @@ export default function Navbar() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                 }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Campus Intranet Portal
                   </span>
-                  <span className={currentUser?.admin_granted || currentUser?.tutoring_enrolled || currentUser?.role !== 'student' ? 'badge badge-emerald' : 'badge badge-amber'} style={{ fontSize: '0.62rem', padding: '0.08rem 0.35rem' }}>
+                  <span className={currentUser?.admin_granted || currentUser?.tutoring_enrolled || currentUser?.role !== 'student' ? 'badge badge-emerald' : 'badge badge-amber'} style={{ fontSize: '0.8125rem', padding: '0.08rem 0.35rem' }}>
                     {currentUser?.admin_granted || currentUser?.tutoring_enrolled || currentUser?.role !== 'student' ? 'Clearance Active' : 'Restricted'}
                   </span>
                 </div>
@@ -360,7 +360,7 @@ export default function Navbar() {
                   <ShieldCheck size={18} color="var(--primary)" />
                   <div>
                     <span style={{ display: 'block', fontWeight: 700 }}>Intranet Home</span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Official campus news, bulletins & clearance</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Official campus news, bulletins & clearance</span>
                   </div>
                 </Link>
 
@@ -383,7 +383,7 @@ export default function Navbar() {
                   <LayoutDashboard size={18} color="var(--primary)" />
                   <div>
                     <span style={{ display: 'block', fontWeight: 700 }}>Student Dashboard</span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Enrolled courses, stats & study records</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Enrolled courses, stats & study records</span>
                   </div>
                 </Link>
 
@@ -406,7 +406,7 @@ export default function Navbar() {
                   <Terminal size={18} color="var(--accent-emerald)" />
                   <div>
                     <span style={{ display: 'block', fontWeight: 700 }}>IDE Sandbox</span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Browser code execution & engineering pods</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Browser code execution & engineering pods</span>
                   </div>
                 </Link>
 
@@ -429,7 +429,7 @@ export default function Navbar() {
                   <Timer size={18} color="var(--accent-amber)" />
                   <div>
                     <span style={{ display: 'block', fontWeight: 700 }}>CBT Examination Hub</span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Timed proctored tests & certifications</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Timed proctored tests & certifications</span>
                   </div>
                 </Link>
 
@@ -452,7 +452,7 @@ export default function Navbar() {
                   <Video size={18} color="var(--accent-pink)" />
                   <div>
                     <span style={{ display: 'block', fontWeight: 700 }}>Live Audio/Video Studio</span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Real-time voice & screen share rooms</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Real-time voice & screen share rooms</span>
                   </div>
                 </Link>
 
@@ -475,7 +475,7 @@ export default function Navbar() {
                   <CalendarCheck size={18} color="var(--accent-emerald)" />
                   <div>
                     <span style={{ display: 'block', fontWeight: 700 }}>Tutoring Attendance Tracker</span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Dual-signoff monthly audit ledger</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Dual-signoff monthly audit ledger</span>
                   </div>
                 </Link>
 
@@ -502,9 +502,9 @@ export default function Navbar() {
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <span style={{ fontWeight: 700 }}>Instructor Studio</span>
-                        <span className="badge badge-emerald" style={{ fontSize: '0.62rem', padding: '0.08rem 0.35rem' }}>Faculty</span>
+                        <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.08rem 0.35rem' }}>Faculty</span>
                       </div>
-                      <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Curricula builder, course management & attendance</span>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Curricula builder, course management & attendance</span>
                     </div>
                   </Link>
                 )}
@@ -531,7 +531,7 @@ export default function Navbar() {
                     <UserCheck size={18} color="var(--accent-amber)" />
                     <div>
                       <span style={{ display: 'block', fontWeight: 700 }}>Registrar Clearance Desk</span>
-                      <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Tuition verification & admissions</span>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Tuition verification & admissions</span>
                     </div>
                   </Link>
                 )}
@@ -600,7 +600,7 @@ export default function Navbar() {
                   <span className="header-persona-name" style={{ fontSize: '0.82rem', fontWeight: 700, display: 'block', color: 'var(--text-primary)' }}>
                     {currentUser?.full_name?.split(' ')[0] || 'Demo User'}
                   </span>
-                  <span className={`badge ${roleBadgeStyle} header-persona-badge`} style={{ fontSize: '0.6rem', padding: '0.08rem 0.35rem' }}>
+                  <span className={`badge ${roleBadgeStyle} header-persona-badge`} style={{ fontSize: '0.8125rem', padding: '0.08rem 0.35rem' }}>
                     {currentUser?.role || 'student'}
                   </span>
                 </div>
@@ -631,13 +631,13 @@ export default function Navbar() {
                   borderBottom: '1px solid var(--border-subtle)',
                   marginBottom: '0.4rem',
                 }}>
-                  <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>
                     Active Persona Session
                   </p>
                   <p style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem', marginBottom: '0.35rem' }}>
                     {currentUser?.full_name}
                   </p>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: 0 }}>
+                  <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
                     {currentUser?.email}
                   </p>
 
@@ -654,7 +654,7 @@ export default function Navbar() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    fontSize: '0.7rem',
+                    fontSize: '0.8125rem',
                   }}>
                     <span style={{ color: 'var(--text-muted)' }}>Intranet:</span>
                     <span style={{
@@ -923,12 +923,12 @@ export default function Navbar() {
                       <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)', display: 'block', lineHeight: 1.2 }}>
                         {currentUser?.full_name || 'User'}
                       </span>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                         {currentUser?.email}
                       </span>
                     </div>
                   </div>
-                  <span className={`badge ${roleBadgeStyle}`} style={{ fontSize: '0.65rem', padding: '0.15rem 0.45rem' }}>
+                  <span className={`badge ${roleBadgeStyle}`} style={{ fontSize: '0.8125rem', padding: '0.15rem 0.45rem' }}>
                     {currentUser?.role || 'student'}
                   </span>
                 </div>
@@ -977,7 +977,7 @@ export default function Navbar() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Academic Offerings
             </span>
             <Link href="/courses" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
@@ -999,7 +999,7 @@ export default function Navbar() {
 
           {hasIntranetAccess && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Campus Intranet & Tools
               </span>
               <Link href="/intranet" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
@@ -1025,7 +1025,7 @@ export default function Navbar() {
 
           {(currentUser?.role === 'super_admin' || currentUser?.role === 'admin' || currentUser?.role === 'instructor') && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Faculty & Administration
               </span>
               {(currentUser?.role === 'instructor' || currentUser?.role === 'admin' || currentUser?.role === 'super_admin') && (

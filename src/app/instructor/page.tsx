@@ -318,7 +318,7 @@ export default function InstructorDashboardPage() {
           >
             <Calendar size={16} />
             <span>1-on-1 Tutoring Attendance Desk</span>
-            <span className="badge badge-emerald" style={{ fontSize: '0.62rem', padding: '0.1rem 0.4rem' }}>
+            <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.1rem 0.4rem' }}>
               Dual Sign-off
             </span>
           </button>
@@ -343,7 +343,7 @@ export default function InstructorDashboardPage() {
           >
             <Users size={16} />
             <span>Student Roster ({students.length})</span>
-            <span className="badge badge-amber" style={{ fontSize: '0.62rem', padding: '0.1rem 0.4rem' }}>
+            <span className="badge badge-amber" style={{ fontSize: '0.8125rem', padding: '0.1rem 0.4rem' }}>
               Read-Only
             </span>
           </button>
@@ -605,7 +605,7 @@ export default function InstructorDashboardPage() {
                       display: 'flex',
                       flexWrap: 'wrap',
                       gap: '0.75rem',
-                      fontSize: '0.78rem',
+                      fontSize: '0.8125rem',
                       color: 'var(--text-muted)',
                       padding: '0.65rem 0.85rem',
                       background: 'var(--bg-surface-elevated)',
@@ -636,7 +636,7 @@ export default function InstructorDashboardPage() {
                           </div>
                         ))}
                         {(track.syllabus?.length || 0) > 3 && (
-                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', paddingLeft: '1.15rem' }}>
+                          <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', paddingLeft: '1.15rem' }}>
                             +{(track.syllabus?.length || 0) - 3} additional modules
                           </span>
                         )}
@@ -712,7 +712,7 @@ export default function InstructorDashboardPage() {
                     <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
                       Faculty Student Roster
                     </h3>
-                    <span className="badge badge-amber" style={{ fontSize: '0.65rem' }}>
+                    <span className="badge badge-amber" style={{ fontSize: '0.8125rem' }}>
                       Read-Only Clearance
                     </span>
                   </div>
@@ -725,11 +725,11 @@ export default function InstructorDashboardPage() {
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <div style={{ padding: '0.4rem 0.8rem', background: 'var(--bg-surface)', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
                   <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>{students.length}</span>
-                  <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Scholars</span>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Scholars</span>
                 </div>
                 <div style={{ padding: '0.4rem 0.8rem', background: 'var(--bg-surface)', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
                   <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#34d399', display: 'block' }}>{tutoringFellowsCount}</span>
-                  <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>1-on-1 Fellows</span>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>1-on-1 Fellows</span>
                 </div>
               </div>
             </div>
@@ -853,7 +853,7 @@ export default function InstructorDashboardPage() {
                                 <span style={{ fontWeight: 700, color: 'var(--text-primary)', display: 'block' }}>
                                   {st.full_name || 'Anonymous Scholar'}
                                 </span>
-                                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                                   ID: {st.id.slice(0, 8)}...
                                 </span>
                               </div>
@@ -870,19 +870,19 @@ export default function InstructorDashboardPage() {
                           <td style={{ padding: '0.85rem 1rem' }}>
                             {st.tutoring_enrolled || st.tutoring_track_id ? (
                               <div>
-                                <span className="badge badge-emerald" style={{ fontSize: '0.7rem', padding: '0.12rem 0.45rem', marginBottom: '0.2rem' }}>
+                                <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.12rem 0.45rem', marginBottom: '0.2rem' }}>
                                   1-on-1 Direct Tutoring
                                 </span>
-                                <span style={{ fontSize: '0.75rem', color: 'var(--text-primary)', display: 'block', fontWeight: 600 }}>
+                                <span style={{ fontSize: '0.8125rem', color: 'var(--text-primary)', display: 'block', fontWeight: 600 }}>
                                   {st.tutoring_track_name || 'Junior Dev Track'}
                                 </span>
                               </div>
                             ) : (
                               <div>
-                                <span className="badge badge-primary" style={{ fontSize: '0.7rem', padding: '0.12rem 0.45rem', marginBottom: '0.2rem' }}>
+                                <span className="badge badge-primary" style={{ fontSize: '0.8125rem', padding: '0.12rem 0.45rem', marginBottom: '0.2rem' }}>
                                   Standard Catalog
                                 </span>
-                                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>
+                                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                                   Self-paced Curriculum
                                 </span>
                               </div>
@@ -890,19 +890,19 @@ export default function InstructorDashboardPage() {
                           </td>
 
                           <td style={{ padding: '0.85rem 1rem' }}>
-                            <span className={st.admin_granted || st.tutoring_enrolled || st.subscription_status === 'active' ? 'badge badge-emerald' : st.subscription_status === 'pending_approval' ? 'badge badge-amber' : 'badge'} style={{ fontSize: '0.7rem' }}>
+                            <span className={st.admin_granted || st.tutoring_enrolled || st.subscription_status === 'active' ? 'badge badge-emerald' : st.subscription_status === 'pending_approval' ? 'badge badge-amber' : 'badge'} style={{ fontSize: '0.8125rem' }}>
                               {st.admin_granted || st.tutoring_enrolled || st.subscription_status === 'active' ? 'Clearance Active' : st.subscription_status === 'pending_approval' ? 'Awaiting Clearance' : 'Standard'}
                             </span>
                           </td>
 
                           <td style={{ padding: '0.85rem 1rem' }}>
-                            <span style={{ fontSize: '0.78rem', color: st.registration_completed ? '#34d399' : 'var(--text-muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                            <span style={{ fontSize: '0.8125rem', color: st.registration_completed ? '#34d399' : 'var(--text-muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                               {st.registration_completed ? <Check size={13} /> : null}
                               {st.registration_completed ? 'Completed' : 'Pending'}
                             </span>
                           </td>
 
-                          <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)', fontSize: '0.78rem' }}>
+                          <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)', fontSize: '0.8125rem' }}>
                             {st.created_at ? new Date(st.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent'}
                           </td>
                         </tr>

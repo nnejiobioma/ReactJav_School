@@ -56,7 +56,7 @@ export default function TrackCard({
             gap: '0.35rem',
             padding: '0.3rem 0.65rem',
             borderRadius: '9999px',
-            fontSize: '0.72rem',
+            fontSize: '0.8125rem',
             fontWeight: 800,
             background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
             color: '#ffffff',
@@ -95,7 +95,7 @@ export default function TrackCard({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
             <span
               style={{
-                fontSize: '0.65rem',
+                fontSize: '0.75rem',
                 fontWeight: 800,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
@@ -109,7 +109,7 @@ export default function TrackCard({
             </span>
             <span
               style={{
-                fontSize: '0.72rem',
+                fontSize: '0.8125rem',
                 fontWeight: 600,
                 color: 'var(--text-muted)',
               }}
@@ -168,7 +168,7 @@ export default function TrackCard({
           <span
             key={tag}
             style={{
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               fontWeight: 600,
               color: 'var(--text-primary)',
               background: 'var(--bg-surface-elevated)',
@@ -243,7 +243,7 @@ export default function TrackCard({
             alignItems: 'center',
             justifyContent: 'center',
             gap: '0.35rem',
-            fontSize: '0.68rem',
+            fontSize: '0.75rem',
             fontWeight: 700,
             letterSpacing: '0.08em',
             textTransform: 'uppercase',

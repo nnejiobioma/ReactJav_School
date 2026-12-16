@@ -184,7 +184,7 @@ export default function CourseDetailPage() {
                   style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover' }}
                 />
                 <div>
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', display: 'block' }}>Instructor</span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', display: 'block' }}>Instructor</span>
                   <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{course.instructor?.full_name}</span>
                 </div>
               </div>
@@ -406,7 +406,7 @@ export default function CourseDetailPage() {
                           borderRadius: '0.35rem',
                           color: 'var(--primary)',
                           padding: '0.15rem 0.45rem',
-                          fontSize: '0.72rem',
+                          fontSize: '0.8125rem',
                           fontWeight: 600,
                           cursor: 'pointer',
                           display: 'inline-flex',
@@ -449,7 +449,7 @@ export default function CourseDetailPage() {
                               {lesson.title}
                             </span>
                             {lesson.sub_lessons && lesson.sub_lessons.length > 0 && (
-                              <span style={{ fontSize: '0.7rem', color: 'var(--primary)' }}>
+                              <span style={{ fontSize: '0.8125rem', color: 'var(--primary)' }}>
                                 {lesson.sub_lessons.length} sub-lessons
                               </span>
                             )}
@@ -457,7 +457,7 @@ export default function CourseDetailPage() {
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                          <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                             {formatDuration(lesson.duration_seconds)}
                           </span>
 
@@ -465,7 +465,7 @@ export default function CourseDetailPage() {
                             <Link
                               href={`/learn/${course.id}/${lesson.id}`}
                               className="btn btn-outline btn-sm"
-                              style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem', borderColor: 'var(--accent-cyan)', color: 'var(--accent-cyan)' }}
+                              style={{ padding: '0.2rem 0.5rem', fontSize: '0.8125rem', borderColor: 'var(--accent-cyan)', color: 'var(--accent-cyan)' }}
                             >
                               Preview
                             </Link>
@@ -475,7 +475,7 @@ export default function CourseDetailPage() {
                             <Link
                               href={`/learn/${course.id}/${lesson.id}`}
                               className="btn btn-secondary btn-sm"
-                              style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem' }}
+                              style={{ padding: '0.2rem 0.5rem', fontSize: '0.8125rem' }}
                             >
                               Play
                             </Link>
@@ -518,7 +518,7 @@ export default function CourseDetailPage() {
                               </div>
 
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                                   {formatDuration(subLesson.duration_seconds)}
                                 </span>
 
@@ -526,7 +526,7 @@ export default function CourseDetailPage() {
                                   <Link
                                     href={`/learn/${course.id}/${subLesson.id}`}
                                     className="btn btn-outline btn-sm"
-                                    style={{ padding: '0.15rem 0.45rem', fontSize: '0.7rem', borderColor: 'var(--accent-cyan)', color: 'var(--accent-cyan)' }}
+                                    style={{ padding: '0.15rem 0.45rem', fontSize: '0.8125rem', borderColor: 'var(--accent-cyan)', color: 'var(--accent-cyan)' }}
                                   >
                                     Preview
                                   </Link>
@@ -536,7 +536,7 @@ export default function CourseDetailPage() {
                                   <Link
                                     href={`/learn/${course.id}/${subLesson.id}`}
                                     className="btn btn-secondary btn-sm"
-                                    style={{ padding: '0.15rem 0.45rem', fontSize: '0.7rem' }}
+                                    style={{ padding: '0.15rem 0.45rem', fontSize: '0.8125rem' }}
                                   >
                                     Play
                                   </Link>

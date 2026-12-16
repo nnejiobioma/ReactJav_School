@@ -72,7 +72,7 @@ export default function CookieConsentBanner() {
             </span>
             <span
               style={{
-                fontSize: '0.65rem',
+                fontSize: '0.75rem',
                 fontWeight: 700,
                 padding: '0.15rem 0.5rem',
                 borderRadius: '9999px',

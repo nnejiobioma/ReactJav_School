@@ -163,15 +163,15 @@ export default function PrivacyPolicyPage() {
           fontSize: '0.85rem',
         }}>
           <div>
-            <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Effective Date</span>
+            <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Effective Date</span>
             <strong style={{ color: 'var(--text-primary)' }}>{effectiveDate}</strong>
           </div>
           <div>
-            <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Last Reviewed & Updated</span>
+            <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Last Reviewed & Updated</span>
             <strong style={{ color: '#10b981' }}>{lastUpdatedDate}</strong>
           </div>
           <div>
-            <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Compliance Framework</span>
+            <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.8125rem' }}>Compliance Framework</span>
             <strong style={{ color: 'var(--primary)' }}>GDPR, NDPR, FERPA & COPPA Aligned</strong>
           </div>
         </div>

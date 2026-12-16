@@ -521,7 +521,7 @@ export default function DirectTutoringEnrollmentForm({
                 <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#ffffff' }}>
                   Parent / Guardian Authorization & Consent
                 </h4>
-                <span style={{ fontSize: '0.78rem', color: '#fbbf24', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.8125rem', color: '#fbbf24', fontWeight: 600 }}>
                   Mandatory for Minor Scholars (Age {age || 'under 18'})
                 </span>
               </div>
@@ -529,7 +529,7 @@ export default function DirectTutoringEnrollmentForm({
 
             <span
               style={{
-                fontSize: '0.72rem',
+                fontSize: '0.75rem',
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 padding: '0.25rem 0.65rem',
@@ -664,7 +664,7 @@ export default function DirectTutoringEnrollmentForm({
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 * Consent is electronically timestamped and archived with the Bursar and Registrar.
               </span>
               <button
@@ -674,7 +674,7 @@ export default function DirectTutoringEnrollmentForm({
                   background: 'transparent',
                   border: 'none',
                   color: 'var(--primary)',
-                  fontSize: '0.78rem',
+                  fontSize: '0.8125rem',
                   fontWeight: 600,
                   cursor: 'pointer',
                   textDecoration: 'underline',
@@ -797,7 +797,7 @@ export default function DirectTutoringEnrollmentForm({
           )}
         </button>
 
-        <p style={{ margin: '0.75rem 0 0', textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+        <p style={{ margin: '0.75rem 0 0', textAlign: 'center', fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
           {isMinor
             ? 'Parent approval verified. Submission securely redirects to tuition payment & intranet credentialing.'
             : 'Submission securely redirects to tuition payment & intranet credentialing.'}

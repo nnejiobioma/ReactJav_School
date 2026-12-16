@@ -173,7 +173,7 @@ export default function IDEToolbar({
           >
             <Minus size={13} />
           </button>
-          <span style={{ fontSize: '0.72rem', fontWeight: 600, minWidth: '32px', textAlign: 'center', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '0.8125rem', fontWeight: 600, minWidth: '32px', textAlign: 'center', color: 'var(--text-muted)' }}>
             {fontSize}px
           </span>
           <button
@@ -250,7 +250,7 @@ export default function IDEToolbar({
           <Play size={15} fill="#ffffff" />
           <span>{isRunning ? 'Running...' : 'Run Code'}</span>
           <span style={{
-            fontSize: '0.68rem',
+            fontSize: '0.8125rem',
             padding: '0.1rem 0.35rem',
             background: 'rgba(255, 255, 255, 0.25)',
             borderRadius: '0.3rem',
