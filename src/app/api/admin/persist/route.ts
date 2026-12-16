@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import crypto from 'crypto';
 import path from 'path';
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { revalidatePath, revalidateTag } from 'next/cache';
+import { SupabaseClient } from '@supabase/supabase-js';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
@@ -17,6 +18,17 @@ import {
   isCallerUserId,
   PRIVILEGED_PROFILE_FIELDS,
 } from '@/lib/server/requestAuth';
+import {
+  COURSES_FILE,
+  DATA_DIR,
+  SITE_CONTENT_FILE,
+  SITE_DATA_TAG,
+  TRACKS_FILE,
+  isValidCourseList,
+  loadPublicSiteData,
+  readJsonFile,
+  toCourseCatalog,
+} from '@/lib/server/publicData';
 
 /**
  * Site persistence API.
@@ -28,28 +40,10 @@ import {
  *        which come from a verified token and the database, never the body.
  */
 
-const DATA_DIR = path.join(process.cwd(), 'src', 'data');
-const SITE_CONTENT_FILE = path.join(DATA_DIR, 'persistedSiteContent.json');
-const COURSES_FILE = path.join(DATA_DIR, 'persistedCourses.json');
-const TRACKS_FILE = path.join(DATA_DIR, 'persistedAcademyTracks.json');
 const PROFILES_FILE = path.join(DATA_DIR, 'persistedProfiles.json');
 const INQUIRIES_FILE = path.join(DATA_DIR, 'persistedTutoringInquiries.json');
 
 const MAX_INQUIRY_BYTES = 20_000;
-
-/** Read-only client for public site_data, used only when no service key is configured. */
-function getPublicReadClient(): SupabaseClient | null {
-  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!rawUrl || !anonKey) return null;
-  try {
-    return createClient(rawUrl.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, ''), anonKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-  } catch {
-    return null;
-  }
-}
 
 function ensureDataDir() {
   try {
@@ -57,18 +51,6 @@ function ensureDataDir() {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
   } catch {}
-}
-
-function readJsonFile<T>(filePath: string, fallback: T): T {
-  try {
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      return JSON.parse(raw);
-    }
-  } catch {
-    // Readonly on Vercel or missing file
-  }
-  return fallback;
 }
 
 function writeJsonFile(filePath: string, data: any): boolean {
@@ -80,50 +62,6 @@ function writeJsonFile(filePath: string, data: any): boolean {
     // Non-fatal on serverless hosts like Vercel with read-only filesystems
     return false;
   }
-}
-
-function isValidCourseList(courses: any, requiredSection: string): boolean {
-  return (
-    Array.isArray(courses) &&
-    courses.length >= INITIAL_COURSES.length &&
-    courses.some((c: any) => c.id === 'crs_coding_with_ai_14') &&
-    courses.some((c: any) => c.id === 'crs_ai_basics_02' && c.sections?.some((s: any) => s.id === requiredSection)) &&
-    !courses.some((c: any) => c.id === 'crs_nextjs_supabase_01')
-  );
-}
-
-/** Lesson outline without content, quizzes, notes or resources. */
-function toLessonOutline(l: any): any {
-  return {
-    id: l.id,
-    section_id: l.section_id,
-    parent_lesson_id: l.parent_lesson_id ?? null,
-    title: l.title,
-    type: l.type,
-    duration_seconds: l.duration_seconds,
-    position: l.position,
-    is_free_preview: !!l.is_free_preview,
-    ...(Array.isArray(l.sub_lessons) && l.sub_lessons.length
-      ? { sub_lessons: l.sub_lessons.map(toLessonOutline) }
-      : {}),
-  };
-}
-
-/**
- * Course catalog for listing pages: every course field and the section/lesson
- * outline, but no lesson content. A small fraction of the full course data.
- */
-function toCourseCatalog(courses: Course[]): Course[] {
-  return courses.map((c) => ({
-    ...c,
-    sections: (c.sections || []).map((s) => ({
-      id: s.id,
-      course_id: s.course_id,
-      title: s.title,
-      position: s.position,
-      lessons: (s.lessons || []).map(toLessonOutline),
-    })),
-  }));
 }
 
 /**
@@ -236,43 +174,11 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ progress: error || !data ? [] : data });
     }
 
-    let siteContent = readJsonFile(SITE_CONTENT_FILE, DEFAULT_SITE_CONTENT);
-    if (siteContent?.hero?.title_prefix === 'Every Programme Leads to a') {
-      siteContent = DEFAULT_SITE_CONTENT;
-    }
     const wantsCourses = scope === 'courses' || scope === 'catalog';
-    let courses: Course[] = INITIAL_COURSES;
-    if (wantsCourses) {
-      const fromFile = readJsonFile(COURSES_FILE, INITIAL_COURSES);
-      if (isValidCourseList(fromFile, 'sec_aif_06')) courses = fromFile;
-    }
-    let tracks = readJsonFile(TRACKS_FILE, ACADEMY_TRACKS);
-
+    const { siteContent, tracks, courses } = await loadPublicSiteData(
+      wantsCourses ? ['courses'] : ['siteContent', 'tracks']
+    );
     const service = getSupabaseServiceClient();
-    const reader = service || getPublicReadClient();
-
-    // Public site content stored in Supabase takes priority over bundled files
-    if (reader) {
-      try {
-        const { data: rows, error } = await reader
-          .from('site_data')
-          .select('key, data')
-          .in('key', wantsCourses ? ['courses'] : ['siteContent', 'tracks']);
-        if (!error && rows) {
-          rows.forEach((row: any) => {
-            if (row.key === 'siteContent' && row.data && row.data.hero?.title_prefix !== 'Every Programme Leads to a') {
-              siteContent = row.data;
-            }
-            if (row.key === 'courses' && isValidCourseList(row.data, 'sec_aif_06')) {
-              courses = row.data;
-            }
-            if (row.key === 'tracks' && Array.isArray(row.data)) tracks = row.data;
-          });
-        }
-      } catch (dbErr) {
-        console.warn('[Persist API] Supabase site_data fetch fallback:', dbErr);
-      }
-    }
 
     // Course data is large, so it is only sent when asked for:
     // full content for lesson/course pages, the outline catalog for listings.
@@ -577,9 +483,33 @@ async function saveTrack(data: any, supabase: SupabaseClient | null) {
   return NextResponse.json({ success: fileOk || databaseOk, type: 'track', trackId: data.id });
 }
 
-export async function POST(req: NextRequest) {
+/** Saves that change what public pages show. */
+const PUBLIC_CONTENT_TYPES = new Set(['siteContent', 'courses', 'course', 'tracks', 'track', 'reset']);
+
+/** Make an admin's edit appear on server-rendered pages straight away. */
+function refreshPublicPages() {
   try {
-    const body = await req.json();
+    revalidateTag(SITE_DATA_TAG, { expire: 0 });
+    revalidatePath('/', 'layout');
+  } catch (err) {
+    console.warn('[Persist API] Page revalidation failed:', err);
+  }
+}
+
+export async function POST(req: NextRequest) {
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON.' }, { status: 400 });
+  }
+  const res = await handlePost(req, body);
+  if (res.status === 200 && PUBLIC_CONTENT_TYPES.has(body?.type)) refreshPublicPages();
+  return res;
+}
+
+async function handlePost(req: NextRequest, body: any): Promise<Response> {
+  try {
     const { type, data } = body || {};
     const supabase = getSupabaseServiceClient();
     const caller = await getCaller(req);

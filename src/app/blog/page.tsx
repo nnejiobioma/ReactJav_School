@@ -24,11 +24,12 @@ import {
   Send,
 } from 'lucide-react';
 import { BlogPost, BlogCategory, Profile } from '@/types';
-import { BLOG_CATEGORIES } from '@/data/blogPosts';
+import { BLOG_CATEGORIES, INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { LocalDataService, isFaculty } from '@/lib/supabase/client';
 
 export default function AIBlogPage() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
+  // Built-in posts render on the server; admin edits stored in this browser load after
+  const [posts, setPosts] = useState<BlogPost[]>(INITIAL_BLOG_POSTS);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('All Dispatches');
   const [searchQuery, setSearchQuery] = useState('');

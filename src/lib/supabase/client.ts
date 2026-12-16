@@ -34,7 +34,7 @@ import {
   INITIAL_TUTORING_ATTENDANCE,
   DEFAULT_ACTIVE_TUTORING_STUDENTS
 } from './mockData';
-import { DEFAULT_SITE_CONTENT } from './defaultSiteContent';
+import { DEFAULT_SITE_CONTENT, withSiteContentDefaults } from './defaultSiteContent';
 import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { toValidUuid } from '@/lib/utils';
@@ -2298,38 +2298,7 @@ export class LocalDataService {
     const stored = localStorage.getItem(STORAGE_KEYS.SITE_CONTENT);
     if (stored) {
       try {
-        const parsed = JSON.parse(stored);
-        // Auto-migrate any old cached WhatsApp number
-        if (parsed.direct_tutoring?.whatsapp_number?.includes('35465695068')) {
-          delete parsed.direct_tutoring.whatsapp_number;
-        }
-        if (parsed.tutoring_hero?.whatsapp_number?.includes('35465695068')) {
-          delete parsed.tutoring_hero.whatsapp_number;
-        }
-        if (parsed.tutoring_bottom_cta?.whatsapp_number?.includes('35465695068')) {
-          delete parsed.tutoring_bottom_cta.whatsapp_number;
-        }
-
-        // Deep merge with defaults in case of missing keys
-        return {
-          ...DEFAULT_SITE_CONTENT,
-          ...parsed,
-          hero: { ...DEFAULT_SITE_CONTENT.hero, ...(parsed.hero || {}) },
-          flagship: { ...DEFAULT_SITE_CONTENT.flagship, ...(parsed.flagship || {}) },
-          catalog_header: { ...DEFAULT_SITE_CONTENT.catalog_header, ...(parsed.catalog_header || {}) },
-          partition_gateway: { ...DEFAULT_SITE_CONTENT.partition_gateway, ...(parsed.partition_gateway || {}) },
-          learning_model: { ...DEFAULT_SITE_CONTENT.learning_model, ...(parsed.learning_model || {}) },
-          direct_tutoring: { ...DEFAULT_SITE_CONTENT.direct_tutoring, ...(parsed.direct_tutoring || {}) },
-          testimonials: { ...DEFAULT_SITE_CONTENT.testimonials, ...(parsed.testimonials || {}) },
-          faq: { ...DEFAULT_SITE_CONTENT.faq, ...(parsed.faq || {}) },
-          bottom_cta: { ...DEFAULT_SITE_CONTENT.bottom_cta, ...(parsed.bottom_cta || {}) },
-          footer: { ...DEFAULT_SITE_CONTENT.footer, ...(parsed.footer || {}) },
-          tutoring_hero: { ...DEFAULT_SITE_CONTENT.tutoring_hero, ...(parsed.tutoring_hero || {}) },
-          tutoring_zones: { ...DEFAULT_SITE_CONTENT.tutoring_zones, ...(parsed.tutoring_zones || {}) },
-          tutoring_metrics: { ...DEFAULT_SITE_CONTENT.tutoring_metrics, ...(parsed.tutoring_metrics || {}) },
-          tutoring_perks: { ...DEFAULT_SITE_CONTENT.tutoring_perks, ...(parsed.tutoring_perks || {}) },
-          tutoring_bottom_cta: { ...DEFAULT_SITE_CONTENT.tutoring_bottom_cta, ...(parsed.tutoring_bottom_cta || {}) },
-        };
+        return withSiteContentDefaults(JSON.parse(stored));
       } catch {
         // fallback
       }
@@ -2370,6 +2339,29 @@ export class LocalDataService {
       return out;
     } catch {
       return {};
+    }
+  }
+
+  /**
+   * Seeds the browser cache with data the server rendered the page from, before
+   * any page code reads it, so pages show the same (current) content the HTML
+   * did instead of an older cached copy or the defaults.
+   */
+  static primeServerData(data: {
+    siteContent?: SiteContentConfig;
+    tracks?: AcademyTrack[];
+    courseCatalog?: Course[];
+  }): void {
+    if (typeof window === 'undefined') return;
+    try {
+      if (data.siteContent) localStorage.setItem(STORAGE_KEYS.SITE_CONTENT, JSON.stringify(data.siteContent));
+      if (data.tracks) localStorage.setItem(STORAGE_KEYS.ACADEMY_TRACKS, JSON.stringify(data.tracks));
+      if (data.courseCatalog && data.courseCatalog.length > 0) {
+        catalogMemo = data.courseCatalog;
+        localStorage.setItem(STORAGE_KEYS.COURSE_CATALOG, JSON.stringify(data.courseCatalog));
+      }
+    } catch {
+      // storage full or unavailable: pages still render from server data
     }
   }
 
