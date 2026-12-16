@@ -2,20 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { 
-  Layers, 
-  Timer, 
-  Users, 
-  Building, 
-  HeartHandshake, 
-  GraduationCap, 
-  ArrowRight, 
-  CheckCircle2, 
-  Sparkles,
-  Zap,
-  Terminal,
-  ShieldCheck
-} from 'lucide-react';
+import { Layers, Timer, Users, Building, HeartHandshake, GraduationCap, ArrowRight, CheckCircle2, Sparkles, ShieldCheck, ChevronDown } from 'lucide-react';
 
 export default function WhyChooseReactJav() {
   const [activeFeature, setActiveFeature] = useState<number>(0);
@@ -180,7 +167,17 @@ export default function WhyChooseReactJav() {
           return (
             <div
               key={feat.id}
-              onClick={() => setActiveFeature(index)}
+              className={`why-card${isSelected ? ' is-open' : ''}`}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isSelected}
+              onClick={() => setActiveFeature(isSelected ? -1 : index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveFeature(isSelected ? -1 : index);
+                }
+              }}
               style={{
                 background: 'var(--bg-surface)',
                 border: isSelected ? `2px solid ${feat.color}` : '1px solid var(--border-subtle)',
@@ -246,6 +243,8 @@ export default function WhyChooseReactJav() {
                   {feat.tagline}
                 </p>
 
+                {/* Details: always shown on desktop; on phones only for the open card */}
+                <div className="why-card-details">
                 <p style={{
                   fontSize: '0.925rem',
                   color: 'var(--text-secondary)',
@@ -270,6 +269,7 @@ export default function WhyChooseReactJav() {
                     </div>
                   ))}
                 </div>
+                </div>
               </div>
 
               {/* Bottom Card Footer */}
@@ -283,16 +283,16 @@ export default function WhyChooseReactJav() {
                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   {feat.metric}
                 </span>
-                <span style={{
+                {/* Phones only: the card opens and closes its details */}
+                <span className="why-card-toggle" style={{
                   fontSize: '0.8rem',
                   color: feat.color,
                   fontWeight: 700,
-                  display: 'flex',
                   alignItems: 'center',
                   gap: '0.2rem',
                 }}>
-                  <span>Learn more</span>
-                  <ArrowRight size={13} />
+                  <span>{isSelected ? 'Hide details' : 'Show details'}</span>
+                  <ChevronDown size={14} style={{ transform: isSelected ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }} />
                 </span>
               </div>
             </div>
