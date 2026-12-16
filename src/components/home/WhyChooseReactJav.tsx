@@ -212,7 +212,7 @@ export default function WhyChooseReactJav() {
                     {feat.icon}
                   </div>
                   <span style={{
-                    fontSize: '0.72rem',
+                    fontSize: '0.75rem',
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     letterSpacing: '0.05em',

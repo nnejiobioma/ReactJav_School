@@ -316,7 +316,7 @@ export default function RichContentRenderer({
                 padding: '0.4rem 0.9rem',
                 background: 'rgba(255, 255, 255, 0.04)',
                 borderBottom: '1px solid var(--border-subtle)',
-                fontSize: '0.72rem',
+                fontSize: '0.75rem',
                 fontWeight: 700,
                 color: '#a5b4fc',
                 textTransform: 'uppercase',

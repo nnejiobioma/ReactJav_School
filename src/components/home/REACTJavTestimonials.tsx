@@ -77,7 +77,7 @@ export default function REACTJavTestimonials({ content }: REACTJavTestimonialsPr
                   ))}
                 </div>
                 <span style={{
-                  fontSize: '0.725rem',
+                  fontSize: '0.8125rem',
                   color: 'var(--accent-cyan)',
                   fontWeight: 600,
                 }}>
@@ -119,7 +119,7 @@ export default function REACTJavTestimonials({ content }: REACTJavTestimonialsPr
                   {story.name}
                 </h4>
                 <p style={{
-                  fontSize: '0.775rem',
+                  fontSize: '0.8125rem',
                   color: 'var(--text-secondary)',
                   fontWeight: 600,
                   margin: '0.15rem 0',
@@ -127,7 +127,7 @@ export default function REACTJavTestimonials({ content }: REACTJavTestimonialsPr
                   {story.role}
                 </p>
                 <span style={{
-                  fontSize: '0.7rem',
+                  fontSize: '0.8125rem',
                   color: 'var(--text-muted)',
                 }}>
                   Outcome: {story.outcome}

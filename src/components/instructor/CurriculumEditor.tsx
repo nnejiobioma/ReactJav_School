@@ -929,7 +929,7 @@ export default function CurriculumEditor({
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                       {sec.lessons?.length || 0} lessons
                     </span>
                     <button
@@ -1002,7 +1002,7 @@ export default function CurriculumEditor({
                     className="btn btn-secondary btn-sm"
                     style={{
                       padding: '0.25rem 0.55rem',
-                      fontSize: '0.75rem',
+                      fontSize: '0.8125rem',
                       gap: '0.3rem',
                       background: 'rgba(99, 102, 241, 0.1)',
                       borderColor: 'rgba(99, 102, 241, 0.25)',
@@ -1135,17 +1135,17 @@ export default function CurriculumEditor({
                               {lesson.title}
                             </span>
                             {lesson.is_free_preview && (
-                              <span className="badge badge-cyan" style={{ fontSize: '0.65rem' }}>
+                              <span className="badge badge-cyan" style={{ fontSize: '0.8125rem' }}>
                                 Free Preview
                               </span>
                             )}
                             {subLessons.length > 0 && (
-                              <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>
+                              <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                                 {subLessons.length} {subLessons.length === 1 ? 'sub-lesson' : 'sub-lessons'}
                               </span>
                             )}
                           </div>
-                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                          <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                             <Clock size={11} />
                             {Math.round(lesson.duration_seconds / 60)} mins • {lesson.type.toUpperCase()}
                           </span>
@@ -1160,7 +1160,7 @@ export default function CurriculumEditor({
                           className="btn btn-secondary btn-sm"
                           style={{
                             padding: '0.32rem 0.6rem',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8125rem',
                             gap: '0.3rem',
                             background: 'rgba(5, 150, 105, 0.1)',
                             borderColor: 'rgba(5, 150, 105, 0.25)',
@@ -1179,7 +1179,7 @@ export default function CurriculumEditor({
                             className="btn btn-secondary btn-sm"
                             style={{
                               padding: '0.32rem 0.65rem',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8125rem',
                               gap: '0.35rem',
                               background: 'rgba(245, 158, 11, 0.1)',
                               borderColor: 'rgba(245, 158, 11, 0.35)',
@@ -1198,7 +1198,7 @@ export default function CurriculumEditor({
                           className="btn btn-secondary btn-sm"
                           style={{
                             padding: '0.32rem 0.6rem',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8125rem',
                             gap: '0.3rem',
                             background: 'rgba(99, 102, 241, 0.1)',
                             borderColor: 'rgba(99, 102, 241, 0.25)',
@@ -1244,7 +1244,7 @@ export default function CurriculumEditor({
                         gap: '0.45rem',
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.15rem' }}>
-                          <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                             Sub-lessons ({subLessons.length}):
                           </span>
                           <button
@@ -1253,7 +1253,7 @@ export default function CurriculumEditor({
                               background: 'none',
                               border: 'none',
                               color: 'var(--accent-emerald)',
-                              fontSize: '0.72rem',
+                              fontSize: '0.8125rem',
                               fontWeight: 600,
                               cursor: 'pointer',
                               display: 'flex',
@@ -1341,12 +1341,12 @@ export default function CurriculumEditor({
                                       {sub.title}
                                     </span>
                                     {sub.is_free_preview && (
-                                      <span className="badge badge-cyan" style={{ fontSize: '0.6rem', padding: '0.15rem 0.4rem' }}>
+                                      <span className="badge badge-cyan" style={{ fontSize: '0.8125rem', padding: '0.15rem 0.4rem' }}>
                                         Free Preview
                                       </span>
                                     )}
                                   </div>
-                                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                                     <Clock size={10} />
                                     {Math.round(sub.duration_seconds / 60)} mins • {sub.type.toUpperCase()}
                                   </span>
@@ -1361,7 +1361,7 @@ export default function CurriculumEditor({
                                     className="btn btn-secondary btn-sm"
                                     style={{
                                       padding: '0.25rem 0.55rem',
-                                      fontSize: '0.72rem',
+                                      fontSize: '0.8125rem',
                                       gap: '0.25rem',
                                       background: 'rgba(245, 158, 11, 0.1)',
                                       borderColor: 'rgba(245, 158, 11, 0.3)',
@@ -1379,7 +1379,7 @@ export default function CurriculumEditor({
                                   className="btn btn-secondary btn-sm"
                                   style={{
                                     padding: '0.25rem 0.5rem',
-                                    fontSize: '0.72rem',
+                                    fontSize: '0.8125rem',
                                     gap: '0.25rem',
                                     background: 'rgba(99, 102, 241, 0.08)',
                                     borderColor: 'rgba(99, 102, 241, 0.2)',
@@ -1475,7 +1475,7 @@ export default function CurriculumEditor({
                     ? (editingLesson ? 'Edit Sub-lesson' : 'Add Sub-lesson')
                     : (editingLesson ? 'Edit Lesson Details' : `Add Lesson to ${activeSec?.title}`)}
                 </h3>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                   {parentLessonForSubLesson
                     ? `Under Main Lesson: ${parentLessonForSubLesson.title}`
                     : (editingLesson ? `Modifying: ${editingLesson.title}` : `Creating top-level lesson in ${activeSec?.title}`)}
@@ -1576,7 +1576,7 @@ export default function CurriculumEditor({
                         <HelpCircle size={15} color="var(--accent-amber)" />
                         <span>Checkpoint Assessment Questions ({quizQuestions.length})</span>
                       </span>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                         Configure as many questions as possible with multiple choices and explanations.
                       </span>
                     </div>
@@ -1615,7 +1615,7 @@ export default function CurriculumEditor({
                           <span style={{ color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '340px' }}>
                             <strong>Q{idx + 1}:</strong> {q.question}
                           </span>
-                          <span style={{ fontSize: '0.7rem', color: 'var(--accent-amber)', flexShrink: 0, marginLeft: '0.5rem' }}>
+                          <span style={{ fontSize: '0.8125rem', color: 'var(--accent-amber)', flexShrink: 0, marginLeft: '0.5rem' }}>
                             {q.options.length} options
                           </span>
                         </div>
@@ -1704,7 +1704,7 @@ export default function CurriculumEditor({
                 <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', lineHeight: 1.2 }}>
                   Edit Course Section
                 </h3>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                   Update the title for section #{editingSection.position}
                 </span>
               </div>

@@ -246,7 +246,7 @@ export default function InteractiveCampusPreview() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <span style={{
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               color: '#059669',
               background: 'rgba(5, 150, 105, 0.1)',
               border: '1px solid rgba(5, 150, 105, 0.22)',
@@ -295,7 +295,7 @@ export default function InteractiveCampusPreview() {
               marginBottom: '1.75rem',
             }}>
               <div>
-                <span style={{ fontSize: '0.72rem', color: '#059669', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Proctored Certification Assessment
                 </span>
                 <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.2rem 0 0' }}>
@@ -305,7 +305,7 @@ export default function InteractiveCampusPreview() {
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
                 <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>Question Progress</span>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>Question Progress</span>
                   <span style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>18 of 40 (45%)</span>
                 </div>
                 <div style={{
@@ -484,9 +484,9 @@ export default function InteractiveCampusPreview() {
               background: 'var(--bg-surface)',
               borderRight: '1px solid var(--border-subtle)',
               padding: '1rem',
-              fontSize: '0.78rem',
+              fontSize: '0.8125rem',
             }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '0.75rem' }}>
+              <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '0.75rem' }}>
                 AI LAB WORKSPACE
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
@@ -509,8 +509,8 @@ export default function InteractiveCampusPreview() {
               </div>
 
               <div style={{ marginTop: '2.5rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>ACTIVE TRACK</span>
-                <span style={{ color: '#059669', fontWeight: 700, fontSize: '0.75rem' }}>ai-prompting-llm-lab</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>ACTIVE TRACK</span>
+                <span style={{ color: '#059669', fontWeight: 700, fontSize: '0.8125rem' }}>ai-prompting-llm-lab</span>
               </div>
             </div>
 
@@ -534,7 +534,7 @@ export default function InteractiveCampusPreview() {
                 background: '#05070f',
                 borderTop: '1px solid rgba(255, 255, 255, 0.1)',
                 padding: '0.85rem 1.25rem',
-                fontSize: '0.75rem',
+                fontSize: '0.8125rem',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#10b981', marginBottom: '0.35rem' }}>
                   <Terminal size={14} />
@@ -580,11 +580,11 @@ export default function InteractiveCampusPreview() {
                 }} />
 
                 <div style={{ position: 'absolute', top: '1rem', left: '1rem', display: 'flex', gap: '0.5rem' }}>
-                  <span className="badge badge-emerald" style={{ fontSize: '0.7rem' }}>
+                  <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                     <Monitor size={12} /> 1080p Screen Shared
                   </span>
                   <span style={{
-                    fontSize: '0.7rem',
+                    fontSize: '0.8125rem',
                     background: 'rgba(239, 68, 68, 0.25)',
                     border: '1px solid rgba(239, 68, 68, 0.5)',
                     color: '#f87171',
@@ -601,7 +601,7 @@ export default function InteractiveCampusPreview() {
                     <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
                       Live Lab: RLHF Data Annotation & LLM Evaluation
                     </span>
-                    <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                    <span style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
                       Mentor: Principal AI Scientist (ReactJav Core)
                     </span>
                   </div>
@@ -628,7 +628,7 @@ export default function InteractiveCampusPreview() {
                   <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     Active Participants (4/6)
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.8125rem', color: '#059669', fontWeight: 700 }}>
                     Dual-Audio Latency 14ms
                   </span>
                 </div>

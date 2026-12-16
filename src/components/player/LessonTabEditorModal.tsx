@@ -267,7 +267,7 @@ export default function LessonTabEditorModal({
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
                   Edit Lesson Materials
                 </h3>
-                <span className="badge badge-primary" style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem' }}>
+                <span className="badge badge-primary" style={{ fontSize: '0.8125rem', padding: '0.15rem 0.5rem' }}>
                   Instructor & Admin CMS
                 </span>
               </div>
@@ -495,7 +495,7 @@ export default function LessonTabEditorModal({
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexGrow: 1 }}>
                         <div style={{ flex: '1 1 200px' }}>
-                          <label style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
+                          <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
                             Student / Inquirer Name
                           </label>
                           <input
@@ -515,7 +515,7 @@ export default function LessonTabEditorModal({
                           />
                         </div>
                         <div style={{ flex: '0 0 130px' }}>
-                          <label style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
+                          <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
                             Time Stamp
                           </label>
                           <input
@@ -549,7 +549,7 @@ export default function LessonTabEditorModal({
                           display: 'flex',
                           alignItems: 'center',
                           gap: '0.3rem',
-                          fontSize: '0.75rem',
+                          fontSize: '0.8125rem',
                         }}
                         title="Delete this Q&A item"
                       >
@@ -559,7 +559,7 @@ export default function LessonTabEditorModal({
                     </div>
 
                     <div>
-                      <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
+                      <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
                         Question Text
                       </label>
                       <textarea
@@ -587,7 +587,7 @@ export default function LessonTabEditorModal({
                       borderLeft: '3px solid var(--primary)',
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--accent-purple)', fontWeight: 700 }}>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--accent-purple)', fontWeight: 700 }}>
                           Instructor Answer:
                         </span>
                         <input
@@ -599,7 +599,7 @@ export default function LessonTabEditorModal({
                             background: 'rgba(0,0,0,0.25)',
                             border: '1px solid var(--border-subtle)',
                             color: 'var(--primary)',
-                            fontSize: '0.7rem',
+                            fontSize: '0.8125rem',
                             padding: '0.2rem 0.5rem',
                             borderRadius: '0.3rem',
                             width: '140px',
@@ -668,7 +668,7 @@ export default function LessonTabEditorModal({
                   >
                     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 140px 100px 40px', gap: '0.75rem', alignItems: 'center' }}>
                       <div>
-                        <label style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
+                        <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
                           Resource / File Name
                         </label>
                         <input
@@ -690,7 +690,7 @@ export default function LessonTabEditorModal({
                       </div>
 
                       <div>
-                        <label style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
+                        <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
                           File Type
                         </label>
                         <input
@@ -712,7 +712,7 @@ export default function LessonTabEditorModal({
                       </div>
 
                       <div>
-                        <label style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
+                        <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
                           File Size
                         </label>
                         <input
@@ -757,7 +757,7 @@ export default function LessonTabEditorModal({
                     </div>
 
                     <div>
-                      <label style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
+                      <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
                         Download Link / Storage URL
                       </label>
                       <input

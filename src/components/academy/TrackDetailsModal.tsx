@@ -94,10 +94,10 @@ export default function TrackDetailsModal({ track, onClose, onBookTutoring }: Tr
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-                <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>
+                <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                   {track.zoneName}
                 </span>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                   {track.tier}
                 </span>
               </div>
@@ -186,7 +186,7 @@ export default function TrackDetailsModal({ track, onClose, onBookTutoring }: Tr
                       borderRadius: '50%',
                       background: 'rgba(79, 70, 229, 0.12)',
                       color: 'var(--primary)',
-                      fontSize: '0.75rem',
+                      fontSize: '0.8125rem',
                       fontWeight: 700,
                       display: 'flex',
                       alignItems: 'center',

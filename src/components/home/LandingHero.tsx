@@ -274,7 +274,7 @@ export default function LandingHero({
               <div style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#ef4444' }} />
               <div style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#f59e0b' }} />
               <div style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#10b981' }} />
-              <span style={{ marginLeft: '0.5rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
+              <span style={{ marginLeft: '0.5rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.8125rem' }}>
                 reactjav-campus-terminal v2.4 (live)
               </span>
             </div>
@@ -284,7 +284,7 @@ export default function LandingHero({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.35rem',
-                fontSize: '0.75rem',
+                fontSize: '0.8125rem',
                 color: '#059669',
                 fontWeight: 700,
               }}>
@@ -294,7 +294,7 @@ export default function LandingHero({
               <Link
                 href="/intranet"
                 style={{
-                  fontSize: '0.75rem',
+                  fontSize: '0.8125rem',
                   color: 'var(--primary)',
                   fontWeight: 700,
                   textDecoration: 'none',
@@ -328,17 +328,17 @@ export default function LandingHero({
               border: '1px solid var(--border-subtle)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                <span className="badge badge-emerald" style={{ fontSize: '0.7rem' }}>
+                <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                   <Timer size={12} /> AI & RLHF CBT Engine • Proctored
                 </span>
-                <span style={{ fontSize: '0.78rem', color: '#d97706', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
+                <span style={{ fontSize: '0.8125rem', color: '#d97706', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
                   54:12 REMAINING
                 </span>
               </div>
               <p style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
                 Question 4 of 20: Which prompting technique guides an LLM using 3–5 input/output exemplars?
               </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.78rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.8125rem' }}>
                 <div style={{
                   padding: '0.45rem 0.75rem',
                   borderRadius: '0.5rem',
@@ -374,10 +374,10 @@ export default function LandingHero({
               fontFamily: 'var(--font-mono)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>
+                <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                   <Code2 size={12} /> AI Prompt & RLHF Sandbox
                 </span>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                   model: llm-eval-v3 (verified)
                 </span>
               </div>
@@ -385,7 +385,7 @@ export default function LandingHero({
                 background: '#0a0d1a',
                 padding: '0.85rem',
                 borderRadius: '0.5rem',
-                fontSize: '0.76rem',
+                fontSize: '0.8125rem',
                 lineHeight: 1.55,
                 color: '#f8fafc',
                 overflowX: 'auto',
@@ -397,7 +397,7 @@ export default function LandingHero({
                 {'}'});<br />
                 <span style={{ color: '#34d399' }}>// ✓ RLHF Golden Rubric Passed (100%)</span>
               </div>
-              <div style={{ marginTop: '0.6rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <div style={{ marginTop: '0.6rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 <span>Rubric Score: 5/5 (Factually Grounded)</span>
                 <span style={{ color: 'var(--primary)', fontWeight: 700 }}>350+ AI Fellows Training Live</span>
               </div>
@@ -439,7 +439,7 @@ export default function LandingHero({
               <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
                 {content.metric_1_value}
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
                 {content.metric_1_label}
               </div>
             </div>
@@ -471,7 +471,7 @@ export default function LandingHero({
               <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
                 {content.metric_2_value}
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
                 {content.metric_2_label}
               </div>
             </div>
@@ -503,7 +503,7 @@ export default function LandingHero({
               <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
                 {content.metric_3_value}
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
                 {content.metric_3_label}
               </div>
             </div>
@@ -535,7 +535,7 @@ export default function LandingHero({
               <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
                 {content.metric_4_value}
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
                 {content.metric_4_label}
               </div>
             </div>

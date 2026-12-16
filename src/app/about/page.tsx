@@ -425,7 +425,7 @@ export default function AboutPage() {
                   ReactJav Dual Campus System
                 </span>
               </div>
-              <span className="badge badge-emerald" style={{ fontSize: '0.65rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                 Production Model
               </span>
             </div>
@@ -550,7 +550,7 @@ export default function AboutPage() {
                     <Icon size={22} color={p.iconColor} />
                   </div>
                   <div style={{
-                    fontSize: '0.72rem',
+                    fontSize: '0.75rem',
                     fontWeight: 800,
                     color: p.iconColor,
                     textTransform: 'uppercase',
@@ -773,7 +773,7 @@ export default function AboutPage() {
                   }}>
                     {j.step}
                   </span>
-                  <span className="badge badge-primary" style={{ fontSize: '0.68rem', padding: '0.2rem 0.55rem' }}>
+                  <span className="badge badge-primary" style={{ fontSize: '0.8125rem', padding: '0.2rem 0.55rem' }}>
                     {j.badge}
                   </span>
                 </div>
@@ -854,7 +854,7 @@ export default function AboutPage() {
                   left: '1rem',
                   background: 'rgba(37, 99, 235, 0.9)',
                   color: '#ffffff',
-                  fontSize: '0.65rem',
+                  fontSize: '0.75rem',
                   fontWeight: 700,
                   padding: '0.2rem 0.6rem',
                   borderRadius: '9999px',
@@ -873,7 +873,7 @@ export default function AboutPage() {
                     {f.role}
                   </div>
                   <div style={{
-                    fontSize: '0.74rem',
+                    fontSize: '0.75rem',
                     color: 'var(--text-muted)',
                     fontWeight: 600,
                     textTransform: 'uppercase',
@@ -941,7 +941,7 @@ export default function AboutPage() {
                   <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
                     {tech.title}
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     {tech.desc}
                   </div>
                 </div>

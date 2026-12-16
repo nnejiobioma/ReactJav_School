@@ -234,14 +234,14 @@ export default function TutoringAttendanceTracker({
         }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
-              <span className="badge badge-emerald" style={{ fontSize: '0.72rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                 Direct Tutoring Only
               </span>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                 Dual-Signoff Protocol
               </span>
               <span style={{ color: 'var(--border-subtle)' }}>•</span>
-              <span style={{ fontSize: '0.75rem', color: '#34d399', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.8125rem', color: '#34d399', fontWeight: 700 }}>
                 Audit Level: Strict Mutual Validation
               </span>
             </div>
@@ -360,7 +360,7 @@ export default function TutoringAttendanceTracker({
         </div>
 
         {/* Dual Signoff Legend Badge */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.75rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.8125rem' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: '#34d399', fontWeight: 600 }}>
             <CheckCircle2 size={13} color="#10b981" />
             <span>Both Checked = Valid</span>
@@ -454,7 +454,7 @@ export default function TutoringAttendanceTracker({
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Monthly Validation Rate
               </span>
-              <span className={`badge ${monthlySummary.attendance_percentage >= 80 ? 'badge-emerald' : monthlySummary.attendance_percentage >= 60 ? 'badge-amber' : 'badge-primary'}`} style={{ fontSize: '0.68rem' }}>
+              <span className={`badge ${monthlySummary.attendance_percentage >= 80 ? 'badge-emerald' : monthlySummary.attendance_percentage >= 60 ? 'badge-amber' : 'badge-primary'}`} style={{ fontSize: '0.8125rem' }}>
                 {monthlySummary.audit_status}
               </span>
             </div>
@@ -498,12 +498,12 @@ export default function TutoringAttendanceTracker({
             <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
               Session Verification Ledger ({monthlySummary?.month_label || 'Current Month'})
             </h3>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
               Dual signatures required. Checkboxes can be signed directly by student and teacher below.
             </span>
           </div>
 
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+          <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
             Viewing as Persona: <strong style={{ color: 'var(--text-primary)', textTransform: 'capitalize' }}>{activeRole}</strong>
           </div>
         </div>
@@ -547,7 +547,7 @@ export default function TutoringAttendanceTracker({
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.3rem',
-                          fontSize: '0.78rem',
+                          fontSize: '0.8125rem',
                           fontWeight: 700,
                           color: 'var(--primary)',
                           background: 'rgba(99, 102, 241, 0.1)',
@@ -558,13 +558,13 @@ export default function TutoringAttendanceTracker({
                           <span>{sess.session_date}</span>
                         </span>
 
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                           {sess.session_time}
                         </span>
 
                         <span style={{ color: 'var(--border-subtle)' }}>•</span>
 
-                        <span className="badge badge-primary" style={{ fontSize: '0.68rem' }}>
+                        <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                           {sess.track_name}
                         </span>
                       </div>
@@ -665,14 +665,14 @@ export default function TutoringAttendanceTracker({
                           style={{ width: '34px', height: '34px', borderRadius: '50%', objectFit: 'cover' }}
                         />
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>
+                          <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                             STUDENT CONFIRMATION
                           </span>
                           <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                             {sess.student_name}
                           </span>
                           {isStudentChecked && sess.student_checked_at && (
-                            <span style={{ fontSize: '0.68rem', color: '#10b981', display: 'block' }}>
+                            <span style={{ fontSize: '0.8125rem', color: '#10b981', display: 'block' }}>
                               Signed: {new Date(sess.student_checked_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           )}
@@ -699,7 +699,7 @@ export default function TutoringAttendanceTracker({
                             cursor: (activeRole === 'student' || activeRole === 'admin' || activeRole === 'super_admin') ? 'pointer' : 'not-allowed',
                           }}
                         />
-                        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: isStudentChecked ? '#10b981' : 'var(--text-muted)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: isStudentChecked ? '#10b981' : 'var(--text-muted)' }}>
                           {isStudentChecked ? 'Confirmed' : 'Sign Off'}
                         </span>
                       </label>
@@ -722,14 +722,14 @@ export default function TutoringAttendanceTracker({
                           style={{ width: '34px', height: '34px', borderRadius: '50%', objectFit: 'cover' }}
                         />
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>
+                          <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                             INSTRUCTOR VERIFICATION
                           </span>
                           <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                             {sess.instructor_name}
                           </span>
                           {isInstructorChecked && sess.instructor_checked_at && (
-                            <span style={{ fontSize: '0.68rem', color: '#10b981', display: 'block' }}>
+                            <span style={{ fontSize: '0.8125rem', color: '#10b981', display: 'block' }}>
                               Verified: {new Date(sess.instructor_checked_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           )}
@@ -756,7 +756,7 @@ export default function TutoringAttendanceTracker({
                             cursor: (activeRole === 'instructor' || activeRole === 'admin' || activeRole === 'super_admin') ? 'pointer' : 'not-allowed',
                           }}
                         />
-                        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: isInstructorChecked ? '#10b981' : 'var(--text-muted)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: isInstructorChecked ? '#10b981' : 'var(--text-muted)' }}>
                           {isInstructorChecked ? 'Verified' : 'Sign Off'}
                         </span>
                       </label>
@@ -765,7 +765,7 @@ export default function TutoringAttendanceTracker({
 
                   {/* Notes / Action row */}
                   {sess.notes && (
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontStyle: 'italic', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', fontStyle: 'italic', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <Info size={13} color="var(--primary)" />
                       <span>Mentor Observation: {sess.notes}</span>
                     </div>
@@ -814,7 +814,7 @@ export default function TutoringAttendanceTracker({
                     <Users size={14} color="var(--primary)" />
                     <span>Select Active Direct Tutoring Student *</span>
                   </label>
-                  <span style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 700, background: 'rgba(16, 185, 129, 0.1)', padding: '0.15rem 0.5rem', borderRadius: '9999px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: '#10b981', fontWeight: 700, background: 'rgba(16, 185, 129, 0.1)', padding: '0.15rem 0.5rem', borderRadius: '9999px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
                     {activeTutoringStudents.length} Active Scholars
                   </span>
                 </div>
@@ -878,11 +878,11 @@ export default function TutoringAttendanceTracker({
                           <span style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                             {selectedStudent.full_name}
                           </span>
-                          <span className="badge badge-primary" style={{ fontSize: '0.65rem', padding: '0.1rem 0.45rem' }}>
+                          <span className="badge badge-primary" style={{ fontSize: '0.8125rem', padding: '0.1rem 0.45rem' }}>
                             {selectedStudent.tutoring_track_name || 'Direct Track'}
                           </span>
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.73rem', color: 'var(--text-secondary)', marginTop: '0.2rem', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.2rem', flexWrap: 'wrap' }}>
                           <span>{selectedStudent.email}</span>
                           {selectedStudent.tutoring_age && (
                             <>

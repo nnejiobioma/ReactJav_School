@@ -115,7 +115,7 @@ export default function CBTExamCenterPage() {
               <span style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 {currentUser?.full_name}
               </span>
-              <span className="badge badge-emerald" style={{ fontSize: '0.65rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                 {currentUser?.tutoring_enrolled ? `Tutoring Fellow (${currentUser.tutoring_track_name})` : 'Verified Candidate'}
               </span>
             </div>
@@ -130,7 +130,7 @@ export default function CBTExamCenterPage() {
             <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
               {attempts.length} Tests
             </span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Completed Attempts</span>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Completed Attempts</span>
           </div>
 
           <div style={{
@@ -194,7 +194,7 @@ export default function CBTExamCenterPage() {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                     <span className={`badge ${diffClass}`}>{exam.difficulty}</span>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{exam.category}</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{exam.category}</span>
                   </div>
 
                   <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '0.75rem', lineHeight: 1.3 }}>
@@ -220,21 +220,21 @@ export default function CBTExamCenterPage() {
                       <span style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                         {exam.duration_minutes}m
                       </span>
-                      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Duration</span>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Duration</span>
                     </div>
 
                     <div>
                       <span style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
                         {exam.total_questions}
                       </span>
-                      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Questions</span>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Questions</span>
                     </div>
 
                     <div>
                       <span style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--accent-amber)', display: 'block' }}>
                         {exam.passing_score_percent}%
                       </span>
-                      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Pass Mark</span>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Pass Mark</span>
                     </div>
                   </div>
                 </div>
@@ -312,7 +312,7 @@ export default function CBTExamCenterPage() {
                       <span style={{ fontSize: '1.05rem', fontWeight: 800, color: att.passed ? 'var(--accent-emerald)' : 'var(--accent-rose)' }}>
                         {att.score}%
                       </span>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginLeft: '0.35rem' }}>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginLeft: '0.35rem' }}>
                         ({att.correct_count}/{att.total_questions})
                       </span>
                     </td>

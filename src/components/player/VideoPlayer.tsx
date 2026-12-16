@@ -186,7 +186,7 @@ export default function VideoPlayer({
           display: 'flex',
           alignItems: 'center',
           gap: '0.4rem',
-          fontSize: '0.75rem',
+          fontSize: '0.8125rem',
           fontWeight: 700,
           boxShadow: '0 4px 12px rgba(16, 185, 129, 0.4)',
           zIndex: 10,
@@ -320,7 +320,7 @@ export default function VideoPlayer({
             <button
               onClick={changePlaybackRate}
               className="btn btn-secondary btn-sm"
-              style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem', borderRadius: '0.35rem' }}
+              style={{ padding: '0.2rem 0.5rem', fontSize: '0.8125rem', borderRadius: '0.35rem' }}
             >
               {playbackRate}x
             </button>

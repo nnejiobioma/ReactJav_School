@@ -333,7 +333,7 @@ export default function ProfileEditPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.35rem',
-                  fontSize: '0.74rem',
+                  fontSize: '0.8125rem',
                   fontWeight: 700,
                   color: '#10b981',
                   background: 'rgba(16, 185, 129, 0.12)',
@@ -824,7 +824,7 @@ export default function ProfileEditPage() {
                     style={{ paddingLeft: '2.5rem' }}
                   />
                 </div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
                   This name appears on course certificates, transcripts, and classroom discussions.
                 </span>
               </div>
@@ -835,7 +835,7 @@ export default function ProfileEditPage() {
                   <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                     Primary Registered Email
                   </label>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                     <Lock size={12} /> Managed by Auth Provider
                   </span>
                 </div>
@@ -864,7 +864,7 @@ export default function ProfileEditPage() {
                   placeholder="Share a brief introduction about yourself, your technical ambitions, programming experience, and what you aim to achieve at ReactJav..."
                   style={{ resize: 'vertical', lineHeight: 1.5 }}
                 />
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
                   Brief statement visible on student profiles and faculty mentorship portals.
                 </span>
               </div>

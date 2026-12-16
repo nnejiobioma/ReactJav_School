@@ -81,7 +81,7 @@ export default function IntranetHubPage() {
               background: 'rgba(16, 185, 129, 0.15)',
               border: '1px solid rgba(16, 185, 129, 0.35)',
               color: '#34d399',
-              fontSize: '0.78rem',
+              fontSize: '0.8125rem',
               fontWeight: 600,
               marginBottom: '0.75rem',
             }}>
@@ -116,7 +116,7 @@ export default function IntranetHubPage() {
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', display: 'block' }}>
                   {currentUser?.full_name || 'Enrolled Student'}
                 </span>
-                <span style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.8125rem', color: '#10b981', fontWeight: 600 }}>
                   {currentUser?.tutoring_enrolled 
                     ? `● Tutoring Fellow (${currentUser.tutoring_track_name || 'Active'})`
                     : `● Cleared Fellow (${currentUser?.subscription_plan || 'Annual Pass'})`}
@@ -130,15 +130,15 @@ export default function IntranetHubPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               color: 'var(--text-muted)',
             }}>
               <div>
-                <span style={{ display: 'block', fontSize: '0.68rem' }}>MATRICULATION</span>
+                <span style={{ display: 'block', fontSize: '0.8125rem' }}>MATRICULATION</span>
                 <span style={{ fontFamily: 'monospace', color: 'var(--text-primary)' }}>RJ-2026-089</span>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <span style={{ display: 'block', fontSize: '0.68rem' }}>CAMPUS KEY</span>
+                <span style={{ display: 'block', fontSize: '0.8125rem' }}>CAMPUS KEY</span>
                 <span style={{ fontFamily: 'monospace', color: 'var(--primary)' }}>
                   {currentUser?.payment_reference || 'SEC-INTRANET-PASS'}
                 </span>
@@ -153,7 +153,7 @@ export default function IntranetHubPage() {
                   setIsRecordModalOpen(true);
                 }}
                 className="btn btn-secondary btn-sm"
-                style={{ width: '100%', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
+                style={{ width: '100%', fontSize: '0.8125rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
                 title="View, manage, or print official student academic transcript"
               >
                 <GraduationCap size={14} color="var(--primary)" />
@@ -187,14 +187,14 @@ export default function IntranetHubPage() {
               }}>
                 <div style={{ maxWidth: '640px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-                    <span className="badge badge-emerald" style={{ fontSize: '0.72rem' }}>
+                    <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                       1-on-1 Direct Tutoring Pathway
                     </span>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                       Pacing: {currentUser.tutoring_frequency || '2x per week'}
                     </span>
                     <span style={{ color: 'var(--border-subtle)' }}>•</span>
-                    <span style={{ fontSize: '0.75rem', color: '#34d399', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.8125rem', color: '#34d399', fontWeight: 700 }}>
                       Intranet Clearance: 100% Guaranteed
                     </span>
                   </div>
@@ -288,7 +288,7 @@ export default function IntranetHubPage() {
                   <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     Track Study Modules & Curriculum Roadmap
                   </span>
-                  <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>
+                  <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                     Certification: {trackData.certification}
                   </span>
                 </div>
@@ -320,7 +320,7 @@ export default function IntranetHubPage() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         color: i === 0 ? '#10b981' : 'var(--text-muted)',
-                        fontSize: '0.7rem',
+                        fontSize: '0.75rem',
                         fontWeight: 700,
                         flexShrink: 0,
                       }}>
@@ -628,10 +628,10 @@ export default function IntranetHubPage() {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                     <span className={`badge ${
                       b.priority === 'high' ? 'badge-amber' : b.priority === 'urgent' ? 'badge-red' : 'badge-primary'
-                    }`} style={{ fontSize: '0.65rem' }}>
+                    }`} style={{ fontSize: '0.8125rem' }}>
                       {b.category} • {b.priority.toUpperCase()}
                     </span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                       {new Date(b.created_at).toLocaleDateString()}
                     </span>
                   </div>
@@ -643,7 +643,7 @@ export default function IntranetHubPage() {
                     {b.content}
                   </p>
 
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     Posted by: <strong style={{ color: 'var(--text-primary)' }}>{b.author}</strong> ({b.author_role})
                   </div>
                 </div>
@@ -677,7 +677,7 @@ export default function IntranetHubPage() {
                   <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
                     PostgreSQL RLS Architecture Blueprints (.pdf)
                   </h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     Complete schema migration, row-level policy templates, and role definitions.
                   </span>
                 </div>
@@ -704,7 +704,7 @@ export default function IntranetHubPage() {
                   <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
                     CBT Exam Preparatory Question Bank (.json)
                   </h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     150 practice questions spanning Next.js App Router, SSR, and Supabase Auth.
                   </span>
                 </div>
@@ -731,7 +731,7 @@ export default function IntranetHubPage() {
                   <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
                     Live Virtual Room Presenter SDK (.zip)
                   </h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     WebRTC signaling adapter, slide deck renderer, and screen pen hooks.
                   </span>
                 </div>

@@ -249,7 +249,7 @@ export default function StudentRecordModal({
                 <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', display: 'block' }}>
                   Official Student Academic Record & Transcript
                 </span>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                   Matriculation Registry • Verified True Copy
                 </span>
               </div>
@@ -393,7 +393,7 @@ export default function StudentRecordModal({
                   </span>
                   <span 
                     className="print-muted-text"
-                    style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                   >
                     Issued: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                   </span>
@@ -419,7 +419,7 @@ export default function StudentRecordModal({
                 >
                   Candidate Biographical & Matriculation Record
                 </h2>
-                <span className="badge badge-emerald print-badge-passed" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
+                <span className="badge badge-emerald print-badge-passed" style={{ fontSize: '0.8125rem', fontWeight: 700 }}>
                   <Check size={13} style={{ marginRight: '0.3rem' }} />
                   {currentUser.tutoring_enrolled ? 'Direct Tutoring Fellow (Active)' : 'Verified Active Scholar'}
                 </span>
@@ -433,7 +433,7 @@ export default function StudentRecordModal({
                 <div>
                   <span 
                     className="print-muted-text"
-                    style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
                   >
                     FULL STUDENT NAME
                   </span>
@@ -448,7 +448,7 @@ export default function StudentRecordModal({
                 <div>
                   <span 
                     className="print-muted-text"
-                    style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
                   >
                     MATRICULATION / STUDENT ID
                   </span>
@@ -463,7 +463,7 @@ export default function StudentRecordModal({
                 <div>
                   <span 
                     className="print-muted-text"
-                    style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
                   >
                     STUDENT EMAIL
                   </span>
@@ -478,7 +478,7 @@ export default function StudentRecordModal({
                 <div>
                   <span 
                     className="print-muted-text"
-                    style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
                   >
                     ACADEMIC TRACK
                   </span>
@@ -495,7 +495,7 @@ export default function StudentRecordModal({
                 <div>
                   <span 
                     className="print-muted-text"
-                    style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
                   >
                     ADMISSION COHORT
                   </span>
@@ -510,7 +510,7 @@ export default function StudentRecordModal({
                 <div>
                   <span 
                     className="print-muted-text"
-                    style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}
                   >
                     INTRANET FELLOWSHIP CLEARANCE
                   </span>
@@ -543,7 +543,7 @@ export default function StudentRecordModal({
               >
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}
                 >
                   Cumulative GPA
                 </span>
@@ -553,7 +553,7 @@ export default function StudentRecordModal({
                 >
                   3.92 <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>/ 4.0</span>
                 </span>
-                <span style={{ fontSize: '0.7rem', color: 'var(--accent-emerald)', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--accent-emerald)', fontWeight: 700 }}>
                   First Class Honours
                 </span>
               </div>
@@ -570,7 +570,7 @@ export default function StudentRecordModal({
               >
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}
                 >
                   Courses Completed
                 </span>
@@ -582,7 +582,7 @@ export default function StudentRecordModal({
                 </span>
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}
+                  style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                 >
                   {totalCompletedLessons} Lessons Mastered
                 </span>
@@ -600,7 +600,7 @@ export default function StudentRecordModal({
               >
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}
                 >
                   CDT/CBT Exam Velocity
                 </span>
@@ -612,7 +612,7 @@ export default function StudentRecordModal({
                 </span>
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}
+                  style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                 >
                   Avg Score: {averageCbtScore}%
                 </span>
@@ -630,7 +630,7 @@ export default function StudentRecordModal({
               >
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}
                 >
                   IDE & Lab Practice
                 </span>
@@ -642,7 +642,7 @@ export default function StudentRecordModal({
                 </span>
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}
+                  style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                 >
                   5-Day Streak Active
                 </span>
@@ -739,7 +739,7 @@ export default function StudentRecordModal({
                             </span>
                             <span 
                               className="print-muted-text"
-                              style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                              style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                             >
                               Code: CRS-{course.id.slice(4, 12).toUpperCase()} • {course.level}
                             </span>
@@ -760,7 +760,7 @@ export default function StudentRecordModal({
                               </span>
                               <span 
                                 className="print-muted-text"
-                                style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                                style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                               >
                                 ({stats.completedLessons}/{stats.totalLessons} lessons)
                               </span>
@@ -768,11 +768,11 @@ export default function StudentRecordModal({
                           </td>
                           <td style={{ padding: '0.85rem 1rem' }}>
                             {isComplete ? (
-                              <span className="badge badge-emerald print-badge-passed" style={{ fontSize: '0.75rem' }}>
+                              <span className="badge badge-emerald print-badge-passed" style={{ fontSize: '0.8125rem' }}>
                                 Completed
                               </span>
                             ) : (
-                              <span className="badge badge-primary" style={{ fontSize: '0.75rem' }}>
+                              <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                                 Ongoing
                               </span>
                             )}
@@ -813,7 +813,7 @@ export default function StudentRecordModal({
                   </div>
                   <span 
                     className="print-muted-text"
-                    style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                   >
                     Monthly Validation: {tutoringSummary?.month_label || 'September 2026'}
                   </span>
@@ -837,13 +837,13 @@ export default function StudentRecordModal({
                 >
                   <p 
                     className="print-muted-text"
-                    style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0 }}
+                    style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}
                   >
                     <strong style={{ color: '#34d399' }}>Dual-Signoff Rule:</strong> Attendance sessions are valid and accepted <em>only</em> if both the Student Fellow and Instructor have checked the verification box. Single-signature sessions are invalid.
                   </p>
                   <span 
                     className="badge badge-emerald print-badge-passed"
-                    style={{ fontSize: '0.75rem', fontWeight: 700 }}
+                    style={{ fontSize: '0.8125rem', fontWeight: 700 }}
                   >
                     {tutoringSummary?.attendance_percentage || 0}% Monthly Verified
                   </span>
@@ -923,7 +923,7 @@ export default function StudentRecordModal({
                                 </span>
                                 <span 
                                   className="print-muted-text"
-                                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                                  style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                                 >
                                   {new Date(session.session_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} • {session.session_time} • {session.track_name}
                                 </span>
@@ -958,11 +958,11 @@ export default function StudentRecordModal({
                               </td>
                               <td style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>
                                 {isValid ? (
-                                  <span className="badge badge-emerald print-badge-passed" style={{ fontSize: '0.72rem' }}>
+                                  <span className="badge badge-emerald print-badge-passed" style={{ fontSize: '0.8125rem' }}>
                                     Accepted (Valid)
                                   </span>
                                 ) : (
-                                  <span className="badge badge-amber" style={{ fontSize: '0.72rem' }}>
+                                  <span className="badge badge-amber" style={{ fontSize: '0.8125rem' }}>
                                     Invalid (Incomplete)
                                   </span>
                                 )}
@@ -1004,7 +1004,7 @@ export default function StudentRecordModal({
                 </div>
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                  style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                 >
                   Timed Proctor Verification Logged
                 </span>
@@ -1088,7 +1088,7 @@ export default function StudentRecordModal({
                               </span>
                               <span 
                                 className="print-muted-text"
-                                style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                                style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                               >
                                 Code: CBT-{attempt.exam_id.slice(-6).toUpperCase()} • Duration: {Math.round(attempt.time_spent_seconds / 60)} mins
                               </span>
@@ -1112,18 +1112,18 @@ export default function StudentRecordModal({
                               </span>
                               <span 
                                 className="print-muted-text"
-                                style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginLeft: '0.35rem' }}
+                                style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginLeft: '0.35rem' }}
                               >
                                 ({attempt.correct_count}/{attempt.total_questions} correct)
                               </span>
                             </td>
                             <td style={{ padding: '0.85rem 1rem' }}>
                               {attempt.passed ? (
-                                <span className="badge badge-emerald print-badge-passed" style={{ fontSize: '0.75rem' }}>
+                                <span className="badge badge-emerald print-badge-passed" style={{ fontSize: '0.8125rem' }}>
                                   PASSED
                                 </span>
                               ) : (
-                                <span className="badge badge-amber" style={{ fontSize: '0.75rem' }}>
+                                <span className="badge badge-amber" style={{ fontSize: '0.8125rem' }}>
                                   RE-TEST
                                 </span>
                               )}
@@ -1133,7 +1133,7 @@ export default function StudentRecordModal({
                                 className="print-dark-text"
                                 style={{
                                   fontFamily: 'var(--font-mono)',
-                                  fontSize: '0.75rem',
+                                  fontSize: '0.8125rem',
                                   color: 'var(--primary)',
                                   background: 'rgba(99, 102, 241, 0.1)',
                                   padding: '0.2rem 0.5rem',
@@ -1299,7 +1299,7 @@ export default function StudentRecordModal({
                 </span>
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                  style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                 >
                   Academic Registrar & Dean of Examinations
                 </span>
@@ -1331,7 +1331,7 @@ export default function StudentRecordModal({
                 </span>
                 <span 
                   className="print-muted-text"
-                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                  style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                 >
                   Head of Faculty, Software Engineering
                 </span>
@@ -1346,7 +1346,7 @@ export default function StudentRecordModal({
                 background: 'rgba(99, 102, 241, 0.05)',
               }}>
                 <span style={{
-                  fontSize: '0.7rem',
+                  fontSize: '0.75rem',
                   letterSpacing: '0.15em',
                   textTransform: 'uppercase',
                   fontWeight: 800,
@@ -1358,11 +1358,11 @@ export default function StudentRecordModal({
                 </span>
                 <span 
                   className="print-dark-text"
-                  style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}
+                  style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}
                 >
                   Official Certified Academic Record
                 </span>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.35rem', fontFamily: 'var(--font-mono)' }}>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.35rem', fontFamily: 'var(--font-mono)' }}>
                   VERIFY: reactjav.io/verify/{matricNo}
                 </div>
               </div>
@@ -1418,7 +1418,7 @@ export default function StudentRecordModal({
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     Dispatch Academic Record via Email
                   </h3>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     Send official transcript to scholar, sponsor, or employer
                   </span>
                 </div>
@@ -1509,7 +1509,7 @@ export default function StudentRecordModal({
                       fontSize: '0.9rem',
                     }}
                   />
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
                     Candidate or third-party admissions/hiring office email
                   </span>
                 </div>

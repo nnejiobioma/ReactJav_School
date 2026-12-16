@@ -242,7 +242,7 @@ export default function QuizQuestionEditorModal({
                 <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
                   Checkpoint Assessment Builder
                 </h3>
-                <span className="badge badge-amber" style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem' }}>
+                <span className="badge badge-amber" style={{ fontSize: '0.8125rem', padding: '0.15rem 0.5rem' }}>
                   {questions.length} {questions.length === 1 ? 'Question' : 'Questions'}
                 </span>
               </div>
@@ -338,7 +338,7 @@ export default function QuizQuestionEditorModal({
                   background: 'none',
                   border: 'none',
                   color: 'var(--accent-amber)',
-                  fontSize: '0.75rem',
+                  fontSize: '0.8125rem',
                   fontWeight: 600,
                   cursor: 'pointer',
                   display: 'flex',
@@ -380,13 +380,13 @@ export default function QuizQuestionEditorModal({
                     }}>
                       Question #{idx + 1}
                     </span>
-                    <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                       {q.options.length} options
                     </span>
                   </div>
 
                   <p style={{
-                    fontSize: '0.75rem',
+                    fontSize: '0.8125rem',
                     color: 'var(--text-secondary)',
                     margin: 0,
                     overflow: 'hidden',
@@ -475,7 +475,7 @@ export default function QuizQuestionEditorModal({
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.3rem',
-                      fontSize: '0.75rem',
+                      fontSize: '0.8125rem',
                     }}
                     title="Delete question"
                   >
@@ -516,7 +516,7 @@ export default function QuizQuestionEditorModal({
                     <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', display: 'block' }}>
                       Answer Options (Select the correct option with the radio button)
                     </label>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                       Students will select from these options during the Checkpoint Assessment.
                     </span>
                   </div>
@@ -525,7 +525,7 @@ export default function QuizQuestionEditorModal({
                     type="button"
                     onClick={handleAddOption}
                     className="btn btn-secondary btn-sm"
-                    style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8125rem' }}
                   >
                     <Plus size={13} />
                     <span>Add Option</span>
@@ -596,7 +596,7 @@ export default function QuizQuestionEditorModal({
                             alignItems: 'center',
                             gap: '0.25rem',
                             color: 'var(--accent-emerald)',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8125rem',
                             fontWeight: 700,
                             flexShrink: 0,
                           }}>
@@ -636,7 +636,7 @@ export default function QuizQuestionEditorModal({
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.4rem' }}>
                   Explanation / Answer Rationale
                 </label>
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
+                <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
                   Shown to students immediately after submitting their choice to reinforce learning.
                 </p>
                 <textarea

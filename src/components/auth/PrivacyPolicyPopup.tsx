@@ -121,7 +121,7 @@ export default function PrivacyPolicyPopup() {
             <span
               style={{
                 display: 'inline-block',
-                fontSize: '0.7rem',
+                fontSize: '0.75rem',
                 fontWeight: 700,
                 padding: '0.2rem 0.65rem',
                 borderRadius: '9999px',

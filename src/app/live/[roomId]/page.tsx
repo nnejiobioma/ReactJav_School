@@ -893,7 +893,7 @@ videoElement.srcObject = displayStream;`,
             <h2 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', fontWeight: 700, lineHeight: 1.2 }}>
               {room.title}
             </h2>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
               Host: {room.instructor_name} • {participants.length} connected
             </span>
           </div>
@@ -909,7 +909,7 @@ videoElement.srcObject = displayStream;`,
               background: 'rgba(245, 158, 11, 0.15)',
               border: '1px solid rgba(245, 158, 11, 0.4)',
               color: 'var(--accent-amber)',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               fontWeight: 600,
             }}>
               <DoorOpen size={13} />
@@ -925,7 +925,7 @@ videoElement.srcObject = displayStream;`,
                   color: 'var(--text-primary)',
                   borderRadius: '0.25rem',
                   padding: '0.1rem 0.4rem',
-                  fontSize: '0.65rem',
+                  fontSize: '0.8125rem',
                   cursor: 'pointer',
                   fontWeight: 700,
                 }}
@@ -1052,7 +1052,7 @@ videoElement.srcObject = displayStream;`,
                 boxShadow: '0 0 8px #ef4444',
                 animation: isRecordingPaused ? 'none' : 'pulse 1s infinite',
               }} />
-              <span style={{ fontSize: '0.75rem', color: '#fca5a5', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+              <span style={{ fontSize: '0.8125rem', color: '#fca5a5', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                 REC {formatRecordingTime(recordingSeconds)}
               </span>
               <button
@@ -1068,7 +1068,7 @@ videoElement.srcObject = displayStream;`,
                   background: '#ef4444',
                   border: 'none',
                   color: '#ffffff',
-                  fontSize: '0.65rem',
+                  fontSize: '0.8125rem',
                   padding: '0.15rem 0.45rem',
                   borderRadius: '0.25rem',
                   fontWeight: 700,
@@ -1083,7 +1083,7 @@ videoElement.srcObject = displayStream;`,
             <button
               onClick={startMeetingRecording}
               className="btn btn-secondary btn-sm"
-              style={{ fontSize: '0.75rem', padding: '0.35rem 0.65rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+              style={{ fontSize: '0.8125rem', padding: '0.35rem 0.65rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
               title="Record Meeting Session"
             >
               <Disc size={14} color="#ef4444" />
@@ -1095,7 +1095,7 @@ videoElement.srcObject = displayStream;`,
           <button
             onClick={() => setShowBreakoutModal(true)}
             className="btn btn-secondary btn-sm"
-            style={{ fontSize: '0.75rem', padding: '0.35rem 0.65rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+            style={{ fontSize: '0.8125rem', padding: '0.35rem 0.65rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
             title="Manage Breakout Sessions"
           >
             <DoorOpen size={14} color="var(--accent-amber)" />
@@ -1208,7 +1208,7 @@ videoElement.srcObject = displayStream;`,
                         background: '#ffffff',
                         color: '#0284c7',
                         fontWeight: 700,
-                        fontSize: '0.75rem',
+                        fontSize: '0.8125rem',
                         padding: '0.3rem 0.85rem',
                         borderRadius: '0.4rem',
                       }}
@@ -1265,7 +1265,7 @@ videoElement.srcObject = displayStream;`,
                     background: 'rgba(0,0,0,0.6)',
                     padding: '0.3rem 0.6rem',
                     borderRadius: '0.4rem',
-                    fontSize: '0.75rem',
+                    fontSize: '0.8125rem',
                     color: '#c7d2fe',
                   }}>
                     Live Stream: Architecture Diagramming & Code Review
@@ -1316,7 +1316,7 @@ videoElement.srcObject = displayStream;`,
                         backdropFilter: 'blur(4px)',
                         padding: '0.2rem 0.5rem',
                         borderRadius: '0.35rem',
-                        fontSize: '0.75rem',
+                        fontSize: '0.8125rem',
                         color: '#ffffff',
                       }}>
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -1396,7 +1396,7 @@ videoElement.srcObject = displayStream;`,
                     <button
                       onClick={clearCanvas}
                       className="btn btn-secondary btn-sm"
-                      style={{ fontSize: '0.75rem', padding: '0.3rem 0.6rem' }}
+                      style={{ fontSize: '0.8125rem', padding: '0.3rem 0.6rem' }}
                     >
                       <RotateCcw size={13} />
                       <span>Clear Canvas</span>
@@ -1452,7 +1452,7 @@ videoElement.srcObject = displayStream;`,
                     <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       Shared Live Code Workspace
                     </span>
-                    <span className="badge badge-cyan" style={{ fontSize: '0.65rem' }}>
+                    <span className="badge badge-cyan" style={{ fontSize: '0.8125rem' }}>
                       {codeLanguage}
                     </span>
                   </div>
@@ -1544,14 +1544,14 @@ videoElement.srcObject = displayStream;`,
                         boxShadow: '0 0 10px #06b6d4',
                         animation: 'pulse 1.5s infinite',
                       }} />
-                      <span className="badge badge-cyan" style={{ fontSize: '0.7rem', fontWeight: 700 }}>
+                      <span className="badge badge-cyan" style={{ fontSize: '0.8125rem', fontWeight: 700 }}>
                         {screenShareSource === 'live' ? 'LIVE SCREEN CAPTURE' : 'PRESENTATION SLIDES'}
                       </span>
                     </div>
                     <span style={{ fontSize: '0.85rem', color: '#ffffff', fontWeight: 600 }}>
                       {screenShareSharer}&apos;s Screen
                     </span>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                       • 1080p 60fps
                     </span>
                   </div>
@@ -1575,7 +1575,7 @@ videoElement.srcObject = displayStream;`,
                       }}
                       style={{
                         padding: '0.25rem 0.65rem',
-                        fontSize: '0.75rem',
+                        fontSize: '0.8125rem',
                         borderRadius: '0.35rem',
                         background: screenShareSource === 'live' ? 'var(--bg-surface-elevated)' : 'transparent',
                         color: screenShareSource === 'live' ? '#38bdf8' : 'var(--text-muted)',
@@ -1595,7 +1595,7 @@ videoElement.srcObject = displayStream;`,
                       onClick={() => setScreenShareSource('demo')}
                       style={{
                         padding: '0.25rem 0.65rem',
-                        fontSize: '0.75rem',
+                        fontSize: '0.8125rem',
                         borderRadius: '0.35rem',
                         background: screenShareSource === 'demo' ? 'var(--bg-surface-elevated)' : 'transparent',
                         color: screenShareSource === 'demo' ? '#a5b4fc' : 'var(--text-muted)',
@@ -1619,7 +1619,7 @@ videoElement.srcObject = displayStream;`,
                       className={`btn btn-sm ${isAnnotating ? 'btn-primary' : 'btn-secondary'}`}
                       style={{
                         padding: '0.3rem 0.75rem',
-                        fontSize: '0.75rem',
+                        fontSize: '0.8125rem',
                         background: isAnnotating ? 'linear-gradient(135deg, #8b5cf6, #06b6d4)' : undefined,
                         borderColor: isAnnotating ? '#a855f7' : undefined,
                         boxShadow: isAnnotating ? '0 0 14px rgba(168, 85, 247, 0.45)' : undefined,
@@ -1636,7 +1636,7 @@ videoElement.srcObject = displayStream;`,
                     <button
                       onClick={toggleFullscreen}
                       className="btn btn-secondary btn-sm"
-                      style={{ padding: '0.3rem 0.65rem', fontSize: '0.75rem' }}
+                      style={{ padding: '0.3rem 0.65rem', fontSize: '0.8125rem' }}
                       title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Stage'}
                     >
                       {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
@@ -1648,7 +1648,7 @@ videoElement.srcObject = displayStream;`,
                       className="btn btn-sm"
                       style={{
                         padding: '0.3rem 0.75rem',
-                        fontSize: '0.75rem',
+                        fontSize: '0.8125rem',
                         background: 'rgba(239, 68, 68, 0.2)',
                         color: '#f87171',
                         border: '1px solid rgba(239, 68, 68, 0.4)',
@@ -1730,10 +1730,10 @@ videoElement.srcObject = displayStream;`,
                       {/* Slide Header */}
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                          <span className="badge badge-cyan" style={{ fontSize: '0.75rem' }}>
+                          <span className="badge badge-cyan" style={{ fontSize: '0.8125rem' }}>
                             {demoSlides[demoSlideIndex].badge}
                           </span>
-                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                          <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                             Presenter: {screenShareSharer} & Instructors
                           </span>
                         </div>
@@ -1810,7 +1810,7 @@ videoElement.srcObject = displayStream;`,
                               <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b' }} />
                               <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981' }} />
                             </div>
-                            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+                            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                               architecture.ts
                             </span>
                           </div>
@@ -1927,7 +1927,7 @@ videoElement.srcObject = displayStream;`,
                       background: 'linear-gradient(to bottom, rgba(0,0,0,0.7), transparent)',
                       zIndex: 2,
                     }}>
-                      <span style={{ fontSize: '0.65rem', color: '#38bdf8', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.8125rem', color: '#38bdf8', fontWeight: 700 }}>
                         SPEAKER PiP
                       </span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
@@ -1946,7 +1946,7 @@ videoElement.srcObject = displayStream;`,
                       justifyContent: 'space-between',
                       zIndex: 2,
                     }}>
-                      <span style={{ fontSize: '0.7rem', color: '#ffffff', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: '0.8125rem', color: '#ffffff', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {room.instructor_name}
                       </span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
@@ -2028,7 +2028,7 @@ videoElement.srcObject = displayStream;`,
                               background: annotationTool === 'pen' ? '#8b5cf6' : 'transparent',
                               color: annotationTool === 'pen' ? '#ffffff' : 'var(--text-muted)',
                               border: 'none',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8125rem',
                               fontWeight: 600,
                               cursor: 'pointer',
                               display: 'flex',
@@ -2048,7 +2048,7 @@ videoElement.srcObject = displayStream;`,
                               background: annotationTool === 'highlighter' ? '#f59e0b' : 'transparent',
                               color: annotationTool === 'highlighter' ? '#ffffff' : 'var(--text-muted)',
                               border: 'none',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8125rem',
                               fontWeight: 600,
                               cursor: 'pointer',
                               display: 'flex',
@@ -2068,7 +2068,7 @@ videoElement.srcObject = displayStream;`,
                               background: annotationTool === 'laser' ? '#ef4444' : 'transparent',
                               color: annotationTool === 'laser' ? '#ffffff' : 'var(--text-muted)',
                               border: 'none',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8125rem',
                               fontWeight: 600,
                               cursor: 'pointer',
                               display: 'flex',
@@ -2088,7 +2088,7 @@ videoElement.srcObject = displayStream;`,
                               background: annotationTool === 'eraser' ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
                               color: annotationTool === 'eraser' ? '#ffffff' : 'var(--text-muted)',
                               border: 'none',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8125rem',
                               fontWeight: 600,
                               cursor: 'pointer',
                               display: 'flex',
@@ -2133,7 +2133,7 @@ videoElement.srcObject = displayStream;`,
                                 background: annotationSize === sz ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
                                 border: 'none',
                                 color: annotationSize === sz ? '#ffffff' : 'var(--text-muted)',
-                                fontSize: '0.65rem',
+                                fontSize: '0.75rem',
                                 fontWeight: 700,
                                 cursor: 'pointer',
                                 display: 'flex',
@@ -2154,7 +2154,7 @@ videoElement.srcObject = displayStream;`,
                               background: 'transparent',
                               border: 'none',
                               color: 'var(--text-muted)',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8125rem',
                               cursor: 'pointer',
                               display: 'flex',
                               alignItems: 'center',
@@ -2174,7 +2174,7 @@ videoElement.srcObject = displayStream;`,
                               color: '#ffffff',
                               borderRadius: '9999px',
                               padding: '0.2rem 0.6rem',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8125rem',
                               fontWeight: 600,
                               cursor: 'pointer',
                               display: 'flex',
@@ -2486,7 +2486,7 @@ videoElement.srcObject = displayStream;`,
                             {m.sender_name}
                           </span>
                         </div>
-                        <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{m.timestamp}</span>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{m.timestamp}</span>
                       </div>
 
                       <p style={{ fontSize: '0.825rem', color: 'var(--text-primary)', lineHeight: 1.4 }}>
@@ -2560,7 +2560,7 @@ videoElement.srcObject = displayStream;`,
                         <span style={{ fontSize: '0.825rem', fontWeight: 600, color: '#ffffff', display: 'block' }}>
                           {p.name}
                         </span>
-                        <span className={`badge ${p.role === 'instructor' ? 'badge-emerald' : 'badge-primary'}`} style={{ fontSize: '0.6rem', padding: '0.05rem 0.35rem' }}>
+                        <span className={`badge ${p.role === 'instructor' ? 'badge-emerald' : 'badge-primary'}`} style={{ fontSize: '0.8125rem', padding: '0.05rem 0.35rem' }}>
                           {p.role}
                         </span>
                       </div>
@@ -2605,9 +2605,9 @@ videoElement.srcObject = displayStream;`,
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{q.student}</span>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{q.student}</span>
                       {q.answered && (
-                        <span className="badge badge-emerald" style={{ fontSize: '0.6rem' }}>
+                        <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                           Answered Live
                         </span>
                       )}
@@ -2618,7 +2618,7 @@ videoElement.srcObject = displayStream;`,
                     <button
                       onClick={() => handleUpvoteQuestion(q.id)}
                       className="btn btn-outline btn-sm"
-                      style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}
+                      style={{ fontSize: '0.8125rem', padding: '0.2rem 0.5rem' }}
                     >
                       <ThumbsUp size={12} />
                       <span>{q.upvotes} Upvotes</span>
@@ -2678,7 +2678,7 @@ videoElement.srcObject = displayStream;`,
                   <h3 style={{ fontSize: '1.1rem', color: '#ffffff', fontWeight: 700 }}>
                     Session Recording Ready
                   </h3>
-                  <span style={{ fontSize: '0.75rem', color: '#fca5a5' }}>
+                  <span style={{ fontSize: '0.8125rem', color: '#fca5a5' }}>
                     Uploaded & Verified • Cloud Archive
                   </span>
                 </div>
@@ -2708,19 +2708,19 @@ videoElement.srcObject = displayStream;`,
                 marginBottom: '1.25rem',
               }}>
                 <div>
-                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>RECORDING LENGTH</span>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>RECORDING LENGTH</span>
                   <span style={{ fontSize: '1rem', color: '#ffffff', fontWeight: 700 }}>{savedRecordingInfo.duration}</span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>FILE SIZE</span>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>FILE SIZE</span>
                   <span style={{ fontSize: '1rem', color: '#6ee7b7', fontWeight: 700 }}>{savedRecordingInfo.size}</span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>RESOLUTION</span>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>RESOLUTION</span>
                   <span style={{ fontSize: '0.85rem', color: '#ffffff', fontWeight: 600 }}>1080p 60fps WebM / MP4</span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>STORAGE LOCATION</span>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>STORAGE LOCATION</span>
                   <span style={{ fontSize: '0.85rem', color: '#38bdf8', fontWeight: 600 }}>Supabase Storage</span>
                 </div>
               </div>
@@ -2730,7 +2730,7 @@ videoElement.srcObject = displayStream;`,
                 padding: '0.75rem 1rem',
                 borderRadius: '0.5rem',
                 border: '1px solid var(--border-subtle)',
-                fontSize: '0.75rem',
+                fontSize: '0.8125rem',
                 color: 'var(--text-muted)',
                 fontFamily: 'var(--font-mono)',
                 wordBreak: 'break-all',
@@ -2813,7 +2813,7 @@ videoElement.srcObject = displayStream;`,
                   <h3 style={{ fontSize: '1.15rem', color: '#ffffff', fontWeight: 700 }}>
                     Breakout Sessions Manager
                   </h3>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     Small group peer collaboration & instructor office hours
                   </span>
                 </div>
@@ -2833,7 +2833,7 @@ videoElement.srcObject = displayStream;`,
               background: 'rgba(245, 158, 11, 0.08)',
               borderBottom: '1px solid rgba(245, 158, 11, 0.2)',
             }}>
-              <span style={{ fontSize: '0.75rem', color: '#fcd34d', fontWeight: 700, display: 'block', marginBottom: '0.4rem' }}>
+              <span style={{ fontSize: '0.8125rem', color: '#fcd34d', fontWeight: 700, display: 'block', marginBottom: '0.4rem' }}>
                 BROADCAST ANNOUNCEMENT TO ALL BREAKOUT SESSIONS
               </span>
               <form onSubmit={handleBroadcastMessage} style={{ display: 'flex', gap: '0.5rem' }}>
@@ -2881,7 +2881,7 @@ videoElement.srcObject = displayStream;`,
                             {br.name}
                           </h4>
                           {isCurrent && (
-                            <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>
+                            <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                               You are here
                             </span>
                           )}
@@ -2924,7 +2924,7 @@ videoElement.srcObject = displayStream;`,
                             />
                           ))}
                         </div>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                           {br.participants.map((p) => p.name.split(' ')[0]).join(', ')}
                         </span>
                       </div>
@@ -2934,7 +2934,7 @@ videoElement.srcObject = displayStream;`,
                           <button
                             onClick={leaveBreakoutRoom}
                             className="btn btn-outline btn-sm"
-                            style={{ fontSize: '0.75rem', padding: '0.3rem 0.75rem' }}
+                            style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem' }}
                           >
                             <span>Return to Main Room</span>
                           </button>
@@ -2942,7 +2942,7 @@ videoElement.srcObject = displayStream;`,
                           <button
                             onClick={() => joinBreakoutRoom(br.id)}
                             className="btn btn-primary btn-sm"
-                            style={{ fontSize: '0.75rem', padding: '0.3rem 0.75rem', background: 'var(--grad-primary)' }}
+                            style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem', background: 'var(--grad-primary)' }}
                           >
                             <DoorOpen size={13} />
                             <span>Join Breakout</span>
@@ -2964,7 +2964,7 @@ videoElement.srcObject = displayStream;`,
               alignItems: 'center',
               justifyContent: 'space-between',
             }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 {activeBreakoutRoomId ? 'Currently participating in a breakout group' : 'You are in the main meeting auditorium'}
               </span>
               <div style={{ display: 'flex', gap: '0.5rem' }}>

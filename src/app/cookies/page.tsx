@@ -187,7 +187,7 @@ export default function CookiePolicyPage() {
             background: 'rgba(16, 185, 129, 0.12)',
             border: '1px solid rgba(16, 185, 129, 0.3)',
             color: '#34d399',
-            fontSize: '0.75rem',
+            fontSize: '0.8125rem',
             fontWeight: 600,
           }}>
             <CheckCircle2 size={12} />
@@ -309,7 +309,7 @@ export default function CookiePolicyPage() {
               <span style={{
                 padding: '0.25rem 0.75rem',
                 borderRadius: '9999px',
-                fontSize: '0.72rem',
+                fontSize: '0.75rem',
                 fontWeight: 700,
                 color: cat.badgeColor,
                 background: cat.badgeBg,

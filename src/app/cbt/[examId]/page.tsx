@@ -196,7 +196,7 @@ export default function CBTActiveExamRunnerPage() {
               <h2 style={{ fontSize: '1.1rem', color: '#ffffff', lineHeight: 1.2 }}>
                 {exam.title}
               </h2>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 Candidate: {currentUser?.full_name} • Pass Mark: {exam.passing_score_percent}%
               </span>
             </div>
@@ -224,7 +224,7 @@ export default function CBTActiveExamRunnerPage() {
                 }}>
                   {formatTimeMMSS(secondsRemaining)}
                 </span>
-                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Remaining Time
                 </span>
               </div>
@@ -396,7 +396,7 @@ export default function CBTActiveExamRunnerPage() {
               <h4 style={{ fontSize: '1rem', color: '#ffffff', fontWeight: 700 }}>
                 Question Palette
               </h4>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 {answeredCount}/{exam.questions.length} answered
               </span>
             </div>
@@ -466,7 +466,7 @@ export default function CBTActiveExamRunnerPage() {
               display: 'flex',
               flexDirection: 'column',
               gap: '0.6rem',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               color: 'var(--text-secondary)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

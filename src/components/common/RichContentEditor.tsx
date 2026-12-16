@@ -278,7 +278,7 @@ export default function RichContentEditor({
     alignItems: 'center',
     justifyContent: 'center',
     gap: '0.28rem',
-    fontSize: '0.75rem',
+    fontSize: '0.8125rem',
     fontWeight: 600,
     transition: 'all 0.15s ease',
   };
@@ -321,7 +321,7 @@ export default function RichContentEditor({
               </label>
             )}
             {helperText && (
-              <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 {helperText}
               </span>
             )}
@@ -581,7 +581,7 @@ export default function RichContentEditor({
               color: viewMode === 'write' ? '#ffffff' : 'var(--text-secondary)',
               borderRadius: '0.3rem',
               padding: '0.25rem 0.55rem',
-              fontSize: '0.72rem',
+              fontSize: '0.8125rem',
               fontWeight: 700,
               cursor: 'pointer',
               display: 'flex',
@@ -601,7 +601,7 @@ export default function RichContentEditor({
               color: viewMode === 'split' ? '#ffffff' : 'var(--text-secondary)',
               borderRadius: '0.3rem',
               padding: '0.25rem 0.55rem',
-              fontSize: '0.72rem',
+              fontSize: '0.8125rem',
               fontWeight: 700,
               cursor: 'pointer',
               display: 'flex',
@@ -621,7 +621,7 @@ export default function RichContentEditor({
               color: viewMode === 'preview' ? '#ffffff' : 'var(--text-secondary)',
               borderRadius: '0.3rem',
               padding: '0.25rem 0.55rem',
-              fontSize: '0.72rem',
+              fontSize: '0.8125rem',
               fontWeight: 700,
               cursor: 'pointer',
               display: 'flex',
@@ -649,7 +649,7 @@ export default function RichContentEditor({
           }}
         >
           <div style={{ flex: '1 1 180px' }}>
-            <label style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.2rem' }}>
+            <label style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.2rem' }}>
               Link Label
             </label>
             <input
@@ -662,7 +662,7 @@ export default function RichContentEditor({
             />
           </div>
           <div style={{ flex: '2 1 240px' }}>
-            <label style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.2rem' }}>
+            <label style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.2rem' }}>
               Destination URL
             </label>
             <input
@@ -716,7 +716,7 @@ export default function RichContentEditor({
               <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 Insert Picture into Course Content
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 (Upload from computer, paste image URL, or pick a diagram — you can also drag & drop or Ctrl+V paste images!)
               </span>
             </div>
@@ -732,7 +732,7 @@ export default function RichContentEditor({
           {/* Caption & Display Width Controls */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
             <div>
-              <label style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.25rem' }}>
+              <label style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.25rem' }}>
                 Image Caption / Alt Text (Optional)
               </label>
               <input
@@ -746,7 +746,7 @@ export default function RichContentEditor({
             </div>
 
             <div>
-              <label style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.25rem' }}>
+              <label style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.25rem' }}>
                 Display Size in Lesson
               </label>
               <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -759,7 +759,7 @@ export default function RichContentEditor({
                       flex: 1,
                       padding: '0.42rem 0.5rem',
                       borderRadius: '0.45rem',
-                      fontSize: '0.78rem',
+                      fontSize: '0.8125rem',
                       fontWeight: 700,
                       cursor: 'pointer',
                       border: imageWidthInput === w ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
@@ -832,7 +832,7 @@ export default function RichContentEditor({
 
           {/* Option 3: Quick AI & Engineering Visuals Gallery */}
           <div>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.4rem' }}>
+            <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.4rem' }}>
               <Sparkles size={12} color="var(--primary)" />
               <span>Quick-Insert Course Illustrations:</span>
             </span>
@@ -862,7 +862,7 @@ export default function RichContentEditor({
                     alt={item.label}
                     style={{ width: '100%', height: '54px', objectFit: 'cover', borderRadius: '0.35rem', marginBottom: '0.25rem' }}
                   />
-                  <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--text-secondary)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {item.label}
                   </span>
                 </button>
@@ -916,7 +916,7 @@ export default function RichContentEditor({
             }}
           >
             {viewMode === 'split' && (
-              <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.65rem' }}>
+              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.65rem' }}>
                 Live Rich Text & Picture Preview
               </div>
             )}
@@ -944,7 +944,7 @@ export default function RichContentEditor({
             overflowX: 'auto',
           }}
         >
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+          <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
             Pictures in Content ({embeddedImages.length}):
           </span>
           {embeddedImages.map((img, idx) => (
@@ -966,7 +966,7 @@ export default function RichContentEditor({
                 alt={img.caption}
                 style={{ width: '28px', height: '22px', objectFit: 'cover', borderRadius: '0.25rem' }}
               />
-              <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', maxWidth: '110px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', maxWidth: '110px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {img.caption}
               </span>
               {(['45%', '70%', '100%'] as const).map((w) => (
@@ -978,7 +978,7 @@ export default function RichContentEditor({
                     border: 'none',
                     borderRadius: '0.25rem',
                     padding: '0.1rem 0.3rem',
-                    fontSize: '0.65rem',
+                    fontSize: '0.8125rem',
                     fontWeight: 700,
                     cursor: 'pointer',
                     background: img.width === w ? 'var(--primary)' : 'rgba(255,255,255,0.06)',

@@ -256,7 +256,7 @@ function ContactPageContent() {
             className="btn btn-sm"
             style={{
               padding: '0.25rem 0.65rem',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               borderRadius: '9999px',
               background: copiedEmail ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-surface-elevated)',
               color: copiedEmail ? '#10b981' : 'var(--text-secondary)',
@@ -667,7 +667,7 @@ function ContactPageContent() {
                   <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     ReactJav Global Academic Hubs
                   </h3>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                     Helsinki, Finland & Worldwide Remote Pods
                   </span>
                 </div>

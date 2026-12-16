@@ -480,7 +480,7 @@ function AuthContent() {
           background: isFirebaseConfigured() ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.12)',
           border: isFirebaseConfigured() ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(245, 158, 11, 0.3)',
           color: isFirebaseConfigured() ? '#10b981' : '#fbbf24',
-          fontSize: '0.72rem',
+          fontSize: '0.75rem',
           fontWeight: 700,
           marginTop: '0.75rem',
           textTransform: 'uppercase',
@@ -535,7 +535,7 @@ function AuthContent() {
           )}
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{
-              fontSize: '0.72rem',
+              fontSize: '0.75rem',
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
@@ -596,11 +596,11 @@ function AuthContent() {
                 <span style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   {currentUser.full_name || 'Active User'}
                 </span>
-                <span className={`badge ${currentUser.role === 'super_admin' ? 'badge-purple' : currentUser.role === 'admin' ? 'badge-amber' : currentUser.role === 'instructor' ? 'badge-emerald' : 'badge-primary'}`} style={{ fontSize: '0.65rem' }}>
+                <span className={`badge ${currentUser.role === 'super_admin' ? 'badge-purple' : currentUser.role === 'admin' ? 'badge-amber' : currentUser.role === 'instructor' ? 'badge-emerald' : 'badge-primary'}`} style={{ fontSize: '0.8125rem' }}>
                   {currentUser.role.toUpperCase().replace('_', ' ')}
                 </span>
               </div>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 {currentUser.email}
               </span>
             </div>

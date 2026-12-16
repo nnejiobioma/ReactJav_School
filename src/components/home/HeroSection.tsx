@@ -185,7 +185,7 @@ export default function HeroSection({
               padding: '0.25rem 0.75rem',
               borderRadius: '9999px',
               cursor: 'pointer',
-              fontSize: '0.78rem',
+              fontSize: '0.8125rem',
               fontWeight: 500,
               boxShadow: 'var(--shadow-sm)',
               transition: 'all 0.2s ease',
@@ -229,7 +229,7 @@ export default function HeroSection({
             <div style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
               {content.metric_1_value}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.2rem', fontWeight: 500 }}>
+            <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.2rem', fontWeight: 500 }}>
               {content.metric_1_label}
             </div>
           </div>
@@ -260,7 +260,7 @@ export default function HeroSection({
             <div style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
               {content.metric_2_value}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.2rem', fontWeight: 500 }}>
+            <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.2rem', fontWeight: 500 }}>
               {content.metric_2_label}
             </div>
           </div>
@@ -291,7 +291,7 @@ export default function HeroSection({
             <div style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
               {content.metric_3_value}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.2rem', fontWeight: 500 }}>
+            <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.2rem', fontWeight: 500 }}>
               {content.metric_3_label}
             </div>
           </div>
@@ -322,7 +322,7 @@ export default function HeroSection({
             <div style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
               {content.metric_4_value}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.2rem', fontWeight: 500 }}>
+            <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.2rem', fontWeight: 500 }}>
               {content.metric_4_label}
             </div>
           </div>

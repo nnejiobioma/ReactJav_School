@@ -218,7 +218,7 @@ function OnboardingContent() {
             <span style={{ display: 'block', fontSize: '0.9rem', fontWeight: 800 }}>
               Academic Programmes
             </span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
               Adult / Career / Full Curriculum Courses
             </span>
           </div>
@@ -262,7 +262,7 @@ function OnboardingContent() {
             <span style={{ display: 'block', fontSize: '0.9rem', fontWeight: 800 }}>
               1-on-1 Direct Tutoring
             </span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
               All Ages (5–17+), Minor Safety & Consent
             </span>
           </div>
@@ -304,7 +304,7 @@ function OnboardingContent() {
               <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>
                 Student Registration
               </span>
-              <span style={{ fontSize: '0.72rem', color: '#a5b4fc' }}>Current step</span>
+              <span style={{ fontSize: '0.8125rem', color: '#a5b4fc' }}>Current step</span>
             </div>
           </div>
 
@@ -337,7 +337,7 @@ function OnboardingContent() {
               <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
                 Programme & Tuition
               </span>
-              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Next: Select programme & pay</span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Next: Select programme & pay</span>
             </div>
           </div>
         </div>

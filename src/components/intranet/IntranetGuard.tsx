@@ -88,7 +88,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
           background: isStudent ? 'rgba(16, 185, 129, 0.08)' : 'rgba(99, 102, 241, 0.08)',
           borderBottom: isStudent ? '1px solid rgba(16, 185, 129, 0.25)' : '1px solid rgba(99, 102, 241, 0.25)',
           padding: '0.45rem 1rem',
-          fontSize: '0.78rem',
+          fontSize: '0.8125rem',
           backdropFilter: 'blur(10px)',
         }}>
           <div className="container" style={{
@@ -121,7 +121,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               {isStudent && currentUser?.payment_reference && (
-                <span style={{ color: 'var(--text-muted)', fontFamily: 'monospace', fontSize: '0.72rem' }}>
+                <span style={{ color: 'var(--text-muted)', fontFamily: 'monospace', fontSize: '0.8125rem' }}>
                   REF: {currentUser.payment_reference}
                 </span>
               )}
@@ -204,27 +204,27 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>Student Candidate</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>Student Candidate</span>
                 <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>{currentUser?.full_name}</span>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block' }}>{currentUser?.email}</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block' }}>{currentUser?.email}</span>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>Subscribed Tier</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>Subscribed Tier</span>
                 <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--primary)', textTransform: 'capitalize' }}>
                   {currentUser?.subscription_plan || 'Annual Campus Fellowship'}
                 </span>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>Payment Reference</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>Payment Reference</span>
                 <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent-emerald)', fontFamily: 'monospace' }}>
                   {currentUser?.payment_reference || 'TXN-REACTJAV-8921B'}
                 </span>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>Approval Status</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>Approval Status</span>
                 <span className="badge badge-amber" style={{ display: 'inline-block', marginTop: '0.2rem' }}>
                   Under Bursar Review
                 </span>
@@ -412,7 +412,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
             <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
               CBT Testing Center
             </h3>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               60-minute timed certification assessments, live question palette, and verified print slips.
             </p>
           </div>
@@ -438,7 +438,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
             <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
               Live Virtual Rooms
             </h3>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               Hardware 1080p screen share, breakout pods, real-time laser annotations, and faculty office hours.
             </p>
           </div>
@@ -464,7 +464,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
             <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
               Engineering Curricula
             </h3>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               Full course lecture streaming, interactive code quizzes, progress tracking, and repos.
             </p>
           </div>
@@ -520,7 +520,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
         }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.25rem' }}>
-              <span className="badge badge-emerald" style={{ fontSize: '0.7rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                 Instant Access Pathway
               </span>
               <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>

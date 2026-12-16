@@ -77,10 +77,10 @@ export default function TutoringBookingModal({ initialTrack, isOpen, onClose }: 
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.2rem' }}>
-              <span className="badge badge-emerald" style={{ fontSize: '0.65rem' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
                 1-on-1 Direct Tutoring
               </span>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                 ReactJav Academy
               </span>
             </div>

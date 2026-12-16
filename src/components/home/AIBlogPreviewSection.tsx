@@ -56,7 +56,7 @@ export default function AIBlogPreviewSection() {
               borderRadius: '0.3rem',
               color: 'var(--blog-accent-cyan)',
               fontFamily: 'var(--font-mono), monospace',
-              fontSize: '0.73rem',
+              fontSize: '0.75rem',
               fontWeight: 700,
               marginBottom: '0.75rem',
               letterSpacing: '0.06em',
@@ -148,7 +148,7 @@ export default function AIBlogPreviewSection() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   fontFamily: 'var(--font-mono), monospace',
-                  fontSize: '0.7rem',
+                  fontSize: '0.8125rem',
                   color: 'var(--blog-accent-cyan)',
                   marginBottom: '0.65rem',
                 }}
@@ -174,7 +174,7 @@ export default function AIBlogPreviewSection() {
                   padding: '0.18rem 0.55rem',
                   borderRadius: '0.2rem',
                   fontFamily: 'var(--font-mono), monospace',
-                  fontSize: '0.66rem',
+                  fontSize: '0.8125rem',
                   fontWeight: 800,
                   marginBottom: '0.75rem',
                 }}
@@ -214,7 +214,7 @@ export default function AIBlogPreviewSection() {
                 paddingTop: '0.85rem',
                 borderTop: '1px solid var(--blog-border)',
                 fontFamily: 'var(--font-mono), monospace',
-                fontSize: '0.74rem',
+                fontSize: '0.8125rem',
                 fontWeight: 800,
                 color: 'var(--blog-accent-emerald)',
               }}

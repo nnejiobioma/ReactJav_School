@@ -146,21 +146,21 @@ export default function CBTResultPage() {
             <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
               {attempt.correct_count} / {attempt.total_questions}
             </span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Correct Answers</span>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Correct Answers</span>
           </div>
 
           <div>
             <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
               {attempt.answered_count}
             </span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Questions Answered</span>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Questions Answered</span>
           </div>
 
           <div>
             <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>
               {formatDuration(attempt.time_spent_seconds)}
             </span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Time Elapsed</span>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Time Elapsed</span>
           </div>
         </div>
 
@@ -229,7 +229,7 @@ export default function CBTResultPage() {
                       <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#ffffff' }}>
                         Question {idx + 1}
                       </span>
-                      <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>
+                      <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
                         {q.topic}
                       </span>
                     </div>
@@ -285,12 +285,12 @@ export default function CBTResultPage() {
                           </div>
 
                           {isOptionCorrect && (
-                            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-emerald)' }}>
+                            <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--accent-emerald)' }}>
                               Correct Answer
                             </span>
                           )}
                           {isOptionSelected && !isOptionCorrect && (
-                            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-rose)' }}>
+                            <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--accent-rose)' }}>
                               Your Choice
                             </span>
                           )}
@@ -407,21 +407,21 @@ export default function CBTResultPage() {
                 <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', display: 'block' }}>
                   {attempt.total_questions}
                 </span>
-                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Total Items</span>
+                <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>Total Items</span>
               </div>
 
               <div>
                 <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#059669', display: 'block' }}>
                   {attempt.correct_count}
                 </span>
-                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Score Raw</span>
+                <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>Score Raw</span>
               </div>
 
               <div>
                 <span style={{ fontSize: '1.5rem', fontWeight: 800, color: attempt.passed ? '#059669' : '#e11d48', display: 'block' }}>
                   {attempt.score}%
                 </span>
-                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Percentage</span>
+                <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>Percentage</span>
               </div>
 
               <div>
@@ -434,7 +434,7 @@ export default function CBTResultPage() {
                 }}>
                   {attempt.passed ? 'PASSED' : 'FAILED'}
                 </span>
-                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Final Status</span>
+                <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>Final Status</span>
               </div>
             </div>
 
@@ -445,7 +445,7 @@ export default function CBTResultPage() {
               alignItems: 'center',
               borderTop: '2px solid #e2e8f0',
               paddingTop: '1.25rem',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               color: '#64748b',
             }}>
               <div>

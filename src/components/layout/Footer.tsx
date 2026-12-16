@@ -79,7 +79,7 @@ export default function Footer() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.4rem',
-                  fontSize: '0.75rem',
+                  fontSize: '0.8125rem',
                   fontWeight: 700,
                   color: '#f43f5e',
                   background: 'rgba(244, 63, 94, 0.1)',

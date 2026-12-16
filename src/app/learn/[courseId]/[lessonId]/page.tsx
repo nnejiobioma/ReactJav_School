@@ -501,7 +501,7 @@ export default function CoursePlayerPage() {
                       }
                     }}
                     className="btn btn-secondary btn-sm"
-                    style={{ fontSize: '0.75rem', padding: '0.3rem 0.65rem' }}
+                    style={{ fontSize: '0.8125rem', padding: '0.3rem 0.65rem' }}
                   >
                     Restart from 00:00
                   </button>
@@ -806,7 +806,7 @@ export default function CoursePlayerPage() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.35rem',
-                      fontSize: '0.75rem',
+                      fontSize: '0.8125rem',
                       color: notesSaveStatus === 'saving' ? 'var(--accent-amber)' : 'var(--accent-emerald)',
                       fontWeight: 600,
                     }}>
@@ -908,7 +908,7 @@ export default function CoursePlayerPage() {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                         <span style={{ fontWeight: 600, fontSize: '0.85rem', color: '#ffffff' }}>{item.user_name}</span>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{item.time_ago}</span>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{item.time_ago}</span>
                       </div>
                       {canEdit && (
                         <button
@@ -917,7 +917,7 @@ export default function CoursePlayerPage() {
                             background: 'none',
                             border: 'none',
                             color: 'var(--primary)',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8125rem',
                             cursor: 'pointer',
                             display: 'flex',
                             alignItems: 'center',
@@ -942,7 +942,7 @@ export default function CoursePlayerPage() {
                         borderLeft: '3px solid var(--primary)',
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <span style={{ fontSize: '0.75rem', color: 'var(--accent-purple)', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.8125rem', color: 'var(--accent-purple)', fontWeight: 700 }}>
                             {item.answered_by || 'Instructor Answer'}:
                           </span>
                         </div>
@@ -1022,7 +1022,7 @@ export default function CoursePlayerPage() {
                         <span style={{ fontSize: '0.875rem', fontWeight: 600, color: '#ffffff', display: 'block' }}>
                           {res.name}
                         </span>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                           {res.type} • {res.size}
                           {res.description && ` — ${res.description}`}
                         </span>
@@ -1034,7 +1034,7 @@ export default function CoursePlayerPage() {
                         <button
                           onClick={() => setEditingSection('resources')}
                           className="btn btn-secondary btn-sm"
-                          style={{ padding: '0.35rem 0.6rem', fontSize: '0.75rem' }}
+                          style={{ padding: '0.35rem 0.6rem', fontSize: '0.8125rem' }}
                           title="Edit Resource"
                         >
                           <Edit3 size={13} />
@@ -1133,7 +1133,7 @@ export default function CoursePlayerPage() {
                 borderRadius: '0.65rem',
                 padding: '0.85rem 1rem',
               }}>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
                   Candidate ID
                 </span>
                 <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--primary)', fontFamily: 'var(--font-mono)' }}>
@@ -1147,7 +1147,7 @@ export default function CoursePlayerPage() {
                 borderRadius: '0.65rem',
                 padding: '0.85rem 1rem',
               }}>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
                   Curriculum Progress
                 </span>
                 <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)' }}>
@@ -1161,7 +1161,7 @@ export default function CoursePlayerPage() {
                 borderRadius: '0.65rem',
                 padding: '0.85rem 1rem',
               }}>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
                   Verification Status
                 </span>
                 <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--accent-emerald)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
