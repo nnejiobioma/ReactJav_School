@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -19,48 +18,26 @@ import {
   Send,
 } from 'lucide-react';
 import { BlogPost, Course } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
 
 export default function AIBlogArticlePage({
   initialPost = null,
   initialRelatedCourses = [],
   initialOtherPosts = [],
-  slug: slugProp,
 }: {
   initialPost?: BlogPost | null;
   initialRelatedCourses?: Course[];
   initialOtherPosts?: BlogPost[];
-  /** Set by the blog 404 page, where route params are not available. */
-  slug?: string;
 }) {
-  const params = useParams();
-  const slug = slugProp ?? (typeof params?.slug === 'string' ? params.slug : '');
-
-  // Server-rendered for built-in posts; posts edited in this browser load after
-  const [post, setPost] = useState<BlogPost | null>(initialPost);
-  const [relatedCourses, setRelatedCourses] = useState<Course[]>(initialRelatedCourses);
-  const [otherPosts, setOtherPosts] = useState<BlogPost[]>(initialOtherPosts);
+  // Rendered on the server from the saved posts
+  const post = initialPost;
+  const relatedCourses = initialRelatedCourses;
+  const otherPosts = initialOtherPosts;
   const [tldrOpen, setTldrOpen] = useState(true);
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
 
-  useEffect(() => {
-    // Posts edited or published in this browser replace the server copy
-    const found = LocalDataService.getBlogPostBySlug(slug);
-    if (!found) return;
-    const allPosts = LocalDataService.getBlogPosts();
-    const pickRelated = (allCourses: Course[]) => {
-      const matchedCourses = allCourses.filter((c) => found.related_course_slugs?.includes(c.slug));
-      return matchedCourses.length > 0 ? matchedCourses : allCourses.slice(0, 3);
-    };
-
-    setPost(found);
-    setOtherPosts(allPosts.filter((p) => p.id !== found.id).slice(0, 3));
-    setRelatedCourses(pickRelated(LocalDataService.getCourses()));
-    LocalDataService.loadCourseCatalog().then((courses) => setRelatedCourses(pickRelated(courses)));
-  }, [slug]);
 
   const handleCopyCode = (code: string) => {
     navigator.clipboard.writeText(code);

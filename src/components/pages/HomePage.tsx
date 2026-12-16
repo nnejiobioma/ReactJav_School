@@ -13,7 +13,7 @@ import REACTJavTestimonials from '@/components/home/REACTJavTestimonials';
 import REACTJavFaq from '@/components/home/REACTJavFaq';
 import AdminEditableSection from '@/components/admin/AdminEditableSection';
 import AdminSectionEditorModal from '@/components/admin/AdminSectionEditorModal';
-import { Course, Profile, SiteContentConfig } from '@/types';
+import { BlogPost, Course, Profile, SiteContentConfig } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import { useSiteData } from '@/components/common/SiteDataProvider';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
@@ -29,7 +29,13 @@ import {
 } from 'lucide-react';
 import { getTutoringWhatsAppUrl } from '@/data/academyTracks';
 
-export default function HomePage({ initialCourses }: { initialCourses: Course[] }) {
+export default function HomePage({
+  initialCourses,
+  latestPosts,
+}: {
+  initialCourses: Course[];
+  latestPosts: BlogPost[];
+}) {
   const serverData = useSiteData();
   const [courses, setCourses] = useState<Course[]>(initialCourses);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
@@ -84,7 +90,7 @@ export default function HomePage({ initialCourses }: { initialCourses: Course[] 
       <FeaturedProgrammesSection courses={courses} userId={currentUser?.id} />
 
       {/* 4b. Pure-Black Technical AI Blog & Dispatches Preview */}
-      <AIBlogPreviewSection />
+      <AIBlogPreviewSection posts={latestPosts} />
 
       {/* 5. Flagship Programme Spotlight Banner */}
       {flagshipCourse && (

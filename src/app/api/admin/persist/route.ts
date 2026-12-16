@@ -7,7 +7,8 @@ import { SupabaseClient } from '@supabase/supabase-js';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
-import { Course, Profile } from '@/types';
+import { BlogPost, Course, Profile } from '@/types';
+import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { AcademyTrack } from '@/data/academyTracks';
 import { toValidUuid } from '@/lib/utils';
 import {
@@ -19,6 +20,7 @@ import {
   PRIVILEGED_PROFILE_FIELDS,
 } from '@/lib/server/requestAuth';
 import {
+  BLOG_POSTS_FILE,
   COURSES_FILE,
   DATA_DIR,
   SITE_CONTENT_FILE,
@@ -33,7 +35,7 @@ import {
 /**
  * Site persistence API.
  *
- * GET  - public site content (site text, courses, tracks) for everyone;
+ * GET  - public site content (site text, courses, tracks, blog posts) for everyone;
  *        user profiles and tutoring inquiries only for admins (a signed-in
  *        non-admin receives only their own profile).
  * POST - every write is checked against the caller's identity and role,
@@ -175,8 +177,8 @@ export async function GET(req: NextRequest) {
     }
 
     const wantsCourses = scope === 'courses' || scope === 'catalog';
-    const { siteContent, tracks, courses } = await loadPublicSiteData(
-      wantsCourses ? ['courses'] : ['siteContent', 'tracks']
+    const { siteContent, tracks, courses, blogPosts } = await loadPublicSiteData(
+      wantsCourses ? ['courses'] : ['siteContent', 'tracks', 'blogPosts']
     );
     const service = getSupabaseServiceClient();
 
@@ -186,7 +188,7 @@ export async function GET(req: NextRequest) {
       return jsonWithEtag(req, { courses: scope === 'catalog' ? toCourseCatalog(courses) : courses });
     }
 
-    const response: Record<string, any> = { siteContent, tracks };
+    const response: Record<string, any> = { siteContent, tracks, blogPosts };
 
     // Private data: only for signed-in callers
     const caller = await getCaller(req);
@@ -483,8 +485,73 @@ async function saveTrack(data: any, supabase: SupabaseClient | null) {
   return NextResponse.json({ success: fileOk || databaseOk, type: 'track', trackId: data.id });
 }
 
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const isHttpUrl = (v: unknown) => typeof v === 'string' && /^https?:\/\//i.test(v);
+const isStringList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === 'string');
+
+/** Checks a blog post's shape; returns an error message, or null if it is valid. */
+function blogPostProblem(p: any): string | null {
+  if (!p || typeof p !== 'object') return 'Invalid post.';
+  if (typeof p.id !== 'string' || !p.id || p.id.length > 100) return 'Invalid post id.';
+  if (typeof p.slug !== 'string' || !SLUG_PATTERN.test(p.slug) || p.slug.length > 150) return 'Invalid post address.';
+  for (const f of ['title', 'subtitle', 'excerpt', 'content', 'author_name', 'author_role', 'published_at']) {
+    if (typeof p[f] !== 'string') return `Invalid ${f}.`;
+  }
+  if (!p.title.trim() || p.title.length > 300) return 'Invalid title.';
+  if (p.content.length > 200_000) return 'Post is too long.';
+  if (!isStringList(p.tldr) || !isStringList(p.tags) || !isStringList(p.related_course_slugs)) return 'Invalid lists.';
+  if (!isHttpUrl(p.thumbnail_url) || !isHttpUrl(p.author_avatar)) return 'Images must be http(s) links.';
+  if (p.code_snippet !== undefined && (typeof p.code_snippet?.code !== 'string' || p.code_snippet.code.length > 50_000)) {
+    return 'Invalid code snippet.';
+  }
+  return null;
+}
+
+async function readBlogPosts(supabase: SupabaseClient | null): Promise<BlogPost[]> {
+  const fromDb = await readSiteData(supabase, 'blogPosts');
+  return Array.isArray(fromDb) ? fromDb : readJsonFile<BlogPost[]>(BLOG_POSTS_FILE, INITIAL_BLOG_POSTS);
+}
+
+async function writeBlogPosts(supabase: SupabaseClient | null, posts: BlogPost[]) {
+  const fileOk = writeJsonFile(BLOG_POSTS_FILE, posts);
+  const databaseOk = await writeSiteData(supabase, 'blogPosts', posts);
+  return fileOk || databaseOk;
+}
+
+async function saveBlogPost(data: any, supabase: SupabaseClient | null) {
+  const problem = blogPostProblem(data);
+  if (problem) return NextResponse.json({ error: problem }, { status: 400 });
+  const posts = await readBlogPosts(supabase);
+  if (posts.some((p) => p.slug === data.slug && p.id !== data.id)) {
+    return NextResponse.json({ error: 'Another post already uses this address.' }, { status: 409 });
+  }
+  const index = posts.findIndex((p) => p.id === data.id);
+  if (index >= 0) posts[index] = data;
+  else posts.unshift(data);
+  const success = await writeBlogPosts(supabase, posts);
+  if (!success) return NextResponse.json({ error: 'Could not save the post.' }, { status: 500 });
+  return NextResponse.json({ success, type: 'blogPost', postId: data.id, blogPosts: posts });
+}
+
+async function deleteBlogPost(data: any, supabase: SupabaseClient | null) {
+  if (typeof data?.id !== 'string') return NextResponse.json({ error: 'Invalid post id.' }, { status: 400 });
+  const posts = (await readBlogPosts(supabase)).filter((p) => p.id !== data.id);
+  const success = await writeBlogPosts(supabase, posts);
+  if (!success) return NextResponse.json({ error: 'Could not delete the post.' }, { status: 500 });
+  return NextResponse.json({ success, type: 'blogPostDelete', postId: data.id, blogPosts: posts });
+}
+
 /** Saves that change what public pages show. */
-const PUBLIC_CONTENT_TYPES = new Set(['siteContent', 'courses', 'course', 'tracks', 'track', 'reset']);
+const PUBLIC_CONTENT_TYPES = new Set([
+  'siteContent',
+  'courses',
+  'course',
+  'tracks',
+  'track',
+  'reset',
+  'blogPost',
+  'blogPostDelete',
+]);
 
 /** Make an admin's edit appear on server-rendered pages straight away. */
 function refreshPublicPages() {
@@ -533,6 +600,12 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
       const fileOk = writeJsonFile(COURSES_FILE, data);
       const databaseOk = await writeSiteData(supabase, 'courses', data);
       return NextResponse.json({ success: fileOk || databaseOk, type: 'courses' });
+    }
+
+    // Blog posts: instructors and above
+    if (type === 'blogPost' || type === 'blogPostDelete') {
+      if (!hasRoleAtLeast(caller, 'instructor')) return forbidden();
+      return type === 'blogPost' ? saveBlogPost(data, supabase) : deleteBlogPost(data, supabase);
     }
 
     // Site content, tracks, profile lists and resets: admins only

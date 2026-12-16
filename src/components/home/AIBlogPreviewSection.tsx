@@ -1,17 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { Terminal, ArrowUpRight, Radio, Clock, Sparkles } from 'lucide-react';
 import { BlogPost } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
 
-export default function AIBlogPreviewSection() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-
-  useEffect(() => {
-    setPosts(LocalDataService.getBlogPosts().slice(0, 3));
-  }, []);
+/** Latest posts, passed in from the server-rendered home page. */
+export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
 
   if (posts.length === 0) return null;
 

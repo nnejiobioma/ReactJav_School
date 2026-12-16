@@ -154,7 +154,10 @@ const STORAGE_KEYS = {
   ACADEMY_TRACKS: 'reactjav_academy_tracks',
   LAST_ACCESSED: 'reactjav_last_accessed_learning',
   STUDENT_NOTES: 'reactjav_student_notes',
-  BLOG_POSTS: 'reactjav_blog_posts_ai_v1',
+  // Browser copy of the server's blog posts
+  BLOG_POSTS: 'reactjav_blog_posts_v2',
+  // Before posts were saved on the server, the blog editor kept them here
+  LEGACY_BLOG_POSTS: 'reactjav_blog_posts_ai_v1',
   COURSE_CATALOG: 'reactjav_course_catalog_v1',
 };
 
@@ -2310,8 +2313,8 @@ export class LocalDataService {
   // SERVER-SIDE DISK PERSISTENCE & SYNC
   // ==========================================
 
-  private static async persistToServer(payload: { type: string; data: any }): Promise<void> {
-    if (typeof window === 'undefined') return;
+  private static async persistToServer(payload: { type: string; data: any }): Promise<Response | null> {
+    if (typeof window === 'undefined') return null;
     try {
       const res = await authedFetch('/api/admin/persist', {
         method: 'POST',
@@ -2321,8 +2324,10 @@ export class LocalDataService {
       if (!res.ok) {
         console.error('[LocalDataService] Save rejected by server (', res.status, ') for', payload.type);
       }
+      return res;
     } catch (err) {
       console.error('[LocalDataService] Save failed, server unreachable:', err);
+      return null;
     }
   }
 
@@ -2381,6 +2386,7 @@ export class LocalDataService {
         localStorage.setItem(STORAGE_KEYS.SITE_CONTENT, JSON.stringify(siteContent));
         window.dispatchEvent(new CustomEvent('reactjav-site-content-updated', { detail: siteContent }));
       }
+      if (Array.isArray(base.blogPosts)) this.cacheBlogPosts(base.blogPosts);
       if (tracks && Array.isArray(tracks)) {
         localStorage.setItem(STORAGE_KEYS.ACADEMY_TRACKS, JSON.stringify(tracks));
         window.dispatchEvent(new CustomEvent('reactjav-site-content-updated', { detail: { tracks } }));
@@ -2540,20 +2546,18 @@ export class LocalDataService {
   // AI Tech Blog & Dispatch Methods
   // ==========================================
 
+  /** Blog posts as last received from the server (bundled posts before that). */
   static getBlogPosts(): BlogPost[] {
     if (typeof window === 'undefined') return INITIAL_BLOG_POSTS;
     const stored = localStorage.getItem(STORAGE_KEYS.BLOG_POSTS);
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
-        }
+        if (Array.isArray(parsed)) return parsed;
       } catch {
         // fallback
       }
     }
-    localStorage.setItem(STORAGE_KEYS.BLOG_POSTS, JSON.stringify(INITIAL_BLOG_POSTS));
     return INITIAL_BLOG_POSTS;
   }
 
@@ -2562,29 +2566,74 @@ export class LocalDataService {
     return posts.find((p) => p.slug === slug || p.id === slug);
   }
 
-  static saveBlogPost(post: BlogPost): BlogPost[] {
-    if (typeof window === 'undefined') return INITIAL_BLOG_POSTS;
-    const current = this.getBlogPosts();
-    const index = current.findIndex((p) => p.id === post.id || p.slug === post.slug);
-    let updated: BlogPost[];
-    if (index >= 0) {
-      updated = [...current];
-      updated[index] = post;
-    } else {
-      updated = [post, ...current];
-    }
-    localStorage.setItem(STORAGE_KEYS.BLOG_POSTS, JSON.stringify(updated));
-    window.dispatchEvent(new Event('storage'));
-    return updated;
+  /** Stores the server's post list in this browser and tells open pages. */
+  static cacheBlogPosts(posts: BlogPost[]): void {
+    if (typeof window === 'undefined' || !Array.isArray(posts)) return;
+    localStorage.setItem(STORAGE_KEYS.BLOG_POSTS, JSON.stringify(posts));
+    window.dispatchEvent(new CustomEvent('reactjav-blog-updated', { detail: posts }));
   }
 
-  static deleteBlogPost(id: string): BlogPost[] {
-    if (typeof window === 'undefined') return INITIAL_BLOG_POSTS;
-    const current = this.getBlogPosts();
-    const updated = current.filter((p) => p.id !== id);
-    localStorage.setItem(STORAGE_KEYS.BLOG_POSTS, JSON.stringify(updated));
-    window.dispatchEvent(new Event('storage'));
-    return updated;
+  private static async sendBlogChange(
+    payload: { type: 'blogPost' | 'blogPostDelete'; data: any }
+  ): Promise<{ ok: boolean; posts: BlogPost[]; error?: string }> {
+    const res = await this.persistToServer(payload);
+    if (!res) return { ok: false, posts: this.getBlogPosts(), error: 'The server could not be reached.' };
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const error =
+        res.status === 401 || res.status === 403
+          ? 'Only signed-in faculty can publish posts.'
+          : body?.error || 'The post could not be saved.';
+      return { ok: false, posts: this.getBlogPosts(), error };
+    }
+    if (Array.isArray(body.blogPosts)) this.cacheBlogPosts(body.blogPosts);
+    return { ok: true, posts: this.getBlogPosts() };
+  }
+
+  /** Publishes a new or edited post on the server, for every visitor. */
+  static saveBlogPost(post: BlogPost) {
+    return this.sendBlogChange({ type: 'blogPost', data: post });
+  }
+
+  static deleteBlogPost(id: string) {
+    return this.sendBlogChange({ type: 'blogPostDelete', data: { id } });
+  }
+
+  /**
+   * One-time move of posts the old blog editor saved only in this browser.
+   * New posts are published; edits to built-in posts are applied only if the
+   * server copy is still the original, so newer server edits are kept.
+   * Returns how many posts were moved.
+   */
+  static async publishLegacyBlogPosts(): Promise<number> {
+    if (typeof window === 'undefined') return 0;
+    const raw = localStorage.getItem(STORAGE_KEYS.LEGACY_BLOG_POSTS);
+    if (!raw) return 0;
+    let legacy: BlogPost[] = [];
+    try {
+      legacy = JSON.parse(raw);
+    } catch {
+      localStorage.removeItem(STORAGE_KEYS.LEGACY_BLOG_POSTS);
+      return 0;
+    }
+    if (!Array.isArray(legacy)) return 0;
+    const server = new Map(this.getBlogPosts().map((p) => [p.id, p]));
+    const original = new Map(INITIAL_BLOG_POSTS.map((p) => [p.id, p]));
+    const same = (a?: BlogPost, b?: BlogPost) => JSON.stringify(a) === JSON.stringify(b);
+    const toPublish = legacy.filter((post) => {
+      if (!post?.id) return false;
+      const onServer = server.get(post.id);
+      if (!onServer) return true;
+      return !same(post, onServer) && original.has(post.id) && same(onServer, original.get(post.id));
+    });
+    let moved = 0;
+    for (const post of toPublish) {
+      const result = await this.saveBlogPost(post);
+      if (!result.ok) return moved; // keep the old copy; try again next visit
+      moved++;
+    }
+    localStorage.removeItem(STORAGE_KEYS.LEGACY_BLOG_POSTS);
+    return moved;
   }
 }
 
