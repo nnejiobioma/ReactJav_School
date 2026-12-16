@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
-import { INITIAL_COURSES } from '@/lib/supabase/mockData';
+import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import { Course, Profile } from '@/types';
 import { AcademyTrack } from '@/data/academyTracks';
@@ -89,6 +90,55 @@ function isValidCourseList(courses: any, requiredSection: string): boolean {
     courses.some((c: any) => c.id === 'crs_ai_basics_02' && c.sections?.some((s: any) => s.id === requiredSection)) &&
     !courses.some((c: any) => c.id === 'crs_nextjs_supabase_01')
   );
+}
+
+/** Lesson outline without content, quizzes, notes or resources. */
+function toLessonOutline(l: any): any {
+  return {
+    id: l.id,
+    section_id: l.section_id,
+    parent_lesson_id: l.parent_lesson_id ?? null,
+    title: l.title,
+    type: l.type,
+    duration_seconds: l.duration_seconds,
+    position: l.position,
+    is_free_preview: !!l.is_free_preview,
+    ...(Array.isArray(l.sub_lessons) && l.sub_lessons.length
+      ? { sub_lessons: l.sub_lessons.map(toLessonOutline) }
+      : {}),
+  };
+}
+
+/**
+ * Course catalog for listing pages: every course field and the section/lesson
+ * outline, but no lesson content. A small fraction of the full course data.
+ */
+function toCourseCatalog(courses: Course[]): Course[] {
+  return courses.map((c) => ({
+    ...c,
+    sections: (c.sections || []).map((s) => ({
+      id: s.id,
+      course_id: s.course_id,
+      title: s.title,
+      position: s.position,
+      lessons: (s.lessons || []).map(toLessonOutline),
+    })),
+  }));
+}
+
+/**
+ * JSON response with an ETag. Browsers revalidate with If-None-Match and get a
+ * bodiless 304 when nothing changed, so large course data is only downloaded
+ * after an edit.
+ */
+function jsonWithEtag(req: NextRequest, payload: unknown): Response {
+  const body = JSON.stringify(payload);
+  const etag = `"${crypto.createHash('sha1').update(body).digest('base64url')}"`;
+  const headers = { ETag: etag, 'Cache-Control': 'no-cache' };
+  if (req.headers.get('if-none-match') === etag) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(body, { status: 200, headers: { ...headers, 'Content-Type': 'application/json' } });
 }
 
 function mapProfileRow(p: any): Profile {
@@ -190,9 +240,11 @@ export async function GET(req: NextRequest) {
     if (siteContent?.hero?.title_prefix === 'Every Programme Leads to a') {
       siteContent = DEFAULT_SITE_CONTENT;
     }
-    let courses = readJsonFile(COURSES_FILE, INITIAL_COURSES);
-    if (!isValidCourseList(courses, 'sec_aif_06')) {
-      courses = INITIAL_COURSES;
+    const wantsCourses = scope === 'courses' || scope === 'catalog';
+    let courses: Course[] = INITIAL_COURSES;
+    if (wantsCourses) {
+      const fromFile = readJsonFile(COURSES_FILE, INITIAL_COURSES);
+      if (isValidCourseList(fromFile, 'sec_aif_06')) courses = fromFile;
     }
     let tracks = readJsonFile(TRACKS_FILE, ACADEMY_TRACKS);
 
@@ -205,7 +257,7 @@ export async function GET(req: NextRequest) {
         const { data: rows, error } = await reader
           .from('site_data')
           .select('key, data')
-          .in('key', ['siteContent', 'courses', 'tracks']);
+          .in('key', wantsCourses ? ['courses'] : ['siteContent', 'tracks']);
         if (!error && rows) {
           rows.forEach((row: any) => {
             if (row.key === 'siteContent' && row.data && row.data.hero?.title_prefix !== 'Every Programme Leads to a') {
@@ -222,7 +274,13 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    const response: Record<string, any> = { siteContent, courses, tracks };
+    // Course data is large, so it is only sent when asked for:
+    // full content for lesson/course pages, the outline catalog for listings.
+    if (wantsCourses) {
+      return jsonWithEtag(req, { courses: scope === 'catalog' ? toCourseCatalog(courses) : courses });
+    }
+
+    const response: Record<string, any> = { siteContent, tracks };
 
     // Private data: only for signed-in callers
     const caller = await getCaller(req);

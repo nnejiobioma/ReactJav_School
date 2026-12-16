@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Course } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
+import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import CurriculumEditor from '@/components/instructor/CurriculumEditor';
 import RichContentEditor, { compressImageFileToDataUrl } from '@/components/common/RichContentEditor';
 

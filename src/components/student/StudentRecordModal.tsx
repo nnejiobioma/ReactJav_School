@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { Course, Profile, CBTAttempt, MonthlyAttendanceSummary, TutoringAttendanceSession } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
+import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatDuration } from '@/lib/utils';
 
 interface StudentRecordModalProps {

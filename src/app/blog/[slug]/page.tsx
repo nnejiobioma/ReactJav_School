@@ -37,19 +37,24 @@ export default function AIBlogArticlePage() {
   useEffect(() => {
     const found = LocalDataService.getBlogPostBySlug(slug);
     const allPosts = LocalDataService.getBlogPosts();
-    const allCourses = LocalDataService.getCourses();
+    const shownPost = found || allPosts[0];
+
+    const pickRelated = (allCourses: Course[]) => {
+      if (!found) return allCourses.slice(0, 3);
+      const matchedCourses = allCourses.filter((c) => found.related_course_slugs?.includes(c.slug));
+      return matchedCourses.length > 0 ? matchedCourses : allCourses.slice(0, 3);
+    };
 
     if (found) {
       setPost(found);
       setOtherPosts(allPosts.filter((p) => p.id !== found.id).slice(0, 3));
-      const matchedCourses = allCourses.filter((c) =>
-        found.related_course_slugs?.includes(c.slug)
-      );
-      setRelatedCourses(matchedCourses.length > 0 ? matchedCourses : allCourses.slice(0, 3));
     } else if (allPosts.length > 0) {
       setPost(allPosts[0]);
       setOtherPosts(allPosts.slice(1, 4));
-      setRelatedCourses(allCourses.slice(0, 3));
+    }
+    if (shownPost) {
+      setRelatedCourses(pickRelated(LocalDataService.getCourses()));
+      LocalDataService.loadCourseCatalog().then((courses) => setRelatedCourses(pickRelated(courses)));
     }
   }, [slug]);
 

@@ -88,17 +88,23 @@ function SubscribeContent() {
       setCardHolder(user.full_name);
     }
 
-    const availableCourses = LocalDataService.getCourses().filter((c) => c.is_published !== false);
-    setCourses(availableCourses);
-
-    if (courseId) {
-      const course = LocalDataService.getCourseById(courseId);
-      if (course) {
-        setSelectedCourse(course);
+    const applyCourses = (allCourses: Course[]) => {
+      const availableCourses = allCourses.filter((c) => c.is_published !== false);
+      setCourses(availableCourses);
+      if (courseId) {
+        const course = allCourses.find((c) => c.id === courseId);
+        if (course) {
+          setSelectedCourse(course);
+        }
+      } else if (!tutoringTrackId && availableCourses.length > 0) {
+        // Keep the user's choice when fresher data arrives
+        setSelectedCourse((prev) =>
+          prev ? availableCourses.find((c) => c.id === prev.id) || prev : availableCourses[0]
+        );
       }
-    } else if (!tutoringTrackId && availableCourses.length > 0) {
-      setSelectedCourse(availableCourses[0]);
-    }
+    };
+    applyCourses(LocalDataService.getCourses());
+    LocalDataService.loadCourseCatalog().then(applyCourses);
 
     if (tutoringTrackId) {
       const tracks = LocalDataService.getAcademyTracks();

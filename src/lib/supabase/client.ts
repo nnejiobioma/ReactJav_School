@@ -23,7 +23,6 @@ import {
 } from '@/types';
 import { 
   DEMO_PROFILES, 
-  INITIAL_COURSES, 
   SAMPLE_CBT_EXAMS, 
   SAMPLE_CBT_ATTEMPTS,
   SAMPLE_LIVE_ROOMS, 
@@ -156,7 +155,32 @@ const STORAGE_KEYS = {
   LAST_ACCESSED: 'reactjav_last_accessed_learning',
   STUDENT_NOTES: 'reactjav_student_notes',
   BLOG_POSTS: 'reactjav_blog_posts_ai_v1',
+  COURSE_CATALOG: 'reactjav_course_catalog_v1',
 };
+
+/**
+ * Full built-in course content, registered only by pages that need it
+ * (via '@/lib/courseContent'). Kept out of this module so the shared layout
+ * does not ship every lesson and quiz to every page.
+ */
+let bundledCourses: Course[] | null = null;
+let catalogMemo: Course[] | null = null;
+
+/** True when a stored or downloaded course list is complete and current. */
+function isCurrentCourseList(courses: any): courses is Course[] {
+  return (
+    Array.isArray(courses) &&
+    courses.length >= (bundledCourses?.length ?? 0) &&
+    courses.some((c: any) => c.id === 'crs_coding_with_ai_14') &&
+    !courses.some((c: any) => c.id === 'crs_nextjs_supabase_01') &&
+    courses.some(
+      (c: any) =>
+        c.id === 'crs_ai_basics_02' &&
+        c.sections?.some((s: any) => s.id === 'sec_aif_07' && s.lessons?.some((l: any) => l.id === 'les_aif_07_02')) &&
+        c.sections?.some((s: any) => s.id === 'sec_aif_01' && s.lessons?.some((l: any) => l.id === 'les_aif_01_03' && (l.quiz_questions?.length || 0) >= 20))
+    )
+  );
+}
 
 // Client-side Local State Store (Local Persistence Fallback)
 export class LocalDataService {
@@ -373,36 +397,98 @@ export class LocalDataService {
     return this.getAllProfiles();
   }
 
+  /** Called by '@/lib/courseContent' on pages that show full course content. */
+  static registerBundledCourses(courses: Course[]): void {
+    bundledCourses = courses;
+  }
+
+  /** Whether this page has full course content (lessons, quizzes) available. */
+  static hasFullCourseContent(): boolean {
+    return bundledCourses !== null;
+  }
+
+  /**
+   * Courses for synchronous use. On pages that registered full content this is
+   * the complete course list; elsewhere it is the lightweight catalog cached by
+   * loadCourseCatalog() (titles and lesson outlines, no lesson content).
+   */
   static getCourses(): Course[] {
-    if (typeof window === 'undefined') return INITIAL_COURSES;
-    const stored = localStorage.getItem(STORAGE_KEYS.COURSES);
-    if (stored) {
-      try {
-        const parsed: Course[] = JSON.parse(stored);
-        const hasLegacyCourse = Array.isArray(parsed) && parsed.some(c => c.id === 'crs_nextjs_supabase_01');
-        const hasAIFoundationsBlueprint =
-          Array.isArray(parsed) &&
-          parsed.some(
-            c =>
-              c.id === 'crs_ai_basics_02' &&
-              c.sections?.some(s => s.id === 'sec_aif_07' && s.lessons?.some(l => l.id === 'les_aif_07_02')) &&
-              c.sections?.some(s => s.id === 'sec_aif_01' && s.lessons?.some(l => l.id === 'les_aif_01_03' && (l.quiz_questions?.length || 0) >= 20))
-          );
-        if (
-          Array.isArray(parsed) &&
-          !hasLegacyCourse &&
-          hasAIFoundationsBlueprint &&
-          parsed.length >= INITIAL_COURSES.length &&
-          parsed.some(c => c.id === 'crs_coding_with_ai_14')
-        ) {
-          return parsed;
+    if (typeof window === 'undefined') return bundledCourses || [];
+    if (bundledCourses) {
+      const stored = localStorage.getItem(STORAGE_KEYS.COURSES);
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (isCurrentCourseList(parsed)) return parsed;
+        } catch {
+          // fallback
         }
-      } catch {
-        // fallback
       }
+      localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(bundledCourses));
+      return bundledCourses;
     }
-    localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(INITIAL_COURSES));
-    return INITIAL_COURSES;
+    return this.getCachedCourseCatalog();
+  }
+
+  private static getCachedCourseCatalog(): Course[] {
+    if (catalogMemo) return catalogMemo;
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.COURSE_CATALOG);
+      const parsed = stored ? JSON.parse(stored) : null;
+      if (Array.isArray(parsed)) {
+        catalogMemo = parsed;
+        return parsed;
+      }
+    } catch {
+      // fallback
+    }
+    return [];
+  }
+
+  /**
+   * Course list for listing pages (home, catalogue, blog, checkout). Uses full
+   * content when this page has it, otherwise fetches the small catalog from the
+   * server (revalidated with an ETag, so unchanged data is not re-downloaded).
+   */
+  static async loadCourseCatalog(): Promise<Course[]> {
+    if (typeof window === 'undefined') return [];
+    if (bundledCourses) return this.getCourses();
+    try {
+      const res = await fetch('/api/admin/persist?scope=catalog', { cache: 'no-cache' });
+      if (res.ok) {
+        const { courses } = await res.json();
+        if (Array.isArray(courses) && courses.length > 0) {
+          catalogMemo = courses;
+          localStorage.setItem(STORAGE_KEYS.COURSE_CATALOG, JSON.stringify(courses));
+          return courses;
+        }
+      }
+    } catch (err) {
+      console.warn('[LocalDataService] Course catalog load notice:', err);
+    }
+    return this.getCachedCourseCatalog();
+  }
+
+  /**
+   * Refreshes full course content from the server (admin edits). Only used on
+   * pages that registered full content. Returns true when the stored list changed.
+   */
+  static async syncCoursesFromServer(): Promise<boolean> {
+    if (typeof window === 'undefined' || !bundledCourses) return false;
+    try {
+      const res = await fetch('/api/admin/persist?scope=courses', { cache: 'no-cache' });
+      if (!res.ok) return false;
+      const { courses } = await res.json();
+      if (!isCurrentCourseList(courses)) return false;
+      const next = JSON.stringify(courses);
+      if (localStorage.getItem(STORAGE_KEYS.COURSES) === next) return false;
+      localStorage.setItem(STORAGE_KEYS.COURSES, next);
+      window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
+      return true;
+    } catch (err) {
+      console.warn('[LocalDataService] Course sync notice:', err);
+      return false;
+    }
   }
 
   static getCourseBySlug(slug: string): Course | undefined {
@@ -420,6 +506,10 @@ export class LocalDataService {
 
   static saveCourse(updatedCourse: Course): void {
     if (typeof window === 'undefined') return;
+    if (!bundledCourses) {
+      console.error('[LocalDataService] saveCourse needs full course content on this page.');
+      return;
+    }
     const courses = this.getCourses();
     const index = courses.findIndex((c) => c.id === updatedCourse.id);
     if (index >= 0) {
@@ -2290,30 +2380,14 @@ export class LocalDataService {
       const base = res.ok ? await res.json() : {};
       // /api/admin/persist already queries Supabase site_data server-side.
       // Only query Supabase from client if server didn't provide site data
-      const remote = (base.siteContent || base.courses) ? {} : await this.fetchSupabaseSiteData();
+      const remote = base.siteContent ? {} : await this.fetchSupabaseSiteData();
       const { profiles, inquiries } = base;
       // Supabase edits take priority over bundled files
       const siteContent = base.siteContent || remote.siteContent;
-      const courses = base.courses || remote.courses;
       const tracks = base.tracks || remote.tracks;
       if (siteContent && siteContent.hero?.title_prefix !== 'Every Programme Leads to a') {
         localStorage.setItem(STORAGE_KEYS.SITE_CONTENT, JSON.stringify(siteContent));
         window.dispatchEvent(new CustomEvent('reactjav-site-content-updated', { detail: siteContent }));
-      }
-      if (
-        courses &&
-        Array.isArray(courses) &&
-        courses.length >= INITIAL_COURSES.length &&
-        courses.some((c: any) => c.id === 'crs_coding_with_ai_14') &&
-        courses.some(
-          (c: any) =>
-            c.id === 'crs_ai_basics_02' &&
-            c.sections?.some((s: any) => s.id === 'sec_aif_07' && s.lessons?.some((l: any) => l.id === 'les_aif_07_02')) &&
-            c.sections?.some((s: any) => s.id === 'sec_aif_01' && s.lessons?.some((l: any) => l.id === 'les_aif_01_03' && (l.quiz_questions?.length || 0) >= 20))
-        ) &&
-        !courses.some((c: any) => c.id === 'crs_nextjs_supabase_01')
-      ) {
-        localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(courses));
       }
       if (tracks && Array.isArray(tracks)) {
         localStorage.setItem(STORAGE_KEYS.ACADEMY_TRACKS, JSON.stringify(tracks));
