@@ -505,7 +505,7 @@ export default function CoursePlayerPage() {
                   >
                     Restart from 00:00
                   </button>
-                  <button
+                  <button aria-label="Dismiss resume message"
                     onClick={() => setShowResumeBanner(false)}
                     style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.2rem' }}
                   >
@@ -1031,7 +1031,7 @@ export default function CoursePlayerPage() {
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       {canEdit && (
-                        <button
+                        <button aria-label="Edit Resource"
                           onClick={() => setEditingSection('resources')}
                           className="btn btn-secondary btn-sm"
                           style={{ padding: '0.35rem 0.6rem', fontSize: '0.8125rem' }}
@@ -1295,7 +1295,7 @@ export default function CoursePlayerPage() {
               <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
                 Ask a Question
               </h3>
-              <button
+              <button aria-label="Close"
                 onClick={() => setIsAskModalOpen(false)}
                 style={{
                   background: 'rgba(255,255,255,0.05)',

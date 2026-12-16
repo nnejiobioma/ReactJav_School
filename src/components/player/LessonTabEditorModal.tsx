@@ -277,7 +277,7 @@ export default function LessonTabEditorModal({
             </div>
           </div>
 
-          <button
+          <button aria-label="Close editor"
             onClick={onClose}
             style={{
               background: 'rgba(255, 255, 255, 0.05)',
@@ -734,7 +734,7 @@ export default function LessonTabEditorModal({
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'flex-end', height: '100%' }}>
-                        <button
+                        <button aria-label="Delete resource"
                           type="button"
                           onClick={() => handleDeleteResource(res.id)}
                           style={{

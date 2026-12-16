@@ -268,7 +268,7 @@ export default function QuizQuestionEditorModal({
               <span>Add Question</span>
             </button>
 
-            <button
+            <button aria-label="Close builder"
               onClick={onClose}
               style={{
                 background: 'rgba(255, 255, 255, 0.05)',
@@ -429,7 +429,7 @@ export default function QuizQuestionEditorModal({
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <button
+                  <button aria-label="Move up"
                     type="button"
                     onClick={() => handleMoveQuestion(activeQuestionIdx, 'up')}
                     disabled={activeQuestionIdx === 0}
@@ -440,7 +440,7 @@ export default function QuizQuestionEditorModal({
                     <ArrowUp size={14} />
                   </button>
 
-                  <button
+                  <button aria-label="Move down"
                     type="button"
                     onClick={() => handleMoveQuestion(activeQuestionIdx, 'down')}
                     disabled={activeQuestionIdx === questions.length - 1}
@@ -606,7 +606,7 @@ export default function QuizQuestionEditorModal({
 
                         {/* Remove Option Button */}
                         {currentQ.options.length > 2 && (
-                          <button
+                          <button aria-label="Remove this option"
                             type="button"
                             onClick={() => handleRemoveOption(optIdx)}
                             style={{

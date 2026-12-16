@@ -1053,7 +1053,7 @@ videoElement.srcObject = displayStream;`,
               <span style={{ fontSize: '0.8125rem', color: '#fca5a5', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                 REC {formatRecordingTime(recordingSeconds)}
               </span>
-              <button
+              <button aria-label={isRecordingPaused ? 'Resume Recording' : 'Pause Recording'}
                 onClick={() => setIsRecordingPaused(!isRecordingPaused)}
                 style={{ background: 'none', border: 'none', color: '#ffffff', cursor: 'pointer', display: 'flex', padding: 0 }}
                 title={isRecordingPaused ? 'Resume Recording' : 'Pause Recording'}
@@ -1135,7 +1135,7 @@ videoElement.srcObject = displayStream;`,
             <Radio size={16} />
             <span><strong>HOST ANNOUNCEMENT TO ALL ROOMS:</strong> {broadcastAlert}</span>
           </div>
-          <button
+          <button aria-label="Dismiss announcement"
             onClick={() => setBroadcastAlert(null)}
             style={{ background: 'none', border: 'none', color: '#ffffff', cursor: 'pointer' }}
           >
@@ -2512,7 +2512,7 @@ videoElement.srcObject = displayStream;`,
                   className="form-input"
                   style={{ fontSize: '0.825rem', padding: '0.5rem 0.75rem' }}
                 />
-                <button
+                <button aria-label="Send message"
                   type="submit"
                   disabled={!chatInput.trim()}
                   className="btn btn-primary btn-sm"
@@ -2678,7 +2678,7 @@ videoElement.srcObject = displayStream;`,
                   </span>
                 </div>
               </div>
-              <button
+              <button aria-label="Close"
                 onClick={() => setShowRecordingModal(false)}
                 style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
               >
@@ -2814,7 +2814,7 @@ videoElement.srcObject = displayStream;`,
                 </div>
               </div>
 
-              <button
+              <button aria-label="Close"
                 onClick={() => setShowBreakoutModal(false)}
                 style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
               >

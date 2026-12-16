@@ -276,7 +276,7 @@ export default function StudentRecordModal({
                 <span>Send via Email</span>
               </button>
 
-              <button 
+              <button aria-label="Close record view" 
                 onClick={onClose}
                 className="btn btn-secondary btn-sm"
                 style={{ padding: '0.5rem', borderRadius: '0.5rem' }}
@@ -1423,7 +1423,7 @@ export default function StudentRecordModal({
                 </div>
               </div>
 
-              <button 
+              <button aria-label="Close" 
                 onClick={() => setIsEmailModalOpen(false)}
                 style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
               >

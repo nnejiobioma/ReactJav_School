@@ -618,7 +618,7 @@ export default function RichContentRenderer({
             cursor: 'zoom-out',
           }}
         >
-          <button
+          <button aria-label="Close preview"
             type="button"
             onClick={() => setZoomedImage(null)}
             style={{

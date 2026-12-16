@@ -943,7 +943,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     <span>{post.reading_time_minutes} MIN READ</span>
                     {canManageBlog && (
                       <>
-                        <button
+                        <button aria-label="Edit Post"
                           onClick={() => openEditModal(post)}
                           title="Edit Post"
                           style={{
@@ -956,7 +956,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                         >
                           <Edit3 size={12} />
                         </button>
-                        <button
+                        <button aria-label="Delete Post"
                           onClick={() => handleDeletePost(post.id)}
                           title="Delete Post"
                           style={{
@@ -1328,7 +1328,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               >
                 {editingPost ? '// EDIT_AI_DISPATCH' : '// PUBLISH_NEW_AI_DISPATCH'}
               </span>
-              <button
+              <button aria-label="Close editor"
                 onClick={() => setShowEditorModal(false)}
                 style={{
                   background: 'transparent',

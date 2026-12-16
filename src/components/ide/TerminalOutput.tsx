@@ -186,7 +186,7 @@ export default function TerminalOutput({
           )}
 
           {/* Copy Button */}
-          <button
+          <button aria-label="Copy Output"
             onClick={handleCopy}
             disabled={!result}
             title="Copy Output"
@@ -203,7 +203,7 @@ export default function TerminalOutput({
           </button>
 
           {/* Clear Console Button */}
-          <button
+          <button aria-label="Clear Console"
             onClick={onClear}
             disabled={!result}
             title="Clear Console"

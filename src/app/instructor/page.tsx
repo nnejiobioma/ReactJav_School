@@ -505,7 +505,7 @@ export default function InstructorDashboardPage() {
                         <span>Curriculum Builder</span>
                       </Link>
 
-                      <a
+                      <a aria-label="View Student Page"
                         href={`/courses/${course.slug}`}
                         target="_blank"
                         className="btn btn-secondary btn-sm"
@@ -653,7 +653,7 @@ export default function InstructorDashboardPage() {
                       <Edit3 size={14} />
                       <span>Edit Track Syllabus</span>
                     </button>
-                    <Link
+                    <Link aria-label="Preview Booking Form"
                       href={`/tutoring/enroll?trackId=${encodeURIComponent(track.id)}`}
                       target="_blank"
                       className="btn btn-secondary btn-sm"

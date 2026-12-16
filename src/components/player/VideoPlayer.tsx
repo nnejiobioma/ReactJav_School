@@ -266,14 +266,14 @@ export default function VideoPlayer({
           fontSize: '0.85rem',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
-            <button
+            <button aria-label={isPlaying ? 'Pause' : 'Play'}
               onClick={togglePlay}
               style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }}
             >
               {isPlaying ? <Pause size={20} /> : <Play size={20} />}
             </button>
 
-            <button
+            <button aria-label="Rewind 10s"
               onClick={() => skipSeconds(-10)}
               style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }}
               title="Rewind 10s"
@@ -281,7 +281,7 @@ export default function VideoPlayer({
               <RotateCcw size={18} />
             </button>
 
-            <button
+            <button aria-label="Forward 10s"
               onClick={() => skipSeconds(10)}
               style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }}
               title="Forward 10s"
@@ -325,7 +325,7 @@ export default function VideoPlayer({
             </button>
 
             {/* Fullscreen */}
-            <button
+            <button aria-label="Fullscreen"
               onClick={toggleFullscreen}
               style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }}
               title="Fullscreen"

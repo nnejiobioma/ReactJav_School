@@ -89,7 +89,7 @@ export default function TutoringBookingModal({ initialTrack, isOpen, onClose }: 
             </h2>
           </div>
 
-          <button
+          <button aria-label="Close"
             onClick={onClose}
             style={{
               background: 'transparent',

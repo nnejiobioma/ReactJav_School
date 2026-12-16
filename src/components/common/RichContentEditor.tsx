@@ -375,7 +375,7 @@ export default function RichContentEditor({
           <span style={{ width: '1px', height: '18px', background: 'var(--border-subtle)', margin: '0 0.15rem' }} />
 
           {/* Text Formatting */}
-          <button
+          <button aria-label="Bold"
             type="button"
             onClick={() => insertAtSelection('**', '**', 'bold text')}
             style={toolBtnStyle}
@@ -383,7 +383,7 @@ export default function RichContentEditor({
           >
             <Bold size={14} />
           </button>
-          <button
+          <button aria-label="Italic"
             type="button"
             onClick={() => insertAtSelection('*', '*', 'italic text')}
             style={toolBtnStyle}
@@ -391,7 +391,7 @@ export default function RichContentEditor({
           >
             <Italic size={14} />
           </button>
-          <button
+          <button aria-label="Underline"
             type="button"
             onClick={() => insertAtSelection('<u>', '</u>', 'underlined text')}
             style={toolBtnStyle}
@@ -399,7 +399,7 @@ export default function RichContentEditor({
           >
             <Underline size={14} />
           </button>
-          <button
+          <button aria-label="Strikethrough"
             type="button"
             onClick={() => insertAtSelection('~~', '~~', 'strikethrough')}
             style={toolBtnStyle}
@@ -407,7 +407,7 @@ export default function RichContentEditor({
           >
             <Strikethrough size={14} />
           </button>
-          <button
+          <button aria-label="Highlight Text"
             type="button"
             onClick={() => insertAtSelection('==', '==', 'highlighted key concept')}
             style={toolBtnStyle}
@@ -418,7 +418,7 @@ export default function RichContentEditor({
 
           {/* Text Color Picker */}
           <div style={{ position: 'relative' }}>
-            <button
+            <button aria-label="Text Color"
               type="button"
               onClick={() => setShowColorMenu(!showColorMenu)}
               style={toolBtnStyle}
@@ -468,7 +468,7 @@ export default function RichContentEditor({
           <span style={{ width: '1px', height: '18px', background: 'var(--border-subtle)', margin: '0 0.15rem' }} />
 
           {/* Lists, Quote, Code, Table, Divider */}
-          <button
+          <button aria-label="Bullet List"
             type="button"
             onClick={() => insertAtSelection('- ', '', 'Bullet point item')}
             style={toolBtnStyle}
@@ -476,7 +476,7 @@ export default function RichContentEditor({
           >
             <List size={14} />
           </button>
-          <button
+          <button aria-label="Numbered List"
             type="button"
             onClick={() => insertAtSelection('1. ', '', 'Numbered step')}
             style={toolBtnStyle}
@@ -484,7 +484,7 @@ export default function RichContentEditor({
           >
             <ListOrdered size={14} />
           </button>
-          <button
+          <button aria-label="Callout / Quote Box"
             type="button"
             onClick={() => insertAtSelection('> **Key Takeaway:** ', '', 'Important callout note for learners.')}
             style={toolBtnStyle}
@@ -492,7 +492,7 @@ export default function RichContentEditor({
           >
             <Quote size={14} />
           </button>
-          <button
+          <button aria-label="Code / Diagram Block"
             type="button"
             onClick={() => insertBlockSnippet('```text\n// Example or diagram\n```')}
             style={toolBtnStyle}
@@ -500,7 +500,7 @@ export default function RichContentEditor({
           >
             <Code size={14} />
           </button>
-          <button
+          <button aria-label="Insert Formatted Table"
             type="button"
             onClick={() =>
               insertBlockSnippet(
@@ -512,7 +512,7 @@ export default function RichContentEditor({
           >
             <Table size={14} />
           </button>
-          <button
+          <button aria-label="Horizontal Divider"
             type="button"
             onClick={() => insertBlockSnippet('---')}
             style={toolBtnStyle}
@@ -522,7 +522,7 @@ export default function RichContentEditor({
           </button>
 
           {/* Link Button */}
-          <button
+          <button aria-label="Insert Web Link"
             type="button"
             onClick={() => {
               setShowLinkPanel(!showLinkPanel);
@@ -688,7 +688,7 @@ export default function RichContentEditor({
             <Check size={14} />
             <span>Insert Link</span>
           </button>
-          <button
+          <button aria-label="Cancel link"
             type="button"
             onClick={() => setShowLinkPanel(false)}
             className="btn btn-secondary btn-sm"
@@ -720,7 +720,7 @@ export default function RichContentEditor({
                 (Upload from computer, paste image URL, or pick a diagram — you can also drag & drop or Ctrl+V paste images!)
               </span>
             </div>
-            <button
+            <button aria-label="Close"
               type="button"
               onClick={() => setShowImagePanel(false)}
               style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
@@ -989,7 +989,7 @@ export default function RichContentEditor({
                   {w}
                 </button>
               ))}
-              <button
+              <button aria-label="Remove picture from content"
                 type="button"
                 onClick={() => removeEmbeddedImage(img.fullMatch)}
                 style={{
