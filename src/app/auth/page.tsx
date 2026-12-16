@@ -20,27 +20,17 @@ import {
   Sparkles,
   GraduationCap
 } from 'lucide-react';
-import { LocalDataService, createClient } from '@/lib/supabase/client';
-import { 
-  signInWithSupabase, 
-  signUpWithSupabase, 
-  signOutUser, 
-  sendPasswordResetEmail, 
-  updateUserPassword 
-} from '@/lib/supabase/auth';
+import { LocalDataService } from '@/lib/supabase/client';
 import { Profile, Course } from '@/types';
 import { hasAcceptedCookies, acceptCookies } from '@/lib/cookies';
-import { 
-  signInWithFirebase, 
-  signUpWithFirebase, 
-  signInWithGoogleFirebase,
-  sendPasswordResetFirebase, 
-  updatePasswordFirebase, 
-  confirmPasswordResetFirebase,
-  verifyPasswordResetCodeFirebase,
-  onFirebaseAuthStateChange 
-} from '@/lib/firebase/auth';
-import { isFirebaseConfigured } from '@/lib/firebase/config';
+import { isFirebaseConfigured } from '@/lib/firebase/env';
+
+/*
+ * The Firebase and Supabase SDKs load when this page opens (or on first use),
+ * not with the page's code, so pre-fetching /auth from other pages stays light.
+ */
+const loadFirebaseAuth = () => import('@/lib/firebase/auth');
+const signOutUser = async () => (await import('@/lib/supabase/auth')).signOutUser();
 import { signInWithKeycloak } from '@/lib/keycloak/client';
 
 function AuthContent() {
@@ -122,7 +112,7 @@ function AuthContent() {
     // If an action code is in the URL from a Firebase password reset email
     if (oobCodeParam) {
       setActiveTab('reset');
-      verifyPasswordResetCodeFirebase(oobCodeParam).then((res) => {
+      loadFirebaseAuth().then((fb) => fb.verifyPasswordResetCodeFirebase(oobCodeParam)).then((res) => {
         if (res.success && res.email) {
           setVerifiedResetEmail(res.email);
         } else if (res.error) {
@@ -141,28 +131,20 @@ function AuthContent() {
       }
     }
 
-    const supabase = createClient();
-    if (supabase) {
-      const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-        if (event === 'PASSWORD_RECOVERY') {
-          setActiveTab('reset');
-        }
+    // Start Firebase now so signing in doesn't wait for it
+    let unsubscribeFb: (() => void) | undefined;
+    let cancelled = false;
+    loadFirebaseAuth().then((fb) => {
+      if (cancelled) return;
+      unsubscribeFb = fb.onFirebaseAuthStateChange((fbUser) => {
+        if (fbUser) loadCurrentUser();
       });
-      return () => {
-        subscription.unsubscribe();
-        window.removeEventListener('storage', handleStorage);
-      };
-    }
-
-    const unsubscribeFb = onFirebaseAuthStateChange((fbUser) => {
-      if (fbUser) {
-        loadCurrentUser();
-      }
     });
 
     return () => {
+      cancelled = true;
       window.removeEventListener('storage', handleStorage);
-      unsubscribeFb();
+      unsubscribeFb?.();
     };
   }, [modeParam, isEnrolling]);
 
@@ -206,7 +188,7 @@ function AuthContent() {
           return;
         }
 
-        const res = await signUpWithFirebase(cleanEmail, password, fullName.trim(), acceptedPrivacy, acceptedTerms);
+        const res = await (await loadFirebaseAuth()).signUpWithFirebase(cleanEmail, password, fullName.trim(), acceptedPrivacy, acceptedTerms);
         if (!res.success) {
           setErrorMessage(res.error || 'Registration failed. Please try again.');
           setIsSubmitting(false);
@@ -235,7 +217,7 @@ function AuthContent() {
 
         acceptCookies(true);
 
-        const res = await signInWithFirebase(cleanEmail, password);
+        const res = await (await loadFirebaseAuth()).signInWithFirebase(cleanEmail, password);
         if (!res.success) {
           setErrorMessage(res.error || 'Invalid credentials or user not found.');
           setIsSubmitting(false);
@@ -297,7 +279,7 @@ function AuthContent() {
       const cleanEmail = email.trim().toLowerCase();
       
       // 1. Dispatch reset email via Firebase Auth client
-      const res = await sendPasswordResetFirebase(cleanEmail);
+      const res = await (await loadFirebaseAuth()).sendPasswordResetFirebase(cleanEmail);
 
       if (!res.success) {
         setErrorMessage(res.error || 'Unable to send password reset email.');
@@ -332,7 +314,7 @@ function AuthContent() {
     setIsSubmitting(true);
     try {
       const effectiveCode = oobCodeParam;
-      const res = await updatePasswordFirebase(newPassword, currentPassword || undefined, effectiveCode || undefined);
+      const res = await (await loadFirebaseAuth()).updatePasswordFirebase(newPassword, currentPassword || undefined, effectiveCode || undefined);
       if (res.success) {
         setToastMessage(res.message || 'Password updated successfully!');
         setResetSuccess(true);
@@ -374,7 +356,7 @@ function AuthContent() {
     }
     setIsSendingResetEmail(true);
     try {
-      const res = await sendPasswordResetFirebase(targetEmail);
+      const res = await (await loadFirebaseAuth()).sendPasswordResetFirebase(targetEmail);
       if (res.success) {
         setToastMessage(`Password reset link sent to ${targetEmail}! Check your inbox.`);
         setActiveTab('forgot');
@@ -408,7 +390,7 @@ function AuthContent() {
     acceptCookies(true);
 
     try {
-      const res = await signInWithGoogleFirebase(acceptedPrivacy || true, acceptedTerms || true);
+      const res = await (await loadFirebaseAuth()).signInWithGoogleFirebase(acceptedPrivacy || true, acceptedTerms || true);
       if (!res.success) {
         setErrorMessage(res.error || 'Google authentication failed.');
         setIsSubmitting(false);

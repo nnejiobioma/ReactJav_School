@@ -5,31 +5,11 @@ import {
   GoogleAuthProvider, 
   GithubAuthProvider 
 } from 'firebase/auth';
+import { registerFirebaseAuth } from '@/lib/supabase/client';
 
-/**
- * Firebase Client Configuration
- * Keys are loaded from NEXT_PUBLIC_FIREBASE_* environment variables.
- */
-export const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || '',
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || '',
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || '',
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || '',
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || '',
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || '',
-};
+import { firebaseConfig, isFirebaseConfigured } from './env';
 
-/**
- * Checks if Firebase has been configured with valid environment variables.
- */
-export function isFirebaseConfigured(): boolean {
-  return Boolean(
-    firebaseConfig.apiKey &&
-    firebaseConfig.authDomain &&
-    firebaseConfig.projectId &&
-    !firebaseConfig.apiKey.includes('your-')
-  );
-}
+export { firebaseConfig, isFirebaseConfigured };
 
 // Initialize Firebase safely (avoid multiple initializations in SSR / Next.js)
 let app: FirebaseApp | null = null;
@@ -41,6 +21,8 @@ if (typeof window !== 'undefined' || isFirebaseConfigured()) {
   try {
     app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
     auth = getAuth(app);
+    // Lets API requests attach the user's token without loading Firebase themselves
+    if (typeof window !== 'undefined') registerFirebaseAuth(auth);
     
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });

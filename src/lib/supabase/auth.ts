@@ -1,4 +1,5 @@
-import { createClient, isSupabaseConfigured, LocalDataService } from './client';
+import { isSupabaseConfigured, LocalDataService } from './client';
+import { createClient } from './browserClient';
 import { Profile, UserRole } from '@/types';
 
 export interface AuthResponse {
