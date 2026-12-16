@@ -26,7 +26,7 @@ import {
   X
 } from 'lucide-react';
 import { Course, Lesson, Profile, LessonQaItem, LessonResourceItem } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
+import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import AccessGuard from '@/components/auth/AccessGuard';
 import VideoPlayer from '@/components/player/VideoPlayer';
@@ -71,6 +71,17 @@ export default function CoursePlayerPage() {
   const latestPositionRef = useRef<number>(0);
   const isCompletedRef = useRef<boolean>(false);
   const studentNotesRef = useRef<string>('');
+
+  // An approval can arrive after the page loads: re-read the user so the lock re-checks
+  const [, setEnrollmentVersion] = useState(0);
+  useEffect(() => {
+    const refresh = () => {
+      setCurrentUser(LocalDataService.getCurrentUser());
+      setEnrollmentVersion((v) => v + 1);
+    };
+    window.addEventListener(ENROLLMENTS_EVENT, refresh);
+    return () => window.removeEventListener(ENROLLMENTS_EVENT, refresh);
+  }, []);
 
   // Load course, progress, and student workspace
   useEffect(() => {

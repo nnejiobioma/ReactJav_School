@@ -21,7 +21,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { Course, Profile } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
+import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatCurrency, formatDuration } from '@/lib/utils';
 import AdminEditableSection from '@/components/admin/AdminEditableSection';
@@ -67,11 +67,13 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
     window.addEventListener('reactjav-site-content-updated', handleUpdate);
     window.addEventListener('reactjav-courses-updated', handleUpdate);
     window.addEventListener('storage', handleUpdate);
+    window.addEventListener(ENROLLMENTS_EVENT, handleUpdate);
 
     return () => {
       window.removeEventListener('reactjav-site-content-updated', handleUpdate);
       window.removeEventListener('reactjav-courses-updated', handleUpdate);
       window.removeEventListener('storage', handleUpdate);
+      window.removeEventListener(ENROLLMENTS_EVENT, handleUpdate);
     };
   }, [slug, router]);
 

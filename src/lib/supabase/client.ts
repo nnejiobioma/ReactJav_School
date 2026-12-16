@@ -120,6 +120,9 @@ export async function authedFetch(url: string, init: RequestInit = {}): Promise<
   return fetch(url, { ...init, headers, credentials: 'same-origin' });
 }
 
+/** Fired whenever the signed-in student's enrolled courses change. */
+export const ENROLLMENTS_EVENT = 'reactjav-enrollments-updated';
+
 // Role checking helpers
 export const isSuperAdmin = (user?: Profile | null): boolean => {
   return user?.role === 'super_admin';
@@ -545,9 +548,21 @@ export class LocalDataService {
     const stored = localStorage.getItem(STORAGE_KEYS.ENROLLMENTS);
     const map = stored ? JSON.parse(stored) : {};
     const userList = new Set<string>(map[userId] || []);
+    if (userList.has(courseId)) return;
     userList.add(courseId);
     map[userId] = Array.from(userList);
     localStorage.setItem(STORAGE_KEYS.ENROLLMENTS, JSON.stringify(map));
+    window.dispatchEvent(new Event(ENROLLMENTS_EVENT));
+  }
+
+  static unenroll(userId: string, courseId: string): void {
+    if (typeof window === 'undefined') return;
+    const map = JSON.parse(localStorage.getItem(STORAGE_KEYS.ENROLLMENTS) || '{}');
+    const list: string[] = map[userId] || [];
+    if (!list.includes(courseId)) return;
+    map[userId] = list.filter((id) => id !== courseId);
+    localStorage.setItem(STORAGE_KEYS.ENROLLMENTS, JSON.stringify(map));
+    window.dispatchEvent(new Event(ENROLLMENTS_EVENT));
   }
 
   static isEnrolled(userId: string, courseId: string): boolean {
@@ -1433,9 +1448,7 @@ export class LocalDataService {
         rejection_reason: undefined,
       };
       approved.forEach((r) => {
-        if (r.kind === 'programme' && r.course_id && !this.isEnrolled(user.id, r.course_id)) {
-          this.enroll(user.id, r.course_id);
-        }
+        if (r.kind === 'programme' && r.course_id) this.enroll(user.id, r.course_id);
         if (r.kind === 'tutoring') {
           updated = {
             ...updated,
@@ -1460,6 +1473,15 @@ export class LocalDataService {
         };
       }
     }
+
+    // A revoked or rejected course leaves the list unless another approval covers it
+    const approvedCourses = new Set(approved.map((r) => r.course_id).filter(Boolean));
+    mine.forEach((r) => {
+      if (r.kind === 'programme' && r.course_id && (r.status === 'expired' || r.status === 'rejected') && !approvedCourses.has(r.course_id)) {
+        this.unenroll(user.id, r.course_id);
+      }
+    });
+
     if (JSON.stringify(updated) !== JSON.stringify(user)) {
       this.setCurrentUser(updated);
       window.dispatchEvent(new Event('storage'));

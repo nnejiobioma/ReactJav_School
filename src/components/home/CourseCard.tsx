@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Clock, Calendar, CheckCircle2, ArrowRight, Sparkles, Flame, Laptop, Award } from 'lucide-react';
 import { Course } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
+import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import ProgrammeCheckoutModal from '@/components/checkout/ProgrammeCheckoutModal';
 
 interface CourseCardProps {
@@ -15,6 +15,13 @@ interface CourseCardProps {
 
 export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCardProps) {
   const [showCheckout, setShowCheckout] = useState(false);
+  // Re-render when the student's enrolments change (e.g. an approval arrives)
+  const [, setEnrollmentVersion] = useState(0);
+  useEffect(() => {
+    const refresh = () => setEnrollmentVersion((v) => v + 1);
+    window.addEventListener(ENROLLMENTS_EVENT, refresh);
+    return () => window.removeEventListener(ENROLLMENTS_EVENT, refresh);
+  }, []);
   const currentUserId = userId || LocalDataService.getCurrentUser()?.id;
   const isEnrolled = currentUserId ? LocalDataService.isEnrolled(currentUserId, course.id) : false;
 
