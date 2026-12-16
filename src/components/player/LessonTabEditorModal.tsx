@@ -32,88 +32,6 @@ interface LessonTabEditorModalProps {
   onSave: (updatedLesson: Lesson) => void;
 }
 
-export const DEFAULT_SUMMARY = 
-  "In this lecture, we explore how Postgres Row-Level Security coordinates with JWT tokens emitted by Supabase Auth. Because policies evaluate directly against database rows before query results are serialized, unauthorized consumers cannot access tenant information even if an API route fails to include filtering constraints.";
-
-export const DEFAULT_TIP = 
-  "Ensure that all foreign keys referenced in your security policies (e.g. user_id and course_id) have B-Tree indices to maintain sub-millisecond query planning speeds.";
-
-export const DEFAULT_LECTURE_NOTES = 
-`### Core Architecture & Execution Model
-1. **Authentication Token Lifecycle**: When a client sends requests, the Bearer token carries identity claims (\`auth.uid()\`, role, and email).
-2. **Postgres RLS Policy Engine**: The database evaluates each SQL row against the configured security expressions prior to returning results.
-3. **Multi-Tenant Isolation**: Row-level policies eliminate accidental data leakage across distinct organizations or learners.
-
-### Key Implementation Guidelines
-- Always enable Row-Level Security on newly generated tables:
-\`\`\`sql
-ALTER TABLE user_profiles ENABLE ROW LEVEL SECURITY;
-\`\`\`
-- Prefer using explicit \`USING\` and \`WITH CHECK\` clauses to distinguish read and write constraints.
-- Create covering indexes on tenant identifier columns to keep evaluation latency under 1ms.`;
-
-export const DEFAULT_QA_ITEMS: LessonQaItem[] = [
-  {
-    id: 'qa-1',
-    user_name: 'Marcus Reed',
-    time_ago: '2 hours ago',
-    question: 'Does Supabase automatically cache RLS policy checks between identical queries in a connection pool?',
-    answer: "Yes, Postgres query plans cache parsed statements, but the boolean policy expression is re-evaluated per row based on the session's active auth.uid() context.",
-    answered_by: 'Lead Instructor',
-  },
-  {
-    id: 'qa-2',
-    user_name: 'Sarah Chen',
-    time_ago: '5 hours ago',
-    question: 'What is the recommended pattern for testing sub-lessons and module dependencies before deploying to production?',
-    answer: 'We recommend setting up staging seed scripts that mimic the schema migrations and running automated test suites against your edge functions before committing.',
-    answered_by: 'Course Staff',
-  },
-  {
-    id: 'qa-3',
-    user_name: 'Alex Miller',
-    time_ago: '1 day ago',
-    question: 'Can we attach custom metadata to JWT claims for fine-grained role evaluation?',
-    answer: 'Yes, you can use Supabase Auth hooks or Postgres functions to include organizational context directly inside the JWT payload.',
-    answered_by: 'Security Mentor',
-  },
-  {
-    id: 'qa-4',
-    user_name: 'Elena Rostova',
-    time_ago: '2 days ago',
-    question: 'How do we handle real-time subscriptions with complex filter criteria across multiple relational tables?',
-    answer: "You can specify filter parameters in the supabase-js channel subscription (e.g., filter: 'room_id=eq.' + roomId) or use private broadcast channels.",
-    answered_by: 'Lead Instructor',
-  }
-];
-
-export const DEFAULT_RESOURCES: LessonResourceItem[] = [
-  {
-    id: 'res-1',
-    name: 'Supabase-Postgres-Schema-Starter.sql',
-    type: 'SQL Migration',
-    size: '14 KB',
-    url: '#',
-    description: 'Complete production schema setup with RLS policies and table indexes.',
-  },
-  {
-    id: 'res-2',
-    name: 'Lecture-Slide-Deck-Key-Concepts.pdf',
-    type: 'PDF Document',
-    size: '2.4 MB',
-    url: '#',
-    description: 'High-resolution slide presentation covering architectural diagrams.',
-  },
-  {
-    id: 'res-3',
-    name: 'Production-Security-Checklist.md',
-    type: 'Cheatsheet',
-    size: '8 KB',
-    url: '#',
-    description: 'Pre-flight deployment verification checklist for student projects.',
-  }
-];
-
 export default function LessonTabEditorModal({
   isOpen,
   initialSection,
@@ -122,14 +40,14 @@ export default function LessonTabEditorModal({
   onSave,
 }: LessonTabEditorModalProps) {
   const [activeSection, setActiveSection] = useState<LessonEditorSection>(initialSection);
-  const [summary, setSummary] = useState(lesson.summary || DEFAULT_SUMMARY);
-  const [implementationTip, setImplementationTip] = useState(lesson.implementation_tip || DEFAULT_TIP);
-  const [lectureNotes, setLectureNotes] = useState(lesson.lecture_notes || lesson.content || DEFAULT_LECTURE_NOTES);
+  const [summary, setSummary] = useState(lesson.summary || '');
+  const [implementationTip, setImplementationTip] = useState(lesson.implementation_tip || '');
+  const [lectureNotes, setLectureNotes] = useState(lesson.lecture_notes || lesson.content || '');
   const [qaItems, setQaItems] = useState<LessonQaItem[]>(
-    lesson.qa_items && lesson.qa_items.length > 0 ? lesson.qa_items : DEFAULT_QA_ITEMS
+    lesson.qa_items || []
   );
   const [resources, setResources] = useState<LessonResourceItem[]>(
-    lesson.resources && lesson.resources.length > 0 ? lesson.resources : DEFAULT_RESOURCES
+    lesson.resources || []
   );
   const [previewNotes, setPreviewNotes] = useState(false);
   const [isSavedToast, setIsSavedToast] = useState(false);
@@ -137,11 +55,11 @@ export default function LessonTabEditorModal({
   // Sync state when lesson or initialSection changes
   useEffect(() => {
     setActiveSection(initialSection);
-    setSummary(lesson.summary || DEFAULT_SUMMARY);
-    setImplementationTip(lesson.implementation_tip || DEFAULT_TIP);
-    setLectureNotes(lesson.lecture_notes || lesson.content || DEFAULT_LECTURE_NOTES);
-    setQaItems(lesson.qa_items && lesson.qa_items.length > 0 ? lesson.qa_items : DEFAULT_QA_ITEMS);
-    setResources(lesson.resources && lesson.resources.length > 0 ? lesson.resources : DEFAULT_RESOURCES);
+    setSummary(lesson.summary || '');
+    setImplementationTip(lesson.implementation_tip || '');
+    setLectureNotes(lesson.lecture_notes || lesson.content || '');
+    setQaItems(lesson.qa_items || []);
+    setResources(lesson.resources || []);
   }, [lesson, initialSection]);
 
   if (!isOpen) return null;
@@ -435,7 +353,7 @@ export default function LessonTabEditorModal({
                     lineHeight: 1.5,
                     fontFamily: 'inherit',
                   }}
-                  placeholder="e.g. Ensure that all foreign keys referenced in your security policies have B-Tree indices..."
+                  placeholder="e.g. Check instruction following first: a fluent answer that breaks a stated constraint should still score low."
                 />
               </div>
             </div>

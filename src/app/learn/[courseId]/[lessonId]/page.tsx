@@ -32,14 +32,7 @@ import VideoPlayer from '@/components/player/VideoPlayer';
 import LessonSidebar from '@/components/player/LessonSidebar';
 import QuizRunner from '@/components/quiz/QuizRunner';
 import StudentRecordModal from '@/components/student/StudentRecordModal';
-import LessonTabEditorModal, { 
-  LessonEditorSection, 
-  DEFAULT_SUMMARY, 
-  DEFAULT_TIP, 
-  DEFAULT_LECTURE_NOTES, 
-  DEFAULT_QA_ITEMS, 
-  DEFAULT_RESOURCES 
-} from '@/components/player/LessonTabEditorModal';
+import LessonTabEditorModal, { LessonEditorSection } from '@/components/player/LessonTabEditorModal';
 import ProgrammeCheckoutModal from '@/components/checkout/ProgrammeCheckoutModal';
 import AIFoundationsAssessmentWorkspace from '@/components/course/AIFoundationsAssessmentWorkspace';
 import RichContentRenderer from '@/components/common/RichContentRenderer';
@@ -184,18 +177,12 @@ export default function CoursePlayerPage() {
   // Check instructor, admin, or super admin editing privileges
   const canEdit = currentUser?.role === 'admin' || currentUser?.role === 'super_admin' || currentUser?.role === 'instructor';
 
-  // Computed materials
-  const qaItems = currentLesson.qa_items && currentLesson.qa_items.length > 0
-    ? currentLesson.qa_items
-    : DEFAULT_QA_ITEMS;
-
-  const resources = currentLesson.resources && currentLesson.resources.length > 0
-    ? currentLesson.resources
-    : DEFAULT_RESOURCES;
-
-  const summaryContent = currentLesson.summary || DEFAULT_SUMMARY;
-  const tipContent = currentLesson.implementation_tip || DEFAULT_TIP;
-  const notesContent = currentLesson.lecture_notes || currentLesson.content || DEFAULT_LECTURE_NOTES;
+  // Lesson materials: only what the lesson actually has (no sample content)
+  const qaItems = currentLesson.qa_items || [];
+  const resources = currentLesson.resources || [];
+  const summaryContent = currentLesson.summary || '';
+  const tipContent = currentLesson.implementation_tip || '';
+  const notesContent = currentLesson.lecture_notes || currentLesson.content || '';
 
   // Check enrollment / preview permission
   const isFaculty = currentUser?.role === 'admin' || currentUser?.role === 'super_admin' || currentUser?.role === 'instructor';
@@ -731,9 +718,14 @@ export default function CoursePlayerPage() {
                   </button>
                 )}
               </div>
-              <div style={{ marginBottom: '1.25rem' }}>
-                <RichContentRenderer content={summaryContent} />
+              <div style={{ marginBottom: tipContent ? '1.25rem' : 0 }}>
+                {summaryContent ? (
+                  <RichContentRenderer content={summaryContent} />
+                ) : (
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>There&apos;s no summary for this lesson yet.</p>
+                )}
               </div>
+              {tipContent && (
               <div style={{
                 background: 'var(--bg-surface-elevated)',
                 padding: '1rem 1.25rem',
@@ -743,8 +735,9 @@ export default function CoursePlayerPage() {
                 color: 'var(--primary)',
                 lineHeight: 1.6,
               }}>
-                <strong>Implementation Tip:</strong> {tipContent}
+                <strong>Tip:</strong> {tipContent}
               </div>
+              )}
             </div>
           )}
 
@@ -779,7 +772,11 @@ export default function CoursePlayerPage() {
                   </button>
                 )}
               </div>
-              <RichContentRenderer content={notesContent} />
+              {notesContent ? (
+                <RichContentRenderer content={notesContent} />
+              ) : (
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>There are no notes for this lesson yet.</p>
+              )}
 
               {/* Personal Student Study Notebook */}
               <div style={{
@@ -888,6 +885,7 @@ export default function CoursePlayerPage() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                {qaItems.length === 0 && <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>No questions yet. Ask the first one.</p>}
                 {qaItems.map((item) => (
                   <div
                     key={item.id}
@@ -983,6 +981,7 @@ export default function CoursePlayerPage() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                {resources.length === 0 && <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>There are no resources for this lesson.</p>}
                 {resources.map((res) => (
                   <div
                     key={res.id}
