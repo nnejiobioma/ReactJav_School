@@ -156,6 +156,10 @@ Instructions:
             section_id: 'sec_pa_02',
             title: '2.2 Auditing Hallucinations, Golden Datasets & Annotation Quality Rubrics',
             type: 'article',
+            summary:
+              'This lesson shows how annotators judge AI responses for RLHF. You score each answer on four dimensions: instruction following, factuality and grounding, completeness and clarity, and safety. You also learn to write a golden response: a rewrite that fixes every factual error, removes filler and models the ideal reasoning used to fine-tune a model.',
+            implementation_tip:
+              'Check instruction following first. A fluent, accurate answer that breaks a stated constraint, such as a word limit or a required JSON format, should still score low.',
             content: `### High-Precision Data Annotation & RLHF Evaluation
 
 Every frontier AI model relies on human data annotators and domain specialists to align raw pre-trained models into helpful, honest, and harmless assistants.
