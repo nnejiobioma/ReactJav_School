@@ -10,7 +10,7 @@ alter table public.site_data enable row level security;
 
 drop policy if exists "Anyone can read site data." on public.site_data;
 create policy "Anyone can read site data."
-  on public.site_data for select using (true);
+  on public.site_data for select using (key in ('siteContent', 'courses', 'tracks'));
 
 drop policy if exists "Admins can insert site data." on public.site_data;
 create policy "Admins can insert site data."

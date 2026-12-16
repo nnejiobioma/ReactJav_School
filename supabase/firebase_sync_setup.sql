@@ -41,18 +41,12 @@ create index if not exists idx_profiles_firebase_uid on public.profiles(firebase
 alter table public.profiles enable row level security;
 
 drop policy if exists "Public profiles are viewable by everyone." on public.profiles;
-create policy "Public profiles are viewable by everyone." 
-  on public.profiles for select using (true);
-
 drop policy if exists "Users can insert their own profile." on public.profiles;
 drop policy if exists "Allow profile inserts from app" on public.profiles;
-create policy "Allow profile inserts from app"
-  on public.profiles for insert with check (true);
-
 drop policy if exists "Users can update their own profile." on public.profiles;
 drop policy if exists "Allow profile updates from app" on public.profiles;
-create policy "Allow profile updates from app"
-  on public.profiles for update using (true);
+-- Browsers use the public anon key, so no anon policy here: the app server
+-- (service-role key) is the only reader/writer. See security_lockdown.sql.
 
 -- 3. SITE DATA (Courses, Tracks, CMS content persistence):
 create table if not exists public.site_data (
@@ -64,15 +58,15 @@ create table if not exists public.site_data (
 alter table public.site_data enable row level security;
 
 drop policy if exists "Anyone can read site data." on public.site_data;
-create policy "Anyone can read site data."
-  on public.site_data for select using (true);
+drop policy if exists "Anyone can read public site content." on public.site_data;
+create policy "Anyone can read public site content."
+  on public.site_data for select using (key in ('siteContent', 'courses', 'tracks'));
 
 drop policy if exists "Admins can insert site data." on public.site_data;
 drop policy if exists "Admins can update site data." on public.site_data;
 drop policy if exists "Admins can delete site data." on public.site_data;
 drop policy if exists "Allow site data upsert" on public.site_data;
-create policy "Allow site data upsert"
-  on public.site_data for all using (true);
+-- No browser writes: the app server saves site data with the service-role key.
 
 -- 4. ENROLLMENTS & TUTORING:
 -- Drop foreign key constraint on enrollments so Firebase user IDs can be enrolled
@@ -81,12 +75,9 @@ alter table public.enrollments drop constraint if exists enrollments_user_id_fke
 alter table public.enrollments enable row level security;
 
 drop policy if exists "Anyone can read enrollments." on public.enrollments;
-create policy "Anyone can read enrollments."
-  on public.enrollments for select using (true);
-
 drop policy if exists "Allow enrollments upsert" on public.enrollments;
-create policy "Allow enrollments upsert"
-  on public.enrollments for all using (true);
+-- Browsers use the public anon key, so no anon policy here: the app server
+-- (service-role key) is the only reader/writer. See security_lockdown.sql.
 
 -- 5. LESSON PROGRESS & LEARNING SAVE STATE:
 -- Tracks completion, playback seconds, and personal student notes
@@ -108,12 +99,9 @@ alter table public.lesson_progress drop constraint if exists lesson_progress_les
 alter table public.lesson_progress enable row level security;
 
 drop policy if exists "Anyone can read their own lesson progress." on public.lesson_progress;
-create policy "Anyone can read their own lesson progress."
-  on public.lesson_progress for select using (true);
-
 drop policy if exists "Allow lesson progress upsert" on public.lesson_progress;
-create policy "Allow lesson progress upsert"
-  on public.lesson_progress for all using (true);
+-- Browsers use the public anon key, so no anon policy here: the app server
+-- (service-role key) is the only reader/writer. See security_lockdown.sql.
 
 create index if not exists idx_lesson_progress_user on public.lesson_progress(user_id);
 create index if not exists idx_lesson_progress_lesson on public.lesson_progress(lesson_id);
@@ -133,3 +121,6 @@ begin
   where id = target_user_id or firebase_uid = target_user_id;
 end;
 $$ language plpgsql security definer;
+
+-- Server-only: browsers must never be able to change roles.
+revoke execute on function public.admin_set_user_role(text, text) from public, anon, authenticated;
