@@ -2,14 +2,15 @@ import fs from 'fs';
 import path from 'path';
 import { unstable_cache } from 'next/cache';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { Course, SiteContentConfig } from '@/types';
+import { BlogPost, Course, SiteContentConfig } from '@/types';
 import { DEFAULT_SITE_CONTENT, withSiteContentDefaults } from '@/lib/supabase/defaultSiteContent';
 import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
+import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { getSupabaseServiceClient } from '@/lib/server/requestAuth';
 
 /**
- * Public site data (site text, academy tracks, courses) for server rendering
+ * Public site data (site text, academy tracks, courses, blog posts) for server rendering
  * and the /api/admin/persist API. Admin edits live in Supabase `site_data`;
  * the bundled files are the fallback.
  *
@@ -24,6 +25,7 @@ export const DATA_DIR = path.join(process.cwd(), 'src', 'data');
 export const SITE_CONTENT_FILE = path.join(DATA_DIR, 'persistedSiteContent.json');
 export const COURSES_FILE = path.join(DATA_DIR, 'persistedCourses.json');
 export const TRACKS_FILE = path.join(DATA_DIR, 'persistedAcademyTracks.json');
+export const BLOG_POSTS_FILE = path.join(DATA_DIR, 'persistedBlogPosts.json');
 
 export function readJsonFile<T>(filePath: string, fallback: T): T {
   try {
@@ -104,15 +106,17 @@ export interface PublicSiteData {
   siteContent: SiteContentConfig;
   tracks: AcademyTrack[];
   courses: Course[];
+  blogPosts: BlogPost[];
 }
 
 /** Uncached read: Supabase site_data first, then bundled files. */
 export async function loadPublicSiteData(
-  keys: Array<'siteContent' | 'tracks' | 'courses'> = ['siteContent', 'tracks', 'courses']
+  keys: Array<'siteContent' | 'tracks' | 'courses' | 'blogPosts'> = ['siteContent', 'tracks', 'courses', 'blogPosts']
 ): Promise<PublicSiteData> {
   let siteContent: any = DEFAULT_SITE_CONTENT;
   let tracks: AcademyTrack[] = ACADEMY_TRACKS;
   let courses: Course[] = INITIAL_COURSES;
+  let blogPosts: BlogPost[] = INITIAL_BLOG_POSTS;
 
   if (keys.includes('siteContent')) {
     const fromFile = readJsonFile(SITE_CONTENT_FILE, DEFAULT_SITE_CONTENT);
@@ -122,6 +126,10 @@ export async function loadPublicSiteData(
   if (keys.includes('courses')) {
     const fromFile = readJsonFile(COURSES_FILE, INITIAL_COURSES);
     if (isValidCourseList(fromFile, 'sec_aif_06')) courses = fromFile;
+  }
+  if (keys.includes('blogPosts')) {
+    const fromFile = readJsonFile<BlogPost[]>(BLOG_POSTS_FILE, INITIAL_BLOG_POSTS);
+    if (Array.isArray(fromFile)) blogPosts = fromFile;
   }
 
   const reader = getSupabaseServiceClient() || getPublicReadClient();
@@ -133,6 +141,7 @@ export async function loadPublicSiteData(
           if (row.key === 'siteContent' && isUsableSiteContent(row.data)) siteContent = row.data;
           if (row.key === 'courses' && isValidCourseList(row.data, 'sec_aif_06')) courses = row.data;
           if (row.key === 'tracks' && Array.isArray(row.data)) tracks = row.data;
+          if (row.key === 'blogPosts' && Array.isArray(row.data)) blogPosts = row.data;
         });
       }
     } catch (dbErr) {
@@ -140,11 +149,11 @@ export async function loadPublicSiteData(
     }
   }
 
-  return { siteContent, tracks, courses };
+  return { siteContent, tracks, courses, blogPosts };
 }
 
 /** Cached public site data for server-rendered pages. */
-export const getPublicSiteData = unstable_cache(() => loadPublicSiteData(), ['public-site-data-v1'], {
+export const getPublicSiteData = unstable_cache(() => loadPublicSiteData(), ['public-site-data-v2'], {
   revalidate: 60,
   tags: [SITE_DATA_TAG],
 });
@@ -165,4 +174,15 @@ export async function getCourseCatalog(): Promise<Course[]> {
 export async function findCatalogCourse(slug: string): Promise<Course | undefined> {
   const catalog = await getCourseCatalog();
   return catalog.find((c) => c.slug === slug || c.id === slug) || catalog.find((c) => c.previous_slugs?.includes(slug));
+}
+
+/** Published blog posts, newest first. */
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  const { blogPosts } = await getPublicSiteData();
+  return [...blogPosts].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
+}
+
+export async function findBlogPost(slug: string): Promise<BlogPost | undefined> {
+  const posts = await getBlogPosts();
+  return posts.find((p) => p.slug === slug || p.id === slug);
 }
