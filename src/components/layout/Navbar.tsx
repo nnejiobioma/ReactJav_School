@@ -23,7 +23,8 @@ import {
   KeyRound,
   User,
   ArrowRight,
-  Mail
+  Mail,
+  Info,
 } from 'lucide-react';
 import ThemeSelector from '@/components/theme/ThemeSelector';
 import { Profile, UserRole } from '@/types';
@@ -167,8 +168,8 @@ export default function Navbar() {
               href="/courses"
               className="btn btn-sm"
               style={{
-                background: (pathname === '/' || pathname.startsWith('/courses')) ? 'rgba(79, 70, 229, 0.12)' : 'transparent',
-                color: (pathname === '/' || pathname.startsWith('/courses')) ? 'var(--primary)' : 'var(--text-secondary)',
+                background: pathname.startsWith('/courses') ? 'rgba(79, 70, 229, 0.12)' : 'transparent',
+                color: pathname.startsWith('/courses') ? 'var(--primary)' : 'var(--text-secondary)',
                 fontSize: '0.84rem',
                 padding: '0.48rem 0.75rem',
                 fontWeight: 600,
@@ -979,19 +980,19 @@ export default function Navbar() {
             <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Academic Offerings
             </span>
-            <Link href="/courses" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
+            <Link href="/courses" className="mobile-nav-link touch-target" aria-current={pathname.startsWith('/courses') ? 'page' : undefined}>
               <BookOpen size={17} /> Programmes
             </Link>
-            <Link href="/academy" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem', color: 'var(--accent-emerald)' }}>
+            <Link href="/academy" className="mobile-nav-link touch-target" aria-current={pathname.startsWith('/academy') ? 'page' : undefined} style={{ color: 'var(--accent-emerald)' }}>
               <GraduationCap size={17} /> Direct Tutoring (1-on-1)
             </Link>
-            <Link href="/blog" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
+            <Link href="/blog" className="mobile-nav-link touch-target" aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>
               <Terminal size={17} color="var(--accent-cyan)" /> Blog
             </Link>
-            <Link href="/about" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
-              <BookOpen size={17} /> About ReactJav
+            <Link href="/about" className="mobile-nav-link touch-target" aria-current={pathname === '/about' ? 'page' : undefined}>
+              <Info size={17} /> About ReactJav
             </Link>
-            <Link href="/contact" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
+            <Link href="/contact" className="mobile-nav-link touch-target" aria-current={pathname === '/contact' ? 'page' : undefined}>
               <Mail size={17} /> Contact Admissions
             </Link>
           </div>
@@ -1001,22 +1002,22 @@ export default function Navbar() {
               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Campus Intranet & Tools
               </span>
-              <Link href="/intranet" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
+              <Link href="/intranet" className="mobile-nav-link touch-target">
                 <ShieldCheck size={17} /> Campus Intranet
               </Link>
-              <Link href="/dashboard" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
+              <Link href="/dashboard" className="mobile-nav-link touch-target">
                 <LayoutDashboard size={17} /> Student Dashboard
               </Link>
-              <Link href="/intranet/ide" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
+              <Link href="/intranet/ide" className="mobile-nav-link touch-target">
                 <Terminal size={17} /> IDE Sandbox
               </Link>
-              <Link href="/cbt" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
+              <Link href="/cbt" className="mobile-nav-link touch-target">
                 <Timer size={17} /> CBT Exams
               </Link>
-              <Link href="/live" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem' }}>
+              <Link href="/live" className="mobile-nav-link touch-target">
                 <Video size={17} /> Live Studios
               </Link>
-              <Link href="/tutoring/attendance" className="btn btn-secondary btn-sm touch-target" style={{ justifyContent: 'flex-start', gap: '0.6rem', color: 'var(--accent-emerald)' }}>
+              <Link href="/tutoring/attendance" className="mobile-nav-link touch-target" style={{ color: 'var(--accent-emerald)' }}>
                 <CalendarCheck size={17} /> Tutoring Attendance Tracker
               </Link>
             </div>
@@ -1031,8 +1032,8 @@ export default function Navbar() {
                 <Link
                   href="/instructor"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="btn btn-secondary btn-sm touch-target"
-                  style={{ justifyContent: 'flex-start', gap: '0.6rem', color: 'var(--accent-emerald)', background: 'rgba(16, 185, 129, 0.12)' }}
+                  className="mobile-nav-link touch-target"
+                  style={{ color: 'var(--accent-emerald)', background: 'rgba(16, 185, 129, 0.12)' }}
                 >
                   <GraduationCap size={17} color="var(--accent-emerald)" /> Instructor Studio & Curricula
                 </Link>
@@ -1041,8 +1042,8 @@ export default function Navbar() {
                 <Link
                   href="/admin/access"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="btn btn-secondary btn-sm touch-target"
-                  style={{ justifyContent: 'flex-start', gap: '0.6rem', color: 'var(--accent-amber)' }}
+                  className="mobile-nav-link touch-target"
+                  style={{ color: 'var(--accent-amber)' }}
                 >
                   <UserCheck size={17} /> Registrar Clearance Desk
                 </Link>

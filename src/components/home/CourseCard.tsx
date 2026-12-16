@@ -127,10 +127,14 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
             letterSpacing: '0.04em',
             padding: '0.25rem 0.65rem',
             borderRadius: '9999px',
-            background: trackStyle.bg,
-            color: trackStyle.text,
+            // Solid dark chip: readable on light and dark course images alike
+            background: 'rgba(15, 23, 42, 0.82)',
+            color: '#ffffff',
             border: `1px solid ${trackStyle.border}`,
-            backdropFilter: 'blur(8px)',
+            maxWidth: '65%',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
           }}>
             {course.track || course.category}
           </span>

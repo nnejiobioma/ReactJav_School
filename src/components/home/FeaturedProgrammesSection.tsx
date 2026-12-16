@@ -12,8 +12,11 @@ interface FeaturedProgrammesSectionProps {
 }
 
 export default function FeaturedProgrammesSection({ courses, userId }: FeaturedProgrammesSectionProps) {
-  // Display all published AI programmes so visitors can browse the complete catalog directly
-  const displayCourses = courses;
+  // A short selection keeps the home page scannable; the full catalog is on /courses
+  const HOME_COURSE_COUNT = 6;
+  const published = courses.filter((c) => c.is_published !== false);
+  const displayCourses = published.slice(0, HOME_COURSE_COUNT);
+  const totalCount = published.length;
 
   return (
     <section id="featured-programmes" style={{ margin: '5rem 0', scrollMarginTop: '6rem' }}>
@@ -78,7 +81,7 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
             borderRadius: '9999px',
           }}
         >
-          <span>View All AI Courses</span>
+          <span>View all {totalCount} programmes</span>
           <ArrowRight size={16} />
         </Link>
       </div>
@@ -118,7 +121,9 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
             <span>AI Skill Development Curriculum Library</span>
           </div>
           <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--text-primary)', margin: 0 }}>
-            Ready to build practical, verifiable AI skills?
+            {totalCount > displayCourses.length
+              ? `${totalCount - displayCourses.length} more programmes in the full catalogue`
+              : 'Ready to build practical, verifiable AI skills?'}
           </h3>
           <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '0.5rem 0 0', lineHeight: 1.55 }}>
             Explore our complete AI learning pathway—from getting started with AI Basics to mastering AI Prompting & Data Annotation and understanding Large Language Models (LLMs).
@@ -138,7 +143,7 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
             boxShadow: '0 8px 25px -4px rgba(37, 99, 235, 0.4)',
           }}
         >
-          <span>Explore AI Catalogue</span>
+          <span>Browse all {totalCount} programmes</span>
           <ArrowRight size={17} />
         </Link>
       </div>

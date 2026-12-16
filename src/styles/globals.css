@@ -850,11 +850,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Links: Deep Royal Blue with Darker Blue Hover */
-[data-theme="light"] a:not(.btn):not(.badge):not(.header-logo-link) {
+[data-theme="light"] a:not(.btn):not(.badge):not(.header-logo-link):not(.mobile-nav-link) {
   color: #1d4ed8;
 }
 
-[data-theme="light"] a:not(.btn):not(.badge):not(.header-logo-link):hover {
+[data-theme="light"] a:not(.btn):not(.badge):not(.header-logo-link):not(.mobile-nav-link):hover {
   color: #1e40af;
 }
 
@@ -1031,3 +1031,38 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
+
+/* ---------- Mobile navigation drawer: light list rows ---------- */
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.6rem;
+  justify-content: flex-start;
+  width: 100%;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s var(--ease-smooth);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible {
+  background: var(--bg-surface-elevated);
+}
+
+.mobile-nav-link[aria-current='page'] {
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--primary);
+}
+
+/* ---------- Home hero: keep the announcement and trust row tidy on phones ---------- */
+@media (max-width: 640px) {
+  /* !important: these elements set display inline */
+  .hero-announcement-detail,
+  .hero-trust-divider {
+    display: none !important;
+  }
+}
