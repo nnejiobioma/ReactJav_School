@@ -39,6 +39,7 @@ import { DEFAULT_SITE_CONTENT } from './defaultSiteContent';
 import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { toValidUuid } from '@/lib/utils';
+import { auth as firebaseAuth } from '@/lib/firebase/config';
 
 const FALLBACK_SUPABASE_URL = 'https://jfhmqodrjnsabpyxbgnn.supabase.co';
 const FALLBACK_SUPABASE_ANON_KEY =
@@ -93,6 +94,33 @@ export const createClient = (): SupabaseClient | null => {
   }
   return clientInstance;
 };
+
+/**
+ * Auth headers proving who the current user is, for calls to our own API routes.
+ * Firebase users send their ID token; Keycloak users are identified by the
+ * NextAuth session cookie, which the browser sends automatically.
+ */
+async function getAuthHeaders(): Promise<Record<string, string>> {
+  if (typeof window === 'undefined' || !firebaseAuth) return {};
+  try {
+    await firebaseAuth.authStateReady();
+    const fbUser = firebaseAuth.currentUser;
+    if (!fbUser) return {};
+    const token = await fbUser.getIdToken();
+    return { Authorization: `Bearer ${token}` };
+  } catch {
+    return {};
+  }
+}
+
+/** fetch() for our own API routes, with the signed-in user's credentials attached. */
+export async function authedFetch(url: string, init: RequestInit = {}): Promise<Response> {
+  const headers = {
+    ...((init.headers as Record<string, string>) || {}),
+    ...(await getAuthHeaders()),
+  };
+  return fetch(url, { ...init, headers, credentials: 'same-origin' });
+}
 
 // Role checking helpers
 export const isSuperAdmin = (user?: Profile | null): boolean => {
@@ -258,47 +286,29 @@ export class LocalDataService {
 
   static async getProfileByEmailOrId(email: string, id?: string): Promise<Profile | null> {
     const cleanEmail = (email || '').trim().toLowerCase();
-    const supabase = createClient();
 
-    // 1. Query Supabase database
-    if (isSupabaseConfigured() && supabase) {
+    // 1. Ask the server for the signed-in user's own profile (profiles are not publicly readable)
+    if (typeof window !== 'undefined') {
       try {
-        if (cleanEmail) {
-          const { data, error } = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('email', cleanEmail)
-            .order('updated_at', { ascending: false })
-            .limit(1);
-
-          if (!error && data && data.length > 0) {
-            const mapped = this.mapSupabaseRowToProfile(data[0]);
+        const res = await authedFetch('/api/admin/persist?scope=me');
+        if (res.ok) {
+          const { profile } = await res.json();
+          const matches =
+            profile &&
+            ((cleanEmail && profile.email && profile.email.toLowerCase() === cleanEmail) ||
+              (id && (profile.id === id || profile.firebase_uid === id || profile.id === toValidUuid(id))));
+          if (matches) {
+            const mapped = this.mapSupabaseRowToProfile(profile);
             const local = this.getAllProfiles();
-            const idx = local.findIndex((p) => p.email && p.email.toLowerCase() === cleanEmail);
+            const idx = local.findIndex((p) => p.email && mapped.email && p.email.toLowerCase() === mapped.email.toLowerCase());
             if (idx >= 0) local[idx] = mapped;
             else local.unshift(mapped);
-            if (typeof window !== 'undefined') {
-              localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(local));
-            }
-            return mapped;
-          }
-        }
-
-        if (id) {
-          const validId = toValidUuid(id);
-          const { data, error } = await supabase
-            .from('profiles')
-            .select('*')
-            .or(`id.eq.${validId},id.eq.${id}`)
-            .maybeSingle();
-
-          if (!error && data) {
-            const mapped = this.mapSupabaseRowToProfile(data);
+            localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(local));
             return mapped;
           }
         }
       } catch (err) {
-        console.warn('[LocalDataService] Supabase profile query error:', err);
+        console.warn('[LocalDataService] Profile lookup notice:', err);
       }
     }
 
@@ -318,152 +328,47 @@ export class LocalDataService {
     if (typeof window === 'undefined') return;
     this.setCurrentUser(profile);
 
-    // Persist via server route (which writes to Supabase server-side)
+    // Persist via server route, which checks the caller and writes to Supabase
     try {
-      await fetch('/api/admin/persist', {
+      await authedFetch('/api/admin/persist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'profile', data: profile }),
       });
     } catch {}
-
-    // Direct client-side Supabase upsert
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        const payload: Record<string, any> = {
-          id: toValidUuid(profile.id),
-          email: profile.email.toLowerCase(),
-          full_name: profile.full_name,
-          avatar_url: profile.avatar_url,
-          bio: profile.bio || null,
-          phone: profile.phone || null,
-          country: profile.country || null,
-          state: profile.state || null,
-          education_level: profile.education_level || null,
-          preferred_track: profile.preferred_track || null,
-          experience_level: profile.experience_level || null,
-          career_goal: profile.career_goal || null,
-          emergency_contact: profile.emergency_contact || null,
-          role: profile.role || 'student',
-          subscription_status: profile.subscription_status || 'none',
-          subscription_plan: profile.subscription_plan || null,
-          payment_reference: profile.payment_reference || null,
-          admin_granted: !!profile.admin_granted,
-          tutoring_enrolled: !!profile.tutoring_enrolled,
-          tutoring_track_id: profile.tutoring_track_id || null,
-          tutoring_track_name: profile.tutoring_track_name || null,
-          registration_completed: !!profile.registration_completed,
-          privacy_accepted: profile.privacy_accepted !== undefined ? !!profile.privacy_accepted : false,
-          privacy_accepted_at: profile.privacy_accepted_at || null,
-          terms_accepted: profile.terms_accepted !== undefined ? !!profile.terms_accepted : false,
-          terms_accepted_at: profile.terms_accepted_at || null,
-          updated_at: new Date().toISOString(),
-        };
-        // 1. Try updating existing row matching by email first
-        const cleanEmail = profile.email ? profile.email.toLowerCase().trim() : '';
-        let updated = false;
-
-        if (cleanEmail) {
-          const { data: updatedRows, error: updateErr } = await supabase
-            .from('profiles')
-            .update({
-              full_name: payload.full_name,
-              avatar_url: payload.avatar_url,
-              bio: payload.bio,
-              role: payload.role || 'student',
-              phone: payload.phone,
-              country: payload.country,
-              state: payload.state,
-              education_level: payload.education_level,
-              preferred_track: payload.preferred_track,
-              experience_level: payload.experience_level,
-              career_goal: payload.career_goal,
-              emergency_contact: payload.emergency_contact,
-              updated_at: new Date().toISOString(),
-            })
-            .eq('email', cleanEmail)
-            .select('id');
-
-          if (!updateErr && updatedRows && updatedRows.length > 0) {
-            updated = true;
-          } else {
-            // Fallback retry with core columns if optional extended columns don't exist in Supabase table
-            const { data: coreRows, error: coreErr } = await supabase
-              .from('profiles')
-              .update({
-                full_name: payload.full_name,
-                avatar_url: payload.avatar_url,
-                bio: payload.bio,
-                role: payload.role || 'student',
-                updated_at: new Date().toISOString(),
-              })
-              .eq('email', cleanEmail)
-              .select('id');
-
-            if (!coreErr && coreRows && coreRows.length > 0) {
-              updated = true;
-            }
-          }
-        }
-
-        // 2. Fall back to upsert if not updated
-        if (!updated) {
-          const { error: upsertErr } = await supabase.from('profiles').upsert(payload, { onConflict: 'id' });
-          if (upsertErr) {
-            await supabase.from('profiles').upsert({
-              id: payload.id,
-              email: payload.email,
-              full_name: payload.full_name,
-              avatar_url: payload.avatar_url,
-              bio: payload.bio,
-              role: payload.role || 'student',
-              subscription_status: payload.subscription_status || 'none',
-              updated_at: payload.updated_at,
-            }, { onConflict: 'id' });
-          }
-        }
-      } catch (err) {
-        console.warn('[LocalDataService] Direct profile upsert notice:', err);
-      }
-    }
   }
 
   static async fetchProfilesFromSupabase(): Promise<Profile[]> {
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        const { data, error } = await supabase
-          .from('profiles')
-          .select('*')
-          .order('created_at', { ascending: false });
-        if (!error && data && data.length > 0) {
+    if (typeof window === 'undefined') return [];
+    try {
+      const res = await authedFetch('/api/admin/persist');
+      if (res.ok) {
+        const { profiles } = await res.json();
+        if (Array.isArray(profiles) && profiles.length > 0) {
           const local = this.getAllProfiles();
           const map = new Map<string, Profile>();
           local.forEach((p) => map.set(p.id, p));
-          data.forEach((p: any) => {
+          profiles.forEach((p: any) => {
             const mapped = this.mapSupabaseRowToProfile(p);
             map.set(mapped.id, mapped);
             if (mapped.email) map.set(mapped.email.toLowerCase(), mapped);
           });
           const merged = Array.from(new Set(map.values()));
-          if (typeof window !== 'undefined') {
-            localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(merged));
-            const activeUser = this.getCurrentUser();
-            if (activeUser && activeUser.email) {
-              const freshActive = merged.find(
-                (p) => p.email && p.email.toLowerCase() === activeUser.email.toLowerCase()
-              );
-              if (freshActive && freshActive.role !== activeUser.role) {
-                this.setCurrentUser(freshActive);
-              }
+          localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(merged));
+          const activeUser = this.getCurrentUser();
+          if (activeUser && activeUser.email) {
+            const freshActive = merged.find(
+              (p) => p.email && p.email.toLowerCase() === activeUser.email.toLowerCase()
+            );
+            if (freshActive && freshActive.role !== activeUser.role) {
+              this.setCurrentUser(freshActive);
             }
           }
           return merged;
         }
-      } catch (err) {
-        console.warn('Could not sync profiles from Supabase:', err);
       }
+    } catch (err) {
+      console.warn('Could not sync profiles from server:', err);
     }
     return this.getAllProfiles();
   }
@@ -607,18 +512,13 @@ export class LocalDataService {
       window.dispatchEvent(new Event('storage'));
     }
 
-    // Supabase sync
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      supabase.from('profiles').update({
-        full_name: updatedProfile.full_name,
-        registration_completed: true,
-        phone: details.phone,
-        country: details.country,
-        state: details.state,
-        education_level: details.education_level,
-        preferred_track: details.preferred_track,
-      }).or(`id.eq.${toValidUuid(userId)},email.eq.${updatedProfile.email || ''}`).then();
+    // Persist via server route (checks the caller; registration fields only)
+    if (typeof window !== 'undefined') {
+      authedFetch('/api/admin/persist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'profile', data: updatedProfile }),
+      }).catch(() => {});
     }
 
     return { success: true, profile: updatedProfile };
@@ -697,20 +597,13 @@ export class LocalDataService {
     }
 
     try {
-      fetch('/api/admin/persist', {
+      authedFetch('/api/admin/persist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'profile', data: updatedProfile }),
       }).catch(() => {});
     } catch {}
 
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      supabase.from('profiles').update({
-        privacy_accepted: true,
-        privacy_accepted_at: timestamp,
-      }).or(`id.eq.${toValidUuid(userId)},email.eq.${updatedProfile.email || ''}`).then();
-    }
 
     return { success: true, profile: updatedProfile };
   }
@@ -747,20 +640,13 @@ export class LocalDataService {
     }
 
     try {
-      fetch('/api/admin/persist', {
+      authedFetch('/api/admin/persist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'profile', data: updatedProfile }),
       }).catch(() => {});
     } catch {}
 
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      supabase.from('profiles').update({
-        terms_accepted: true,
-        terms_accepted_at: timestamp,
-      }).or(`id.eq.${toValidUuid(userId)},email.eq.${updatedProfile.email || ''}`).then();
-    }
 
     return { success: true, profile: updatedProfile };
   }
@@ -799,22 +685,13 @@ export class LocalDataService {
     }
 
     try {
-      fetch('/api/admin/persist', {
+      authedFetch('/api/admin/persist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'profile', data: updatedProfile }),
       }).catch(() => {});
     } catch {}
 
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      supabase.from('profiles').update({
-        privacy_accepted: true,
-        privacy_accepted_at: timestamp,
-        terms_accepted: true,
-        terms_accepted_at: timestamp,
-      }).or(`id.eq.${toValidUuid(userId)},email.eq.${updatedProfile.email || ''}`).then();
-    }
 
     return { success: true, profile: updatedProfile };
   }
@@ -1027,23 +904,8 @@ export class LocalDataService {
       window.dispatchEvent(new Event('storage'));
     }
 
-    // 4. Supabase sync
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      const validUserId = toValidUuid(userId);
-      supabase.from('enrollments').upsert({
-        user_id: validUserId,
-        course_id: courseId,
-        enrolled_at: new Date().toISOString(),
-      }).then();
-
-      supabase.from('profiles').update({
-        subscription_status: 'active',
-        subscription_plan: 'term',
-        admin_granted: true,
-        payment_reference: paymentReference,
-      }).or(`id.eq.${validUserId},email.eq.${currentUser?.email || ''}`).then();
-    }
+    // 4. No database write from the browser: subscription status and enrollments
+    //    can only be granted server-side (admin approval or a verified payment).
 
     return {
       success: true,
@@ -1066,14 +928,11 @@ export class LocalDataService {
   }
 
   static async fetchProgressFromSupabase(userId: string): Promise<Record<string, LessonProgress>> {
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
+    if (typeof window !== 'undefined') {
       try {
-        const { data, error } = await supabase
-          .from('lesson_progress')
-          .select('*')
-          .or(`user_id.eq.${toValidUuid(userId)},user_id.eq.${userId}`);
-
+        const res = await authedFetch('/api/admin/persist?scope=progress');
+        const { progress: data } = res.ok ? await res.json() : { progress: null };
+        const error = !res.ok;
         if (!error && data && data.length > 0) {
           const stored = localStorage.getItem(STORAGE_KEYS.PROGRESS);
           const all = stored ? JSON.parse(stored) : {};
@@ -1098,7 +957,7 @@ export class LocalDataService {
           return all[userId];
         }
       } catch (err) {
-        console.warn('[LocalDataService] Progress sync from Supabase notice:', err);
+        console.warn('[LocalDataService] Progress sync notice:', err);
       }
     }
     return this.getProgress(userId);
@@ -1161,36 +1020,14 @@ export class LocalDataService {
       localStorage.setItem(STORAGE_KEYS.LAST_ACCESSED, JSON.stringify(checkpointsMap));
     }
 
-    // Server-side disk persistence fallback
+    // Persist via server route (checks the progress belongs to the caller)
     try {
-      fetch('/api/admin/persist', {
+      authedFetch('/api/admin/persist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'lesson_progress', data: progressRecord }),
       }).catch(() => {});
     } catch {}
-
-    // Direct Supabase database sync
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      const validUid = toValidUuid(userId);
-      supabase
-        .from('lesson_progress')
-        .upsert(
-          {
-            id: `prog_${validUid}_${lessonId}`,
-            user_id: validUid,
-            lesson_id: lessonId,
-            course_id: courseId || null,
-            is_completed: isCompleted,
-            last_position_seconds: Math.floor(lastPositionSeconds),
-            user_notes: progressRecord.user_notes || null,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'id' }
-        )
-        .then();
-    }
   }
 
   static getLastAccessedLesson(userId: string, courseId?: string): LearningCheckpoint | null {
@@ -1959,19 +1796,6 @@ export class LocalDataService {
       // ignore bulletin errors
     }
 
-    // 6. Supabase sync if configured
-    const supabase = createClient();
-    if (isSupabaseConfigured() && supabase) {
-      supabase.from('profiles').update({
-        tutoring_enrolled: true,
-        tutoring_track_id: trackId,
-        tutoring_track_name: trackName,
-        subscription_status: 'active',
-        subscription_plan: 'annual',
-        admin_granted: true,
-        payment_reference: paymentReference,
-      }).or(`id.eq.${toValidUuid(targetUserId)},email.eq.${updatedUser.email || ''}`).then();
-    }
 
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new Event('storage'));
@@ -2429,67 +2253,17 @@ export class LocalDataService {
 
   private static async persistToServer(payload: { type: string; data: any }): Promise<void> {
     if (typeof window === 'undefined') return;
-    let fileOk = false;
     try {
-      const res = await fetch('/api/admin/persist', {
+      const res = await authedFetch('/api/admin/persist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      fileOk = res.ok;
       if (!res.ok) {
-        console.warn('[LocalDataService] File persist unavailable (', res.status, ') - using Supabase.');
+        console.error('[LocalDataService] Save rejected by server (', res.status, ') for', payload.type);
       }
     } catch (err) {
-      console.warn('[LocalDataService] Server persist offline fallback:', err);
-    }
-    // Deployed hosts have a read-only filesystem: store in Supabase instead.
-    if (!fileOk) {
-      await this.persistToSupabase(payload);
-    }
-  }
-
-  private static async persistToSupabase(payload: { type: string; data: any }): Promise<void> {
-    const supabase = createClient();
-    if (!isSupabaseConfigured() || !supabase) return;
-    const readLocal = (key: string) => {
-      try {
-        return JSON.parse(localStorage.getItem(key) || 'null');
-      } catch {
-        return null;
-      }
-    };
-    const rows: { key: string; data: any }[] = [];
-    const deletes: string[] = [];
-    if (payload.type === 'siteContent') {
-      rows.push({ key: 'siteContent', data: payload.data });
-    } else if (payload.type === 'course' || payload.type === 'courses') {
-      const courses = readLocal(STORAGE_KEYS.COURSES);
-      if (Array.isArray(courses)) rows.push({ key: 'courses', data: courses });
-    } else if (payload.type === 'track' || payload.type === 'tracks') {
-      const tracks = readLocal(STORAGE_KEYS.ACADEMY_TRACKS);
-      if (Array.isArray(tracks)) rows.push({ key: 'tracks', data: tracks });
-    } else if (payload.type === 'reset') {
-      const target = payload.data?.target;
-      if (target === 'siteContent' || !target) deletes.push('siteContent');
-      if (target === 'courses' || !target) deletes.push('courses');
-      if (target === 'tracks' || !target) deletes.push('tracks');
-    } else {
-      return;
-    }
-    try {
-      if (rows.length) {
-        const { error } = await supabase
-          .from('site_data')
-          .upsert(rows.map((r) => ({ ...r, updated_at: new Date().toISOString() })));
-        if (error) console.error('[LocalDataService] Supabase persist FAILED:', error.message);
-      }
-      if (deletes.length) {
-        const { error } = await supabase.from('site_data').delete().in('key', deletes);
-        if (error) console.error('[LocalDataService] Supabase reset FAILED:', error.message);
-      }
-    } catch (err) {
-      console.error('[LocalDataService] Supabase persist error:', err);
+      console.error('[LocalDataService] Save failed, server unreachable:', err);
     }
   }
 
@@ -2512,7 +2286,7 @@ export class LocalDataService {
   static async syncFromServer(): Promise<void> {
     if (typeof window === 'undefined') return;
     try {
-      const res = await fetch('/api/admin/persist');
+      const res = await authedFetch('/api/admin/persist');
       const base = res.ok ? await res.json() : {};
       // /api/admin/persist already queries Supabase site_data server-side.
       // Only query Supabase from client if server didn't provide site data

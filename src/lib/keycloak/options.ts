@@ -125,6 +125,6 @@ export const authOptions: NextAuthOptions = {
       } as any;
     },
   },
-  secret: process.env.NEXTAUTH_SECRET || 'reactjav-school-nextauth-secret-key-2026',
+  secret: process.env.NEXTAUTH_SECRET,
 };
 
