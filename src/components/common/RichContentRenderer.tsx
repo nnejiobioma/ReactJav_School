@@ -538,6 +538,8 @@ export default function RichContentRenderer({
     // 7. Ordered List (1. item)
     if (/^\d+\.\s+/.test(trimmed)) {
       const items: string[] = [];
+      // A list continues from the number its first item gives (e.g. steps 4-7 after a heading)
+      const start = parseInt(trimmed, 10);
       while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
         items.push(lines[i].trim().replace(/^\d+\.\s+/, ''));
         i++;
@@ -545,6 +547,7 @@ export default function RichContentRenderer({
       blocks.push(
         <ol
           key={`ol-${i}`}
+          start={start > 1 ? start : undefined}
           style={{
             margin: '0.65rem 0 1rem',
             paddingLeft: '1.4rem',
