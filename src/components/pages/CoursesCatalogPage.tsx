@@ -2,13 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import HeroSection from '@/components/home/HeroSection';
 import CourseCard from '@/components/home/CourseCard';
-import REACTJavTrackOverview from '@/components/home/REACTJavTrackOverview';
 import REACTJavFaq from '@/components/home/REACTJavFaq';
 import { Course, Profile } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
-import { Filter, Sparkles, BookOpen, ArrowRight } from 'lucide-react';
+import { Filter, Search } from 'lucide-react';
 
 export default function CoursesCatalogPage({ initialCourses }: { initialCourses: Course[] }) {
   const [courses, setCourses] = useState<Course[]>(initialCourses);
@@ -67,59 +65,53 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
 
   return (
     <div className="container" style={{ paddingBottom: '5rem' }}>
-      {/* REACTJav-Style Hero Header */}
-      <HeroSection
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        selectedCategory={selectedTrack}
-        setSelectedCategory={setSelectedTrack}
-        categories={tracks}
-      />
-
-      {/* Catalog Filter Header */}
-      <div id="programmes-catalog" style={{ margin: '2rem 0 1.5rem', paddingTop: '1rem' }}>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          marginBottom: '1.5rem',
+      {/* Catalogue header: title, search and result count */}
+      <header id="programmes-catalog" style={{ padding: '2.5rem 0 1.5rem', scrollMarginTop: '6rem' }}>
+        <h1 style={{
+          fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)',
+          fontWeight: 800,
+          color: 'var(--text-primary)',
+          lineHeight: 1.2,
+          margin: 0,
         }}>
-          <div>
-            <span style={{
-              fontSize: '0.78rem',
-              color: 'var(--accent-cyan)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              fontWeight: 700,
-            }}>
-              Explore Curricula
-            </span>
-            <h2 style={{
-              fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
-              fontWeight: 900,
-              color: 'var(--text-primary)',
-              margin: '0.25rem 0 0',
-            }}>
-              Programmes Catalog
-            </h2>
-          </div>
+          Courses
+        </h1>
+        <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', margin: '0.5rem 0 1.5rem', maxWidth: '640px', lineHeight: 1.55 }}>
+          Practical AI programmes in prompting, data annotation, AI foundations, large language models and automation.
+        </p>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <span style={{
-              fontSize: '0.85rem',
-              color: 'var(--text-muted)',
-              background: 'var(--bg-surface)',
-              padding: '0.35rem 0.85rem',
-              borderRadius: '9999px',
-              border: '1px solid var(--border-subtle)',
-            }}>
-              Showing {filteredCourses.length} of {courses.length} Programmes
-            </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <label htmlFor="course-search" className="sr-only">Search courses</label>
+          <div style={{ position: 'relative', flex: '1 1 320px', maxWidth: '560px' }}>
+            <Search
+              size={18}
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
+            />
+            <input
+              id="course-search"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by course, skill or topic"
+              style={{
+                width: '100%',
+                padding: '0.8rem 1rem 0.8rem 2.6rem',
+                borderRadius: '0.75rem',
+                border: '1px solid var(--border-strong)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontSize: '0.95rem',
+              }}
+            />
           </div>
+          <span aria-live="polite" style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
+            Showing {filteredCourses.length} of {courses.length} courses
+          </span>
         </div>
+      </header>
 
+      <div>
         {/* REACTJav Track Tabs */}
         <div style={{
           display: 'flex',
@@ -149,7 +141,7 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
                   cursor: 'pointer',
                   border: isActive ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
                   background: isActive ? 'var(--primary-strong)' : 'var(--bg-surface)',
-                  color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                  color: isActive ? 'var(--on-primary)' : 'var(--text-secondary)',
                   boxShadow: isActive ? 'var(--shadow-md)' : 'none',
                   transition: 'all 0.2s ease',
                 }}
@@ -253,15 +245,6 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
           </button>
         </div>
       )}
-
-      {/* Career Pathways */}
-      <REACTJavTrackOverview onSelectTrack={(track) => {
-        setSelectedTrack(track);
-        const catalogEl = document.getElementById('programmes-catalog');
-        if (catalogEl) {
-          catalogEl.scrollIntoView({ behavior: 'smooth' });
-        }
-      }} />
 
       {/* FAQ */}
       <REACTJavFaq />

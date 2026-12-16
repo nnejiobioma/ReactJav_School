@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, ArrowRight, BookOpen, Layers, Flame, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Flame } from 'lucide-react';
 import { Course } from '@/types';
 import CourseCard from '@/components/home/CourseCard';
 
@@ -13,7 +13,7 @@ interface FeaturedProgrammesSectionProps {
 
 export default function FeaturedProgrammesSection({ courses, userId }: FeaturedProgrammesSectionProps) {
   // A short selection keeps the home page scannable; the full catalog is on /courses
-  const HOME_COURSE_COUNT = 6;
+  const HOME_COURSE_COUNT = 3;
   const published = courses.filter((c) => c.is_published !== false);
   const displayCourses = published.slice(0, HOME_COURSE_COUNT);
   const totalCount = published.length;
@@ -91,7 +91,6 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
         gap: 'clamp(1.5rem, 2.5vw, 2rem)',
-        marginBottom: '3rem',
       }}>
         {displayCourses.map((course) => (
           <CourseCard
@@ -102,51 +101,6 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
         ))}
       </div>
 
-      {/* Catalog CTA Banner */}
-      <div style={{
-        padding: '2.5rem',
-        borderRadius: '1.5rem',
-        background: 'linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%)',
-        border: '1px solid var(--border-accent)',
-        boxShadow: 'var(--shadow-lg)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: '2rem',
-      }}>
-        <div style={{ maxWidth: '680px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.4rem' }}>
-            <BookOpen size={16} />
-            <span>AI Skill Development Curriculum Library</span>
-          </div>
-          <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--text-primary)', margin: 0 }}>
-            {totalCount > displayCourses.length
-              ? `${totalCount - displayCourses.length} more programmes in the full catalogue`
-              : 'Ready to build practical, verifiable AI skills?'}
-          </h3>
-          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '0.5rem 0 0', lineHeight: 1.55 }}>
-            Explore our complete AI learning pathway—from getting started with AI Basics to mastering AI Prompting & Data Annotation and understanding Large Language Models (LLMs).
-          </p>
-        </div>
-
-        <Link
-          href="/courses"
-          className="btn btn-primary btn-lg"
-          style={{
-            gap: '0.6rem',
-            fontWeight: 800,
-            fontSize: '0.95rem',
-            padding: '0.9rem 2rem',
-            borderRadius: '9999px',
-            whiteSpace: 'nowrap',
-            boxShadow: 'var(--shadow-md)',
-          }}
-        >
-          <span>Browse all {totalCount} programmes</span>
-          <ArrowRight size={17} />
-        </Link>
-      </div>
     </section>
   );
 }

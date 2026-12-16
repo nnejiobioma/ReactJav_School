@@ -964,30 +964,6 @@ select:focus-visible {
   }
 }
 
-/* ---------- Home "Why choose" cards: compact on phones, tap to open ---------- */
-.why-card-toggle {
-  display: none;
-}
-
-.why-card:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-@media (max-width: 640px) {
-  .why-card {
-    padding: 1.4rem 1.25rem !important;
-  }
-
-  .why-card:not(.is-open) .why-card-details {
-    display: none;
-  }
-
-  .why-card-toggle {
-    display: flex;
-  }
-}
-
 /* Visible to screen readers only */
 .sr-only {
   position: absolute;
