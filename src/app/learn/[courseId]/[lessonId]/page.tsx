@@ -1084,9 +1084,9 @@ export default function CoursePlayerPage() {
                   <FileText size={15} />
                   <span>View record</span>
                 </button>
-                <Link href="/cbt" className="btn btn-primary btn-sm">
+                <Link href={course.final_exam_id ? `/cbt/${course.final_exam_id}` : '/cbt'} className="btn btn-primary btn-sm">
                   <Award size={15} />
-                  <span>Take certification exam</span>
+                  <span>{course.final_exam_id ? 'Take the final test' : 'Take certification exam'}</span>
                 </Link>
               </div>
             </section>

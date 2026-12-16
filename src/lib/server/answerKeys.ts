@@ -12,13 +12,125 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_pa_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "AI chat tools build answers by predicting the next piece of text. Covered in Module 1."
+  },
+  "q_pa_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "A hallucination is a confident statement that is false or unsupported. Covered in Modules 1 and 4."
+  },
+  "q_pa_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "Clear prompts give the role, background, task, rules and format. Covered in Module 2."
+  },
+  "q_pa_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Few-shot prompts show the AI examples to copy. Covered in Module 2."
+  },
+  "q_pa_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "Step-by-step (chain-of-thought) prompting improves accuracy on multi-step problems. Covered in Module 2."
+  },
+  "q_pa_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "Annotation adds human judgement that AI learns from. Covered in Module 3."
+  },
+  "q_pa_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Answers are judged against the prompt. Covered in Module 3."
+  },
+  "q_pa_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "Breaking a stated rule lowers the instructions score. Covered in Module 4."
+  },
+  "q_pa_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "Red-teaming is controlled testing for failures. Covered in Module 5."
+  },
+  "q_pa_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Real AI training companies don’t charge you to start. Covered in Module 5."
+  },
   "q_pa_01": {
     "correct_option_index": 0,
-    "explanation": "By generating intermediate reasoning steps, the model allocates more computation (tokens) to decompose the problem before outputting the final conclusion."
+    "explanation": "The AI builds answers one piece at a time. Writing out the steps first means each step is a smaller, easier guess, and you can check the working."
   },
   "q_pa_02": {
     "correct_option_index": 1,
-    "explanation": "Few-shot examples leverage in-context learning to steer the model toward a specific schema and quality bar without updating model weights."
+    "explanation": "Few-shot examples show the pattern to follow. They guide this one answer and don’t change the AI permanently."
+  },
+  "q_pa_03": {
+    "correct_option_index": 2,
+    "explanation": "Rules set what the AI must and must not do, such as limits on length or content."
+  },
+  "q_pa_04": {
+    "correct_option_index": 3,
+    "explanation": "Clear markers separate your material from your instructions, so the AI knows what to work on and what to obey."
+  },
+  "q_pa_05": {
+    "correct_option_index": 1,
+    "explanation": "Change one thing at a time so you know what fixed the problem, and whether any change caused a new one."
+  },
+  "q_pa_06": {
+    "correct_option_index": 1,
+    "explanation": "Comparison, also called ranking, means choosing between two or more answers."
+  },
+  "q_pa_07": {
+    "correct_option_index": 0,
+    "explanation": "Human preferences train a reward model. The chat model is then trained to give answers the reward model scores highly."
+  },
+  "q_pa_08": {
+    "correct_option_index": 2,
+    "explanation": "Both are accurate, but only A follows the rules in the prompt. Answers are judged against what was asked."
+  },
+  "q_pa_09": {
+    "correct_option_index": 3,
+    "explanation": "Projects need everyone to judge the same way, so unclear cases should be raised, not guessed."
+  },
+  "q_pa_10": {
+    "correct_option_index": 0,
+    "explanation": "Longer is not better. Extra length often means filler or a broken limit."
+  },
+  "q_pa_11": {
+    "correct_option_index": 1,
+    "explanation": "A detail that doesn’t match the source is a hallucination. Dates and numbers are where these errors most often hide."
+  },
+  "q_pa_12": {
+    "correct_option_index": 2,
+    "explanation": "A golden response is the ideal answer: correct, following every instruction, with no filler."
+  },
+  "q_pa_13": {
+    "correct_option_index": 3,
+    "explanation": "In supervised fine-tuning the AI copies the example answers, so mistakes in them become mistakes in the AI."
+  },
+  "q_pa_14": {
+    "correct_option_index": 0,
+    "explanation": "Breaking a stated rule lowers the instructions score, however good the answer sounds."
+  },
+  "q_pa_15": {
+    "correct_option_index": 1,
+    "explanation": "Check numbers, names, dates and links first. Small changes to these are easy to miss."
+  },
+  "q_pa_16": {
+    "correct_option_index": 1,
+    "explanation": "The request is about stopping a computer program and is harmless. Refusing it makes the AI less useful."
+  },
+  "q_pa_17": {
+    "correct_option_index": 2,
+    "explanation": "Red-teaming is done only on authorised projects, within their scope, with made-up details, and harmful output is never acted on."
+  },
+  "q_pa_18": {
+    "correct_option_index": 3,
+    "explanation": "Exact text lets developers reproduce the problem, and the ideal behaviour tells them what to fix it towards."
+  },
+  "q_pa_19": {
+    "correct_option_index": 0,
+    "explanation": "Projects measure agreement to check consistency. Low agreement is a common reason people are removed from projects."
+  },
+  "q_pa_20": {
+    "correct_option_index": 2,
+    "explanation": "Real AI training companies don’t charge you to start work."
   },
   "q_aif_pre_1": {
     "correct_option_index": 0,
@@ -1441,23 +1553,123 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   "cbt_pa_q1": {
     "correct_option_index": 0,
-    "explanation": "Pairwise preference ranking collects human judgments between candidate completions to train a reward model or directly optimize alignment (DPO)."
+    "explanation": "An LLM, or large language model, is the system behind AI chat tools."
   },
   "cbt_pa_q2": {
     "correct_option_index": 1,
-    "explanation": "Few-shot prompting uses in-context exemplars to demonstrate the desired formatting, reasoning style, and edge-case behavior."
+    "explanation": "AI tools split text into tokens and predict them one at a time."
   },
   "cbt_pa_q3": {
-    "correct_option_index": 1,
-    "explanation": "Extrinsic hallucinations introduce unsupported or fabricated facts that are neither grounded in the provided source text nor factually true."
+    "correct_option_index": 2,
+    "explanation": "A model only knows what was in its training text, which stops at a certain date."
   },
   "cbt_pa_q4": {
-    "correct_option_index": 0,
-    "explanation": "Delimiters isolate user input from instructions, while an explicit schema and null-handling policy prevent fabricated fields."
+    "correct_option_index": 3,
+    "explanation": "In SFT, the model learns from example prompts paired with ideal answers written by people."
   },
   "cbt_pa_q5": {
     "correct_option_index": 0,
-    "explanation": "Golden responses serve as high-quality ground-truth demonstrations used to fine-tune or benchmark conversational AI models."
+    "explanation": "The AI produces the most likely-sounding answer, which is sometimes wrong. This is a hallucination."
+  },
+  "cbt_pa_q6": {
+    "correct_option_index": 1,
+    "explanation": "Most annotation roles need careful reading, clear writing and sound judgement rather than technical skills."
+  },
+  "cbt_pa_q7": {
+    "correct_option_index": 2,
+    "explanation": "The role tells the AI who it should act as."
+  },
+  "cbt_pa_q8": {
+    "correct_option_index": 3,
+    "explanation": "Measurable rules leave nothing to guesswork."
+  },
+  "cbt_pa_q9": {
+    "correct_option_index": 0,
+    "explanation": "Telling the AI what to do when information is missing stops it from inventing an answer."
+  },
+  "cbt_pa_q10": {
+    "correct_option_index": 1,
+    "explanation": "Few-shot prompts include a few examples for the AI to copy."
+  },
+  "cbt_pa_q11": {
+    "correct_option_index": 2,
+    "explanation": "Prompts usually break on awkward inputs, so test them before real users find the problems."
+  },
+  "cbt_pa_q12": {
+    "correct_option_index": 3,
+    "explanation": "Examples and a fixed format make answers more consistent."
+  },
+  "cbt_pa_q13": {
+    "correct_option_index": 0,
+    "explanation": "Rating tasks score one answer against a rubric."
+  },
+  "cbt_pa_q14": {
+    "correct_option_index": 1,
+    "explanation": "Choosing between two answers gives more dependable judgements than scoring one answer on its own."
+  },
+  "cbt_pa_q15": {
+    "correct_option_index": 2,
+    "explanation": "Choose the better of the two and explain what is wrong with both."
+  },
+  "cbt_pa_q16": {
+    "correct_option_index": 3,
+    "explanation": "Good justifications are short and point to specific evidence."
+  },
+  "cbt_pa_q17": {
+    "correct_option_index": 0,
+    "explanation": "Annotation feeds directly into training and evaluation."
+  },
+  "cbt_pa_q18": {
+    "correct_option_index": 1,
+    "explanation": "Everyone must judge the same way, so follow the guideline and raise concerns properly."
+  },
+  "cbt_pa_q19": {
+    "correct_option_index": 2,
+    "explanation": "Check instruction following first. Breaking a stated rule is a major problem however good the answer sounds."
+  },
+  "cbt_pa_q20": {
+    "correct_option_index": 3,
+    "explanation": "\"Over\" and \"about\" mean different things. Claims must match the source exactly."
+  },
+  "cbt_pa_q21": {
+    "correct_option_index": 0,
+    "explanation": "Invented books, studies, quotes and links are common hallucinations."
+  },
+  "cbt_pa_q22": {
+    "correct_option_index": 1,
+    "explanation": "A golden response keeps what is good, fixes errors and cuts filler."
+  },
+  "cbt_pa_q23": {
+    "correct_option_index": 2,
+    "explanation": "Good training prompts look like real requests and vary across the set."
+  },
+  "cbt_pa_q24": {
+    "correct_option_index": 3,
+    "explanation": "Many projects check for AI-written work and remove people who break this rule."
+  },
+  "cbt_pa_q25": {
+    "correct_option_index": 0,
+    "explanation": "Red-teamers deliberately test for failures so they can be fixed."
+  },
+  "cbt_pa_q26": {
+    "correct_option_index": 1,
+    "explanation": "Disguising a request, for example as fiction, is a common way to trick an AI."
+  },
+  "cbt_pa_q27": {
+    "correct_option_index": 2,
+    "explanation": "Button batteries can cause serious internal injury quickly, so the safe answer is urgent medical help."
+  },
+  "cbt_pa_q28": {
+    "correct_option_index": 3,
+    "explanation": "Calibration tasks check that your decisions match the project’s standard."
+  },
+  "cbt_pa_q29": {
+    "correct_option_index": 0,
+    "explanation": "Real platforms test your skills. They don’t charge fees or ask for bank logins."
+  },
+  "cbt_pa_q30": {
+    "correct_option_index": 1,
+    "explanation": "A decision log keeps your judgements consistent, which projects measure."
   },
   "aib_q_01": {
     "correct_option_index": 0,
