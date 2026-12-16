@@ -413,9 +413,6 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
         course={course}
         isOpen={showCheckout}
         onClose={() => setShowCheckout(false)}
-        onSuccess={() => {
-          if (onEnrollSuccess) onEnrollSuccess();
-        }}
       />
     </div>
   );

@@ -5,7 +5,7 @@
 -- that routes all writes through /api/admin/persist, and AFTER setting
 -- SUPABASE_SERVICE_ROLE_KEY on the server.
 --
--- Why: users sign in with Firebase/Keycloak, so to Supabase every browser is
+-- Why: users sign in with Firebase, so to Supabase every browser is
 -- the anonymous "anon" role, and the anon key is public. Any policy that lets
 -- anon write (or read private data) lets the whole internet do it.
 --

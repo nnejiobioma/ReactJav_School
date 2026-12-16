@@ -1,0 +1,1502 @@
+/**
+ * SERVER ONLY. Correct answers and explanations for the built-in lesson quizzes
+ * and CBT exams, kept out of the data that is bundled into browser JavaScript.
+ * Extracted from the course and exam data; edit answers through the
+ * instructor tools (saved course data keeps its own answers) or here.
+ */
+import 'server-only';
+
+export interface AnswerKeyEntry {
+  correct_option_index: number;
+  explanation?: string;
+}
+
+export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_pa_01": {
+    "correct_option_index": 0,
+    "explanation": "By generating intermediate reasoning steps, the model allocates more computation (tokens) to decompose the problem before outputting the final conclusion."
+  },
+  "q_pa_02": {
+    "correct_option_index": 1,
+    "explanation": "Few-shot examples leverage in-context learning to steer the model toward a specific schema and quality bar without updating model weights."
+  },
+  "q_aif_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "AI is software that does tasks that usually need human thinking. Covered in Module 1."
+  },
+  "q_aif_pre_2": {
+    "correct_option_index": 2,
+    "explanation": "A spam filter learns from examples, while the others follow fixed rules. Covered in Module 1."
+  },
+  "q_aif_pre_3": {
+    "correct_option_index": 1,
+    "explanation": "Generative AI creates new content. Covered in Modules 1 and 3."
+  },
+  "q_aif_pre_4": {
+    "correct_option_index": 0,
+    "explanation": "The system learns from data, trains, saves a model, and then makes predictions. Covered in Module 2."
+  },
+  "q_aif_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "A chatbot predicts likely words, so it can hallucinate. Covered in Module 3."
+  },
+  "q_aif_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "Check important facts before you rely on them. Covered in Module 3."
+  },
+  "q_aif_pre_7": {
+    "correct_option_index": 0,
+    "explanation": "A model learns from data, so poor data can lead to bias. Covered in Modules 2 and 4."
+  },
+  "q_aif_pre_8": {
+    "correct_option_index": 0,
+    "explanation": "Never share private information with a chatbot. Covered in Modules 3 and 4."
+  },
+  "q_aif_pre_9": {
+    "correct_option_index": 2,
+    "explanation": "Deepfakes can look and sound real, so check shocking content. Covered in Module 4."
+  },
+  "q_aif_pre_10": {
+    "correct_option_index": 0,
+    "explanation": "Important decisions, such as hiring or health, need a person in charge. Covered in Module 4."
+  },
+  "q_aif_pre_11": {
+    "correct_option_index": 0,
+    "explanation": "AI is powerful but not perfect, and people stay important. Covered in Modules 1 and 3."
+  },
+  "q_aif_01_1": {
+    "correct_option_index": 1,
+    "explanation": "AI is a human-made system that does tasks that normally need human thinking, such as recognizing faces or answering questions. It is software, not a being with feelings."
+  },
+  "q_aif_01_2": {
+    "correct_option_index": 1,
+    "explanation": "The thermostat follows one rule written by a person. AI, by contrast, finds patterns by learning from examples."
+  },
+  "q_aif_01_3": {
+    "correct_option_index": 0,
+    "explanation": "The filter looks at many examples and learns patterns, so it can judge new emails it has never seen before."
+  },
+  "q_aif_01_4": {
+    "correct_option_index": 3,
+    "explanation": "AI is the biggest circle. Machine learning, deep learning, and generative AI are all inside it."
+  },
+  "q_aif_01_5": {
+    "correct_option_index": 0,
+    "explanation": "Generative AI sits inside the AI circle, so every generative AI tool is AI."
+  },
+  "q_aif_01_6": {
+    "correct_option_index": 1,
+    "explanation": "Many AI tools only sort, recognize, or predict. A spam filter, for example, is AI, but it does not create anything new."
+  },
+  "q_aif_01_7": {
+    "correct_option_index": 0,
+    "explanation": "Deep learning uses many-layered neural networks, which work well for images, sound, and language."
+  },
+  "q_aif_01_8": {
+    "correct_option_index": 1,
+    "explanation": "Generative AI creates new content, such as text, images, or sound."
+  },
+  "q_aif_01_9": {
+    "correct_option_index": 1,
+    "explanation": "AI can make mistakes, even when it sounds sure. This is why we check important information."
+  },
+  "q_aif_01_10": {
+    "correct_option_index": 1,
+    "explanation": "AI is not new. What changed is that it became powerful and easy to use, especially with generative AI tools."
+  },
+  "q_aif_01_11": {
+    "correct_option_index": 0,
+    "explanation": "At a meeting in 1956, researchers first used the name “artificial intelligence.” The other terms came later."
+  },
+  "q_aif_01_12": {
+    "correct_option_index": 1,
+    "explanation": "Machine learning means the computer learns patterns from examples."
+  },
+  "q_aif_01_13": {
+    "correct_option_index": 0,
+    "explanation": "A thermostat follows a rule that a person wrote. It does not learn."
+  },
+  "q_aif_01_14": {
+    "correct_option_index": 0,
+    "explanation": "Generative AI creates new content, such as pictures, text, or sound."
+  },
+  "q_aif_01_15": {
+    "correct_option_index": 2,
+    "explanation": "The order from biggest to smallest is AI, machine learning, deep learning, and generative AI."
+  },
+  "q_aif_01_16": {
+    "correct_option_index": 1,
+    "explanation": "AI is a large group of different tools. A chess program, a face-unlock feature, and a chatbot work in very different ways."
+  },
+  "q_aif_01_17": {
+    "correct_option_index": 0,
+    "explanation": "Learning from many examples lets the filter judge new messages that it has never seen."
+  },
+  "q_aif_01_18": {
+    "correct_option_index": 1,
+    "explanation": "Maps, email, phones, and entertainment all use AI every day."
+  },
+  "q_aif_01_19": {
+    "correct_option_index": 1,
+    "explanation": "AI finds patterns in data. It may sound friendly, but that does not mean it understands or feels anything."
+  },
+  "q_aif_01_20": {
+    "correct_option_index": 2,
+    "explanation": "AI needs people at every stage, so people stay important."
+  },
+  "q_aif_02_1": {
+    "correct_option_index": 1,
+    "explanation": "First we collect data, then the system trains on it, the result is saved as a model, and finally the model makes predictions."
+  },
+  "q_aif_02_2": {
+    "correct_option_index": 0,
+    "explanation": "Training data is the set of examples used to teach the system."
+  },
+  "q_aif_02_3": {
+    "correct_option_index": 2,
+    "explanation": "The model holds the patterns learned during training. It is used to make predictions."
+  },
+  "q_aif_02_4": {
+    "correct_option_index": 0,
+    "explanation": "Supervised learning uses labeled examples, like studying with an answer key."
+  },
+  "q_aif_02_5": {
+    "correct_option_index": 1,
+    "explanation": "Unsupervised learning finds groups in data without being given answers."
+  },
+  "q_aif_02_6": {
+    "correct_option_index": 2,
+    "explanation": "Reinforcement learning improves through trial and error with rewards."
+  },
+  "q_aif_02_7": {
+    "correct_option_index": 1,
+    "explanation": "A model is only as good as the data it learned from."
+  },
+  "q_aif_02_8": {
+    "correct_option_index": 1,
+    "explanation": "Data that is not representative can lead to bias and unfair results."
+  },
+  "q_aif_02_9": {
+    "correct_option_index": 1,
+    "explanation": "A model finds patterns in data. It does not understand meaning like a person."
+  },
+  "q_aif_02_10": {
+    "correct_option_index": 0,
+    "explanation": "The model has not seen night conditions, so it is less reliable there. The training data was not varied enough."
+  },
+  "q_aif_02_11": {
+    "correct_option_index": 0,
+    "explanation": "In both cases, the learner sees many examples and finds the pattern."
+  },
+  "q_aif_02_12": {
+    "correct_option_index": 1,
+    "explanation": "Labels are the correct answers that supervised learning uses."
+  },
+  "q_aif_02_13": {
+    "correct_option_index": 0,
+    "explanation": "A model makes best guesses. It is less reliable with cases that are very new or unusual."
+  },
+  "q_aif_02_14": {
+    "correct_option_index": 2,
+    "explanation": "During training, the computer adjusts itself to make fewer mistakes."
+  },
+  "q_aif_02_15": {
+    "correct_option_index": 0,
+    "explanation": "The pictures come with labels, so this is supervised learning."
+  },
+  "q_aif_02_16": {
+    "correct_option_index": 1,
+    "explanation": "Unsupervised learning finds groups in data without being given answers."
+  },
+  "q_aif_02_17": {
+    "correct_option_index": 0,
+    "explanation": "Reinforcement learning improves through trial and error with rewards."
+  },
+  "q_aif_02_18": {
+    "correct_option_index": 0,
+    "explanation": "The training data was not varied enough, so new kinds of spam can slip through."
+  },
+  "q_aif_02_19": {
+    "correct_option_index": 0,
+    "explanation": "Good data is large enough, correct, and representative."
+  },
+  "q_aif_02_20": {
+    "correct_option_index": 1,
+    "explanation": "A model is a set of patterns that the computer found by itself from examples."
+  },
+  "q_aif_03_1": {
+    "correct_option_index": 1,
+    "explanation": "Generative AI creates new content. Other AI tools, like a spam filter, only recognize or sort."
+  },
+  "q_aif_03_2": {
+    "correct_option_index": 1,
+    "explanation": "A language model builds answers one small piece at a time by predicting what is likely to come next."
+  },
+  "q_aif_03_3": {
+    "correct_option_index": 1,
+    "explanation": "A hallucination sounds sure but is wrong, such as an invented book title or statistic."
+  },
+  "q_aif_03_4": {
+    "correct_option_index": 0,
+    "explanation": "Drafting is a strength of chatbots, as long as you review the result yourself."
+  },
+  "q_aif_03_5": {
+    "correct_option_index": 1,
+    "explanation": "Surprising or exact numbers are a good reason to cross-check with a trusted source before using them."
+  },
+  "q_aif_03_6": {
+    "correct_option_index": 1,
+    "explanation": "Chatbots can invent links and sources, so you must open them and confirm."
+  },
+  "q_aif_03_7": {
+    "correct_option_index": 2,
+    "explanation": "Private information may be stored or used by the tool, so keep it out of chatbots."
+  },
+  "q_aif_03_8": {
+    "correct_option_index": 1,
+    "explanation": "Chatbots can sound very sure even when they are wrong. Always check important facts."
+  },
+  "q_aif_03_9": {
+    "correct_option_index": 1,
+    "explanation": "A model only knows what was in its training data. Some tools add web search, but checking is still wise."
+  },
+  "q_aif_03_10": {
+    "correct_option_index": 0,
+    "explanation": "A model learns patterns from its data. If the data is unbalanced, the answers can reflect that."
+  },
+  "q_aif_03_11": {
+    "correct_option_index": 0,
+    "explanation": "A prompt is what you type or say to an AI tool to ask for something."
+  },
+  "q_aif_03_12": {
+    "correct_option_index": 0,
+    "explanation": "Summarizing is a strength, but you should still review the result."
+  },
+  "q_aif_03_13": {
+    "correct_option_index": 2,
+    "explanation": "A model may not know recent events, so cross-check with current trusted sources."
+  },
+  "q_aif_03_14": {
+    "correct_option_index": 0,
+    "explanation": "The image is newly made from learned patterns, so it can still contain mistakes."
+  },
+  "q_aif_03_15": {
+    "correct_option_index": 0,
+    "explanation": "Exact details that you cannot verify are a good reason to be careful."
+  },
+  "q_aif_03_16": {
+    "correct_option_index": 1,
+    "explanation": "High-stakes decisions need more checking and a qualified person."
+  },
+  "q_aif_03_17": {
+    "correct_option_index": 0,
+    "explanation": "Helpful prompts can reduce problems, but you must still check important facts."
+  },
+  "q_aif_03_18": {
+    "correct_option_index": 1,
+    "explanation": "A chatbot generates likely-sounding text from patterns. Some tools can also search the web, but you should still check."
+  },
+  "q_aif_03_19": {
+    "correct_option_index": 0,
+    "explanation": "Generated images can contain errors, so look at them carefully."
+  },
+  "q_aif_03_20": {
+    "correct_option_index": 0,
+    "explanation": "Brainstorming has low stakes. Health, money, and law need much more care."
+  },
+  "q_aif_04_1": {
+    "correct_option_index": 0,
+    "explanation": "Banks use AI to spot unusual patterns in card activity, which helps catch fraud."
+  },
+  "q_aif_04_2": {
+    "correct_option_index": 0,
+    "explanation": "As in Module 2, a model learns from its data. Poor or unbalanced data can lead to bias."
+  },
+  "q_aif_04_3": {
+    "correct_option_index": 0,
+    "explanation": "Deepfakes can look and sound real, so they can spread false information."
+  },
+  "q_aif_04_4": {
+    "correct_option_index": 1,
+    "explanation": "Pausing and checking helps stop the spread of misinformation."
+  },
+  "q_aif_04_5": {
+    "correct_option_index": 0,
+    "explanation": "Private information can be stored or used by the tool, so keep it out."
+  },
+  "q_aif_04_6": {
+    "correct_option_index": 0,
+    "explanation": "Important decisions, such as in health or money, need a person in charge."
+  },
+  "q_aif_04_7": {
+    "correct_option_index": 0,
+    "explanation": "AI automates some tasks, while new tasks and roles appear. Learning to work with AI is a useful skill."
+  },
+  "q_aif_04_8": {
+    "correct_option_index": 1,
+    "explanation": "A good rule is specific, realistic, and includes a reason."
+  },
+  "q_aif_04_9": {
+    "correct_option_index": 1,
+    "explanation": "Disclosing AI use honestly and following the rules is part of responsible use."
+  },
+  "q_aif_04_10": {
+    "correct_option_index": 1,
+    "explanation": "Training and running large AI systems can use a lot of electricity, so it is wise to use AI when it truly helps."
+  },
+  "q_aif_04_11": {
+    "correct_option_index": 0,
+    "explanation": "AI can help with captions, translation, and reading text aloud."
+  },
+  "q_aif_04_12": {
+    "correct_option_index": 0,
+    "explanation": "Health is one area where AI supports doctors. A doctor should make the final decision."
+  },
+  "q_aif_04_13": {
+    "correct_option_index": 1,
+    "explanation": "The Data check is about what you share with a tool."
+  },
+  "q_aif_04_14": {
+    "correct_option_index": 0,
+    "explanation": "Being honest about AI use and following the rules is part of responsible use."
+  },
+  "q_aif_04_15": {
+    "correct_option_index": 0,
+    "explanation": "Customer details are private and should not be pasted into a public tool."
+  },
+  "q_aif_04_16": {
+    "correct_option_index": 0,
+    "explanation": "Recommendations can keep showing similar content, so it helps to be aware."
+  },
+  "q_aif_04_17": {
+    "correct_option_index": 1,
+    "explanation": "The people and organizations that build and use AI are responsible for making it safe, fair, and honest."
+  },
+  "q_aif_04_18": {
+    "correct_option_index": 0,
+    "explanation": "Misinformation can spread easily, especially when deepfakes look real."
+  },
+  "q_aif_04_19": {
+    "correct_option_index": 0,
+    "explanation": "Important decisions that affect people need a person in charge."
+  },
+  "q_aif_04_20": {
+    "correct_option_index": 0,
+    "explanation": "Strong rules are specific, can really be followed, and include a reason."
+  },
+  "q_aif_post_1": {
+    "correct_option_index": 0,
+    "explanation": "AI is software that does tasks that usually need human thinking. Covered in Module 1."
+  },
+  "q_aif_post_2": {
+    "correct_option_index": 2,
+    "explanation": "A spam filter learns from examples, while the others follow fixed rules. Covered in Module 1."
+  },
+  "q_aif_post_3": {
+    "correct_option_index": 1,
+    "explanation": "Generative AI creates new content. Covered in Modules 1 and 3."
+  },
+  "q_aif_post_4": {
+    "correct_option_index": 0,
+    "explanation": "The system learns from data, trains, saves a model, and then makes predictions. Covered in Module 2."
+  },
+  "q_aif_post_5": {
+    "correct_option_index": 0,
+    "explanation": "A chatbot predicts likely words, so it can hallucinate. Covered in Module 3."
+  },
+  "q_aif_post_6": {
+    "correct_option_index": 1,
+    "explanation": "Check important facts before you rely on them. Covered in Module 3."
+  },
+  "q_aif_post_7": {
+    "correct_option_index": 0,
+    "explanation": "A model learns from data, so poor data can lead to bias. Covered in Modules 2 and 4."
+  },
+  "q_aif_post_8": {
+    "correct_option_index": 0,
+    "explanation": "Never share private information with a chatbot. Covered in Modules 3 and 4."
+  },
+  "q_aif_post_9": {
+    "correct_option_index": 2,
+    "explanation": "Deepfakes can look and sound real, so check shocking content. Covered in Module 4."
+  },
+  "q_aif_post_10": {
+    "correct_option_index": 0,
+    "explanation": "Important decisions, such as hiring or health, need a person in charge. Covered in Module 4."
+  },
+  "q_aif_post_11": {
+    "correct_option_index": 0,
+    "explanation": "AI is powerful but not perfect, and people stay important. Covered in Modules 1 and 3."
+  },
+  "q_llm_01": {
+    "correct_option_index": 0,
+    "explanation": "Self-attention computes relevance scores between all pairs of tokens in the context window so the model understands context-dependent meaning."
+  },
+  "q_llm_02": {
+    "correct_option_index": 0,
+    "explanation": "Setting temperature to 0 selects the highest-probability token at each step, maximizing consistency and schema adherence."
+  },
+  "q_gpe_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "A prompt is what you type or say to ask an AI tool for something. Covered in Module 1."
+  },
+  "q_gpe_pre_2": {
+    "correct_option_index": 0,
+    "explanation": "Clear prompts say the task, the audience, the format, and the limits. Covered in Module 1."
+  },
+  "q_gpe_pre_3": {
+    "correct_option_index": 1,
+    "explanation": "Examples show the AI the style or format you want. Covered in Module 2."
+  },
+  "q_gpe_pre_4": {
+    "correct_option_index": 2,
+    "explanation": "Check important facts before using them. Covered in Modules 4 and 5."
+  },
+  "q_gpe_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "Changing one thing at a time shows what each change does. Covered in Module 6."
+  },
+  "q_gpe_pre_6": {
+    "correct_option_index": 0,
+    "explanation": "Private information may be stored or used by a tool. Covered in Modules 1 and 9."
+  },
+  "q_gpe_pre_7": {
+    "correct_option_index": 0,
+    "explanation": "Consent matters, and AI media should be labeled. Covered in Module 9."
+  },
+  "q_gpe_pre_8": {
+    "correct_option_index": 0,
+    "explanation": "Multimodal tools can use images, text, and more. Covered in Module 8."
+  },
+  "q_gpe_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "A chain of smaller prompts is often more reliable than one big prompt. Covered in Modules 2 and 10."
+  },
+  "q_gpe_pre_10": {
+    "correct_option_index": 0,
+    "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
+  },
+  "q_gpe_01_1": {
+    "correct_option_index": 0,
+    "explanation": "A prompt is what you type or say to ask an AI tool for something."
+  },
+  "q_gpe_01_2": {
+    "correct_option_index": 0,
+    "explanation": "The six parts are task, context, audience, format, limits, and example."
+  },
+  "q_gpe_01_3": {
+    "correct_option_index": 1,
+    "explanation": "Format tells the AI how you want the answer to look."
+  },
+  "q_gpe_01_4": {
+    "correct_option_index": 0,
+    "explanation": "Context gives the AI the background it cannot guess."
+  },
+  "q_gpe_01_5": {
+    "correct_option_index": 3,
+    "explanation": "The clear prompt includes the task, context, audience, format, and a limit."
+  },
+  "q_gpe_01_6": {
+    "correct_option_index": 0,
+    "explanation": "When you leave out details, the AI fills the gaps with average guesses."
+  },
+  "q_gpe_01_7": {
+    "correct_option_index": 0,
+    "explanation": "A good brief gives someone everything they need to do the task."
+  },
+  "q_gpe_01_8": {
+    "correct_option_index": 2,
+    "explanation": "The AI does not know who the email is for or why you want to meet."
+  },
+  "q_gpe_01_9": {
+    "correct_option_index": 0,
+    "explanation": "Limits say what to include or avoid, such as length, tone, or topics to leave out."
+  },
+  "q_gpe_01_10": {
+    "correct_option_index": 0,
+    "explanation": "Examples help the AI match the style you like."
+  },
+  "q_gpe_01_11": {
+    "correct_option_index": 0,
+    "explanation": "Too many tasks in one prompt often reduce quality. Ask for one part at a time."
+  },
+  "q_gpe_01_12": {
+    "correct_option_index": 1,
+    "explanation": "Match the effort to the task. Quick tasks may need only the task and format, but important tasks need more."
+  },
+  "q_gpe_01_13": {
+    "correct_option_index": 0,
+    "explanation": "Important tasks deserve a clear, detailed prompt and a careful check."
+  },
+  "q_gpe_01_14": {
+    "correct_option_index": 0,
+    "explanation": "Private information may be stored or used by the tool, so keep it out."
+  },
+  "q_gpe_01_15": {
+    "correct_option_index": 2,
+    "explanation": "AI can state wrong facts with confidence, so check important details."
+  },
+  "q_gpe_01_16": {
+    "correct_option_index": 0,
+    "explanation": "Because it predicts likely output, it does not guarantee that the output is true."
+  },
+  "q_gpe_01_17": {
+    "correct_option_index": 0,
+    "explanation": "Treat the first result as a draft, and adjust the prompt."
+  },
+  "q_gpe_01_18": {
+    "correct_option_index": 0,
+    "explanation": "Naming the audience helps the AI choose words and examples that fit."
+  },
+  "q_gpe_01_19": {
+    "correct_option_index": 0,
+    "explanation": "A format instruction tells the AI exactly how the answer should be structured."
+  },
+  "q_gpe_01_20": {
+    "correct_option_index": 1,
+    "explanation": "Clear and relevant beats long and messy. Add the details that matter, and leave out the rest."
+  },
+  "q_gpe_02_1": {
+    "correct_option_index": 1,
+    "explanation": "Examples show the style, tone, or structure that you want."
+  },
+  "q_gpe_02_2": {
+    "correct_option_index": 0,
+    "explanation": "Asking for steps helps the AI organize careful thinking."
+  },
+  "q_gpe_02_3": {
+    "correct_option_index": 3,
+    "explanation": "A role shapes how the AI answers."
+  },
+  "q_gpe_02_4": {
+    "correct_option_index": 2,
+    "explanation": "A role changes style, not real qualifications."
+  },
+  "q_gpe_02_5": {
+    "correct_option_index": 1,
+    "explanation": "Format instructions tell the AI how the answer should look."
+  },
+  "q_gpe_02_6": {
+    "correct_option_index": 0,
+    "explanation": "A chain lets you control and check each step."
+  },
+  "q_gpe_02_7": {
+    "correct_option_index": 3,
+    "explanation": "Smaller steps are easier to control and check."
+  },
+  "q_gpe_02_8": {
+    "correct_option_index": 2,
+    "explanation": "Showing samples is the easiest way to pass on a style."
+  },
+  "q_gpe_02_9": {
+    "correct_option_index": 1,
+    "explanation": "Logical-looking reasoning can still be wrong."
+  },
+  "q_gpe_02_10": {
+    "correct_option_index": 0,
+    "explanation": "Clarifying questions help when you are unsure which details matter."
+  },
+  "q_gpe_02_11": {
+    "correct_option_index": 3,
+    "explanation": "The AI’s questions reveal what information it needs."
+  },
+  "q_gpe_02_12": {
+    "correct_option_index": 0,
+    "explanation": "For example, a role, steps, and a format can work together, but only add what the task needs."
+  },
+  "q_gpe_02_13": {
+    "correct_option_index": 1,
+    "explanation": "Big tasks with several parts are good for chains."
+  },
+  "q_gpe_02_14": {
+    "correct_option_index": 0,
+    "explanation": "Several different examples help the AI see the pattern, not just one sample."
+  },
+  "q_gpe_02_15": {
+    "correct_option_index": 3,
+    "explanation": "Clear length and structure rules are format control."
+  },
+  "q_gpe_02_16": {
+    "correct_option_index": 2,
+    "explanation": "A role lets the AI act as your practice partner."
+  },
+  "q_gpe_02_17": {
+    "correct_option_index": 1,
+    "explanation": "Specific follow-ups give the AI something clear to change."
+  },
+  "q_gpe_02_18": {
+    "correct_option_index": 1,
+    "explanation": "Use only the techniques that the task needs. A clear, simple prompt often works best."
+  },
+  "q_gpe_02_19": {
+    "correct_option_index": 3,
+    "explanation": "Steps make comparisons and decisions more organized."
+  },
+  "q_gpe_02_20": {
+    "correct_option_index": 2,
+    "explanation": "The AI follows the pattern in your examples, so check that they show what you want."
+  },
+  "q_gpe_03_1": {
+    "correct_option_index": 1,
+    "explanation": "AI is useful for drafts, but you stay responsible for the final result."
+  },
+  "q_gpe_03_2": {
+    "correct_option_index": 0,
+    "explanation": "Summaries can drop or change points, so check them."
+  },
+  "q_gpe_03_3": {
+    "correct_option_index": 3,
+    "explanation": "Clear columns and a rule to keep every item reduce missing or invented information."
+  },
+  "q_gpe_03_4": {
+    "correct_option_index": 2,
+    "explanation": "Always compare the result with the source."
+  },
+  "q_gpe_03_5": {
+    "correct_option_index": 1,
+    "explanation": "Brainstorm results are raw material, not finished answers."
+  },
+  "q_gpe_03_6": {
+    "correct_option_index": 0,
+    "explanation": "Telling the AI what to avoid pushes it beyond the obvious."
+  },
+  "q_gpe_03_7": {
+    "correct_option_index": 3,
+    "explanation": "A template keeps the fixed instructions and lets you change the details."
+  },
+  "q_gpe_03_8": {
+    "correct_option_index": 2,
+    "explanation": "Clear, short names make a template easy to fill in."
+  },
+  "q_gpe_03_9": {
+    "correct_option_index": 1,
+    "explanation": "The blanks change, while the fixed parts keep the results consistent."
+  },
+  "q_gpe_03_10": {
+    "correct_option_index": 0,
+    "explanation": "A short purpose line helps you find the right template later."
+  },
+  "q_gpe_03_11": {
+    "correct_option_index": 3,
+    "explanation": "A good template works for more than one situation."
+  },
+  "q_gpe_03_12": {
+    "correct_option_index": 1,
+    "explanation": "Templates improve with use. Test them, note what you learned, and adjust."
+  },
+  "q_gpe_03_13": {
+    "correct_option_index": 1,
+    "explanation": "These fields make a template easy to find and use."
+  },
+  "q_gpe_03_14": {
+    "correct_option_index": 0,
+    "explanation": "You are the author and you are responsible for what you send."
+  },
+  "q_gpe_03_15": {
+    "correct_option_index": 3,
+    "explanation": "Use blanks or made-up details instead of private information."
+  },
+  "q_gpe_03_16": {
+    "correct_option_index": 2,
+    "explanation": "Important decisions need a qualified person, not only AI."
+  },
+  "q_gpe_03_17": {
+    "correct_option_index": 1,
+    "explanation": "AI does not know your real situation, so check the plan yourself."
+  },
+  "q_gpe_03_18": {
+    "correct_option_index": 0,
+    "explanation": "Length and audience are part of the format and context, so they help the AI give a useful summary."
+  },
+  "q_gpe_03_19": {
+    "correct_option_index": 3,
+    "explanation": "A template has blanks that you can fill in for different situations."
+  },
+  "q_gpe_03_20": {
+    "correct_option_index": 2,
+    "explanation": "A small, regularly improved library is more useful than a large, outdated one."
+  },
+  "q_gpe_04_1": {
+    "correct_option_index": 1,
+    "explanation": "Both approaches save time, but only understanding helps you learn."
+  },
+  "q_gpe_04_2": {
+    "correct_option_index": 0,
+    "explanation": "A quiz makes you do the thinking while the AI gives feedback."
+  },
+  "q_gpe_04_3": {
+    "correct_option_index": 3,
+    "explanation": "Teach-back shows what you really understand."
+  },
+  "q_gpe_04_4": {
+    "correct_option_index": 2,
+    "explanation": "A clear question guides everything that follows."
+  },
+  "q_gpe_04_5": {
+    "correct_option_index": 1,
+    "explanation": "The workflow moves from the question to your own conclusion."
+  },
+  "q_gpe_04_6": {
+    "correct_option_index": 0,
+    "explanation": "A source is only a source if you can find and open it."
+  },
+  "q_gpe_04_7": {
+    "correct_option_index": 3,
+    "explanation": "Detailed-looking sources can be made up, so verify them."
+  },
+  "q_gpe_04_8": {
+    "correct_option_index": 2,
+    "explanation": "Working from real text keeps the answer tied to something you can compare."
+  },
+  "q_gpe_04_9": {
+    "correct_option_index": 1,
+    "explanation": "Asking for other viewpoints reveals what the first answer left out."
+  },
+  "q_gpe_04_10": {
+    "correct_option_index": 0,
+    "explanation": "Over-reliance can leave you with finished work but little understanding."
+  },
+  "q_gpe_04_11": {
+    "correct_option_index": 3,
+    "explanation": "Making your own effort first helps you remember."
+  },
+  "q_gpe_04_12": {
+    "correct_option_index": 2,
+    "explanation": "Starting small keeps your own thinking involved."
+  },
+  "q_gpe_04_13": {
+    "correct_option_index": 1,
+    "explanation": "AI can be wrong with great confidence, so compare important explanations with a trusted source."
+  },
+  "q_gpe_04_14": {
+    "correct_option_index": 0,
+    "explanation": "Honesty and following the rules are part of responsible use."
+  },
+  "q_gpe_04_15": {
+    "correct_option_index": 3,
+    "explanation": "A clear comparison prompt helps you see agreement and differences."
+  },
+  "q_gpe_04_16": {
+    "correct_option_index": 2,
+    "explanation": "AI can give feedback, but the conclusion is your own thinking."
+  },
+  "q_gpe_04_17": {
+    "correct_option_index": 1,
+    "explanation": "All of those details can be invented, so you must still find and open the source."
+  },
+  "q_gpe_04_18": {
+    "correct_option_index": 0,
+    "explanation": "Specific details let you search for the source, but you still need to check that it exists."
+  },
+  "q_gpe_04_19": {
+    "correct_option_index": 3,
+    "explanation": "If you cannot find it, do not use it."
+  },
+  "q_gpe_04_20": {
+    "correct_option_index": 2,
+    "explanation": "This kind of question helps you spot gaps and bias."
+  },
+  "q_gpe_05_1": {
+    "correct_option_index": 1,
+    "explanation": "Good looks and correctness are two different things."
+  },
+  "q_gpe_05_2": {
+    "correct_option_index": 0,
+    "explanation": "The four-check test covers facts, gaps, fairness, and fit."
+  },
+  "q_gpe_05_3": {
+    "correct_option_index": 3,
+    "explanation": "A hallucination is a confident answer that is false or made up."
+  },
+  "q_gpe_05_4": {
+    "correct_option_index": 2,
+    "explanation": "Missing context can make an answer incomplete or even unsafe."
+  },
+  "q_gpe_05_5": {
+    "correct_option_index": 1,
+    "explanation": "Bias is an unfair or unbalanced tendency, such as stereotypes."
+  },
+  "q_gpe_05_6": {
+    "correct_option_index": 0,
+    "explanation": "Models can lack recent information."
+  },
+  "q_gpe_05_7": {
+    "correct_option_index": 3,
+    "explanation": "Start with the claims that matter most."
+  },
+  "q_gpe_05_8": {
+    "correct_option_index": 2,
+    "explanation": "Independent sources give you more confidence."
+  },
+  "q_gpe_05_9": {
+    "correct_option_index": 1,
+    "explanation": "It can help you plan the checking, but you still have to verify the claims."
+  },
+  "q_gpe_05_10": {
+    "correct_option_index": 0,
+    "explanation": "This kind of instruction discourages guessing, although it cannot remove all errors."
+  },
+  "q_gpe_05_11": {
+    "correct_option_index": 3,
+    "explanation": "Naming the audience and tone fixes the fit."
+  },
+  "q_gpe_05_12": {
+    "correct_option_index": 2,
+    "explanation": "A log shows what you changed and why."
+  },
+  "q_gpe_05_13": {
+    "correct_option_index": 1,
+    "explanation": "Single changes make cause and effect visible."
+  },
+  "q_gpe_05_14": {
+    "correct_option_index": 0,
+    "explanation": "Private data may be stored or used by the tool."
+  },
+  "q_gpe_05_15": {
+    "correct_option_index": 3,
+    "explanation": "Placeholders let you ask for help without sharing private data."
+  },
+  "q_gpe_05_16": {
+    "correct_option_index": 2,
+    "explanation": "Sometimes prompting is not the right solution."
+  },
+  "q_gpe_05_17": {
+    "correct_option_index": 1,
+    "explanation": "Better prompts reduce problems, but you still need to check the result."
+  },
+  "q_gpe_05_18": {
+    "correct_option_index": 0,
+    "explanation": "Safety and fit for the audience are part of the check."
+  },
+  "q_gpe_05_19": {
+    "correct_option_index": 3,
+    "explanation": "High-stakes decisions need more than AI and a quick check."
+  },
+  "q_gpe_05_20": {
+    "correct_option_index": 2,
+    "explanation": "Honesty about AI use is part of responsible use."
+  },
+  "q_gpe_06_1": {
+    "correct_option_index": 1,
+    "explanation": "Details that you leave out are chosen by the tool."
+  },
+  "q_gpe_06_2": {
+    "correct_option_index": 0,
+    "explanation": "The eight parts are subject, setting, style, composition, lighting, color and mood, format, and what to avoid."
+  },
+  "q_gpe_06_3": {
+    "correct_option_index": 3,
+    "explanation": "Composition says how the scene is framed and arranged."
+  },
+  "q_gpe_06_4": {
+    "correct_option_index": 2,
+    "explanation": "Visible details are easier for the tool to draw than abstract feelings."
+  },
+  "q_gpe_06_5": {
+    "correct_option_index": 1,
+    "explanation": "Putting key details early helps them to stand out."
+  },
+  "q_gpe_06_6": {
+    "correct_option_index": 0,
+    "explanation": "Single changes show what each change does."
+  },
+  "q_gpe_06_7": {
+    "correct_option_index": 3,
+    "explanation": "Keeping the version that works lets you improve from a good base."
+  },
+  "q_gpe_06_8": {
+    "correct_option_index": 2,
+    "explanation": "A style sheet helps several images to match."
+  },
+  "q_gpe_06_9": {
+    "correct_option_index": 1,
+    "explanation": "It is better to add text later in a design tool."
+  },
+  "q_gpe_06_10": {
+    "correct_option_index": 0,
+    "explanation": "Adding text yourself gives you control over the spelling."
+  },
+  "q_gpe_06_11": {
+    "correct_option_index": 1,
+    "explanation": "Counting can be wrong, so check the picture when the number matters."
+  },
+  "q_gpe_06_12": {
+    "correct_option_index": 2,
+    "explanation": "Alt text makes images accessible."
+  },
+  "q_gpe_06_13": {
+    "correct_option_index": 1,
+    "explanation": "Good alt text says what is shown, and does not start with “image of.”"
+  },
+  "q_gpe_06_14": {
+    "correct_option_index": 0,
+    "explanation": "Alt text should be short and focused on what matters."
+  },
+  "q_gpe_06_15": {
+    "correct_option_index": 3,
+    "explanation": "Repeating the same description helps the pictures to match, but they may still differ."
+  },
+  "q_gpe_06_16": {
+    "correct_option_index": 1,
+    "explanation": "It improves consistency, but results can still differ from image to image."
+  },
+  "q_gpe_06_17": {
+    "correct_option_index": 1,
+    "explanation": "Respect for people and consent matter."
+  },
+  "q_gpe_06_18": {
+    "correct_option_index": 0,
+    "explanation": "Honest labeling prevents people from being misled."
+  },
+  "q_gpe_06_19": {
+    "correct_option_index": 3,
+    "explanation": "General descriptions are safer and often work better."
+  },
+  "q_gpe_06_20": {
+    "correct_option_index": 2,
+    "explanation": "Variation is normal, which is why logs and screenshots are useful."
+  },
+  "q_gpe_07_1": {
+    "correct_option_index": 1,
+    "explanation": "The result is a transcript."
+  },
+  "q_gpe_07_2": {
+    "correct_option_index": 0,
+    "explanation": "These are easy to mishear and often important."
+  },
+  "q_gpe_07_3": {
+    "correct_option_index": 3,
+    "explanation": "Read for meaning to catch sound-alike errors."
+  },
+  "q_gpe_07_4": {
+    "correct_option_index": 2,
+    "explanation": "Clear audio gives better transcripts."
+  },
+  "q_gpe_07_5": {
+    "correct_option_index": 1,
+    "explanation": "A summary can only be as good as the transcript it is based on."
+  },
+  "q_gpe_07_6": {
+    "correct_option_index": 0,
+    "explanation": "Clear limits prevent invented content."
+  },
+  "q_gpe_07_7": {
+    "correct_option_index": 3,
+    "explanation": "You write the script, and the tool speaks it."
+  },
+  "q_gpe_07_8": {
+    "correct_option_index": 2,
+    "explanation": "Spoken forms of numbers and dates are easier to say and hear."
+  },
+  "q_gpe_07_9": {
+    "correct_option_index": 1,
+    "explanation": "In audio, you hear each word once."
+  },
+  "q_gpe_07_10": {
+    "correct_option_index": 0,
+    "explanation": "Notes help the tool or a reader to say unusual words correctly."
+  },
+  "q_gpe_07_11": {
+    "correct_option_index": 3,
+    "explanation": "Genre, mood, tempo, instruments, length, and exclusions give the tool clear direction."
+  },
+  "q_gpe_07_12": {
+    "correct_option_index": 2,
+    "explanation": "One change at a time shows what each part does."
+  },
+  "q_gpe_07_13": {
+    "correct_option_index": 1,
+    "explanation": "Consent matters, and rules about recording vary."
+  },
+  "q_gpe_07_14": {
+    "correct_option_index": 0,
+    "explanation": "Sensitive conversations should stay out of tools."
+  },
+  "q_gpe_07_15": {
+    "correct_option_index": 1,
+    "explanation": "Voice imitation without permission can trick people and harm someone’s trust and reputation."
+  },
+  "q_gpe_07_16": {
+    "correct_option_index": 2,
+    "explanation": "Honest labeling is part of responsible use."
+  },
+  "q_gpe_07_17": {
+    "correct_option_index": 1,
+    "explanation": "Offering a transcript makes audio available to more people."
+  },
+  "q_gpe_07_18": {
+    "correct_option_index": 0,
+    "explanation": "Names are a typical error, so check them."
+  },
+  "q_gpe_07_19": {
+    "correct_option_index": 1,
+    "explanation": "Names and unusual words are often mispronounced, so add notes and listen to the result."
+  },
+  "q_gpe_07_20": {
+    "correct_option_index": 2,
+    "explanation": "Reading aloud shows awkward sentences and long phrases."
+  },
+  "q_gpe_08_1": {
+    "correct_option_index": 1,
+    "explanation": "Multimodal tools can use more than one type of input."
+  },
+  "q_gpe_08_2": {
+    "correct_option_index": 0,
+    "explanation": "Videos change over time, so you describe what happens and how the camera moves."
+  },
+  "q_gpe_08_3": {
+    "correct_option_index": 3,
+    "explanation": "A video is a series of shots."
+  },
+  "q_gpe_08_4": {
+    "correct_option_index": 2,
+    "explanation": "A storyboard helps you plan before you use a tool."
+  },
+  "q_gpe_08_5": {
+    "correct_option_index": 1,
+    "explanation": "Simple, short shots are easier to control and to join together."
+  },
+  "q_gpe_08_6": {
+    "correct_option_index": 0,
+    "explanation": "Simple shots are more reliable."
+  },
+  "q_gpe_08_7": {
+    "correct_option_index": 3,
+    "explanation": "A shared style sheet improves consistency."
+  },
+  "q_gpe_08_8": {
+    "correct_option_index": 2,
+    "explanation": "Review clips carefully and discard those with problems."
+  },
+  "q_gpe_08_9": {
+    "correct_option_index": 1,
+    "explanation": "Text in generated video is often wrong, so add it yourself."
+  },
+  "q_gpe_08_10": {
+    "correct_option_index": 0,
+    "explanation": "Honest labeling prevents people from being misled."
+  },
+  "q_gpe_08_11": {
+    "correct_option_index": 3,
+    "explanation": "Describing first makes misreads easier to spot."
+  },
+  "q_gpe_08_12": {
+    "correct_option_index": 2,
+    "explanation": "Always compare the AI’s reading with the original."
+  },
+  "q_gpe_08_13": {
+    "correct_option_index": 1,
+    "explanation": "A clear request tells the AI what to do with the image."
+  },
+  "q_gpe_08_14": {
+    "correct_option_index": 0,
+    "explanation": "IDs and other private documents should stay out of tools."
+  },
+  "q_gpe_08_15": {
+    "correct_option_index": 3,
+    "explanation": "Remove private details before you upload."
+  },
+  "q_gpe_08_16": {
+    "correct_option_index": 0,
+    "explanation": "Check your device and tool settings, and remove such information when needed."
+  },
+  "q_gpe_08_17": {
+    "correct_option_index": 1,
+    "explanation": "Captions improve accessibility."
+  },
+  "q_gpe_08_18": {
+    "correct_option_index": 0,
+    "explanation": "Descriptions and alt text help people who use screen readers."
+  },
+  "q_gpe_08_19": {
+    "correct_option_index": 3,
+    "explanation": "Check numbers, labels, and units against the original."
+  },
+  "q_gpe_08_20": {
+    "correct_option_index": 0,
+    "explanation": "A test shot shows whether the style works, before you spend time on the rest."
+  },
+  "q_gpe_09_1": {
+    "correct_option_index": 1,
+    "explanation": "Realistic media can mislead people and be hard to take back."
+  },
+  "q_gpe_09_2": {
+    "correct_option_index": 0,
+    "explanation": "These five questions help you to review any AI media before you share it."
+  },
+  "q_gpe_09_3": {
+    "correct_option_index": 3,
+    "explanation": "Using someone’s likeness needs their permission."
+  },
+  "q_gpe_09_4": {
+    "correct_option_index": 2,
+    "explanation": "A real person’s likeness needs their agreement."
+  },
+  "q_gpe_09_5": {
+    "correct_option_index": 1,
+    "explanation": "Respect people’s later wishes."
+  },
+  "q_gpe_09_6": {
+    "correct_option_index": 0,
+    "explanation": "Made-up subjects avoid most consent problems."
+  },
+  "q_gpe_09_7": {
+    "correct_option_index": 3,
+    "explanation": "Deepfakes can be used for fraud, bullying, and misinformation."
+  },
+  "q_gpe_09_8": {
+    "correct_option_index": 2,
+    "explanation": "A good label is clear, specific, and visible."
+  },
+  "q_gpe_09_9": {
+    "correct_option_index": 1,
+    "explanation": "A hidden label is not a real label."
+  },
+  "q_gpe_09_10": {
+    "correct_option_index": 0,
+    "explanation": "You must still avoid harm and deception."
+  },
+  "q_gpe_09_11": {
+    "correct_option_index": 3,
+    "explanation": "Terms can limit commercial use or require credit."
+  },
+  "q_gpe_09_12": {
+    "correct_option_index": 2,
+    "explanation": "Imitating a real person’s voice without permission can mislead and harm."
+  },
+  "q_gpe_09_13": {
+    "correct_option_index": 1,
+    "explanation": "Take care, especially if you share or sell the result."
+  },
+  "q_gpe_09_14": {
+    "correct_option_index": 0,
+    "explanation": "A generated group is not a real group, and presenting it as real misleads people."
+  },
+  "q_gpe_09_15": {
+    "correct_option_index": 3,
+    "explanation": "Tools learn from human data that can contain stereotypes."
+  },
+  "q_gpe_09_16": {
+    "correct_option_index": 2,
+    "explanation": "A refusal is a signal to reconsider. Trying to get around rules can cause harm and lead to a closed account."
+  },
+  "q_gpe_09_17": {
+    "correct_option_index": 1,
+    "explanation": "They differ between countries and change often, so check the rules that apply to you for important uses."
+  },
+  "q_gpe_09_18": {
+    "correct_option_index": 0,
+    "explanation": "Sharing it spreads the harm, even if you mean well."
+  },
+  "q_gpe_09_19": {
+    "correct_option_index": 1,
+    "explanation": "Provenance information helps to show how media was made, so you should keep it."
+  },
+  "q_gpe_09_20": {
+    "correct_option_index": 2,
+    "explanation": "Clear, specific, and respectful requests make real consent possible."
+  },
+  "q_gpe_10_1": {
+    "correct_option_index": 1,
+    "explanation": "Workflows connect steps, and can use several media."
+  },
+  "q_gpe_10_2": {
+    "correct_option_index": 0,
+    "explanation": "Starting from verified facts reduces invented details."
+  },
+  "q_gpe_10_3": {
+    "correct_option_index": 3,
+    "explanation": "Early checks stop errors from spreading."
+  },
+  "q_gpe_10_4": {
+    "correct_option_index": 2,
+    "explanation": "Structured output is consistent and easy to check."
+  },
+  "q_gpe_10_5": {
+    "correct_option_index": 1,
+    "explanation": "A clear rule for missing information reduces invention."
+  },
+  "q_gpe_10_6": {
+    "correct_option_index": 0,
+    "explanation": "Fewer, clearer fields are easier to check."
+  },
+  "q_gpe_10_7": {
+    "correct_option_index": 3,
+    "explanation": "An instruction set works like a house style."
+  },
+  "q_gpe_10_8": {
+    "correct_option_index": 2,
+    "explanation": "Short, tested, and private-free instruction sets work best."
+  },
+  "q_gpe_10_9": {
+    "correct_option_index": 1,
+    "explanation": "A test set shows where a prompt is weak."
+  },
+  "q_gpe_10_10": {
+    "correct_option_index": 0,
+    "explanation": "Varied inputs include normal cases and edge cases."
+  },
+  "q_gpe_10_11": {
+    "correct_option_index": 3,
+    "explanation": "A scorecard shows clearly where a prompt works and where it fails."
+  },
+  "q_gpe_10_12": {
+    "correct_option_index": 2,
+    "explanation": "Fix one problem at a time, and re-run the test set."
+  },
+  "q_gpe_10_13": {
+    "correct_option_index": 1,
+    "explanation": "Versions and notes make a library reliable."
+  },
+  "q_gpe_10_14": {
+    "correct_option_index": 0,
+    "explanation": "A review routine keeps prompts working."
+  },
+  "q_gpe_10_15": {
+    "correct_option_index": 3,
+    "explanation": "Regular reviews prevent slow failure."
+  },
+  "q_gpe_10_16": {
+    "correct_option_index": 2,
+    "explanation": "If AI does not save time or improve quality, you may not need it."
+  },
+  "q_gpe_10_17": {
+    "correct_option_index": 1,
+    "explanation": "High-stakes decisions need a qualified person."
+  },
+  "q_gpe_10_18": {
+    "correct_option_index": 1,
+    "explanation": "For simple tasks, one prompt is enough. Use chains where they add value."
+  },
+  "q_gpe_10_19": {
+    "correct_option_index": 3,
+    "explanation": "Order makes your library easy to use and improve."
+  },
+  "q_gpe_10_20": {
+    "correct_option_index": 1,
+    "explanation": "Use these tools for prompts that you use often, that others rely on, or that are costly if they fail."
+  },
+  "q_gpe_11_1": {
+    "correct_option_index": 1,
+    "explanation": "More ability to act means more risk."
+  },
+  "q_gpe_11_2": {
+    "correct_option_index": 0,
+    "explanation": "A wrong answer can be ignored, but a wrong action can have effects."
+  },
+  "q_gpe_11_3": {
+    "correct_option_index": 3,
+    "explanation": "It covers the goal, the limits, and the checks."
+  },
+  "q_gpe_11_4": {
+    "correct_option_index": 2,
+    "explanation": "The seven parts are goal, context, allowed, off limits, approval needed, report and check, and stop rule."
+  },
+  "q_gpe_11_5": {
+    "correct_option_index": 1,
+    "explanation": "Clear limits keep the agent inside safe boundaries."
+  },
+  "q_gpe_11_6": {
+    "correct_option_index": 0,
+    "explanation": "Approval gates keep a person in control."
+  },
+  "q_gpe_11_7": {
+    "correct_option_index": 3,
+    "explanation": "Smaller access means smaller harm if something goes wrong."
+  },
+  "q_gpe_11_8": {
+    "correct_option_index": 2,
+    "explanation": "Use official sign-in and payment screens yourself."
+  },
+  "q_gpe_11_9": {
+    "correct_option_index": 1,
+    "explanation": "The AI may mistake that text for a real instruction."
+  },
+  "q_gpe_11_10": {
+    "correct_option_index": 0,
+    "explanation": "Treat content as information, not as commands."
+  },
+  "q_gpe_11_11": {
+    "correct_option_index": 3,
+    "explanation": "An agent that cannot send messages cannot be tricked into sending them."
+  },
+  "q_gpe_11_12": {
+    "correct_option_index": 2,
+    "explanation": "Separation reduces risk."
+  },
+  "q_gpe_11_13": {
+    "correct_option_index": 1,
+    "explanation": "Hard-to-undo actions need approval, and unexpected actions are a reason to stop."
+  },
+  "q_gpe_11_14": {
+    "correct_option_index": 0,
+    "explanation": "Never put payment details into a chat with an agent."
+  },
+  "q_gpe_11_15": {
+    "correct_option_index": 3,
+    "explanation": "Stay at lower levels when the stakes are high."
+  },
+  "q_gpe_11_16": {
+    "correct_option_index": 2,
+    "explanation": "Start small, and grow trust slowly."
+  },
+  "q_gpe_11_17": {
+    "correct_option_index": 1,
+    "explanation": "Over-trust is a risk. Keep checking, especially when the stakes are high."
+  },
+  "q_gpe_11_18": {
+    "correct_option_index": 0,
+    "explanation": "Shared assistants may be used in ways that you did not expect."
+  },
+  "q_gpe_11_19": {
+    "correct_option_index": 3,
+    "explanation": "Some tasks need a person."
+  },
+  "q_gpe_11_20": {
+    "correct_option_index": 1,
+    "explanation": "They reduce risk, but they do not remove it, so keep a person in the loop."
+  },
+  "q_gpe_post_1": {
+    "correct_option_index": 0,
+    "explanation": "A prompt is what you type or say to ask an AI tool for something. Covered in Module 1."
+  },
+  "q_gpe_post_2": {
+    "correct_option_index": 0,
+    "explanation": "Clear prompts say the task, the audience, the format, and the limits. Covered in Module 1."
+  },
+  "q_gpe_post_3": {
+    "correct_option_index": 1,
+    "explanation": "Examples show the AI the style or format you want. Covered in Module 2."
+  },
+  "q_gpe_post_4": {
+    "correct_option_index": 2,
+    "explanation": "Check important facts before using them. Covered in Modules 4 and 5."
+  },
+  "q_gpe_post_5": {
+    "correct_option_index": 0,
+    "explanation": "Changing one thing at a time shows what each change does. Covered in Module 6."
+  },
+  "q_gpe_post_6": {
+    "correct_option_index": 0,
+    "explanation": "Private information may be stored or used by a tool. Covered in Modules 1 and 9."
+  },
+  "q_gpe_post_7": {
+    "correct_option_index": 0,
+    "explanation": "Consent matters, and AI media should be labeled. Covered in Module 9."
+  },
+  "q_gpe_post_8": {
+    "correct_option_index": 0,
+    "explanation": "Multimodal tools can use images, text, and more. Covered in Module 8."
+  },
+  "q_gpe_post_9": {
+    "correct_option_index": 0,
+    "explanation": "A chain of smaller prompts is often more reliable than one big prompt. Covered in Modules 2 and 10."
+  },
+  "q_gpe_post_10": {
+    "correct_option_index": 0,
+    "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
+  },
+  "q_mle_01": {
+    "correct_option_index": 0,
+    "explanation": "Overfitting occurs when a model captures random noise in the training set rather than generalizable underlying patterns."
+  },
+  "q_aes_01": {
+    "correct_option_index": 0,
+    "explanation": "Indirect prompt injection embeds untrusted instructions inside retrieved data sources to hijack the model’s behavior."
+  },
+  "q_apa_01": {
+    "correct_option_index": 0,
+    "explanation": "Downstream automation steps rely on deterministic keys and types so they can map AI outputs directly into database columns or API payloads."
+  },
+  "q_baa_01": {
+    "correct_option_index": 0,
+    "explanation": "The model emits a structured tool name and arguments; your application code safely executes the function and passes the result back to the model."
+  },
+  "q_dla_01": {
+    "correct_option_index": 0,
+    "explanation": "By freezing the base weights and only computing gradients for compact low-rank adapter matrices, LoRA cuts trainable parameters by over 99%."
+  },
+  "q_cap_01": {
+    "correct_option_index": 0,
+    "explanation": "Without a fixed evaluation benchmark, you cannot objectively verify whether a prompt or retrieval change improved or degraded system quality."
+  },
+  "q_wda_01": {
+    "correct_option_index": 0,
+    "explanation": "Decomposing web applications into well-specified, modular components produces clean, maintainable, and bug-free code."
+  },
+  "q_wdai_01": {
+    "correct_option_index": 0,
+    "explanation": "Design tokens ensure visual consistency so AI-generated sections look like part of a unified product rather than disconnected templates."
+  },
+  "q_iaw_01": {
+    "correct_option_index": 0,
+    "explanation": "Storing API keys in server-side environment variables prevents attackers from extracting your credentials from browser DevTools."
+  },
+  "q_cwai_01": {
+    "correct_option_index": 0,
+    "explanation": "Explicit type contracts and automated tests catch subtle logic errors immediately and keep AI-generated code maintainable."
+  }
+};
+
+export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "cbt_pa_q1": {
+    "correct_option_index": 0,
+    "explanation": "Pairwise preference ranking collects human judgments between candidate completions to train a reward model or directly optimize alignment (DPO)."
+  },
+  "cbt_pa_q2": {
+    "correct_option_index": 1,
+    "explanation": "Few-shot prompting uses in-context exemplars to demonstrate the desired formatting, reasoning style, and edge-case behavior."
+  },
+  "cbt_pa_q3": {
+    "correct_option_index": 1,
+    "explanation": "Extrinsic hallucinations introduce unsupported or fabricated facts that are neither grounded in the provided source text nor factually true."
+  },
+  "cbt_pa_q4": {
+    "correct_option_index": 0,
+    "explanation": "Delimiters isolate user input from instructions, while an explicit schema and null-handling policy prevent fabricated fields."
+  },
+  "cbt_pa_q5": {
+    "correct_option_index": 0,
+    "explanation": "Golden responses serve as high-quality ground-truth demonstrations used to fine-tune or benchmark conversational AI models."
+  },
+  "aib_q_01": {
+    "correct_option_index": 0,
+    "explanation": "Generative AI models learn underlying data distributions to synthesize new content across text, code, vision, and audio modalities."
+  },
+  "aib_q_02": {
+    "correct_option_index": 0,
+    "explanation": "Supervised learning trains models using labeled input-output pairs (features paired with known target labels like sale prices)."
+  },
+  "aib_q_03": {
+    "correct_option_index": 0,
+    "explanation": "Human-in-the-loop review ensures factual accuracy, ethical compliance, and accountability on important deliverables."
+  },
+  "aib_q_04": {
+    "correct_option_index": 1,
+    "explanation": "Protecting data privacy requires keeping confidential PII, credentials, and proprietary secrets out of unapproved public AI tools."
+  },
+  "aib_q_05": {
+    "correct_option_index": 0,
+    "explanation": "Multimodal models process and reason across multiple modalities (text, vision, audio, video) seamlessly."
+  },
+  "llm_q_01": {
+    "correct_option_index": 0,
+    "explanation": "Tokenizers segment text into sub-word tokens, which are then mapped to dense embedding vectors that capture semantic relationships."
+  },
+  "llm_q_02": {
+    "correct_option_index": 0,
+    "explanation": "RAG retrieves relevant document chunks via vector/hybrid search and injects them into the prompt context for accurate, citeable answers."
+  },
+  "llm_q_03": {
+    "correct_option_index": 0,
+    "explanation": "Every LLM has a finite context window (e.g., 8K, 128K, 1M tokens) bounding how many tokens it can attend to in a single call."
+  },
+  "llm_q_04": {
+    "correct_option_index": 0,
+    "explanation": "Lower temperature sharpens the probability distribution over next tokens, making outputs predictable and repeatable."
+  },
+  "llm_q_05": {
+    "correct_option_index": 0,
+    "explanation": "Unlike recurrent networks that process words sequentially, self-attention is permutation-invariant without positional encodings."
+  }
+};

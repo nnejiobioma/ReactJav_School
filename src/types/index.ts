@@ -261,7 +261,8 @@ export interface QuizQuestion {
   lesson_id: string;
   question: string;
   options: string[];
-  correct_option_index: number;
+  /** Only on the server and for instructors; students get it from /api/quiz/grade. */
+  correct_option_index?: number;
   explanation?: string;
   position: number;
 }
@@ -295,8 +296,9 @@ export interface CBTQuestion {
   exam_id: string;
   question: string;
   options: string[];
-  correct_option_index: number;
-  explanation: string;
+  /** Only on the server; students get it from /api/cbt/grade after submitting. */
+  correct_option_index?: number;
+  explanation?: string;
   topic: string;
   position: number;
 }
@@ -328,6 +330,8 @@ export interface CBTAttempt {
   time_spent_seconds: number;
   answers: Record<string, number>; // questionId -> selectedOptionIndex
   flagged_questions: string[]; // questionIds flagged for review
+  /** Correct answers and explanations, returned by the server when the attempt was graded. */
+  review?: Record<string, { correct: boolean; correct_option_index: number; explanation?: string }>;
   created_at: string;
 }
 
@@ -408,6 +412,10 @@ export interface IntranetAccessRequest {
   rejection_reason?: string;
   course_id?: string;
   course_title?: string;
+  /** What the request unlocks; older local records have none */
+  kind?: 'programme' | 'tutoring' | 'subscription';
+  track_id?: string;
+  track_name?: string;
 }
 
 export interface IntranetBulletin {

@@ -157,7 +157,7 @@ export default function QuizQuestionEditorModal({
     let newCorrect = currentQ.correct_option_index;
     if (newCorrect === optIdx) {
       newCorrect = 0;
-    } else if (newCorrect > optIdx) {
+    } else if (newCorrect !== undefined && newCorrect > optIdx) {
       newCorrect = newCorrect - 1;
     }
     const updated = questions.map((q, i) => {

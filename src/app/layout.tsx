@@ -7,7 +7,6 @@ import AdminEditModeBar from '@/components/admin/AdminEditModeBar';
 import ServerSyncProvider from '@/components/common/ServerSyncProvider';
 import CookieConsentBanner from '@/components/common/CookieConsentBanner';
 import PrivacyPolicyPopup from '@/components/auth/PrivacyPolicyPopup';
-import KeycloakSessionProvider from '@/components/auth/KeycloakSessionProvider';
 import SiteDataProvider from '@/components/common/SiteDataProvider';
 import { getPublicSiteData } from '@/lib/server/publicData';
 import { withSiteContentDefaults } from '@/lib/supabase/defaultSiteContent';
@@ -73,7 +72,6 @@ export default async function RootLayout({
         />
       </head>
       <body>
-        <KeycloakSessionProvider>
           <SiteDataProvider siteContent={withSiteContentDefaults(siteContent)} tracks={tracks}>
           <Navbar />
           <main style={{ minHeight: 'calc(100vh - var(--header-height, 8.75rem))', width: '100%', maxWidth: '100vw', overflowX: 'clip' }}>
@@ -85,7 +83,6 @@ export default async function RootLayout({
           <CookieConsentBanner />
           <PrivacyPolicyPopup />
           </SiteDataProvider>
-        </KeycloakSessionProvider>
       </body>
     </html>
   );

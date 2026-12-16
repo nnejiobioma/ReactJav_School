@@ -4,28 +4,23 @@ import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
-  CreditCard,
   ShieldCheck,
   CheckCircle2,
   Sparkles,
   ArrowRight,
-  Lock,
-  Building2,
-  Ticket,
   RefreshCw,
   Clock,
   BookOpen,
   GraduationCap,
   Award,
-  ChevronRight,
-  Layers,
-  Video
+  Send
 } from 'lucide-react';
 import { Profile, Course } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import { formatCurrency } from '@/lib/utils';
 import { AcademyTrack, ACADEMY_TRACKS } from '@/data/academyTracks';
 import AccessGuard from '@/components/auth/AccessGuard';
+import BankTransferDetails from '@/components/checkout/BankTransferDetails';
 
 function SubscribeContent() {
   const router = useRouter();
@@ -43,7 +38,6 @@ function SubscribeContent() {
 
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [courses, setCourses] = useState<Course[]>([]);
-  const [paymentMethod, setPaymentMethod] = useState<'credit_card' | 'bank_transfer' | 'campus_voucher'>('credit_card');
 
   // Enrolling course state
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
@@ -62,11 +56,8 @@ function SubscribeContent() {
   });
 
   // Card Form State
-  const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
-  const [cardHolder, setCardHolder] = useState('');
-  const [expiry, setExpiry] = useState('08/29');
-  const [cvc, setCvc] = useState('888');
-  const [voucherCode, setVoucherCode] = useState('');
+  const [transferRef, setTransferRef] = useState('');
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [generatedRef, setGeneratedRef] = useState('');
@@ -84,9 +75,6 @@ function SubscribeContent() {
       return;
     }
     setCurrentUser(user);
-    if (user && user.full_name) {
-      setCardHolder(user.full_name);
-    }
 
     const applyCourses = (allCourses: Course[]) => {
       const availableCourses = allCourses.filter((c) => c.is_published !== false);
@@ -120,32 +108,28 @@ function SubscribeContent() {
     : selectedCourse
     ? selectedCourse.price
     : 0;
-  const firstLessonId = selectedCourse?.sections?.[0]?.lessons?.[0]?.id || 'overview';
 
-  const handleSubmitPayment = (e: React.FormEvent) => {
+  const handleSubmitPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedTutoringTrack && !selectedCourse) return;
     setIsProcessing(true);
+    setSubmitError(null);
 
     const randomSuffix = Math.random().toString(36).substring(2, 7).toUpperCase();
-    const prefix = selectedTutoringTrack
-      ? 'TUT-FELLOW'
-      : 'ENR-PROG';
-    const txnRef = `${prefix}-${randomSuffix}`;
+    const prefix = selectedTutoringTrack ? 'TUT' : 'ENR';
+    const txnRef = transferRef.trim() || `${prefix}-${randomSuffix}`;
+    const targetUserId = currentUser?.id || '';
 
-    setTimeout(() => {
-      const targetUserId = currentUser?.id || `usr_student_${Date.now()}`;
-
-      if (selectedTutoringTrack) {
-        // Process 1-on-1 Direct Tutoring tuition payment & grant immediate campus intranet clearance
-        LocalDataService.processTutoringPayment(
+    // Records a "payment pending" request; the registrar unlocks access after checking the transfer
+    const result = selectedTutoringTrack
+      ? await LocalDataService.processTutoringPayment(
           targetUserId,
           selectedTutoringTrack.id,
           selectedTutoringTrack.name,
           payableAmount,
           txnRef,
           {
-            learnerName: tutoringDetails.learnerName || currentUser?.full_name || 'Tutoring Scholar',
+            learnerName: tutoringDetails.learnerName || currentUser?.full_name || '',
             frequency: tutoringDetails.frequency,
             notes: '',
             age: tutoringDetails.age,
@@ -154,21 +138,16 @@ function SubscribeContent() {
             parentName: tutoringDetails.parentName,
             parentalConsent: tutoringDetails.parentConsent,
           }
-        );
-      } else if (selectedCourse) {
-        // Process Programme tuition payment, auto-enroll student & grant intranet clearance
-        LocalDataService.processProgrammePayment(
-          targetUserId,
-          selectedCourse.id,
-          selectedCourse.price,
-          txnRef
-        );
-      }
+        )
+      : await LocalDataService.processProgrammePayment(targetUserId, selectedCourse!.id, selectedCourse!.price, txnRef);
 
-      setGeneratedRef(txnRef);
-      setIsProcessing(false);
-      setIsSuccess(true);
-    }, 900);
+    setIsProcessing(false);
+    if (!result.success) {
+      setSubmitError(result.message);
+      return;
+    }
+    setGeneratedRef(txnRef);
+    setIsSuccess(true);
   };
 
   if (!currentUser || currentUser.id === 'guest') {
@@ -236,20 +215,20 @@ function SubscribeContent() {
           {selectedTutoringTrack ? (
             `Pay tuition to confirm your 1-on-1 Direct Tutoring enrollment for ${selectedTutoringTrack.name} (${selectedTutoringTrack.tier}). Tuition grants unrestricted Campus Intranet privileges, dedicated live mentoring room, and CBT certification.`
           ) : selectedCourse ? (
-            `Pay tuition to confirm your enrollment in ${selectedCourse.title}. Tuition includes full courseware, virtual classrooms, and immediate Campus Intranet access.`
+            `Pay tuition to confirm your enrollment in ${selectedCourse.title}. Tuition includes full courseware, virtual classrooms and Campus Intranet access, unlocked once the registrar confirms your payment.`
           ) : (
-            'Select a programme below and complete your tuition payment for immediate enrollment and Campus Intranet access.'
+            'Select a programme below and submit your tuition payment. Access is unlocked once the registrar confirms it.'
           )}
         </p>
       </div>
 
-      {/* SUCCESS CONFIRMATION MODAL / BANNER */}
+      {/* PAYMENT SUBMITTED: waiting for the registrar */}
       {isSuccess && (
-        <div style={{
+        <div role="status" style={{
           maxWidth: '680px',
           margin: '0 auto 3rem',
           background: 'var(--bg-surface)',
-          border: '1px solid rgba(16, 185, 129, 0.4)',
+          border: '1px solid rgba(245, 158, 11, 0.4)',
           borderRadius: '1.25rem',
           padding: '3rem 2.5rem',
           textAlign: 'center',
@@ -260,54 +239,27 @@ function SubscribeContent() {
             width: '64px',
             height: '64px',
             borderRadius: '50%',
-            background: 'rgba(16, 185, 129, 0.15)',
-            border: '1px solid rgba(16, 185, 129, 0.4)',
+            background: 'rgba(245, 158, 11, 0.15)',
+            border: '1px solid rgba(245, 158, 11, 0.4)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 1.5rem',
           }}>
-            <CheckCircle2 size={36} color="var(--accent-emerald)" />
+            <Clock size={34} color="var(--accent-amber)" aria-hidden="true" />
           </div>
 
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.45rem',
-            padding: '0.35rem 0.9rem',
-            borderRadius: '9999px',
-            background: 'rgba(16, 185, 129, 0.15)',
-            color: 'var(--accent-emerald)',
-            fontSize: '0.8rem',
-            fontWeight: 700,
-            marginBottom: '0.75rem',
-          }}>
-            <ShieldCheck size={14} />
-            <span>CAMPUS INTRANET CLEARANCE ACTIVATED</span>
-          </div>
-
-          <h2 style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
-            {selectedTutoringTrack
-              ? 'Direct Tutoring Enrolment Confirmed!'
-              : 'Programme Enrollment Confirmed!'}
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
+            Payment submitted for review
           </h2>
 
           <p style={{ color: 'var(--text-secondary)', maxWidth: '540px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>
-            {selectedTutoringTrack ? (
-              <>
-                Your tuition payment of <strong style={{ color: 'var(--text-primary)' }}>{formatCurrency(payableAmount)}</strong> for{' '}
-                <strong style={{ color: 'var(--accent-emerald)' }}>{selectedTutoringTrack.name}</strong> 1-on-1 Direct Tutoring has been confirmed. Full fellowship access to the Campus Intranet, CBT certifications, and your personal 1-on-1 Mentoring Pod has been granted!
-              </>
-            ) : selectedCourse ? (
-              <>
-                Your payment of <strong style={{ color: 'var(--text-primary)' }}>{formatCurrency(selectedCourse.price)}</strong> for{' '}
-                <strong style={{ color: 'var(--primary)' }}>{selectedCourse.title}</strong> has been received. Your curriculum lessons and Campus Intranet privileges are now active!
-              </>
-            ) : (
-              <>
-                Your tuition payment has been confirmed and your Campus Intranet access is now active.
-              </>
-            )}
+            We have recorded your {formatCurrency(payableAmount)} transfer for{' '}
+            <strong style={{ color: 'var(--text-primary)' }}>
+              {selectedTutoringTrack ? `${selectedTutoringTrack.name} 1-on-1 tutoring` : selectedCourse?.title}
+            </strong>
+            . The registrar will confirm it and unlock your access, usually within one working day. You will see
+            the change on your dashboard.
           </p>
 
           <div style={{
@@ -318,7 +270,7 @@ function SubscribeContent() {
             maxWidth: '380px',
             margin: '0 auto 2rem',
             fontFamily: 'monospace',
-            color: 'var(--accent-emerald)',
+            color: 'var(--text-primary)',
             fontSize: '1.05rem',
             fontWeight: 700,
           }}>
@@ -326,69 +278,15 @@ function SubscribeContent() {
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            {selectedTutoringTrack ? (
-              <>
-                <Link
-                  href="/intranet"
-                  className="btn btn-primary btn-lg"
-                  style={{
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                    gap: '0.5rem',
-                    textDecoration: 'none',
-                    fontWeight: 700,
-                  }}
-                >
-                  <ShieldCheck size={18} />
-                  <span>Enter Campus Intranet</span>
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link
-                  href={`/live?room=room_tutoring_${selectedTutoringTrack.id}`}
-                  className="btn btn-secondary btn-lg"
-                  style={{ gap: '0.5rem', textDecoration: 'none', fontWeight: 600 }}
-                >
-                  <Video size={18} color="var(--accent-emerald)" />
-                  <span>1-on-1 Mentoring Pod</span>
-                </Link>
-
-                <Link href="/dashboard" className="btn btn-outline btn-lg" style={{ textDecoration: 'none', fontWeight: 600 }}>
-                  <GraduationCap size={18} />
-                  <span>My Dashboard</span>
-                </Link>
-              </>
-            ) : selectedCourse ? (
-              <>
-                <Link href={`/learn/${selectedCourse.id}/${firstLessonId}`} className="btn btn-primary btn-lg">
-                  <BookOpen size={18} />
-                  <span>Start Learning Programme</span>
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link href="/intranet" className="btn btn-secondary btn-lg">
-                  <Clock size={18} />
-                  <span>Open Campus Intranet</span>
-                </Link>
-
-                <Link href="/dashboard" className="btn btn-outline btn-lg">
-                  <GraduationCap size={18} />
-                  <span>My Dashboard</span>
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link href="/intranet" className="btn btn-primary btn-lg">
-                  <Clock size={18} />
-                  <span>Go to Campus Intranet</span>
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link href="/courses" className="btn btn-outline btn-lg">
-                  <BookOpen size={18} />
-                  <span>Browse Programmes Catalog</span>
-                </Link>
-              </>
-            )}
+            <Link href="/dashboard" className="btn btn-primary btn-lg">
+              <GraduationCap size={18} />
+              <span>My Dashboard</span>
+              <ArrowRight size={18} />
+            </Link>
+            <Link href="/courses" className="btn btn-outline btn-lg">
+              <BookOpen size={18} />
+              <span>Browse Programmes</span>
+            </Link>
           </div>
         </div>
       )}
@@ -596,7 +494,7 @@ function SubscribeContent() {
             Choose a Programme to Continue
           </h3>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginBottom: '1.25rem' }}>
-            Select a course from our Programmes catalog to proceed with tuition payment and instant access.
+            Select a course from our Programmes catalog to proceed with tuition payment.
           </p>
           <Link href="/courses" className="btn btn-primary btn-md">
             <BookOpen size={16} />
@@ -630,191 +528,27 @@ function SubscribeContent() {
             </div>
 
             <div style={{ textAlign: 'left' }}>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--accent-emerald)', fontWeight: 600, display: 'block' }}>
-                256-Bit SSL Encrypted
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', fontWeight: 600, display: 'block' }}>
+                Bank transfer
               </span>
               <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                Instant Access Activation
+                Confirmed by the registrar
               </span>
             </div>
           </div>
 
-          {/* Payment Method Tabs */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))', gap: '0.75rem', marginBottom: '2rem' }}>
-            <button
-              type="button"
-              onClick={() => setPaymentMethod('credit_card')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.5rem',
-                padding: '0.75rem',
-                borderRadius: '0.75rem',
-                background: paymentMethod === 'credit_card' ? 'rgba(37, 99, 235, 0.12)' : 'var(--bg-surface-elevated)',
-                border: paymentMethod === 'credit_card' ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
-                color: paymentMethod === 'credit_card' ? 'var(--primary)' : 'var(--text-secondary)',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-              }}
-            >
-              <CreditCard size={16} />
-              <span>Card Payment</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPaymentMethod('bank_transfer')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.5rem',
-                padding: '0.75rem',
-                borderRadius: '0.75rem',
-                background: paymentMethod === 'bank_transfer' ? 'rgba(37, 99, 235, 0.12)' : 'var(--bg-surface-elevated)',
-                border: paymentMethod === 'bank_transfer' ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
-                color: paymentMethod === 'bank_transfer' ? 'var(--primary)' : 'var(--text-secondary)',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-              }}
-            >
-              <Building2 size={16} />
-              <span>Bank Wire</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPaymentMethod('campus_voucher')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.5rem',
-                padding: '0.75rem',
-                borderRadius: '0.75rem',
-                background: paymentMethod === 'campus_voucher' ? 'rgba(37, 99, 235, 0.12)' : 'var(--bg-surface-elevated)',
-                border: paymentMethod === 'campus_voucher' ? '1px solid var(--primary)' : '1px solid var(--border-subtle)',
-                color: paymentMethod === 'campus_voucher' ? 'var(--primary)' : 'var(--text-secondary)',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-              }}
-            >
-              <Ticket size={16} />
-              <span>Scholar Voucher</span>
-            </button>
-          </div>
-
-          {/* Payment Fields Form */}
           <form onSubmit={handleSubmitPayment}>
-            {paymentMethod === 'credit_card' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-                <div>
-                  <label style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem' }}>
-                    Cardholder Full Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={cardHolder}
-                    onChange={(e) => setCardHolder(e.target.value)}
-                    placeholder="Alex Morgan"
-                    className="form-input"
-                  />
-                </div>
+            <BankTransferDetails
+              amountLabel={formatCurrency(payableAmount)}
+              memo={currentUser?.email || 'your email address'}
+              transferRef={transferRef}
+              onTransferRefChange={setTransferRef}
+            />
 
-                <div>
-                  <label style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem' }}>
-                    Card Number
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value)}
-                    className="form-input"
-                    style={{ fontFamily: 'monospace' }}
-                  />
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                  <div>
-                    <label style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem' }}>
-                      Expiry (MM/YY)
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={expiry}
-                      onChange={(e) => setExpiry(e.target.value)}
-                      placeholder="08/29"
-                      className="form-input"
-                    />
-                  </div>
-                  <div>
-                    <label style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem' }}>
-                      CVC Security Code
-                    </label>
-                    <input
-                      type="password"
-                      required
-                      maxLength={4}
-                      value={cvc}
-                      onChange={(e) => setCvc(e.target.value)}
-                      placeholder="•••"
-                      className="form-input"
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {paymentMethod === 'bank_transfer' && (
-              <div style={{
-                background: 'var(--bg-surface-elevated)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '0.75rem',
-                padding: '1.25rem',
-                marginBottom: '1rem',
-                fontSize: '0.85rem',
-                lineHeight: 1.6,
-              }}>
-                <p style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
-                  Campus Bursar Direct Routing Information:
-                </p>
-                <p style={{ color: 'var(--text-secondary)' }}>
-                  Bank: <strong>Silicon Valley Academic Trust</strong><br />
-                  Routing Number: <strong>021000089</strong><br />
-                  Account: <strong>94820199201 (ReactJav LMS Campus)</strong><br />
-                  Memo: <strong>{currentUser?.email || 'student-tuition'}</strong>
-                </p>
-                <p style={{ color: 'var(--accent-amber)', fontSize: '0.8125rem', marginTop: '0.5rem' }}>
-                  * Wire transfers generate a verification reference and are confirmed by Bursar during admin clearance.
-                </p>
-              </div>
-            )}
-
-            {paymentMethod === 'campus_voucher' && (
-              <div>
-                <label style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem' }}>
-                  Department Scholarship Voucher Code
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={voucherCode}
-                  onChange={(e) => setVoucherCode(e.target.value)}
-                  placeholder="e.g. CS-DEPT-FELLOWSHIP-2026"
-                  className="form-input"
-                  style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}
-                />
-                <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
-                  Enter scholarship code issued by faculty dean or sponsor.
-                </p>
-              </div>
+            {submitError && (
+              <p role="alert" style={{ color: 'var(--accent-rose, #f43f5e)', fontSize: '0.9rem', marginTop: '1rem' }}>
+                {submitError}
+              </p>
             )}
 
             <div style={{ marginTop: '2rem' }}>
@@ -827,26 +561,17 @@ function SubscribeContent() {
                 {isProcessing ? (
                   <>
                     <RefreshCw className="animate-spin" size={18} />
-                    <span>Processing Tuition Payment...</span>
+                    <span>Submitting…</span>
                   </>
                 ) : (
                   <>
-                    <Lock size={18} />
-                    <span>
-                      {selectedTutoringTrack
-                        ? `Pay Tutoring Tuition & Unlock Intranet (${formatCurrency(payableAmount)})`
-                        : `Pay Tuition & Unlock Programme (${formatCurrency(payableAmount)})`}
-                    </span>
+                    <Send size={18} />
+                    <span>I have made the transfer ({formatCurrency(payableAmount)})</span>
                   </>
                 )}
               </button>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                Security Guarantee: 256-bit encrypted checkout. Instant activation of curriculum materials and campus tools.
-              </span>
-            </div>
           </form>
         </div>
       )}

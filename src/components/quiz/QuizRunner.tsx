@@ -7,6 +7,9 @@ import { QuizQuestion } from '@/types';
 import QuizQuestionEditorModal from '@/components/quiz/QuizQuestionEditorModal';
 
 interface QuizRunnerProps {
+  /** Course and lesson ids: answers are checked by /api/quiz/grade, not stored in the page. */
+  courseId: string;
+  lessonId: string;
   questions: QuizQuestion[];
   lessonTitle: string;
   onComplete: () => void;
@@ -32,7 +35,15 @@ function sampleQuestionBank(bank: QuizQuestion[], count: number, fullDiagnostic 
   return shuffled.slice(0, count);
 }
 
+interface RevealedAnswer {
+  correct: boolean;
+  correct_option_index: number;
+  explanation?: string;
+}
+
 export default function QuizRunner({
+  courseId,
+  lessonId,
   questions,
   lessonTitle,
   onComplete,
@@ -48,6 +59,10 @@ export default function QuizRunner({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [showExplanation, setShowExplanation] = useState(false);
   const [userAnswers, setUserAnswers] = useState<Record<number, number>>({});
+  // Server's verdict for each answered question, keyed by question id
+  const [revealed, setRevealed] = useState<Record<string, RevealedAnswer>>({});
+  const [isChecking, setIsChecking] = useState(false);
+  const [checkError, setCheckError] = useState<string | null>(null);
   const [isFinished, setIsFinished] = useState(false);
   const [isEditingQuestions, setIsEditingQuestions] = useState(false);
 
@@ -58,6 +73,8 @@ export default function QuizRunner({
       setSelectedOption(null);
       setShowExplanation(false);
       setUserAnswers({});
+      setRevealed({});
+      setCheckError(null);
       setIsFinished(false);
     },
     []
@@ -124,10 +141,29 @@ export default function QuizRunner({
     setSelectedOption(index);
   };
 
-  const handleConfirmAnswer = () => {
-    if (selectedOption === null) return;
-    setUserAnswers((prev) => ({ ...prev, [currentIdx]: selectedOption }));
-    setShowExplanation(true);
+  const handleConfirmAnswer = async () => {
+    if (selectedOption === null || isChecking) return;
+    setIsChecking(true);
+    setCheckError(null);
+    try {
+      const res = await fetch('/api/quiz/grade', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseId, lessonId, answers: { [currentQ.id]: selectedOption } }),
+      });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      const { results } = await res.json();
+      const verdict: RevealedAnswer | undefined = results?.[currentQ.id];
+      if (!verdict) throw new Error('no result');
+      setRevealed((prev) => ({ ...prev, [currentQ.id]: verdict }));
+      setUserAnswers((prev) => ({ ...prev, [currentIdx]: selectedOption }));
+      setShowExplanation(true);
+    } catch (err) {
+      console.error('[Quiz] Answer check failed:', err);
+      setCheckError('Your answer could not be checked. Check your connection and try again.');
+    } finally {
+      setIsChecking(false);
+    }
   };
 
   const handleNext = () => {
@@ -143,12 +179,7 @@ export default function QuizRunner({
   };
 
   const calculateResults = () => {
-    let correctCount = 0;
-    quizQuestions.forEach((q, idx) => {
-      if (userAnswers[idx] === q.correct_option_index) {
-        correctCount++;
-      }
-    });
+    const correctCount = quizQuestions.filter((q) => revealed[q.id]?.correct).length;
 
     const percent = Math.round((correctCount / quizQuestions.length) * 100);
     if (isDiagnostic || percent >= 70) {
@@ -172,9 +203,7 @@ export default function QuizRunner({
   };
 
   // Score calculations if finished
-  const totalCorrect = quizQuestions.filter(
-    (q, idx) => userAnswers[idx] === q.correct_option_index
-  ).length;
+  const totalCorrect = quizQuestions.filter((q) => revealed[q.id]?.correct).length;
   const scorePercent = Math.round((totalCorrect / quizQuestions.length) * 100);
   const isPassed = isDiagnostic || scorePercent >= 70;
 
@@ -310,7 +339,7 @@ export default function QuizRunner({
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '2rem' }}>
         {currentQ.options.map((option, oIdx) => {
           const isSelected = selectedOption === oIdx;
-          const isCorrect = currentQ.correct_option_index === oIdx;
+          const isCorrect = revealed[currentQ.id]?.correct_option_index === oIdx;
 
           let optionStyle = {
             padding: '1rem 1.25rem',
@@ -372,21 +401,28 @@ export default function QuizRunner({
           <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.25rem' }}>
             Explanation:
           </strong>
-          {currentQ.explanation || 'Review the documentation for full architectural details.'}
+          {revealed[currentQ.id]?.explanation || 'Review the documentation for full architectural details.'}
         </div>
       )}
 
       {/* Bottom Actions */}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
         {!showExplanation ? (
-          <button
-            onClick={handleConfirmAnswer}
-            disabled={selectedOption === null}
-            className="btn btn-primary"
-            style={{ opacity: selectedOption === null ? 0.5 : 1 }}
-          >
-            <span>Submit Answer</span>
-          </button>
+          <>
+            {checkError && (
+              <span role="alert" style={{ alignSelf: 'center', fontSize: '0.85rem', color: 'var(--accent-rose)' }}>
+                {checkError}
+              </span>
+            )}
+            <button
+              onClick={handleConfirmAnswer}
+              disabled={selectedOption === null || isChecking}
+              className="btn btn-primary"
+              style={{ opacity: selectedOption === null || isChecking ? 0.5 : 1 }}
+            >
+              <span>{isChecking ? 'Checking…' : 'Submit Answer'}</span>
+            </button>
+          </>
         ) : (
           <button onClick={handleNext} className="btn btn-primary">
             <span>{currentIdx + 1 === quizQuestions.length ? 'View Results' : 'Next Question'}</span>

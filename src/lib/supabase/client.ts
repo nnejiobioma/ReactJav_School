@@ -28,7 +28,6 @@ import {
   INITIAL_ROOM_PARTICIPANTS, 
   INITIAL_ROOM_MESSAGES,
   SUBSCRIPTION_PLANS,
-  SAMPLE_INTRANET_REQUESTS,
   CAMPUS_BULLETINS,
   INITIAL_TUTORING_ATTENDANCE,
   DEFAULT_ACTIVE_TUTORING_STUDENTS
@@ -83,8 +82,7 @@ export function getSupabasePublicConfig() {
 
 /**
  * Auth headers proving who the current user is, for calls to our own API routes.
- * Firebase users send their ID token; Keycloak users are identified by the
- * NextAuth session cookie, which the browser sends automatically.
+ * Firebase users send their ID token.
  */
 let loadedFirebaseAuth: FirebaseAuth | null = null;
 
@@ -143,11 +141,12 @@ const STORAGE_KEYS = {
   PROGRESS: 'reactjav_lesson_progress',
   ENROLLMENTS: 'reactjav_enrollments',
   QUIZ_SUBMISSIONS: 'reactjav_quiz_submissions',
-  CBT_EXAMS: 'reactjav_cbt_exams_ai_v2',
+  // v3: exams without answers (grading happens on the server)
+  CBT_EXAMS: 'reactjav_cbt_exams_ai_v3',
   CBT_ATTEMPTS: 'reactjav_cbt_attempts_ai_v2',
   LIVE_ROOMS: 'reactjav_live_rooms_ai_v2',
   LIVE_MESSAGES: 'reactjav_live_messages_ai_v2',
-  INTRANET_REQUESTS: 'reactjav_intranet_requests',
+  INTRANET_REQUESTS: 'reactjav_intranet_requests_v2',
   CAMPUS_BULLETINS: 'reactjav_campus_bulletins_ai_v2',
   TUTORING_ATTENDANCE: 'reactjav_tutoring_attendance',
   SITE_CONTENT: 'reactjav_site_content_ai_v2',
@@ -480,7 +479,8 @@ export class LocalDataService {
   static async syncCoursesFromServer(): Promise<boolean> {
     if (typeof window === 'undefined' || !bundledCourses) return false;
     try {
-      const res = await fetch('/api/admin/persist?scope=courses', { cache: 'no-cache' });
+      // Signed-in instructors receive quiz answers (for editing); everyone else gets questions only
+      const res = await authedFetch('/api/admin/persist?scope=courses', { cache: 'no-cache' });
       if (!res.ok) return false;
       const { courses } = await res.json();
       if (!isCurrentCourseList(courses)) return false;
@@ -790,76 +790,6 @@ export class LocalDataService {
     return { success: true, profile: updatedProfile };
   }
 
-  static updateTutoringRegistrationDetails(
-    userId: string,
-    details: {
-      full_name: string;
-      age: number;
-      age_tier: string;
-      tutoring_objective: string;
-      track_id: string;
-      track_name: string;
-      frequency: string;
-      phone: string;
-      parent_name?: string;
-      parent_email?: string;
-      parent_phone?: string;
-      parent_relationship?: string;
-      parental_consent?: boolean;
-      notes?: string;
-    }
-  ): { success: boolean; profile: Profile } {
-    const profiles = this.getAllProfiles();
-    const index = profiles.findIndex((p) => p.id === userId);
-    const existing = index !== -1 ? profiles[index] : this.getCurrentUser();
-
-    const updatedProfile: Profile = {
-      ...(existing || {
-        id: userId,
-        email: '',
-        full_name: details.full_name || 'Tutoring Scholar',
-        avatar_url: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(details.full_name || 'Scholar')}`,
-        role: 'student',
-        created_at: new Date().toISOString(),
-      }),
-      full_name: details.full_name || existing?.full_name || 'Tutoring Scholar',
-      phone: details.phone,
-      tutoring_enrolled: true,
-      tutoring_enrolled_at: new Date().toISOString(),
-      tutoring_age: details.age,
-      tutoring_age_tier: details.age_tier,
-      tutoring_objective: details.tutoring_objective,
-      tutoring_track_id: details.track_id,
-      tutoring_track_name: details.track_name,
-      tutoring_frequency: details.frequency,
-      tutoring_parent_name: details.parent_name,
-      tutoring_parent_email: details.parent_email,
-      tutoring_parent_phone: details.parent_phone,
-      tutoring_parent_relationship: details.parent_relationship,
-      tutoring_parental_consent: details.parental_consent,
-      tutoring_parental_consent_at: details.parental_consent ? new Date().toISOString() : undefined,
-      registration_completed: true,
-      subscription_status: 'active',
-      admin_granted: true,
-    };
-
-    if (index !== -1) {
-      profiles[index] = updatedProfile;
-    } else {
-      profiles.unshift(updatedProfile);
-    }
-
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(profiles));
-      this.setCurrentUser(updatedProfile);
-      window.dispatchEvent(new Event('storage'));
-    }
-
-    this.persistToServer({ type: 'profile', data: updatedProfile });
-
-    return { success: true, profile: updatedProfile };
-  }
-
   static registerDirectTutoringEnrollment(details: {
     userId?: string;
     full_name: string;
@@ -899,7 +829,8 @@ export class LocalDataService {
       full_name: details.full_name || existing?.full_name || 'Tutoring Scholar',
       email: details.email || existing?.email || `${details.full_name.toLowerCase().replace(/\s+/g, '.')}@student.reactjav.io`,
       phone: details.phone || existing?.phone,
-      tutoring_enrolled: true,
+      // Enrolment itself waits for payment and the registrar's approval
+      tutoring_enrolled: existing?.tutoring_enrolled || false,
       tutoring_track_id: details.track_id,
       tutoring_track_name: details.track_name,
       tutoring_enrolled_at: new Date().toISOString(),
@@ -914,10 +845,6 @@ export class LocalDataService {
       tutoring_parental_consent: details.parental_consent !== undefined ? details.parental_consent : true,
       tutoring_parental_consent_at: details.parental_consent ? new Date().toISOString() : undefined,
       registration_completed: true,
-      subscription_status: 'active',
-      admin_granted: true,
-      granted_at: new Date().toISOString(),
-      granted_by: 'Direct Tutoring Desk',
     };
 
     if (index !== -1) {
@@ -939,72 +866,81 @@ export class LocalDataService {
     return { success: true, profile: updatedProfile };
   }
 
-  static processProgrammePayment(
-    userId: string,
+  /**
+   * Records a "payment pending" request on the server after a bank transfer.
+   * Nothing is unlocked here: access starts when an admin approves the request
+   * in the Registrar desk, and the student's browser picks it up on its next sync.
+   */
+  static async submitAccessRequest(payload: {
+    kind: 'programme' | 'tutoring' | 'subscription';
+    amount: number;
+    payment_reference: string;
+    plan_id?: 'term' | 'annual' | 'lifetime';
+    plan_name?: string;
+    course_id?: string;
+    course_title?: string;
+    track_id?: string;
+    track_name?: string;
+    details?: Record<string, any>;
+  }): Promise<{ success: boolean; message: string; request?: IntranetAccessRequest }> {
+    if (typeof window === 'undefined') return { success: false, message: 'Not available on the server.' };
+    const user = this.getCurrentUser();
+    if (!user || user.id === 'guest') {
+      return { success: false, message: 'Please sign in before submitting your payment.' };
+    }
+    try {
+      const res = await authedFetch('/api/admin/persist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'accessRequest', data: payload }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.request) {
+        const message =
+          res.status === 401
+            ? 'Your session has expired. Please sign in again and resubmit.'
+            : body.error || 'We could not record your payment. Please try again.';
+        return { success: false, message };
+      }
+      const request = body.request as IntranetAccessRequest;
+      const requests = this.getIntranetRequests().filter((r) => r.id !== request.id);
+      requests.unshift(request);
+      this.saveIntranetRequests(requests);
+      if (user.subscription_status !== 'active') {
+        this.setCurrentUser({
+          ...user,
+          subscription_status: 'pending_approval',
+          payment_reference: request.payment_reference,
+          payment_date: request.payment_date,
+        });
+      }
+      window.dispatchEvent(new Event('storage'));
+      return {
+        success: true,
+        message: 'Payment submitted. The registrar will confirm your transfer and unlock access, usually within one working day.',
+        request,
+      };
+    } catch {
+      return { success: false, message: 'Network error: we could not record your payment. Please try again.' };
+    }
+  }
+
+  static async processProgrammePayment(
+    _userId: string,
     courseId: string,
     amount: number,
     paymentReference: string = `PAY-${Date.now()}`
-  ): { success: boolean; message: string } {
-    // 1. Enroll the student in the course
-    this.enroll(userId, courseId);
-
-    // 2. Grant intranet clearance
-    const currentUser = this.getCurrentUser();
-    if (currentUser && currentUser.id === userId) {
-      const updatedUser: Profile = {
-        ...currentUser,
-        subscription_status: 'active',
-        subscription_plan: 'term',
-        payment_reference: paymentReference,
-        payment_date: new Date().toISOString(),
-        admin_granted: true,
-        granted_at: new Date().toISOString(),
-      };
-      this.setCurrentUser(updatedUser);
-
-      const profiles = this.getAllProfiles();
-      const pIdx = profiles.findIndex((p) => p.id === userId);
-      if (pIdx !== -1) {
-        profiles[pIdx] = updatedUser;
-        if (typeof window !== 'undefined') {
-          localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(profiles));
-        }
-      }
-    }
-
-    // 3. Log Intranet access request record as approved
-    const requests = this.getIntranetRequests();
+  ): Promise<{ success: boolean; message: string }> {
     const course = this.getCourseById(courseId);
-    requests.unshift({
-      id: `req_${Date.now()}`,
-      user_id: userId,
-      user_name: currentUser?.full_name || 'Enrolled Student',
-      user_email: currentUser?.email || 'student@reactjav.edu',
-      plan_id: 'term',
-      plan_name: course?.title || 'Programme Term Enrollment',
-      amount_paid: amount,
-      payment_method: 'credit_card',
+    return this.submitAccessRequest({
+      kind: 'programme',
+      amount,
       payment_reference: paymentReference,
-      payment_date: new Date().toISOString(),
-      status: 'active',
-      admin_granted: true,
-      reviewed_at: new Date().toISOString(),
-      reviewed_by: 'Automated Bursar Clearance Gateway',
+      plan_id: 'term',
+      plan_name: course?.title || 'Programme enrolment',
       course_id: courseId,
-      course_title: course?.title || 'Programme Enrolled',
+      course_title: course?.title,
     });
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.INTRANET_REQUESTS, JSON.stringify(requests));
-      window.dispatchEvent(new Event('storage'));
-    }
-
-    // 4. No database write from the browser: subscription status and enrollments
-    //    can only be granted server-side (admin approval or a verified payment).
-
-    return {
-      success: true,
-      message: `Tuition payment confirmed for ${course?.title || 'Programme'}! You now have full access to your curriculum and the campus intranet.`,
-    };
   }
 
   static getProgress(userId: string): Record<string, LessonProgress> {
@@ -1419,17 +1355,14 @@ export class LocalDataService {
   }
 
   static getIntranetRequests(): IntranetAccessRequest[] {
-    if (typeof window === 'undefined') return SAMPLE_INTRANET_REQUESTS;
-    const stored = localStorage.getItem(STORAGE_KEYS.INTRANET_REQUESTS);
-    if (stored) {
-      try {
-        return JSON.parse(stored);
-      } catch {
-        // fallback
-      }
+    // Requests live on the server; this is the browser's copy from the last sync
+    if (typeof window === 'undefined') return [];
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.INTRANET_REQUESTS) || '[]');
+      return Array.isArray(stored) ? stored : [];
+    } catch {
+      return [];
     }
-    localStorage.setItem(STORAGE_KEYS.INTRANET_REQUESTS, JSON.stringify(SAMPLE_INTRANET_REQUESTS));
-    return SAMPLE_INTRANET_REQUESTS;
   }
 
   static saveIntranetRequests(requests: IntranetAccessRequest[]): void {
@@ -1437,166 +1370,100 @@ export class LocalDataService {
     localStorage.setItem(STORAGE_KEYS.INTRANET_REQUESTS, JSON.stringify(requests));
   }
 
-  static submitSubscriptionPayment(
-    planId: 'term' | 'annual' | 'lifetime',
-    paymentMethod: 'credit_card' | 'bank_transfer' | 'campus_voucher',
-    paymentRef: string
-  ): { user: Profile; request: IntranetAccessRequest } {
-    const user = this.getCurrentUser();
-    if (!user) {
-      throw new Error('Authentication required: Please log in or register before submitting clearance payment.');
+  /** Admin decision on a request; the server updates the student's profile. */
+  static async decideAccessRequest(
+    requestId: string,
+    decision: 'approve' | 'reject' | 'revoke',
+    reason?: string
+  ): Promise<{ success: boolean; error?: string; request?: IntranetAccessRequest }> {
+    try {
+      const res = await authedFetch('/api/admin/persist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'accessDecision', data: { id: requestId, decision, reason } }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.request) {
+        return { success: false, error: body.error || `The server refused the change (${res.status}).` };
+      }
+      const requests = this.getIntranetRequests().map((r) => (r.id === body.request.id ? body.request : r));
+      this.saveIntranetRequests(requests);
+      if (typeof window !== 'undefined') window.dispatchEvent(new Event('storage'));
+      return { success: true, request: body.request };
+    } catch {
+      return { success: false, error: 'Network error: the change was not saved.' };
     }
-    const plans = this.getSubscriptionPlans();
-    const selectedPlan = plans.find((p) => p.id === planId) || plans[1];
-
-    const updatedUser: Profile = {
-      ...user,
-      subscription_status: 'pending_approval',
-      subscription_plan: planId,
-      payment_reference: paymentRef,
-      payment_date: new Date().toISOString(),
-      admin_granted: false,
-      rejection_reason: undefined,
-    };
-    this.setCurrentUser(updatedUser);
-
-    // Add or update entry in Intranet Requests queue
-    const requests = this.getIntranetRequests();
-    const existingIndex = requests.findIndex((r) => r.user_id === user.id);
-
-    const newRequest: IntranetAccessRequest = {
-      id: existingIndex >= 0 ? requests[existingIndex].id : `req_${Date.now()}`,
-      user_id: user.id,
-      user_name: user.full_name || 'Student Candidate',
-      user_email: user.email,
-      user_avatar: user.avatar_url || undefined,
-      plan_id: planId,
-      plan_name: selectedPlan.name,
-      amount_paid: selectedPlan.price,
-      payment_method: paymentMethod,
-      payment_reference: paymentRef,
-      payment_date: new Date().toISOString(),
-      status: 'pending_approval',
-      admin_granted: false,
-    };
-
-    if (existingIndex >= 0) {
-      requests[existingIndex] = newRequest;
-    } else {
-      requests.unshift(newRequest);
-    }
-    this.saveIntranetRequests(requests);
-
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event('storage'));
-    }
-
-    return { user: updatedUser, request: newRequest };
   }
 
-  static grantIntranetAccess(
-    requestIdOrUserId: string,
-    adminId: string = 'usr_admin_001'
-  ): { success: boolean; request?: IntranetAccessRequest } {
-    const requests = this.getIntranetRequests();
-    const target = requests.find(
-      (r) => r.id === requestIdOrUserId || r.user_id === requestIdOrUserId
-    );
+  static grantIntranetAccess(requestId: string) {
+    return this.decideAccessRequest(requestId, 'approve');
+  }
 
-    if (!target) return { success: false };
+  static rejectIntranetAccess(requestId: string, reason?: string) {
+    return this.decideAccessRequest(requestId, 'reject', reason);
+  }
 
-    target.status = 'active';
-    target.admin_granted = true;
-    target.reviewed_at = new Date().toISOString();
-    target.reviewed_by = adminId;
-    target.rejection_reason = undefined;
-    this.saveIntranetRequests(requests);
+  static revokeIntranetAccess(requestId: string, reason?: string) {
+    return this.decideAccessRequest(requestId, 'revoke', reason);
+  }
 
-    // If current user is this student, also update their active profile
-    const currentUser = this.getCurrentUser();
-    if (currentUser && currentUser.id === target.user_id) {
-      const updatedUser: Profile = {
-        ...currentUser,
+  /** Applies the server's requests (and, for the signed-in student, their outcome). */
+  static applyServerAccessRequests(list: IntranetAccessRequest[]): void {
+    if (typeof window === 'undefined') return;
+    this.saveIntranetRequests(list);
+    const user = this.getCurrentUser();
+    if (!user || user.id === 'guest' || !user.email) return;
+    const email = user.email.toLowerCase();
+    const mine = list
+      .filter((r) => (r.user_email || '').toLowerCase() === email)
+      .sort((x, y) => (y.reviewed_at || y.payment_date || '').localeCompare(x.reviewed_at || x.payment_date || ''));
+    if (mine.length === 0) return; // no server decision: leave the profile alone
+
+    const approved = mine.filter((r) => r.status === 'active');
+    let updated: Profile = { ...user };
+    if (approved.length > 0) {
+      const latest = approved[0];
+      updated = {
+        ...updated,
         subscription_status: 'active',
-        subscription_plan: target.plan_id,
-        payment_reference: target.payment_reference,
+        subscription_plan: latest.plan_id,
+        payment_reference: latest.payment_reference,
         admin_granted: true,
-        granted_at: new Date().toISOString(),
-        granted_by: adminId,
+        granted_at: latest.reviewed_at,
         rejection_reason: undefined,
       };
-      this.setCurrentUser(updatedUser);
+      approved.forEach((r) => {
+        if (r.kind === 'programme' && r.course_id && !this.isEnrolled(user.id, r.course_id)) {
+          this.enroll(user.id, r.course_id);
+        }
+        if (r.kind === 'tutoring') {
+          updated = {
+            ...updated,
+            tutoring_enrolled: true,
+            tutoring_track_id: r.track_id,
+            tutoring_track_name: r.track_name,
+            tutoring_enrolled_at: updated.tutoring_enrolled_at || r.reviewed_at,
+          };
+        }
+      });
+    } else {
+      const latest = mine[0];
+      if (latest.status === 'pending_approval' && user.subscription_status !== 'active') {
+        updated = { ...updated, subscription_status: 'pending_approval' };
+      } else if (latest.status === 'rejected' || latest.status === 'expired') {
+        updated = {
+          ...updated,
+          subscription_status: latest.status === 'rejected' ? 'rejected' : 'none',
+          admin_granted: false,
+          rejection_reason: latest.rejection_reason,
+          ...(latest.kind === 'tutoring' ? { tutoring_enrolled: false } : {}),
+        };
+      }
     }
-
-    if (typeof window !== 'undefined') {
+    if (JSON.stringify(updated) !== JSON.stringify(user)) {
+      this.setCurrentUser(updated);
       window.dispatchEvent(new Event('storage'));
     }
-
-    return { success: true, request: target };
-  }
-
-  static rejectIntranetAccess(
-    requestIdOrUserId: string,
-    reason: string = 'Tuition payment reference could not be verified by bursar.',
-    adminId: string = 'usr_admin_001'
-  ): { success: boolean; request?: IntranetAccessRequest } {
-    const requests = this.getIntranetRequests();
-    const target = requests.find(
-      (r) => r.id === requestIdOrUserId || r.user_id === requestIdOrUserId
-    );
-
-    if (!target) return { success: false };
-
-    target.status = 'rejected';
-    target.admin_granted = false;
-    target.reviewed_at = new Date().toISOString();
-    target.reviewed_by = adminId;
-    target.rejection_reason = reason;
-    this.saveIntranetRequests(requests);
-
-    const currentUser = this.getCurrentUser();
-    if (currentUser && currentUser.id === target.user_id) {
-      const updatedUser: Profile = {
-        ...currentUser,
-        subscription_status: 'rejected',
-        admin_granted: false,
-        rejection_reason: reason,
-      };
-      this.setCurrentUser(updatedUser);
-    }
-
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event('storage'));
-    }
-
-    return { success: true, request: target };
-  }
-
-  static revokeIntranetAccess(userId: string): boolean {
-    const requests = this.getIntranetRequests();
-    const target = requests.find((r) => r.user_id === userId);
-    if (target) {
-      target.status = 'none';
-      target.admin_granted = false;
-      this.saveIntranetRequests(requests);
-    }
-
-    const currentUser = this.getCurrentUser();
-    if (currentUser && currentUser.id === userId) {
-      const updatedUser: Profile = {
-        ...currentUser,
-        subscription_status: 'none',
-        admin_granted: false,
-        granted_at: undefined,
-        granted_by: undefined,
-      };
-      this.setCurrentUser(updatedUser);
-    }
-
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event('storage'));
-    }
-    return true;
   }
 
   static getCampusBulletins(): IntranetBulletin[] {
@@ -1613,128 +1480,8 @@ export class LocalDataService {
     return CAMPUS_BULLETINS;
   }
 
-  static enrollInDirectTutoring(
-    userId?: string,
-    track?: { id: string; name: string },
-    details?: {
-      learnerName?: string;
-      frequency?: string;
-      notes?: string;
-    }
-  ): { success: boolean; user: Profile } {
-    const currentUser = this.getCurrentUser();
-    const targetUserId = userId || currentUser?.id || `usr_${Date.now()}`;
-    const trackId = track?.id || 'python-engineering';
-    const trackName = track?.name || 'Python Engineering';
-
-    const updatedUser: Profile = {
-      ...(currentUser || {
-        id: targetUserId,
-        email: 'fellow@reactjav.io',
-        role: 'student' as const,
-        avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-        created_at: new Date().toISOString(),
-      }),
-      id: targetUserId,
-      full_name: details?.learnerName?.trim() || currentUser?.full_name || 'Tutoring Scholar',
-      tutoring_enrolled: true,
-      tutoring_track_id: trackId,
-      tutoring_track_name: trackName,
-      tutoring_enrolled_at: new Date().toISOString(),
-      tutoring_frequency: details?.frequency || '2x per week (Recommended)',
-      subscription_status: 'active',
-      subscription_plan: 'annual',
-      admin_granted: true,
-      granted_at: new Date().toISOString(),
-      granted_by: 'Academic Lead (Direct Tutoring Desk)',
-      payment_reference: 'DIR-TUT-' + Date.now().toString(36).toUpperCase(),
-      payment_date: new Date().toISOString(),
-    };
-
-    this.setCurrentUser(updatedUser);
-
-    const profiles = this.getAllProfiles();
-    const pIdx = profiles.findIndex((p) => p.id === targetUserId);
-    if (pIdx !== -1) {
-      profiles[pIdx] = updatedUser;
-    } else {
-      profiles.push(updatedUser);
-    }
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(profiles));
-    }
-
-    // 1. Auto-enroll student into corresponding track courses so studies, lessons, and records are tracked immediately
-    const courses = this.getCourses();
-    if (courses.length > 0) {
-      const matchingCourse = courses.find(c => 
-        c.title.toLowerCase().includes(trackName.toLowerCase()) || 
-        (c.track && c.track.toLowerCase().includes(trackName.toLowerCase())) ||
-        (c.category && c.category.toLowerCase().includes(trackName.toLowerCase()))
-      ) || courses[0];
-
-      this.enroll(updatedUser.id, matchingCourse.id);
-      if (courses[1] && courses[1].id !== matchingCourse.id) {
-        this.enroll(updatedUser.id, courses[1].id);
-      }
-    }
-
-    // 2. Auto-provision a dedicated 1-on-1 Live Mentoring Room for direct tutoring
-    try {
-      const existingRooms = this.getLiveRooms();
-      const tutoringRoomId = `room_tutoring_${trackId}`;
-      const hasRoom = existingRooms.some(r => r.id === tutoringRoomId);
-      if (!hasRoom) {
-        const tutoringRoom: LiveRoom = {
-          id: tutoringRoomId,
-          title: `1-on-1 Mentoring Pod: ${trackName}`,
-          description: `Dedicated 1-on-1 direct tutoring and code pairing room for ${updatedUser.full_name}. Real-time screen share, shared code editor, and interactive whiteboard enabled.`,
-          instructor_id: 'usr_instructor_001',
-          instructor_name: 'Dr. Elena Chen (Faculty Lead)',
-          instructor_avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-          course_title: trackName,
-          is_active: true,
-          scheduled_time: 'Live On-Demand (Tutoring Session)',
-          participant_count: 2,
-          tags: ['1-on-1 Tutoring', 'Screen Share', 'Code Pairing', trackName],
-          created_at: new Date().toISOString(),
-        };
-        this.createLiveRoom(tutoringRoom);
-      }
-    } catch {
-      // ignore room provision errors
-    }
-
-    // 3. Post an official Campus Intranet Bulletin welcoming the tutoring fellow
-    try {
-      const bulletins = this.getCampusBulletins();
-      const newBulletin: IntranetBulletin = {
-        id: `blt_tut_${Date.now()}`,
-        title: `Direct Tutoring Fellow Onboarded: ${updatedUser.full_name} (${trackName})`,
-        category: 'Admission',
-        priority: 'high',
-        author: 'Academic Registrar',
-        author_role: 'Office of Direct Tutoring & Mentorship',
-        content: `Academic Clearance and unrestricted Campus Intranet fellowship privileges granted for ${updatedUser.full_name} in the ${trackName} track. CBT certifications, 1-on-1 live rooms, and transcript tracking active.`,
-        created_at: new Date().toISOString(),
-      };
-      bulletins.unshift(newBulletin);
-      if (typeof window !== 'undefined') {
-        localStorage.setItem(STORAGE_KEYS.CAMPUS_BULLETINS, JSON.stringify(bulletins));
-      }
-    } catch {
-      // ignore bulletin errors
-    }
-
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event('storage'));
-    }
-
-    return { success: true, user: updatedUser };
-  }
-
-  static processTutoringPayment(
-    userId: string,
+  static async processTutoringPayment(
+    _userId: string,
     trackId: string,
     trackName: string,
     amount: number,
@@ -1752,154 +1499,17 @@ export class LocalDataService {
       parentRelationship?: string;
       parentalConsent?: boolean;
     }
-  ): { success: boolean; message: string; user: Profile } {
-    const currentUser = this.getCurrentUser();
-    const targetUserId = userId || currentUser?.id || `usr_${Date.now()}`;
-
-    const updatedUser: Profile = {
-      ...(currentUser || {
-        id: targetUserId,
-        email: 'scholar@reactjav.io',
-        role: 'student' as const,
-        avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-        created_at: new Date().toISOString(),
-      }),
-      id: targetUserId,
-      full_name: details?.learnerName?.trim() || currentUser?.full_name || 'Tutoring Scholar',
-      tutoring_enrolled: true,
-      tutoring_track_id: trackId,
-      tutoring_track_name: trackName,
-      tutoring_enrolled_at: new Date().toISOString(),
-      tutoring_frequency: details?.frequency || '2x per week (Recommended)',
-      tutoring_age: details?.age,
-      tutoring_age_tier: details?.ageTier,
-      tutoring_objective: details?.objective,
-      tutoring_parent_name: details?.parentName,
-      tutoring_parent_email: details?.parentEmail,
-      tutoring_parent_phone: details?.parentPhone,
-      tutoring_parent_relationship: details?.parentRelationship,
-      tutoring_parental_consent: details?.parentalConsent,
-      tutoring_parental_consent_at: details?.parentalConsent ? new Date().toISOString() : undefined,
-      registration_completed: true,
-      subscription_status: 'active',
-      subscription_plan: 'annual',
-      admin_granted: true,
-      granted_at: new Date().toISOString(),
-      granted_by: 'Academic Lead (Direct Tutoring Clearance Desk)',
+  ): Promise<{ success: boolean; message: string }> {
+    return this.submitAccessRequest({
+      kind: 'tutoring',
+      amount,
       payment_reference: paymentReference,
-      payment_date: new Date().toISOString(),
-    };
-
-    this.setCurrentUser(updatedUser);
-
-    // 1. Update profiles list in storage
-    const profiles = this.getAllProfiles();
-    const pIdx = profiles.findIndex((p) => p.id === targetUserId);
-    if (pIdx !== -1) {
-      profiles[pIdx] = updatedUser;
-    } else {
-      profiles.push(updatedUser);
-    }
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(profiles));
-    }
-
-    // 2. Auto-enroll student into corresponding track courses for study tracking
-    const courses = this.getCourses();
-    if (courses.length > 0) {
-      const matchingCourse = courses.find(c => 
-        c.title.toLowerCase().includes(trackName.toLowerCase()) || 
-        (c.track && c.track.toLowerCase().includes(trackName.toLowerCase())) ||
-        (c.category && c.category.toLowerCase().includes(trackName.toLowerCase()))
-      ) || courses[0];
-
-      this.enroll(updatedUser.id, matchingCourse.id);
-      if (courses[1] && courses[1].id !== matchingCourse.id) {
-        this.enroll(updatedUser.id, courses[1].id);
-      }
-    }
-
-    // 3. Auto-provision dedicated 1-on-1 Live Mentoring Room
-    try {
-      const existingRooms = this.getLiveRooms();
-      const tutoringRoomId = `room_tutoring_${trackId}`;
-      const hasRoom = existingRooms.some(r => r.id === tutoringRoomId);
-      if (!hasRoom) {
-        const tutoringRoom: LiveRoom = {
-          id: tutoringRoomId,
-          title: `1-on-1 Mentoring Pod: ${trackName}`,
-          description: `Dedicated 1-on-1 direct tutoring and code pairing room for ${updatedUser.full_name}. Real-time screen share, shared code editor, and interactive whiteboard enabled.`,
-          instructor_id: 'usr_instructor_001',
-          instructor_name: 'Dr. Elena Chen (Faculty Lead)',
-          instructor_avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-          course_title: trackName,
-          is_active: true,
-          scheduled_time: 'Live On-Demand (Tutoring Session)',
-          participant_count: 2,
-          tags: ['1-on-1 Tutoring', 'Screen Share', 'Code Pairing', trackName],
-          created_at: new Date().toISOString(),
-        };
-        this.createLiveRoom(tutoringRoom);
-      }
-    } catch {
-      // ignore room provision errors
-    }
-
-    // 4. Log Intranet access request record as approved in IntranetRequests
-    const requests = this.getIntranetRequests();
-    requests.unshift({
-      id: `req_tut_${Date.now()}`,
-      user_id: targetUserId,
-      user_name: updatedUser.full_name || 'Tutoring Scholar',
-      user_email: updatedUser.email || 'scholar@reactjav.edu',
       plan_id: 'annual',
       plan_name: `1-on-1 Direct Tutoring (${trackName})`,
-      amount_paid: amount,
-      payment_method: 'credit_card',
-      payment_reference: paymentReference,
-      payment_date: new Date().toISOString(),
-      status: 'active',
-      admin_granted: true,
-      reviewed_at: new Date().toISOString(),
-      reviewed_by: 'Automated Bursar Clearance Gateway',
-      course_id: trackId,
-      course_title: trackName,
+      track_id: trackId,
+      track_name: trackName,
+      details,
     });
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.INTRANET_REQUESTS, JSON.stringify(requests));
-    }
-
-    // 5. Post Campus Intranet Bulletin
-    try {
-      const bulletins = this.getCampusBulletins();
-      const newBulletin: IntranetBulletin = {
-        id: `blt_tut_${Date.now()}`,
-        title: `Direct Tutoring Clearance Activated: ${updatedUser.full_name} (${trackName})`,
-        category: 'Admission',
-        priority: 'high',
-        author: 'Academic Registrar',
-        author_role: 'Office of Direct Tutoring & Mentorship',
-        content: `Academic Clearance and unrestricted Campus Intranet fellowship privileges granted for ${updatedUser.full_name} in the ${trackName} track. CBT certifications, 1-on-1 live rooms, and transcript tracking active.`,
-        created_at: new Date().toISOString(),
-      };
-      bulletins.unshift(newBulletin);
-      if (typeof window !== 'undefined') {
-        localStorage.setItem(STORAGE_KEYS.CAMPUS_BULLETINS, JSON.stringify(bulletins));
-      }
-    } catch {
-      // ignore bulletin errors
-    }
-
-
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event('storage'));
-    }
-
-    return {
-      success: true,
-      message: 'Direct Tutoring tuition processed and Campus Intranet clearance granted.',
-      user: updatedUser,
-    };
   }
 
   static checkIntranetAccess(user?: Profile | null): {
@@ -2381,7 +1991,8 @@ export class LocalDataService {
       // /api/admin/persist already queries Supabase site_data server-side.
       // Only query Supabase from client if server didn't provide site data
       const remote = base.siteContent ? {} : await this.fetchSupabaseSiteData();
-      const { profiles, inquiries } = base;
+      const { profiles, inquiries, accessRequests } = base;
+      if (Array.isArray(accessRequests)) this.applyServerAccessRequests(accessRequests);
       // Supabase edits take priority over bundled files
       const siteContent = base.siteContent || remote.siteContent;
       const tracks = base.tracks || remote.tracks;

@@ -573,9 +573,6 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
         course={course}
         isOpen={showCheckout}
         onClose={() => setShowCheckout(false)}
-        onSuccess={() => {
-          setIsEnrolled(true);
-        }}
       />
     </div>
   );

@@ -258,9 +258,6 @@ export default function CoursePlayerPage() {
           course={course}
           isOpen={showCheckoutModal}
           onClose={() => setShowCheckoutModal(false)}
-          onSuccess={() => {
-            window.location.reload();
-          }}
         />
       </div>
     );
@@ -528,6 +525,8 @@ export default function CoursePlayerPage() {
 
             {currentLesson.type === 'quiz' && (
               <QuizRunner
+                courseId={course.id}
+                lessonId={currentLesson.id}
                 questions={currentLesson.quiz_questions || []}
                 lessonTitle={currentLesson.title}
                 onComplete={handleLessonAutoCompleted}

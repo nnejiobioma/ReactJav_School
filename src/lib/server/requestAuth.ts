@@ -1,5 +1,4 @@
 import { NextRequest } from 'next/server';
-import { getToken } from 'next-auth/jwt';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { toValidUuid } from '@/lib/utils';
@@ -11,7 +10,6 @@ import { UserRole } from '@/types';
  * The browser can never be trusted to say who it is or what role it has.
  * Every privileged request must carry proof of identity:
  *   - Firebase users: `Authorization: Bearer <Firebase ID token>`
- *   - Keycloak users: the NextAuth session cookie (sent automatically)
  * The caller's role is then read from the `profiles` table with the
  * service-role key, never from the request body.
  */
@@ -92,21 +90,6 @@ async function identify(req: NextRequest): Promise<{ uid: string; email: string 
   if (match) {
     const verified = await verifyFirebaseIdToken(match[1].trim());
     if (verified) return verified;
-  }
-
-  // 2. Keycloak via NextAuth session cookie. Only trusted when the signing
-  //    secret comes from the environment (a known secret lets anyone forge sessions).
-  const secret = process.env.NEXTAUTH_SECRET;
-  if (secret) {
-    try {
-      const token = await getToken({ req, secret });
-      const email = typeof token?.email === 'string' ? token.email.trim().toLowerCase() : '';
-      if (token && email && !token.error) {
-        return { uid: String(token.sub || email), email };
-      }
-    } catch {
-      // invalid or missing session cookie
-    }
   }
 
   return null;
