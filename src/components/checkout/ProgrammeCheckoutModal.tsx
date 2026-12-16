@@ -3,23 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { 
-  X, 
-  CreditCard, 
-  CheckCircle2, 
-  Sparkles, 
-  ShieldCheck, 
-  Lock, 
-  Building, 
-  ArrowRight, 
-  RefreshCw, 
-  BookOpen, 
-  Terminal, 
-  Award,
-  Zap,
-  Clock
+import {
+  X,
+  CheckCircle2,
+  ArrowRight,
+  RefreshCw,
+  Clock,
+  Send,
 } from 'lucide-react';
 import { Course, Profile } from '@/types';
+import BankTransferDetails from './BankTransferDetails';
 import { LocalDataService } from '@/lib/supabase/client';
 
 interface ProgrammeCheckoutModalProps {
@@ -37,16 +30,12 @@ export default function ProgrammeCheckoutModal({
 }: ProgrammeCheckoutModalProps) {
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
-  const [paymentMethod, setPaymentMethod] = useState<'card' | 'transfer' | 'demo'>('demo');
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [paymentRef, setPaymentRef] = useState('');
 
-  // Form mock state
-  const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
-  const [cardExpiry, setCardExpiry] = useState('12/28');
-  const [cardCvc, setCardCvc] = useState('888');
   const [transferRef, setTransferRef] = useState('');
 
   useEffect(() => {
@@ -56,7 +45,6 @@ export default function ProgrammeCheckoutModal({
 
   if (!isOpen || !course) return null;
 
-  const firstLessonId = course.sections?.[0]?.lessons?.[0]?.id || 'overview';
   const formattedPrice = new Intl.NumberFormat('en-NG', {
     style: 'currency',
     currency: 'NGN',
@@ -71,16 +59,18 @@ export default function ProgrammeCheckoutModal({
     }
 
     setIsProcessing(true);
-
-    setTimeout(() => {
-      const ref = paymentMethod === 'transfer' && transferRef.trim() ? transferRef.trim() : paymentRef;
-      const res = LocalDataService.processProgrammePayment(currentUser.id, course.id, course.price, ref);
-
-      setIsProcessing(false);
-      setIsSuccess(true);
-      setSuccessMessage(res.message);
-      if (onSuccess) onSuccess();
-    }, 1000);
+    setSubmitError(null);
+    const ref = transferRef.trim() || paymentRef;
+    // Records a "payment pending" request; the registrar unlocks access after checking the transfer
+    const res = await LocalDataService.processProgrammePayment(currentUser.id, course.id, course.price, ref);
+    setIsProcessing(false);
+    if (!res.success) {
+      setSubmitError(res.message);
+      return;
+    }
+    setIsSuccess(true);
+    setSuccessMessage(res.message);
+    if (onSuccess) onSuccess();
   };
 
   return (
@@ -146,7 +136,7 @@ export default function ProgrammeCheckoutModal({
               Enroll in {course.title}
             </h2>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, marginBottom: '1.5rem' }}>
-              Tuition payment grants verified admission, unlocks full course modules, code sandboxes, and campus intranet access.
+              Pay by bank transfer. Once the registrar confirms your payment you get full course modules, code sandboxes and campus intranet access.
             </p>
 
             {/* Price & Summary Box */}
@@ -199,7 +189,7 @@ export default function ProgrammeCheckoutModal({
               gap: '0.5rem',
             }}>
               <span style={{ fontWeight: 700, color: '#ffffff', marginBottom: '0.2rem' }}>
-                What this enrollment unlocks immediately:
+                What your enrolment includes:
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <CheckCircle2 size={15} color="#10b981" />
@@ -215,186 +205,19 @@ export default function ProgrammeCheckoutModal({
               </div>
             </div>
 
-            {/* Payment Method Selector */}
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.6rem' }}>
-                Select Payment Channel
-              </label>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem' }}>
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('demo')}
-                  style={{
-                    padding: '0.75rem 0.5rem',
-                    borderRadius: '0.75rem',
-                    background: paymentMethod === 'demo' ? 'rgba(99, 102, 241, 0.18)' : 'var(--bg-surface)',
-                    border: paymentMethod === 'demo' ? '1.5px solid var(--primary)' : '1px solid var(--border-subtle)',
-                    color: paymentMethod === 'demo' ? '#ffffff' : 'var(--text-muted)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '0.35rem',
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                  }}
-                >
-                  <Zap size={18} color={paymentMethod === 'demo' ? 'var(--primary)' : 'var(--text-muted)'} />
-                  <span>Instant Test (1-Click)</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('card')}
-                  style={{
-                    padding: '0.75rem 0.5rem',
-                    borderRadius: '0.75rem',
-                    background: paymentMethod === 'card' ? 'rgba(99, 102, 241, 0.18)' : 'var(--bg-surface)',
-                    border: paymentMethod === 'card' ? '1.5px solid var(--primary)' : '1px solid var(--border-subtle)',
-                    color: paymentMethod === 'card' ? '#ffffff' : 'var(--text-muted)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '0.35rem',
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                  }}
-                >
-                  <CreditCard size={18} color={paymentMethod === 'card' ? 'var(--primary)' : 'var(--text-muted)'} />
-                  <span>Card / Online</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('transfer')}
-                  style={{
-                    padding: '0.75rem 0.5rem',
-                    borderRadius: '0.75rem',
-                    background: paymentMethod === 'transfer' ? 'rgba(99, 102, 241, 0.18)' : 'var(--bg-surface)',
-                    border: paymentMethod === 'transfer' ? '1.5px solid var(--primary)' : '1px solid var(--border-subtle)',
-                    color: paymentMethod === 'transfer' ? '#ffffff' : 'var(--text-muted)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '0.35rem',
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                  }}
-                >
-                  <Building size={18} color={paymentMethod === 'transfer' ? 'var(--primary)' : 'var(--text-muted)'} />
-                  <span>Bank Transfer</span>
-                </button>
-              </div>
+              <BankTransferDetails
+                amountLabel={formattedPrice}
+                memo={currentUser?.email || paymentRef}
+                transferRef={transferRef}
+                onTransferRefChange={setTransferRef}
+              />
+              {submitError && (
+                <p role="alert" style={{ color: 'var(--accent-rose, #f43f5e)', fontSize: '0.9rem', margin: '0.75rem 0 0' }}>
+                  {submitError}
+                </p>
+              )}
             </div>
-
-            {/* Payment Details Panel */}
-            {paymentMethod === 'card' && (
-              <div style={{
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '0.85rem',
-                padding: '1rem',
-                marginBottom: '1.5rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.75rem',
-              }}>
-                <div>
-                  <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
-                    Card Number
-                  </label>
-                  <input
-                    type="text"
-                    value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value)}
-                    className="form-input"
-                    style={{ fontSize: '0.85rem' }}
-                  />
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  <div>
-                    <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
-                      Expiry Date
-                    </label>
-                    <input
-                      type="text"
-                      value={cardExpiry}
-                      onChange={(e) => setCardExpiry(e.target.value)}
-                      className="form-input"
-                      style={{ fontSize: '0.85rem' }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
-                      CVV / CVC
-                    </label>
-                    <input
-                      type="password"
-                      value={cardCvc}
-                      onChange={(e) => setCardCvc(e.target.value)}
-                      className="form-input"
-                      style={{ fontSize: '0.85rem' }}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {paymentMethod === 'transfer' && (
-              <div style={{
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '0.85rem',
-                padding: '1.25rem',
-                marginBottom: '1.5rem',
-              }}>
-                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.5rem' }}>
-                  Bursar Bank Account Details:
-                </span>
-                <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '0.75rem' }}>
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#ffffff', fontWeight: 700 }}>
-                    Bank: Zenith Bank / ReactJav Academy
-                  </p>
-                  <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: '#a5b4fc', fontFamily: 'monospace' }}>
-                    Account: 1029384756
-                  </p>
-                </div>
-                <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
-                  Enter Bank Transaction Reference
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. TXN-99882233"
-                  value={transferRef}
-                  onChange={(e) => setTransferRef(e.target.value)}
-                  className="form-input"
-                  style={{ fontSize: '0.85rem' }}
-                />
-              </div>
-            )}
-
-            {paymentMethod === 'demo' && (
-              <div style={{
-                background: 'rgba(16, 185, 129, 0.08)',
-                border: '1px solid rgba(16, 185, 129, 0.25)',
-                borderRadius: '0.85rem',
-                padding: '0.9rem',
-                marginBottom: '1.5rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.6rem',
-                fontSize: '0.825rem',
-                color: '#a7f3d0',
-              }}>
-                <Zap size={18} color="#10b981" style={{ flexShrink: 0 }} />
-                <span>
-                  Instant Simulation: Generates verified tuition payment clearance immediately without external card charges.
-                </span>
-              </div>
-            )}
 
             {/* Action Buttons */}
             <div style={{ display: 'flex', gap: '0.75rem' }}>
@@ -418,72 +241,51 @@ export default function ProgrammeCheckoutModal({
                 {isProcessing ? (
                   <>
                     <RefreshCw className="animate-spin" size={16} />
-                    <span>Confirming Tuition Payment...</span>
+                    <span>Submitting…</span>
                   </>
                 ) : (
                   <>
-                    <Lock size={16} />
-                    <span>Pay {formattedPrice} & Enroll</span>
+                    <Send size={16} />
+                    <span>I have paid {formattedPrice}</span>
                   </>
                 )}
               </button>
             </div>
           </div>
         ) : (
-          /* Success Screen */
-          <div style={{ padding: '3rem 2rem', textAlign: 'center' }}>
+          /* Submitted: waiting for the registrar */
+          <div role="status" style={{ padding: '3rem 2rem', textAlign: 'center' }}>
             <div style={{
               width: '4.5rem',
               height: '4.5rem',
               borderRadius: '50%',
-              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.3))',
-              border: '2px solid rgba(16, 185, 129, 0.5)',
+              background: 'rgba(245, 158, 11, 0.15)',
+              border: '2px solid rgba(245, 158, 11, 0.45)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               marginBottom: '1.25rem',
             }}>
-              <CheckCircle2 size={40} color="#10b981" />
+              <Clock size={36} color="var(--accent-amber)" aria-hidden="true" />
             </div>
 
-            <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', marginBottom: '0.75rem' }}>
-              Payment Confirmed & Clearance Granted
-            </span>
-
-            <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.5rem' }}>
-              Welcome to {course.title}!
+            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.5rem' }}>
+              Payment submitted for review
             </h2>
 
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
-              {successMessage || `Your tuition payment has been verified. You are now officially enrolled in ${course.title} and your Campus Intranet fellowship clearance is fully active.`}
+              {successMessage}
             </p>
 
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.75rem',
-              maxWidth: '380px',
-              margin: '0 auto',
-            }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '380px', margin: '0 auto' }}>
               <Link
-                href={`/learn/${course.id}/${firstLessonId}`}
+                href="/dashboard"
                 onClick={onClose}
                 className="btn btn-primary"
                 style={{ justifyContent: 'center', gap: '0.5rem', padding: '0.85rem' }}
               >
-                <BookOpen size={18} />
-                <span>Start Learning Programme Now</span>
+                <span>Go to my dashboard</span>
                 <ArrowRight size={16} />
-              </Link>
-
-              <Link
-                href="/intranet"
-                onClick={onClose}
-                className="btn btn-secondary"
-                style={{ justifyContent: 'center', gap: '0.5rem', padding: '0.85rem' }}
-              >
-                <ShieldCheck size={18} color="var(--accent-emerald)" />
-                <span>Open Campus Intranet Portal</span>
               </Link>
             </div>
           </div>

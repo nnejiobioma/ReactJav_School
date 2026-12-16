@@ -207,7 +207,9 @@ export default function CBTResultPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {exam.questions.map((q, idx) => {
               const selectedIdx = attempt.answers[q.id];
-              const isCorrect = selectedIdx === q.correct_option_index;
+              // Answers come from the server's grading of this attempt
+              const review = attempt.review?.[q.id];
+              const isCorrect = !!review?.correct;
               const isSkipped = selectedIdx === undefined;
 
               return (
@@ -247,7 +249,7 @@ export default function CBTResultPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.25rem' }}>
                     {q.options.map((opt, oIdx) => {
                       const letter = String.fromCharCode(65 + oIdx);
-                      const isOptionCorrect = oIdx === q.correct_option_index;
+                      const isOptionCorrect = review !== undefined && oIdx === review.correct_option_index;
                       const isOptionSelected = oIdx === selectedIdx;
 
                       let optBg = 'var(--bg-surface)';
@@ -300,6 +302,7 @@ export default function CBTResultPage() {
                   </div>
 
                   {/* Pedagogical Explanation */}
+                  {review?.explanation && (
                   <div style={{
                     padding: '0.85rem 1rem',
                     background: 'var(--bg-surface-elevated)',
@@ -312,8 +315,9 @@ export default function CBTResultPage() {
                     <strong style={{ color: '#ffffff', display: 'block', marginBottom: '0.2rem' }}>
                       Explanation:
                     </strong>
-                    {q.explanation}
+                    {review.explanation}
                   </div>
+                  )}
                 </div>
               );
             })}

@@ -16,7 +16,7 @@ import {
 import { Profile } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 /** Sign-out code (and the auth SDKs it uses) loads only when someone signs out. */
-const signOutUser = async () => (await import('@/lib/supabase/auth')).signOutUser();
+const signOutUser = async () => (await import('@/lib/firebase/auth')).signOutFirebase();
 import { setCookie } from '@/lib/cookies';
 
 export default function PrivacyPolicyPopup() {

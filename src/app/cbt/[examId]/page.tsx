@@ -102,21 +102,28 @@ export default function CBTActiveExamRunnerPage() {
     });
   };
 
-  const handleFinalSubmit = () => {
+  const handleFinalSubmit = async () => {
     if (!exam || !currentUser || isSubmitting) return;
     setIsSubmitting(true);
     if (timerRef.current) clearInterval(timerRef.current);
 
-    // Calculate score
-    let correctCount = 0;
-    exam.questions.forEach((q) => {
-      if (answers[q.id] === q.correct_option_index) {
-        correctCount++;
-      }
-    });
+    // Graded on the server: the answers are not in this page
+    let graded: { score: number; passed: boolean; correct_count: number; total_questions: number; review: CBTAttempt['review'] };
+    try {
+      const res = await fetch('/api/cbt/grade', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ examId: exam.id, answers }),
+      });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      graded = await res.json();
+    } catch (err) {
+      console.error('[CBT] Grading failed:', err);
+      setIsSubmitting(false);
+      window.alert('Your answers could not be submitted. Check your connection and try again — your answers are kept.');
+      return;
+    }
 
-    const scorePercent = Math.round((correctCount / exam.questions.length) * 100);
-    const isPassed = scorePercent >= exam.passing_score_percent;
     const timeSpent = exam.duration_minutes * 60 - secondsRemaining;
 
     const attemptId = `att_${Date.now()}`;
@@ -125,14 +132,15 @@ export default function CBTActiveExamRunnerPage() {
       user_id: currentUser.id,
       exam_id: exam.id,
       exam_title: exam.title,
-      score: scorePercent,
-      passed: isPassed,
-      total_questions: exam.questions.length,
+      score: graded.score,
+      passed: graded.passed,
+      total_questions: graded.total_questions,
       answered_count: Object.keys(answers).length,
-      correct_count: correctCount,
+      correct_count: graded.correct_count,
       time_spent_seconds: Math.max(timeSpent, 10),
       answers,
       flagged_questions: Array.from(flagged),
+      review: graded.review,
       created_at: new Date().toISOString(),
     };
 

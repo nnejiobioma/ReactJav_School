@@ -8,6 +8,7 @@ import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { getSupabaseServiceClient } from '@/lib/server/requestAuth';
+import { withQuizAnswers } from '@/lib/server/answers';
 
 /**
  * Public site data (site text, academy tracks, courses, blog posts) for server rendering
@@ -148,6 +149,9 @@ export async function loadPublicSiteData(
       console.warn('[publicData] Supabase site_data fetch fallback:', dbErr);
     }
   }
+
+  // Built-in courses ship without quiz answers; the server fills them in
+  if (keys.includes('courses')) courses = withQuizAnswers(courses);
 
   return { siteContent, tracks, courses, blogPosts };
 }

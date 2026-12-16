@@ -42,6 +42,7 @@ export default function AdminAccessPage() {
 
   useEffect(() => {
     loadData();
+    LocalDataService.syncFromServer().then(loadData);
 
     const handleStorage = () => {
       loadData();
@@ -50,28 +51,30 @@ export default function AdminAccessPage() {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
-  const handleGrant = (requestId: string, studentName: string) => {
-    LocalDataService.grantIntranetAccess(requestId, currentUser?.id || 'usr_admin_001');
-    loadData();
-    setActionFeedback(`Academic clearance granted to ${studentName}! Intranet access is now active.`);
-    setTimeout(() => setActionFeedback(null), 3500);
+  const showFeedback = (message: string) => {
+    setActionFeedback(message);
+    setTimeout(() => setActionFeedback(null), 4000);
   };
 
-  const handleReject = (requestId: string, studentName: string) => {
-    const reason = prompt('Specify rejection reason for registrar audit:', 'Invalid payment reference or tuition discrepancy.');
+  const handleGrant = async (requestId: string, studentName: string) => {
+    const res = await LocalDataService.grantIntranetAccess(requestId);
+    loadData();
+    showFeedback(res.success ? `Access approved for ${studentName}.` : `Could not approve: ${res.error}`);
+  };
+
+  const handleReject = async (requestId: string, studentName: string) => {
+    const reason = prompt('Reason for rejecting (the student will see this):', 'We could not find this payment in our account.');
     if (reason === null) return;
-    LocalDataService.rejectIntranetAccess(requestId, reason, currentUser?.id || 'usr_admin_001');
+    const res = await LocalDataService.rejectIntranetAccess(requestId, reason);
     loadData();
-    setActionFeedback(`Tuition verification rejected for ${studentName}.`);
-    setTimeout(() => setActionFeedback(null), 3500);
+    showFeedback(res.success ? `Request rejected for ${studentName}.` : `Could not reject: ${res.error}`);
   };
 
-  const handleRevoke = (userId: string, studentName: string) => {
-    if (!confirm(`Are you sure you want to revoke campus intranet clearance for ${studentName}?`)) return;
-    LocalDataService.revokeIntranetAccess(userId);
+  const handleRevoke = async (requestId: string, studentName: string) => {
+    if (!confirm(`Revoke access for ${studentName}?`)) return;
+    const res = await LocalDataService.revokeIntranetAccess(requestId);
     loadData();
-    setActionFeedback(`Intranet clearance revoked for ${studentName}.`);
-    setTimeout(() => setActionFeedback(null), 3500);
+    showFeedback(res.success ? `Access revoked for ${studentName}.` : `Could not revoke: ${res.error}`);
   };
 
   // Metrics
@@ -480,7 +483,7 @@ export default function AdminAccessPage() {
 
                     {req.status === 'active' && (
                       <button
-                        onClick={() => handleRevoke(req.user_id, req.user_name)}
+                        onClick={() => handleRevoke(req.id, req.user_name)}
                         className="btn btn-secondary btn-sm"
                         style={{ padding: '0.35rem 0.75rem', fontSize: '0.8125rem', color: 'var(--text-muted)' }}
                       >

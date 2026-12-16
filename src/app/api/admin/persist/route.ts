@@ -31,6 +31,7 @@ import {
   readJsonFile,
   toCourseCatalog,
 } from '@/lib/server/publicData';
+import { preserveQuizAnswers, stripQuizAnswers, withQuizAnswers } from '@/lib/server/answers';
 
 /**
  * Site persistence API.
@@ -185,7 +186,11 @@ export async function GET(req: NextRequest) {
     // Course data is large, so it is only sent when asked for:
     // full content for lesson/course pages, the outline catalog for listings.
     if (wantsCourses) {
-      return jsonWithEtag(req, { courses: scope === 'catalog' ? toCourseCatalog(courses) : courses });
+      if (scope === 'catalog') return jsonWithEtag(req, { courses: toCourseCatalog(courses) });
+      // Quiz answers only for instructors (course editing); students get them from /api/quiz/grade
+      const caller = await getCaller(req);
+      const canSeeAnswers = !!caller && hasRoleAtLeast(caller, 'instructor');
+      return jsonWithEtag(req, { courses: canSeeAnswers ? courses : stripQuizAnswers(courses) });
     }
 
     const response: Record<string, any> = { siteContent, tracks, blogPosts };
@@ -219,8 +224,14 @@ export async function GET(req: NextRequest) {
       }
       response.profiles = profiles;
       response.inquiries = inquiries;
-    } else if (caller?.profileRow) {
-      response.profiles = [mapProfileRow(caller.profileRow)];
+      response.accessRequests = await readAccessRequests(service);
+    } else if (caller) {
+      if (caller.profileRow) response.profiles = [mapProfileRow(caller.profileRow)];
+      // A student sees only their own enrolment requests and their outcome
+      const mine = (await readAccessRequests(service)).filter(
+        (r) => r.user_email === caller.email.toLowerCase()
+      );
+      response.accessRequests = mine;
     }
 
     return NextResponse.json(response);
@@ -452,14 +463,17 @@ async function saveCourse(data: any, supabase: SupabaseClient | null) {
     return NextResponse.json({ error: 'Invalid course.' }, { status: 400 });
   }
   const fromDb = await readSiteData(supabase, 'courses');
-  const currentCourses: Course[] = isValidCourseList(fromDb, 'sec_aif_06')
-    ? fromDb
-    : readJsonFile<Course[]>(COURSES_FILE, INITIAL_COURSES);
-  const index = currentCourses.findIndex((c) => c.id === data.id);
+  // Built-in courses ship without answers, so fill them in before saving the list
+  const currentCourses: Course[] = withQuizAnswers(
+    isValidCourseList(fromDb, 'sec_aif_06') ? fromDb : readJsonFile<Course[]>(COURSES_FILE, INITIAL_COURSES)
+  );
+  // A save from an editor that never received the answers must not wipe them
+  const [course] = preserveQuizAnswers([data], currentCourses);
+  const index = currentCourses.findIndex((c) => c.id === course.id);
   if (index >= 0) {
-    currentCourses[index] = data;
+    currentCourses[index] = course;
   } else {
-    currentCourses.unshift(data);
+    currentCourses.unshift(course);
   }
   const fileOk = writeJsonFile(COURSES_FILE, currentCourses);
   const databaseOk = await writeSiteData(supabase, 'courses', currentCourses);
@@ -483,6 +497,179 @@ async function saveTrack(data: any, supabase: SupabaseClient | null) {
   const fileOk = writeJsonFile(TRACKS_FILE, currentTracks);
   const databaseOk = await writeSiteData(supabase, 'tracks', currentTracks);
   return NextResponse.json({ success: fileOk || databaseOk, type: 'track', trackId: data.id });
+}
+
+// ==========================================
+// Enrolment / access requests (manual payment approval)
+// ==========================================
+
+const ACCESS_REQUESTS_FILE = path.join(DATA_DIR, 'persistedAccessRequests.json');
+const ACCESS_KINDS = ['programme', 'tutoring', 'subscription'] as const;
+const PLAN_IDS = ['term', 'annual', 'lifetime'] as const;
+const MAX_ACCESS_REQUESTS = 5000;
+
+const cleanText = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+async function readAccessRequests(supabase: SupabaseClient | null): Promise<any[]> {
+  const fromDb = await readSiteData(supabase, 'accessRequests');
+  return Array.isArray(fromDb) ? fromDb : readJsonFile<any[]>(ACCESS_REQUESTS_FILE, []);
+}
+
+async function writeAccessRequests(supabase: SupabaseClient | null, list: any[]) {
+  const trimmed = list.slice(0, MAX_ACCESS_REQUESTS);
+  const fileOk = writeJsonFile(ACCESS_REQUESTS_FILE, trimmed);
+  const databaseOk = await writeSiteData(supabase, 'accessRequests', trimmed);
+  return fileOk || databaseOk;
+}
+
+/** Updates a student's profile row by email; retries without optional tutoring columns. */
+async function updateProfileByEmail(supabase: SupabaseClient | null, email: string, updates: Record<string, any>) {
+  if (!supabase || !email) return false;
+  const row = { ...updates, updated_at: new Date().toISOString() };
+  const { error } = await supabase.from('profiles').update(row).eq('email', email.toLowerCase());
+  if (!error) return true;
+  const core = Object.fromEntries(Object.entries(row).filter(([k]) => !k.startsWith('tutoring_')));
+  const { error: coreErr } = await supabase.from('profiles').update(core).eq('email', email.toLowerCase());
+  if (coreErr) console.warn('[Persist API] Profile access update failed:', coreErr.message);
+  return !coreErr;
+}
+
+const TUTORING_DETAIL_FIELDS = [
+  'learnerName', 'frequency', 'notes', 'ageTier', 'objective',
+  'parentName', 'parentEmail', 'parentPhone', 'parentRelationship',
+];
+
+/**
+ * A signed-in student asks for access after paying by bank transfer. Who they
+ * are comes from their verified token, never the request body. Access is only
+ * granted when an admin approves the request.
+ */
+async function submitAccessRequest(caller: Caller, data: any, supabase: SupabaseClient | null) {
+  const kind = ACCESS_KINDS.find((k) => k === data?.kind);
+  if (!kind) return NextResponse.json({ error: 'Invalid request type.' }, { status: 400 });
+  const amount = Number(data?.amount);
+  if (!Number.isFinite(amount) || amount < 0 || amount > 1e9) {
+    return NextResponse.json({ error: 'Invalid amount.' }, { status: 400 });
+  }
+  const profile = caller.profileRow;
+  const details: Record<string, any> = {};
+  if (kind === 'tutoring' && data?.details && typeof data.details === 'object') {
+    for (const f of TUTORING_DETAIL_FIELDS) {
+      const v = cleanText(data.details[f], 500);
+      if (v) details[f] = v;
+    }
+    if (Number.isFinite(Number(data.details.age))) details.age = Number(data.details.age);
+    if (typeof data.details.parentalConsent === 'boolean') details.parentalConsent = data.details.parentalConsent;
+  }
+
+  const now = new Date().toISOString();
+  const request: Record<string, any> = {
+    id: `req_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`,
+    kind,
+    user_id: caller.profileId || toValidUuid(caller.uid),
+    user_name: cleanText(profile?.full_name, 120) || caller.email.split('@')[0],
+    user_email: caller.email.toLowerCase(),
+    user_avatar: profile?.avatar_url || undefined,
+    plan_id: PLAN_IDS.find((p) => p === data?.plan_id) || (kind === 'tutoring' ? 'annual' : 'term'),
+    plan_name: cleanText(data?.plan_name, 200),
+    course_id: cleanText(data?.course_id, 100) || undefined,
+    course_title: cleanText(data?.course_title, 200) || undefined,
+    track_id: cleanText(data?.track_id, 100) || undefined,
+    track_name: cleanText(data?.track_name, 200) || undefined,
+    // As quoted at checkout; the admin checks the bank receipt before approving
+    amount_paid: amount,
+    payment_method: 'bank_transfer',
+    payment_reference: cleanText(data?.payment_reference, 100),
+    payment_date: now,
+    status: 'pending_approval',
+    admin_granted: false,
+    ...(Object.keys(details).length ? { details } : {}),
+  };
+
+  const list = await readAccessRequests(supabase);
+  const itemOf = (r: any) => r.course_id || r.track_id || r.plan_id;
+  // One open request per student and item: a resubmission replaces it
+  const open = list.findIndex(
+    (r) => r.user_email === request.user_email && r.status === 'pending_approval' && r.kind === kind && itemOf(r) === itemOf(request)
+  );
+  if (open >= 0) {
+    request.id = list[open].id;
+    list[open] = request;
+  } else {
+    list.unshift(request);
+  }
+  const success = await writeAccessRequests(supabase, list);
+  if (!success) return NextResponse.json({ error: 'Could not save your request.' }, { status: 500 });
+
+  if (profile?.subscription_status !== 'active') {
+    await updateProfileByEmail(supabase, caller.email, { subscription_status: 'pending_approval' });
+  }
+  return NextResponse.json({ success, type: 'accessRequest', request });
+}
+
+/** Admin approves, rejects or revokes a request; the student's profile follows. */
+async function decideAccessRequest(caller: Caller, data: any, supabase: SupabaseClient | null) {
+  const decision = data?.decision;
+  if (!['approve', 'reject', 'revoke'].includes(decision) || typeof data?.id !== 'string') {
+    return NextResponse.json({ error: 'Invalid decision.' }, { status: 400 });
+  }
+  const list = await readAccessRequests(supabase);
+  const request = list.find((r) => r.id === data.id);
+  if (!request) return NextResponse.json({ error: 'Request not found.' }, { status: 404 });
+
+  const now = new Date().toISOString();
+  request.reviewed_at = now;
+  request.reviewed_by = caller.email;
+  let profileUpdates: Record<string, any>;
+
+  if (decision === 'approve') {
+    Object.assign(request, { status: 'active', admin_granted: true, rejection_reason: undefined });
+    profileUpdates = {
+      subscription_status: 'active',
+      subscription_plan: request.plan_id,
+      payment_reference: request.payment_reference || null,
+      payment_date: request.payment_date,
+      admin_granted: true,
+      granted_at: now,
+      granted_by: caller.email,
+      rejection_reason: null,
+      ...(request.kind === 'tutoring'
+        ? {
+            tutoring_enrolled: true,
+            tutoring_track_id: request.track_id || null,
+            tutoring_track_name: request.track_name || null,
+            tutoring_enrolled_at: now,
+          }
+        : {}),
+    };
+  } else {
+    const reason =
+      decision === 'reject'
+        ? cleanText(data?.reason, 500) || 'The payment could not be verified.'
+        : cleanText(data?.reason, 500) || 'Access revoked by the registrar.';
+    Object.assign(request, {
+      status: decision === 'reject' ? 'rejected' : 'expired',
+      admin_granted: false,
+      rejection_reason: reason,
+    });
+    // Keep access if the student still has another approved request
+    const stillActive = list.some((r) => r !== request && r.user_email === request.user_email && r.status === 'active');
+    profileUpdates = stillActive
+      ? {}
+      : {
+          subscription_status: decision === 'reject' ? 'rejected' : 'none',
+          admin_granted: false,
+          rejection_reason: reason,
+          ...(request.kind === 'tutoring' ? { tutoring_enrolled: false } : {}),
+        };
+  }
+
+  const success = await writeAccessRequests(supabase, list);
+  if (!success) return NextResponse.json({ error: 'Could not save the decision.' }, { status: 500 });
+  const profileUpdated = Object.keys(profileUpdates).length
+    ? await updateProfileByEmail(supabase, request.user_email, profileUpdates)
+    : true;
+  return NextResponse.json({ success, type: 'accessDecision', request, profileUpdated });
 }
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -590,6 +777,11 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
     if (!caller) return unauthorized();
 
     if (type === 'profile') return saveProfile(caller, data, supabase);
+    if (type === 'accessRequest') return submitAccessRequest(caller, data, supabase);
+    if (type === 'accessDecision') {
+      if (!hasRoleAtLeast(caller, 'admin')) return forbidden();
+      return decideAccessRequest(caller, data, supabase);
+    }
     if (type === 'lesson_progress') return saveLessonProgress(caller, data, supabase);
 
     // Course content: instructors and above
@@ -597,8 +789,10 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
       if (!hasRoleAtLeast(caller, 'instructor')) return forbidden();
       if (type === 'course') return saveCourse(data, supabase);
       if (!Array.isArray(data)) return NextResponse.json({ error: 'Invalid courses.' }, { status: 400 });
-      const fileOk = writeJsonFile(COURSES_FILE, data);
-      const databaseOk = await writeSiteData(supabase, 'courses', data);
+      const { courses: existingCourses } = await loadPublicSiteData(['courses']);
+      const merged = preserveQuizAnswers(data, existingCourses);
+      const fileOk = writeJsonFile(COURSES_FILE, merged);
+      const databaseOk = await writeSiteData(supabase, 'courses', merged);
       return NextResponse.json({ success: fileOk || databaseOk, type: 'courses' });
     }
 

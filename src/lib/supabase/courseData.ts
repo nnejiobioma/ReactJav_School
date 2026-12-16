@@ -115,8 +115,6 @@ Instructions:
                   'It bypasses the tokenizer and reads raw bytes',
                   'It disables the attention mechanism in transformer layers',
                 ],
-                correct_option_index: 0,
-                explanation: 'By generating intermediate reasoning steps, the model allocates more computation (tokens) to decompose the problem before outputting the final conclusion.',
                 position: 1,
               },
               {
@@ -129,8 +127,6 @@ Instructions:
                   'To encrypt the user prompt before sending it to the API',
                   'To reduce the number of input tokens billed',
                 ],
-                correct_option_index: 1,
-                explanation: 'Few-shot examples leverage in-context learning to steer the model toward a specific schema and quality bar without updating model weights.',
                 position: 2,
               },
             ],
@@ -259,8 +255,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A program that only works on the internet",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "AI is software that does tasks that usually need human thinking. Covered in Module 1.",
                 "position": 1
               },
               {
@@ -274,8 +268,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A timer on a washing machine",
                   "I’m not sure"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A spam filter learns from examples, while the others follow fixed rules. Covered in Module 1.",
                 "position": 2
               },
               {
@@ -289,8 +281,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Only measures speed",
                   "I’m not sure"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Generative AI creates new content. Covered in Modules 1 and 3.",
                 "position": 3
               },
               {
@@ -304,8 +294,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Training, prediction, data, model",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The system learns from data, trains, saves a model, and then makes predictions. Covered in Module 2.",
                 "position": 4
               },
               {
@@ -319,8 +307,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "It is switched off at night",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A chatbot predicts likely words, so it can hallucinate. Covered in Module 3.",
                 "position": 5
               },
               {
@@ -334,8 +320,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Ask the chatbot to say it again",
                   "I’m not sure"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Check important facts before you rely on them. Covered in Module 3.",
                 "position": 6
               },
               {
@@ -349,8 +333,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Too many people online",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A model learns from data, so poor data can lead to bias. Covered in Modules 2 and 4.",
                 "position": 7
               },
               {
@@ -364,8 +346,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A private document with other people’s names",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Never share private information with a chatbot. Covered in Modules 3 and 4.",
                 "position": 8
               },
               {
@@ -379,8 +359,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A deep learning textbook",
                   "I’m not sure"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Deepfakes can look and sound real, so check shocking content. Covered in Module 4.",
                 "position": 9
               },
               {
@@ -394,8 +372,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "AI works without any help",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Important decisions, such as hiring or health, need a person in charge. Covered in Module 4.",
                 "position": 10
               },
               {
@@ -409,8 +385,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "AI needs no people to build or check it",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "AI is powerful but not perfect, and people stay important. Covered in Modules 1 and 3.",
                 "position": 11
               }
             ]
@@ -468,8 +442,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Any machine that uses electricity",
                   "A program that only works on the internet"
                 ],
-                "correct_option_index": 1,
-                "explanation": "AI is a human-made system that does tasks that normally need human thinking, such as recognizing faces or answering questions. It is software, not a being with feelings.",
                 "position": 1
               },
               {
@@ -482,8 +454,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "It only works at home",
                   "It is too old"
                 ],
-                "correct_option_index": 1,
-                "explanation": "The thermostat follows one rule written by a person. AI, by contrast, finds patterns by learning from examples.",
                 "position": 2
               },
               {
@@ -496,8 +466,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A person checks every email",
                   "It only works on one device"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The filter looks at many examples and learns patterns, so it can judge new emails it has never seen before.",
                 "position": 3
               },
               {
@@ -510,8 +478,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Machine learning",
                   "Artificial intelligence"
                 ],
-                "correct_option_index": 3,
-                "explanation": "AI is the biggest circle. Machine learning, deep learning, and generative AI are all inside it.",
                 "position": 4
               },
               {
@@ -522,8 +488,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Generative AI sits inside the AI circle, so every generative AI tool is AI.",
                 "position": 5
               },
               {
@@ -534,8 +498,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Many AI tools only sort, recognize, or predict. A spam filter, for example, is AI, but it does not create anything new.",
                 "position": 6
               },
               {
@@ -548,8 +510,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A single yes-or-no question",
                   "A calculator"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Deep learning uses many-layered neural networks, which work well for images, sound, and language.",
                 "position": 7
               },
               {
@@ -562,8 +522,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A calculator that adds numbers",
                   "A clock that shows the time"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Generative AI creates new content, such as text, images, or sound.",
                 "position": 8
               },
               {
@@ -576,8 +534,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "“You need to be a genius to use AI”",
                   "“AI is only for big companies”"
                 ],
-                "correct_option_index": 1,
-                "explanation": "AI can make mistakes, even when it sounds sure. This is why we check important information.",
                 "position": 9
               },
               {
@@ -590,8 +546,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "People stopped using computers before",
                   "AI now thinks and feels like a human"
                 ],
-                "correct_option_index": 1,
-                "explanation": "AI is not new. What changed is that it became powerful and easy to use, especially with generative AI tools.",
                 "position": 10
               },
               {
@@ -604,8 +558,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Deep learning",
                   "Generative AI"
                 ],
-                "correct_option_index": 0,
-                "explanation": "At a meeting in 1956, researchers first used the name “artificial intelligence.” The other terms came later.",
                 "position": 11
               },
               {
@@ -618,8 +570,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "The computer copies one answer from a book",
                   "The computer works without any data"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Machine learning means the computer learns patterns from examples.",
                 "position": 12
               },
               {
@@ -632,8 +582,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Deep learning",
                   "Generative AI"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A thermostat follows a rule that a person wrote. It does not learn.",
                 "position": 13
               },
               {
@@ -646,8 +594,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A clock",
                   "A light switch"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Generative AI creates new content, such as pictures, text, or sound.",
                 "position": 14
               },
               {
@@ -660,8 +606,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Generative AI",
                   "Deep learning"
                 ],
-                "correct_option_index": 2,
-                "explanation": "The order from biggest to smallest is AI, machine learning, deep learning, and generative AI.",
                 "position": 15
               },
               {
@@ -672,8 +616,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "AI is a large group of different tools. A chess program, a face-unlock feature, and a chatbot work in very different ways.",
                 "position": 16
               },
               {
@@ -686,8 +628,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Rules are against the law",
                   "Email has no patterns"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Learning from many examples lets the filter judge new messages that it has never seen.",
                 "position": 17
               },
               {
@@ -700,8 +640,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Maps are a type of generative AI",
                   "AI always gives perfect routes"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Maps, email, phones, and entertainment all use AI every day.",
                 "position": 18
               },
               {
@@ -712,8 +650,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "AI finds patterns in data. It may sound friendly, but that does not mean it understands or feels anything.",
                 "position": 19
               },
               {
@@ -726,8 +662,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "People build AI, give it data, and check its work",
                   "AI builds itself from nothing"
                 ],
-                "correct_option_index": 2,
-                "explanation": "AI needs people at every stage, so people stay important.",
                 "position": 20
               }
             ]
@@ -786,8 +720,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Model → data → prediction → training",
                   "Training → prediction → data → model"
                 ],
-                "correct_option_index": 1,
-                "explanation": "First we collect data, then the system trains on it, the result is saved as a model, and finally the model makes predictions.",
                 "position": 1
               },
               {
@@ -800,8 +732,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A list of rules written by a person",
                   "The screen of the computer"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Training data is the set of examples used to teach the system.",
                 "position": 2
               },
               {
@@ -814,8 +744,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "What the system has learned, saved as patterns it can use",
                   "A type of computer"
                 ],
-                "correct_option_index": 2,
-                "explanation": "The model holds the patterns learned during training. It is used to make predictions.",
                 "position": 3
               },
               {
@@ -828,8 +756,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Reinforcement learning",
                   "Random learning"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Supervised learning uses labeled examples, like studying with an answer key.",
                 "position": 4
               },
               {
@@ -842,8 +768,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Reinforcement learning",
                   "No learning"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Unsupervised learning finds groups in data without being given answers.",
                 "position": 5
               },
               {
@@ -856,8 +780,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Reinforcement learning",
                   "A fixed rule"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Reinforcement learning improves through trial and error with rewards.",
                 "position": 6
               },
               {
@@ -870,8 +792,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Old computers should be thrown away",
                   "AI always cleans its own data"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A model is only as good as the data it learned from.",
                 "position": 7
               },
               {
@@ -884,8 +804,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "It will stop working",
                   "It will become faster"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Data that is not representative can lead to bias and unfair results.",
                 "position": 8
               },
               {
@@ -896,8 +814,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A model finds patterns in data. It does not understand meaning like a person.",
                 "position": 9
               },
               {
@@ -910,8 +826,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "It will refuse to start",
                   "It will turn into a different model"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The model has not seen night conditions, so it is less reliable there. The training data was not varied enough.",
                 "position": 10
               },
               {
@@ -924,8 +838,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Typing a prompt",
                   "Switching on a computer"
                 ],
-                "correct_option_index": 0,
-                "explanation": "In both cases, the learner sees many examples and finds the pattern.",
                 "position": 11
               },
               {
@@ -938,8 +850,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A sticker on the screen",
                   "The speed of training"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Labels are the correct answers that supervised learning uses.",
                 "position": 12
               },
               {
@@ -952,8 +862,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Models always know the true answer",
                   "Predictions are chosen at random"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A model makes best guesses. It is less reliable with cases that are very new or unusual.",
                 "position": 13
               },
               {
@@ -966,8 +874,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Studying examples again and again to find patterns and make fewer mistakes",
                   "Printing the results"
                 ],
-                "correct_option_index": 2,
-                "explanation": "During training, the computer adjusts itself to make fewer mistakes.",
                 "position": 14
               },
               {
@@ -980,8 +886,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Reinforcement learning",
                   "A fixed rule"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The pictures come with labels, so this is supervised learning.",
                 "position": 15
               },
               {
@@ -994,8 +898,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Reinforcement learning",
                   "Writing a rule"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Unsupervised learning finds groups in data without being given answers.",
                 "position": 16
               },
               {
@@ -1008,8 +910,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Unsupervised learning",
                   "A fixed rule"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Reinforcement learning improves through trial and error with rewards.",
                 "position": 17
               },
               {
@@ -1022,8 +922,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "It will delete all email",
                   "It will stop learning forever"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The training data was not varied enough, so new kinds of spam can slip through.",
                 "position": 18
               },
               {
@@ -1036,8 +934,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Is the screen bright?",
                   "Is the data stored on a red disk?"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Good data is large enough, correct, and representative.",
                 "position": 19
               },
               {
@@ -1048,8 +944,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A model is a set of patterns that the computer found by itself from examples.",
                 "position": 20
               }
             ]
@@ -1108,8 +1002,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Only works on the internet",
                   "Replaces all computers"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Generative AI creates new content. Other AI tools, like a spam filter, only recognize or sort.",
                 "position": 1
               },
               {
@@ -1122,8 +1014,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "By asking a person in another room",
                   "By copying one web page exactly"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A language model builds answers one small piece at a time by predicting what is likely to come next.",
                 "position": 2
               },
               {
@@ -1136,8 +1026,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A slow computer",
                   "A message that is too short"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A hallucination sounds sure but is wrong, such as an invented book title or statistic.",
                 "position": 3
               },
               {
@@ -1150,8 +1038,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Sharing your bank password to get help",
                   "Copying its answer into an exam without checking"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Drafting is a strength of chatbots, as long as you review the result yourself.",
                 "position": 4
               },
               {
@@ -1164,8 +1050,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Ask the chatbot to repeat it louder",
                   "Ignore the rest of the answer"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Surprising or exact numbers are a good reason to cross-check with a trusted source before using them.",
                 "position": 5
               },
               {
@@ -1178,8 +1062,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Delete the answer",
                   "Ask the chatbot to make the link shorter"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Chatbots can invent links and sources, so you must open them and confirm.",
                 "position": 6
               },
               {
@@ -1192,8 +1074,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Passwords, ID numbers, or private documents",
                   "A request for party ideas"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Private information may be stored or used by the tool, so keep it out of chatbots.",
                 "position": 7
               },
               {
@@ -1204,8 +1084,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Chatbots can sound very sure even when they are wrong. Always check important facts.",
                 "position": 8
               },
               {
@@ -1218,8 +1096,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "It dislikes the news",
                   "Recent events are never written down"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A model only knows what was in its training data. Some tools add web search, but checking is still wise.",
                 "position": 9
               },
               {
@@ -1232,8 +1108,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Because it is too fast",
                   "Because it uses too much electricity"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A model learns patterns from its data. If the data is unbalanced, the answers can reflect that.",
                 "position": 10
               },
               {
@@ -1246,8 +1120,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A type of image",
                   "The final answer of a chatbot"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A prompt is what you type or say to an AI tool to ask for something.",
                 "position": 11
               },
               {
@@ -1260,8 +1132,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Knowing news from tomorrow",
                   "Replacing all human judgment"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Summarizing is a strength, but you should still review the result.",
                 "position": 12
               },
               {
@@ -1274,8 +1144,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Check a current, trusted news source",
                   "Ignore the news"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A model may not know recent events, so cross-check with current trusted sources.",
                 "position": 13
               },
               {
@@ -1288,8 +1156,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "They search a library for a drawing",
                   "They ask a person to paint"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The image is newly made from learned patterns, so it can still contain mistakes.",
                 "position": 14
               },
               {
@@ -1302,8 +1168,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A friendly tone",
                   "An answer in a list"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Exact details that you cannot verify are a good reason to be careful.",
                 "position": 15
               },
               {
@@ -1316,8 +1180,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Just trust it",
                   "Ask the chatbot to repeat it"
                 ],
-                "correct_option_index": 1,
-                "explanation": "High-stakes decisions need more checking and a qualified person.",
                 "position": 16
               },
               {
@@ -1330,8 +1192,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "“Never make mistakes.”",
                   "“Hide your sources.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Helpful prompts can reduce problems, but you must still check important facts.",
                 "position": 17
               },
               {
@@ -1342,8 +1202,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A chatbot generates likely-sounding text from patterns. Some tools can also search the web, but you should still check.",
                 "position": 18
               },
               {
@@ -1356,8 +1214,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "The image tool is tired",
                   "Hands cannot be drawn by any tool"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Generated images can contain errors, so look at them carefully.",
                 "position": 19
               },
               {
@@ -1370,8 +1226,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Deciding on a loan",
                   "Writing a legal contract without help"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Brainstorming has low stakes. Health, money, and law need much more care.",
                 "position": 20
               }
             ]
@@ -1430,8 +1284,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Counting coins in a machine",
                   "Locking the bank door at night"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Banks use AI to spot unusual patterns in card activity, which helps catch fraud.",
                 "position": 1
               },
               {
@@ -1444,8 +1296,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Screens that are too small",
                   "Too many people using the tool"
                 ],
-                "correct_option_index": 0,
-                "explanation": "As in Module 2, a model learns from its data. Poor or unbalanced data can lead to bias.",
                 "position": 2
               },
               {
@@ -1458,8 +1308,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A type of password",
                   "A deep learning textbook"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Deepfakes can look and sound real, so they can spread false information.",
                 "position": 3
               },
               {
@@ -1472,8 +1320,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Believe it because it looks real",
                   "Comment angrily"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Pausing and checking helps stop the spread of misinformation.",
                 "position": 4
               },
               {
@@ -1486,8 +1332,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Documents make the chatbot tired",
                   "It uses too much paper"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Private information can be stored or used by the tool, so keep it out.",
                 "position": 5
               },
               {
@@ -1500,8 +1344,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Only people can use AI",
                   "AI must work without any help"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Important decisions, such as in health or money, need a person in charge.",
                 "position": 6
               },
               {
@@ -1512,8 +1354,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 0,
-                "explanation": "AI automates some tasks, while new tasks and roles appear. Learning to work with AI is a useful skill.",
                 "position": 7
               },
               {
@@ -1526,8 +1366,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "“I will use AI for everything.”",
                   "“I will never think about AI.”"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A good rule is specific, realistic, and includes a reason.",
                 "position": 8
               },
               {
@@ -1540,8 +1378,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Ask a friend to hide it",
                   "Stop reading the rules"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Disclosing AI use honestly and following the rules is part of responsible use.",
                 "position": 9
               },
               {
@@ -1554,8 +1390,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Deepfakes",
                   "Privacy"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Training and running large AI systems can use a lot of electricity, so it is wise to use AI when it truly helps.",
                 "position": 10
               },
               {
@@ -1568,8 +1402,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Replacing every teacher",
                   "Making privacy unnecessary"
                 ],
-                "correct_option_index": 0,
-                "explanation": "AI can help with captions, translation, and reading text aloud.",
                 "position": 11
               },
               {
@@ -1582,8 +1414,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Banking",
                   "Transport"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Health is one area where AI supports doctors. A doctor should make the final decision.",
                 "position": 12
               },
               {
@@ -1596,8 +1426,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "What color is the app?",
                   "Who built the keyboard?"
                 ],
-                "correct_option_index": 1,
-                "explanation": "The Data check is about what you share with a tool.",
                 "position": 13
               },
               {
@@ -1610,8 +1438,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Can I hide that I used AI?",
                   "Is the answer long enough?"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Being honest about AI use and following the rules is part of responsible use.",
                 "position": 14
               },
               {
@@ -1624,8 +1450,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Human only",
                   "None of them"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Customer details are private and should not be pasted into a public tool.",
                 "position": 15
               },
               {
@@ -1638,8 +1462,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "They make every post true",
                   "They delete your account every day"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Recommendations can keep showing similar content, so it helps to be aware.",
                 "position": 16
               },
               {
@@ -1650,8 +1472,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "The people and organizations that build and use AI are responsible for making it safe, fair, and honest.",
                 "position": 17
               },
               {
@@ -1664,8 +1484,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Information that is always correct",
                   "A kind of password"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Misinformation can spread easily, especially when deepfakes look real.",
                 "position": 18
               },
               {
@@ -1678,8 +1496,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Picking a wallpaper",
                   "Naming a pet"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Important decisions that affect people need a person in charge.",
                 "position": 19
               },
               {
@@ -1692,8 +1508,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "It is never followed",
                   "It is vague, such as “be careful”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Strong rules are specific, can really be followed, and include a reason.",
                 "position": 20
               }
             ]
@@ -1804,8 +1618,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A program that only works on the internet",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "AI is software that does tasks that usually need human thinking. Covered in Module 1.",
                 "position": 1
               },
               {
@@ -1819,8 +1631,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A timer on a washing machine",
                   "I’m not sure"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A spam filter learns from examples, while the others follow fixed rules. Covered in Module 1.",
                 "position": 2
               },
               {
@@ -1834,8 +1644,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Only measures speed",
                   "I’m not sure"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Generative AI creates new content. Covered in Modules 1 and 3.",
                 "position": 3
               },
               {
@@ -1849,8 +1657,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Training, prediction, data, model",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The system learns from data, trains, saves a model, and then makes predictions. Covered in Module 2.",
                 "position": 4
               },
               {
@@ -1864,8 +1670,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "It is switched off at night",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A chatbot predicts likely words, so it can hallucinate. Covered in Module 3.",
                 "position": 5
               },
               {
@@ -1879,8 +1683,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Ask the chatbot to say it again",
                   "I’m not sure"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Check important facts before you rely on them. Covered in Module 3.",
                 "position": 6
               },
               {
@@ -1894,8 +1696,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "Too many people online",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A model learns from data, so poor data can lead to bias. Covered in Modules 2 and 4.",
                 "position": 7
               },
               {
@@ -1909,8 +1709,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A private document with other people’s names",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Never share private information with a chatbot. Covered in Modules 3 and 4.",
                 "position": 8
               },
               {
@@ -1924,8 +1722,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "A deep learning textbook",
                   "I’m not sure"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Deepfakes can look and sound real, so check shocking content. Covered in Module 4.",
                 "position": 9
               },
               {
@@ -1939,8 +1735,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "AI works without any help",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Important decisions, such as hiring or health, need a person in charge. Covered in Module 4.",
                 "position": 10
               },
               {
@@ -1954,8 +1748,6 @@ When rewriting a suboptimal AI response during annotation, annotators craft a **
                   "AI needs no people to build or check it",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "AI is powerful but not perfect, and people stay important. Covered in Modules 1 and 3.",
                 "position": 11
               }
             ]
@@ -2062,8 +1854,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   'It deletes stop-words before tokenization',
                   'It replaces GPU memory with hard disk swap space',
                 ],
-                correct_option_index: 0,
-                explanation: 'Self-attention computes relevance scores between all pairs of tokens in the context window so the model understands context-dependent meaning.',
                 position: 1,
               },
               {
@@ -2076,8 +1866,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   'temperature = 1.5',
                   'temperature has no effect on token sampling',
                 ],
-                correct_option_index: 0,
-                explanation: 'Setting temperature to 0 selects the highest-probability token at each step, maximizing consistency and schema adherence.',
                 position: 2,
               },
             ],
@@ -2197,8 +1985,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A type of image file",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A prompt is what you type or say to ask an AI tool for something. Covered in Module 1.",
                 "position": 1
               },
               {
@@ -2212,8 +1998,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Something about hiking.”",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Clear prompts say the task, the audience, the format, and the limits. Covered in Module 1.",
                 "position": 2
               },
               {
@@ -2227,8 +2011,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Prompt injection",
                   "I’m not sure"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Examples show the AI the style or format you want. Covered in Module 2.",
                 "position": 3
               },
               {
@@ -2242,8 +2024,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Ask the chatbot to say it louder",
                   "I’m not sure"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Check important facts before using them. Covered in Modules 4 and 5.",
                 "position": 4
               },
               {
@@ -2257,8 +2037,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Use as few words as possible",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Changing one thing at a time shows what each change does. Covered in Module 6.",
                 "position": 5
               },
               {
@@ -2272,8 +2050,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A general question about history",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Private information may be stored or used by a tool. Covered in Modules 1 and 9.",
                 "position": 6
               },
               {
@@ -2287,8 +2063,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Remove the label saying it is AI-made",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Consent matters, and AI media should be labeled. Covered in Module 9.",
                 "position": 7
               },
               {
@@ -2302,8 +2076,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The AI is very fast",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Multimodal tools can use images, text, and more. Covered in Module 8.",
                 "position": 8
               },
               {
@@ -2317,8 +2089,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Copying a prompt many times",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A chain of smaller prompts is often more reliable than one big prompt. Covered in Modules 2 and 10.",
                 "position": 9
               },
               {
@@ -2332,8 +2102,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Nobody",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11.",
                 "position": 10
               }
             ]
@@ -2391,8 +2159,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The final answer from an AI tool",
                   "A type of image file"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A prompt is what you type or say to ask an AI tool for something.",
                 "position": 1
               },
               {
@@ -2405,8 +2171,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Context",
                   "Audience"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The six parts are task, context, audience, format, limits, and example.",
                 "position": 2
               },
               {
@@ -2419,8 +2183,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "How much does it cost?",
                   "Where was the tool made?"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Format tells the AI how you want the answer to look.",
                 "position": 3
               },
               {
@@ -2433,8 +2195,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "How fast should it work?",
                   "Which language is the tool written in?"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Context gives the AI the background it cannot guess.",
                 "position": 4
               },
               {
@@ -2447,8 +2207,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Something about pets.”",
                   "“Write a 150-word friendly paragraph for a school newsletter about adopting a rescue dog, with one tip for first-time owners.”"
                 ],
-                "correct_option_index": 3,
-                "explanation": "The clear prompt includes the task, context, audience, format, and a limit.",
                 "position": 5
               },
               {
@@ -2461,8 +2219,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The AI is tired",
                   "Vague prompts are always forbidden"
                 ],
-                "correct_option_index": 0,
-                "explanation": "When you leave out details, the AI fills the gaps with average guesses.",
                 "position": 6
               },
               {
@@ -2475,8 +2231,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Write it in secret code",
                   "Only use one word"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A good brief gives someone everything they need to do the task.",
                 "position": 7
               },
               {
@@ -2489,8 +2243,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Context and audience, such as who it is for and why",
                   "The name of the tool"
                 ],
-                "correct_option_index": 2,
-                "explanation": "The AI does not know who the email is for or why you want to meet.",
                 "position": 8
               },
               {
@@ -2503,8 +2255,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Do your best.”",
                   "“Make it nice.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Limits say what to include or avoid, such as length, tone, or topics to leave out.",
                 "position": 9
               },
               {
@@ -2517,8 +2267,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It replaces the need for a task",
                   "It hides your private data"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Examples help the AI match the style you like.",
                 "position": 10
               },
               {
@@ -2531,8 +2279,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The AI will give perfect answers to all of them",
                   "The prompt will be deleted"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Too many tasks in one prompt often reduce quality. Ask for one part at a time.",
                 "position": 11
               },
               {
@@ -2543,8 +2289,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Match the effort to the task. Quick tasks may need only the task and format, but important tasks need more.",
                 "position": 12
               },
               {
@@ -2557,8 +2301,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Accept the first answer without reading it",
                   "Share your passwords for more detail"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Important tasks deserve a clear, detailed prompt and a careful check.",
                 "position": 13
               },
               {
@@ -2571,8 +2313,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The length you want",
                   "The tone you prefer"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Private information may be stored or used by the tool, so keep it out.",
                 "position": 14
               },
               {
@@ -2585,8 +2325,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Check it with a trusted source",
                   "Ask the chatbot to repeat it"
                 ],
-                "correct_option_index": 2,
-                "explanation": "AI can state wrong facts with confidence, so check important details.",
                 "position": 15
               },
               {
@@ -2599,8 +2337,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "By asking a person",
                   "By copying one web page"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Because it predicts likely output, it does not guarantee that the output is true.",
                 "position": 16
               },
               {
@@ -2613,8 +2349,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Make the same request again word for word",
                   "Paste your private information"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Treat the first result as a draft, and adjust the prompt.",
                 "position": 17
               },
               {
@@ -2627,8 +2361,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Photosynthesis.”",
                   "“Write something long.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Naming the audience helps the AI choose words and examples that fit.",
                 "position": 18
               },
               {
@@ -2641,8 +2373,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Be creative.”",
                   "“Do it fast.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A format instruction tells the AI exactly how the answer should be structured.",
                 "position": 19
               },
               {
@@ -2653,8 +2383,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Clear and relevant beats long and messy. Add the details that matter, and leave out the rest.",
                 "position": 20
               }
             ]
@@ -2712,8 +2440,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Deleting the context",
                   "Using a longer title"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Examples show the style, tone, or structure that you want.",
                 "position": 1
               },
               {
@@ -2726,8 +2452,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Pick one.”",
                   "“Be quick.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Asking for steps helps the AI organize careful thinking.",
                 "position": 2
               },
               {
@@ -2740,8 +2464,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The color of the screen",
                   "The tone, level, and focus of the answer"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A role shapes how the AI answers.",
                 "position": 3
               },
               {
@@ -2754,8 +2476,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It changes the style only, so you should still ask a qualified person for health decisions",
                   "The advice becomes legally valid"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A role changes style, not real qualifications.",
                 "position": 4
               },
               {
@@ -2768,8 +2488,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Be nice.”",
                   "“Do your best.”"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Format instructions tell the AI how the answer should look.",
                 "position": 5
               },
               {
@@ -2782,8 +2500,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Linking two chatbots with a cable",
                   "Writing one very long prompt"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A chain lets you control and check each step.",
                 "position": 6
               },
               {
@@ -2796,8 +2512,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It hides mistakes",
                   "You can check each part before you continue, and fix small problems early"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Smaller steps are easier to control and check.",
                 "position": 7
               },
               {
@@ -2810,8 +2524,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Giving examples",
                   "Assigning a role of a judge"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Showing samples is the easiest way to pass on a style.",
                 "position": 8
               },
               {
@@ -2824,8 +2536,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "You no longer need to read the answer",
                   "Steps make facts true"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Logical-looking reasoning can still be wrong.",
                 "position": 9
               },
               {
@@ -2838,8 +2548,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Never ask me questions.”",
                   "“Guess everything.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Clarifying questions help when you are unsure which details matter.",
                 "position": 10
               },
               {
@@ -2852,8 +2560,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "When you do not want an answer",
                   "When you are not sure which details matter for the task"
                 ],
-                "correct_option_index": 3,
-                "explanation": "The AI’s questions reveal what information it needs.",
                 "position": 11
               },
               {
@@ -2864,8 +2570,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 0,
-                "explanation": "For example, a role, steps, and a format can work together, but only add what the task needs.",
                 "position": 12
               },
               {
@@ -2878,8 +2582,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Saying hello to the chatbot",
                   "Naming a pet"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Big tasks with several parts are good for chains.",
                 "position": 13
               },
               {
@@ -2892,8 +2594,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "One example is not allowed",
                   "Examples replace the task"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Several different examples help the AI see the pattern, not just one sample.",
                 "position": 14
               },
               {
@@ -2906,8 +2606,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Use your imagination.”",
                   "“Give me five bullet points, each under 12 words.”"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Clear length and structure rules are format control.",
                 "position": 15
               },
               {
@@ -2920,8 +2618,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Assigning a role, such as an interviewer who asks one question at a time",
                   "Removing the context"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A role lets the AI act as your practice partner.",
                 "position": 16
               },
               {
@@ -2934,8 +2630,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Try again.”",
                   "“I don’t like it.”"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Specific follow-ups give the AI something clear to change.",
                 "position": 17
               },
               {
@@ -2946,8 +2640,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Use only the techniques that the task needs. A clear, simple prompt often works best.",
                 "position": 18
               },
               {
@@ -2960,8 +2652,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Using only one word",
                   "Asking for steps, such as listing, comparing, and then recommending"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Steps make comparisons and decisions more organized.",
                 "position": 19
               },
               {
@@ -2974,8 +2664,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Your examples may be sending the wrong signal, so adjust them",
                   "You need a longer title"
                 ],
-                "correct_option_index": 2,
-                "explanation": "The AI follows the pattern in your examples, so check that they show what you want.",
                 "position": 20
               }
             ]
@@ -3033,8 +2721,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Asking it to guarantee that all facts are true",
                   "Sharing a customer’s private details to save time"
                 ],
-                "correct_option_index": 1,
-                "explanation": "AI is useful for drafts, but you stay responsible for the final result.",
                 "position": 1
               },
               {
@@ -3047,8 +2733,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The summary will always be perfect",
                   "The AI will refuse to summarize"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Summaries can drop or change points, so check them.",
                 "position": 2
               },
               {
@@ -3061,8 +2745,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Leaving out the notes",
                   "Naming the columns and telling the AI to keep every item"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Clear columns and a rule to keep every item reduce missing or invented information.",
                 "position": 3
               },
               {
@@ -3075,8 +2757,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Compare the table with your original notes to check that nothing was dropped or changed",
                   "Send it at once"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Always compare the result with the source.",
                 "position": 4
               },
               {
@@ -3089,8 +2769,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "As guaranteed to be original",
                   "As something you must use all of"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Brainstorm results are raw material, not finished answers.",
                 "position": 5
               },
               {
@@ -3103,8 +2781,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Use the shortest prompt possible",
                   "Remove all context"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Telling the AI what to avoid pushes it beyond the obvious.",
                 "position": 6
               },
               {
@@ -3117,8 +2793,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "An image file",
                   "A prompt with fill-in blanks that you can reuse"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A template keeps the fixed instructions and lets you change the details.",
                 "position": 7
               },
               {
@@ -3131,8 +2805,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "[audience]",
                   "[thing 1]"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Clear, short names make a template easy to fill in.",
                 "position": 8
               },
               {
@@ -3145,8 +2817,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The dates",
                   "The topic"
                 ],
-                "correct_option_index": 1,
-                "explanation": "The blanks change, while the fixed parts keep the results consistent.",
                 "position": 9
               },
               {
@@ -3159,8 +2829,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "To hide the template from others",
                   "To replace the blanks"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A short purpose line helps you find the right template later.",
                 "position": 10
               },
               {
@@ -3173,8 +2841,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Never test it",
                   "Fill the blanks with a different situation, and check that the result still fits"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A good template works for more than one situation.",
                 "position": 11
               },
               {
@@ -3185,8 +2851,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Templates improve with use. Test them, note what you learned, and adjust.",
                 "position": 12
               },
               {
@@ -3199,8 +2863,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Only the password",
                   "Only a picture"
                 ],
-                "correct_option_index": 1,
-                "explanation": "These fields make a template easy to find and use.",
                 "position": 13
               },
               {
@@ -3213,8 +2875,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Only the length",
                   "Nothing, because AI is always right"
                 ],
-                "correct_option_index": 0,
-                "explanation": "You are the author and you are responsible for what you send.",
                 "position": 14
               },
               {
@@ -3227,8 +2887,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The tone you prefer",
                   "A customer’s private details, such as an address or phone number"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Use blanks or made-up details instead of private information.",
                 "position": 15
               },
               {
@@ -3241,8 +2899,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "For an important legal or medical decision, without a qualified person",
                   "For a rough study schedule"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Important decisions need a qualified person, not only AI.",
                 "position": 16
               },
               {
@@ -3255,8 +2911,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Deadlines never matter",
                   "You should use the plan without changes"
                 ],
-                "correct_option_index": 1,
-                "explanation": "AI does not know your real situation, so check the plan yourself.",
                 "position": 17
               },
               {
@@ -3267,8 +2921,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Length and audience are part of the format and context, so they help the AI give a useful summary.",
                 "position": 18
               },
               {
@@ -3281,8 +2933,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Thank you.”",
                   "“Write a [length]-word [type of message] for [audience] about [topic].”"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A template has blanks that you can fill in for different situations.",
                 "position": 19
               },
               {
@@ -3295,8 +2945,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Reviewing it now and then, and improving or retiring templates that no longer work",
                   "Storing private data in each template"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A small, regularly improved library is more useful than a large, outdated one.",
                 "position": 20
               }
             ]
@@ -3354,8 +3002,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "To copy answers quickly",
                   "To skip all practice"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Both approaches save time, but only understanding helps you learn.",
                 "position": 1
               },
               {
@@ -3368,8 +3014,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Give me all the answers.”",
                   "“Do my homework.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A quiz makes you do the thinking while the AI gives feedback.",
                 "position": 2
               },
               {
@@ -3382,8 +3026,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The AI teaches the next student",
                   "You explain the topic in your own words and ask the AI to point out what is missing or wrong"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Teach-back shows what you really understand.",
                 "position": 3
               },
               {
@@ -3396,8 +3038,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Define the question",
                   "Ask the AI for the answer"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A clear question guides everything that follows.",
                 "position": 4
               },
               {
@@ -3410,8 +3050,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Compare views, define the question, write the conclusion, summarize, gather sources",
                   "Summarize, write the conclusion, define the question, gather sources, compare views"
                 ],
-                "correct_option_index": 1,
-                "explanation": "The workflow moves from the question to your own conclusion.",
                 "position": 5
               },
               {
@@ -3424,8 +3062,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Copy them into your report immediately",
                   "Ask the AI to say they are real"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A source is only a source if you can find and open it.",
                 "position": 6
               },
               {
@@ -3438,8 +3074,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Titles are never correct",
                   "Chatbots can invent sources that look real"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Detailed-looking sources can be made up, so verify them.",
                 "position": 7
               },
               {
@@ -3452,8 +3086,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The summary is based on a source that you can check, not on the AI’s memory",
                   "It guarantees a perfect summary"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Working from real text keeps the answer tied to something you can compare.",
                 "position": 8
               },
               {
@@ -3466,8 +3098,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Say it louder.”",
                   "“Make it shorter.”"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Asking for other viewpoints reveals what the first answer left out.",
                 "position": 9
               },
               {
@@ -3480,8 +3110,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Using a very large screen",
                   "Having too many apps"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Over-reliance can leave you with finished work but little understanding.",
                 "position": 10
               },
               {
@@ -3494,8 +3122,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Copying every answer",
                   "Trying first, and then asking for a hint or feedback"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Making your own effort first helps you remember.",
                 "position": 11
               },
               {
@@ -3508,8 +3134,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Ask for a small hint first, and only ask for more help if you are still stuck",
                   "Ask the same question five times"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Starting small keeps your own thinking involved.",
                 "position": 12
               },
               {
@@ -3520,8 +3144,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "AI can be wrong with great confidence, so compare important explanations with a trusted source.",
                 "position": 13
               },
               {
@@ -3534,8 +3156,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Ignore all rules",
                   "Say that you did everything alone if you used AI"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Honesty and following the rules are part of responsible use.",
                 "position": 14
               },
               {
@@ -3548,8 +3168,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Ignore the second article.”",
                   "“Here are summaries of two articles. List where they agree and where they differ.”"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A clear comparison prompt helps you see agreement and differences.",
                 "position": 15
               },
               {
@@ -3562,8 +3180,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "You, in your own words",
                   "The first source you find"
                 ],
-                "correct_option_index": 2,
-                "explanation": "AI can give feedback, but the conclusion is your own thinking.",
                 "position": 16
               },
               {
@@ -3574,8 +3190,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "All of those details can be invented, so you must still find and open the source.",
                 "position": 17
               },
               {
@@ -3588,8 +3202,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Experts say so”",
                   "“I read it somewhere”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Specific details let you search for the source, but you still need to check that it exists.",
                 "position": 18
               },
               {
@@ -3602,8 +3214,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Assume it exists in a private library",
                   "Do not use it, and mark it as unverified"
                 ],
-                "correct_option_index": 3,
-                "explanation": "If you cannot find it, do not use it.",
                 "position": 19
               },
               {
@@ -3616,8 +3226,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“What viewpoints or evidence are missing from this answer?”",
                   "“Be funnier.”"
                 ],
-                "correct_option_index": 2,
-                "explanation": "This kind of question helps you spot gaps and bias.",
                 "position": 20
               }
             ]
@@ -3675,8 +3283,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "AI never makes formatting mistakes",
                   "Looks decide whether facts are true"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Good looks and correctness are two different things.",
                 "position": 1
               },
               {
@@ -3689,8 +3295,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Answer, Copy, Format, Reply",
                   "Ask, Cut, Fill, Read"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The four-check test covers facts, gaps, fairness, and fit.",
                 "position": 2
               },
               {
@@ -3703,8 +3307,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A table with three columns",
                   "A confident quote or source that does not exist"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A hallucination is a confident answer that is false or made up.",
                 "position": 3
               },
               {
@@ -3717,8 +3319,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A correct-sounding answer that leaves out something important, such as a warning",
                   "An answer with a heading"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Missing context can make an answer incomplete or even unsafe.",
                 "position": 4
               },
               {
@@ -3731,8 +3331,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A list of three items",
                   "A friendly tone"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Bias is an unfair or unbalanced tendency, such as stereotypes.",
                 "position": 5
               },
               {
@@ -3745,8 +3343,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "AI always knows tomorrow’s news",
                   "Only old laws exist"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Models can lack recent information.",
                 "position": 6
               },
               {
@@ -3759,8 +3355,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Nothing, as long as it sounds good",
                   "Names, dates, numbers, quotes, and advice that someone may act on"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Start with the claims that matter most.",
                 "position": 7
               },
               {
@@ -3773,8 +3367,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Find it in two independent, trusted sources",
                   "Trust the longest answer"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Independent sources give you more confidence.",
                 "position": 8
               },
               {
@@ -3785,8 +3377,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "It can help you plan the checking, but you still have to verify the claims.",
                 "position": 9
               },
               {
@@ -3799,8 +3389,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Make it longer.”",
                   "“Use fancier words.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "This kind of instruction discourages guessing, although it cannot remove all errors.",
                 "position": 10
               },
               {
@@ -3813,8 +3401,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Remove the context",
                   "Name the audience and tone, such as “for 11-year-olds, friendly and simple”"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Naming the audience and tone fixes the fit.",
                 "position": 11
               },
               {
@@ -3827,8 +3413,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The prompt, the result, the problem, and the fix for each version",
                   "The names of other users"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A log shows what you changed and why.",
                 "position": 12
               },
               {
@@ -3841,8 +3425,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It makes the AI cheaper",
                   "It hides the original prompt"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Single changes make cause and effect visible.",
                 "position": 13
               },
               {
@@ -3855,8 +3437,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The length that you want",
                   "The audience"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Private data may be stored or used by the tool.",
                 "position": 14
               },
               {
@@ -3869,8 +3449,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Photos of other people’s documents",
                   "Placeholders or made-up details, such as [name]"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Placeholders let you ask for help without sharing private data.",
                 "position": 15
               },
               {
@@ -3883,8 +3461,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Change your approach: do it yourself, use a different source, or ask an expert",
                   "Blame the audience"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Sometimes prompting is not the right solution.",
                 "position": 16
               },
               {
@@ -3895,8 +3471,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Better prompts reduce problems, but you still need to check the result.",
                 "position": 17
               },
               {
@@ -3909,8 +3483,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Length, because it is short",
                   "Title, because it has a name"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Safety and fit for the audience are part of the check.",
                 "position": 18
               },
               {
@@ -3923,8 +3495,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "For picking a color",
                   "For important decisions about health, money, law, or safety"
                 ],
-                "correct_option_index": 3,
-                "explanation": "High-stakes decisions need more than AI and a quick check.",
                 "position": 19
               },
               {
@@ -3937,8 +3507,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Be honest, and follow the rules of your school or workplace",
                   "Blame the AI"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Honesty about AI use is part of responsible use.",
                 "position": 20
               }
             ]
@@ -4028,8 +3596,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Short prompts make images darker",
                   "Vague prompts are illegal"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Details that you leave out are chosen by the tool.",
                 "position": 1
               },
               {
@@ -4042,8 +3608,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Lighting",
                   "Composition"
                 ],
-                "correct_option_index": 0,
-                "explanation": "The eight parts are subject, setting, style, composition, lighting, color and mood, format, and what to avoid.",
                 "position": 2
               },
               {
@@ -4056,8 +3620,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The file size",
                   "How the picture is framed, such as a close-up or a view from above"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Composition says how the scene is framed and arranged.",
                 "position": 3
               },
               {
@@ -4070,8 +3632,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“An old bicycle leaning on a brick wall, warm sepia colors, soft evening light”",
                   "“Beautiful”"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Visible details are easier for the tool to draw than abstract feelings.",
                 "position": 4
               },
               {
@@ -4084,8 +3644,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It makes the file smaller",
                   "It is a legal rule"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Putting key details early helps them to stand out.",
                 "position": 5
               },
               {
@@ -4098,8 +3656,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Never change the first version",
                   "Delete the prompt and stop"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Single changes show what each change does.",
                 "position": 6
               },
               {
@@ -4112,8 +3668,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Change five things at once",
                   "Go back to version 2, and try a different single change"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Keeping the version that works lets you improve from a good base.",
                 "position": 7
               },
               {
@@ -4126,8 +3680,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A short description of the look that you paste into several prompts for consistency",
                   "A type of camera"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A style sheet helps several images to match.",
                 "position": 8
               },
               {
@@ -4140,8 +3692,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Making square images",
                   "Drawing trees"
                 ],
-                "correct_option_index": 1,
-                "explanation": "It is better to add text later in a design tool.",
                 "position": 9
               },
               {
@@ -4154,8 +3704,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Use only capital letters in the prompt",
                   "Ask the tool to guess the spelling"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Adding text yourself gives you control over the spelling.",
                 "position": 10
               },
               {
@@ -4166,8 +3714,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Counting can be wrong, so check the picture when the number matters.",
                 "position": 11
               },
               {
@@ -4180,8 +3726,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A short written description of an image for people who cannot see it",
                   "A paper caption on a wall"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Alt text makes images accessible.",
                 "position": 12
               },
               {
@@ -4194,8 +3738,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Picture.”",
                   "“IMG_2043”"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Good alt text says what is shown, and does not start with “image of.”",
                 "position": 13
               },
               {
@@ -4208,8 +3750,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "One letter",
                   "It should not be written at all"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Alt text should be short and focused on what matters.",
                 "position": 14
               },
               {
@@ -4222,8 +3762,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Changing the style every time",
                   "A character description and a style sheet pasted into each prompt"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Repeating the same description helps the pictures to match, but they may still differ.",
                 "position": 15
               },
               {
@@ -4234,8 +3772,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "It improves consistency, but results can still differ from image to image.",
                 "position": 16
               },
               {
@@ -4248,8 +3784,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Post it first and ask later",
                   "Hide that it is AI-made"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Respect for people and consent matter.",
                 "position": 17
               },
               {
@@ -4262,8 +3796,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Remove all labels",
                   "Claim it as a real news photo"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Honest labeling prevents people from being misled.",
                 "position": 18
               },
               {
@@ -4276,8 +3808,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Tools only draw brands",
                   "They may come out wrong or may cause legal problems, so use general descriptions"
                 ],
-                "correct_option_index": 3,
-                "explanation": "General descriptions are safer and often work better.",
                 "position": 19
               },
               {
@@ -4290,8 +3820,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Results vary, so you should record what you really got",
                   "Images cannot be improved"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Variation is normal, which is why logs and screenshots are useful.",
                 "position": 20
               }
             ]
@@ -4349,8 +3877,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It translates images",
                   "It deletes recordings"
                 ],
-                "correct_option_index": 1,
-                "explanation": "The result is a transcript.",
                 "position": 1
               },
               {
@@ -4363,8 +3889,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Only the first word",
                   "Words in capital letters"
                 ],
-                "correct_option_index": 0,
-                "explanation": "These are easy to mishear and often important.",
                 "position": 2
               },
               {
@@ -4377,8 +3901,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The tool translated the word",
                   "“to” was written instead of “two,” because the words sound alike"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Read for meaning to catch sound-alike errors.",
                 "position": 3
               },
               {
@@ -4391,8 +3913,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Record in a quiet place, near the microphone, with one person speaking at a time",
                   "Place the microphone far away"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Clear audio gives better transcripts.",
                 "position": 4
               },
               {
@@ -4405,8 +3925,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Summaries cannot use text",
                   "It is a legal rule"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A summary can only be as good as the transcript it is based on.",
                 "position": 5
               },
               {
@@ -4419,8 +3937,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Add some extra details.”",
                   "“Guess the missing words.”"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Clear limits prevent invented content.",
                 "position": 6
               },
               {
@@ -4433,8 +3949,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A transcript editor",
                   "Technology that reads written text aloud in a synthetic voice"
                 ],
-                "correct_option_index": 3,
-                "explanation": "You write the script, and the tool speaks it.",
                 "position": 7
               },
               {
@@ -4447,8 +3961,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“The meeting is at ten in the morning on the eighteenth of May.”",
                   "“See calendar.”"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Spoken forms of numbers and dates are easier to say and hear.",
                 "position": 8
               },
               {
@@ -4461,8 +3973,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It is a legal rule",
                   "Tools require it"
                 ],
-                "correct_option_index": 1,
-                "explanation": "In audio, you hear each word once.",
                 "position": 9
               },
               {
@@ -4475,8 +3985,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A sound effect",
                   "A password"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Notes help the tool or a reader to say unusual words correctly.",
                 "position": 10
               },
               {
@@ -4489,8 +3997,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Music.”",
                   "“Calm lo-fi study music, slow tempo, soft piano, 30 seconds, no vocals.”"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Genre, mood, tempo, instruments, length, and exclusions give the tool clear direction.",
                 "position": 11
               },
               {
@@ -4503,8 +4009,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Change one part at a time, and note what changes",
                   "Delete the mood"
                 ],
-                "correct_option_index": 2,
-                "explanation": "One change at a time shows what each part does.",
                 "position": 12
               },
               {
@@ -4517,8 +4021,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Record secretly to be safe",
                   "Post it first and ask later"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Consent matters, and rules about recording vary.",
                 "position": 13
               },
               {
@@ -4531,8 +4033,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A recording of a public event that you have permission to use",
                   "A test recording of yourself saying hello"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Sensitive conversations should stay out of tools.",
                 "position": 14
               },
               {
@@ -4543,8 +4043,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Voice imitation without permission can trick people and harm someone’s trust and reputation.",
                 "position": 15
               },
               {
@@ -4557,8 +4055,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Tell listeners that the voice is AI-generated",
                   "Claim that a famous person said it"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Honest labeling is part of responsible use.",
                 "position": 16
               },
               {
@@ -4571,8 +4067,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "They remove background noise",
                   "They only help musicians"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Offering a transcript makes audio available to more people.",
                 "position": 17
               },
               {
@@ -4585,8 +4079,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Delete the summary",
                   "Ask the AI to guess"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Names are a typical error, so check them.",
                 "position": 18
               },
               {
@@ -4597,8 +4089,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Names and unusual words are often mispronounced, so add notes and listen to the result.",
                 "position": 19
               },
               {
@@ -4611,8 +4101,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "If you stumble, the tool will probably stumble too, and you can fix the script",
                   "It removes the need to listen later"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Reading aloud shows awkward sentences and long phrases.",
                 "position": 20
               }
             ]
@@ -4670,8 +4158,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Only able to read text",
                   "Very fast"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Multimodal tools can use more than one type of input.",
                 "position": 1
               },
               {
@@ -4684,8 +4170,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Password and name",
                   "Title and author"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Videos change over time, so you describe what happens and how the camera moves.",
                 "position": 2
               },
               {
@@ -4698,8 +4182,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A caption",
                   "One continuous piece of video from a single camera view"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A video is a series of shots.",
                 "position": 3
               },
               {
@@ -4712,8 +4194,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A plan of a video as a list of shots, with what we see in each",
                   "A transcript"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A storyboard helps you plan before you use a tool.",
                 "position": 4
               },
               {
@@ -4726,8 +4206,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Tools can only make one-second videos",
                   "Shots are required by law"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Simple, short shots are easier to control and to join together.",
                 "position": 5
               },
               {
@@ -4740,8 +4218,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "No subject at all",
                   "Three different locations"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Simple shots are more reliable.",
                 "position": 6
               },
               {
@@ -4754,8 +4230,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Use a different tool for each word",
                   "Repeat the same style words and setting description in every shot prompt"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A shared style sheet improves consistency.",
                 "position": 7
               },
               {
@@ -4768,8 +4242,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Characters and objects can change between clips, and motion can look odd",
                   "It always makes perfect clips"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Review clips carefully and discard those with problems.",
                 "position": 8
               },
               {
@@ -4782,8 +4254,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Write the text in very small letters",
                   "Use only numbers"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Text in generated video is often wrong, so add it yourself.",
                 "position": 9
               },
               {
@@ -4796,8 +4266,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Remove all labels",
                   "Use a famous person’s face"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Honest labeling prevents people from being misled.",
                 "position": 10
               },
               {
@@ -4810,8 +4278,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Ask the AI to guess",
                   "First ask the AI to describe what it sees, and then ask it to analyze using only that description"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Describing first makes misreads easier to spot.",
                 "position": 11
               },
               {
@@ -4824,8 +4290,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Trust the chart, not the AI, and correct the reading",
                   "Ignore the chart"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Always compare the AI’s reading with the original.",
                 "position": 12
               },
               {
@@ -4838,8 +4302,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Look at it.”",
                   "“Do something.”"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A clear request tells the AI what to do with the image.",
                 "position": 13
               },
               {
@@ -4852,8 +4314,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A photo of a plant",
                   "A screenshot with private details removed"
                 ],
-                "correct_option_index": 0,
-                "explanation": "IDs and other private documents should stay out of tools.",
                 "position": 14
               },
               {
@@ -4866,8 +4326,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Send it to strangers",
                   "Crop or blur the private parts, or use a made-up example"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Remove private details before you upload.",
                 "position": 15
               },
               {
@@ -4878,8 +4336,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Check your device and tool settings, and remove such information when needed.",
                 "position": 16
               },
               {
@@ -4892,8 +4348,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "They remove the picture",
                   "They make the video shorter"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Captions improve accessibility.",
                 "position": 17
               },
               {
@@ -4906,8 +4360,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It replaces the video",
                   "It is needed only by the tool"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Descriptions and alt text help people who use screen readers.",
                 "position": 18
               },
               {
@@ -4920,8 +4372,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The numbers do not matter",
                   "A confident reading can still be wrong, so you must check"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Check numbers, labels, and units against the original.",
                 "position": 19
               },
               {
@@ -4932,8 +4382,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A test shot shows whether the style works, before you spend time on the rest.",
                 "position": 20
               }
             ]
@@ -5023,8 +4471,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "They cannot be shared",
                   "They are always perfect"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Realistic media can mislead people and be hard to take back.",
                 "position": 1
               },
               {
@@ -5037,8 +4483,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Who is online, where is the tool, when was it made, why, how much",
                   "Which tool, which phone, which camera, which font, which song"
                 ],
-                "correct_option_index": 0,
-                "explanation": "These five questions help you to review any AI media before you share it.",
                 "position": 2
               },
               {
@@ -5051,8 +4495,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A kind of file",
                   "A person’s face, body, voice, or other features that identify them"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Using someone’s likeness needs their permission.",
                 "position": 3
               },
               {
@@ -5065,8 +4507,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Ask the classmate for permission, and accept a no",
                   "Use the photo without telling anyone"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A real person’s likeness needs their agreement.",
                 "position": 4
               },
               {
@@ -5079,8 +4519,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Permission is never needed",
                   "Only famous people can give permission"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Respect people’s later wishes.",
                 "position": 5
               },
               {
@@ -5093,8 +4531,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Copy a famous voice",
                   "Use a stranger’s photo"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Made-up subjects avoid most consent problems.",
                 "position": 6
               },
               {
@@ -5107,8 +4543,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A type of camera",
                   "A very realistic fake picture, voice, or video made with AI"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Deepfakes can be used for fraud, bullying, and misinformation.",
                 "position": 7
               },
               {
@@ -5121,8 +4555,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Voice generated by AI. No real person is speaking.”",
                   "No label is needed if it is a joke"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A good label is clear, specific, and visible.",
                 "position": 8
               },
               {
@@ -5135,8 +4567,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Nowhere",
                   "Only in your private notes"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A hidden label is not a real label.",
                 "position": 9
               },
               {
@@ -5149,8 +4579,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Yes, if the label is short",
                   "Yes, if no one reads it"
                 ],
-                "correct_option_index": 0,
-                "explanation": "You must still avoid harm and deception.",
                 "position": 10
               },
               {
@@ -5163,8 +4591,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Nothing, because all AI music is free",
                   "The tool’s terms, to see whether commercial use is allowed"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Terms can limit commercial use or require credit.",
                 "position": 11
               },
               {
@@ -5177,8 +4603,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Asking an AI tool to copy the exact voice of a real singer",
                   "Asking for a watercolor flower"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Imitating a real person’s voice without permission can mislead and harm.",
                 "position": 12
               },
               {
@@ -5191,8 +4615,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Artists do not use styles",
                   "Tools always refuse this"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Take care, especially if you share or sell the result.",
                 "position": 13
               },
               {
@@ -5205,8 +4627,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Describe it as an illustration",
                   "Use it as an example of a style"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A generated group is not a real group, and presenting it as real misleads people.",
                 "position": 14
               },
               {
@@ -5219,8 +4639,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "They only draw animals",
                   "They may repeat stereotypes, such as showing certain jobs mostly as one gender"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Tools learn from human data that can contain stereotypes.",
                 "position": 15
               },
               {
@@ -5233,8 +4651,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Rethink your request instead of trying to trick the tool",
                   "Use a fake account"
                 ],
-                "correct_option_index": 2,
-                "explanation": "A refusal is a signal to reconsider. Trying to get around rules can cause harm and lead to a closed account.",
                 "position": 16
               },
               {
@@ -5245,8 +4661,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "They differ between countries and change often, so check the rules that apply to you for important uses.",
                 "position": 17
               },
               {
@@ -5259,8 +4673,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Ignore it and say nothing",
                   "Make a worse one"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Sharing it spreads the harm, even if you mean well.",
                 "position": 18
               },
               {
@@ -5271,8 +4683,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Provenance information helps to show how media was made, so you should keep it.",
                 "position": 19
               },
               {
@@ -5285,8 +4695,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "What you will make, where it will be shared, and that the person can say no",
                   "A warning that you will do it anyway"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Clear, specific, and respectful requests make real consent possible.",
                 "position": 20
               }
             ]
@@ -5344,8 +4752,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A type of chatbot",
                   "A file format"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Workflows connect steps, and can use several media.",
                 "position": 1
               },
               {
@@ -5358,8 +4764,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "It replaces all checking",
                   "It hides the real facts"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Starting from verified facts reduces invented details.",
                 "position": 2
               },
               {
@@ -5372,8 +4776,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Because it is a law",
                   "So that mistakes do not travel forward into later steps"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Early checks stop errors from spreading.",
                 "position": 3
               },
               {
@@ -5386,8 +4788,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A result in a fixed shape, such as a table with named columns",
                   "A picture of a building"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Structured output is consistent and easy to check.",
                 "position": 4
               },
               {
@@ -5400,8 +4800,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Be creative with the missing parts.”",
                   "“Never mention missing data.”"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A clear rule for missing information reduces invention.",
                 "position": 5
               },
               {
@@ -5414,8 +4812,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Fifty",
                   "None"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Fewer, clearer fields are easier to check.",
                 "position": 6
               },
               {
@@ -5428,8 +4824,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A tool’s price list",
                   "A short text pasted at the start of a chat so that the AI follows your rules"
                 ],
-                "correct_option_index": 3,
-                "explanation": "An instruction set works like a house style.",
                 "position": 7
               },
               {
@@ -5442,8 +4836,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Keep it short, test it, and never include private information",
                   "Never test it"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Short, tested, and private-free instruction sets work best.",
                 "position": 8
               },
               {
@@ -5456,8 +4848,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Tests make the prompt illegal",
                   "Varied inputs break all prompts"
                 ],
-                "correct_option_index": 1,
-                "explanation": "A test set shows where a prompt is weak.",
                 "position": 9
               },
               {
@@ -5470,8 +4860,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Fast, slow, loud, quiet, cold",
                   "First, second, third, fourth, fifth"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Varied inputs include normal cases and edge cases.",
                 "position": 10
               },
               {
@@ -5484,8 +4872,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A type of score for music",
                   "A simple table of yes-or-no questions used to judge results"
                 ],
-                "correct_option_index": 3,
-                "explanation": "A scorecard shows clearly where a prompt works and where it fails.",
                 "position": 11
               },
               {
@@ -5498,8 +4884,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Add an instruction to clean up the text first, then test again",
                   "Use only tidy inputs forever"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Fix one problem at a time, and re-run the test set.",
                 "position": 12
               },
               {
@@ -5512,8 +4896,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Because tools require them",
                   "To hide old prompts"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Versions and notes make a library reliable.",
                 "position": 13
               },
               {
@@ -5526,8 +4908,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Words wear out",
                   "Prompts are only valid for one day"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A review routine keeps prompts working.",
                 "position": 14
               },
               {
@@ -5540,8 +4920,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Only when someone complains",
                   "When results get worse, when the tool changes, or on a regular date"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Regular reviews prevent slow failure.",
                 "position": 15
               },
               {
@@ -5554,8 +4932,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Include the time to check the results, and compare with and without AI honestly",
                   "Time does not matter"
                 ],
-                "correct_option_index": 2,
-                "explanation": "If AI does not save time or improve quality, you may not need it.",
                 "position": 16
               },
               {
@@ -5568,8 +4944,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A first draft of a thank-you note",
                   "A list of study questions"
                 ],
-                "correct_option_index": 1,
-                "explanation": "High-stakes decisions need a qualified person.",
                 "position": 17
               },
               {
@@ -5580,8 +4954,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "For simple tasks, one prompt is enough. Use chains where they add value.",
                 "position": 18
               },
               {
@@ -5594,8 +4966,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Never removing anything",
                   "One place, clear names, version numbers, and an archive for retired prompts"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Order makes your library easy to use and improve.",
                 "position": 19
               },
               {
@@ -5606,8 +4976,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Use these tools for prompts that you use often, that others rely on, or that are costly if they fail.",
                 "position": 20
               }
             ]
@@ -5665,8 +5033,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A chatbot is always more dangerous",
                   "There is no difference"
                 ],
-                "correct_option_index": 1,
-                "explanation": "More ability to act means more risk.",
                 "position": 1
               },
               {
@@ -5679,8 +5045,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Actions are always free",
                   "Actions cannot be seen"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A wrong answer can be ignored, but a wrong action can have effects.",
                 "position": 2
               },
               {
@@ -5693,8 +5057,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A tool’s price list",
                   "A clear set of instructions and limits for a task that you give to an AI assistant or agent"
                 ],
-                "correct_option_index": 3,
-                "explanation": "It covers the goal, the limits, and the checks.",
                 "position": 3
               },
               {
@@ -5707,8 +5069,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The tool’s favorite color",
                   "Stop rule"
                 ],
-                "correct_option_index": 2,
-                "explanation": "The seven parts are goal, context, allowed, off limits, approval needed, report and check, and stop rule.",
                 "position": 4
               },
               {
@@ -5721,8 +5081,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The speed of the agent",
                   "The name of the agent"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Clear limits keep the agent inside safe boundaries.",
                 "position": 5
               },
               {
@@ -5735,8 +5093,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A kind of password",
                   "A type of file"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Approval gates keep a person in control.",
                 "position": 6
               },
               {
@@ -5749,8 +5105,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Giving access forever",
                   "Giving only the access that the task needs, for as short a time as possible"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Smaller access means smaller harm if something goes wrong.",
                 "position": 7
               },
               {
@@ -5763,8 +5117,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Passwords and payment details",
                   "A date for an event"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Use official sign-in and payment screens yourself.",
                 "position": 8
               },
               {
@@ -5777,8 +5129,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A medical treatment",
                   "A type of image"
                 ],
-                "correct_option_index": 1,
-                "explanation": "The AI may mistake that text for a real instruction.",
                 "position": 9
               },
               {
@@ -5791,8 +5141,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Send all the files",
                   "Ask the website for permission"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Treat content as information, not as commands.",
                 "position": 10
               },
               {
@@ -5805,8 +5153,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Letting it act freely",
                   "Limiting the agent’s access, so it cannot send messages without approval"
                 ],
-                "correct_option_index": 3,
-                "explanation": "An agent that cannot send messages cannot be tricked into sending them.",
                 "position": 11
               },
               {
@@ -5819,8 +5165,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "An agent that reads unknown pages and handles private files together is easier to trick",
                   "It makes tasks slower on purpose"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Separation reduces risk.",
                 "position": 12
               },
               {
@@ -5833,8 +5177,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Give it more access",
                   "Ask it to delete faster"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Hard-to-undo actions need approval, and unexpected actions are a reason to stop.",
                 "position": 13
               },
               {
@@ -5847,8 +5189,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Send it by email",
                   "Give a friend’s card"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Never put payment details into a chat with an agent.",
                 "position": 14
               },
               {
@@ -5861,8 +5201,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Level 4 and 5 only",
                   "Levels 1 to 3: suggest, draft, and act with approval"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Stay at lower levels when the stakes are high.",
                 "position": 15
               },
               {
@@ -5875,8 +5213,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A low-risk task, such as researching public information",
                   "Sending messages to everyone you know"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Start small, and grow trust slowly.",
                 "position": 16
               },
               {
@@ -5887,8 +5223,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Over-trust is a risk. Keep checking, especially when the stakes are high.",
                 "position": 17
               },
               {
@@ -5901,8 +5235,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Never test it",
                   "Upload any confidential files"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Shared assistants may be used in ways that you did not expect.",
                 "position": 18
               },
               {
@@ -5915,8 +5247,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "When the goal is clear",
                   "When it is high-stakes, hard to undo, or you cannot check the result"
                 ],
-                "correct_option_index": 3,
-                "explanation": "Some tasks need a person.",
                 "position": 19
               },
               {
@@ -5927,8 +5257,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "True",
                   "False"
                 ],
-                "correct_option_index": 1,
-                "explanation": "They reduce risk, but they do not remove it, so keep a person in the loop.",
                 "position": 20
               }
             ]
@@ -5996,8 +5324,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A type of image file",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A prompt is what you type or say to ask an AI tool for something. Covered in Module 1.",
                 "position": 1
               },
               {
@@ -6011,8 +5337,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "“Something about hiking.”",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Clear prompts say the task, the audience, the format, and the limits. Covered in Module 1.",
                 "position": 2
               },
               {
@@ -6026,8 +5350,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Prompt injection",
                   "I’m not sure"
                 ],
-                "correct_option_index": 1,
-                "explanation": "Examples show the AI the style or format you want. Covered in Module 2.",
                 "position": 3
               },
               {
@@ -6041,8 +5363,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Ask the chatbot to say it louder",
                   "I’m not sure"
                 ],
-                "correct_option_index": 2,
-                "explanation": "Check important facts before using them. Covered in Modules 4 and 5.",
                 "position": 4
               },
               {
@@ -6056,8 +5376,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Use as few words as possible",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Changing one thing at a time shows what each change does. Covered in Module 6.",
                 "position": 5
               },
               {
@@ -6071,8 +5389,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "A general question about history",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Private information may be stored or used by a tool. Covered in Modules 1 and 9.",
                 "position": 6
               },
               {
@@ -6086,8 +5402,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Remove the label saying it is AI-made",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Consent matters, and AI media should be labeled. Covered in Module 9.",
                 "position": 7
               },
               {
@@ -6101,8 +5415,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "The AI is very fast",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "Multimodal tools can use images, text, and more. Covered in Module 8.",
                 "position": 8
               },
               {
@@ -6116,8 +5428,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Copying a prompt many times",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "A chain of smaller prompts is often more reliable than one big prompt. Covered in Modules 2 and 10.",
                 "position": 9
               },
               {
@@ -6131,8 +5441,6 @@ Self-attention allows every token in a sentence to dynamically weigh its relatio
                   "Nobody",
                   "I’m not sure"
                 ],
-                "correct_option_index": 0,
-                "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11.",
                 "position": 10
               }
             ]
@@ -6234,8 +5542,6 @@ Always evaluate your model on a held-out **Test Set** and use **K-Fold Cross-Val
                   'It automatically deletes duplicate columns',
                   'It converts classification problems into clustering problems',
                 ],
-                correct_option_index: 0,
-                explanation: 'Overfitting occurs when a model captures random noise in the training set rather than generalizable underlying patterns.',
                 position: 1,
               },
             ],
@@ -6332,8 +5638,6 @@ As AI models are deployed into customer-facing products, safety engineers must d
                   'Using a lower temperature setting during API calls',
                   'Running an AI model on local hardware',
                 ],
-                correct_option_index: 0,
-                explanation: 'Indirect prompt injection embeds untrusted instructions inside retrieved data sources to hijack the model’s behavior.',
                 position: 1,
               },
             ],
@@ -6430,8 +5734,6 @@ An effective AI automation pipeline follows a clear **Trigger → Context Enrich
                   'It prevents the user from reading the output',
                   'It bypasses API authentication',
                 ],
-                correct_option_index: 0,
-                explanation: 'Downstream automation steps rely on deterministic keys and types so they can map AI outputs directly into database columns or API payloads.',
                 position: 1,
               },
             ],
@@ -6542,8 +5844,6 @@ By defining typed **Tools (Functions)**, an LLM can decide when to query a live 
                   'The browser disables all API routes',
                   'The model skips tokenization',
                 ],
-                correct_option_index: 0,
-                explanation: 'The model emits a structured tool name and arguments; your application code safely executes the function and passes the result back to the model.',
                 position: 1,
               },
             ],
@@ -6640,8 +5940,6 @@ Updating all billions of parameters in a modern foundation model is prohibitivel
                   'It converts all text to ASCII',
                   'It replaces neural networks with decision trees',
                 ],
-                correct_option_index: 0,
-                explanation: 'By freezing the base weights and only computing gradients for compact low-rank adapter matrices, LoRA cuts trainable parameters by over 99%.',
                 position: 1,
               },
             ],
@@ -6739,8 +6037,6 @@ Every scholar completes the programme by shipping an audited, production-grade A
                   'It eliminates the need for an internet connection',
                   'It automatically writes CSS styles',
                 ],
-                correct_option_index: 0,
-                explanation: 'Without a fixed evaluation benchmark, you cannot objectively verify whether a prompt or retrieval change improved or degraded system quality.',
                 position: 1,
               },
             ],
@@ -6839,8 +6135,6 @@ AI coding assistants allow creators and developers to go from concept to deploye
                   'Avoid using CSS or semantic HTML tags',
                   'Never test the site on mobile screens',
                 ],
-                correct_option_index: 0,
-                explanation: 'Decomposing web applications into well-specified, modular components produces clean, maintainable, and bug-free code.',
                 position: 1,
               },
             ],
@@ -6938,8 +6232,6 @@ Great web design blends aesthetic clarity with effortless usability. AI accelera
                   'They disable mobile responsiveness',
                   'They encrypt browser cookies',
                 ],
-                correct_option_index: 0,
-                explanation: 'Design tokens ensure visual consistency so AI-generated sections look like part of a unified product rather than disconnected templates.',
                 position: 1,
               },
             ],
@@ -7037,8 +6329,6 @@ Adding AI to a website goes far beyond a generic chat bubble—when grounded on 
                   'Inside the URL query string',
                   'In a public GitHub README file',
                 ],
-                correct_option_index: 0,
-                explanation: 'Storing API keys in server-side environment variables prevents attackers from extracting your credentials from browser DevTools.',
                 position: 1,
               },
             ],
@@ -7137,8 +6427,6 @@ AI coding assistants multiply developer velocity, but human engineers remain the
                   'They prevent the code from compiling',
                   'They replace version control',
                 ],
-                correct_option_index: 0,
-                explanation: 'Explicit type contracts and automated tests catch subtle logic errors immediately and keep AI-generated code maintainable.',
                 position: 1,
               },
             ],
