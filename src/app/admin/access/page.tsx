@@ -26,6 +26,7 @@ import { Profile, IntranetAccessRequest, SubscriptionStatus, UserRole } from '@/
 import { LocalDataService } from '@/lib/supabase/client';
 import TutoringAttendanceTracker from '@/components/attendance/TutoringAttendanceTracker';
 import AccessGuard from '@/components/auth/AccessGuard';
+import RegistrarStudentCourses from '@/components/admin/RegistrarStudentCourses';
 
 export default function AdminAccessPage() {
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
@@ -33,7 +34,7 @@ export default function AdminAccessPage() {
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'clearance' | 'attendance'>('clearance');
+  const [activeTab, setActiveTab] = useState<'clearance' | 'students' | 'attendance'>('clearance');
 
   const loadData = () => {
     setCurrentUser(LocalDataService.getCurrentUser());
@@ -159,7 +160,7 @@ export default function AdminAccessPage() {
             background: 'transparent',
             border: 'none',
             borderBottom: activeTab === 'clearance' ? '2px solid var(--primary)' : '2px solid transparent',
-            color: activeTab === 'clearance' ? '#ffffff' : 'var(--text-secondary)',
+            color: activeTab === 'clearance' ? 'var(--text-primary)' : 'var(--text-secondary)',
             fontWeight: 700,
             fontSize: '0.95rem',
             cursor: 'pointer',
@@ -183,6 +184,27 @@ export default function AdminAccessPage() {
         </button>
 
         <button
+          onClick={() => setActiveTab('students')}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.75rem 1.25rem',
+            background: 'transparent',
+            border: 'none',
+            borderBottom: activeTab === 'students' ? '2px solid var(--primary)' : '2px solid transparent',
+            color: activeTab === 'students' ? 'var(--text-primary)' : 'var(--text-secondary)',
+            fontWeight: 700,
+            fontSize: '0.95rem',
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+          }}
+        >
+          <GraduationCap size={18} color={activeTab === 'students' ? 'var(--primary)' : 'var(--text-muted)'} />
+          <span>Student Courses</span>
+        </button>
+
+        <button
           onClick={() => setActiveTab('attendance')}
           style={{
             display: 'inline-flex',
@@ -192,7 +214,7 @@ export default function AdminAccessPage() {
             background: 'transparent',
             border: 'none',
             borderBottom: activeTab === 'attendance' ? '2px solid var(--accent-emerald)' : '2px solid transparent',
-            color: activeTab === 'attendance' ? '#ffffff' : 'var(--text-secondary)',
+            color: activeTab === 'attendance' ? 'var(--text-primary)' : 'var(--text-secondary)',
             fontWeight: 700,
             fontSize: '0.95rem',
             cursor: 'pointer',
@@ -204,7 +226,9 @@ export default function AdminAccessPage() {
         </button>
       </div>
 
-      {activeTab === 'attendance' ? (
+      {activeTab === 'students' ? (
+        <RegistrarStudentCourses requests={requests} onRevoke={handleRevoke} />
+      ) : activeTab === 'attendance' ? (
         <div>
           <div style={{
             background: 'rgba(16, 185, 129, 0.08)',
@@ -455,6 +479,11 @@ export default function AdminAccessPage() {
                         Declined
                       </span>
                     )}
+                    {req.status === 'expired' && (
+                      <span className="badge" title={req.rejection_reason || ''}>
+                        Revoked
+                      </span>
+                    )}
                   </td>
 
                   {/* Actions */}
@@ -491,7 +520,7 @@ export default function AdminAccessPage() {
                       </button>
                     )}
 
-                    {req.status === 'rejected' && (
+                    {(req.status === 'rejected' || req.status === 'expired') && (
                       <button
                         onClick={() => handleGrant(req.id, req.user_name)}
                         className="btn btn-secondary btn-sm"
