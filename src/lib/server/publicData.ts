@@ -9,6 +9,7 @@ import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { getSupabaseServiceClient } from '@/lib/server/requestAuth';
 import { withQuizAnswers } from '@/lib/server/answers';
+import { withBuiltInLessonText } from '@/lib/server/lessonText';
 
 /**
  * Public site data (site text, academy tracks, courses, blog posts) for server rendering
@@ -150,8 +151,9 @@ export async function loadPublicSiteData(
     }
   }
 
-  // Built-in courses ship without quiz answers; the server fills them in
-  if (keys.includes('courses')) courses = withQuizAnswers(courses);
+  // Built-in courses ship without quiz answers, and the saved list may predate newer
+  // lesson summaries; the server fills in both
+  if (keys.includes('courses')) courses = withBuiltInLessonText(withQuizAnswers(courses));
 
   return { siteContent, tracks, courses, blogPosts };
 }
