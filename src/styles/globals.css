@@ -644,6 +644,75 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Lesson navigation: Previous / Mark complete / Next */
+.lesson-nav-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lesson-nav-side {
+  display: flex;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .lesson-nav-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lesson-nav-bar > button {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+/* Course detail: content on the left, enrol card on the right */
+.course-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.course-enrol-card {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.syllabus-module > summary::-webkit-details-marker {
+  display: none;
+}
+
+.syllabus-module .syllabus-chevron {
+  transition: transform 0.15s ease;
+}
+
+.syllabus-module[open] .syllabus-chevron {
+  transform: rotate(90deg);
+}
+
+.syllabus-module > summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+@media (max-width: 960px) {
+  .course-detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .course-detail-layout > aside {
+    order: -1;
+  }
+  .course-enrol-card {
+    position: static;
+  }
+}
+
 /* Lesson Sidebar */
 .lesson-sidebar {
   width: 100%;
