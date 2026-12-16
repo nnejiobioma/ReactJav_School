@@ -236,3 +236,39 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   },
 };
 
+
+/**
+ * Fills any section missing from saved site content with its default, and
+ * drops an outdated WhatsApp number. Used by both the server (page rendering)
+ * and the browser (LocalDataService.getSiteContent) so they show the same text.
+ */
+export function withSiteContentDefaults(saved: any): SiteContentConfig {
+  if (!saved || typeof saved !== 'object') return DEFAULT_SITE_CONTENT;
+  const parsed = { ...saved };
+  for (const key of ['direct_tutoring', 'tutoring_hero', 'tutoring_bottom_cta'] as const) {
+    if (parsed[key]?.whatsapp_number?.includes('35465695068')) {
+      parsed[key] = { ...parsed[key] };
+      delete parsed[key].whatsapp_number;
+    }
+  }
+  const d = DEFAULT_SITE_CONTENT;
+  return {
+    ...d,
+    ...parsed,
+    hero: { ...d.hero, ...(parsed.hero || {}) },
+    flagship: { ...d.flagship, ...(parsed.flagship || {}) },
+    catalog_header: { ...d.catalog_header, ...(parsed.catalog_header || {}) },
+    partition_gateway: { ...d.partition_gateway, ...(parsed.partition_gateway || {}) },
+    learning_model: { ...d.learning_model, ...(parsed.learning_model || {}) },
+    direct_tutoring: { ...d.direct_tutoring, ...(parsed.direct_tutoring || {}) },
+    testimonials: { ...d.testimonials, ...(parsed.testimonials || {}) },
+    faq: { ...d.faq, ...(parsed.faq || {}) },
+    bottom_cta: { ...d.bottom_cta, ...(parsed.bottom_cta || {}) },
+    footer: { ...d.footer, ...(parsed.footer || {}) },
+    tutoring_hero: { ...d.tutoring_hero, ...(parsed.tutoring_hero || {}) },
+    tutoring_zones: { ...d.tutoring_zones, ...(parsed.tutoring_zones || {}) },
+    tutoring_metrics: { ...d.tutoring_metrics, ...(parsed.tutoring_metrics || {}) },
+    tutoring_perks: { ...d.tutoring_perks, ...(parsed.tutoring_perks || {}) },
+    tutoring_bottom_cta: { ...d.tutoring_bottom_cta, ...(parsed.tutoring_bottom_cta || {}) },
+  };
+}

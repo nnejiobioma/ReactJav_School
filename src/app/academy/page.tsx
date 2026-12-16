@@ -16,6 +16,7 @@ import AdminEditableSection from '@/components/admin/AdminEditableSection';
 import AdminSectionEditorModal from '@/components/admin/AdminSectionEditorModal';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';
 import { LocalDataService } from '@/lib/supabase/client';
+import { useSiteData } from '@/components/common/SiteDataProvider';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { SiteContentConfig } from '@/types';
 import { 
@@ -34,8 +35,9 @@ import {
 
 export default function AcademyPage() {
   const router = useRouter();
-  const [siteContent, setSiteContent] = useState<SiteContentConfig>(DEFAULT_SITE_CONTENT);
-  const [tracks, setTracks] = useState<AcademyTrack[]>(ACADEMY_TRACKS);
+  const serverData = useSiteData();
+  const [siteContent, setSiteContent] = useState<SiteContentConfig>(serverData.siteContent);
+  const [tracks, setTracks] = useState<AcademyTrack[]>(serverData.tracks);
   const [isAdmin, setIsAdmin] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState<AcademyTrack | null>(null);
   const [activeEditModal, setActiveEditModal] = useState<{ key: keyof SiteContentConfig; title: string } | null>(null);

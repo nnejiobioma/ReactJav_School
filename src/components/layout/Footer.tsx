@@ -4,13 +4,15 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Database, ShieldCheck, Video, Code2, GraduationCap, Globe, HeartHandshake, Sparkles } from 'lucide-react';
 import { LocalDataService } from '@/lib/supabase/client';
+import { useSiteData } from '@/components/common/SiteDataProvider';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { SiteFooterContent } from '@/types';
 import AdminEditableSection from '@/components/admin/AdminEditableSection';
 import AdminSectionEditorModal from '@/components/admin/AdminSectionEditorModal';
 
 export default function Footer() {
-  const [footerContent, setFooterContent] = useState<SiteFooterContent>(DEFAULT_SITE_CONTENT.footer);
+  const { siteContent: serverSiteContent } = useSiteData();
+  const [footerContent, setFooterContent] = useState<SiteFooterContent>(serverSiteContent.footer || DEFAULT_SITE_CONTENT.footer);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {

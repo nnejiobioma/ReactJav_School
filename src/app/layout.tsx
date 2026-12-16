@@ -8,6 +8,9 @@ import ServerSyncProvider from '@/components/common/ServerSyncProvider';
 import CookieConsentBanner from '@/components/common/CookieConsentBanner';
 import PrivacyPolicyPopup from '@/components/auth/PrivacyPolicyPopup';
 import KeycloakSessionProvider from '@/components/auth/KeycloakSessionProvider';
+import SiteDataProvider from '@/components/common/SiteDataProvider';
+import { getPublicSiteData } from '@/lib/server/publicData';
+import { withSiteContentDefaults } from '@/lib/supabase/defaultSiteContent';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
 // Self-hosted by Next.js: served from this site, preloaded, and with fallback
@@ -36,11 +39,17 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
-export default function RootLayout({
+// Public pages are rendered on the server from live site data, refreshed at
+// most every 60 seconds and immediately when an admin saves.
+export const revalidate = 60;
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { siteContent, tracks } = await getPublicSiteData();
+
   return (
     <html lang="en" className={`${jakarta.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
@@ -65,6 +74,7 @@ export default function RootLayout({
       </head>
       <body>
         <KeycloakSessionProvider>
+          <SiteDataProvider siteContent={withSiteContentDefaults(siteContent)} tracks={tracks}>
           <Navbar />
           <main style={{ minHeight: 'calc(100vh - var(--header-height, 8.75rem))', width: '100%', maxWidth: '100vw', overflowX: 'clip' }}>
             {children}
@@ -74,6 +84,7 @@ export default function RootLayout({
           <ServerSyncProvider />
           <CookieConsentBanner />
           <PrivacyPolicyPopup />
+          </SiteDataProvider>
         </KeycloakSessionProvider>
       </body>
     </html>

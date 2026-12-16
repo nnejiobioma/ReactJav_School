@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -28,10 +28,25 @@ import {
 } from 'lucide-react';
 import { getTutoringWhatsAppUrl, TUTORING_WHATSAPP_DISPLAY } from '@/data/academyTracks';
 
-function ContactPageContent() {
+/**
+ * Reads ?department= and ?track= in its own Suspense boundary, so the rest of
+ * the page can be pre-rendered as HTML instead of a loading placeholder.
+ */
+function ContactQueryReader({ onChange }: { onChange: (dept: string, track: string) => void }) {
   const searchParams = useSearchParams();
-  const queryDept = searchParams.get('department') || 'admissions';
-  const queryTrack = searchParams.get('track') || '';
+  const dept = searchParams.get('department') || 'admissions';
+  const track = searchParams.get('track') || '';
+  useEffect(() => {
+    onChange(dept, track);
+  }, [dept, track, onChange]);
+  return null;
+}
+
+function ContactPageContent() {
+  const [{ queryDept, queryTrack }, setQuery] = useState({ queryDept: 'admissions', queryTrack: '' });
+  const handleQuery = useCallback((dept: string, track: string) => {
+    setQuery({ queryDept: dept, queryTrack: track });
+  }, []);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -173,6 +188,9 @@ function ContactPageContent() {
 
   return (
     <div className="container" style={{ padding: '3rem 1.25rem 7rem', maxWidth: '1180px' }}>
+      <Suspense fallback={null}>
+        <ContactQueryReader onChange={handleQuery} />
+      </Suspense>
       
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
@@ -909,13 +927,5 @@ function ContactPageContent() {
 }
 
 export default function ContactPage() {
-  return (
-    <Suspense fallback={
-      <div className="container" style={{ padding: '6rem 0', textAlign: 'center', color: 'var(--text-secondary)' }}>
-        Loading Contact Form...
-      </div>
-    }>
-      <ContactPageContent />
-    </Suspense>
-  );
+  return <ContactPageContent />;
 }
