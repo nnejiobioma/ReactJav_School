@@ -86,9 +86,6 @@ function AuthContent() {
   const [requiresRecentLogin, setRequiresRecentLogin] = useState(false);
   const [verifiedResetEmail, setVerifiedResetEmail] = useState<string | null>(null);
   const [isSendingResetEmail, setIsSendingResetEmail] = useState(false);
-  const [directResetLink, setDirectResetLink] = useState<string | null>(null);
-  const [directOobCode, setDirectOobCode] = useState<string | null>(null);
-  const [isCopiedLink, setIsCopiedLink] = useState(false);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -295,24 +292,6 @@ function AuthContent() {
       // 1. Dispatch reset email via Firebase Auth client
       const res = await sendPasswordResetFirebase(cleanEmail);
 
-      // 2. Query server API to generate direct reset token if Admin credentials are present
-      try {
-        const directRes = await fetch('/api/auth/reset-link', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: cleanEmail }),
-        });
-        const directData = await directRes.json();
-        if (directData?.success && directData?.link) {
-          setDirectResetLink(directData.link);
-          if (directData.oobCode) {
-            setDirectOobCode(directData.oobCode);
-          }
-        }
-      } catch (directErr) {
-        console.warn('Direct reset link generation notice:', directErr);
-      }
-
       if (!res.success) {
         setErrorMessage(res.error || 'Unable to send password reset email.');
         setIsSubmitting(false);
@@ -345,7 +324,7 @@ function AuthContent() {
 
     setIsSubmitting(true);
     try {
-      const effectiveCode = directOobCode || oobCodeParam;
+      const effectiveCode = oobCodeParam;
       const res = await updatePasswordFirebase(newPassword, currentPassword || undefined, effectiveCode || undefined);
       if (res.success) {
         setToastMessage(res.message || 'Password updated successfully!');
@@ -357,8 +336,6 @@ function AuthContent() {
           setNewPassword('');
           setConfirmPassword('');
           setCurrentPassword('');
-          setDirectOobCode(null);
-          setDirectResetLink(null);
         }, 1800);
       } else {
         if (res.error === 'auth/requires-recent-login' || (res.error && res.error.includes('requires-recent-login'))) {
@@ -390,22 +367,6 @@ function AuthContent() {
     }
     setIsSendingResetEmail(true);
     try {
-      // Also request direct link
-      try {
-        const directRes = await fetch('/api/auth/reset-link', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: targetEmail }),
-        });
-        const directData = await directRes.json();
-        if (directData?.success && directData?.link) {
-          setDirectResetLink(directData.link);
-          if (directData.oobCode) {
-            setDirectOobCode(directData.oobCode);
-          }
-        }
-      } catch {}
-
       const res = await sendPasswordResetFirebase(targetEmail);
       if (res.success) {
         setToastMessage(`Password reset link sent to ${targetEmail}! Check your inbox.`);
@@ -828,65 +789,6 @@ function AuthContent() {
                   </ul>
                 </div>
 
-                {/* Instant Direct Reset Bypass Button (when available) */}
-                {directOobCode ? (
-                  <div style={{
-                    padding: '1.15rem',
-                    borderRadius: '0.75rem',
-                    background: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-subtle)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.75rem',
-                  }}>
-                    <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-                      <strong style={{ color: 'var(--text-primary)' }}>⚡ Instant Reset Available:</strong><br />
-                      No need to wait for email delivery. You can reset your password immediately below:
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setVerifiedResetEmail(email);
-                        setActiveTab('reset');
-                      }}
-                      className="btn btn-primary"
-                      style={{
-                        width: '100%',
-                        justifyContent: 'center',
-                        gap: '0.5rem',
-                        fontWeight: 700,
-                        background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-                        padding: '0.75rem 1rem',
-                      }}
-                    >
-                      <KeyRound size={16} />
-                      <span>Reset Password Directly Now</span>
-                    </button>
-                    {directResetLink && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          navigator.clipboard.writeText(directResetLink);
-                          setIsCopiedLink(true);
-                          setTimeout(() => setIsCopiedLink(false), 2000);
-                        }}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          color: 'var(--primary)',
-                          fontSize: '0.78rem',
-                          cursor: 'pointer',
-                          textDecoration: 'underline',
-                          textAlign: 'center',
-                          padding: '0.2rem',
-                          fontWeight: 700,
-                        }}
-                      >
-                        {isCopiedLink ? '✓ Direct Link Copied to Clipboard!' : 'Copy Direct Reset Link'}
-                      </button>
-                    )}
-                  </div>
-                ) : (
                   <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
                     <button
                       type="button"
@@ -907,7 +809,6 @@ function AuthContent() {
                       <span>Create New Account</span>
                     </button>
                   </div>
-                )}
               </div>
             ) : (
               <form onSubmit={handleForgotSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -1036,7 +937,7 @@ function AuthContent() {
                 )}
 
                 {/* Current password for re-authentication when required */}
-                {(requiresRecentLogin || (!(directOobCode || oobCodeParam) && !!currentUser)) && (
+                {(requiresRecentLogin || (!oobCodeParam && !!currentUser)) && (
                   <div>
                     <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block', marginBottom: '0.4rem' }}>
                       Current Password {requiresRecentLogin && <span style={{ color: '#d97706', fontWeight: 700 }}>* (Required to verify identity)</span>}
