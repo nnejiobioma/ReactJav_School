@@ -36,6 +36,7 @@ export default function HomePage() {
 
   useEffect(() => {
     setCourses(LocalDataService.getCourses());
+    LocalDataService.loadCourseCatalog().then(setCourses);
     setCurrentUser(LocalDataService.getCurrentUser());
     setSiteContent(LocalDataService.getSiteContent());
 

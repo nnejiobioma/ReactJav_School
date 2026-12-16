@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Course, Profile } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
+import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatCurrency, formatDuration } from '@/lib/utils';
 import AdminEditableSection from '@/components/admin/AdminEditableSection';
 import AdminCourseOutlineModal from '@/components/course/AdminCourseOutlineModal';

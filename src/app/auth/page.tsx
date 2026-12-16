@@ -28,7 +28,7 @@ import {
   sendPasswordResetEmail, 
   updateUserPassword 
 } from '@/lib/supabase/auth';
-import { Profile } from '@/types';
+import { Profile, Course } from '@/types';
 import { hasAcceptedCookies, acceptCookies } from '@/lib/cookies';
 import { 
   signInWithFirebase, 
@@ -60,7 +60,14 @@ function AuthContent() {
       targetCourseId = decodeURIComponent(match[1]);
     }
   }
-  const selectedCourse = targetCourseId ? LocalDataService.getCourseById(targetCourseId) : null;
+  // Course being enrolled in (from the catalog; cached copy first, then fresh)
+  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  useEffect(() => {
+    if (!targetCourseId) return;
+    const pick = (courses: Course[]) => setSelectedCourse(courses.find((c) => c.id === targetCourseId) || null);
+    pick(LocalDataService.getCourses());
+    LocalDataService.loadCourseCatalog().then(pick);
+  }, [targetCourseId]);
   const isEnrolling = !!selectedCourse || !!courseIdParam || (redirectUrl?.includes('subscribe') ?? false);
 
   const [activeTab, setActiveTab] = useState<'signin' | 'signup' | 'forgot' | 'reset'>(

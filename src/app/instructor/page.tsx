@@ -29,6 +29,7 @@ import {
 import { Course, Profile } from '@/types';
 import { AcademyTrack, ACADEMY_TRACKS } from '@/data/academyTracks';
 import { LocalDataService } from '@/lib/supabase/client';
+import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatCurrency } from '@/lib/utils';
 import TutoringAttendanceTracker from '@/components/attendance/TutoringAttendanceTracker';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';

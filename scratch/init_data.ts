@@ -1,5 +1,5 @@
 import { DEFAULT_SITE_CONTENT } from '../src/lib/supabase/defaultSiteContent';
-import { INITIAL_COURSES } from '../src/lib/supabase/mockData';
+import { INITIAL_COURSES } from '../src/lib/supabase/courseData';
 import { ACADEMY_TRACKS } from '../src/data/academyTracks';
 import fs from 'fs';
 import path from 'path';

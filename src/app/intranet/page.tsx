@@ -26,6 +26,7 @@ import {
 import IntranetGuard from '@/components/intranet/IntranetGuard';
 import { Profile, IntranetBulletin, CBTExam, LiveRoom, Course } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
+import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import StudentRecordModal from '@/components/student/StudentRecordModal';
 

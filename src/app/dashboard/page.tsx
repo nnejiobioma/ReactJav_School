@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { Course, Profile, LearningCheckpoint } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
+import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatDuration, formatTimeMMSS } from '@/lib/utils';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import StudentRecordModal from '@/components/student/StudentRecordModal';

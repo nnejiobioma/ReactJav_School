@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { Course, Lesson, Profile, LessonQaItem, LessonResourceItem } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
+import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import AccessGuard from '@/components/auth/AccessGuard';
 import VideoPlayer from '@/components/player/VideoPlayer';
 import LessonSidebar from '@/components/player/LessonSidebar';
