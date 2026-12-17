@@ -12,6 +12,186 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_iaw_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "Browser code can be read by anyone. Covered in Modules 1 and 2."
+  },
+  "q_iaw_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "Providers charge per input and output token. Covered in Modules 1 and 7."
+  },
+  "q_iaw_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "The first words appear in under a second. Covered in Module 2."
+  },
+  "q_iaw_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "It stops the model guessing about your business. Covered in Module 3."
+  },
+  "q_iaw_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "“Puncture” can find “Fixing a flat tyre”. Covered in Module 4."
+  },
+  "q_iaw_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "Your code can then act on it reliably. Covered in Module 5."
+  },
+  "q_iaw_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Phone photos often include location. Covered in Module 6."
+  },
+  "q_iaw_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "Covered in Module 7."
+  },
+  "q_iaw_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "It shows whether a change helped. Covered in Modules 7 and 8."
+  },
+  "q_iaw_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Honest gaps beat invented answers. Covered in Module 3."
+  },
+  "q_iaw_01": {
+    "correct_option_index": 0,
+    "explanation": "Keys in browser code or public files can be found and abused."
+  },
+  "q_iaw_02": {
+    "correct_option_index": 1,
+    "explanation": "Cheap checks first; model calls cost money."
+  },
+  "q_iaw_03": {
+    "correct_option_index": 2,
+    "explanation": "Refusals are normal; handle them with a fallback."
+  },
+  "q_iaw_04": {
+    "correct_option_index": 3,
+    "explanation": "You stop paying for tokens nobody will read."
+  },
+  "q_iaw_05": {
+    "correct_option_index": 0,
+    "explanation": "Characters such as £ can span chunk boundaries."
+  },
+  "q_iaw_06": {
+    "correct_option_index": 1,
+    "explanation": "Never trap people in a bot."
+  },
+  "q_iaw_07": {
+    "correct_option_index": 2,
+    "explanation": "Limits control cost and keep the model focused."
+  },
+  "q_iaw_08": {
+    "correct_option_index": 0,
+    "explanation": "Chunks should make sense on their own."
+  },
+  "q_iaw_09": {
+    "correct_option_index": 3,
+    "explanation": "Honest gaps beat guesses."
+  },
+  "q_iaw_10": {
+    "correct_option_index": 1,
+    "explanation": "Don’t trust URLs the model might invent."
+  },
+  "q_iaw_11": {
+    "correct_option_index": 1,
+    "explanation": "Semantic search matches meaning."
+  },
+  "q_iaw_12": {
+    "correct_option_index": 0,
+    "explanation": "Hybrid search gets the best of both."
+  },
+  "q_iaw_13": {
+    "correct_option_index": 2,
+    "explanation": "Score += 1 / (k + rank)."
+  },
+  "q_iaw_14": {
+    "correct_option_index": 3,
+    "explanation": "Generating on every view costs per visit and shows unchecked text."
+  },
+  "q_iaw_15": {
+    "correct_option_index": 1,
+    "explanation": "A mistranslated safety warning can cause real harm."
+  },
+  "q_iaw_16": {
+    "correct_option_index": 3,
+    "explanation": "The model can’t invent a new category."
+  },
+  "q_iaw_17": {
+    "correct_option_index": 0,
+    "explanation": "The model extracts; your code decides."
+  },
+  "q_iaw_18": {
+    "correct_option_index": 2,
+    "explanation": "Save first; never lose a booking."
+  },
+  "q_iaw_19": {
+    "correct_option_index": 1,
+    "explanation": "Start at the lowest level that works."
+  },
+  "q_iaw_20": {
+    "correct_option_index": 2,
+    "explanation": "No AI call per visit."
+  },
+  "q_iaw_21": {
+    "correct_option_index": 0,
+    "explanation": "Describe, don’t diagnose."
+  },
+  "q_iaw_22": {
+    "correct_option_index": 2,
+    "explanation": "Names and claimed types can be faked."
+  },
+  "q_iaw_23": {
+    "correct_option_index": 1,
+    "explanation": "Smaller, cleaner images."
+  },
+  "q_iaw_24": {
+    "correct_option_index": 3,
+    "explanation": "Recognition mishears names and numbers."
+  },
+  "q_iaw_25": {
+    "correct_option_index": 0,
+    "explanation": "Voice is an extra, never the only way."
+  },
+  "q_iaw_26": {
+    "correct_option_index": 1,
+    "explanation": "Any user-generated content could contain instructions."
+  },
+  "q_iaw_27": {
+    "correct_option_index": 2,
+    "explanation": "No prompt fully prevents injection."
+  },
+  "q_iaw_28": {
+    "correct_option_index": 3,
+    "explanation": "Treat output as untrusted."
+  },
+  "q_iaw_29": {
+    "correct_option_index": 0,
+    "explanation": "$0.012 + $0.005."
+  },
+  "q_iaw_30": {
+    "correct_option_index": 1,
+    "explanation": "Test “I don’t know” and attacks too."
+  },
+  "q_iaw_31": {
+    "correct_option_index": 3,
+    "explanation": "Fix content; re-index nightly."
+  },
+  "q_iaw_32": {
+    "correct_option_index": 0,
+    "explanation": "Search used local embeddings only."
+  },
+  "q_iaw_33": {
+    "correct_option_index": 1,
+    "explanation": "A gradual launch limits risk."
+  },
+  "q_iaw_34": {
+    "correct_option_index": 2,
+    "explanation": "Models can behave differently on your questions."
+  },
+  "q_iaw_35": {
+    "correct_option_index": 3,
+    "explanation": "Write it before building."
+  },
   "q_wdai_pre_1": {
     "correct_option_index": 0,
     "explanation": "Personas keep the team focused on real users’ needs. Covered in Module 2."
@@ -2880,10 +3060,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_iaw_01": {
-    "correct_option_index": 0,
-    "explanation": "Storing API keys in server-side environment variables prevents attackers from extracting your credentials from browser DevTools."
-  },
   "q_cwai_01": {
     "correct_option_index": 0,
     "explanation": "Explicit type contracts and automated tests catch subtle logic errors immediately and keep AI-generated code maintainable."
@@ -2891,6 +3067,198 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "iaw_q_01": {
+    "correct_option_index": 0,
+    "explanation": "Check for a simpler fix first."
+  },
+  "iaw_q_02": {
+    "correct_option_index": 1,
+    "explanation": "Exact tasks are cheaper and always right in code."
+  },
+  "iaw_q_03": {
+    "correct_option_index": 2,
+    "explanation": "A safety net against shipping secrets to the browser."
+  },
+  "iaw_q_04": {
+    "correct_option_index": 3,
+    "explanation": "NEXT_PUBLIC_ variables are sent to the browser."
+  },
+  "iaw_q_05": {
+    "correct_option_index": 0,
+    "explanation": "It caps the output."
+  },
+  "iaw_q_06": {
+    "correct_option_index": 1,
+    "explanation": "Assume it has been found."
+  },
+  "iaw_q_07": {
+    "correct_option_index": 2,
+    "explanation": "Use a shared store for live sites."
+  },
+  "iaw_q_08": {
+    "correct_option_index": 3,
+    "explanation": "429 means too many requests."
+  },
+  "iaw_q_09": {
+    "correct_option_index": 0,
+    "explanation": "Every token costs money."
+  },
+  "iaw_q_10": {
+    "correct_option_index": 1,
+    "explanation": "Treat the system prompt as private but not secret."
+  },
+  "iaw_q_11": {
+    "correct_option_index": 2,
+    "explanation": "Chat answers are personal."
+  },
+  "iaw_q_12": {
+    "correct_option_index": 3,
+    "explanation": "Never match error text."
+  },
+  "iaw_q_13": {
+    "correct_option_index": 0,
+    "explanation": "Visitors stay in control."
+  },
+  "iaw_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Browser history is untrusted but limited in effect."
+  },
+  "iaw_q_15": {
+    "correct_option_index": 2,
+    "explanation": "Similar meanings have similar embeddings."
+  },
+  "iaw_q_16": {
+    "correct_option_index": 3,
+    "explanation": "Embeddings from different models can’t be compared."
+  },
+  "iaw_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Defends against indirect injection."
+  },
+  "iaw_q_18": {
+    "correct_option_index": 1,
+    "explanation": "The assistant repeats whatever it is given."
+  },
+  "iaw_q_19": {
+    "correct_option_index": 2,
+    "explanation": "Hence hybrid search."
+  },
+  "iaw_q_20": {
+    "correct_option_index": 3,
+    "explanation": "Chat answers may be personal."
+  },
+  "iaw_q_21": {
+    "correct_option_index": 0,
+    "explanation": "Harbour: 18% to 4%."
+  },
+  "iaw_q_22": {
+    "correct_option_index": 1,
+    "explanation": "Catches changes that break other searches."
+  },
+  "iaw_q_23": {
+    "correct_option_index": 2,
+    "explanation": "Good alt text depends on why the image is there."
+  },
+  "iaw_q_24": {
+    "correct_option_index": 3,
+    "explanation": "AI drafts; people decide."
+  },
+  "iaw_q_25": {
+    "correct_option_index": 0,
+    "explanation": "Always handle null."
+  },
+  "iaw_q_26": {
+    "correct_option_index": 1,
+    "explanation": "Unsure results go to a person."
+  },
+  "iaw_q_27": {
+    "correct_option_index": 2,
+    "explanation": "Choose models by testing."
+  },
+  "iaw_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Send only what’s needed."
+  },
+  "iaw_q_29": {
+    "correct_option_index": 0,
+    "explanation": "Rules first."
+  },
+  "iaw_q_30": {
+    "correct_option_index": 1,
+    "explanation": "Check the rules where you operate."
+  },
+  "iaw_q_31": {
+    "correct_option_index": 2,
+    "explanation": "Keep important words under your control."
+  },
+  "iaw_q_32": {
+    "correct_option_index": 3,
+    "explanation": "Remove metadata before storing or sending."
+  },
+  "iaw_q_33": {
+    "correct_option_index": 0,
+    "explanation": "sharp drops metadata in the output."
+  },
+  "iaw_q_34": {
+    "correct_option_index": 1,
+    "explanation": "Be honest about limits."
+  },
+  "iaw_q_35": {
+    "correct_option_index": 2,
+    "explanation": "Use the browser or a speech service."
+  },
+  "iaw_q_36": {
+    "correct_option_index": 3,
+    "explanation": "Voice is an extra."
+  },
+  "iaw_q_37": {
+    "correct_option_index": 0,
+    "explanation": "Least privilege."
+  },
+  "iaw_q_38": {
+    "correct_option_index": 1,
+    "explanation": "Defend with limits, caps and a kill switch."
+  },
+  "iaw_q_39": {
+    "correct_option_index": 2,
+    "explanation": "Only https links on your host are allowed."
+  },
+  "iaw_q_40": {
+    "correct_option_index": 3,
+    "explanation": "Put changing parts after the cached prefix."
+  },
+  "iaw_q_41": {
+    "correct_option_index": 0,
+    "explanation": "Monitor without collecting personal data."
+  },
+  "iaw_q_42": {
+    "correct_option_index": 1,
+    "explanation": "The chunker fix added 5 points."
+  },
+  "iaw_q_43": {
+    "correct_option_index": 2,
+    "explanation": "AI can only be as good as the pages."
+  },
+  "iaw_q_44": {
+    "correct_option_index": 3,
+    "explanation": "Always review generated code."
+  },
+  "iaw_q_45": {
+    "correct_option_index": 0,
+    "explanation": "Most “not helpful” answers pointed to content gaps."
+  },
+  "iaw_q_46": {
+    "correct_option_index": 1,
+    "explanation": "Down from 120."
+  },
+  "iaw_q_47": {
+    "correct_option_index": 2,
+    "explanation": "Plan before building."
+  },
+  "iaw_q_48": {
+    "correct_option_index": 3,
+    "explanation": "Catch regressions early."
+  },
   "wdai_q_01": {
     "correct_option_index": 0,
     "explanation": "Designers and developers work closely, but have different jobs."
