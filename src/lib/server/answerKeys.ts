@@ -12,6 +12,186 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_wda_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "HTML is the structure; CSS the look; JavaScript the behaviour. Covered in Module 1."
+  },
+  "q_wda_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "DNS works like a phone book for the web. Covered in Module 1."
+  },
+  "q_wda_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "Semantic elements say what each part is. Covered in Module 2."
+  },
+  "q_wda_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Default styles for phones; min-width media queries for larger screens. Covered in Module 3."
+  },
+  "q_wda_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "JavaScript finds and changes nodes in the DOM. Covered in Module 4."
+  },
+  "q_wda_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "Browser checks are for convenience; server checks are for safety. Covered in Module 4."
+  },
+  "q_wda_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Dev tools’ Console shows errors with the file and line. Covered in Module 5."
+  },
+  "q_wda_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "Props are read-only inputs; state is remembered data. Covered in Module 6."
+  },
+  "q_wda_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "Anything in front-end code is visible to everyone. Covered in Module 7."
+  },
+  "q_wda_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "You are responsible for the code. Covered throughout, and in Module 8."
+  },
+  "q_wda_01": {
+    "correct_option_index": 1,
+    "explanation": "Small, well-specified steps give better code that you can check."
+  },
+  "q_wda_02": {
+    "correct_option_index": 2,
+    "explanation": "Without it, phones show a zoomed-out desktop page."
+  },
+  "q_wda_03": {
+    "correct_option_index": 3,
+    "explanation": "Describe what matters about the image in context."
+  },
+  "q_wda_04": {
+    "correct_option_index": 0,
+    "explanation": "Links go somewhere; buttons do something, and work with the keyboard."
+  },
+  "q_wda_05": {
+    "correct_option_index": 1,
+    "explanation": "AI fills gaps with guesses; tell it not to invent content."
+  },
+  "q_wda_06": {
+    "correct_option_index": 1,
+    "explanation": "A class is more specific than an element selector."
+  },
+  "q_wda_07": {
+    "correct_option_index": 2,
+    "explanation": "Padding is inside the border; margin is outside."
+  },
+  "q_wda_08": {
+    "correct_option_index": 0,
+    "explanation": "Grid arranges items in two directions at once."
+  },
+  "q_wda_09": {
+    "correct_option_index": 3,
+    "explanation": "Mobile first adds styles as screens get wider, with min-width."
+  },
+  "q_wda_10": {
+    "correct_option_index": 1,
+    "explanation": "Variables keep colours and spacing consistent."
+  },
+  "q_wda_11": {
+    "correct_option_index": 0,
+    "explanation": "Without defer, a script may look for elements that don’t exist yet."
+  },
+  "q_wda_12": {
+    "correct_option_index": 3,
+    "explanation": "A wrong selector or a script that ran too early returns null."
+  },
+  "q_wda_13": {
+    "correct_option_index": 2,
+    "explanation": "Use textContent for text, especially text from visitors or APIs."
+  },
+  "q_wda_14": {
+    "correct_option_index": 1,
+    "explanation": "Browser checks can be skipped; the server must check again."
+  },
+  "q_wda_15": {
+    "correct_option_index": 0,
+    "explanation": "fetch only fails on network errors; check the status yourself."
+  },
+  "q_wda_16": {
+    "correct_option_index": 2,
+    "explanation": "A more specific or later rule won."
+  },
+  "q_wda_17": {
+    "correct_option_index": 3,
+    "explanation": "Context lets the AI find the real cause."
+  },
+  "q_wda_18": {
+    "correct_option_index": 0,
+    "explanation": "WCAG recommends at least 4.5:1 for normal text."
+  },
+  "q_wda_19": {
+    "correct_option_index": 1,
+    "explanation": "Large images are the most common cause of slow pages."
+  },
+  "q_wda_20": {
+    "correct_option_index": 2,
+    "explanation": "Use real HTML first; wrong ARIA is worse than none."
+  },
+  "q_wda_21": {
+    "correct_option_index": 1,
+    "explanation": "class is a reserved word in JavaScript, so JSX uses className."
+  },
+  "q_wda_22": {
+    "correct_option_index": 3,
+    "explanation": "Always use the setter so React knows to redraw."
+  },
+  "q_wda_23": {
+    "correct_option_index": 0,
+    "explanation": "Keys help React track items; use IDs, not random values."
+  },
+  "q_wda_24": {
+    "correct_option_index": 2,
+    "explanation": "Folders become pages; page.js is the page itself."
+  },
+  "q_wda_25": {
+    "correct_option_index": 1,
+    "explanation": "Components are server components by default; interactive ones need 'use client'."
+  },
+  "q_wda_26": {
+    "correct_option_index": 3,
+    "explanation": "Secrets and generated files stay out of Git."
+  },
+  "q_wda_27": {
+    "correct_option_index": 0,
+    "explanation": "The key stays in Git history; bots scan for leaked keys."
+  },
+  "q_wda_28": {
+    "correct_option_index": 1,
+    "explanation": "NEXT_PUBLIC_ variables are deliberately public."
+  },
+  "q_wda_29": {
+    "correct_option_index": 2,
+    "explanation": "Helpful, accurate content and clear structure matter most."
+  },
+  "q_wda_30": {
+    "correct_option_index": 3,
+    "explanation": "Many businesses lose their site when the builder moves on."
+  },
+  "q_wda_31": {
+    "correct_option_index": 0,
+    "explanation": "Rosie’s brief set targets for calls and online orders."
+  },
+  "q_wda_32": {
+    "correct_option_index": 2,
+    "explanation": "Invented content is one of the most common AI mistakes."
+  },
+  "q_wda_33": {
+    "correct_option_index": 1,
+    "explanation": "A smaller site that works well beats a bigger one that doesn’t."
+  },
+  "q_wda_34": {
+    "correct_option_index": 3,
+    "explanation": "Make sure messages arrive where they should."
+  },
+  "q_wda_35": {
+    "correct_option_index": 0,
+    "explanation": "Real users find problems you won’t."
+  },
   "q_cap_pre_1": {
     "correct_option_index": 0,
     "explanation": "Start with a problem, not a technology. Covered in Module 1."
@@ -2540,10 +2720,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_wda_01": {
-    "correct_option_index": 0,
-    "explanation": "Decomposing web applications into well-specified, modular components produces clean, maintainable, and bug-free code."
-  },
   "q_wdai_01": {
     "correct_option_index": 0,
     "explanation": "Design tokens ensure visual consistency so AI-generated sections look like part of a unified product rather than disconnected templates."
@@ -2559,6 +2735,198 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "wda_q_01": {
+    "correct_option_index": 1,
+    "explanation": "200 is OK, 404 not found, 500 a server error."
+  },
+  "wda_q_02": {
+    "correct_option_index": 2,
+    "explanation": "JavaScript is the behaviour layer."
+  },
+  "wda_q_03": {
+    "correct_option_index": 0,
+    "explanation": "Static sites are fast, cheap and secure."
+  },
+  "wda_q_04": {
+    "correct_option_index": 3,
+    "explanation": "It stops others reading or changing what’s sent."
+  },
+  "wda_q_05": {
+    "correct_option_index": 1,
+    "explanation": "Never use code you can’t explain."
+  },
+  "wda_q_06": {
+    "correct_option_index": 2,
+    "explanation": "Secrets and personal data stay out of prompts."
+  },
+  "wda_q_07": {
+    "correct_option_index": 0,
+    "explanation": "The head holds information about the page."
+  },
+  "wda_q_08": {
+    "correct_option_index": 3,
+    "explanation": "One h1 for the main title, then h2 and h3."
+  },
+  "wda_q_09": {
+    "correct_option_index": 1,
+    "explanation": "Use alt=\"\" for purely decorative images."
+  },
+  "wda_q_10": {
+    "correct_option_index": 2,
+    "explanation": "One main element per page."
+  },
+  "wda_q_11": {
+    "correct_option_index": 3,
+    "explanation": "Context, task, content, rules and output."
+  },
+  "wda_q_12": {
+    "correct_option_index": 0,
+    "explanation": "You stay in control of the code."
+  },
+  "wda_q_13": {
+    "correct_option_index": 1,
+    "explanation": "A dot means class; a hash means ID."
+  },
+  "wda_q_14": {
+    "correct_option_index": 2,
+    "explanation": "Sizes behave as you expect."
+  },
+  "wda_q_15": {
+    "correct_option_index": 0,
+    "explanation": "This helps people with low vision."
+  },
+  "wda_q_16": {
+    "correct_option_index": 3,
+    "explanation": "The classic Flexbox centring pattern."
+  },
+  "wda_q_17": {
+    "correct_option_index": 1,
+    "explanation": "A responsive grid with no media queries."
+  },
+  "wda_q_18": {
+    "correct_option_index": 2,
+    "explanation": "Look for fixed widths, big images or long words."
+  },
+  "wda_q_19": {
+    "correct_option_index": 0,
+    "explanation": "const for values that stay; let for ones that change."
+  },
+  "wda_q_20": {
+    "correct_option_index": 3,
+    "explanation": "It uses CSS selectors and returns the first match, or null."
+  },
+  "wda_q_21": {
+    "correct_option_index": 1,
+    "explanation": "Each language does its own job."
+  },
+  "wda_q_22": {
+    "correct_option_index": 2,
+    "explanation": "Use it when there is a problem to fix first."
+  },
+  "wda_q_23": {
+    "correct_option_index": 0,
+    "explanation": "The service emails you each submission."
+  },
+  "wda_q_24": {
+    "correct_option_index": 3,
+    "explanation": "Keep secret keys on the server."
+  },
+  "wda_q_25": {
+    "correct_option_index": 1,
+    "explanation": "Use it to find 404s and slow files."
+  },
+  "wda_q_26": {
+    "correct_option_index": 2,
+    "explanation": "Errors show the file and position."
+  },
+  "wda_q_27": {
+    "correct_option_index": 0,
+    "explanation": "Find the exact steps that make it happen."
+  },
+  "wda_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Find out which rule is winning instead."
+  },
+  "wda_q_29": {
+    "correct_option_index": 1,
+    "explanation": "Check you can reach everything and see focus."
+  },
+  "wda_q_30": {
+    "correct_option_index": 2,
+    "explanation": "Good for images further down the page."
+  },
+  "wda_q_31": {
+    "correct_option_index": 0,
+    "explanation": "Components are written in JSX and reused."
+  },
+  "wda_q_32": {
+    "correct_option_index": 3,
+    "explanation": "State is the data a component changes."
+  },
+  "wda_q_33": {
+    "correct_option_index": 1,
+    "explanation": "In React you change the data and React updates the page."
+  },
+  "wda_q_34": {
+    "correct_option_index": 2,
+    "explanation": "Put the header, nav and footer there once."
+  },
+  "wda_q_35": {
+    "correct_option_index": 0,
+    "explanation": "It still needs good alt text."
+  },
+  "wda_q_36": {
+    "correct_option_index": 3,
+    "explanation": "Easier to fix locally than on a live site."
+  },
+  "wda_q_37": {
+    "correct_option_index": 1,
+    "explanation": "git push uploads; git commit saves locally."
+  },
+  "wda_q_38": {
+    "correct_option_index": 2,
+    "explanation": "Small commits make it easy to go back."
+  },
+  "wda_q_39": {
+    "correct_option_index": 0,
+    "explanation": "Every push deploys; previews let you check first."
+  },
+  "wda_q_40": {
+    "correct_option_index": 3,
+    "explanation": "It names the problem, file and often the line."
+  },
+  "wda_q_41": {
+    "correct_option_index": 1,
+    "explanation": "Unique for each page, main topic first."
+  },
+  "wda_q_42": {
+    "correct_option_index": 2,
+    "explanation": "Losing those accounts means losing the site."
+  },
+  "wda_q_43": {
+    "correct_option_index": 0,
+    "explanation": "It guides every decision that follows."
+  },
+  "wda_q_44": {
+    "correct_option_index": 3,
+    "explanation": "Put what matters most at the top."
+  },
+  "wda_q_45": {
+    "correct_option_index": 1,
+    "explanation": "Three 4 MB photos became about 120 KB each."
+  },
+  "wda_q_46": {
+    "correct_option_index": 2,
+    "explanation": "A screen-reader user still found a problem Lighthouse missed."
+  },
+  "wda_q_47": {
+    "correct_option_index": 0,
+    "explanation": "Waiting for content is the most common delay."
+  },
+  "wda_q_48": {
+    "correct_option_index": 3,
+    "explanation": "Simple, fast and easy to maintain."
+  },
   "cap_q_01": {
     "correct_option_index": 1,
     "explanation": "Start with a problem real people have, not a technology."

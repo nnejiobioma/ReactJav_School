@@ -25600,22 +25600,23 @@ The final test covers the whole course: 42 questions in 60 minutes, and you need
     instructor_id: 'usr_instructor_001',
     title: 'Website Development with AI',
     slug: 'website-development-with-ai',
-    description: 'Build, style, debug, and deploy modern responsive websites and full-stack web applications using AI coding assistants, generative UI workflows, and modern web standards—from idea to live production deployment in record time.',
+    description: 'Build real websites from scratch and put them online, with an AI coding assistant as your helper. Start with how websites work, then learn semantic HTML, CSS with Flexbox, Grid and mobile-first responsive layouts, and JavaScript for menus, forms and data from APIs. Learn to debug with browser dev tools, make sites accessible and fast, and build a multi-page site with React and Next.js. Then save your work with Git and GitHub, deploy it to a live address with your own domain, and cover SEO, security and maintenance. All the way through, you’ll learn to write clear specs and prompts, review every line the AI gives you and catch its common mistakes. A worked example, a small bakery’s website, grows from one page to a live site, and you finish by launching your own. Starts with a quick check of what you already know and ends with a timed final test.',
     category: 'Applied AI & Automation',
     track: 'Applied AI & Automation',
     level: 'Beginner',
-    outcome_hook: 'Build and deploy modern, responsive websites and web apps 5x faster using AI-assisted web development.',
+    outcome_hook: 'Build, test and launch real, responsive websites, using an AI assistant while staying in charge of the code.',
     duration_weeks: 8,
-    weekly_hours: '10-14 hrs/week',
+    weekly_hours: '4-5 hrs/week',
     skills: [
-      'AI-Assisted Web Development',
-      'HTML, CSS & Modern JavaScript',
-      'React & Next.js with AI Copilots',
-      'Generative UI Prototyping',
-      'AI Debugging & Refactoring',
-      'Cloud Deployment & SEO',
+      'Semantic HTML',
+      'CSS, Flexbox & Grid',
+      'Responsive, Mobile-first Design',
+      'JavaScript, the DOM & Forms',
+      'Prompting & Reviewing AI Code',
+      'Debugging & Accessibility',
+      'React & Next.js',
+      'Git, Deployment & SEO',
     ],
-    sponsorship_note: 'Sponsored / $0 Upfront',
     is_now_open: true,
     is_popular: true,
     cohort_date: 'Rolling Admissions',
@@ -25626,72 +25627,3860 @@ The final test covers the whole course: 42 questions in 60 minutes, and you need
     enrollments_count: 6150,
     average_rating: 4.97,
     reviews_count: 820,
+    final_exam_id: 'cbt_website_dev_ai_11',
+    content_version: 2,
     instructor: DEFAULT_INSTRUCTOR_PROFILE,
     sections: [
       {
-        id: 'sec_wda_01',
+        id: 'sec_wda_00',
         course_id: 'crs_website_dev_ai_11',
-        title: 'Module 1: AI-First Web Design, Frontend Engineering & Responsive UI',
+        title: 'Module 1: Getting started',
         position: 1,
         lessons: [
           {
-            id: 'les_wda_01_01',
-            summary:
-              'This lesson shows how to describe a website to an AI coding assistant and turn that description into a real site that works on phones and computers. You learn to ask for clean page structure, flexible layouts and features that everyone can use.',
-            section_id: 'sec_wda_01',
-            title: '1.1 From Wireframe Prompt to Live Responsive Website with AI Coding Copilots',
-            type: 'video',
-            video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-            content: 'Learn how to prompt AI coding assistants to scaffold semantic HTML5, modern CSS Grid/Flexbox layouts, interactive React components, and accessible design systems.',
-            duration_seconds: 550,
+            id: 'les_wda_00_00',
+            section_id: 'sec_wda_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each of the eight modules, a suggested eight-week study plan, the tools you need, how the quizzes and the final test work, and exactly what you need to do to pass.',
+            implementation_tip: 'Make one folder for all your course work now, and keep every practice page in it. You will reuse a lot of it later.',
+            content: `### Welcome to Website Development with AI
+
+Welcome! In this course you'll learn to build real websites, from a single page to a multi-page site with a working form, and put them online for anyone to visit. You'll learn the three languages every website is made of (HTML, CSS and JavaScript), take your first steps with React and Next.js, and learn to test, fix and publish your work.
+
+All the way through, you'll use an **AI coding assistant** as your helper. AI can write a lot of code quickly, but it also makes mistakes, invents things and writes code that's hard to maintain. So this course teaches you to work **with** AI the way professionals do: you describe what you want clearly, read and understand what it gives you, test it, and stay in charge of the result.
+
+Please read this guide before you start. It explains how the course works, what's in each module and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Explain how websites work, from typing an address to seeing a page.
+- Write clean, semantic HTML for real pages and forms.
+- Style pages with CSS, including Flexbox, Grid and mobile-first responsive layouts.
+- Add interactivity with JavaScript: menus, form checks and data loaded from an API.
+- Write clear specs and prompts for an AI assistant, and review and fix what it produces.
+- Debug problems with browser dev tools, and make sites accessible and fast.
+- Build a small multi-page site with React components and Next.js.
+- Save your work with Git and GitHub, deploy it to a live address, and set up basic SEO.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Beginner. No coding experience needed |
+| **Length** | 8 weeks at about 4 to 5 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | 8 |
+| **Lessons** | This guide, 16 reading lessons and 8 quizzes |
+| **Reading time** | About 8 hours 30 minutes including quizzes, plus practice |
+| **Final test** | 48 questions, 70 minutes, 70% to pass |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. Each module teaches one part of building a website, with plenty of diagrams and short code examples. Every lesson ends with a **Your turn** step: a small piece of practice on your own site.
+
+**A running example.** Throughout the course you'll follow the website for *Rosie's Bakery*, a made-up small bakery. It starts as one plain HTML page and grows, module by module, into a live, responsive, multi-page site with an online order form. In Module 8 you'll see the whole project from brief to launch, then plan your own.
+
+**Working with AI.** Each lesson shows how to use an AI assistant for that topic: what to ask, what to check, and the mistakes AI commonly makes. You can use any AI chat assistant or one built into your code editor. You don't need a paid plan.
+
+Every reading lesson has the same layout: a short summary, the main lesson with diagrams and examples, a **Your turn** step, key points and a practical tip. Below each lesson you'll find tabs for **Notes** (key points and "Words to know"), **your own study notes**, and **Q&A**.
+
+When you finish a reading lesson, click **Mark complete**. Quizzes are marked complete automatically when you pass.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Reading time |
+|---|---|---|
+| **1. Getting started** | A starting quiz; how websites work; your toolkit and how to work safely with an AI assistant | About 1 hour 10 minutes |
+| **2. HTML with AI** | Page structure and semantic HTML; prompting AI to build pages and reviewing what it gives you | About 1 hour |
+| **3. CSS and responsive layout** | CSS basics and the box model; Flexbox, Grid and mobile-first design | About 1 hour 10 minutes |
+| **4. JavaScript and interactivity** | The DOM and events; forms, validation and loading data from an API | About 1 hour 10 minutes |
+| **5. Debugging and quality** | Dev tools and debugging with AI; accessibility, performance and testing | About 1 hour |
+| **6. From pages to apps** | React components, props and state; a multi-page Next.js site | About 1 hour 10 minutes |
+| **7. Shipping it** | Git, GitHub and deploying; SEO, security basics and maintenance | About 1 hour |
+| **8. Project** | A worked project from brief to launch; planning and launching your own site | About 1 hour |
+
+#### 5. A suggested study plan
+
+| Week | Study and practice | About |
+|---|---|---|
+| **Week 1** | This guide and Module 1: set up your tools | 4 hours |
+| **Week 2** | Module 2: build your first pages | 4 hours |
+| **Week 3** | Module 3: style them and make them responsive | 5 hours |
+| **Week 4** | Module 4: add interactivity and a form | 5 hours |
+| **Week 5** | Module 5: debug, test and improve accessibility | 4 hours |
+| **Week 6** | Module 6: rebuild in React and Next.js | 5 hours |
+| **Week 7** | Module 7: put your site online | 4 hours |
+| **Week 8** | Module 8: plan and launch your own site, then take the final test | 5 hours |
+
+There are no deadlines, so take longer if you need to. Practice matters more than reading: type the examples yourself, break them, and fix them.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz (lesson 1.1)** is not graded. It shows you what you already know. Choose "I'm not sure" whenever you don't know an answer, rather than guessing.
+
+**Module quizzes** come at the end of Modules 2 to 8:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 8:
+
+- **48 questions** covering all eight modules, 6 from each.
+- **70 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 34 out of 48**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass Website Development with AI, you need to:
+
+1. **Complete every lesson**, marking each reading lesson complete.
+2. **Pass all seven module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+#### 8. What you'll need
+
+- **A computer** (Windows, Mac or Linux). A tablet or phone isn't enough to write code, but you'll use a phone for testing.
+- **A modern browser** such as Chrome, Edge or Firefox.
+- **VS Code**, a free code editor. Lesson 1.3 shows you how to set it up.
+- **An AI assistant**: any AI chat assistant, or one built into VS Code. Free plans are fine.
+- **Free accounts** on GitHub and a host such as Vercel or Netlify (Module 7).
+- **Node.js** for Module 6, which lesson 6.1 explains how to install.
+
+No paid services are needed. A custom domain name is optional and usually costs about $10 to $20 a year.
+
+**A note on safety and privacy:** never paste passwords, API keys or other people's personal data into an AI assistant, a lesson's Q&A, your code or a screenshot. Lesson 1.3 explains how to work with AI safely.
+
+#### 9. Tips for success
+
+- **Type the code yourself**, at least at first. You learn far more than by copying and pasting.
+- **Ask AI for small steps**, not whole websites, and read every line it gives you.
+- **Check your site on a real phone** often, not just in a narrow browser window.
+- **Save your work with Git** before every big change, so you can always go back.
+- **Build something you care about**: a site for yourself, a club, a friend's business.
+- **Revise before the final test.** Go through each lesson's Notes tab and retake any quiz you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson:** use the **Q&A** tab under the lesson. Include the code that isn't working and what you expected, but never keys, passwords or personal data.
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz** in lesson 1.1. Enjoy building!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: 8 modules, 16 reading lessons and 8 quizzes, over about 8 weeks at 4 to 5 hours a week.
+- Beginner level: no coding experience needed. You'll use an AI assistant throughout, but you stay in charge of the code.
+- A running example, the made-up Rosie's Bakery website, grows from one page to a live multi-page site.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 48 questions, a 70-minute timer and a 70% pass mark (at least 34 correct).
+- To pass: complete every lesson, pass every module quiz and pass the final test.
+
+#### Your checklist
+- Read this guide and take the starting quiz.
+- Install VS Code and set up an AI assistant (lesson 1.3).
+- Work through Modules 2 to 8, doing each Your turn step.
+- Pass each module quiz (70%).
+- Launch your own site, then pass the final test (70%).`,
+            duration_seconds: 600,
             position: 1,
             is_free_preview: true,
             is_completed: false,
           },
           {
-            id: 'les_wda_01_02',
-            summary:
-              'Building a website with AI works best in small steps. Decide your colours, fonts and layout first, build one section at a time and check each one, paste any error messages into the assistant with enough detail to fix them, then put the site online so it updates every time you save changes.',
-            section_id: 'sec_wda_01',
-            title: '1.2 Prompting for Clean Component Architecture, Debugging & Live Cloud Deployment',
-            type: 'article',
-            content: `### Building Production Websites with AI Pair Programming
-
-AI coding assistants allow creators and developers to go from concept to deployed web application faster than ever—when guided by clear architectural prompts.
-
-#### The AI Web Development Workflow:
-1. **Specification & Design Tokens**: Define your color palette, typography, layout structure, and target user flow before generating code.
-2. **Iterative Component Generation**: Build modular, reusable UI sections (Hero, Features, Pricing, Contact Forms) and review the generated code for accessibility and mobile responsiveness.
-3. **AI-Assisted Debugging & Verification**: Paste console errors or layout edge cases directly into your AI assistant with context to resolve bugs systematically.
-4. **Continuous Deployment**: Connect your GitHub repository to cloud hosting (Vercel / Render) for automatic live URLs on every push.`,
-            duration_seconds: 440,
+            id: 'les_wda_00_01',
+            section_id: 'sec_wda_00',
+            title: '1.1 Starting quiz: what do you already know?',
+            type: 'quiz',
+            summary: 'This quick check is not graded. It shows what you already know before you start. Choose "I’m not sure" whenever you are unsure, and read each explanation to see which module covers that topic.',
+            duration_seconds: 600,
             position: 2,
+            is_free_preview: true,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wda_pre_1',
+                lesson_id: 'les_wda_00_01',
+                question: 'Which language describes the structure and content of a web page?',
+                options: [
+                  'HTML',
+                  'CSS',
+                  'JavaScript',
+                  'JSON',
+                  'I’m not sure',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wda_pre_2',
+                lesson_id: 'les_wda_00_01',
+                question: 'What does DNS do?',
+                options: [
+                  'Stores your website’s images and other large files',
+                  'Turns a domain name into a server’s address',
+                  'Checks your HTML for errors',
+                  'Encrypts your passwords',
+                  'I’m not sure',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wda_pre_3',
+                lesson_id: 'les_wda_00_01',
+                question: 'Which element is best for the main navigation links?',
+                options: [
+                  '<div>',
+                  '<aside>',
+                  '<nav>',
+                  '<span>',
+                  'I’m not sure',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wda_pre_4',
+                lesson_id: 'les_wda_00_01',
+                question: 'What does “mobile first” mean in CSS?',
+                options: [
+                  'Only building the site for phones, and ignoring every larger screen size',
+                  'Testing on a phone after launch',
+                  'Using an app instead of a website',
+                  'Writing phone styles first, then adding styles for bigger screens',
+                  'I’m not sure',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wda_pre_5',
+                lesson_id: 'les_wda_00_01',
+                question: 'What is the DOM?',
+                options: [
+                  'The browser’s tree model of the page, which JavaScript can change',
+                  'A type of web hosting that stores your site’s files on several servers',
+                  'A CSS layout system',
+                  'A file format for images',
+                  'I’m not sure',
+                ],
+                position: 5,
+              },
+              {
+                id: 'q_wda_pre_6',
+                lesson_id: 'les_wda_00_01',
+                question: 'Why must forms always be checked on the server too?',
+                options: [
+                  'Servers are faster than browsers',
+                  'Browser checks can be skipped',
+                  'HTML cannot check forms at all',
+                  'It makes the page look better',
+                  'I’m not sure',
+                ],
+                position: 6,
+              },
+              {
+                id: 'q_wda_pre_7',
+                lesson_id: 'les_wda_00_01',
+                question: 'Where do you usually see JavaScript error messages?',
+                options: [
+                  'In the page title at the top',
+                  'In the HTML file',
+                  'In the browser’s Console',
+                  'In the address bar',
+                  'I’m not sure',
+                ],
+                position: 7,
+              },
+              {
+                id: 'q_wda_pre_8',
+                lesson_id: 'les_wda_00_01',
+                question: 'In React, what are props?',
+                options: [
+                  'Styles that are applied to a component from CSS',
+                  'Files in the public folder',
+                  'Errors shown in the console',
+                  'Data passed into a component by its parent',
+                  'I’m not sure',
+                ],
+                position: 8,
+              },
+              {
+                id: 'q_wda_pre_9',
+                lesson_id: 'les_wda_00_01',
+                question: 'Where should a secret API key be kept?',
+                options: [
+                  'In an environment variable on the server',
+                  'In your JavaScript file',
+                  'In the HTML head',
+                  'In a public GitHub repository, so the host can find it',
+                  'I’m not sure',
+                ],
+                position: 9,
+              },
+              {
+                id: 'q_wda_pre_10',
+                lesson_id: 'les_wda_00_01',
+                question: 'An AI assistant writes a whole page for you. What should you do?',
+                options: [
+                  'Publish it straight away',
+                  'Read every line, test it and check the content is real',
+                  'Ask it to make the page longer and add some more features',
+                  'Delete your own code',
+                  'I’m not sure',
+                ],
+                position: 10,
+              },
+            ],
+          },
+          {
+            id: 'les_wda_01_01',
+            section_id: 'sec_wda_00',
+            title: '1.2 How websites work',
+            type: 'article',
+            summary: 'Follow a visit to a website from the moment you type an address to the moment the page appears. Learn what servers, DNS, requests and status codes are, the three layers of every page (HTML, CSS and JavaScript), the difference between front end and back end, what you need to go live, and where AI fits in.',
+            implementation_tip: 'Right-click any page and choose View page source. Reading real sites’ HTML is one of the fastest ways to learn.',
+            content: `### How websites work
+
+Before you build a website, it helps to know what actually happens when someone visits one. This lesson follows a visit from the moment you type an address to the moment the page appears, explains the three languages every web page is made of, and introduces the words you'll meet all through the course.
+
+#### 1. Websites are just files
+
+At its simplest, a website is a **folder of files** stored on a computer that's always connected to the internet. That computer is called a **server**. When you visit a site, your browser asks the server for those files, downloads them and turns them into the page you see.
+
+The main kinds of file are:
+
+| File | What it holds | Example |
+|---|---|---|
+| \`.html\` | The content and structure of a page | \`index.html\`, \`menu.html\` |
+| \`.css\` | How the page looks | \`style.css\` |
+| \`.js\` | What the page does when you interact with it | \`script.js\` |
+| Images and fonts | Pictures, icons, typefaces | \`sourdough.jpg\`, \`logo.svg\` |
+
+Even large, complex sites built with tools like React end up sending these same kinds of files to the browser.
+
+#### 2. A visit, step by step
+
+![What happens when you open a website: your browser asks DNS for the server’s address, then asks the web server, which sends back the HTML, CSS, JavaScript and images. The browser reads the HTML, applies the CSS and runs the JavaScript, usually in under a second.](/lesson-images/website-dev-ai/request-journey.svg)
+
+Let's follow a visit to \`rosiesbakery.com\`:
+
+1. **You type the address**, or click a link. The address is called a **URL** (Uniform Resource Locator).
+2. **DNS finds the server.** Computers find each other by number (an **IP address**, such as \`76.76.21.21\`), not by name. The **Domain Name System** works like a phone book: it looks up the name \`rosiesbakery.com\` and returns the number.
+3. **The browser sends a request** to that server: "Please send me the home page."
+4. **The server sends a response**: the HTML file, plus a **status code**. \`200\` means "OK, here it is"; \`404\` means "not found"; \`500\` means "something went wrong on the server".
+5. **The browser reads the HTML** and notices it needs more files, such as the stylesheet, scripts and images, so it requests those too.
+6. **The browser builds the page**: it lays out the content, applies the styles and runs the scripts.
+
+All of this usually happens in well under a second. You'll see every one of these requests yourself in Module 5, using the browser's Network panel.
+
+#### 3. The three layers of a web page
+
+Every web page is made from three languages working together. Each has a different job.
+
+![The three layers of every web page. HTML is the structure and content, like the walls and rooms of a house. CSS is the presentation, like paint, furniture and lighting. JavaScript is the behaviour, like the electrics. Keep them in separate files.](/lesson-images/website-dev-ai/three-layers.svg)
+
+**HTML (HyperText Markup Language)** describes the content and its structure: "this is a heading", "this is a paragraph", "this is a link to the menu page", "this is a form". It's not a programming language; it's a **markup** language that labels content.
+
+**CSS (Cascading Style Sheets)** describes how that content looks: colours, fonts, spacing, and how things are arranged on screens of different sizes.
+
+**JavaScript** describes behaviour: what happens when someone clicks a button, submits a form, or scrolls. It's a full programming language.
+
+Here's a tiny example of all three:
+
+\`\`\`html
+<!-- HTML: what's on the page -->
+<h1>Rosie's Bakery</h1>
+<button id="hours-btn">Show opening hours</button>
+<p id="hours" hidden>Tuesday to Saturday, 7am to 3pm</p>
+\`\`\`
+
+\`\`\`css
+/* CSS: how it looks */
+h1 {
+  color: #6b3e26;
+  font-family: Georgia, serif;
+}
+\`\`\`
+
+\`\`\`javascript
+// JavaScript: what it does
+const button = document.querySelector('#hours-btn');
+const hours = document.querySelector('#hours');
+button.addEventListener('click', () => {
+  hours.hidden = !hours.hidden;
+});
+\`\`\`
+
+Keeping the three in **separate files** makes each easier to read, change and debug. It also makes it easier for an AI assistant to help with one part without accidentally breaking another.
+
+#### 4. Front end and back end
+
+You'll hear two more terms often:
+
+- **Front end**: everything that runs in the visitor's browser: HTML, CSS and JavaScript. This course focuses mainly on the front end.
+- **Back end**: code that runs on the server: storing orders, sending emails, checking passwords, talking to a database.
+
+Many small sites are **static**: the server just sends the same files to everyone. That's fast, cheap and secure, and it's perfect for Rosie's Bakery. When a site needs to do things on the server, such as process an order form, you can add small pieces of back-end code, or use a service that handles it for you. You'll see both options in Modules 4 and 7.
+
+#### 5. Domains, hosting and HTTPS
+
+To put a site online you need three things:
+
+| Thing | What it is | Typical cost |
+|---|---|---|
+| **Hosting** | A server that stores your files and sends them to visitors | Free for small sites on hosts such as Vercel, Netlify or GitHub Pages |
+| **A domain name** | Your address, such as \`rosiesbakery.com\` | About $10 to $20 a year (optional: hosts give you a free address) |
+| **HTTPS** | Encryption between the browser and server, shown by the padlock | Free and automatic on modern hosts |
+
+**HTTPS** matters: it stops anyone in between, such as on public Wi-Fi, from reading or changing what's sent. Browsers warn visitors about sites without it, and search engines prefer sites that use it.
+
+#### 6. Where AI fits in
+
+AI coding assistants are very good at writing HTML, CSS and JavaScript, because there are millions of examples of these languages online. That makes them a powerful helper for beginners and professionals alike. But they also:
+
+- make up details, such as prices, opening hours or links that don't exist;
+- write code that works on their example but breaks on a phone, or for keyboard users;
+- use out-of-date methods, or libraries you don't need;
+- produce long, tangled files that are hard to change later.
+
+Knowing how websites work, which is what this course teaches, is what lets you **spot and fix** these problems. Think of the AI as a fast, keen junior helper: useful, but everything it produces needs checking by someone who understands it. That someone is you.
+
+#### Your turn
+
+1. Open any website you use often. Right-click and choose **View page source** to see its HTML. Find the \`<title>\` and a heading.
+2. Right-click again and choose **Inspect**. Click the **Network** tab, then reload the page. Notice how many files are requested, and find one with status \`200\`.
+3. Ask an AI assistant: "Explain, in simple steps, what happens when I type a website address into my browser." Compare its answer with section 2. Did it say anything you're not sure is right? Check it.
+
+#### Key points
+
+- A website is a folder of files on a server; the browser downloads them and builds the page.
+- DNS turns a domain name into an IP address; the browser requests files; the server responds with files and a status code.
+- HTML is the structure and content, CSS the presentation, JavaScript the behaviour. Keep them in separate files.
+- The front end runs in the browser; the back end runs on the server. Many small sites are static.
+- Going live needs hosting, optionally a domain, and HTTPS, which is free on modern hosts.
+- AI writes web code quickly but makes predictable mistakes; understanding the basics lets you check it.`,
+            lecture_notes: `#### Key points
+- Website = files (HTML, CSS, JS, images) on a server, downloaded and assembled by the browser.
+- Visit: URL → DNS lookup (name → IP) → request → response with status code (200 OK, 404 not found, 500 server error) → extra files → page built.
+- HTML: structure and content (markup). CSS: presentation. JavaScript: behaviour (programming language).
+- Front end runs in the browser; back end runs on the server. Static sites send the same files to everyone.
+- Going live: hosting (often free), domain (optional, ~$10–20/yr), HTTPS (free, automatic).
+- AI: fast and helpful, but invents details, misses mobile and accessibility, uses outdated code; always check it.
+
+#### Words to know
+- **Server:** a computer that stores a website's files and sends them to visitors.
+- **URL:** a web address, such as https://rosiesbakery.com/menu.
+- **DNS:** the system that turns domain names into IP addresses.
+- **Status code:** a number in a server's response, such as 200 (OK) or 404 (not found).
+- **Front end / back end:** code that runs in the browser / on the server.
+- **Static site:** a site whose files are the same for every visitor.
+- **HTTPS:** encrypted communication between browser and server, shown by a padlock.`,
+            duration_seconds: 1500,
+            position: 3,
             is_free_preview: true,
             is_completed: false,
           },
           {
-            id: 'les_wda_01_03',
-            summary:
-              'A short quiz to check what you have learned so far. It asks how to give an AI coding assistant instructions that lead to a well-built website.',
-            section_id: 'sec_wda_01',
-            title: '1.3 Checkpoint Quiz: Website Development with AI',
-            type: 'quiz',
-            duration_seconds: 240,
-            position: 3,
+            id: 'les_wda_01_02',
+            section_id: 'sec_wda_00',
+            title: '1.3 Your toolkit and working safely with AI',
+            type: 'article',
+            summary: 'Set up VS Code and Live Server, build your first web page, and choose an AI assistant. Then learn the working loop that keeps you in charge: describe a small task, generate, read every line, test, and refine. Includes the most common AI mistakes and the rules for working safely.',
+            implementation_tip: 'Never use code you can’t explain. If an AI gives you a line you don’t understand, ask it to explain that line before you keep it.',
+            content: `### Your toolkit and working safely with AI
+
+In this lesson you'll set up everything you need to build websites, make your first page, and learn the habits that keep you in control when you work with an AI assistant.
+
+#### 1. The tools
+
+![Your toolkit: a code editor such as VS Code; a browser with developer tools; an AI assistant; Git and GitHub to save every version; a host such as Vercel or Netlify; and a phone to test on a real small screen. All have free options.](/lesson-images/website-dev-ai/toolkit.svg)
+
+| Tool | What you'll use it for | When you'll need it |
+|---|---|---|
+| **VS Code** | Writing and editing your files | Now |
+| **A modern browser** | Viewing your pages, and its dev tools for debugging | Now |
+| **An AI assistant** | Explaining, generating and reviewing code | Now |
+| **Git and GitHub** | Saving versions of your work and sharing it | Module 7 (you can start earlier) |
+| **A host** (Vercel or Netlify) | Putting your site online | Module 7 |
+| **Node.js** | Running React and Next.js tools | Module 6 |
+| **A phone** | Testing on a real small screen | From Module 3 |
+
+#### 2. Setting up VS Code
+
+1. Download **Visual Studio Code** from its official website (code.visualstudio.com) and install it.
+2. Make a folder for your work, for example \`rosies-bakery\`, and open it in VS Code with **File → Open Folder**.
+3. Install the **Live Server** extension (search for it in the Extensions panel). It opens your page in the browser and reloads it every time you save.
+4. Optional but useful: turn on **Auto Save** (File menu) and **Format On Save** (in Settings), so your code stays tidy.
+
+A few shortcuts worth learning now: \`Ctrl+S\` (\`Cmd+S\` on Mac) saves, \`Ctrl+/\` comments out a line, and \`Alt+Shift+F\` formats the file.
+
+#### 3. Your first page
+
+Create a file called \`index.html\` in your folder and type this. Type it rather than pasting: it helps you remember.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rosie's Bakery</title>
+  </head>
+  <body>
+    <h1>Rosie's Bakery</h1>
+    <p>Fresh bread and cakes, baked every morning in Greenvale.</p>
+  </body>
+</html>
+\`\`\`
+
+Save it, right-click the file and choose **Open with Live Server**. Your page opens in the browser. Change the text, save, and watch it update. You've built a web page! Lesson 2.1 explains every line.
+
+\`index.html\` is a special name: when someone visits a folder on a website, the server sends \`index.html\` by default. So your home page should always be called that.
+
+#### 4. Choosing an AI assistant
+
+You can use AI in two main ways:
+
+- **A chat assistant** in your browser. You paste in code and questions, and copy answers back. Simple, and you see exactly what goes in and out.
+- **An assistant built into your editor**, such as an extension for VS Code. It can see your files, suggest code as you type, and make changes directly. Faster, but it's easier to accept changes without reading them.
+
+Either is fine for this course, and free plans are enough. If you're new to coding, starting with a chat assistant can help, because it slows you down just enough to read what you're given.
+
+#### 5. The working loop
+
+Whatever tool you use, work in a loop:
+
+![The loop for working with an AI coding assistant: describe a small, clear task with context; the AI generates or changes code; read and understand every line; run and test it in the browser and at phone size; fix or refine it yourself or with a better prompt. You are responsible for the code.](/lesson-images/website-dev-ai/ai-loop.svg)
+
+1. **Describe** one small, clear task, with the context the AI needs: what you're building, what you already have, and any rules ("use semantic HTML", "no JavaScript", "keep my existing class names").
+2. **Generate.** The AI writes or changes code.
+3. **Read it.** Make sure you understand every line. If you don't, ask: "Explain line 12 in simple terms." Don't use code you can't explain.
+4. **Run and test it.** In the browser, at phone size, with the keyboard. Does it do what you asked? Did it break anything else?
+5. **Fix or refine.** Make small changes yourself, or ask again with a clearer prompt.
+
+The most important idea in this course is in the middle of that loop: **you are responsible for the code**. If it breaks, leaks data or excludes some visitors, "the AI wrote it" isn't an excuse. That's not a reason to avoid AI. It's a reason to use it well.
+
+#### 6. Common AI mistakes to watch for
+
+| Mistake | Example | How to catch it |
+|---|---|---|
+| **Made-up content** | Invents prices, opening hours, reviews or a phone number | Give it your real content, and tell it not to invent any |
+| **Links and files that don't exist** | Links to \`about.html\` you never made, or an image \`hero.jpg\` you don't have | Click every link; check every file name |
+| **Not mobile-friendly** | Fixed widths like \`width: 1200px\` | Test at phone size every time |
+| **Not accessible** | Images with no \`alt\` text; clickable \`<div>\`s instead of buttons | Use the checks in Module 5 |
+| **Out-of-date code** | Old methods, or libraries you don't need | Ask "is there a simpler, modern way without a library?" |
+| **Too much at once** | 400 lines when you asked for a header | Ask for one small step at a time |
+| **Confident but wrong** | "This will definitely work" when it doesn't | Test it. Always |
+
+#### 7. Working safely
+
+A few rules protect you, your visitors and your clients:
+
+- **Never paste secrets into an AI**: passwords, API keys, or private keys. If you do it by accident, change the key straight away.
+- **Don't paste other people's personal data**, such as customer names, emails or orders. Use made-up examples.
+- **Check your work's licence and your employer's rules.** Some organisations don't allow their code to be pasted into outside AI services.
+- **Be careful with suggested packages.** AI sometimes suggests installing libraries; occasionally the names are wrong or even malicious look-alikes. Check that a package is real, popular and needed before installing it.
+- **Save before big changes.** Until you learn Git in Module 7, copy your folder before letting an AI make large changes, so you can go back.
+
+#### 8. Learning, not just copying
+
+AI can make it tempting to skip learning. Resist that, especially in your first few weeks. Some habits that help:
+
+- **Try first, then ask.** Have a go yourself, then ask the AI to review your attempt.
+- **Ask for explanations**, not just answers: "Why did you use Grid here instead of Flexbox?"
+- **Ask for hints** when you're stuck: "Don't give me the code, just tell me what to look at."
+- **Rewrite it in your own words**: after the AI explains something, explain it back in a comment.
+
+#### Your turn
+
+1. Install VS Code and Live Server, create your folder and type your first \`index.html\`.
+2. Open it with Live Server, change the text and watch it update.
+3. Set up an AI assistant. Paste in your page and ask: "Explain each line of this HTML to a complete beginner." Check that the explanation matches what you see.
+4. Ask the AI: "Add a paragraph with our opening hours." Notice whether it invents hours. Then ask again, giving the real hours: "Tuesday to Saturday, 7am to 3pm."
+
+#### Key points
+
+- Start with VS Code, a browser, an AI assistant and Live Server; add Git, a host and Node.js later.
+- Your home page is always called \`index.html\`.
+- Work in a loop: describe a small task, generate, read every line, run and test, then fix or refine.
+- You are responsible for the code, whoever or whatever wrote it.
+- Watch for made-up content, missing files and links, fixed widths, accessibility gaps, old code and oversized answers.
+- Never paste secrets or other people's personal data into an AI; check suggested packages before installing.
+- Try first, ask for explanations and hints, and make sure you understand what you use.`,
+            lecture_notes: `#### Key points
+- Tools: VS Code + Live Server, a modern browser and dev tools, an AI assistant; later Git/GitHub, a host, Node.js; a phone for testing.
+- index.html is the default page for a folder, so it's your home page.
+- Chat assistant: simple, you see everything. Editor assistant: faster, easier to accept changes unread.
+- Loop: describe → generate → read every line → run and test → fix or refine. You are responsible for the code.
+- Common AI mistakes: invented content, missing links and files, fixed widths, missing alt text and non-button clickables, outdated code, too much at once, false confidence.
+- Safety: no secrets or personal data in prompts; check employer rules; check packages are real and needed; save before big changes.
+- Learning: try first, ask for explanations and hints, rewrite in your own words.
+
+#### Words to know
+- **Code editor:** a program for writing code, such as VS Code.
+- **Extension:** an add-on that gives an editor new features.
+- **Live Server:** a VS Code extension that shows your page and reloads it on save.
+- **index.html:** the default page a server sends for a folder.
+- **Prompt:** the instructions you give an AI assistant.
+- **Package (library):** reusable code written by others that you can install.`,
+            duration_seconds: 1500,
+            position: 4,
             is_free_preview: true,
+            is_completed: false,
+          },
+        ],
+      },
+      {
+        id: 'sec_wda_01',
+        course_id: 'crs_website_dev_ai_11',
+        title: 'Module 2: HTML with AI',
+        position: 2,
+        lessons: [
+          {
+            id: 'les_wda_02_01',
+            section_id: 'sec_wda_01',
+            title: '2.1 Page structure and semantic HTML',
+            type: 'article',
+            summary: 'Learn how HTML is written with elements, tags and attributes; the skeleton every page needs; headings, links, images and lists; semantic elements such as header, nav, main and footer; a first look at forms; and how to check your HTML with a validator.',
+            implementation_tip: 'Choose headings by meaning, not size. You can make any heading look however you like with CSS.',
+            content: `### Page structure and semantic HTML
+
+HTML is the foundation of every web page. In this lesson you'll learn how HTML is written, the skeleton every page needs, the most useful elements, and why choosing the **right** element for each job, called **semantic HTML**, makes your site better for everyone.
+
+#### 1. Elements, tags and attributes
+
+HTML is made of **elements**. Most elements have an opening **tag**, some content and a closing tag:
+
+\`\`\`html
+<p>Fresh bread every morning.</p>
+\`\`\`
+
+- \`<p>\` is the opening tag: "a paragraph starts here".
+- \`</p>\` is the closing tag, with a slash.
+- The text in between is the content.
+
+Elements can have **attributes**, extra information written inside the opening tag as \`name="value"\`:
+
+\`\`\`html
+<a href="menu.html">See our menu</a>
+<img src="sourdough.jpg" alt="A round sourdough loaf on a wooden board">
+\`\`\`
+
+- \`href\` tells a link where to go.
+- \`src\` tells an image which file to show; \`alt\` describes it for people who can't see it.
+
+Some elements, like \`<img>\`, have no content and no closing tag. Elements can also be **nested** inside each other, like boxes inside boxes. Always close the inner one before the outer one.
+
+#### 2. The page skeleton
+
+Every HTML page has the same basic skeleton:
+
+![The skeleton of an HTML page: the doctype, then the html element with a language. The head holds information about the page that is not shown, such as the character set, the viewport, the title and a link to the stylesheet. The body holds everything the visitor sees.](/lesson-images/website-dev-ai/page-skeleton.svg)
+
+| Line | What it does |
+|---|---|
+| \`<!DOCTYPE html>\` | Tells the browser this is modern HTML |
+| \`<html lang="en">\` | Wraps the whole page; \`lang\` tells screen readers and translators the language |
+| \`<head>\` | Information **about** the page, not shown in it |
+| \`<meta charset="utf-8">\` | Makes letters like é, ñ and ’ display correctly |
+| \`<meta name="viewport" ...>\` | Makes the page fit phone screens instead of showing a zoomed-out desktop page |
+| \`<title>\` | The text in the browser tab and in search results |
+| \`<link rel="stylesheet" ...>\` | Connects your CSS file |
+| \`<body>\` | Everything the visitor sees |
+
+If you ever see a page that looks tiny on a phone, check the viewport line first. AI-generated pages occasionally leave it out.
+
+#### 3. Text, links and images
+
+The elements you'll use most:
+
+| Element | Use it for |
+|---|---|
+| \`<h1>\` to \`<h6>\` | Headings. One \`<h1>\` per page for the main title, then \`<h2>\` for sections, \`<h3>\` inside those |
+| \`<p>\` | Paragraphs |
+| \`<a href="...">\` | Links to other pages, other sites, email addresses (\`mailto:\`) or phone numbers (\`tel:\`) |
+| \`<img src="..." alt="...">\` | Images |
+| \`<ul>\` and \`<ol>\` with \`<li>\` | Bulleted and numbered lists |
+| \`<strong>\` and \`<em>\` | Important text and emphasis |
+| \`<button>\` | Something that does an action on the page |
+
+Headings form an **outline** of the page, like a table of contents. Pick them by meaning, not size: never use an \`<h4>\` just because you want smaller text. You'll control size with CSS.
+
+**Links vs buttons:** use a link (\`<a>\`) when something **goes somewhere**, and a \`<button>\` when it **does something** on the page, like opening a menu. Using the right one means keyboards and screen readers work properly.
+
+**Alt text** should describe what matters about the image in its context: "A round sourdough loaf on a wooden board", not "image" or "sourdough.jpg". If an image is just decoration, use \`alt=""\` so screen readers skip it.
+
+#### 4. Semantic HTML
+
+You could build a whole page out of generic \`<div>\` boxes. It might even look the same. But HTML has elements that **say what each part of the page is**:
+
+![A page laid out with semantic HTML elements: header for the logo and title, nav for menu links, main containing a section and an article, aside for opening hours, and footer for the address. Screen readers, search engines, you and the AI can all understand the page better.](/lesson-images/website-dev-ai/semantic-layout.svg)
+
+| Element | Meaning |
+|---|---|
+| \`<header>\` | The introductory part: logo, site name, often the main navigation |
+| \`<nav>\` | A set of navigation links |
+| \`<main>\` | The main content of the page; only one per page |
+| \`<section>\` | A themed part of the page, usually with its own heading |
+| \`<article>\` | A self-contained piece, such as a news post or product card |
+| \`<aside>\` | Related but separate content, such as opening hours in a sidebar |
+| \`<footer>\` | The closing part: address, contact details, copyright |
+
+Why it matters:
+
+- **Screen readers** let users jump straight to the navigation or main content.
+- **Search engines** understand which content matters most.
+- **You and the AI** can read the code more easily: \`<nav>\` is clearer than \`<div class="top-thing">\`.
+
+#### 5. Rosie's home page
+
+Here's the bakery's home page body, using semantic HTML:
+
+\`\`\`html
+<body>
+  <header>
+    <a href="index.html" class="logo">Rosie's Bakery</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Fresh bread, baked every morning</h1>
+      <p>Sourdough, cakes and pastries made by hand in Greenvale since 2015.</p>
+      <a href="order.html">Order for collection</a>
+    </section>
+
+    <section>
+      <h2>Opening hours</h2>
+      <p>Tuesday to Saturday, 7am to 3pm.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>12 Mill Lane, Greenvale · <a href="tel:+440100000000">0100 000 0000</a></p>
+  </footer>
+</body>
+\`\`\`
+
+Notice: one \`<h1>\`; navigation in a list inside \`<nav>\`; the phone number as a \`tel:\` link so phone users can tap to call.
+
+#### 6. Forms: a first look
+
+Forms collect information from visitors. Here's the start of Rosie's order form:
+
+\`\`\`html
+<form action="/order" method="post">
+  <label for="name">Your name</label>
+  <input id="name" name="name" type="text" required>
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required>
+
+  <label for="date">Collection date</label>
+  <input id="date" name="date" type="date" required>
+
+  <button type="submit">Place order</button>
+</form>
+\`\`\`
+
+The key points: every input has a **label** linked by \`for\` and \`id\`; the \`type\` gives the right keyboard on phones and some free checking (\`email\`, \`date\`, \`tel\`, \`number\`); and \`required\` stops the form being sent empty. Module 4 covers forms in depth, including what happens when one is sent.
+
+#### 7. Valid HTML
+
+Browsers are forgiving: they'll display badly written HTML anyway, but in unpredictable ways. Check your HTML with the free **W3C Markup Validation Service** (validator.w3.org). Paste in your code and it lists errors such as unclosed tags or duplicate IDs. It's a great check for AI-generated code too.
+
+#### Your turn
+
+1. Expand your \`index.html\` into a full home page with a header, nav, main with two sections, and a footer.
+2. Add an image with good alt text.
+3. Make \`menu.html\` with a list of at least three products, each in an \`<article>\` with an \`<h2>\`, a description and a price.
+4. Run both pages through the W3C validator and fix any errors.
+
+#### Key points
+
+- HTML is made of elements with tags and attributes; elements can be nested.
+- Every page needs the skeleton: doctype, html with lang, head (charset, viewport, title, stylesheet) and body.
+- Use one h1, then h2 and h3 in order; choose headings by meaning, not size.
+- Use links to go somewhere and buttons to do something.
+- Give images useful alt text, or alt="" for decoration.
+- Semantic elements (header, nav, main, section, article, aside, footer) help screen readers, search engines, you and the AI.
+- Every form input needs a label; use the right type and required where appropriate. Validate your HTML.`,
+            lecture_notes: `#### Key points
+- Element = opening tag + content + closing tag; attributes add information (href, src, alt).
+- Skeleton: DOCTYPE, html lang, head (charset utf-8, viewport, title, stylesheet link), body.
+- Missing viewport = tiny page on phones.
+- Headings: one h1, then h2, h3 in order; by meaning, not size.
+- Link (a) goes somewhere; button does something.
+- Alt text describes the image in context; alt="" for decoration.
+- Semantic elements: header, nav, main (one per page), section, article, aside, footer.
+- Forms: label for/id, input types (email, date, tel), required.
+- Validate with the W3C validator.
+
+#### Words to know
+- **Element:** a part of an HTML page, such as a paragraph or a link.
+- **Tag:** the markers that start and end an element, such as \`<p>\` and \`</p>\`.
+- **Attribute:** extra information in an opening tag, such as href or alt.
+- **Semantic HTML:** using elements that describe what content is.
+- **Alt text:** a text description of an image for people who can't see it.
+- **Viewport:** the visible area of the page on a device.
+- **Validator:** a tool that checks code for errors.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_02_02',
+            section_id: 'sec_wda_01',
+            title: '2.2 Prompting AI to build pages',
+            type: 'article',
+            summary: 'Get much better results from an AI assistant. Write a one-page spec, use a five-part prompt, work in small steps, review every answer with a checklist, use AI as a reviewer, and fix the most common problems, from invented content to unwanted changes.',
+            implementation_tip: 'Keep your spec in a file and paste it into every prompt. It keeps the AI’s answers consistent across your whole site.',
+            content: `### Prompting AI to build pages
+
+You now know enough HTML to read and check what an AI produces. This lesson shows you how to ask for it well: how to write a short **spec**, how to work in small steps, how to review what you get, and how to fix common problems.
+
+#### 1. Why vague prompts give poor pages
+
+![A vague prompt, make me a bakery website, gives a generic page with made-up prices and text, random colours and everything in one file. A clear spec gives the goal, the sections, the real content, the style, the technology, requirements such as mobile-first and accessible, and asks for one small step first.](/lesson-images/website-dev-ai/prompt-compare.svg)
+
+An AI fills every gap you leave with a **guess**. Ask for "a bakery website" and it guesses the sections, the text, the prices, the colours and the code style. Some guesses will be fine; many won't, and some, like invented prices or a made-up address, could mislead real customers.
+
+The fix is to leave fewer gaps. You don't need to write a long essay; you need to give the right **kinds** of information.
+
+#### 2. A one-page spec
+
+Before asking the AI to write anything, write a short **spec** (specification). Here's Rosie's:
+
+| Part | Rosie's Bakery |
+|---|---|
+| **Goal** | Help local customers see what we sell, when we're open, and order cakes for collection |
+| **Audience** | Local people, mostly on phones, some older customers |
+| **Pages** | Home, Menu, Order, About |
+| **Content** | Real text and prices from Rosie (pasted in); real photos |
+| **Style** | Warm and simple: cream background, brown headings, one serif font for headings |
+| **Technology** | Plain HTML and CSS in separate files; JavaScript only where needed |
+| **Must** | Mobile-first; accessible; fast; no made-up content; no external libraries |
+
+Keep this spec in a file, \`spec.md\`, and paste the relevant parts into your prompts. It keeps every answer consistent.
+
+#### 3. Anatomy of a good prompt
+
+A good prompt for code has these parts:
+
+1. **Context**: what you're building and what already exists.
+2. **The task**: one small, clear step.
+3. **Content**: the real text or data to use.
+4. **Rules**: the technology and standards to follow.
+5. **Output**: what form you want the answer in.
+
+For example:
+
+\`\`\`text
+I'm building a small website for a bakery in plain HTML and CSS
+(no frameworks). Here is my current index.html: [paste]
+
+Task: add an "Opening hours" section inside <main>, after the intro.
+
+Content to use, exactly as written:
+Tuesday to Saturday, 7am to 3pm. Closed Sunday and Monday.
+
+Rules: semantic HTML, an <h2> heading, no inline styles, no new
+classes unless needed. Don't change anything else.
+
+Output: just the new section's HTML, then one sentence on where
+to paste it.
+\`\`\`
+
+Compare that to "add opening hours". The careful prompt gets you exactly what you need, and nothing you didn't ask for.
+
+#### 4. Work in small steps
+
+Ask for one piece at a time: the header and nav; then the intro section; then the product cards. Small steps have big advantages:
+
+- **You can read and understand** each piece before moving on.
+- **Problems are easy to find**, because you know which step caused them.
+- **The AI makes fewer mistakes** on small, focused tasks.
+- **You learn**, because you see how the page is built up.
+
+A good rule: if you can't review the answer in a couple of minutes, the step was too big.
+
+#### 5. Reviewing what you get
+
+Every time the AI gives you code, run through a quick review:
+
+| Check | Ask yourself |
+|---|---|
+| **Does it do what I asked?** | And only that? Did it change anything else? |
+| **Content** | Is every piece of text, price, link and detail real and correct? |
+| **Structure** | Semantic elements? One h1? Headings in order? |
+| **Links and files** | Do the pages and images it refers to actually exist? |
+| **Accessibility** | Alt text? Labels on inputs? Buttons for actions? |
+| **Mobile** | Any fixed widths? Does it work at phone size? |
+| **Understanding** | Can I explain every line? |
+
+If something's wrong, don't just regenerate and hope. Tell the AI exactly what's wrong: "The image has no alt text, and you used a div for the button. Fix both, change nothing else."
+
+#### 6. Asking AI to review your code
+
+AI is also useful as a **reviewer**. Paste in your own code and ask:
+
+\`\`\`text
+Review this HTML for a small business home page. Check for:
+semantic structure, heading order, accessibility problems,
+missing attributes and anything that won't work well on phones.
+List problems in order of importance. Don't rewrite the page.
+\`\`\`
+
+Asking for a **list** rather than a rewrite keeps you in control: you decide which suggestions to accept, and you learn why.
+
+#### 7. When AI gets it wrong
+
+Some problems you'll meet, and what to do:
+
+| Problem | What to do |
+|---|---|
+| It invents content | "Use only the content I provided. If something's missing, put [TODO] instead." |
+| It changes things you didn't ask about | "Change only the nav. Return the full file with no other changes." Then compare before and after |
+| It adds a framework or library | "Plain HTML and CSS only, no libraries." |
+| The answer is cut off | Ask it to continue, or ask for a smaller piece |
+| It keeps making the same mistake | Start a new chat with your spec and current code; long chats can drift |
+| You don't understand it | "Explain this as if I'm new to HTML." If it's still unclear, ask for a simpler version |
+
+#### 8. Generating starting points, then owning them
+
+A useful pattern for beginners: ask the AI to generate a **first draft** of a page from your spec, then go through it line by line, simplify it, fix it and make it yours. Rewrite the parts you don't like by hand. After a few pages you'll find you need the AI less for HTML, and can use it for the harder parts: tricky layouts, JavaScript and debugging.
+
+#### Your turn
+
+1. Write a one-page spec for your own site, using the table in section 2.
+2. Using the five-part prompt, ask an AI to add one new section to your home page. Review it with the checklist in section 5.
+3. Paste your \`menu.html\` into an AI and ask it to review it as in section 6. Decide which suggestions to accept, and why.
+4. Deliberately try a vague prompt, "make my menu page better". Compare the result with a specific prompt. What did the vague one change that you didn't want?
+
+#### Key points
+
+- AI fills gaps with guesses; a clear spec leaves fewer gaps.
+- A spec covers the goal, audience, pages, real content, style, technology and must-haves.
+- Good prompts give context, one small task, real content, rules and the output form you want.
+- Work in small steps you can review in a couple of minutes.
+- Review every answer: does it do only what you asked, with real content, good structure, working links, accessibility and mobile support?
+- Use AI as a reviewer that lists problems, not just as a writer.
+- When it goes wrong, say exactly what's wrong, restrict changes, or start a fresh chat with your spec.`,
+            lecture_notes: `#### Key points
+- Vague prompt → generic page, invented content, random style, one big file.
+- Spec: goal, audience, pages, content (real), style, technology, must-haves. Keep it in spec.md.
+- Prompt anatomy: context, task (one small step), content, rules, output.
+- Small steps: easier to read, debug and learn from; fewer AI mistakes. Review in ~2 minutes.
+- Review checklist: only what I asked; real content; semantic structure; links and files exist; accessibility; mobile; I can explain every line.
+- AI as reviewer: ask for a prioritised list of problems, not a rewrite.
+- Fixes: "use only my content, mark gaps [TODO]"; "change only X"; "no libraries"; fresh chat if it drifts.
+- Draft with AI, then own it: simplify and rewrite by hand.
+
+#### Words to know
+- **Spec (specification):** a short description of what you're building and its requirements.
+- **Prompt:** the instructions you give an AI.
+- **Context:** background information the AI needs to do the task well.
+- **Review:** checking code carefully for problems before using it.
+- **Placeholder:** temporary text, such as [TODO], marking content still to be added.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_01_03',
+            section_id: 'sec_wda_01',
+            title: '2.3 Module 2 quiz',
+            type: 'quiz',
+            summary: 'Five questions on semantic HTML and prompting AI. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
             is_completed: false,
             quiz_questions: [
               {
                 id: 'q_wda_01',
                 lesson_id: 'les_wda_01_03',
-                question: 'What is the most effective way to prompt an AI coding assistant when building a complex website?',
+                question: 'What is the most effective way to get an AI assistant to help build a website?',
                 options: [
-                  'Break the website into modular components with clear layout, styling, and responsiveness specifications, verifying each step',
-                  'Ask for a 10,000-line website in a single vague 3-word prompt without testing',
-                  'Avoid using CSS or semantic HTML tags',
-                  'Never test the site on mobile screens',
+                  'Ask for the whole website at once in a single short prompt, then publish',
+                  'Give it a clear spec and ask for one small, reviewable step at a time',
+                  'Let it choose the content and design',
+                  'Accept its first answer without testing',
                 ],
                 position: 1,
+              },
+              {
+                id: 'q_wda_02',
+                lesson_id: 'les_wda_01_03',
+                question: 'Why should every page include the viewport meta tag?',
+                options: [
+                  'It sets the page title',
+                  'It links the stylesheet so that the CSS can load',
+                  'It makes the page fit phone screens properly',
+                  'It improves the page’s colours',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wda_03',
+                lesson_id: 'les_wda_01_03',
+                question: 'Which is the best alt text for a photo on Rosie’s menu page?',
+                options: [
+                  '“image1.jpg”, which is the name of the image file',
+                  '“Photo”',
+                  '“Click here”',
+                  '“A round sourdough loaf on a wooden board”',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wda_04',
+                lesson_id: 'les_wda_01_03',
+                question: 'You want something that opens a menu on the same page. Which element should you use?',
+                options: [
+                  '<button>',
+                  '<a href="#">',
+                  '<div onclick>',
+                  '<span>',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wda_05',
+                lesson_id: 'les_wda_01_03',
+                question: 'An AI adds a “Free delivery” offer the bakery doesn’t have. What should your prompt say next time?',
+                options: [
+                  'Make the page more exciting and persuasive for customers',
+                  'Use only the content I provide, and mark gaps as [TODO]',
+                  'Add more offers to balance it',
+                  'Write in a friendlier tone',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wda_02',
+        course_id: 'crs_website_dev_ai_11',
+        title: 'Module 3: CSS and responsive layout',
+        position: 3,
+        lessons: [
+          {
+            id: 'les_wda_03_01',
+            section_id: 'sec_wda_02',
+            title: '3.1 CSS basics and the box model',
+            type: 'article',
+            summary: 'Learn how CSS rules, selectors and properties work; how the cascade and specificity decide which rule wins; colours, fonts and units; the box model of content, padding, border and margin; and CSS variables that keep your design consistent and help AI match your style.',
+            implementation_tip: 'Put box-sizing: border-box at the top of every stylesheet. It makes sizes behave the way you expect.',
+            content: `### CSS basics and the box model
+
+HTML gives your page structure; **CSS** makes it look good. In this lesson you'll learn how CSS rules are written, how to target the elements you want, how colours, fonts and spacing work, the **box model** that controls the size of everything, and how to keep your styles consistent with CSS variables.
+
+#### 1. Connecting a stylesheet
+
+Put your CSS in its own file, \`style.css\`, and link it in the \`<head>\` of every page:
+
+\`\`\`html
+<link rel="stylesheet" href="style.css">
+\`\`\`
+
+One stylesheet for the whole site means a change in one place updates every page. Avoid **inline styles** (\`<p style="color: red">\`): they're hard to find and change, and AI assistants add them often. Ask for classes instead.
+
+#### 2. Rules, selectors and properties
+
+A CSS **rule** has a **selector** (which elements) and **declarations** (what to change):
+
+\`\`\`css
+h1 {
+  color: #6b3e26;
+  font-size: 2rem;
+}
+\`\`\`
+
+- \`h1\` is the selector.
+- \`color\` and \`font-size\` are **properties**; \`#6b3e26\` and \`2rem\` are **values**.
+- Each declaration ends with a semicolon.
+
+The selectors you'll use most:
+
+| Selector | Matches | Example |
+|---|---|---|
+| Element | Every element of that type | \`p { }\` |
+| Class | Elements with \`class="price"\` | \`.price { }\` |
+| ID | The one element with \`id="order-form"\` | \`#order-form { }\` |
+| Descendant | Elements inside others | \`nav a { }\`: links inside the nav |
+| State | Elements in a state | \`a:hover { }\`, \`button:focus-visible { }\` |
+
+Use **classes** for most styling. They're reusable, and easy to understand. Keep IDs for things JavaScript needs to find, and for linking labels to inputs.
+
+#### 3. The cascade and specificity
+
+What happens when two rules disagree? CSS has rules for that, which is where "cascading" comes from:
+
+- **More specific selectors win.** An ID beats a class, which beats an element selector.
+- **If they're equally specific, the later rule wins.**
+
+\`\`\`css
+p { color: black; }
+.intro { color: #6b3e26; }   /* wins for <p class="intro"> */
+\`\`\`
+
+When a style "isn't working", it's usually being overridden by a more specific rule. Module 5 shows how dev tools tell you exactly which rule won. Avoid \`!important\`: it forces a style to win but makes everything harder to change later. AI assistants sometimes add it to "fix" a problem; ask them to find the real cause instead.
+
+#### 4. Colours, fonts and units
+
+**Colours** can be written as names (\`white\`), hex codes (\`#6b3e26\`) or \`rgb(107 62 38)\`. Choose a small palette, three to five colours, and make sure text has enough **contrast** against its background. Module 5 shows how to check.
+
+**Fonts:** set a **font stack**, a list of fonts with fallbacks, ending in a generic family:
+
+\`\`\`css
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+\`\`\`
+
+**Units:**
+
+| Unit | Means | Use it for |
+|---|---|---|
+| \`px\` | Pixels | Borders, small fixed details |
+| \`rem\` | Multiples of the root font size (usually 16px) | Font sizes, spacing |
+| \`%\` | A percentage of the parent | Widths |
+| \`vw\`, \`vh\` | Percent of the screen width or height | Full-screen sections, with care |
+
+Using \`rem\` for text means it grows when a visitor increases their browser's font size, which many people with low vision do.
+
+#### 5. The box model
+
+Every element on a page is a rectangular **box**. Understanding its layers explains most layout puzzles.
+
+![The CSS box model: the content in the middle, then padding, the space inside the border, then the border, then margin, the space outside the border. Example: a card with 16 pixels of padding, a 2 pixel border and 24 pixels of margin. box-sizing border-box makes the width include padding and border.](/lesson-images/website-dev-ai/box-model.svg)
+
+| Layer | What it is |
+|---|---|
+| **Content** | The text or image itself |
+| **Padding** | Space inside the border, around the content. Takes the background colour |
+| **Border** | A line around the padding |
+| **Margin** | Space outside the border, between this box and others. Always transparent |
+
+By default, if you set \`width: 300px\` and add padding and a border, the box ends up **wider** than 300px. That surprises everyone. Fix it once, at the top of your stylesheet:
+
+\`\`\`css
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+\`\`\`
+
+Now \`width\` includes the padding and border, which is much easier to work with.
+
+Elements are either **block** (they start on a new line and take the full width, like \`<p>\`, \`<section>\`, \`<h1>\`) or **inline** (they sit within a line of text, like \`<a>\`, \`<strong>\`). You'll change how boxes are arranged with Flexbox and Grid in the next lesson.
+
+#### 6. CSS variables
+
+**Custom properties**, usually called CSS variables, let you name a value once and reuse it everywhere:
+
+\`\`\`css
+:root {
+  --cream: #fdf8f0;
+  --brown: #6b3e26;
+  --accent: #c2410c;
+  --radius: 12px;
+  --space: 1rem;
+}
+
+body {
+  background: var(--cream);
+  color: #2b2118;
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+\`\`\`
+
+Change \`--brown\` once and every heading, button and border using it updates. Variables also help when working with AI: paste your \`:root\` block into prompts and ask it to "use only these colour variables", and new sections will match the rest of the site.
+
+#### 7. Rosie's starter stylesheet
+
+\`\`\`css
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --cream: #fdf8f0;
+  --brown: #6b3e26;
+  --text: #2b2118;
+  --radius: 12px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--cream);
+}
+
+h1, h2 {
+  font-family: Georgia, serif;
+  color: var(--brown);
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--brown);
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 2px;
+}
+\`\`\`
+
+Two lines deserve a mention. \`img { max-width: 100%; height: auto; }\` stops large images overflowing small screens. And the \`:focus-visible\` rule makes a clear outline appear when keyboard users tab to a link or button. Never remove focus outlines without replacing them; AI-generated CSS sometimes does.
+
+#### 8. Using AI for CSS
+
+AI is helpful for CSS, especially for "how do I…" questions. Good prompts:
+
+- "Using only these variables: [paste :root], style this product card: white background, rounded corners, a soft shadow and comfortable padding."
+- "This button looks different on the menu page. Here are both pages' HTML and my CSS. Why?"
+- "Explain what each line of this CSS does."
+
+Watch for: fixed pixel widths, \`!important\`, inline styles, removed focus outlines, and duplicate rules that fight each other.
+
+#### Your turn
+
+1. Create \`style.css\`, link it from every page, and add the starter stylesheet above with your own colours.
+2. Style your product cards with a class, using padding, a border radius and your variables.
+3. In the browser, add a border to an element and change its padding and margin. Watch how the box changes.
+4. Ask an AI to suggest a colour palette for your site as CSS variables, then check that the text colours have enough contrast (you'll learn a tool for this in Module 5).
+
+#### Key points
+
+- Put CSS in a separate file linked from every page; avoid inline styles.
+- A rule has a selector and declarations of properties and values; use classes for most styling.
+- When rules conflict, more specific wins, then the later one; avoid !important.
+- Use a small palette with good contrast, a font stack with fallbacks, and rem for text.
+- Every element is a box: content, padding, border, margin. Use box-sizing: border-box.
+- CSS variables keep colours and spacing consistent and help AI match your style.
+- Keep focus outlines, make images flexible, and check AI CSS for fixed widths and !important.`,
+            lecture_notes: `#### Key points
+- Link one stylesheet from every page; no inline styles.
+- Rule = selector + { property: value; }. Selectors: element, .class, #id, descendant, :hover/:focus-visible.
+- Cascade: more specific wins (id > class > element), then later wins. Avoid !important.
+- Units: px for fine details, rem for text and spacing, % for widths.
+- Box model: content → padding → border → margin. box-sizing: border-box makes width include padding and border.
+- Block vs inline elements.
+- CSS variables in :root, used with var(--name); paste them into AI prompts.
+- img { max-width: 100%; height: auto; } and keep :focus-visible outlines.
+
+#### Words to know
+- **Selector:** the part of a CSS rule that chooses which elements to style.
+- **Property / value:** what to change and what to change it to, such as color: brown.
+- **Class:** a reusable label on HTML elements, used to style them.
+- **Cascade:** the rules that decide which CSS wins when rules conflict.
+- **Specificity:** how specific a selector is; more specific rules win.
+- **Box model:** content, padding, border and margin around every element.
+- **CSS variable (custom property):** a named, reusable value such as --brown.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_03_02',
+            section_id: 'sec_wda_02',
+            title: '3.2 Flexbox, Grid and mobile-first design',
+            type: 'article',
+            summary: 'Lay out pages with Flexbox for rows and columns of items and Grid for two-dimensional layouts, including a responsive grid that needs no media queries. Then learn media queries, breakpoints and the mobile-first approach, plus the essentials every responsive page needs.',
+            implementation_tip: 'Learn repeat(auto-fit, minmax(220px, 1fr)). It makes a responsive card gallery in one line.',
+            content: `### Flexbox, Grid and mobile-first design
+
+More than half of web visits come from phones, and Rosie's customers are mostly on phones. A site has to work well on a small screen first, and adapt to larger ones. In this lesson you'll learn the two modern layout tools, **Flexbox** and **Grid**, and how to use **media queries** to make a page responsive, the mobile-first way.
+
+#### 1. Two layout tools
+
+![Flexbox lines items up in one direction, a row or a column, and suits nav bars, buttons and centring. Grid places items in rows and columns at once, and suits card galleries and whole-page layouts. Most pages use both.](/lesson-images/website-dev-ai/flex-grid.svg)
+
+| | Flexbox | Grid |
+|---|---|---|
+| Arranges items in | One direction: a row **or** a column | Two directions: rows **and** columns |
+| Good for | Nav bars, button groups, a row of icons, centring | Card galleries, page layouts, anything that needs to line up both ways |
+| Switch it on with | \`display: flex\` on the parent | \`display: grid\` on the parent |
+
+In both, you put the layout rules on the **parent** (the container), and the **children** are arranged inside it.
+
+#### 2. Flexbox
+
+Rosie's nav links sit in a list. To put them in a row with space between them:
+
+\`\`\`css
+nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+\`\`\`
+
+The Flexbox properties you'll use most:
+
+| Property | What it does | Common values |
+|---|---|---|
+| \`flex-direction\` | Row or column | \`row\` (default), \`column\` |
+| \`gap\` | Space between items | \`1rem\` |
+| \`justify-content\` | Spacing along the main direction | \`flex-start\`, \`center\`, \`space-between\` |
+| \`align-items\` | Alignment across the other direction | \`center\`, \`stretch\` |
+| \`flex-wrap\` | Let items wrap onto new lines | \`wrap\` |
+
+A classic header: logo on the left, nav on the right, vertically centred:
+
+\`\`\`css
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+\`\`\`
+
+And the famous "how do I centre something?" answer:
+
+\`\`\`css
+.centre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+\`\`\`
+
+#### 3. Grid
+
+For the menu page, Rosie wants product cards in a neat gallery. Grid makes this easy:
+
+\`\`\`css
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+\`\`\`
+
+\`repeat(3, 1fr)\` means "three columns, each one equal **fraction** of the space". The cards fill the grid row by row.
+
+Even better is a grid that decides the number of columns by itself:
+
+\`\`\`css
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+\`\`\`
+
+This says: "make as many columns as fit, each at least 220px wide, sharing the space equally." On a phone you get one column, on a tablet two or three, on a wide screen four, with **no media queries at all**. It's one of the most useful lines of CSS you can learn.
+
+#### 4. Responsive design and media queries
+
+A **responsive** site adapts its layout to the screen size. The main tool is the **media query**: a block of CSS that only applies when a condition is true, such as the screen being at least a certain width.
+
+\`\`\`css
+@media (min-width: 640px) {
+  /* these rules only apply on screens 640px wide or more */
+}
+\`\`\`
+
+The widths where your layout changes are called **breakpoints**. Choose them where **your content** starts to look wrong, not for particular devices. Common starting points are around 640px (large phones and small tablets) and 1024px (laptops).
+
+#### 5. Mobile first
+
+There are two ways to write responsive CSS. **Mobile first** means writing the phone layout as your normal CSS, then adding media queries with \`min-width\` to change things as screens get **bigger**.
+
+![Mobile-first responsive design: the default styles give a phone layout with one column; a media query at a minimum width of 640 pixels gives a tablet two columns; another at 1024 pixels gives a desktop three columns. Write the phone layout first, then add columns as the screen gets wider.](/lesson-images/website-dev-ai/breakpoints.svg)
+
+\`\`\`css
+/* Phone: the default. One column */
+.products {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Tablet and up: two columns */
+@media (min-width: 640px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop and up: three columns */
+@media (min-width: 1024px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+\`\`\`
+
+Why mobile first?
+
+- **Phones get the simplest CSS**, which is usually the fastest.
+- **Small screens force you to prioritise**: what matters most goes first.
+- **It's easier to add** columns as space grows than to squeeze a desktop layout down.
+
+AI assistants often write desktop-first CSS with \`max-width\` queries, or fixed widths like \`width: 1200px\`. Ask specifically for "mobile-first CSS using min-width media queries".
+
+#### 6. Other responsive essentials
+
+- **The viewport meta tag** in your HTML head (lesson 2.1). Without it, phones show a zoomed-out desktop page and your media queries won't work as expected.
+- **Flexible images**: \`img { max-width: 100%; height: auto; }\`.
+- **Readable line length**: limit text width so lines aren't too long on wide screens, for example \`main { max-width: 70ch; margin: 0 auto; }\`. The \`ch\` unit is roughly the width of one character.
+- **Big enough tap targets**: buttons and links at least about 44 × 44 pixels, with space between them.
+- **No horizontal scrolling**: if a page scrolls sideways on a phone, something is too wide. Module 5 shows how to find it.
+
+#### 7. A responsive nav
+
+On a phone, Rosie's nav links can stack in a column; on wider screens, they sit in a row:
+
+\`\`\`css
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  nav ul {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+\`\`\`
+
+With more links, sites often hide them behind a menu button on phones. You'll build that with JavaScript in Module 4.
+
+#### 8. Testing responsive layouts
+
+- **Drag your browser window** narrower and wider, and watch for anything that overlaps, overflows or looks odd.
+- Use **device mode** in dev tools (Module 5) to preview common phone sizes.
+- **Test on a real phone.** Simulators don't show everything: real fingers, real fonts and real connection speeds behave differently. With Live Server running, you can often open your page on a phone on the same Wi-Fi network; or wait until you deploy in Module 7.
+
+#### Your turn
+
+1. Make your header a flex row with the logo on the left and nav on the right.
+2. Lay out your menu page's product cards with \`repeat(auto-fit, minmax(220px, 1fr))\`. Resize the window and watch the columns change.
+3. Rewrite the layout mobile first with two media queries, and compare the two approaches.
+4. Ask an AI: "Make this page layout responsive, mobile first, using min-width media queries and CSS Grid." Review its answer for fixed widths and max-width queries.
+
+#### Key points
+
+- Flexbox arranges items in one direction; Grid arranges them in rows and columns. Put layout rules on the parent.
+- Use gap, justify-content and align-items with Flexbox; grid-template-columns with fr units for Grid.
+- repeat(auto-fit, minmax(220px, 1fr)) makes a responsive grid without media queries.
+- Media queries apply CSS at breakpoints; choose breakpoints where your content needs them.
+- Mobile first: phone styles by default, then min-width media queries for bigger screens.
+- Also: the viewport tag, flexible images, readable line length, big tap targets and no sideways scrolling.
+- Test by resizing, in device mode and on a real phone.`,
+            lecture_notes: `#### Key points
+- Flexbox = one direction (row or column): nav bars, buttons, centring. Grid = rows and columns: galleries, page layouts.
+- Flexbox: display: flex; gap; justify-content; align-items; flex-direction; flex-wrap.
+- Centre: display: flex; justify-content: center; align-items: center.
+- Grid: display: grid; grid-template-columns: repeat(3, 1fr); gap. Auto: repeat(auto-fit, minmax(220px, 1fr)).
+- Media query: @media (min-width: 640px) { … }. Breakpoints where content breaks (~640px, ~1024px).
+- Mobile first: default = phone; min-width queries add columns. AI often writes desktop-first or fixed widths.
+- Essentials: viewport tag, flexible images, max-width ~70ch for text, 44px tap targets, no sideways scroll.
+- Test: resize, device mode, real phone.
+
+#### Words to know
+- **Flexbox:** a CSS layout system for arranging items in a row or column.
+- **Grid:** a CSS layout system for arranging items in rows and columns.
+- **fr unit:** a fraction of the available space in a grid.
+- **Responsive design:** layouts that adapt to the screen size.
+- **Media query:** CSS that applies only when a condition, such as a minimum width, is true.
+- **Breakpoint:** a screen width at which the layout changes.
+- **Mobile first:** writing phone styles first and adding styles for larger screens.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_03_03',
+            section_id: 'sec_wda_02',
+            title: '3.3 Module 3 quiz',
+            type: 'quiz',
+            summary: 'Five questions on CSS and responsive layout. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wda_06',
+                lesson_id: 'les_wda_03_03',
+                question: 'Two rules set a paragraph’s colour: one uses the selector p, the other .intro. Which wins for <p class="intro">?',
+                options: [
+                  'The p rule, because it is shorter and simpler',
+                  'The .intro rule, because it is more specific',
+                  'Whichever rule is first in the file',
+                  'Neither: the text turns black',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wda_07',
+                lesson_id: 'les_wda_03_03',
+                question: 'In the box model, what is padding?',
+                options: [
+                  'Space outside the border, between this box and others',
+                  'The line around the box',
+                  'Space inside the border, around the content',
+                  'The text inside the box',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wda_08',
+                lesson_id: 'les_wda_03_03',
+                question: 'Which layout tool suits a gallery of product cards in rows and columns?',
+                options: [
+                  'CSS Grid',
+                  'A table',
+                  'Floats',
+                  'Absolute positioning',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wda_09',
+                lesson_id: 'les_wda_03_03',
+                question: 'Which media query fits a mobile-first stylesheet?',
+                options: [
+                  '@media (max-width: 1200px)',
+                  '@media print',
+                  '@media (orientation: portrait)',
+                  '@media (min-width: 640px)',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wda_10',
+                lesson_id: 'les_wda_03_03',
+                question: 'Why use CSS variables such as --brown?',
+                options: [
+                  'They make the page load faster',
+                  'Change a value once and it updates everywhere it is used',
+                  'They are required by browsers',
+                  'They stop an AI assistant from changing any of your CSS code',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wda_03',
+        course_id: 'crs_website_dev_ai_11',
+        title: 'Module 4: JavaScript and interactivity',
+        position: 4,
+        lessons: [
+          {
+            id: 'les_wda_04_01',
+            section_id: 'sec_wda_03',
+            title: '4.1 JavaScript basics: the DOM and events',
+            type: 'article',
+            summary: 'Learn enough JavaScript to make pages respond: variables, values, conditions, functions and loops; the DOM and how to find and change elements; events and listeners; and a complete, accessible mobile menu. Includes safe habits, such as textContent instead of innerHTML.',
+            implementation_tip: 'Most "nothing happens" bugs leave a red message in the Console. Open it before changing any code.',
+            content: `### JavaScript basics: the DOM and events
+
+HTML and CSS make a page that looks good. **JavaScript** makes it respond: a menu that opens, a message that appears, a total that updates. In this lesson you'll learn just enough JavaScript to add interactivity to a website: variables, functions, the **DOM**, and **events**. Then you'll build Rosie's mobile menu.
+
+#### 1. Adding JavaScript to a page
+
+Put your JavaScript in a file, \`script.js\`, and load it at the end of the \`<head>\` with \`defer\`:
+
+\`\`\`html
+<script src="script.js" defer></script>
+\`\`\`
+
+\`defer\` tells the browser to download the script straight away but run it only **after** the HTML has been read. Without it, your script might try to find elements that don't exist yet, a very common beginner bug.
+
+To see messages from your code, use \`console.log\`, and open the **Console** in dev tools (F12):
+
+\`\`\`javascript
+console.log('Script loaded!');
+\`\`\`
+
+#### 2. The basics in five minutes
+
+**Variables** store values. Use \`const\` for values that won't be reassigned, and \`let\` for ones that will. (Avoid the old \`var\`.)
+
+\`\`\`javascript
+const shopName = 'Rosie’s Bakery';
+let basketCount = 0;
+basketCount = basketCount + 1;
+\`\`\`
+
+**Types of value** you'll use most:
+
+\`\`\`javascript
+const price = 4.5;                        // number
+const product = 'Sourdough';              // string (text)
+const inStock = true;                     // boolean (true or false)
+const items = ['Sourdough', 'Rye', 'Bagel'];       // array (a list)
+const cake = { name: 'Lemon drizzle', price: 18 }; // object
+\`\`\`
+
+**Conditions** make decisions:
+
+\`\`\`javascript
+if (basketCount === 0) {
+  console.log('Your basket is empty');
+} else {
+  console.log('Items in basket: ' + basketCount);
+}
+\`\`\`
+
+Use \`===\` to compare (exactly equal). A single \`=\` **assigns** a value, a classic mistake.
+
+**Functions** are reusable blocks of code:
+
+\`\`\`javascript
+function formatPrice(amount) {
+  return '£' + amount.toFixed(2);
+}
+
+console.log(formatPrice(4.5)); // £4.50
+\`\`\`
+
+You'll also see **arrow functions**, a shorter way of writing them: \`const formatPrice = (amount) => '£' + amount.toFixed(2);\`
+
+**Loops** repeat things, for example once for each item in a list:
+
+\`\`\`javascript
+for (const item of items) {
+  console.log(item);
+}
+\`\`\`
+
+That's enough to start. You'll pick up more as you go, and an AI assistant is excellent at explaining any line you don't understand.
+
+#### 3. The DOM
+
+When the browser reads your HTML, it builds a model of the page in memory called the **DOM** (Document Object Model). It's a tree: every element is a **node**, with parents and children.
+
+![The DOM, the page as a tree: document, then html, which contains head and body. Head contains title. Body contains an h1, a button with the id menu, and a list with two items. JavaScript finds a node in the tree, then reads or changes it.](/lesson-images/website-dev-ai/dom-tree.svg)
+
+JavaScript works with the page by **finding** nodes in the tree and then **reading or changing** them.
+
+**Finding elements:**
+
+\`\`\`javascript
+const button = document.querySelector('#menu');     // first match, by CSS selector
+const cards = document.querySelectorAll('.card');   // all matches
+\`\`\`
+
+\`querySelector\` uses the same selectors as CSS: \`#id\`, \`.class\`, \`nav a\` and so on. If it finds nothing, it returns \`null\`, and trying to use \`null\` causes the error "Cannot read properties of null". That error almost always means the selector is wrong or the script ran too early.
+
+**Changing elements:**
+
+\`\`\`javascript
+const heading = document.querySelector('h1');
+heading.textContent = 'Fresh bread, baked today';   // change text
+
+const nav = document.querySelector('nav');
+nav.classList.add('open');        // add a class
+nav.classList.remove('open');     // remove it
+nav.classList.toggle('open');     // add if missing, remove if present
+
+const message = document.querySelector('#hours');
+message.hidden = false;           // show a hidden element
+\`\`\`
+
+Prefer **changing classes** over changing styles directly in JavaScript. Let CSS decide what "open" looks like, and let JavaScript just switch it on and off. That keeps each language doing its own job.
+
+Use \`textContent\`, not \`innerHTML\`, to put text on the page. \`innerHTML\` reads the text as HTML, which is risky if the text ever comes from a visitor: someone could inject code. AI assistants often use \`innerHTML\` for convenience; ask for \`textContent\` or for elements created safely.
+
+#### 4. Events
+
+An **event** is something that happens: a click, a key press, a form being submitted, the page finishing loading. You **listen** for an event and run a function when it happens.
+
+![How a click becomes a change: the visitor clicks the menu button, a click event fires, your listener function added with addEventListener runs, and the page updates because a class called open is toggled on the nav.](/lesson-images/website-dev-ai/event-flow.svg)
+
+\`\`\`javascript
+const button = document.querySelector('#menu');
+button.addEventListener('click', () => {
+  console.log('Menu button clicked');
+});
+\`\`\`
+
+Common events:
+
+| Event | Happens when |
+|---|---|
+| \`click\` | An element is clicked or tapped (also Enter or Space on a button) |
+| \`input\` | The value of an input changes |
+| \`submit\` | A form is submitted |
+| \`keydown\` | A key is pressed |
+
+Use real \`<button>\` elements for things people click. A button can be reached with the Tab key and pressed with Enter or Space automatically. A clickable \`<div>\` can't, unless you add a lot of extra code, so keyboard users get stuck.
+
+#### 5. Build it: Rosie's mobile menu
+
+On phones, Rosie wants the nav hidden behind a ☰ button. Here's the full pattern.
+
+**HTML:**
+
+\`\`\`html
+<header>
+  <a href="index.html" class="logo">Rosie's Bakery</a>
+  <button id="menu-button" aria-expanded="false" aria-controls="site-nav">
+    Menu
+  </button>
+  <nav id="site-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order</a></li>
+    </ul>
+  </nav>
+</header>
+\`\`\`
+
+**CSS:**
+
+\`\`\`css
+#site-nav { display: none; }
+#site-nav.open { display: block; }
+
+@media (min-width: 640px) {
+  #menu-button { display: none; }
+  #site-nav { display: block; }
+}
+\`\`\`
+
+**JavaScript:**
+
+\`\`\`javascript
+const menuButton = document.querySelector('#menu-button');
+const siteNav = document.querySelector('#site-nav');
+
+menuButton.addEventListener('click', () => {
+  const isOpen = siteNav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+});
+\`\`\`
+
+How it works: on phones the nav starts hidden. Clicking the button toggles the \`open\` class, and CSS shows the nav. \`classList.toggle\` returns \`true\` if the class is now present, which we use to update \`aria-expanded\`, an attribute that tells screen-reader users whether the menu is open. On wider screens, the media query hides the button and always shows the nav.
+
+#### 6. Using AI for JavaScript
+
+JavaScript is where AI help is most valuable, and where checking matters most. Good prompts:
+
+- "Write plain JavaScript (no libraries) that toggles a class 'open' on #site-nav when #menu-button is clicked, and updates aria-expanded. Explain each line."
+- "This code gives 'Cannot read properties of null'. Here's my HTML and JS. What's wrong?"
+- "Is there a simpler way to write this?"
+
+Watch for: libraries like jQuery that you don't need, \`innerHTML\` with any text from visitors, clickable \`div\`s, and code that runs before the page has loaded.
+
+#### Your turn
+
+1. Create \`script.js\`, load it with \`defer\`, and log a message to the console.
+2. Build the mobile menu from section 5. Test it at phone size, with a mouse and with the keyboard (Tab to the button, press Enter).
+3. Add a "Show opening hours" button that reveals a hidden paragraph.
+4. Ask an AI to explain the difference between \`textContent\` and \`innerHTML\`, and why \`innerHTML\` can be risky.
+
+#### Key points
+
+- Load scripts with defer so they run after the HTML is ready; use console.log and the Console to see what's happening.
+- Use const and let; compare with ===; write functions for reusable code.
+- The DOM is the browser's tree model of the page; JavaScript finds nodes with querySelector and changes them.
+- Change classes and let CSS handle the look; use textContent rather than innerHTML for text.
+- Listen for events with addEventListener; use real buttons so keyboards work.
+- "Cannot read properties of null" usually means a wrong selector or a script that ran too early.`,
+            lecture_notes: `#### Key points
+- <script src="script.js" defer>: run after HTML is read. console.log + Console for checking.
+- const (not reassigned), let (reassigned); avoid var. === compares; = assigns.
+- Types: number, string, boolean, array, object. Functions (incl. arrow functions); for…of loops.
+- DOM: tree of nodes. document.querySelector / querySelectorAll with CSS selectors; null if not found.
+- Change: textContent, classList.add/remove/toggle, hidden. Prefer classes; textContent over innerHTML (injection risk).
+- Events: addEventListener('click' | 'input' | 'submit' | 'keydown', fn). Use <button> for actions.
+- Mobile menu: button with aria-expanded and aria-controls; toggle .open; media query shows nav on wide screens.
+
+#### Words to know
+- **Variable:** a named value, created with const or let.
+- **Function:** a reusable block of code.
+- **DOM:** the browser's tree model of a page, which JavaScript can read and change.
+- **Node:** one item in the DOM tree, such as an element.
+- **Event:** something that happens on a page, such as a click.
+- **Event listener:** a function that runs when an event happens.
+- **defer:** a script attribute that runs the script after the HTML is read.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_04_02',
+            section_id: 'sec_wda_03',
+            title: '4.2 Forms, validation and data from an API',
+            type: 'article',
+            summary: 'Build a well-made order form, check it in three layers, show helpful errors, and send it to a form service. Then load data with fetch from a JSON file or API, handle errors gracefully, and learn why secret API keys must never be in front-end code.',
+            implementation_tip: 'Always test a form end to end: submit it and check the message actually arrives where it should.',
+            content: `### Forms, validation and data from an API
+
+Forms are how websites listen to their visitors: contact forms, sign-ups, orders. In this lesson you'll build Rosie's order form properly, check what people type in three layers, send it somewhere useful, and learn to load data from an **API** so a page can show information that changes.
+
+#### 1. A well-built form
+
+Here's Rosie's cake order form:
+
+\`\`\`html
+<form id="order-form" action="https://formspree.io/f/your-form-id" method="post" novalidate>
+  <p>
+    <label for="name">Your name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+  </p>
+  <p>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+  </p>
+  <p>
+    <label for="cake">Cake</label>
+    <select id="cake" name="cake" required>
+      <option value="">Choose a cake</option>
+      <option>Lemon drizzle (£18)</option>
+      <option>Chocolate fudge (£22)</option>
+    </select>
+  </p>
+  <p>
+    <label for="date">Collection date</label>
+    <input id="date" name="date" type="date" required>
+    <span class="error" id="date-error" aria-live="polite"></span>
+  </p>
+  <button type="submit">Place order</button>
+</form>
+\`\`\`
+
+What makes it good:
+
+- **Every input has a \`<label>\`** linked by \`for\` and \`id\`. Clicking the label focuses the input, and screen readers read it out.
+- **The right \`type\`** gives the right phone keyboard (\`email\` shows @) and a date picker.
+- **\`autocomplete\`** lets browsers fill in names and emails, saving typing.
+- **\`name\`** attributes: they're the keys the data is sent with. A field without a \`name\` isn't sent at all.
+- **A \`<select>\`** with a blank first option, so people must actively choose.
+
+The \`action\` sends the form to a form service (more on that in section 5). \`novalidate\` turns off the browser's own pop-up messages, because we'll show friendlier ones with JavaScript. Leave it out if you're not adding your own checks.
+
+#### 2. Validation in three layers
+
+**Validation** means checking that what people typed makes sense before you use it.
+
+![Checking a form in three layers: first in the browser with HTML attributes such as required, type email and min and max, which are free and instant; then in your JavaScript for friendlier messages and checks across fields, such as a date not in the past; then always again on the server, because browser checks can be skipped.](/lesson-images/website-dev-ai/form-validation.svg)
+
+1. **HTML attributes**: \`required\`, \`type="email"\`, \`min\`, \`max\`, \`minlength\`, \`pattern\`. Free, instant, and they work even if JavaScript fails.
+2. **JavaScript**: friendlier messages, and rules HTML can't express, such as "the collection date must be at least two days from now".
+3. **The server**: **always** check again. Anyone can turn off JavaScript or send data straight to your server, skipping the browser entirely. Browser checks are for the visitor's convenience; server checks are for safety.
+
+#### 3. Checking with JavaScript
+
+Here's a check that the collection date is at least two days away:
+
+\`\`\`javascript
+const form = document.querySelector('#order-form');
+const dateInput = document.querySelector('#date');
+const dateError = document.querySelector('#date-error');
+
+form.addEventListener('submit', (event) => {
+  dateError.textContent = '';
+
+  const chosen = new Date(dateInput.value + 'T00:00'); // midnight, local time
+  const earliest = new Date();
+  earliest.setHours(0, 0, 0, 0);                         // today at midnight
+  earliest.setDate(earliest.getDate() + 2);
+
+  if (!dateInput.value || chosen < earliest) {
+    event.preventDefault();
+    dateError.textContent = 'Please choose a date at least 2 days from today.';
+    dateInput.focus();
+    return;
+  }
+
+  if (!form.checkValidity()) {
+    event.preventDefault();
+    form.reportValidity();
+  }
+});
+\`\`\`
+
+- Both dates are set to midnight, so only the day is compared, not the time.
+- \`event.preventDefault()\` stops the form being sent while there's a problem.
+- The error appears **next to the field**, in plain words saying how to fix it.
+- \`aria-live="polite"\` on the error span makes screen readers announce the message.
+- \`focus()\` moves the cursor to the field that needs fixing.
+- \`checkValidity()\` and \`reportValidity()\` run the HTML checks too, since \`novalidate\` switched off the automatic ones.
+
+Good error messages say **what's wrong and how to fix it**: "Please enter an email address like name@example.com", not "Invalid input". And never clear what the visitor typed when there's an error.
+
+#### 4. Where does form data go?
+
+A form needs somewhere to send its data. For a static site like Rosie's, you have three options:
+
+| Option | How it works | Good for |
+|---|---|---|
+| **A form service** | Formspree, Netlify Forms, Basin and similar: point the form's \`action\` at them; they email you each submission | Small sites, no back end. Free tiers are usually enough |
+| **Your own server code** | A small function on your host (for example, a Next.js route handler in Module 6) receives the data | When you need custom processing, such as saving to a database |
+| **A third-party tool** | An embedded booking or shop widget | Payments, bookings, complex orders |
+
+Rosie uses a form service: each order arrives by email. Whatever you choose, check **where the data goes**, who can see it, and how long it's kept. If you collect personal data, your site needs a short privacy notice explaining this.
+
+**Never** take card payments through a form you built yourself. Use a payment provider such as Stripe or PayPal, which handles card security for you.
+
+#### 5. Spam
+
+Public forms attract spam bots. Simple defences:
+
+- Most form services include spam filtering; turn it on.
+- A **honeypot** field: a hidden input that humans don't see, but bots fill in. Submissions with it filled are discarded.
+- A CAPTCHA, if spam gets bad, but it adds friction for real people, so try the other options first.
+
+#### 6. Loading data from an API
+
+An **API** (Application Programming Interface) is a way for your code to ask another service for data. Many APIs send data back as **JSON**, a text format that looks like JavaScript objects:
+
+\`\`\`json
+[
+  { "name": "Sourdough", "price": 4.5, "available": true },
+  { "name": "Rye", "price": 4.0, "available": false }
+]
+\`\`\`
+
+Rosie's daily bread list could live in a JSON file, \`today.json\`, that she updates each morning. The menu page loads it with \`fetch\`:
+
+\`\`\`javascript
+async function loadTodaysBread() {
+  const list = document.querySelector('#todays-bread');
+  try {
+    const response = await fetch('today.json');
+    if (!response.ok) {
+      throw new Error('Request failed: ' + response.status);
+    }
+    const breads = await response.json();
+    for (const bread of breads) {
+      const item = document.createElement('li');
+      item.textContent = bread.name + ' £' + bread.price.toFixed(2) +
+        (bread.available ? '' : ' (sold out)');
+      list.append(item);
+    }
+  } catch (error) {
+    list.textContent = 'Sorry, we couldn’t load today’s list. Please call us.';
+    console.error(error);
+  }
+}
+
+loadTodaysBread();
+\`\`\`
+
+Key ideas:
+
+- **\`fetch\`** requests a file or API address. It's **asynchronous**: the answer takes time to arrive, so we \`await\` it inside an \`async\` function.
+- **Check \`response.ok\`**: a 404 or 500 isn't an error to \`fetch\` unless you check.
+- **Handle failure** with \`try\` and \`catch\`, and show visitors a helpful message, not a blank space.
+- **Build elements with \`createElement\` and \`textContent\`**, not \`innerHTML\`, so data can't inject code.
+
+To test \`fetch\` locally, use Live Server: opening the HTML file directly from your disk often blocks \`fetch\` for security reasons.
+
+#### 7. API keys belong on the server
+
+Many APIs need a **key**. Any key you put in front-end JavaScript is **visible to everyone**: they can open dev tools and copy it. So:
+
+- Only use keys in the browser if the provider says they're designed to be public, and restricts them, for example to your domain.
+- Keep secret keys on a server, such as a small function on your host, which calls the API for you (Modules 6 and 7).
+
+AI-generated code often puts secret keys straight into a script. Never accept that.
+
+#### Your turn
+
+1. Build your order or contact form with labels, types, \`autocomplete\`, \`name\`s and \`required\`.
+2. Add one JavaScript check with a clear error next to the field.
+3. Connect the form to a free form service and send yourself a test submission.
+4. Create a small JSON file and load it onto a page with \`fetch\`, handling errors.
+5. Ask an AI to review your form for accessibility and validation problems.
+
+#### Key points
+
+- Good forms have labels, the right input types, autocomplete and name attributes.
+- Validate in three layers: HTML attributes, JavaScript, and always the server.
+- Show errors next to the field, saying how to fix them, and keep what the visitor typed.
+- Static sites can send forms to a form service; check where data goes and add a privacy notice.
+- Never build your own card payment form; use a payment provider.
+- fetch loads data asynchronously; check response.ok, handle errors and build elements safely.
+- Keys in front-end code are public; keep secret keys on the server.`,
+            lecture_notes: `#### Key points
+- Form: label for/id, type (email, date, tel), autocomplete, name (no name = not sent), select with blank first option.
+- Validation layers: HTML (required, type, min/max, pattern) → JavaScript (friendly messages, cross-field rules) → server (always; browser checks can be skipped).
+- JS: submit listener, event.preventDefault() on error, message next to field with aria-live, focus the field, checkValidity/reportValidity.
+- Errors say what's wrong and how to fix it; never clear the visitor's input.
+- Static form destinations: form service (Formspree, Netlify Forms), own server function, third-party tool. Privacy notice for personal data. Payments via Stripe/PayPal only.
+- Spam: service filtering, honeypot, CAPTCHA last.
+- API + JSON; fetch is async (async/await); check response.ok; try/catch; createElement + textContent.
+- Front-end keys are public; secret keys stay on the server.
+
+#### Words to know
+- **Validation:** checking that input makes sense before using it.
+- **preventDefault:** stops the browser's normal action, such as sending a form.
+- **Form service:** a service that receives form submissions for sites without a back end.
+- **API:** a way for code to request data or actions from another service.
+- **JSON:** a text format for data, based on JavaScript objects.
+- **Asynchronous:** code that waits for something, such as a network response, without freezing the page.
+- **Honeypot:** a hidden form field used to catch spam bots.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_04_03',
+            section_id: 'sec_wda_03',
+            title: '4.3 Module 4 quiz',
+            type: 'quiz',
+            summary: 'Five questions on JavaScript, forms and APIs. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wda_11',
+                lesson_id: 'les_wda_04_03',
+                question: 'What does the defer attribute on a script tag do?',
+                options: [
+                  'Runs the script after the HTML has been read',
+                  'Stops the script from running until the visitor clicks',
+                  'Makes the script run twice',
+                  'Hides the script from visitors',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wda_12',
+                lesson_id: 'les_wda_04_03',
+                question: 'Your code says “Cannot read properties of null (reading ‘addEventListener’)”. What is the likely cause?',
+                options: [
+                  'The CSS file is missing',
+                  'The internet connection dropped while loading',
+                  'The page is too long',
+                  'querySelector didn’t find the element',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wda_13',
+                lesson_id: 'les_wda_04_03',
+                question: 'Why prefer textContent over innerHTML for showing text?',
+                options: [
+                  'textContent is newer',
+                  'innerHTML only works in some older browsers and not in modern ones',
+                  'innerHTML treats text as HTML, which can let code be injected',
+                  'textContent makes text bold',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wda_14',
+                lesson_id: 'les_wda_04_03',
+                question: 'A form is checked with required and type="email" in the browser. What else is needed?',
+                options: [
+                  'Nothing: that is enough',
+                  'Checking again on the server',
+                  'A larger submit button',
+                  'A CAPTCHA on every form on the site',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wda_15',
+                lesson_id: 'les_wda_04_03',
+                question: 'When loading data with fetch, why check response.ok?',
+                options: [
+                  'A 404 or 500 does not count as an error unless you check',
+                  'It makes the request faster by skipping the security checks',
+                  'It is needed to read JSON',
+                  'It turns on HTTPS',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wda_04',
+        course_id: 'crs_website_dev_ai_11',
+        title: 'Module 5: Debugging and quality',
+        position: 5,
+        lessons: [
+          {
+            id: 'les_wda_05_01',
+            section_id: 'sec_wda_04',
+            title: '5.1 Dev tools and debugging with AI',
+            type: 'article',
+            summary: 'Learn the browser’s developer tools and use them to solve common problems: CSS that doesn’t apply, layouts too wide for phones, scripts that do nothing and missing images. Then learn to read error messages, debug step by step, and ask an AI for help in a way that gets useful answers.',
+            implementation_tip: 'When you ask an AI for debugging help, ask it to explain the cause before giving the fix. You learn more, and spot guesses sooner.',
+            content: `### Dev tools and debugging with AI
+
+Every web developer spends a large part of their time finding and fixing problems. That's normal, not a sign you're doing it wrong. In this lesson you'll learn the browser's **developer tools**, a step-by-step way to debug, and how to get genuinely useful help from an AI when you're stuck.
+
+#### 1. The developer tools
+
+Every modern browser has built-in **developer tools** (dev tools). Open them with **F12**, or right-click anything on a page and choose **Inspect**.
+
+![Browser developer tools: Elements to see and live-edit the HTML and CSS; Console for error messages and trying JavaScript; Network for every file and request with status and size; Device mode to preview phone and tablet sizes; Lighthouse for speed, accessibility and SEO scores; and Application for stored data such as cookies.](/lesson-images/website-dev-ai/devtools-map.svg)
+
+| Panel | Use it to |
+|---|---|
+| **Elements** | See the live HTML; click an element to see every CSS rule applied to it, including ones that were overridden (shown crossed out). Edit CSS live to try ideas |
+| **Console** | See error messages, with the file and line number; see your \`console.log\` output; run bits of JavaScript |
+| **Network** | See every file the page requested, its status code, size and how long it took |
+| **Device mode** | Preview the page at phone and tablet sizes (the phone-and-tablet icon) |
+| **Lighthouse** | Get scores and advice for performance, accessibility, best practices and SEO |
+| **Application** | See data the site stores, such as cookies and local storage |
+
+The names differ slightly between browsers, but all have these features.
+
+#### 2. Solving common problems with dev tools
+
+**"My CSS isn't working."** Right-click the element and Inspect it. In the Styles pane:
+- Is your rule there at all? If not, check the selector matches, and that the stylesheet is linked (check the Network panel for a 404 on \`style.css\`).
+- Is it **crossed out**? Another, more specific rule is winning. The pane shows which one.
+- Is there a warning icon? The property or value might be misspelt.
+
+**"Something's too wide on my phone."** Use device mode at a phone width, and scroll sideways. Inspect elements until you find one wider than the screen. Common culprits: a fixed \`width\`, a large image without \`max-width: 100%\`, or a long word or URL that doesn't wrap.
+
+**"My JavaScript doesn't do anything."** Open the Console. Nearly always there's a red error telling you what's wrong and on which line. Click the file name to jump to it.
+
+**"My image doesn't show."** Check the Network panel. A 404 means the path is wrong: check the file name, the folder and the capital letters. On many servers, \`Cake.jpg\` and \`cake.jpg\` are different files.
+
+#### 3. Reading error messages
+
+Error messages look scary but are usually helpful. They tell you **what** went wrong and **where**:
+
+\`\`\`text
+Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')
+    at script.js:3:12
+\`\`\`
+
+| Part | Meaning |
+|---|---|
+| \`TypeError\` | The kind of error: something was the wrong type, here \`null\` |
+| \`Cannot read properties of null (reading 'addEventListener')\` | You tried to use \`.addEventListener\` on something that was \`null\` |
+| \`script.js:3:12\` | File \`script.js\`, line 3, character 12 |
+
+So line 3's \`querySelector\` didn't find its element. Either the selector is wrong, or the script ran before the HTML loaded (missing \`defer\`).
+
+Some other common errors:
+
+| Error | Usual cause |
+|---|---|
+| \`ReferenceError: x is not defined\` | A typo in a name, or using a variable before creating it |
+| \`SyntaxError: Unexpected token\` | A missing bracket, quote or comma, often on the line **before** the one shown |
+| \`404 (Not Found)\` | A wrong file path or URL |
+| \`Failed to fetch\` or a CORS error | The request was blocked: often opening a file directly instead of through a server, or an API that doesn't allow requests from your site |
+
+#### 4. A debugging process
+
+When something's wrong, work through it step by step, rather than changing things at random:
+
+![A six-step debugging process: reproduce the bug; read the error message, including the file and line; narrow it down to the smallest piece of code that shows the problem; ask the AI with context; make one change and understand why it works; and retest the bug and anything nearby.](/lesson-images/website-dev-ai/debug-loop.svg)
+
+1. **Reproduce it.** Find the exact steps that make the bug happen every time. "When I tap Menu on a phone-sized screen, nothing happens."
+2. **Read the error.** Check the Console. Read the whole message, including the file and line.
+3. **Narrow it down.** Add \`console.log\` lines to see which code runs and what values are. Comment out parts until the bug disappears, so you know where it lives.
+4. **Ask the AI with context** (see below), if you're still stuck.
+5. **Make one change** at a time, and make sure you understand **why** it fixes the problem.
+6. **Retest** the bug, and anything nearby that might have broken.
+
+Changing several things at once, or pasting in fix after fix from an AI without understanding them, often makes things worse: you end up with new bugs and no idea which change caused them.
+
+#### 5. Asking AI for debugging help
+
+AI can be an excellent debugging partner, if you give it what it needs. A good debugging prompt includes:
+
+- **What you expected** to happen.
+- **What actually happened.**
+- **The exact error message**, copied, not paraphrased.
+- **The relevant code**: the HTML, CSS and JavaScript involved, not your whole site.
+- **What you've already tried.**
+
+For example:
+
+\`\`\`text
+Expected: tapping the Menu button on a phone-sized screen shows the nav.
+Actual: nothing happens. Console shows:
+"Uncaught TypeError: Cannot read properties of null (reading
+'addEventListener') at script.js:3:12"
+
+HTML (header): [paste]
+script.js: [paste]
+
+I've checked the button's id is "menu-button". What's wrong?
+Explain the cause before giving the fix.
+\`\`\`
+
+Asking it to **explain the cause first** helps you learn, and helps you spot when the AI is guessing.
+
+Be wary when the AI:
+
+- Suggests big rewrites for a small bug. Ask for the smallest fix.
+- Suggests a fix that hides the symptom, such as \`!important\`, or wrapping everything in \`try\` and ignoring the error.
+- Gives several different "definite" fixes in a row. That's a sign it doesn't know; go back to narrowing it down yourself.
+
+#### 6. Rubber-duck debugging
+
+An old trick that still works: explain the problem, line by line, out loud, to someone or something, traditionally a rubber duck. You'll often spot the mistake halfway through explaining. Writing a clear prompt for an AI has the same effect: many developers solve the problem while writing the question.
+
+#### 7. Version control is a debugging tool
+
+If something worked yesterday and doesn't today, the fastest route is often to see **what changed**. Git (Module 7) shows exactly which lines changed between versions, and lets you go back. Until then, keep a copy of your last working version before making big changes.
+
+#### Your turn
+
+1. Open dev tools on your site. In Elements, select a heading and change its colour live. Find a crossed-out rule, if there is one, and work out why.
+2. Break your site on purpose: misspell a selector in \`script.js\`. Read the error in the Console and find the line.
+3. Use device mode to view your site at 375px wide. Fix anything that scrolls sideways.
+4. Write a debugging prompt for a real problem you've hit, using the five parts in section 5.
+
+#### Key points
+
+- Dev tools (F12 or Inspect): Elements, Console, Network, device mode, Lighthouse and Application.
+- Crossed-out CSS means another rule won; a 404 means a wrong path; red Console errors say what and where.
+- Read error messages fully: the kind of error, the message and the file and line.
+- Debug in steps: reproduce, read, narrow down, ask, change one thing, retest.
+- Give AI the expected and actual behaviour, the exact error, the relevant code and what you've tried; ask for the cause first.
+- Be wary of big rewrites, symptom-hiding fixes and AI answers that keep changing.`,
+            lecture_notes: `#### Key points
+- Open dev tools: F12 or right-click → Inspect.
+- Elements: live HTML and CSS, crossed-out = overridden. Console: errors with file:line. Network: files, status, size, time. Device mode. Lighthouse. Application.
+- CSS not working: rule present? crossed out? stylesheet 404? Too wide: fixed width, big image, long word. Image missing: 404, path, capitals.
+- Error anatomy: type, message, file:line:char. TypeError null → wrong selector or no defer; ReferenceError → typo; SyntaxError → missing bracket/quote; Failed to fetch/CORS.
+- Process: reproduce → read error → narrow down (console.log, comment out) → ask AI with context → one change, understood → retest.
+- AI prompt: expected, actual, exact error, relevant code, what you tried; "explain the cause first".
+- Warning signs: big rewrites, !important or swallowed errors, changing "definite" fixes.
+- Rubber duck; Git to see what changed.
+
+#### Words to know
+- **Dev tools:** tools built into browsers for inspecting and debugging pages.
+- **Console:** the dev tools panel that shows errors and log messages.
+- **Bug:** a mistake in code that makes it behave wrongly.
+- **Debugging:** finding and fixing bugs.
+- **Reproduce:** make a bug happen again on purpose.
+- **Stack trace / location:** the file and line where an error happened.
+- **Rubber-duck debugging:** explaining code step by step to find a mistake.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_05_02',
+            section_id: 'sec_wda_04',
+            title: '5.2 Accessibility, performance and testing',
+            type: 'article',
+            summary: 'Make your site work for everyone and load fast. Learn quick accessibility checks, screen readers and when to use ARIA; how to make images small and fast; how to use Lighthouse well; and how to test on real phones, in different browsers and with the keyboard alone.',
+            implementation_tip: 'Do the keyboard test on every page: put the mouse away and use Tab and Enter. It finds many problems in minutes.',
+            content: `### Accessibility, performance and testing
+
+A website that works on your laptop isn't finished. It needs to work for **everyone**, including people using a keyboard, a screen reader or a slow phone connection. In this lesson you'll learn practical checks for **accessibility** and **performance**, how to test on real devices, and how to use Lighthouse and AI to find what you missed.
+
+#### 1. Why accessibility matters
+
+**Accessibility** (often written **a11y**) means people with disabilities can use your site: people who are blind or have low vision, are deaf, have limited movement, or have cognitive disabilities. That's a lot of people, around one in six worldwide, and many more have temporary or situational difficulties: a broken arm, bright sunlight on a screen, a noisy train.
+
+Accessibility is also:
+
+- **The law** in many places for many organisations, including public bodies and, increasingly, businesses.
+- **Good for everyone.** Clear headings, readable text, big buttons and captions help all visitors.
+- **Good for search.** Many accessibility practices, like alt text and proper headings, also help search engines.
+
+The international standard is **WCAG** (Web Content Accessibility Guidelines). You don't need to memorise it: the checks below cover the most common problems.
+
+#### 2. Quick accessibility checks
+
+![Quick accessibility checks: everything usable with the keyboard; useful alt text on images; readable contrast; one h1 then h2 and h3 in order; a visible label for every form input; links and buttons that say where they go; and still usable at 200 percent zoom and on a small phone. Then run Lighthouse’s accessibility check.](/lesson-images/website-dev-ai/a11y-checklist.svg)
+
+| Check | How to test | Common fix |
+|---|---|---|
+| **Keyboard** | Put the mouse away. Press Tab to move through the page, Enter to activate. Can you reach and use everything? Can you always see where you are? | Use real links and buttons; keep focus outlines |
+| **Images** | Read each image's alt text. Does it describe what matters? | Write useful alt text; \`alt=""\` for decoration |
+| **Contrast** | Use a contrast checker (dev tools shows a contrast ratio when you inspect text) | Darken text or lighten backgrounds. Aim for at least 4.5:1 for normal text |
+| **Headings** | List the headings (accessibility extensions can show this). Do they form a sensible outline? | One h1, then h2, h3 in order |
+| **Forms** | Click each label: does it focus its input? | Link every label with \`for\` and \`id\` |
+| **Link text** | Read the links on their own. Do they make sense? | "See our cake menu", not "click here" |
+| **Zoom** | Zoom to 200%. Is everything still readable and usable? | Use rem units and flexible layouts |
+
+#### 3. Screen readers and ARIA
+
+A **screen reader** reads the page aloud and lets people navigate by headings, links, landmarks and form fields. Try one for five minutes: **VoiceOver** is built into Macs and iPhones; **Narrator** into Windows; **TalkBack** into Android; **NVDA** is free for Windows. You'll learn a lot quickly.
+
+You'll also see **ARIA** attributes, such as \`aria-expanded\` and \`aria-label\`, which give screen readers extra information. The first rule of ARIA is: **don't use ARIA if a normal HTML element can do the job.** A \`<button>\` is better than a \`<div role="button">\`. AI assistants often add lots of ARIA; much of it is unnecessary, and wrong ARIA is worse than none. Use it for things HTML can't express, such as whether a menu is open.
+
+#### 4. Why speed matters
+
+Slow sites lose visitors: many people give up if a page takes more than a few seconds to appear, especially on phones. Speed also affects search rankings. And many of your visitors may be on slow or expensive mobile data.
+
+**Images** are usually the biggest problem. A photo straight from a phone can be 4 MB; on a web page it should usually be under 200 KB.
+
+| Technique | How |
+|---|---|
+| **Resize** | Don't send a 4,000-pixel-wide photo to show it 600 pixels wide |
+| **Compress and use modern formats** | WebP or AVIF are much smaller than JPEG or PNG. Free tools such as Squoosh do this |
+| **Set width and height** | \`<img src="cake.webp" width="600" height="400" alt="...">\` stops the page jumping as images load |
+| **Lazy-load** | \`loading="lazy"\` on images further down the page, so they load only when needed |
+
+Other speed habits:
+
+- **Keep it simple.** Every library, font and script adds weight. Ask whether you really need it.
+- **Limit web fonts** to one or two families, and only the weights you use.
+- **Load scripts with \`defer\`.**
+
+#### 5. Lighthouse
+
+**Lighthouse**, in Chrome and Edge dev tools, tests a page and scores it from 0 to 100 in four areas: **Performance**, **Accessibility**, **Best Practices** and **SEO**. It lists specific problems and how to fix them.
+
+Tips:
+- Run it in an **incognito/private window**, so browser extensions don't affect the results.
+- Test the **mobile** setting: it simulates a mid-range phone on a slower connection.
+- Aim for **90 or more** in each area for a simple site like Rosie's. Some of the performance score depends on your host and connection, so don't chase 100.
+- Lighthouse can't find every accessibility problem. A good score plus the manual checks above is what counts.
+
+Rosie's first Lighthouse run scored 62 for performance, because of three huge photos. After resizing them and converting them to WebP, it scored 96.
+
+#### 6. Testing on real devices and browsers
+
+Before you call a page done, test it:
+
+| Test | Why |
+|---|---|
+| **A real phone** (and a friend's, if different) | Real fingers, real fonts, real network speed |
+| **At least two browsers** (for example, Chrome and Safari or Firefox) | They occasionally differ, especially Safari on iPhones |
+| **Keyboard only** | Catches accessibility problems quickly |
+| **Slow network** | Dev tools' Network panel can simulate a slow connection |
+| **Zoomed to 200%** | Checks text and layouts can grow |
+| **Every link and form** | Clicking everything finds broken links and pages |
+
+Keep a simple checklist and run through it before each release. You'll see Rosie's launch checklist in Module 8.
+
+#### 7. Using AI for quality checks
+
+AI is useful for spotting quality problems, as long as you verify what it says. Try:
+
+- "Review this page's HTML for accessibility problems against WCAG. List each problem, why it matters and the fix, most important first."
+- "Lighthouse says 'Image elements do not have explicit width and height'. Explain what this means and how to fix it for these images: [paste]."
+- "Suggest alt text for an image showing [describe it] on a bakery menu page." Then edit it: you know what matters in context.
+
+AI can't see your page or use a screen reader, so its accessibility advice is a starting point. The keyboard test, a real screen reader and Lighthouse are your evidence.
+
+#### Your turn
+
+1. Do the keyboard test on every page of your site. Fix anything you can't reach or can't see focus on.
+2. Check the contrast of your text colours in dev tools, and fix any below 4.5:1.
+3. Resize and convert your images to WebP, add width and height, and lazy-load those below the first screen.
+4. Run Lighthouse in mobile mode before and after. Note the scores.
+5. Open your site on a real phone and at 200% zoom.
+
+#### Key points
+
+- Accessibility helps a large share of people, is often a legal duty, and improves the site for everyone.
+- Check keyboard use, alt text, contrast (4.5:1), headings, form labels, link text and zoom.
+- Try a screen reader; use real HTML elements before ARIA, and avoid unnecessary ARIA.
+- Speed matters: resize and compress images, use modern formats, set width and height, lazy-load, keep it simple.
+- Lighthouse scores performance, accessibility, best practices and SEO; aim for 90+, test mobile, and don't rely on it alone.
+- Test on real phones, in two browsers, with the keyboard, on a slow network and at 200% zoom.
+- AI can find likely problems, but your own tests are the evidence.`,
+            lecture_notes: `#### Key points
+- Accessibility (a11y): ~1 in 6 people have a disability; often a legal duty; helps everyone and SEO. Standard: WCAG.
+- Checks: keyboard (Tab, Enter, visible focus), alt text, contrast ≥ 4.5:1 for normal text, heading order, labels, descriptive link text, 200% zoom.
+- Screen readers: VoiceOver, Narrator, TalkBack, NVDA. ARIA: only when HTML can't do it; wrong ARIA is worse than none.
+- Speed: images first (resize, compress, WebP/AVIF, width and height, loading="lazy"); few fonts; defer scripts; few libraries.
+- Lighthouse: performance, accessibility, best practices, SEO; incognito, mobile; aim 90+; not a full accessibility test.
+- Test: real phone, two browsers, keyboard only, slow network, 200% zoom, every link and form.
+- AI suggests; your tests prove.
+
+#### Words to know
+- **Accessibility (a11y):** making sites usable by people with disabilities.
+- **WCAG:** the international guidelines for web accessibility.
+- **Screen reader:** software that reads a page aloud and helps navigate it.
+- **ARIA:** attributes that give assistive technology extra information.
+- **Contrast ratio:** how different text and background colours are; higher is easier to read.
+- **Lazy loading:** loading images only when they're about to be seen.
+- **Lighthouse:** a tool in dev tools that scores and audits a page.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_05_03',
+            section_id: 'sec_wda_04',
+            title: '5.3 Module 5 quiz',
+            type: 'quiz',
+            summary: 'Five questions on debugging, accessibility and performance. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wda_16',
+                lesson_id: 'les_wda_05_03',
+                question: 'In dev tools, your CSS rule appears crossed out. What does that mean?',
+                options: [
+                  'The rule has a typing error',
+                  'The stylesheet failed to load',
+                  'Another rule is overriding it',
+                  'The browser doesn’t support CSS',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wda_17',
+                lesson_id: 'les_wda_05_03',
+                question: 'What should you give an AI when asking for help with a bug?',
+                options: [
+                  'Just “it doesn’t work”',
+                  'Your whole project folder, so that it can read every single file you have',
+                  'A screenshot of the page only',
+                  'Expected and actual behaviour, the exact error and the relevant code',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wda_18',
+                lesson_id: 'les_wda_05_03',
+                question: 'What is the minimum contrast ratio to aim for with normal-sized text?',
+                options: [
+                  '4.5:1',
+                  '1.5:1',
+                  '2:1',
+                  '10:1',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wda_19',
+                lesson_id: 'les_wda_05_03',
+                question: 'Lighthouse gives low performance. What is usually the biggest win on a small site?',
+                options: [
+                  'Adding more JavaScript to load the page',
+                  'Resizing and compressing images',
+                  'Using more web fonts',
+                  'Removing the alt text',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wda_20',
+                lesson_id: 'les_wda_05_03',
+                question: 'When should you add ARIA attributes?',
+                options: [
+                  'On every element on the page, just to be extra safe',
+                  'Only on images',
+                  'Only when normal HTML elements can’t express it',
+                  'Never',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wda_05',
+        course_id: 'crs_website_dev_ai_11',
+        title: 'Module 6: From pages to apps with React and Next.js',
+        position: 6,
+        lessons: [
+          {
+            id: 'les_wda_06_01',
+            section_id: 'sec_wda_05',
+            title: '6.1 React: components, props and state',
+            type: 'article',
+            summary: 'Learn when React is worth using and the three ideas at its heart: components written in JSX, props that pass data in, and state that a component remembers and changes. Render lists from data with map and keys, and see how React updates the page when data changes.',
+            implementation_tip: 'Keep components small, with one job each. Small components are easier to understand, test and ask an AI about.',
+            content: `### React: components, props and state
+
+As a site grows, plain HTML starts to repeat itself. Rosie's menu has 20 product cards with identical structure; her header appears on every page; changing one means changing many files. **React** solves this by letting you build pages from reusable **components**. In this lesson you'll learn the three core ideas of React: components, **props** and **state**.
+
+#### 1. What React is, and when to use it
+
+**React** is a JavaScript library for building user interfaces from components. It's the most widely used tool of its kind, and AI assistants know it very well.
+
+You don't **need** React for every site. A small brochure site in plain HTML and CSS is simpler, faster and perfectly professional. React earns its place when:
+
+- the same pieces repeat across many pages;
+- the page changes a lot as people use it (filters, baskets, live updates);
+- the site will grow, or several people will work on it.
+
+Rosie's site is on the edge, which makes it a good way to learn: you'll see the same site both ways.
+
+#### 2. Setting up
+
+React projects need **Node.js**, which runs JavaScript tools on your computer.
+
+1. Install the **LTS** (long-term support) version of Node.js from its official website (nodejs.org).
+2. Check it worked by opening a terminal (in VS Code: Terminal → New Terminal) and typing \`node --version\`.
+3. You'll create a project in the next lesson using Next.js, which sets React up for you.
+
+You'll type commands in the **terminal**. Don't worry: you'll only need a few, and the lessons give you each one.
+
+#### 3. Components
+
+A **component** is a JavaScript function that returns some UI. Here's Rosie's product card:
+
+\`\`\`jsx
+function ProductCard() {
+  return (
+    <article className="card">
+      <h2>Sourdough</h2>
+      <p>Slow-fermented for 24 hours, with a crisp crust.</p>
+      <p className="price">£4.50</p>
+    </article>
+  );
+}
+\`\`\`
+
+The HTML-like code inside is called **JSX**. It looks like HTML, with a few differences:
+
+| HTML | JSX | Why |
+|---|---|---|
+| \`class="card"\` | \`className="card"\` | \`class\` is a reserved word in JavaScript |
+| \`for="email"\` | \`htmlFor="email"\` | Same reason |
+| \`<img src="a.jpg">\` | \`<img src="a.jpg" />\` | Every element must be closed |
+| Several elements side by side | Wrapped in one parent, or \`<>...</>\` | A component returns one thing |
+| — | \`{ }\` around JavaScript | To insert values: \`<p>{price}</p>\` |
+
+Component names start with a **capital letter**, which is how React tells them apart from HTML elements. You use a component like a new HTML tag: \`<ProductCard />\`.
+
+#### 4. A page is a tree of components
+
+![A React page as a tree of components: App contains Header, MenuList and Footer, and MenuList contains three ProductCard components. Write ProductCard once and reuse it for every cake; change it in one place and every card updates.](/lesson-images/website-dev-ai/component-tree.svg)
+
+Components contain other components:
+
+\`\`\`jsx
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <MenuList />
+      </main>
+      <Footer />
+    </>
+  );
+}
+\`\`\`
+
+This is the same idea as the DOM tree from Module 4, at a higher level. Each component is small and does one job, so it's easy to understand, change and test, and easy to ask an AI about.
+
+#### 5. Props: passing data in
+
+Right now every \`ProductCard\` says "Sourdough". **Props** (short for properties) let a parent pass different data into each copy, like arguments to a function:
+
+\`\`\`jsx
+function ProductCard({ name, description, price }) {
+  return (
+    <article className="card">
+      <h2>{name}</h2>
+      <p>{description}</p>
+      <p className="price">£{price.toFixed(2)}</p>
+    </article>
+  );
+}
+
+function MenuList() {
+  return (
+    <div className="products">
+      <ProductCard name="Sourdough" description="Slow-fermented, crisp crust." price={4.5} />
+      <ProductCard name="Rye" description="Dark, dense and nutty." price={4} />
+    </div>
+  );
+}
+\`\`\`
+
+Notice: text props use quotes; numbers and other JavaScript values use \`{ }\`. Props are **read-only**: a component never changes the props it's given.
+
+#### 6. Rendering a list
+
+Rosie's products naturally live in a list of data. React can turn an array into components with \`map\`:
+
+\`\`\`jsx
+const products = [
+  { id: 1, name: 'Sourdough', description: 'Slow-fermented, crisp crust.', price: 4.5 },
+  { id: 2, name: 'Rye', description: 'Dark, dense and nutty.', price: 4 },
+  { id: 3, name: 'Lemon drizzle', description: 'Our best-selling cake.', price: 18 },
+];
+
+function MenuList() {
+  return (
+    <div className="products">
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          name={product.name}
+          description={product.description}
+          price={product.price}
+        />
+      ))}
+    </div>
+  );
+}
+\`\`\`
+
+The \`key\` helps React keep track of each item when the list changes. Use a stable, unique value like an ID. Forgetting \`key\` gives a warning in the console, and AI-generated code sometimes uses the array index instead, which can cause bugs if the list is reordered.
+
+Now adding a product means adding one line of data, not copying a block of HTML.
+
+#### 7. State: data that changes
+
+**State** is data a component **remembers** and can **change**, such as whether a menu is open or how many items are in a basket. When state changes, React redraws the component automatically.
+
+![Props are data a parent passes into a component, like function arguments, and are read-only. State is data a component remembers and changes itself, created with useState; when state changes React redraws. Props flow down; state lives where it is changed.](/lesson-images/website-dev-ai/props-state.svg)
+
+You create state with the \`useState\` **hook**:
+
+\`\`\`jsx
+import { useState } from 'react';
+
+function QuantityPicker() {
+  const [qty, setQty] = useState(0);
+
+  return (
+    <div>
+      <button onClick={() => setQty(qty - 1)} disabled={qty === 0}>−</button>
+      <span aria-live="polite">{qty}</span>
+      <button onClick={() => setQty(qty + 1)}>+</button>
+    </div>
+  );
+}
+\`\`\`
+
+- \`useState(0)\` creates a piece of state starting at 0. It gives back the current value (\`qty\`) and a function to change it (\`setQty\`).
+- \`onClick\` attaches a click handler, like \`addEventListener\` in Module 4.
+- You **never** change state directly (\`qty = 5\` won't work). Always use the setter, so React knows to redraw.
+
+Compare this with Module 4's menu: there, you found elements and changed them yourself. In React, you change the **data**, and React updates the page to match. That's the big idea.
+
+#### 8. Using AI with React
+
+AI assistants are very fluent in React, which is useful and also a risk: they produce a lot of code quickly. Good habits:
+
+- **Ask for small components**: "Write a ProductCard component that takes name, description and price props."
+- **Ask for explanations of hooks**: "Explain when this useEffect runs." Hooks have rules that confuse everyone at first.
+- **Watch for**: unnecessary libraries, \`useEffect\` where none is needed, missing \`key\`s, and changing state directly.
+- **Check accessibility** just as with HTML: React doesn't make a clickable \`<div>\` any more accessible.
+
+#### Your turn
+
+1. Install Node.js LTS and check \`node --version\` works.
+2. On paper or in a file, draw your site as a tree of components.
+3. Write a \`ProductCard\` component with props, and a \`products\` array your menu can \`map\` over. (You'll run it in the next lesson.)
+4. Ask an AI to explain the difference between props and state, using your bakery as the example. Check its answer against section 7.
+
+#### Key points
+
+- React builds interfaces from reusable components; plain HTML is fine for small, simple sites.
+- A component is a function that returns JSX; names start with a capital letter.
+- JSX is like HTML but uses className and htmlFor, closes every element and inserts values with { }.
+- Props pass data into a component and are read-only.
+- Render lists with map, giving each item a stable, unique key.
+- State, created with useState, is data a component remembers; change it only with its setter and React redraws.
+- In React you change the data and React updates the page.`,
+            lecture_notes: `#### Key points
+- React: library for UIs built from components. Worth it for repeated pieces, very interactive pages, growing sites.
+- Needs Node.js (LTS); check with node --version in the terminal.
+- Component = function returning JSX; capital-letter name; used as <ProductCard />.
+- JSX: className, htmlFor, close every element (<img />), one parent or <>…</>, { } for JavaScript values.
+- Page = tree of components (App → Header, MenuList → ProductCard…, Footer).
+- Props: data passed in, read-only; strings in quotes, other values in { }.
+- Lists: array.map(item => <Comp key={item.id} … />); stable unique key, not the index.
+- State: const [qty, setQty] = useState(0); change only via setter; React redraws. onClick for clicks.
+- AI: small components; ask about hooks; watch for libraries, needless useEffect, missing keys, direct state changes, inaccessible divs.
+
+#### Words to know
+- **React:** a JavaScript library for building interfaces from components.
+- **Component:** a reusable piece of UI, written as a function.
+- **JSX:** HTML-like syntax used inside React components.
+- **Props:** data passed into a component by its parent.
+- **State:** data a component remembers and can change.
+- **Hook:** a special React function such as useState.
+- **Node.js:** software that runs JavaScript tools on your computer.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_06_02',
+            section_id: 'sec_wda_05',
+            title: '6.2 A multi-page site with Next.js',
+            type: 'article',
+            summary: 'Create a Next.js project and build a multi-page site: folders that become pages, a shared layout, fast links and optimised images, components and data in their own files, server and client components, a route handler for a form, and a production build.',
+            implementation_tip: 'Run npm run build before every deploy. Errors are much easier to fix on your own computer than on a live site.',
+            content: `### A multi-page site with Next.js
+
+React gives you components; you still need pages, navigation, images and a way to build everything for the web. **Next.js** is a popular framework built on React that provides all of that. In this lesson you'll create a Next.js project, learn how folders become pages, share a layout across pages, add links and images, and see how a small piece of server code can handle Rosie's order form.
+
+#### 1. Creating a project
+
+In VS Code's terminal, go to the folder where you keep your projects and run:
+
+\`\`\`bash
+npx create-next-app@latest rosies-bakery-next
+\`\`\`
+
+It asks a few setup questions. If you're unsure, accept the **recommended defaults**. Make sure the **App Router** is used (it's the default in current versions). The examples here use JavaScript files ending in \`.js\`; if you chose TypeScript, your files end in \`.tsx\` and work the same way.
+
+Then start the development server:
+
+\`\`\`bash
+cd rosies-bakery-next
+npm run dev
+\`\`\`
+
+Open **http://localhost:3000** in your browser. That's your site, running on your own computer. Like Live Server, it updates when you save a file. Press \`Ctrl+C\` in the terminal to stop it.
+
+#### 2. Folders become pages
+
+In the App Router, the \`app\` folder decides your site's pages. A file called \`page.js\` inside a folder becomes a page at that folder's address:
+
+![In the Next.js App Router, folders become pages: app/page.js is the home page at slash; app/menu/page.js is /menu; app/order/page.js is /order; app/about/page.js is /about; and app/layout.js wraps every page with a shared header and footer.](/lesson-images/website-dev-ai/routing.svg)
+
+To add the menu page, create \`app/menu/page.js\`:
+
+\`\`\`jsx
+export default function MenuPage() {
+  return (
+    <main>
+      <h1>Our menu</h1>
+      <p>Everything is baked fresh each morning.</p>
+    </main>
+  );
+}
+\`\`\`
+
+Save it and visit \`localhost:3000/menu\`. There's no routing code to write: the folder structure **is** the site structure. This is called **file-based routing**.
+
+#### 3. A shared layout
+
+\`app/layout.js\` wraps **every** page. Put things that appear everywhere, such as the header, nav and footer, here once:
+
+\`\`\`jsx
+import Link from 'next/link';
+import './globals.css';
+
+export const metadata = {
+  title: "Rosie's Bakery",
+  description: 'Fresh sourdough, cakes and pastries baked daily in Greenvale.',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <header>
+          <Link href="/" className="logo">Rosie's Bakery</Link>
+          <nav>
+            <ul>
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/menu">Menu</Link></li>
+              <li><Link href="/order">Order</Link></li>
+            </ul>
+          </nav>
+        </header>
+        {children}
+        <footer>
+          <p>12 Mill Lane, Greenvale</p>
+        </footer>
+      </body>
+    </html>
+  );
+}
+\`\`\`
+
+- \`{children}\` is where each page's content goes.
+- \`metadata\` sets the page title and description (more on this in Module 7). Each page can export its own \`metadata\` to override it.
+- Global CSS is imported here. Your stylesheet from Module 3 can go straight into \`globals.css\`.
+
+#### 4. Links and images
+
+**Links:** use the \`Link\` component from \`next/link\` for pages on your own site. It works like \`<a>\`, but loads the next page faster without a full reload. For other websites, a normal \`<a href="...">\` is fine.
+
+**Images:** use the \`Image\` component from \`next/image\`:
+
+\`\`\`jsx
+import Image from 'next/image';
+
+<Image
+  src="/sourdough.webp"
+  alt="A round sourdough loaf on a wooden board"
+  width={600}
+  height={400}
+/>
+\`\`\`
+
+Put image files in the \`public\` folder; \`/sourdough.webp\` means \`public/sourdough.webp\`. \`Image\` automatically resizes images for different screens, lazy-loads them and prevents layout jumps: much of the performance work from Module 5, done for you. It still needs good \`alt\` text.
+
+#### 5. Components in their own files
+
+Keep components in a \`components\` folder and **export** them so pages can **import** them:
+
+\`\`\`jsx
+// components/ProductCard.js
+export default function ProductCard({ name, description, price }) {
+  return (
+    <article className="card">
+      <h2>{name}</h2>
+      <p>{description}</p>
+      <p className="price">£{price.toFixed(2)}</p>
+    </article>
+  );
+}
+\`\`\`
+
+\`\`\`jsx
+// app/menu/page.js
+import ProductCard from '../../components/ProductCard';
+import products from '../../data/products.json';
+
+export const metadata = { title: "Menu | Rosie's Bakery" };
+
+export default function MenuPage() {
+  return (
+    <main>
+      <h1>Our menu</h1>
+      <div className="products">
+        {products.map((p) => (
+          <ProductCard key={p.id} name={p.name} description={p.description} price={p.price} />
+        ))}
+      </div>
+    </main>
+  );
+}
+\`\`\`
+
+Rosie's products now live in \`data/products.json\`. To change the menu, she edits one data file.
+
+#### 6. Server and client components
+
+In the App Router, components run on the **server** by default. Their HTML is built before it reaches the browser, which is fast and good for search engines. But server components can't use state or click handlers.
+
+When a component needs interactivity, such as \`useState\` or \`onClick\`, add \`'use client'\` as the very first line of its file:
+
+\`\`\`jsx
+'use client';
+import { useState } from 'react';
+
+export default function QuantityPicker() {
+  const [qty, setQty] = useState(0);
+  // ...
+}
+\`\`\`
+
+A good rule: keep most components as server components, and make only the small interactive pieces client components. If you see an error like "useState only works in Client Components", the fix is usually the missing \`'use client'\` line. AI assistants sometimes put \`'use client'\` everywhere; that works, but sends more JavaScript to the browser than needed.
+
+#### 7. Handling the order form on the server
+
+In Module 4, Rosie's form went to a form service. With Next.js, you can write a small piece of server code, a **route handler**, to receive it instead. Create \`app/api/order/route.js\`:
+
+\`\`\`javascript
+export async function POST(request) {
+  const data = await request.formData();
+  const name = String(data.get('name') || '').trim();
+  const email = String(data.get('email') || '').trim();
+
+  if (!name || !email.includes('@')) {
+    return Response.json({ error: 'Please give your name and a valid email.' }, { status: 400 });
+  }
+
+  // Here you would send an email or save the order,
+  // using a secret API key from process.env (never written in your code).
+
+  return Response.json({ ok: true });
+}
+\`\`\`
+
+Point the form's \`action\` at \`/api/order\`. A plain form would show visitors the raw JSON reply, so in practice you send it from a small client component with \`fetch\` (as in Module 4) and show a friendly "Thank you" or error message based on the reply. Notice the **server-side validation** from Module 4, layer 3: this code runs on the server, where visitors can't skip it. And any secret keys stay on the server, read from **environment variables** (\`process.env\`), which you'll set up when you deploy in Module 7.
+
+#### 8. Building for production
+
+\`npm run dev\` is for development. To check your site builds correctly for the real world, run:
+
+\`\`\`bash
+npm run build
+\`\`\`
+
+This creates an optimised version and reports any errors. Always run it before deploying: an error that only shows up in the build is much easier to fix on your own computer than on a live site.
+
+#### Your turn
+
+1. Create a Next.js project and run it with \`npm run dev\`.
+2. Add \`menu\`, \`order\` and \`about\` pages, and a shared header and footer in \`layout.js\`.
+3. Move your product data into a JSON file and render it with your \`ProductCard\` component.
+4. Add one interactive client component, such as a quantity picker.
+5. Run \`npm run build\` and fix any errors.
+6. Ask an AI: "Explain the difference between server and client components in the Next.js App Router, for a beginner." Check it against section 6.
+
+#### Key points
+
+- Next.js is a React framework that adds pages, routing, layouts, image handling and server code.
+- Create a project with create-next-app; run it with npm run dev at localhost:3000.
+- In the App Router, app/folder/page.js becomes the page at /folder.
+- app/layout.js wraps every page: put the header, nav and footer there once.
+- Use Link for internal links and Image for optimised images, with alt text.
+- Components are server components by default; add 'use client' only where you need state or event handlers.
+- Route handlers run on the server: validate there, and keep secret keys in environment variables.
+- Run npm run build before deploying.`,
+            lecture_notes: `#### Key points
+- Next.js = React framework: routing, layouts, images, server code, builds.
+- npx create-next-app@latest name → accept recommended defaults, App Router → npm run dev → localhost:3000.
+- File-based routing: app/page.js = /, app/menu/page.js = /menu.
+- app/layout.js wraps every page; {children} = page content; metadata = title and description; global CSS imported here.
+- Link (next/link) for internal links; Image (next/image) from /public with width, height, alt.
+- Components in /components with export default; import into pages; data in JSON.
+- Server components by default; 'use client' for useState/onClick; keep client components small.
+- Route handler: app/api/order/route.js with export async function POST(request); validate on the server; secrets via process.env.
+- npm run build before deploying.
+
+#### Words to know
+- **Framework:** a set of tools and conventions for building apps, such as Next.js.
+- **App Router:** Next.js's folder-based system for pages and layouts.
+- **Layout:** a component that wraps pages with shared parts.
+- **Server component:** a component that runs on the server and sends HTML.
+- **Client component:** a component that runs in the browser and can be interactive.
+- **Route handler:** server code in Next.js that responds to requests.
+- **Environment variable:** a setting, such as a secret key, kept outside the code.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_06_03',
+            section_id: 'sec_wda_05',
+            title: '6.3 Module 6 quiz',
+            type: 'quiz',
+            summary: 'Five questions on React and Next.js. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wda_21',
+                lesson_id: 'les_wda_06_03',
+                question: 'In JSX, how do you give an element a CSS class?',
+                options: [
+                  'class="card"',
+                  'className="card"',
+                  'css="card"',
+                  'style="card" (like inline CSS)',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wda_22',
+                lesson_id: 'les_wda_06_03',
+                question: 'How should you change a piece of React state called qty?',
+                options: [
+                  'qty = qty + 1',
+                  'document.querySelector(qty)',
+                  'Edit the props instead, since props can always change',
+                  'Call its setter, such as setQty(qty + 1)',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wda_23',
+                lesson_id: 'les_wda_06_03',
+                question: 'When rendering a list with map, what should each item have?',
+                options: [
+                  'A stable, unique key',
+                  'Its own CSS file',
+                  'A random id each time',
+                  'A useState hook',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wda_24',
+                lesson_id: 'les_wda_06_03',
+                question: 'In the Next.js App Router, which file creates the page at /menu?',
+                options: [
+                  'pages/menu.html in the public folder',
+                  'menu/index.css',
+                  'app/menu/page.js',
+                  'app/layout.js',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wda_25',
+                lesson_id: 'les_wda_06_03',
+                question: 'A component uses useState and onClick. What does it need in Next.js?',
+                options: [
+                  'A route handler',
+                  'The line \'use client\' at the top',
+                  'A NEXT_PUBLIC_ environment variable',
+                  'Nothing extra',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wda_06',
+        course_id: 'crs_website_dev_ai_11',
+        title: 'Module 7: Shipping it',
+        position: 7,
+        lessons: [
+          {
+            id: 'les_wda_07_01',
+            section_id: 'sec_wda_06',
+            title: '7.1 Git, GitHub and deploying your site',
+            type: 'article',
+            summary: 'Save every version of your work with Git, store it on GitHub, and deploy it to a host that rebuilds your site on every push. Learn to keep secrets out of Git, fix failed builds, use environment variables and connect your own domain with HTTPS.',
+            implementation_tip: 'Commit before you ask an AI for a big change. Then git diff shows you exactly what it changed, and you can undo it in seconds.',
+            content: `### Git, GitHub and deploying your site
+
+Time to put your site on the internet. In this lesson you'll learn **Git** to save every version of your work, **GitHub** to store it online, and how to **deploy** it to a host so anyone can visit it. You'll also connect a domain name and learn how to keep secret keys safe.
+
+#### 1. Why version control?
+
+**Git** is a **version control** system: it records snapshots of your project over time. With it you can:
+
+- **Go back** to any earlier version when something breaks.
+- **See exactly what changed**, line by line, between versions.
+- **Try ideas safely** and throw them away if they don't work.
+- **Work with others** without overwriting each other's work.
+
+It's especially valuable when working with AI. Save a snapshot before asking an AI for a big change; if the result is a mess, you can return to where you were in seconds.
+
+**GitHub** is a website that stores Git projects online, called **repositories** (repos). It's a backup, a way to share your code, and the starting point for deploying your site.
+
+#### 2. Setting up
+
+1. Install **Git** from its official website (git-scm.com), then check it in a terminal with \`git --version\`.
+2. Tell Git who you are (once per computer):
+
+\`\`\`bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+\`\`\`
+
+3. Create a free **GitHub** account.
+
+VS Code has Git built in: the **Source Control** panel (the branch icon) lets you do everything below with buttons. It's worth learning the commands too, so you understand what the buttons do.
+
+#### 3. The everyday workflow
+
+![Saving work with Git and GitHub: edit files in VS Code, git add to choose the changes to save, git commit to save a snapshot with a message, and git push to upload to GitHub. Every commit is a point you can go back to.](/lesson-images/website-dev-ai/git-flow.svg)
+
+Start tracking a project (once):
+
+\`\`\`bash
+git init
+\`\`\`
+
+Then, each time you finish a small, working step:
+
+\`\`\`bash
+git status                         # what has changed?
+git add .                          # choose all changes to save
+git commit -m "Add mobile menu"    # save a snapshot with a message
+\`\`\`
+
+| Command | What it does |
+|---|---|
+| \`git status\` | Lists changed files |
+| \`git diff\` | Shows exactly what changed, line by line |
+| \`git add\` | Chooses changes to include in the next snapshot |
+| \`git commit -m "..."\` | Saves the snapshot with a message |
+| \`git log --oneline\` | Lists your snapshots |
+| \`git push\` | Uploads your commits to GitHub |
+
+Good habits:
+
+- **Commit small, working steps**: "Add opening hours section", "Fix nav on phones".
+- **Write clear messages** that say what changed. Your future self will thank you.
+- **Commit before asking an AI for large changes**, then use \`git diff\` to review exactly what it changed.
+
+#### 4. Keep secrets and clutter out: .gitignore
+
+Some files must **never** go into Git, especially if the repository is public:
+
+- **Secrets**: API keys, passwords, \`.env\` files.
+- **Generated files**: \`node_modules\` (thousands of installed library files) and build output such as \`.next\`.
+
+List them in a file called \`.gitignore\`:
+
+\`\`\`text
+node_modules/
+.next/
+.env
+.env.local
+\`\`\`
+
+Next.js creates a good \`.gitignore\` for you. Check it before your first commit. If you ever commit a secret by mistake, **change the key immediately**: deleting it from your code isn't enough, because it stays in Git's history, and bots scan GitHub for leaked keys constantly.
+
+#### 5. Pushing to GitHub
+
+1. On GitHub, create a **new repository**. Don't add a README if your project already has files.
+2. GitHub shows the commands to connect your project. They look like this:
+
+\`\`\`bash
+git remote add origin https://github.com/your-name/rosies-bakery.git
+git branch -M main
+git push -u origin main
+\`\`\`
+
+3. Refresh the GitHub page: your files are there. From now on, \`git push\` uploads new commits.
+
+#### 6. Deploying
+
+**Deploying** means putting your site on a server so the public can visit it. Modern hosts like **Vercel** and **Netlify** connect to your GitHub repository and do it automatically.
+
+![From push to live site: push your latest commit to GitHub; the host, such as Vercel or Netlify, builds it; check the preview link; then it goes live on your domain with HTTPS. Secret keys go in the host's environment variable settings, never in your code; if a build fails, read the build log; if something breaks, roll back to the last working deploy.](/lesson-images/website-dev-ai/deploy-pipeline.svg)
+
+1. Sign in to the host with your GitHub account.
+2. **Import** your repository. The host usually detects whether it's a plain HTML site or a Next.js app and picks the right settings.
+3. Click **Deploy**. In a minute or two, you get a live address, such as \`rosies-bakery.vercel.app\`.
+
+From then on, **every push deploys automatically**. Many hosts also create a **preview deployment** for changes on other branches, with its own link, so you can check a change before it goes live.
+
+Plain HTML sites can also be hosted on **GitHub Pages**, directly from your repository, at no cost.
+
+#### 7. When a deploy fails
+
+If the build fails, the host shows a **build log**. Scroll to the first red error: it names the problem, the file and often the line. Common causes:
+
+| Cause | Fix |
+|---|---|
+| Works locally, fails on the host | Run \`npm run build\` locally first; fix the errors it shows |
+| Wrong capital letters in an import or file name | \`ProductCard.js\` and \`productcard.js\` are different on the host's servers, even if your computer doesn't care |
+| A missing environment variable | Add it in the host's settings (next section) |
+| A library that isn't in \`package.json\` | Install it properly with \`npm install\` and commit \`package.json\` |
+
+If a deploy **succeeds** but the live site is broken, use the host's **rollback** (sometimes called "promote" or "instant rollback") to return to the last working version in one click, then fix the problem calmly.
+
+AI is helpful here: paste the relevant part of the build log and ask what it means.
+
+#### 8. Environment variables
+
+Secret keys, such as one for an email service used by your order form, go in **environment variables**:
+
+- **Locally**, in a \`.env.local\` file (which \`.gitignore\` keeps out of Git):
+
+\`\`\`text
+EMAIL_API_KEY=your-secret-key
+\`\`\`
+
+- **On the host**, in the project's **Environment Variables** settings.
+
+Your server code reads them with \`process.env.EMAIL_API_KEY\`. In Next.js, variables whose names start with \`NEXT_PUBLIC_\` are deliberately sent to the **browser**, so they are visible to everyone. Never give a secret a \`NEXT_PUBLIC_\` name.
+
+#### 9. Domains
+
+Your site already has a free address from the host. For a custom one like \`rosiesbakery.com\`:
+
+1. **Buy the domain** from a registrar (usually about $10 to $20 a year). Some hosts sell domains directly.
+2. **Add it to your project** in the host's Domains settings.
+3. **Update the DNS records** at your registrar as the host tells you. This is usually one or two records.
+4. Wait: DNS changes can take from a few minutes to a day to spread. **HTTPS** is set up automatically once it works.
+
+Remember to **renew** the domain every year. Turn on auto-renew, or the site can disappear, and someone else may buy the name.
+
+#### Your turn
+
+1. Install Git, set your name and email, and \`git init\` your project.
+2. Check your \`.gitignore\`, then make your first commit.
+3. Create a GitHub repository and push your project.
+4. Deploy it to Vercel or Netlify and open the live link on your phone.
+5. Make a small change, commit and push it, and watch it deploy automatically.
+
+#### Key points
+
+- Git saves snapshots of your project; GitHub stores them online.
+- Workflow: edit, git add, git commit with a clear message, git push. Commit small, working steps, and before big AI changes.
+- Use git diff to review exactly what changed.
+- .gitignore keeps secrets and generated files out of Git; if a secret leaks, change it immediately.
+- Hosts like Vercel and Netlify deploy automatically on every push, with preview links and rollback.
+- When a build fails, read the first error in the build log; run npm run build locally first.
+- Secrets go in environment variables, never in code; NEXT_PUBLIC_ variables are public.
+- Custom domains need DNS records and yearly renewal; HTTPS is automatic.`,
+            lecture_notes: `#### Key points
+- Git = version control (snapshots, history, undo, collaboration). GitHub = online repositories.
+- Setup: install Git, git config user.name/user.email, GitHub account. VS Code Source Control panel.
+- Commands: git init, status, diff, add, commit -m, log --oneline, push. Commit small working steps; commit before big AI changes; review with git diff.
+- .gitignore: node_modules/, .next/, .env, .env.local. Leaked secret → rotate (change) it; history keeps it.
+- Push: create repo → git remote add origin … → git branch -M main → git push -u origin main.
+- Deploy: import repo into Vercel/Netlify → Deploy → live URL; every push redeploys; preview deployments; GitHub Pages for plain HTML.
+- Build failures: first red error in the log; npm run build locally; filename capitals; missing env vars; missing packages. Rollback if live site breaks.
+- Env vars: .env.local locally, host settings in production, process.env.NAME; NEXT_PUBLIC_ = public.
+- Domains: buy, add to host, DNS records, wait, HTTPS automatic, renew yearly.
+
+#### Words to know
+- **Version control:** recording changes to files over time.
+- **Commit:** a saved snapshot of a project, with a message.
+- **Repository (repo):** a project tracked by Git.
+- **Push:** upload commits to a remote such as GitHub.
+- **.gitignore:** a file listing what Git should not track.
+- **Deploy:** put a site on a server so the public can use it.
+- **Build log:** the host's record of building your site, including errors.
+- **Registrar:** a company that sells domain names.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_07_02',
+            section_id: 'sec_wda_06',
+            title: '7.2 SEO, security and maintenance',
+            type: 'article',
+            summary: 'Help people find your site with titles, descriptions, headings, sitemaps and useful content. Keep it safe with essential security habits, handle privacy properly, add simple analytics, and plan maintenance and handover so the site keeps working for years.',
+            implementation_tip: 'Turn on two-factor login for GitHub, your host and your domain registrar today. Losing those accounts means losing the site.',
+            content: `### SEO, security and maintenance
+
+Your site is live. Now people need to **find** it, it needs to stay **safe**, and it needs to keep **working** as time passes. This lesson covers the basics of search engine optimisation (SEO), the security habits every site owner needs, simple analytics, and how to maintain a site, including handing it over to someone else.
+
+#### 1. How search engines see your site
+
+Search engines like Google send automated programs, called **crawlers**, to read pages, follow links and store what they find. When someone searches, the engine shows the pages it thinks answer the question best. **SEO** (search engine optimisation) means making your pages easy to understand and genuinely useful, so they're more likely to be shown.
+
+![How HTML becomes a search result: the title element is the blue headline and should be unique for each page; the meta description is the summary under it, about 150 characters; a clear URL such as /menu helps; one h1 and good headings tell search engines what the page is about; and alt text helps image search. Most of all, write useful content.](/lesson-images/website-dev-ai/seo-anatomy.svg)
+
+#### 2. On-page basics
+
+| Element | Good practice | Rosie's menu page |
+|---|---|---|
+| **Title** | Unique for each page; the main topic first, then the site name; about 50 to 60 characters | "Menu: Sourdough, Cakes and Pastries", then the site name (see the code below) |
+| **Meta description** | A clear summary that makes people want to click; about 150 characters | "Fresh sourdough, celebration cakes and pastries baked daily in Greenvale. Order online for collection." |
+| **URL** | Short, readable words | \`/menu\`, not \`/page?id=27\` |
+| **Headings** | One h1 saying what the page is about, then h2 and h3 | h1: "Our menu" |
+| **Images** | Descriptive alt text and file names | \`lemon-drizzle-cake.webp\` |
+| **Links** | Descriptive link text between your pages | "See our celebration cakes" |
+
+In plain HTML, the title and description go in the \`<head>\`:
+
+\`\`\`html
+<title>Menu: Sourdough, Cakes and Pastries | Rosie's Bakery</title>
+<meta name="description" content="Fresh sourdough, celebration cakes and pastries baked daily in Greenvale. Order online for collection.">
+\`\`\`
+
+In Next.js, export \`metadata\` from each page, as you saw in Module 6.
+
+#### 3. Content matters most
+
+No technical trick beats **useful content that answers what people search for**. Think about what Rosie's customers type: "bakery near me open Sunday", "birthday cake order Greenvale", "sourdough Greenvale". Pages that clearly answer those questions, with opening hours, location, what's sold and how to order, are what search engines want to show.
+
+For local businesses, a free **Google Business Profile** (and similar listings on other services) often matters more than anything on the site itself: it puts the business on maps with its hours, photos and reviews.
+
+**A warning about AI-written content.** It's tempting to ask AI to write dozens of pages "for SEO". Generic, mass-produced text rarely helps: search engines aim to reward helpful, original content, and visitors notice filler. Use AI to help draft and edit, but make sure the content is accurate, specific and genuinely useful. Never let it invent facts, reviews or testimonials.
+
+#### 4. Helping crawlers
+
+- **A sitemap** (\`sitemap.xml\`) lists your pages so search engines find them all. Next.js can generate one; many hosts and tools can too.
+- **Search Console**: Google's free Search Console (and Bing Webmaster Tools) shows whether your pages are indexed, what people searched to find you, and any problems. Add your site and submit your sitemap.
+- **Speed and mobile-friendliness**, from Modules 3 and 5, also count.
+
+Be patient: a new site can take days or weeks to appear in results.
+
+#### 5. Security basics
+
+Even a small site can be attacked, usually by automated bots looking for easy targets. The essentials:
+
+| Habit | Why |
+|---|---|
+| **HTTPS everywhere** | Encrypts traffic. Automatic on modern hosts; make sure every link and resource uses https |
+| **Secrets stay secret** | Keys only in environment variables on the server; never in front-end code or Git |
+| **Validate on the server** | Browser checks can be skipped (Module 4) |
+| **Treat input as untrusted** | Put visitor text on the page with \`textContent\` or React's normal \`{ }\`, never as raw HTML |
+| **Keep dependencies updated** | Libraries get security fixes. Run \`npm audit\` and update regularly; hosts and GitHub can alert you |
+| **Use as few libraries as you need** | Every package is code you're trusting |
+| **Strong passwords and two-factor login** | On GitHub, your host, your domain registrar and your email: losing these means losing the site |
+| **Payments through a provider** | Never handle card details yourself |
+
+AI-generated code needs special attention for security. Check every piece of code that handles input, keys, logins or data, and ask the AI directly: "What security problems could this code have?"
+
+#### 6. Privacy and legal basics
+
+If your site collects personal data, through forms, analytics or cookies, you need to be clear and fair about it:
+
+- **A privacy notice**: what you collect, why, where it's stored, how long, and how people can ask for it to be deleted.
+- **Cookie consent** where the law requires it, for example for many tracking and advertising cookies in the UK and EU.
+- **Collect only what you need.** Rosie's order form needs a name, an email and a date, not a home address or date of birth.
+
+Rules differ by country. For a business site, check the rules that apply where the business operates.
+
+#### 7. Analytics
+
+**Analytics** tell you how people use your site: how many visit, which pages they view, and where they come from. Options:
+
+- **Your host's analytics**: Vercel and Netlify offer simple, privacy-friendly analytics.
+- **Privacy-focused tools** such as Plausible or similar, which avoid cookies.
+- **Google Analytics**: powerful and free, but usually requires cookie consent.
+
+Pick a few questions you care about, such as "Do people find the order page?", rather than collecting everything.
+
+#### 8. Maintenance
+
+A website isn't "done" at launch. Plan for:
+
+| Task | How often |
+|---|---|
+| Update content (menu, prices, hours, holidays) | As things change |
+| Check forms still deliver | Monthly: send a test |
+| Check for broken links | Every few months (free link checkers help) |
+| Update dependencies and check security alerts | Monthly |
+| Run Lighthouse again | After big changes |
+| Renew the domain | Yearly (turn on auto-renew) |
+| Review analytics and Search Console | Monthly |
+
+#### 9. Handing over
+
+If you build a site for someone else, like Rosie, think about how **they** will keep it up to date:
+
+- **A short guide** for common tasks: changing prices, adding a product, updating hours.
+- **Simple data files** or a **content management system (CMS)**, so non-coders can make changes without touching the layout.
+- **Ownership**: make sure the client owns the domain, the hosting account and the code repository, or has full access to them. Many small businesses lose their site when the person who built it moves on.
+- **A list of accounts**, renewal dates and who to contact for help.
+
+#### Your turn
+
+1. Write a unique title and meta description for every page of your site.
+2. Check your headings, image alt text and file names.
+3. Add your site to Google Search Console and submit a sitemap, if you have a domain.
+4. Run \`npm audit\` on your Next.js project, if you have one, and turn on two-factor login on GitHub and your host.
+5. Write a one-page maintenance guide for your site, as if handing it to a client.
+
+#### Key points
+
+- SEO means making useful pages that search engines can understand.
+- Give every page a unique title and meta description, a clear URL, one h1 and good headings and alt text.
+- Useful, accurate content matters most; don't publish generic AI filler or invented facts.
+- Use a sitemap and Search Console; local businesses should set up a business profile.
+- Security: HTTPS, secrets on the server, server-side validation, safe handling of input, updated dependencies, few libraries, two-factor login, payment providers.
+- If you collect personal data, have a privacy notice and get consent where required.
+- Maintain the site regularly, and make sure clients own their domain, hosting and code.`,
+            lecture_notes: `#### Key points
+- Crawlers read pages and follow links. SEO = understandable, useful pages.
+- On-page: unique title (~50–60 chars), meta description (~150 chars), readable URL, one h1 + headings, alt text and file names, descriptive internal links.
+- Content beats tricks; local businesses: Google Business Profile. No mass-produced AI filler, invented facts or reviews.
+- sitemap.xml, Search Console; new sites take days to weeks.
+- Security: HTTPS, secrets server-side, server validation, textContent / React { }, npm audit and updates, few libraries, strong passwords + 2FA, payment providers. Ask AI "what security problems could this have?"
+- Privacy: notice, consent where required, collect the minimum.
+- Analytics: host analytics, privacy-focused tools, Google Analytics (consent). Few questions.
+- Maintenance: content, form tests, links, dependencies, Lighthouse, domain renewal, analytics.
+- Handover: guide, simple data or CMS, client owns domain/hosting/code, account list.
+
+#### Words to know
+- **SEO:** making a site easier for search engines to understand and show.
+- **Crawler:** a program that reads web pages for a search engine.
+- **Meta description:** a short page summary often shown in search results.
+- **Sitemap:** a file listing a site's pages for search engines.
+- **Dependency:** a library your project relies on.
+- **Two-factor authentication (2FA):** a second check, such as a code, when logging in.
+- **CMS:** a content management system for editing a site without code.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_07_03',
+            section_id: 'sec_wda_06',
+            title: '7.3 Module 7 quiz',
+            type: 'quiz',
+            summary: 'Five questions on Git, deployment, SEO and security. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wda_26',
+                lesson_id: 'les_wda_07_03',
+                question: 'Which files belong in .gitignore?',
+                options: [
+                  'index.html and style.css, the main site files',
+                  'package.json',
+                  'README.md',
+                  '.env files with secrets, and node_modules',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wda_27',
+                lesson_id: 'les_wda_07_03',
+                question: 'You accidentally committed an API key to a public repository. What should you do first?',
+                options: [
+                  'Change (rotate) the key immediately',
+                  'Delete the line and commit again',
+                  'Make the repository private and do nothing else',
+                  'Wait to see if anyone uses it',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wda_28',
+                lesson_id: 'les_wda_07_03',
+                question: 'Why must a secret never have a NEXT_PUBLIC_ name in Next.js?',
+                options: [
+                  'It makes every build much slower and can cause the deploy to time out',
+                  'Those variables are sent to the browser, where anyone can see them',
+                  'Next.js deletes them after a day',
+                  'They only work on Vercel',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wda_29',
+                lesson_id: 'les_wda_07_03',
+                question: 'Which gives a page the best chance in search results?',
+                options: [
+                  'Hiding lots of keywords on the page',
+                  'Fifty AI-written pages of general text about baking and bread',
+                  'Useful content, a unique title and a clear description',
+                  'Removing all headings',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wda_30',
+                lesson_id: 'les_wda_07_03',
+                question: 'A client’s website was built by a freelancer. Who should own the domain and hosting accounts?',
+                options: [
+                  'The freelancer, to keep things simple',
+                  'Whoever paid the least',
+                  'The AI tool that wrote the code',
+                  'The client, with full access',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wda_07',
+        course_id: 'crs_website_dev_ai_11',
+        title: 'Module 8: Project',
+        position: 8,
+        lessons: [
+          {
+            id: 'les_wda_08_01',
+            section_id: 'sec_wda_07',
+            title: '8.1 Worked project: Rosie’s Bakery from brief to launch',
+            type: 'article',
+            summary: 'Follow the whole project from the first conversation to launch day: the brief and measures of success, phone-first sketches, building in small steps, where AI helped and what had to be fixed, quality checks, launch, handover and results.',
+            implementation_tip: 'Write measures of success into your brief. They are the only way to know, later, whether the site worked.',
+            content: `### Worked project: Rosie's Bakery from brief to launch
+
+You've seen Rosie's Bakery grow piece by piece through the course. This lesson puts it all together: the whole project from first conversation to launch day, including the decisions made along the way, where AI helped, where it got things wrong, and what the finished site achieved. Use it as a model for your own project in the next lesson.
+
+#### 1. The project at a glance
+
+![The worked project in eight steps: write a one-page brief with the goal, pages and content; sketch each page; build the HTML structure; style it mobile-first with CSS; add JavaScript for the menu and the order form; check accessibility, speed and devices; deploy, connect the domain and set up form emails; then launch and hand over with a short guide for updating it.](/lesson-images/website-dev-ai/project-timeline.svg)
+
+#### 2. The brief
+
+Rosie runs a small bakery. Her old site was a single page made years ago: it didn't work on phones, showed last year's prices, and customers phoned constantly to ask about opening hours and to order cakes. The conversation with Rosie produced this brief:
+
+| | |
+|---|---|
+| **Goal** | Fewer phone calls about hours and prices; more cake orders, taken online |
+| **Audience** | Local customers, mostly on phones; some older customers |
+| **Pages** | Home, Menu, Order, About |
+| **Must have** | Correct hours and prices she can update herself; an order form that emails her; works well on phones |
+| **Nice to have** | A daily "today's bread" list |
+| **Content** | Rosie's own text and photos; prices from her price list |
+| **Budget** | Free hosting; about £12 a year for the domain |
+| **Measures of success** | Fewer "are you open?" calls; at least five online cake orders a week |
+
+Writing **measures of success** at the start makes it possible to say, later, whether the site worked.
+
+#### 3. Sketch and plan
+
+Before any code, each page was sketched on paper, **phone layout first**: what goes at the top, what's most important. On the home page, the phone sketch put opening hours and the "Order a cake" button near the top, because those were the reasons people phoned.
+
+The **technology decision**: plain HTML, CSS and a little JavaScript for version 1. It's simple, fast, free to host, and easy to hand over. The team noted that a move to Next.js would make sense later if Rosie wanted online payments or a much bigger menu, which is the version you built in Module 6.
+
+The spec from lesson 2.2 was saved as \`spec.md\` and pasted into every AI prompt.
+
+#### 4. Building, step by step
+
+| Step | What happened | Where AI helped | What had to be fixed |
+|---|---|---|---|
+| **Structure** | Semantic HTML for four pages | Drafted the menu page from Rosie's price list | It invented two products and a "Free delivery" offer Rosie doesn't have. Removed |
+| **Style** | Mobile-first CSS, variables for colours | Suggested a palette and a card style | Light brown text on cream failed the contrast check. Darkened |
+| **Layout** | Grid for product cards, Flexbox for the header | \`repeat(auto-fit, minmax(220px, 1fr))\` suggestion | It first wrote fixed \`width: 1100px\` containers. Replaced with \`max-width\` |
+| **Menu** | Mobile menu button | Wrote the toggle script | It used a clickable \`<div>\`. Changed to a \`<button>\` with \`aria-expanded\` |
+| **Order form** | Labels, types, date check, form service | Wrote the date validation | Its date check failed for the exact minimum date because of time zones. Fixed by comparing dates at midnight |
+| **Today's bread** | \`today.json\` loaded with \`fetch\` | Wrote the loader | It used \`innerHTML\`. Changed to \`textContent\` |
+
+Notice the pattern: AI made each step **faster**, and every step still needed **careful review**. None of the problems were exotic; they're exactly the ones listed in lesson 1.3.
+
+Every working step was committed to Git with a clear message, so when one AI change broke the header layout, going back took seconds.
+
+#### 5. Quality checks
+
+Before launch, the site went through the checks from Module 5:
+
+| Check | First result | After fixes |
+|---|---|---|
+| Lighthouse performance (mobile) | 62 | 96 |
+| Lighthouse accessibility | 84 | 100 |
+| Keyboard test | Menu button unreachable (it was a \`<div>\`) | Fixed |
+| Real phones | Order button hidden behind a phone's browser bar on one older phone | Moved and padded |
+| Contrast | Two text colours below 4.5:1 | Fixed |
+| Links | One broken link to an old "gallery" page | Removed |
+
+The big performance win came from images: three 4 MB photos were resized and converted to WebP, each ending up around 120 KB.
+
+A Lighthouse score of 100 for accessibility doesn't prove a site is fully accessible, so the team also had a friend who uses a screen reader try the order form. She found one problem Lighthouse missed: after sending an order, the "Thank you" message appeared on screen but wasn't announced, so she didn't know the order had gone. Adding \`aria-live="polite"\` to the message fixed it.
+
+#### 6. Launch
+
+1. Code pushed to GitHub (with \`.gitignore\` checked: no keys).
+2. Deployed to a host, which builds automatically on every push.
+3. Domain \`rosiesbakery.com\` bought, added to the host, DNS records updated. HTTPS appeared automatically within the hour.
+4. The order form tested end to end: a test order reached Rosie's inbox.
+5. Titles and descriptions checked on every page; site added to Search Console; Google Business Profile updated with the new address and hours.
+6. A short privacy notice added, explaining what the order form collects and why.
+
+#### 7. Handover
+
+Rosie isn't a coder, so the handover mattered as much as the build:
+
+- **A one-page guide**: how to change prices and today's bread (by editing two simple data files on GitHub's website), and who to call for anything else.
+- **Ownership**: the domain, hosting and GitHub accounts are all in Rosie's name, with two-factor login on.
+- **A maintenance list** with dates: test the form monthly, renew the domain each year (auto-renew on).
+
+#### 8. Results
+
+Six weeks after launch:
+
+| Measure of success | Result |
+|---|---|
+| Fewer "are you open?" calls | Rosie estimates about half as many |
+| At least five online cake orders a week | Averaging eight |
+| Rosie can update prices herself | Yes, after one 20-minute walkthrough |
+
+And lessons learned, written down for next time:
+
+- **Real content first.** Waiting for Rosie's photos delayed the project by a week; next time, ask for content before starting.
+- **Test on real phones early.** The hidden order button would have been caught in week 1.
+- **AI was most useful for first drafts and explaining errors**, and least reliable for content and accessibility.
+
+#### Your turn
+
+1. Read through the "What had to be fixed" column again. Which of these mistakes have you seen in your own AI-assisted work?
+2. Pick a site you use often and write the brief you think its owner wrote: goal, audience, pages, must-haves and measures of success.
+3. Make a list of the real content you'd need to collect before building your own site.
+
+#### Key points
+
+- Start with a brief that includes the goal, audience, pages, must-haves, content, budget and measures of success.
+- Sketch pages phone first, and choose the simplest technology that meets the brief.
+- Build in small steps, review every AI suggestion, and commit each working step.
+- AI's typical mistakes were invented content, fixed widths, clickable divs, poor contrast, innerHTML and a subtle date bug.
+- Check quality with Lighthouse, the keyboard, real phones and real users before launch.
+- Launch carefully: no secrets in Git, test forms end to end, set up titles, Search Console and a privacy notice.
+- Hand over with a simple guide and make sure the client owns everything; measure results against the brief.`,
+            lecture_notes: `#### Key points
+- Steps: brief → sketch → structure → style → behaviour → quality → deploy → launch and hand over.
+- Brief: goal, audience, pages, must-haves, nice-to-haves, content, budget, measures of success.
+- Phone-first sketches; simplest technology (plain HTML/CSS/JS for v1); spec.md in every prompt.
+- AI mistakes found: invented products and offers, low contrast, fixed widths, clickable div, time-zone date bug, innerHTML.
+- Quality: Lighthouse performance 62 → 96 (images 4 MB → ~120 KB WebP), accessibility 84 → 100; keyboard, real phones, contrast, links; screen-reader user found an unannounced confirmation → aria-live.
+- Launch: GitHub without keys, auto-deploy, domain + DNS + HTTPS, form tested end to end, titles, Search Console, business profile, privacy notice.
+- Handover: one-page guide, data files, client owns accounts with 2FA, maintenance dates.
+- Results vs measures; lessons: content first, real phones early, AI best for drafts and errors.
+
+#### Words to know
+- **Brief:** a short description of what a project must achieve.
+- **Measures of success:** agreed ways to tell whether a project worked.
+- **Sketch (wireframe):** a simple drawing of a page's layout.
+- **Handover:** passing a finished project to its owner with what they need to run it.
+- **End-to-end test:** testing a whole process, such as a form reaching the inbox.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_08_02',
+            section_id: 'sec_wda_07',
+            title: '8.2 Your own site: plan, build and launch',
+            type: 'article',
+            summary: 'Choose a real, small website to build, write its brief, collect the content, plan the build in small steps, and launch it with a full checklist. Includes a summary of the ten habits for working with AI and where to go next.',
+            implementation_tip: 'Watch someone else use your site on their phone without helping them. You will learn more in five minutes than in an hour of your own testing.',
+            content: `### Your own site: plan, build and launch
+
+Now it's your turn. In this final lesson you'll choose a website to build, write a brief, plan the build in small steps, and launch it with a checklist. By the end of the course you'll have a real, live website you built yourself, with AI as your assistant, and the skills to build the next one.
+
+#### 1. Choose your project
+
+Pick something **real and small**. A real site, for someone who'll use it, keeps you motivated and gives you something to show. Ideas:
+
+| Idea | Good because |
+|---|---|
+| **A personal portfolio** | Shows your work and skills; you're the client |
+| **A site for a club, team or community group** | Real users, simple needs: events, contact, join |
+| **A small business or friend's side project** | Real content and a real brief, like Rosie's |
+| **An event page** | One page, a clear goal, a deadline |
+| **A guide to something you know well** | Good practice in structure, content and SEO |
+
+Keep the first version to **three to five pages**. You can always add more later.
+
+#### 2. Write the brief
+
+Use Rosie's brief from lesson 8.1 as a template:
+
+| Part | Questions |
+|---|---|
+| **Goal** | What should the site achieve? What problem does it solve? |
+| **Audience** | Who will visit? On what devices? Any accessibility needs to keep in mind? |
+| **Pages** | Which pages, and what's the job of each? |
+| **Must have / nice to have** | What does version 1 need? What can wait? |
+| **Content** | What text, images and data do you need, and who provides them? |
+| **Technology** | Plain HTML, CSS and JS, or Next.js? Why? |
+| **Measures of success** | How will you know it worked? |
+
+**Choosing the technology:** if the site is a handful of pages with little interactivity, plain HTML, CSS and a little JavaScript is the best choice: simple, fast and easy to maintain. Choose Next.js if pages repeat a lot of structure, the content comes from data, or you want server code such as a form handler. Either is a good course project.
+
+#### 3. Collect content first
+
+The most common delay in web projects isn't code: it's waiting for **content**. Before building, gather:
+
+- the text for each page (written by you or the owner, not invented by AI);
+- photos and images, with permission to use them;
+- facts: prices, hours, addresses, dates, links;
+- a logo, if there is one, and any colours to match.
+
+Where something's missing, use a clear placeholder such as \`[TODO: opening hours]\`, and keep a list. Never launch with placeholder text.
+
+#### 4. Plan the build in small steps
+
+Break the build into steps you can finish and commit in one session. For example:
+
+| Week | Steps |
+|---|---|
+| **1** | Brief, content list, phone sketches, spec.md; project folder, Git and first commit |
+| **2** | Semantic HTML for every page; validate it |
+| **3** | Stylesheet: variables, typography, mobile-first layout, responsive grid |
+| **4** | JavaScript or React interactivity; the form connected and tested |
+| **5** | Quality: keyboard, contrast, images, Lighthouse, real phones; deploy and launch |
+
+Adjust it to your project and time. If you fall behind, **cut features, not quality**: a smaller site that works well beats a bigger one that doesn't.
+
+#### 5. Working with AI on your project
+
+A summary of everything you've learned about AI-assisted development:
+
+1. **Give context**: paste your spec and the relevant code.
+2. **One small step at a time**, which you can review in a couple of minutes.
+3. **Give real content**; tell it not to invent any.
+4. **Read every line**, and ask about anything you don't understand.
+5. **Test it**: browser, phone size, keyboard.
+6. **Commit** working steps; review AI changes with \`git diff\`.
+7. **Ask AI to review** your code for accessibility, security and simplicity.
+8. **Debug with context**: the expected and actual behaviour, the exact error, the relevant code.
+9. **Keep secrets and personal data out** of prompts.
+10. **You are responsible** for what you publish.
+
+#### 6. The launch checklist
+
+![A launch checklist in three groups. Content: real text with no placeholders, spelling checked, contact details correct, images compressed. Quality: works on real phones, keyboard and screen reader, Lighthouse 90 or more where possible, no console errors. Live site: domain and HTTPS working, title and description on every page, forms send to the right inbox, no secrets in the code.](/lesson-images/website-dev-ai/launch-checklist.svg)
+
+Before you share your site, go through every item:
+
+**Content**
+- No placeholder text or \`[TODO]\`s left; nothing invented by AI.
+- Spelling and grammar checked.
+- Contact details, prices, dates and links correct.
+- Images resized and compressed, with alt text.
+
+**Quality**
+- Works on at least one real phone and two browsers.
+- Usable with the keyboard alone; focus always visible.
+- Lighthouse 90 or more where possible, especially accessibility.
+- No errors in the Console; HTML validates.
+
+**Live site**
+- Deployed, with HTTPS; the domain works with and without \`www\`, if you use one.
+- Unique title and description on every page.
+- Forms tested end to end: the message arrives where it should.
+- No secrets in the code or Git history; environment variables set on the host.
+- A privacy notice, if you collect personal data.
+
+Then the most valuable test of all: **watch someone else use your site** on their phone, without helping. Note where they hesitate.
+
+#### 7. After launch
+
+- **Share it**: with its owner and users, and in your portfolio.
+- **Measure** against your measures of success after a few weeks.
+- **Keep it maintained**, using the list from lesson 7.2.
+- **Write down what you learned**: what went well, what you'd do differently, and how AI helped or got in the way. It's useful for the next project, and good material for job interviews.
+
+#### 8. Where to go next
+
+You now have the foundations of web development. Some next steps:
+
+- **Web Design with AI**: to deepen your design skills: layout, typography, colour and user experience.
+- **Integrating AI into Your Website**: to add AI features such as chat assistants and smart search.
+- **Coding with AI**: to strengthen your programming more generally.
+- **Keep building.** Every site you make teaches you more than any course.
+
+#### Your turn
+
+1. Choose your project and write its brief.
+2. Collect your content, marking gaps with \`[TODO]\`.
+3. Plan your build in small steps across the weeks you have.
+4. Build it, using the AI working habits in section 5.
+5. Go through the launch checklist, launch, and watch someone use it.
+6. Then take the final test.
+
+#### Key points
+
+- Choose a real, small project: three to five pages for version 1.
+- Write a brief with the goal, audience, pages, must-haves, content, technology and measures of success.
+- Choose plain HTML, CSS and JS for simple sites; Next.js when structure repeats, content comes from data or you need server code.
+- Collect real content first; never launch with placeholders or invented content.
+- Build in small, committed steps; cut features rather than quality.
+- Use the launch checklist for content, quality and the live site, then watch someone else use it.
+- Measure results, maintain the site and record what you learned.`,
+            lecture_notes: `#### Key points
+- Projects: portfolio, club or community group, small business, event page, guide. Real and small; 3–5 pages.
+- Brief: goal, audience, pages, must/nice to have, content, technology, measures of success.
+- Plain HTML/CSS/JS for simple sites; Next.js for repeated structure, data-driven content or server code.
+- Content first; [TODO] placeholders tracked; never launch with them.
+- Five-week plan: brief and setup → HTML → CSS → interactivity and form → quality and launch. Cut features, not quality.
+- Ten AI habits: context, small steps, real content, read every line, test, commit and diff, AI review, debug with context, no secrets, you're responsible.
+- Launch checklist: content (no placeholders, spelling, details, images), quality (phones, browsers, keyboard, Lighthouse 90+, no console errors, valid HTML), live (HTTPS, domain, titles, forms end to end, no secrets, privacy notice). Watch someone use it.
+- After launch: share, measure, maintain, reflect.
+
+#### Words to know
+- **Version 1:** the first, smallest complete release of a project.
+- **Scope:** what a project includes, and what it doesn't.
+- **Launch checklist:** a list of checks to complete before going live.
+- **Usability test:** watching someone use a site to find problems.
+- **Portfolio:** a collection of your work to show others.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wda_08_03',
+            section_id: 'sec_wda_07',
+            title: '8.3 Module 8 quiz',
+            type: 'quiz',
+            summary: 'Five questions on planning, building and launching a site. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wda_31',
+                lesson_id: 'les_wda_08_03',
+                question: 'Why include measures of success in a website brief?',
+                options: [
+                  'So you can tell later whether the site worked',
+                  'Search engines require them before indexing a site',
+                  'They make the brief longer',
+                  'So the AI can write the content',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wda_32',
+                lesson_id: 'les_wda_08_03',
+                question: 'Which was a mistake the AI made in Rosie’s project?',
+                options: [
+                  'Using semantic HTML',
+                  'Making the site mobile first, which slowed down the whole build',
+                  'Inventing products and an offer the bakery doesn’t have',
+                  'Compressing the images',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wda_33',
+                lesson_id: 'les_wda_08_03',
+                question: 'You are behind schedule on your own site. What should you do?',
+                options: [
+                  'Skip testing to save time',
+                  'Cut features rather than quality',
+                  'Launch with placeholder text',
+                  'Ask the AI to write everything at once',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wda_34',
+                lesson_id: 'les_wda_08_03',
+                question: 'Which is part of the launch checklist?',
+                options: [
+                  'Adding as many libraries as possible',
+                  'Leaving [TODO] notes for later',
+                  'Turning off HTTPS',
+                  'Testing forms end to end',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wda_35',
+                lesson_id: 'les_wda_08_03',
+                question: 'What is the most valuable final test before launch?',
+                options: [
+                  'Watching someone else use the site on their phone',
+                  'Asking the AI if the site is good',
+                  'Reading the code once more',
+                  'Checking the site once more on your own laptop screen',
+                ],
+                position: 5,
               },
             ],
           },
