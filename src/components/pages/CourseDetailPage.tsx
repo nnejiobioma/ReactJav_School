@@ -166,7 +166,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
     { icon: <BookOpen size={16} aria-hidden="true" />, label: `${sections.length} modules · ${totalLessons} lessons` },
     totalDuration > 0 ? { icon: <Clock size={16} aria-hidden="true" />, label: `${formatDuration(totalDuration)} of content` } : null,
     { icon: <BarChart3 size={16} aria-hidden="true" />, label: `${course.level} level` },
-    { icon: <Award size={16} aria-hidden="true" />, label: 'Certificate on completion' },
+    { icon: <Award size={16} aria-hidden="true" />, label: course.final_exam_id ? 'Certificate when you pass the final test' : 'Certificate on completion' },
   ].filter(Boolean) as { icon: React.ReactNode; label: string }[];
 
   return (

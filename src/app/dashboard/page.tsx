@@ -78,7 +78,10 @@ export default function StudentDashboardPage() {
   }, []);
 
   const totalCompletedLessons = enrolledCourses.reduce((acc, curr) => acc + curr.stats.completedLessons, 0);
-  const totalCertificates = enrolledCourses.filter((c) => c.stats.percentage === 100).length;
+  const userIdForCerts = currentUser?.id || '';
+  const totalCertificates = enrolledCourses.filter(
+    (c) => LocalDataService.getCertificateStatus(c.course, userIdForCerts, c.stats).earned
+  ).length;
 
   return (
     <AccessGuard level="authenticated" pageTitle="Student Learning Dashboard">
@@ -656,7 +659,9 @@ export default function StudentDashboardPage() {
           }}>
             {enrolledCourses.map(({ course, stats }) => {
               const targetLessonId = LocalDataService.getNextOrLastLessonId(course.id, currentUser?.id || '');
-              const isCompleted = stats.percentage === 100;
+              const cert = LocalDataService.getCertificateStatus(course, currentUser?.id || '', stats);
+              const isCompleted = cert.earned;
+              const awaitingFinalTest = cert.lessonsComplete && !cert.finalTestPassed;
 
               return (
                 <div key={course.id} className="glass-card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -674,6 +679,8 @@ export default function StudentDashboardPage() {
                     <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
                       {isCompleted ? (
                         <span className="badge badge-emerald">Course Completed</span>
+                      ) : awaitingFinalTest ? (
+                        <span className="badge badge-primary">Final Test Pending</span>
                       ) : (
                         <span className="badge badge-primary">In Progress</span>
                       )}
@@ -707,12 +714,23 @@ export default function StudentDashboardPage() {
                       <div style={{ display: 'flex', gap: '0.5rem' }}>
                         <Link
                           href={`/learn/${course.id}/${targetLessonId}`}
-                          className={`btn btn-sm ${isCompleted ? 'btn-secondary' : 'btn-primary'}`}
+                          className={`btn btn-sm ${isCompleted || awaitingFinalTest ? 'btn-secondary' : 'btn-primary'}`}
                           style={{ flexGrow: 1 }}
                         >
-                          <span>{isCompleted ? 'Review Material' : 'Resume Where You Stopped'}</span>
+                          <span>{isCompleted || awaitingFinalTest ? 'Review Material' : 'Resume Where You Stopped'}</span>
                           <ArrowRight size={14} />
                         </Link>
+
+                        {awaitingFinalTest && course.final_exam_id && (
+                          <Link
+                            href={`/cbt/${course.final_exam_id}`}
+                            className="btn btn-primary btn-sm"
+                            title="Pass the final test to earn your certificate"
+                          >
+                            <Award size={15} />
+                            <span>Take Final Test</span>
+                          </Link>
+                        )}
 
                         {isCompleted && (
                           <button aria-label="View Certificate"
