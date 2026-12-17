@@ -128,12 +128,12 @@ export default function ProgrammeCheckoutModal({
                 {course.track || 'Engineering Track'}
               </span>
               <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
-                Cohort Enrollment Open
+                Cohort Enrolment Open
               </span>
             </div>
 
             <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.35rem' }}>
-              Enroll in {course.title}
+              Enrol in {course.title}
             </h2>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, marginBottom: '1.5rem' }}>
               Pay by bank transfer. Once the registrar confirms your payment you get full course modules, code sandboxes and campus intranet access.

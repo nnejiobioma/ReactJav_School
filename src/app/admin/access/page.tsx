@@ -345,7 +345,7 @@ export default function AdminAccessPage() {
             {totalRequests}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-            All-time enrollment ledger
+            All-time enrolment ledger
           </span>
         </div>
       </div>
@@ -440,8 +440,14 @@ export default function AdminAccessPage() {
                   <td style={{ padding: '1.25rem' }}>
                     <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{req.plan_name}</span>
                     <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
-                      ${req.amount_paid} tuition paid
+                      ${req.amount_paid} {req.kind === 'subscription' ? 'course pass' : 'tuition paid'}
                     </span>
+                    {req.expires_at && (
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
+                        {new Date(req.expires_at).getTime() > Date.now() ? 'Valid until' : 'Ended'}{' '}
+                        {new Date(req.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </span>
+                    )}
                   </td>
 
                   {/* Payment Details */}
@@ -469,9 +475,11 @@ export default function AdminAccessPage() {
                         Pending Clearance
                       </span>
                     )}
-                    {req.status === 'active' && (
+                    {req.status === 'active' && req.expires_at && new Date(req.expires_at).getTime() <= Date.now() ? (
+                      <span className="badge">Pass Ended</span>
+                    ) : req.status === 'active' && (
                       <span className="badge badge-emerald">
-                        ● Intranet Active
+                        ● {req.kind === 'subscription' ? 'Pass Active' : 'Intranet Active'}
                       </span>
                     )}
                     {req.status === 'rejected' && (

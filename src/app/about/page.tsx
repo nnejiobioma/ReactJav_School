@@ -40,7 +40,7 @@ export default function AboutPage() {
     { value: '350,000+', label: 'Learners & Builders Using AI', icon: Users, color: 'var(--primary)' },
     { value: '14 Courses', label: 'Beginner to AI Engineering Tracks', icon: Rocket, color: 'var(--success)' },
     { value: '54+', label: 'Global AI Hubs & Learning Pods', icon: Globe, color: 'var(--primary)' },
-    { value: '$0 Upfront', label: 'Free AI Foundations & Grants', icon: HeartHandshake, color: 'var(--warning)' },
+    { value: 'One Pass', label: 'Every Course, One Payment', icon: HeartHandshake, color: 'var(--warning)' },
   ];
 
   const pillars = [
@@ -155,7 +155,7 @@ export default function AboutPage() {
   const faqs = [
     {
       q: 'What is ReactJav’s mission in the age of Artificial Intelligence?',
-      a: 'ReactJav exists to develop practical AI technology and empower everyday people, creators, and engineers to understand, evaluate, and utilize the power of AI. From our free, no-code AI Foundations course to advanced LLM and AI-integrated web development tracks, we bridge the gap between hype and real-world capability.',
+      a: 'ReactJav exists to develop practical AI technology and empower everyday people, creators, and engineers to understand, evaluate, and utilize the power of AI. From our no-code AI Foundations course to advanced LLM and AI-integrated web development tracks, we bridge the gap between hype and real-world capability.',
     },
     {
       q: 'Do I need coding experience to start learning AI at ReactJav?',
@@ -170,8 +170,8 @@ export default function AboutPage() {
       a: 'Yes. Every ReactJav certificate and Open Badge is tied to randomized question-bank checks, authentic real-world deliverables (such as our “AI in My Life” Audit), and proctored CBT assessments, with metadata you can share directly on LinkedIn or your CV.',
     },
     {
-      q: 'How do free access and foundation-backed sponsorship grants work?',
-      a: 'Our flagship AI Foundations course is 100% free and uses free, no-login tools so cost and privacy are never barriers. For advanced AI engineering tracks, our philanthropic and industry partnerships provide subsidized and fully sponsored grants for motivated learners worldwide.',
+      q: 'How do course passes and foundation-backed sponsorship grants work?',
+      a: 'One course pass unlocks every course, including AI Foundations, for as long as the pass runs: one month, three months or a year. Our beginner courses use free, no-login tools so cost and privacy are never barriers. For advanced AI engineering tracks, our philanthropic and industry partnerships provide subsidized and fully sponsored grants for motivated learners worldwide.',
     },
   ];
 
@@ -373,7 +373,7 @@ export default function AboutPage() {
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
                 <CheckCircle2 size={18} color="var(--success)" style={{ marginTop: '0.15rem', flexShrink: 0 }} />
                 <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: 600 }}>
-                  AI for Everyone: Free, no-coding AI Foundations with plain-language written lessons.
+                  AI for Everyone: no-coding AI Foundations with plain-language written lessons.
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
@@ -1091,7 +1091,7 @@ export default function AboutPage() {
             maxWidth: '680px',
             margin: '0 auto 2.25rem',
           }}>
-            Start for free with <strong>AI Foundations</strong>, explore our <strong>AI Tech Blog</strong>, or enroll in hands-on courses for building websites, workflows, and applications powered by AI.
+            Start with <strong>AI Foundations</strong>, explore our <strong>AI Tech Blog</strong>, or enrol in hands-on courses for building websites, workflows, and applications powered by AI.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>

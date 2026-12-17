@@ -703,12 +703,6 @@ export default function StudentRecordModal({
                         className="print-dark-text print-border"
                         style={{ padding: '0.75rem 1rem', fontWeight: 700, color: 'var(--text-primary)' }}
                       >
-                        Lead Instructor
-                      </th>
-                      <th 
-                        className="print-dark-text print-border"
-                        style={{ padding: '0.75rem 1rem', fontWeight: 700, color: 'var(--text-primary)' }}
-                      >
                         Progress
                       </th>
                       <th 
@@ -757,12 +751,6 @@ export default function StudentRecordModal({
                             >
                               Code: CRS-{course.id.slice(4, 12).toUpperCase()} • {course.level}
                             </span>
-                          </td>
-                          <td 
-                            className="print-muted-text"
-                            style={{ padding: '0.85rem 1rem', color: 'var(--text-secondary)' }}
-                          >
-                            {course.instructor?.full_name || 'Faculty Staff'}
                           </td>
                           <td style={{ padding: '0.85rem 1rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

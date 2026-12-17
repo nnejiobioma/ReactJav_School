@@ -37,6 +37,7 @@ import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { toValidUuid } from '@/lib/utils';
 import { finalTestPassLessonId } from '@/lib/finalTestPass';
+import { PASS_PLANS, isPassPlanId, PassPlanId } from '@/lib/passes';
 import type { Auth as FirebaseAuth } from 'firebase/auth';
 
 /*
@@ -144,21 +145,22 @@ const STORAGE_KEYS = {
   CURRENT_USER: 'reactjav_current_user',
   PROFILES: 'reactjav_user_profiles',
   COURSES: 'reactjav_courses_ai_v9',
-  PROGRESS: 'reactjav_lesson_progress',
-  ENROLLMENTS: 'reactjav_enrollments',
-  QUIZ_SUBMISSIONS: 'reactjav_quiz_submissions',
+  // v2 (December 2026): learning records were reset when every course moved to course passes
+  PROGRESS: 'reactjav_lesson_progress_v2',
+  ENROLLMENTS: 'reactjav_enrollments_v2',
+  QUIZ_SUBMISSIONS: 'reactjav_quiz_submissions_v2',
   // v3: exams without answers (grading happens on the server)
   CBT_EXAMS: 'reactjav_cbt_exams_ai_v15',
-  CBT_ATTEMPTS: 'reactjav_cbt_attempts_ai_v2',
+  CBT_ATTEMPTS: 'reactjav_cbt_attempts_ai_v3',
   LIVE_ROOMS: 'reactjav_live_rooms_ai_v2',
   LIVE_MESSAGES: 'reactjav_live_messages_ai_v2',
-  INTRANET_REQUESTS: 'reactjav_intranet_requests_v2',
+  INTRANET_REQUESTS: 'reactjav_intranet_requests_v3',
   CAMPUS_BULLETINS: 'reactjav_campus_bulletins_ai_v2',
   TUTORING_ATTENDANCE: 'reactjav_tutoring_attendance',
   SITE_CONTENT: 'reactjav_site_content_ai_v2',
   ADMIN_EDIT_MODE: 'reactjav_admin_edit_mode',
   ACADEMY_TRACKS: 'reactjav_academy_tracks',
-  LAST_ACCESSED: 'reactjav_last_accessed_learning',
+  LAST_ACCESSED: 'reactjav_last_accessed_learning_v2',
   STUDENT_NOTES: 'reactjav_student_notes',
   // Browser copy of the server's blog posts
   BLOG_POSTS: 'reactjav_blog_posts_v2',
@@ -166,6 +168,23 @@ const STORAGE_KEYS = {
   LEGACY_BLOG_POSTS: 'reactjav_blog_posts_ai_v1',
   COURSE_CATALOG: 'reactjav_course_catalog_v1',
 };
+
+// Learning records from before the reset: removed from the browser once
+const RETIRED_LEARNING_KEYS = [
+  'reactjav_lesson_progress',
+  'reactjav_enrollments',
+  'reactjav_quiz_submissions',
+  'reactjav_cbt_attempts_ai_v2',
+  'reactjav_intranet_requests_v2',
+  'reactjav_last_accessed_learning',
+];
+if (typeof window !== 'undefined') {
+  try {
+    RETIRED_LEARNING_KEYS.forEach((key) => localStorage.removeItem(key));
+  } catch {
+    // Storage unavailable (private mode): nothing to clear
+  }
+}
 
 /**
  * Full built-in course content, registered only by pages that need it
@@ -573,6 +592,88 @@ export class LocalDataService {
     return list.includes(courseId);
   }
 
+  /** The signed-in student's own access requests, from the last server sync. */
+  static getMyAccessRequests(user?: Profile | null): IntranetAccessRequest[] {
+    const target = user || this.getCurrentUser();
+    if (!target || target.id === 'guest' || !target.email) return [];
+    const email = target.email.toLowerCase();
+    return this.getIntranetRequests().filter((r) => (r.user_email || '').toLowerCase() === email);
+  }
+
+  /** An approved request that still gives access (a pass stops at its expiry date). */
+  static isLiveApproval(r: IntranetAccessRequest, now: number = Date.now()): boolean {
+    return r.status === 'active' && (!r.expires_at || new Date(r.expires_at).getTime() > now);
+  }
+
+  /** The student's current course pass, if any: the one that runs the longest. */
+  static getActivePass(user?: Profile | null): { plan: PassPlanId; name: string; expires_at: string } | null {
+    const passes = this.getMyAccessRequests(user)
+      .filter((r) => r.kind === 'subscription' && isPassPlanId(r.plan_id) && r.expires_at && this.isLiveApproval(r))
+      .sort((a, b) => (b.expires_at || '').localeCompare(a.expires_at || ''));
+    if (passes.length === 0) return null;
+    const p = passes[0];
+    return { plan: p.plan_id as PassPlanId, name: PASS_PLANS[p.plan_id as PassPlanId].name, expires_at: p.expires_at! };
+  }
+
+  /** The student's most recent pass that has ended (to offer a renewal). */
+  static getExpiredPass(user?: Profile | null): { name: string; expires_at: string } | null {
+    if (this.getActivePass(user)) return null;
+    const ended = this.getMyAccessRequests(user)
+      .filter((r) => r.kind === 'subscription' && r.status === 'active' && r.expires_at && !this.isLiveApproval(r))
+      .sort((a, b) => (b.expires_at || '').localeCompare(a.expires_at || ''));
+    return ended.length ? { name: ended[0].plan_name, expires_at: ended[0].expires_at! } : null;
+  }
+
+  /** A pass request waiting for the registrar. */
+  static getPendingPass(user?: Profile | null): IntranetAccessRequest | null {
+    return this.getMyAccessRequests(user).find((r) => r.kind === 'subscription' && r.status === 'pending_approval') || null;
+  }
+
+  /** Staff, or a student with an active pass: every course is open. */
+  static hasAllCourseAccess(user: Profile | null | undefined): boolean {
+    if (!user || user.id === 'guest') return false;
+    if (user.role === 'admin' || user.role === 'super_admin' || user.role === 'instructor') return true;
+    return !!this.getActivePass(user);
+  }
+
+  /**
+   * Can this student study the course? Every course needs a pass (or staff access).
+   * An approved single-course payment for this course also counts.
+   */
+  static hasCourseAccess(user: Profile | null | undefined, course: Pick<Course, 'id' | 'price'> | null | undefined): boolean {
+    if (!user || user.id === 'guest' || !course) return false;
+    if (this.hasAllCourseAccess(user)) return true;
+    return this.getMyAccessRequests(user).some(
+      (r) => r.kind !== 'subscription' && r.course_id === course.id && this.isLiveApproval(r)
+    );
+  }
+
+  /**
+   * Where an Enrol button goes. With a pass the student is enrolled on click and
+   * taken to the first lesson; otherwise to sign-up (guests) and then the pass checkout.
+   */
+  static getEnrolAction(
+    user: Profile | null | undefined,
+    course: Pick<Course, 'id' | 'slug' | 'price' | 'sections'>
+  ): { href: string; startsNow: boolean } {
+    if (!user || user.id === 'guest') {
+      const after = `/subscribe?courseId=${course.id}`;
+      return { href: `/auth?mode=signup&courseId=${course.id}&redirect=${encodeURIComponent(after)}`, startsNow: false };
+    }
+    if (this.hasCourseAccess(user, course)) {
+      const first = course.sections?.[0]?.lessons?.[0]?.id || this.getNextOrLastLessonId(course.id, user.id);
+      return { href: `/learn/${course.id}/${first}`, startsNow: true };
+    }
+    return { href: `/subscribe?courseId=${course.id}`, startsNow: false };
+  }
+
+  /** Enrols the student straight away when they have access. Returns whether they are enrolled. */
+  static startCourse(user: Profile | null | undefined, course: Pick<Course, 'id' | 'price'>): boolean {
+    if (!user || !this.hasCourseAccess(user, course)) return false;
+    this.enroll(user.id, course.id);
+    return true;
+  }
+
   static updateRegistrationDetails(
     userId: string,
     details: {
@@ -893,7 +994,7 @@ export class LocalDataService {
     kind: 'programme' | 'tutoring' | 'subscription';
     amount: number;
     payment_reference: string;
-    plan_id?: 'term' | 'annual' | 'lifetime';
+    plan_id?: 'term' | 'annual' | 'lifetime' | 'monthly' | 'quarterly' | 'yearly';
     plan_name?: string;
     course_id?: string;
     course_title?: string;
@@ -941,6 +1042,18 @@ export class LocalDataService {
     } catch {
       return { success: false, message: 'Network error: we could not record your payment. Please try again.' };
     }
+  }
+
+  /** A student pays for a course pass by bank transfer; it starts when the registrar approves it. */
+  static async processPassPayment(plan: PassPlanId, paymentReference: string): Promise<{ success: boolean; message: string }> {
+    const p = PASS_PLANS[plan];
+    return this.submitAccessRequest({
+      kind: 'subscription',
+      amount: p.price,
+      payment_reference: paymentReference,
+      plan_id: plan,
+      plan_name: p.name,
+    });
   }
 
   static async processProgrammePayment(
@@ -1464,7 +1577,7 @@ export class LocalDataService {
       .sort((x, y) => (y.reviewed_at || y.payment_date || '').localeCompare(x.reviewed_at || x.payment_date || ''));
     if (mine.length === 0) return; // no server decision: leave the profile alone
 
-    const approved = mine.filter((r) => r.status === 'active');
+    const approved = mine.filter((r) => this.isLiveApproval(r));
     let updated: Profile = { ...user };
     if (approved.length > 0) {
       const latest = approved[0];
@@ -1493,6 +1606,9 @@ export class LocalDataService {
       const latest = mine[0];
       if (latest.status === 'pending_approval' && user.subscription_status !== 'active') {
         updated = { ...updated, subscription_status: 'pending_approval' };
+      } else if (latest.status === 'active' && latest.expires_at) {
+        // Every pass has ended
+        updated = { ...updated, subscription_status: 'expired', admin_granted: false };
       } else if (latest.status === 'rejected' || latest.status === 'expired') {
         updated = {
           ...updated,
@@ -1596,19 +1712,25 @@ export class LocalDataService {
       };
     }
 
-    // For students: requires active enrolled programme OR subscription clearance
-    const enrollments = this.getEnrollments(target.id);
-    const hasPaidProgramme = enrollments.length > 0;
+    // For students: an approved payment that is still current.
+    // A course pass stops giving access at its expiry date.
     const status = target.subscription_status || 'none';
-
-    if ((status === 'active' && target.admin_granted) || hasPaidProgramme) {
+    const mine = this.getMyAccessRequests(target);
+    if (mine.some((r) => this.isLiveApproval(r))) {
       return {
         hasAccess: true,
         status: 'active',
         reason: 'Verified Student Intranet & Programme Fellowship clearance.',
       };
     }
-
+    const ended = this.getExpiredPass(target);
+    if (ended && !mine.some((r) => r.status === 'pending_approval')) {
+      return {
+        hasAccess: false,
+        status: 'expired',
+        reason: `Your ${ended.name.toLowerCase()} ended on ${new Date(ended.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Renew it to continue.`,
+      };
+    }
     if (status === 'pending_approval') {
       return {
         hasAccess: false,

@@ -18,6 +18,7 @@ import {
 import { Profile, Course } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import { formatCurrency } from '@/lib/utils';
+import { PASS_PLANS, PASS_PLAN_LIST, PassPlanId, isPassPlanId } from '@/lib/passes';
 import { AcademyTrack, ACADEMY_TRACKS } from '@/data/academyTracks';
 import AccessGuard from '@/components/auth/AccessGuard';
 import BankTransferDetails from '@/components/checkout/BankTransferDetails';
@@ -26,6 +27,7 @@ function SubscribeContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const courseId = searchParams.get('courseId') || searchParams.get('course');
+  const planParam = searchParams.get('plan');
   const tutoringTrackId = searchParams.get('tutoringTrackId') || searchParams.get('trackId');
   const learnerNameParam = searchParams.get('learnerName') || '';
   const frequencyParam = searchParams.get('frequency') || '';
@@ -39,8 +41,11 @@ function SubscribeContent() {
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [courses, setCourses] = useState<Course[]>([]);
 
-  // Enrolling course state
+  // The course the student came from, if any (a pass unlocks it and every other course)
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<PassPlanId>(isPassPlanId(planParam) ? planParam : 'monthly');
+  const plan = PASS_PLANS[selectedPlan];
+  const [activePass, setActivePass] = useState<{ name: string; expires_at: string } | null>(null);
 
   // Direct Tutoring state
   const [selectedTutoringTrack, setSelectedTutoringTrack] = useState<AcademyTrack | null>(null);
@@ -65,7 +70,7 @@ function SubscribeContent() {
   useEffect(() => {
     const user = LocalDataService.getCurrentUser();
     if (!user || user.id === 'guest') {
-      let returnUrl = '/subscribe';
+      let returnUrl = `/subscribe${planParam ? `?plan=${encodeURIComponent(planParam)}` : ''}`;
       if (tutoringTrackId) {
         returnUrl = `/subscribe?tutoringTrackId=${encodeURIComponent(tutoringTrackId)}&learnerName=${encodeURIComponent(learnerNameParam)}&frequency=${encodeURIComponent(frequencyParam)}&contact=${encodeURIComponent(contactParam)}&parentName=${encodeURIComponent(parentNameParam)}`;
       } else if (courseId) {
@@ -75,20 +80,14 @@ function SubscribeContent() {
       return;
     }
     setCurrentUser(user);
+    setActivePass(LocalDataService.getActivePass(user));
 
     const applyCourses = (allCourses: Course[]) => {
       const availableCourses = allCourses.filter((c) => c.is_published !== false);
       setCourses(availableCourses);
       if (courseId) {
         const course = allCourses.find((c) => c.id === courseId);
-        if (course) {
-          setSelectedCourse(course);
-        }
-      } else if (!tutoringTrackId && availableCourses.length > 0) {
-        // Keep the user's choice when fresher data arrives
-        setSelectedCourse((prev) =>
-          prev ? availableCourses.find((c) => c.id === prev.id) || prev : availableCourses[0]
-        );
+        if (course) setSelectedCourse(course);
       }
     };
     applyCourses(LocalDataService.getCourses());
@@ -103,20 +102,16 @@ function SubscribeContent() {
     }
   }, [courseId, tutoringTrackId, learnerNameParam, frequencyParam, contactParam, parentNameParam, router]);
 
-  const payableAmount = selectedTutoringTrack
-    ? 149
-    : selectedCourse
-    ? selectedCourse.price
-    : 0;
+  const payableAmount = selectedTutoringTrack ? 149 : plan.price;
+  const courseCount = courses.length;
 
   const handleSubmitPayment = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedTutoringTrack && !selectedCourse) return;
     setIsProcessing(true);
     setSubmitError(null);
 
     const randomSuffix = Math.random().toString(36).substring(2, 7).toUpperCase();
-    const prefix = selectedTutoringTrack ? 'TUT' : 'ENR';
+    const prefix = selectedTutoringTrack ? 'TUT' : 'PASS';
     const txnRef = transferRef.trim() || `${prefix}-${randomSuffix}`;
     const targetUserId = currentUser?.id || '';
 
@@ -139,7 +134,7 @@ function SubscribeContent() {
             parentalConsent: tutoringDetails.parentConsent,
           }
         )
-      : await LocalDataService.processProgrammePayment(targetUserId, selectedCourse!.id, selectedCourse!.price, txnRef);
+      : await LocalDataService.processPassPayment(selectedPlan, txnRef);
 
     setIsProcessing(false);
     if (!result.success) {
@@ -156,10 +151,10 @@ function SubscribeContent() {
         <div className="glass-card" style={{ padding: '3.5rem 2rem' }}>
           <RefreshCw className="animate-spin" size={36} style={{ color: 'var(--primary)', margin: '0 auto 1.5rem' }} />
           <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.65rem' }}>
-            Account Required for Enrollment
+            Account Required for Enrolment
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
-            Redirecting to student authentication. Please create an account or sign in to continue with enrollment...
+            Redirecting to student authentication. Please create an account or sign in to continue with enrolment...
           </p>
         </div>
       </div>
@@ -187,7 +182,7 @@ function SubscribeContent() {
           <span>
             {selectedTutoringTrack
               ? 'ReactJav Academy • 1-on-1 Direct Tutoring Desk'
-              : 'ReactJav Campus Tuition & Enrollment Desk'}
+              : 'ReactJav Course Passes'}
           </span>
         </div>
 
@@ -201,7 +196,7 @@ function SubscribeContent() {
           {selectedTutoringTrack ? (
             <>1-on-1 Direct Tutoring <span className="text-gradient">Tuition & Intranet Access</span></>
           ) : (
-            <>Complete Programme <span className="text-gradient">Tuition Payment</span></>
+            <>One pass, <span className="text-gradient">every course</span></>
           )}
         </h1>
 
@@ -213,11 +208,9 @@ function SubscribeContent() {
           lineHeight: 1.6,
         }}>
           {selectedTutoringTrack ? (
-            `Pay tuition to confirm your 1-on-1 Direct Tutoring enrollment for ${selectedTutoringTrack.name} (${selectedTutoringTrack.tier}). Tuition grants unrestricted Campus Intranet privileges, dedicated live mentoring room, and CBT certification.`
-          ) : selectedCourse ? (
-            `Pay tuition to confirm your enrollment in ${selectedCourse.title}. Tuition includes full courseware, virtual classrooms and Campus Intranet access, unlocked once the registrar confirms your payment.`
+            `Pay tuition to confirm your 1-on-1 Direct Tutoring enrolment for ${selectedTutoringTrack.name} (${selectedTutoringTrack.tier}). Tuition grants unrestricted Campus Intranet privileges, dedicated live mentoring room, and CBT certification.`
           ) : (
-            'Select a programme below and submit your tuition payment. Access is unlocked once the registrar confirms it.'
+            `One payment unlocks all ${courseCount || ''} courses${selectedCourse ? `, including ${selectedCourse.title},` : ''} with their final tests and verified certificates, plus Campus Intranet access, for as long as your pass runs. Choose how long you want: 1 month, 3 months or a year. Pay by bank transfer: your pass starts when the registrar confirms it, and it does not renew automatically.`
           )}
         </p>
       </div>
@@ -256,7 +249,7 @@ function SubscribeContent() {
           <p style={{ color: 'var(--text-secondary)', maxWidth: '540px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>
             We have recorded your {formatCurrency(payableAmount)} transfer for{' '}
             <strong style={{ color: 'var(--text-primary)' }}>
-              {selectedTutoringTrack ? `${selectedTutoringTrack.name} 1-on-1 tutoring` : selectedCourse?.title}
+              {selectedTutoringTrack ? `${selectedTutoringTrack.name} 1-on-1 tutoring` : `your ${plan.name.toLowerCase()}`}
             </strong>
             . The registrar will confirm it and unlock your access, usually within one working day. You will see
             the change on your dashboard.
@@ -387,125 +380,91 @@ function SubscribeContent() {
         </div>
       )}
 
-      {/* SELECTED PROGRAMME TUITION SUMMARY BANNER (IF ENROLLING SPECIFIC COURSE) */}
-      {!isSuccess && !selectedTutoringTrack && selectedCourse && (
-        <div className="glass-card" style={{
-          maxWidth: '780px',
-          margin: '0 auto 2.5rem',
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--border-accent)',
-          borderRadius: '1.25rem',
-          padding: '1.75rem 2rem',
-          boxShadow: 'var(--shadow-md)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1.25rem',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <span className="badge badge-primary">Selected Programme</span>
-                <span className="badge badge-emerald">{selectedCourse.level || 'All Levels'}</span>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{selectedCourse.track || selectedCourse.category}</span>
-              </div>
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                {selectedCourse.title}
-              </h2>
-            </div>
-
-            <div style={{ textAlign: 'right' }}>
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'block' }}>Tuition Fee</span>
-              <span style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--accent-emerald)' }}>
-                {formatCurrency(selectedCourse.price)}
+      {/* COURSE PASS CHOICE */}
+      {!isSuccess && !selectedTutoringTrack && (
+        <div style={{ maxWidth: '780px', margin: '0 auto 2.5rem' }}>
+          {activePass && (
+            <p role="status" className="glass-card" style={{ padding: '0.9rem 1.1rem', marginBottom: '1.25rem', fontSize: '0.9rem', color: 'var(--text-secondary)', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <CheckCircle2 size={18} color="var(--accent-emerald)" aria-hidden="true" style={{ flexShrink: 0 }} />
+              <span>
+                Your {activePass.name.toLowerCase()} is active until{' '}
+                <strong style={{ color: 'var(--text-primary)' }}>
+                  {new Date(activePass.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+                </strong>
+                . Buying another pass now adds its time after that date.
               </span>
-            </div>
+            </p>
+          )}
+          <div role="radiogroup" aria-label="Choose a pass" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
+            {PASS_PLAN_LIST.map((p) => {
+              const selected = p.id === selectedPlan;
+              const monthlyEquivalent = p.price / p.months;
+              const saving = Math.round((1 - monthlyEquivalent / PASS_PLANS.monthly.price) * 100);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  data-plan={p.id}
+                  onClick={() => setSelectedPlan(p.id)}
+                  className="glass-card"
+                  style={{
+                    textAlign: 'left',
+                    padding: '1.5rem',
+                    cursor: 'pointer',
+                    border: selected ? '2px solid var(--primary)' : '1px solid var(--border-subtle)',
+                    boxShadow: selected ? 'var(--shadow-md)' : 'none',
+                    background: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                    font: 'inherit',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                    <span style={{ fontWeight: 800, fontSize: '1.1rem' }}>{p.name}</span>
+                    {saving > 0 && <span className="badge badge-emerald" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>Save {saving}%</span>}
+                  </div>
+                  <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>
+                    {formatCurrency(p.price)}
+                  </div>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+                    {p.note}
+                    {p.months > 1 && ` (${formatCurrency(Math.round(monthlyEquivalent * 100) / 100)} a month)`}
+                  </div>
+                </button>
+              );
+            })}
           </div>
-
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
             gap: '0.75rem',
-            paddingTop: '1rem',
-            borderTop: '1px solid var(--border-subtle)',
-            fontSize: '0.82rem',
+            marginTop: '1.25rem',
+            fontSize: '0.85rem',
             color: 'var(--text-secondary)',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <CheckCircle2 size={16} color="var(--accent-emerald)" />
-              <span>Full Curriculum & Sandboxes</span>
+              <BookOpen size={16} color="var(--primary)" aria-hidden="true" />
+              <span>Every course, lesson and quiz</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Award size={16} color="var(--accent-amber)" />
-              <span>Verified Course Certificate</span>
+              <Award size={16} color="var(--accent-amber)" aria-hidden="true" />
+              <span>Final tests and verified certificates</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <ShieldCheck size={16} color="var(--primary)" />
-              <span>Unlocks Campus Intranet Access</span>
+              <ShieldCheck size={16} color="var(--accent-emerald)" aria-hidden="true" />
+              <span>Campus Intranet access</span>
             </div>
           </div>
-
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', paddingTop: '0.25rem' }}>
-            {!courseId && courses.length > 1 ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                <label htmlFor="programme-select" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                  Switch Programme:
-                </label>
-                <select
-                  id="programme-select"
-                  value={selectedCourse.id}
-                  onChange={(e) => {
-                    const found = courses.find((c) => c.id === e.target.value);
-                    if (found) setSelectedCourse(found);
-                  }}
-                  className="form-input"
-                  style={{ width: 'auto', minWidth: '240px', padding: '0.45rem 0.75rem', fontSize: '0.85rem' }}
-                >
-                  {courses.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.title} ({formatCurrency(c.price)})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ) : (
-              <span />
-            )}
-
-            <Link
-              href="/courses"
-              style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', textDecoration: 'underline' }}
-            >
-              Browse all programmes
-            </Link>
-          </div>
-        </div>
-      )}
-
-      {/* FALLBACK IF NO COURSE SELECTED */}
-      {!isSuccess && !selectedCourse && !selectedTutoringTrack && (
-        <div className="glass-card" style={{
-          maxWidth: '680px',
-          margin: '0 auto 2.5rem',
-          padding: '2rem',
-          borderRadius: '1.25rem',
-          textAlign: 'center',
-        }}>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
-            Choose a Programme to Continue
-          </h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginBottom: '1.25rem' }}>
-            Select a course from our Programmes catalog to proceed with tuition payment.
+          <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '1rem' }}>
+            Certificates you earn stay valid after your pass ends.{' '}
+            <Link href="/courses" style={{ textDecoration: 'underline', color: 'var(--text-muted)' }}>Browse the courses</Link>
           </p>
-          <Link href="/courses" className="btn btn-primary btn-md">
-            <BookOpen size={16} />
-            <span>Browse Programmes</span>
-            <ArrowRight size={16} />
-          </Link>
         </div>
       )}
 
       {/* CHECKOUT PAYMENT DRAWER */}
-      {!isSuccess && (selectedCourse || selectedTutoringTrack) && (
+      {!isSuccess && (
         <div className="glass-card" style={{
           maxWidth: '720px',
           margin: '0 auto',
@@ -518,12 +477,12 @@ function SubscribeContent() {
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 {selectedTutoringTrack
                   ? '1-on-1 Direct Tutoring Tuition'
-                  : 'Programme Enrollment Payment'}
+                  : 'Course pass payment'}
               </span>
               <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 {selectedTutoringTrack
                   ? `${selectedTutoringTrack.name} (1-on-1 Mentorship)`
-                  : selectedCourse?.title} — {formatCurrency(payableAmount)}
+                  : plan.name} — {formatCurrency(payableAmount)}
               </h3>
             </div>
 

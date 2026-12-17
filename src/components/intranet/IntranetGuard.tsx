@@ -569,7 +569,7 @@ export default function IntranetGuard({ children, requiredFeatureTitle }: Intran
             }}
           >
             <CreditCard size={18} />
-            <span>Enroll & Subscribe Now</span>
+            <span>Get a course pass</span>
             <ArrowRight size={18} />
           </Link>
 

@@ -27,7 +27,7 @@ import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatCurrency, formatDuration } from '@/lib/utils';
 import AdminEditableSection from '@/components/admin/AdminEditableSection';
 import AdminCourseOutlineModal from '@/components/course/AdminCourseOutlineModal';
-import ProgrammeCheckoutModal from '@/components/checkout/ProgrammeCheckoutModal';
+import { PASS_PLANS } from '@/lib/passes';
 import RichContentRenderer from '@/components/common/RichContentRenderer';
 
 const lessonIcon = (type: Lesson['type'], size: number) => {
@@ -45,7 +45,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const [course, setCourse] = useState<Course | null>(initialCourse);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [isEnrolled, setIsEnrolled] = useState(false);
-  const [showCheckout, setShowCheckout] = useState(false);
+  const [hasAccess, setHasAccess] = useState(false);
+  const [activePass, setActivePass] = useState<{ name: string; expires_at: string } | null>(null);
   const [isOutlineModalOpen, setIsOutlineModalOpen] = useState(false);
   const [outlineModalTab, setOutlineModalTab] = useState<'curriculum' | 'details'>('curriculum');
 
@@ -61,6 +62,13 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
         }
         setCourse(foundCourse);
         setIsEnrolled(user ? LocalDataService.isEnrolled(user.id, foundCourse.id) : false);
+        setHasAccess(LocalDataService.hasCourseAccess(user, foundCourse));
+        setActivePass(LocalDataService.getActivePass(user));
+
+        // ?enrol=1: enrol straight away when the student has a pass, and open the course
+        if (window.location.search.includes('enrol=1') && LocalDataService.startCourse(user, foundCourse)) {
+          router.replace(LocalDataService.getEnrolAction(user, foundCourse).href);
+        }
       }
     };
 
@@ -99,13 +107,13 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
     );
   }
 
+  // With a pass: enrol now and open the first lesson. Otherwise sign-up (guests) and the pass checkout.
   const handleEnroll = () => {
-    if (!currentUser || currentUser.id === 'guest') {
-      router.push(`/auth?mode=signup&courseId=${course.id}&redirect=${encodeURIComponent(`/subscribe?courseId=${course.id}`)}`);
-      return;
-    }
-    router.push(`/subscribe?courseId=${course.id}`);
+    const action = LocalDataService.getEnrolAction(currentUser, course);
+    if (action.startsNow) LocalDataService.startCourse(currentUser, course);
+    router.push(action.href);
   };
+  const formatDay = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const countLessons = (lessons: Lesson[] = []) =>
     lessons.reduce((acc, l) => acc + 1 + (l.sub_lessons?.length || 0), 0);
@@ -143,7 +151,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
       );
     }
     if (!isEnrolled) {
-      return <Lock size={small ? 13 : 14} color="var(--text-muted)" aria-label="Locked until you enroll" />;
+      return <Lock size={small ? 13 : 14} color="var(--text-muted)" aria-label="Locked until you enrol" />;
     }
     return (
       <Link
@@ -233,21 +241,6 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                   color: 'var(--text-secondary)',
                 }}
               >
-                {course.instructor?.full_name && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    {course.instructor.avatar_url && (
-                      <img
-                        src={course.instructor.avatar_url}
-                        alt=""
-                        style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover' }}
-                      />
-                    )}
-                    <span>
-                      Taught by <strong style={{ color: 'var(--text-primary)' }}>{course.instructor.full_name}</strong>
-                    </span>
-                  </div>
-                )}
-
                 {course.average_rating ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                     <Star size={16} fill="var(--accent-fill)" color="var(--accent-fill)" aria-hidden="true" />
@@ -445,7 +438,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
           </div>
 
           {/* Enrol card */}
-          <aside aria-label="Enrollment">
+          <aside aria-label="Enrolment">
             <div className="glass-card course-enrol-card" style={{ padding: '1.25rem', boxShadow: 'var(--shadow-md)' }}>
               <div
                 style={{
@@ -482,10 +475,18 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
               </div>
 
               {!isEnrolled && (
-                <div style={{ marginBottom: '1rem' }}>
+                <div style={{ marginBottom: '1rem' }} data-testid="course-price">
                   <div style={{ fontSize: '1.875rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>
-                    {formatCurrency(course.price)}
+                    {activePass ? 'Included in your pass' : `From ${formatCurrency(PASS_PLANS.monthly.price)} a month`}
                   </div>
+                  {!activePass && (
+                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: '0.4rem 0 0', lineHeight: 1.5 }}>
+                      With a course pass, which unlocks every course.{' '}
+                      <Link href={`/subscribe?courseId=${course.id}`} style={{ color: 'var(--primary)', textDecoration: 'underline' }}>
+                        See passes
+                      </Link>
+                    </p>
+                  )}
                   {course.sponsorship_note && (
                     <p
                       style={{
@@ -504,7 +505,12 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                 </div>
               )}
 
-              {isEnrolled ? (
+              {isEnrolled && !hasAccess ? (
+                <Link href={`/subscribe?courseId=${course.id}`} className="btn btn-primary btn-lg" style={{ width: '100%' }}>
+                  <span>{LocalDataService.getExpiredPass(currentUser) ? 'Renew your pass' : 'Get a course pass'}</span>
+                  <ArrowRight size={18} />
+                </Link>
+              ) : isEnrolled ? (
                 <Link
                   href={`/learn/${course.id}/${LocalDataService.getNextOrLastLessonId(course.id, currentUser?.id || '')}`}
                   className="btn btn-primary btn-lg"
@@ -515,19 +521,27 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                 </Link>
               ) : (
                 <button onClick={handleEnroll} className="btn btn-primary btn-lg" style={{ width: '100%' }}>
-                  <span>Enroll now</span>
+                  <span>Enrol now</span>
                   <ArrowRight size={18} />
                 </button>
               )}
 
-              {isEnrolled ? (
+              {isEnrolled && !hasAccess ? (
+                <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', margin: '0.75rem 0 0', lineHeight: 1.5 }}>
+                  {LocalDataService.getExpiredPass(currentUser)
+                    ? 'Your pass has ended, so this course is locked. Your progress and certificates are kept.'
+                    : 'This course needs a course pass. Your progress and certificates are kept.'}
+                </p>
+              ) : isEnrolled ? (
                 <p style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8125rem', color: 'var(--success)', fontWeight: 600, margin: '0.75rem 0 0' }}>
                   <CheckCircle2 size={15} aria-hidden="true" />
                   <span>You are enrolled in this course</span>
                 </p>
               ) : (
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', margin: '0.75rem 0 0', lineHeight: 1.5 }}>
-                  Your access opens once the registrar confirms your payment.
+                  {activePass
+                      ? `Your ${activePass.name.toLowerCase()} runs until ${formatDay(activePass.expires_at)}. Enrol and start straight away.`
+                      : 'Your pass starts once the registrar confirms your bank transfer.'}
                 </p>
               )}
 
@@ -566,7 +580,6 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
       />
 
       {/* Programme Tuition Checkout Modal */}
-      <ProgrammeCheckoutModal course={course} isOpen={showCheckout} onClose={() => setShowCheckout(false)} />
     </div>
   );
 }

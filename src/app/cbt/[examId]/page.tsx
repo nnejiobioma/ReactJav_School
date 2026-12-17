@@ -14,7 +14,8 @@ import {
   HelpCircle,
   X
 } from 'lucide-react';
-import { CBTExam, CBTAttempt, Profile } from '@/types';
+import { CBTExam, CBTAttempt, Course, Profile } from '@/types';
+import Link from 'next/link';
 import { LocalDataService, authedFetch } from '@/lib/supabase/client';
 import AccessGuard from '@/components/auth/AccessGuard';
 import { formatTimeMMSS } from '@/lib/utils';
@@ -25,6 +26,9 @@ export default function CBTActiveExamRunnerPage() {
   const examId = params.examId as string;
 
   const [exam, setExam] = useState<CBTExam | null>(null);
+  // A course's final test needs a current pass (or an approved payment for that course)
+  const [lockedCourse, setLockedCourse] = useState<Course | null>(null);
+  const [accessCheckFailed, setAccessCheckFailed] = useState(false);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [currentIdx, setCurrentIdx] = useState(0);
 
@@ -45,10 +49,31 @@ export default function CBTActiveExamRunnerPage() {
     setCurrentUser(user);
 
     const foundExam = LocalDataService.getCBTExamById(examId);
-    if (foundExam) {
-      setExam(foundExam);
-      setSecondsRemaining(foundExam.duration_minutes * 60);
-    }
+    if (!foundExam) return;
+    // Check the course before the test starts: the catalog may not be cached yet on a first visit
+    let cancelled = false;
+    LocalDataService.loadCourseCatalog()
+      .catch(() => [] as Course[])
+      .then((catalog) => {
+        if (cancelled) return;
+        const courses = catalog.length ? catalog : LocalDataService.getCourses();
+        if (courses.length === 0) {
+          // Without the course list the test cannot be checked: do not start it
+          setAccessCheckFailed(true);
+          return;
+        }
+        const examCourse = courses.find((c) => c.final_exam_id === foundExam.id);
+        if (examCourse ? !LocalDataService.hasCourseAccess(user, examCourse) : !LocalDataService.hasAllCourseAccess(user)) {
+          // A test with no course still needs a pass
+          setLockedCourse(examCourse || ({ id: '', slug: '', title: foundExam.title } as Course));
+          return;
+        }
+        setExam(foundExam);
+        setSecondsRemaining(foundExam.duration_minutes * 60);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [examId]);
 
   // Start timer once exam loads
@@ -152,6 +177,48 @@ export default function CBTActiveExamRunnerPage() {
   const handleAutoSubmit = () => {
     handleFinalSubmit();
   };
+
+  if (accessCheckFailed) {
+    return (
+      <AccessGuard level="authenticated" pageTitle="CBT Active Examination">
+        <div className="container" style={{ padding: '4rem 1.5rem 5rem', maxWidth: '640px', textAlign: 'center' }}>
+          <h1 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>We could not open this test</h1>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>Check your connection and reload the page. Your timer has not started.</p>
+          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>Reload</button>
+        </div>
+      </AccessGuard>
+    );
+  }
+
+  if (lockedCourse) {
+    const ended = LocalDataService.getExpiredPass(currentUser);
+    return (
+      <AccessGuard level="authenticated" pageTitle="CBT Active Examination">
+        <div className="container" style={{ padding: '4rem 1.5rem 5rem', maxWidth: '640px' }}>
+          <div className="glass-card" style={{ padding: '2.5rem 2rem', textAlign: 'center' }} data-testid="final-test-locked">
+            <h1 style={{ fontSize: '1.6rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
+              {ended ? 'Your pass has ended' : 'This final test needs a course pass'}
+            </h1>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.75rem' }}>
+              {lockedCourse.id ? (
+                <>The final test for <strong>{lockedCourse.title}</strong> is included in a course pass, with every course and its certificate.</>
+              ) : (
+                <><strong>{lockedCourse.title}</strong> is included in a course pass, with every course and its certificate.</>
+              )}{ended ? ' Renew your pass to take it.' : ''}
+            </p>
+            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link href={lockedCourse.id ? `/subscribe?courseId=${lockedCourse.id}` : '/subscribe'} className="btn btn-primary">
+                {ended ? 'Renew your pass' : 'Get a course pass'}
+              </Link>
+              <Link href={lockedCourse.slug ? `/courses/${lockedCourse.slug}` : '/courses'} className="btn btn-secondary">
+                {lockedCourse.slug ? 'About this course' : 'View all courses'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </AccessGuard>
+    );
+  }
 
   if (!exam) {
     return (

@@ -155,7 +155,7 @@ export default function TermsOfServicePage() {
           marginBottom: '1rem',
           letterSpacing: '-0.02em',
         }}>
-          Terms of Service & Enrollment Agreement
+          Terms of Service & Enrolment Agreement
         </h1>
 
         <p style={{
@@ -307,7 +307,7 @@ export default function TermsOfServicePage() {
               </h2>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              <strong>2.1 General Age Requirement:</strong> You must be at least 18 years of age or possess legal parental/guardian consent to register for adult career tracks. For youth programmes (such as <em>Junior Dev Zone 01</em>), enrollment must be completed by a parent, school sponsor, or legal guardian.
+              <strong>2.1 General Age Requirement:</strong> You must be at least 18 years of age or possess legal parental/guardian consent to register for adult career tracks. For youth programmes (such as <em>Junior Dev Zone 01</em>), enrolment must be completed by a parent, school sponsor, or legal guardian.
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
               <strong>2.2 One Individual per Account:</strong> Each student account is personal to the registered learner. You may not share your login credentials, API access tokens, or intranet clearance with any third party. Sharing accounts for multiple simultaneous test takers or course viewers is strictly prohibited and leads to immediate account termination without refund.
@@ -330,7 +330,7 @@ export default function TermsOfServicePage() {
               </h2>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              ReactJav upholds the highest standards of engineering rigor and academic honesty. Every student commits to the ReactJav Honor Code upon enrollment:
+              ReactJav upholds the highest standards of engineering rigor and academic honesty. Every student commits to the ReactJav Honor Code upon enrolment:
             </p>
             <ul style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7, paddingLeft: '1.25rem', margin: '0 0 1rem' }}>
               <li><strong>Original Work:</strong> All code, essays, algorithms, capstone repositories, and answers submitted must be the student&apos;s own independent work, unless explicitly designated as group collaboration by faculty.</li>
@@ -410,7 +410,7 @@ export default function TermsOfServicePage() {
               </h2>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              <strong>6.1 Tuition Structure:</strong> Course fees, cohort seat deposits, and monthly subscriptions are listed on the enrollment checkout page. All payments are billed in the stated currency and processed through PCI-DSS compliant gateways (such as Stripe and Paystack).
+              <strong>6.1 Tuition Structure:</strong> Course fees, cohort seat deposits, and monthly subscriptions are listed on the enrolment checkout page. All payments are billed in the stated currency and processed through PCI-DSS compliant gateways (such as Stripe and Paystack).
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
               <strong>6.2 Recurring Subscriptions:</strong> Ongoing learning club and lab compute subscriptions renew automatically on your billing cycle unless cancelled prior to the renewal date via your billing portal.
@@ -475,7 +475,7 @@ export default function TermsOfServicePage() {
               </h2>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              ReactJav reserves the right to suspend or terminate any user account, revoke intranet access, and cancel enrollments without notice or refund if:
+              ReactJav reserves the right to suspend or terminate any user account, revoke intranet access, and cancel enrolments without notice or refund if:
             </p>
             <ul style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7, paddingLeft: '1.25rem', margin: 0 }}>
               <li>The student violates the Academic Honor Code, engages in assessment cheating, or submits plagiarized code.</li>
@@ -538,7 +538,7 @@ export default function TermsOfServicePage() {
               </h2>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-              For questions regarding enrollment contracts, corporate training agreements, academic appeals, or these Terms of Service, contact the Office of the Registrar and Legal Affairs:
+              For questions regarding enrolment contracts, corporate training agreements, academic appeals, or these Terms of Service, contact the Office of the Registrar and Legal Affairs:
             </p>
             <div style={{
               display: 'grid',

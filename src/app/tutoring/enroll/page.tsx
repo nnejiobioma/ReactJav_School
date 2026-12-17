@@ -80,7 +80,7 @@ function TutoringEnrollContent() {
             margin: 0,
           }}
         >
-          Customized academic tracks for children (Ages 5–9), foundation explorers (Ages 10–13), high schoolers (Ages 14–17), and adult scholars. Fill out the enrollment profile below to configure your 1-on-1 mentorship pod.
+          Customized academic tracks for children (Ages 5–9), foundation explorers (Ages 10–13), high schoolers (Ages 14–17), and adult scholars. Fill out the enrolment profile below to configure your 1-on-1 mentorship pod.
         </p>
       </div>
 
@@ -128,7 +128,7 @@ function TutoringEnrollContent() {
               </h3>
             </div>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 1rem' }}>
-              For learners under 18 years old, a parent or legal guardian must review and approve the parental consent agreement before enrollment can proceed.
+              For learners under 18 years old, a parent or legal guardian must review and approve the parental consent agreement before enrolment can proceed.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--text-primary)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>

@@ -544,7 +544,7 @@ export default function DirectTutoringEnrollmentForm({
           </div>
 
           <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-            Because the student is under 18 years old, a parent or legal guardian must provide contact details and approve the parental consent agreement before enrollment and tuition payment can proceed.
+            Because the student is under 18 years old, a parent or legal guardian must provide contact details and approve the parental consent agreement before enrolment and tuition payment can proceed.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
@@ -782,7 +782,7 @@ export default function DirectTutoringEnrollmentForm({
           }}
         >
           {isSubmitting ? (
-            <span>Processing Enrollment...</span>
+            <span>Processing Enrolment...</span>
           ) : isMinor && !parentalConsentApproved ? (
             <>
               <Lock size={18} />

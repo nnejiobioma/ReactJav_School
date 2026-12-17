@@ -12,6 +12,7 @@ import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { AcademyTrack } from '@/data/academyTracks';
 import { toValidUuid } from '@/lib/utils';
 import { isFinalTestPassLessonId } from '@/lib/finalTestPass';
+import { PASS_PLANS, PassPlanId, isPassPlanId, passExpiryOnApproval } from '@/lib/passes';
 import {
   Caller,
   getCaller,
@@ -513,7 +514,10 @@ async function saveTrack(data: any, supabase: SupabaseClient | null) {
 
 const ACCESS_REQUESTS_FILE = path.join(DATA_DIR, 'persistedAccessRequests.json');
 const ACCESS_KINDS = ['programme', 'tutoring', 'subscription'] as const;
-const PLAN_IDS = ['term', 'annual', 'lifetime'] as const;
+const PLAN_IDS = ['term', 'annual', 'lifetime', 'monthly', 'quarterly', 'yearly'] as const;
+
+/** An approved request that still gives access (passes stop at their expiry date). */
+const isLiveApproval = (r: any, nowIso: string) => r.status === 'active' && (!r.expires_at || r.expires_at > nowIso);
 const MAX_ACCESS_REQUESTS = 5000;
 
 const cleanText = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -555,7 +559,10 @@ const TUTORING_DETAIL_FIELDS = [
 async function submitAccessRequest(caller: Caller, data: any, supabase: SupabaseClient | null) {
   const kind = ACCESS_KINDS.find((k) => k === data?.kind);
   if (!kind) return NextResponse.json({ error: 'Invalid request type.' }, { status: 400 });
-  const amount = Number(data?.amount);
+  // A course pass is priced by the server, not by the browser
+  const pass = kind === 'subscription' ? (isPassPlanId(data?.plan_id) ? PASS_PLANS[data.plan_id as PassPlanId] : null) : null;
+  if (kind === 'subscription' && !pass) return NextResponse.json({ error: 'Choose a pass: monthly, 3 months or yearly.' }, { status: 400 });
+  const amount = pass ? pass.price : Number(data?.amount);
   if (!Number.isFinite(amount) || amount < 0 || amount > 1e9) {
     return NextResponse.json({ error: 'Invalid amount.' }, { status: 400 });
   }
@@ -578,10 +585,10 @@ async function submitAccessRequest(caller: Caller, data: any, supabase: Supabase
     user_name: cleanText(profile?.full_name, 120) || caller.email.split('@')[0],
     user_email: caller.email.toLowerCase(),
     user_avatar: profile?.avatar_url || undefined,
-    plan_id: PLAN_IDS.find((p) => p === data?.plan_id) || (kind === 'tutoring' ? 'annual' : 'term'),
-    plan_name: cleanText(data?.plan_name, 200),
-    course_id: cleanText(data?.course_id, 100) || undefined,
-    course_title: cleanText(data?.course_title, 200) || undefined,
+    plan_id: pass ? pass.id : PLAN_IDS.find((p) => p === data?.plan_id) || (kind === 'tutoring' ? 'annual' : 'term'),
+    plan_name: pass ? pass.name : cleanText(data?.plan_name, 200),
+    course_id: pass ? undefined : cleanText(data?.course_id, 100) || undefined,
+    course_title: pass ? undefined : cleanText(data?.course_title, 200) || undefined,
     track_id: cleanText(data?.track_id, 100) || undefined,
     track_name: cleanText(data?.track_name, 200) || undefined,
     // As quoted at checkout; the admin checks the bank receipt before approving
@@ -632,6 +639,14 @@ async function decideAccessRequest(caller: Caller, data: any, supabase: Supabase
 
   if (decision === 'approve') {
     Object.assign(request, { status: 'active', admin_granted: true, rejection_reason: undefined });
+    if (request.kind === 'subscription' && isPassPlanId(request.plan_id)) {
+      // The term starts now, or when the student's current pass ends if they renew early
+      request.expires_at = passExpiryOnApproval(
+        request.plan_id,
+        now,
+        list.filter((r) => r !== request && r.user_email === request.user_email)
+      );
+    }
     profileUpdates = {
       subscription_status: 'active',
       subscription_plan: request.plan_id,
@@ -661,7 +676,7 @@ async function decideAccessRequest(caller: Caller, data: any, supabase: Supabase
       rejection_reason: reason,
     });
     // Keep access if the student still has another approved request
-    const stillActive = list.some((r) => r !== request && r.user_email === request.user_email && r.status === 'active');
+    const stillActive = list.some((r) => r !== request && r.user_email === request.user_email && isLiveApproval(r, now));
     profileUpdates = stillActive
       ? {}
       : {

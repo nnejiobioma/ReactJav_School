@@ -92,7 +92,7 @@ function ContactPageContent() {
     {
       title: 'Admissions & Curricula',
       email: 'reactjav@gmail.com',
-      desc: 'Questions about tracks, course syllabi, prerequisites, and enrollment start dates.',
+      desc: 'Questions about tracks, course syllabi, prerequisites, and enrolment start dates.',
       icon: GraduationCap,
       color: 'var(--primary)',
       actionText: 'reactjav@gmail.com',

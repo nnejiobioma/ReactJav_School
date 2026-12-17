@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Clock, Calendar, CheckCircle2, ArrowRight, Sparkles, Flame, Laptop, Award } from 'lucide-react';
 import { Course } from '@/types';
 import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
-import ProgrammeCheckoutModal from '@/components/checkout/ProgrammeCheckoutModal';
 
 interface CourseCardProps {
   course: Course;
@@ -14,30 +13,34 @@ interface CourseCardProps {
 }
 
 export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCardProps) {
-  const [showCheckout, setShowCheckout] = useState(false);
   // The signed-in user and their enrolments live in the browser, so read them after
   // the first render; reading them during render makes the server and browser HTML differ.
   const [currentUserId, setCurrentUserId] = useState<string | undefined>(userId);
   const [isEnrolled, setIsEnrolled] = useState(false);
+  // With a pass, enrol on click; otherwise sign-up (guests) and the pass checkout
+  const [enrolAction, setEnrolAction] = useState(() => LocalDataService.getEnrolAction(null, course));
   useEffect(() => {
-    // Refreshes when the student's enrolments change (e.g. an approval arrives)
+    // Refreshes when the student's enrolments or access change (e.g. a pass is approved)
     const refresh = () => {
-      const id = userId || LocalDataService.getCurrentUser()?.id;
+      const user = LocalDataService.getCurrentUser();
+      const id = userId || user?.id;
       setCurrentUserId(id);
       setIsEnrolled(id ? LocalDataService.isEnrolled(id, course.id) : false);
+      setEnrolAction(LocalDataService.getEnrolAction(user, course));
     };
     refresh();
     window.addEventListener(ENROLLMENTS_EVENT, refresh);
-    return () => window.removeEventListener(ENROLLMENTS_EVENT, refresh);
-  }, [userId, course.id]);
+    window.addEventListener('storage', refresh);
+    return () => {
+      window.removeEventListener(ENROLLMENTS_EVENT, refresh);
+      window.removeEventListener('storage', refresh);
+    };
+  }, [userId, course]);
 
-  const handleEnrollClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (!currentUserId || currentUserId === 'guest') {
-      window.location.href = `/auth?mode=signup&courseId=${course.id}&redirect=${encodeURIComponent(`/subscribe?courseId=${course.id}`)}`;
-      return;
-    }
-    setShowCheckout(true);
+  const handleEnrolClick = () => {
+    if (!enrolAction.startsNow) return;
+    LocalDataService.startCourse(LocalDataService.getCurrentUser(), course);
+    onEnrollSuccess?.();
   };
 
   const trackBadgeColors: Record<string, { bg: string; text: string; border: string }> = {
@@ -382,11 +385,8 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
 
           {!isEnrolled ? (
             <Link
-              href={
-                !currentUserId || currentUserId === 'guest'
-                  ? `/auth?mode=signup&courseId=${course.id}&redirect=${encodeURIComponent(`/subscribe?courseId=${course.id}`)}`
-                  : `/subscribe?courseId=${course.id}`
-              }
+              href={enrolAction.href}
+              onClick={handleEnrolClick}
               className="btn btn-primary btn-sm"
               style={{
                 flex: 1,
@@ -397,7 +397,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
               }}
             >
               <Sparkles size={14} />
-              <span>Enroll Now</span>
+              <span>Enrol Now</span>
             </Link>
           ) : (
             <Link
@@ -417,13 +417,6 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
           )}
         </div>
       </div>
-
-      {/* Programme Tuition & Checkout Modal */}
-      <ProgrammeCheckoutModal
-        course={course}
-        isOpen={showCheckout}
-        onClose={() => setShowCheckout(false)}
-      />
     </div>
   );
 }
