@@ -12,6 +12,166 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_wdai_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "Personas keep the team focused on real users’ needs. Covered in Module 2."
+  },
+  "q_wdai_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "It plans the structure before any page is designed. Covered in Module 2."
+  },
+  "q_wdai_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "Wireframes are quick and cheap to change. Covered in Module 3."
+  },
+  "q_wdai_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Large text and important graphics need at least 3:1. Covered in Module 4."
+  },
+  "q_wdai_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "Tokens such as \"action\" keep designs and code consistent. Covered in Module 5."
+  },
+  "q_wdai_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "A visible focus state shows where you are on the page. Covered in Module 5."
+  },
+  "q_wdai_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "About five users find most major problems. Covered in Module 6."
+  },
+  "q_wdai_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "Decorative images get empty alt text. Covered in Module 4."
+  },
+  "q_wdai_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "AI output is a starting point to judge. Covered in Modules 1 and 3."
+  },
+  "q_wdai_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Good handoff includes the design, the system and the why. Covered in Module 7."
+  },
+  "q_wdai_02": {
+    "correct_option_index": 2,
+    "explanation": "Ask about real past behaviour, not opinions about the future."
+  },
+  "q_wdai_03": {
+    "correct_option_index": 0,
+    "explanation": "Only include details that affect design decisions."
+  },
+  "q_wdai_04": {
+    "correct_option_index": 1,
+    "explanation": "Maya’s low points were browsing and choosing."
+  },
+  "q_wdai_05": {
+    "correct_option_index": 3,
+    "explanation": "Card sorting shows how users naturally group content."
+  },
+  "q_wdai_06": {
+    "correct_option_index": 2,
+    "explanation": "Link text should say where it goes."
+  },
+  "q_wdai_07": {
+    "correct_option_index": 1,
+    "explanation": "If everything is important, nothing is."
+  },
+  "q_wdai_08": {
+    "correct_option_index": 0,
+    "explanation": "Use smaller gaps inside groups and larger gaps between them."
+  },
+  "q_wdai_09": {
+    "correct_option_index": 3,
+    "explanation": "6+6, 4+4+4 and 3+3+3+3 all fit."
+  },
+  "q_wdai_10": {
+    "correct_option_index": 1,
+    "explanation": "Start rough and add detail as ideas become clear."
+  },
+  "q_wdai_11": {
+    "correct_option_index": 2,
+    "explanation": "Your research is what makes the design right."
+  },
+  "q_wdai_12": {
+    "correct_option_index": 1,
+    "explanation": "16 × 1.25 = 20."
+  },
+  "q_wdai_13": {
+    "correct_option_index": 3,
+    "explanation": "About max-width: 65ch."
+  },
+  "q_wdai_14": {
+    "correct_option_index": 2,
+    "explanation": "Normal text needs 4.5:1 at WCAG AA."
+  },
+  "q_wdai_15": {
+    "correct_option_index": 0,
+    "explanation": "Add an icon and a message too."
+  },
+  "q_wdai_16": {
+    "correct_option_index": 1,
+    "explanation": "alt=\"\" marks an image as decorative."
+  },
+  "q_wdai_01": {
+    "correct_option_index": 0,
+    "explanation": "Tokens are named values shared by designers and developers."
+  },
+  "q_wdai_17": {
+    "correct_option_index": 2,
+    "explanation": "Semantic tokens give values a meaning or purpose."
+  },
+  "q_wdai_18": {
+    "correct_option_index": 3,
+    "explanation": "Loading states give feedback while work happens."
+  },
+  "q_wdai_19": {
+    "correct_option_index": 0,
+    "explanation": "It works much like CSS flexbox."
+  },
+  "q_wdai_20": {
+    "correct_option_index": 1,
+    "explanation": "Instances follow the main component."
+  },
+  "q_wdai_21": {
+    "correct_option_index": 3,
+    "explanation": "Empty states should help people move on."
+  },
+  "q_wdai_22": {
+    "correct_option_index": 2,
+    "explanation": "Say what happened and how to fix it, politely."
+  },
+  "q_wdai_23": {
+    "correct_option_index": 0,
+    "explanation": "Several small rounds beat one big one."
+  },
+  "q_wdai_24": {
+    "correct_option_index": 1,
+    "explanation": "Watch, don’t help."
+  },
+  "q_wdai_25": {
+    "correct_option_index": 2,
+    "explanation": "Designing for one hand helps permanent, temporary and situational needs."
+  },
+  "q_wdai_26": {
+    "correct_option_index": 1,
+    "explanation": "Plus a walkthrough with the developer."
+  },
+  "q_wdai_27": {
+    "correct_option_index": 2,
+    "explanation": "SVG stays sharp at any size and can be recoloured."
+  },
+  "q_wdai_28": {
+    "correct_option_index": 3,
+    "explanation": "Use a real button element."
+  },
+  "q_wdai_29": {
+    "correct_option_index": 0,
+    "explanation": "The visual design worked because it supported the right structure."
+  },
+  "q_wdai_30": {
+    "correct_option_index": 1,
+    "explanation": "Be honest about your role, AI use and results."
+  },
   "q_wda_pre_1": {
     "correct_option_index": 0,
     "explanation": "HTML is the structure; CSS the look; JavaScript the behaviour. Covered in Module 1."
@@ -2720,10 +2880,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_wdai_01": {
-    "correct_option_index": 0,
-    "explanation": "Design tokens ensure visual consistency so AI-generated sections look like part of a unified product rather than disconnected templates."
-  },
   "q_iaw_01": {
     "correct_option_index": 0,
     "explanation": "Storing API keys in server-side environment variables prevents attackers from extracting your credentials from browser DevTools."
@@ -2735,6 +2891,174 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "wdai_q_01": {
+    "correct_option_index": 0,
+    "explanation": "Designers and developers work closely, but have different jobs."
+  },
+  "wdai_q_02": {
+    "correct_option_index": 1,
+    "explanation": "Research shapes everything that follows."
+  },
+  "wdai_q_03": {
+    "correct_option_index": 2,
+    "explanation": "AI speeds up work; people make it right."
+  },
+  "wdai_q_04": {
+    "correct_option_index": 3,
+    "explanation": "The free plan is enough for this course."
+  },
+  "wdai_q_05": {
+    "correct_option_index": 0,
+    "explanation": "Protect people’s data."
+  },
+  "wdai_q_06": {
+    "correct_option_index": 1,
+    "explanation": "Be open about how you work."
+  },
+  "wdai_q_07": {
+    "correct_option_index": 2,
+    "explanation": "Even a little research changes designs."
+  },
+  "wdai_q_08": {
+    "correct_option_index": 3,
+    "explanation": "Based on six customer interviews."
+  },
+  "wdai_q_09": {
+    "correct_option_index": 0,
+    "explanation": "This told the designer where to focus first."
+  },
+  "wdai_q_10": {
+    "correct_option_index": 1,
+    "explanation": "[User] needs a way to [goal] because [insight]."
+  },
+  "wdai_q_11": {
+    "correct_option_index": 2,
+    "explanation": "Avoid internal jargon."
+  },
+  "wdai_q_12": {
+    "correct_option_index": 3,
+    "explanation": "It becomes the backbone of your wireframes."
+  },
+  "wdai_q_13": {
+    "correct_option_index": 0,
+    "explanation": "They control what people notice first."
+  },
+  "wdai_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Front-load headings and lines."
+  },
+  "wdai_q_15": {
+    "correct_option_index": 2,
+    "explanation": "Smaller gaps inside groups, larger gaps between."
+  },
+  "wdai_q_16": {
+    "correct_option_index": 3,
+    "explanation": "It speeds up decisions and makes building easy."
+  },
+  "wdai_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Then combine the best parts."
+  },
+  "wdai_q_18": {
+    "correct_option_index": 1,
+    "explanation": "Fingers need room to tap accurately."
+  },
+  "wdai_q_19": {
+    "correct_option_index": 2,
+    "explanation": "Clean letters that read well on screens."
+  },
+  "wdai_q_20": {
+    "correct_option_index": 3,
+    "explanation": "Headings can be tighter."
+  },
+  "wdai_q_21": {
+    "correct_option_index": 0,
+    "explanation": "Text appears immediately."
+  },
+  "wdai_q_22": {
+    "correct_option_index": 1,
+    "explanation": "Users learn that the accent means action."
+  },
+  "wdai_q_23": {
+    "correct_option_index": 2,
+    "explanation": "Normal text needs 4.5:1."
+  },
+  "wdai_q_24": {
+    "correct_option_index": 3,
+    "explanation": "Fern & Fig uses real photos for products."
+  },
+  "wdai_q_25": {
+    "correct_option_index": 0,
+    "explanation": "Raw values, then meaning, then where they are used."
+  },
+  "wdai_q_26": {
+    "correct_option_index": 1,
+    "explanation": "Component tokens apply semantic values to parts."
+  },
+  "wdai_q_27": {
+    "correct_option_index": 2,
+    "explanation": "One source of truth for design and code."
+  },
+  "wdai_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Always design a visible focus state."
+  },
+  "wdai_q_29": {
+    "correct_option_index": 0,
+    "explanation": "Variables support collections and modes."
+  },
+  "wdai_q_30": {
+    "correct_option_index": 1,
+    "explanation": "Start small and grow the system as needed."
+  },
+  "wdai_q_31": {
+    "correct_option_index": 2,
+    "explanation": "Map it, including alternative paths."
+  },
+  "wdai_q_32": {
+    "correct_option_index": 3,
+    "explanation": "Plus edge cases like offline and too much."
+  },
+  "wdai_q_33": {
+    "correct_option_index": 0,
+    "explanation": "Immediate feedback prevents mistakes."
+  },
+  "wdai_q_34": {
+    "correct_option_index": 1,
+    "explanation": "People often say \"fine\" just after struggling."
+  },
+  "wdai_q_35": {
+    "correct_option_index": 2,
+    "explanation": "Small samples find problems but are not statistics."
+  },
+  "wdai_q_36": {
+    "correct_option_index": 3,
+    "explanation": "Placeholders are not labels."
+  },
+  "wdai_q_37": {
+    "correct_option_index": 0,
+    "explanation": "It stops important decisions being “simplified” away."
+  },
+  "wdai_q_38": {
+    "correct_option_index": 1,
+    "explanation": "Annotate behaviour, responsive rules, content and accessibility."
+  },
+  "wdai_q_39": {
+    "correct_option_index": 2,
+    "explanation": "Always check generated code."
+  },
+  "wdai_q_40": {
+    "correct_option_index": 3,
+    "explanation": "Can you reach everything, and see where you are?"
+  },
+  "wdai_q_41": {
+    "correct_option_index": 0,
+    "explanation": "Show how you think."
+  },
+  "wdai_q_42": {
+    "correct_option_index": 1,
+    "explanation": "People made the important decisions."
+  },
   "wda_q_01": {
     "correct_option_index": 1,
     "explanation": "200 is OK, 404 not found, 500 a server error."
