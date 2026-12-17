@@ -12,6 +12,166 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_cap_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "Start with a problem, not a technology. Covered in Module 1."
+  },
+  "q_cap_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "Writing them first keeps you honest. Covered in Module 1."
+  },
+  "q_cap_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "You need it to show your project made things better. Covered in Module 2."
+  },
+  "q_cap_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "A fixed test set gives a number, not a feeling. Covered in Module 2."
+  },
+  "q_cap_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "RAG finds the relevant parts at question time. Covered in Module 3."
+  },
+  "q_cap_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "It finds real problems early. Covered in Module 3."
+  },
+  "q_cap_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "It tells you where to spend effort. Covered in Module 4."
+  },
+  "q_cap_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "Use several in layers. Covered in Module 5."
+  },
+  "q_cap_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "It is the strongest evidence your project works. Covered in Module 6."
+  },
+  "q_cap_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "People remember problems and results. Covered in Module 7."
+  },
+  "q_cap_01": {
+    "correct_option_index": 1,
+    "explanation": "Without a fixed test set you judge by a few hand-picked examples and miss regressions."
+  },
+  "q_cap_02": {
+    "correct_option_index": 2,
+    "explanation": "Questions about real past events beat guesses about the future."
+  },
+  "q_cap_03": {
+    "correct_option_index": 3,
+    "explanation": "An honest, explained estimate is far better than a made-up precise number."
+  },
+  "q_cap_04": {
+    "correct_option_index": 0,
+    "explanation": "A good test set deliberately includes the hard and awkward cases."
+  },
+  "q_cap_05": {
+    "correct_option_index": 1,
+    "explanation": "Remove personal data from examples, and collect only what you need."
+  },
+  "q_cap_06": {
+    "correct_option_index": 2,
+    "explanation": "Use the simplest approach that meets your success criteria."
+  },
+  "q_cap_07": {
+    "correct_option_index": 3,
+    "explanation": "Use RAG for facts, especially facts that change."
+  },
+  "q_cap_08": {
+    "correct_option_index": 0,
+    "explanation": "3M × $2/M = $6, plus 0.3M × $10/M = $3."
+  },
+  "q_cap_09": {
+    "correct_option_index": 1,
+    "explanation": "Hard problems hide in unexpected places; a slice finds them in week 3, not week 6."
+  },
+  "q_cap_10": {
+    "correct_option_index": 2,
+    "explanation": "Exact facts come from tools and data; the model understands and phrases."
+  },
+  "q_cap_11": {
+    "correct_option_index": 0,
+    "explanation": "With several changes at once you can’t tell what helped or hurt."
+  },
+  "q_cap_12": {
+    "correct_option_index": 3,
+    "explanation": "Many “AI problems” are really data problems."
+  },
+  "q_cap_13": {
+    "correct_option_index": 1,
+    "explanation": "If you agree on fewer than about 9 in 10, improve its instructions."
+  },
+  "q_cap_14": {
+    "correct_option_index": 2,
+    "explanation": "Compare case by case; a fix that breaks a hand-over isn’t a fix."
+  },
+  "q_cap_15": {
+    "correct_option_index": 3,
+    "explanation": "Give numbers with the set size and a comparison."
+  },
+  "q_cap_16": {
+    "correct_option_index": 0,
+    "explanation": "Deal with the red and orange boxes first."
+  },
+  "q_cap_17": {
+    "correct_option_index": 2,
+    "explanation": "No single guardrail is enough."
+  },
+  "q_cap_18": {
+    "correct_option_index": 1,
+    "explanation": "Prompts alone can’t fully prevent it; minimise powers and keep sensitive actions behind code checks."
+  },
+  "q_cap_19": {
+    "correct_option_index": 3,
+    "explanation": "Split results by group to check fairness."
+  },
+  "q_cap_20": {
+    "correct_option_index": 0,
+    "explanation": "Adding it to the test set keeps it fixed."
+  },
+  "q_cap_21": {
+    "correct_option_index": 1,
+    "explanation": "Never put keys in code or Git history."
+  },
+  "q_cap_22": {
+    "correct_option_index": 2,
+    "explanation": "Numbers say that something changed; conversations say why."
+  },
+  "q_cap_23": {
+    "correct_option_index": 3,
+    "explanation": "Decide in advance how to turn it off or roll back."
+  },
+  "q_cap_24": {
+    "correct_option_index": 0,
+    "explanation": "Real users, with a range of backgrounds, and their consent."
+  },
+  "q_cap_25": {
+    "correct_option_index": 1,
+    "explanation": "Small samples are evidence, not proof; say so."
+  },
+  "q_cap_26": {
+    "correct_option_index": 1,
+    "explanation": "It summarises purpose, performance, limits and risks."
+  },
+  "q_cap_27": {
+    "correct_option_index": 2,
+    "explanation": "Lead with the problem and results, not the technology."
+  },
+  "q_cap_28": {
+    "correct_option_index": 0,
+    "explanation": "Have the video ready to play."
+  },
+  "q_cap_29": {
+    "correct_option_index": 3,
+    "explanation": "Score evidence, not intentions, with one line of evidence each."
+  },
+  "q_cap_30": {
+    "correct_option_index": 1,
+    "explanation": "It is self-assessed and for your own improvement."
+  },
   "q_dla_pre_1": {
     "correct_option_index": 1,
     "explanation": "Without activations, stacked layers collapse into one linear layer. Covered in Module 1."
@@ -2380,10 +2540,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_cap_01": {
-    "correct_option_index": 0,
-    "explanation": "Without a fixed evaluation benchmark, you cannot objectively verify whether a prompt or retrieval change improved or degraded system quality."
-  },
   "q_wda_01": {
     "correct_option_index": 0,
     "explanation": "Decomposing web applications into well-specified, modular components produces clean, maintainable, and bug-free code."
@@ -2403,6 +2559,174 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "cap_q_01": {
+    "correct_option_index": 1,
+    "explanation": "Start with a problem real people have, not a technology."
+  },
+  "cap_q_02": {
+    "correct_option_index": 0,
+    "explanation": "Too many “and”s usually means too much scope; cut to the core."
+  },
+  "cap_q_03": {
+    "correct_option_index": 3,
+    "explanation": "Success criteria must be specific and measurable."
+  },
+  "cap_q_04": {
+    "correct_option_index": 2,
+    "explanation": "Six criteria worth 100 points; 70+ is portfolio-ready."
+  },
+  "cap_q_05": {
+    "correct_option_index": 1,
+    "explanation": "Decide in advance what to cut so the core still gets finished."
+  },
+  "cap_q_06": {
+    "correct_option_index": 0,
+    "explanation": "Changing a target is fine if you explain it openly."
+  },
+  "cap_q_07": {
+    "correct_option_index": 3,
+    "explanation": "Secondary users are affected by the tool or handle what it can’t."
+  },
+  "cap_q_08": {
+    "correct_option_index": 2,
+    "explanation": "Once people know your idea, they tend to be polite rather than truthful."
+  },
+  "cap_q_09": {
+    "correct_option_index": 0,
+    "explanation": "Discovery revealed a key requirement: reliable hand-overs."
+  },
+  "cap_q_10": {
+    "correct_option_index": 1,
+    "explanation": "Public doesn’t automatically mean free to reuse."
+  },
+  "cap_q_11": {
+    "correct_option_index": 3,
+    "explanation": "Out-of-scope cases test that the tool redirects politely."
+  },
+  "cap_q_12": {
+    "correct_option_index": 0,
+    "explanation": "Held-back cases give an honest final check."
+  },
+  "cap_q_13": {
+    "correct_option_index": 2,
+    "explanation": "The model already has what it needs; prompting fits."
+  },
+  "cap_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Fine-tuning suits style, format, scale and offline use, not changing facts."
+  },
+  "cap_q_15": {
+    "correct_option_index": 3,
+    "explanation": "RAG and tools add a lot of input to every request."
+  },
+  "cap_q_16": {
+    "correct_option_index": 0,
+    "explanation": "Find out if the task is possible, then let your test set decide."
+  },
+  "cap_q_17": {
+    "correct_option_index": 2,
+    "explanation": "A thin slice finds problems while there is still time to fix them."
+  },
+  "cap_q_18": {
+    "correct_option_index": 1,
+    "explanation": "A prompted baseline shows whether fine-tuning really helps."
+  },
+  "cap_q_19": {
+    "correct_option_index": 3,
+    "explanation": "Each loop is a small, measured experiment."
+  },
+  "cap_q_20": {
+    "correct_option_index": 0,
+    "explanation": "Only the full set catches regressions."
+  },
+  "cap_q_21": {
+    "correct_option_index": 2,
+    "explanation": "33 of 50 passed: 66%."
+  },
+  "cap_q_22": {
+    "correct_option_index": 1,
+    "explanation": "Group, count and sort; then dig into the biggest group."
+  },
+  "cap_q_23": {
+    "correct_option_index": 0,
+    "explanation": "Use code for facts code can check: fast, free and consistent."
+  },
+  "cap_q_24": {
+    "correct_option_index": 3,
+    "explanation": "Safety and shipping are worth more than the last few percent."
+  },
+  "cap_q_25": {
+    "correct_option_index": 2,
+    "explanation": "Missed complaints were likely and serious, so red."
+  },
+  "cap_q_26": {
+    "correct_option_index": 1,
+    "explanation": "After-the-model checks inspect the output before users see it."
+  },
+  "cap_q_27": {
+    "correct_option_index": 3,
+    "explanation": "Injection can hide in documents as well as user messages."
+  },
+  "cap_q_28": {
+    "correct_option_index": 0,
+    "explanation": "Collect and keep only what you need."
+  },
+  "cap_q_29": {
+    "correct_option_index": 1,
+    "explanation": "The fix: only state rules found in the guide or lookup."
+  },
+  "cap_q_30": {
+    "correct_option_index": 2,
+    "explanation": "Tag test cases by group, with enough cases in each."
+  },
+  "cap_q_31": {
+    "correct_option_index": 3,
+    "explanation": "A capstone needs real use, not a large launch."
+  },
+  "cap_q_32": {
+    "correct_option_index": 0,
+    "explanation": "Make sure what you ship matches what you tested."
+  },
+  "cap_q_33": {
+    "correct_option_index": 1,
+    "explanation": "GPUs can cost far more than API calls; shut them down when idle."
+  },
+  "cap_q_34": {
+    "correct_option_index": 2,
+    "explanation": "Live use becomes a source of new test cases."
+  },
+  "cap_q_35": {
+    "correct_option_index": 3,
+    "explanation": "Brief them and get their consent."
+  },
+  "cap_q_36": {
+    "correct_option_index": 0,
+    "explanation": "A pilot that shows problems is still valuable evidence."
+  },
+  "cap_q_37": {
+    "correct_option_index": 1,
+    "explanation": "The README explains setup, how it works and how it’s tested."
+  },
+  "cap_q_38": {
+    "correct_option_index": 2,
+    "explanation": "Never publish secret values."
+  },
+  "cap_q_39": {
+    "correct_option_index": 3,
+    "explanation": "Every AI system has limits; a card listing none looks naive."
+  },
+  "cap_q_40": {
+    "correct_option_index": 0,
+    "explanation": "Problem 45 s, demo 2 min, how it works 45 s, results 1 min, next 30 s."
+  },
+  "cap_q_41": {
+    "correct_option_index": 1,
+    "explanation": "Honesty beats guessing."
+  },
+  "cap_q_42": {
+    "correct_option_index": 2,
+    "explanation": "Your project is self-assessed; the certificate doesn’t depend on its score."
+  },
   "dla_q_01": {
     "correct_option_index": 1,
     "explanation": "2×0.5 + 4×(−1) + 1 = −2, and ReLU turns negatives into 0."
