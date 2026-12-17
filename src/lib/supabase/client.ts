@@ -36,6 +36,7 @@ import { DEFAULT_SITE_CONTENT, withSiteContentDefaults } from './defaultSiteCont
 import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { toValidUuid } from '@/lib/utils';
+import { finalTestPassLessonId } from '@/lib/finalTestPass';
 import type { Auth as FirebaseAuth } from 'firebase/auth';
 
 /*
@@ -122,6 +123,8 @@ export async function authedFetch(url: string, init: RequestInit = {}): Promise<
 
 /** Fired whenever the signed-in student's enrolled courses change. */
 export const ENROLLMENTS_EVENT = 'reactjav-enrollments-updated';
+/** Fired when lesson progress (including recorded final test passes) arrives from the server. */
+export const PROGRESS_EVENT = 'reactjav-progress-updated';
 
 // Role checking helpers
 export const isSuperAdmin = (user?: Profile | null): boolean => {
@@ -998,6 +1001,7 @@ export class LocalDataService {
 
           if (typeof window !== 'undefined') {
             localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(all));
+            window.dispatchEvent(new Event(PROGRESS_EVENT));
           }
           return all[userId];
         }
@@ -1266,9 +1270,14 @@ export class LocalDataService {
     return SAMPLE_CBT_ATTEMPTS.filter((a) => a.user_id === userId);
   }
 
-  /** True when the course has no final test, or the user has a passed attempt at it. */
+  /**
+   * True when the course has no final test, or the user has passed it: either
+   * recorded on the server (synced into lesson progress, so it follows the
+   * learner across devices) or as a passed attempt in this browser.
+   */
   static hasPassedFinalTest(course: Pick<Course, 'final_exam_id'>, userId: string): boolean {
     if (!course.final_exam_id) return true;
+    if (this.getProgress(userId)[finalTestPassLessonId(course.final_exam_id)]?.is_completed) return true;
     return this.getCBTAttempts(userId).some((a) => a.exam_id === course.final_exam_id && a.passed);
   }
 

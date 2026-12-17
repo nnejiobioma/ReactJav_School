@@ -27,7 +27,7 @@ import {
   User
 } from 'lucide-react';
 import { Course, Profile, LearningCheckpoint } from '@/types';
-import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
+import { ENROLLMENTS_EVENT, PROGRESS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatDuration, formatTimeMMSS } from '@/lib/utils';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
@@ -72,7 +72,7 @@ export default function StudentDashboardPage() {
       );
     };
     loadEnrolled();
-    const events = [ENROLLMENTS_EVENT, 'storage', 'reactjav-courses-updated'];
+    const events = [ENROLLMENTS_EVENT, PROGRESS_EVENT, 'storage', 'reactjav-courses-updated'];
     events.forEach((e) => window.addEventListener(e, loadEnrolled));
     return () => events.forEach((e) => window.removeEventListener(e, loadEnrolled));
   }, []);

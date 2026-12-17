@@ -11,6 +11,7 @@ import { BlogPost, Course, Profile } from '@/types';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { AcademyTrack } from '@/data/academyTracks';
 import { toValidUuid } from '@/lib/utils';
+import { isFinalTestPassLessonId } from '@/lib/finalTestPass';
 import {
   Caller,
   getCaller,
@@ -407,6 +408,8 @@ async function saveLessonProgress(caller: Caller, data: any, supabase: SupabaseC
     return NextResponse.json({ error: 'Invalid progress record.' }, { status: 400 });
   }
   if (!isCallerUserId(caller, data.user_id)) return forbidden();
+  // Final test passes are recorded only by the grading route
+  if (isFinalTestPassLessonId(data.lesson_id)) return forbidden();
 
   let databaseOk = false;
   if (supabase) {
