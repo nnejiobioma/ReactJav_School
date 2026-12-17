@@ -12,6 +12,226 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_cwai_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "That’s why it can be confidently wrong. Covered in Module 1."
+  },
+  "q_cwai_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "Commits are your undo button. Covered in Module 1."
+  },
+  "q_cwai_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "Evidence beats description. Covered in Modules 2 and 5."
+  },
+  "q_cwai_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Covered in Module 4."
+  },
+  "q_cwai_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "Covered in Module 6."
+  },
+  "q_cwai_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "Covered in Module 6."
+  },
+  "q_cwai_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Covered in Module 7."
+  },
+  "q_cwai_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "Invented package names can be traps. Covered in Module 8."
+  },
+  "q_cwai_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "Covered in Module 1."
+  },
+  "q_cwai_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Covered in Module 8."
+  },
+  "q_cwai_01": {
+    "correct_option_index": 0,
+    "explanation": "Types limit the AI’s guesses, and tests catch its mistakes immediately."
+  },
+  "q_cwai_02": {
+    "correct_option_index": 1,
+    "explanation": "Invented functions are a typical AI mistake."
+  },
+  "q_cwai_03": {
+    "correct_option_index": 2,
+    "explanation": "Agents can act, so permissions and review matter more."
+  },
+  "q_cwai_04": {
+    "correct_option_index": 3,
+    "explanation": "A clean commit means you can see and undo every AI change."
+  },
+  "q_cwai_05": {
+    "correct_option_index": 0,
+    "explanation": "A realistic sample keeps what the AI needs and no personal data."
+  },
+  "q_cwai_06": {
+    "correct_option_index": 1,
+    "explanation": "Types and samples are precise context the AI can’t misread."
+  },
+  "q_cwai_07": {
+    "correct_option_index": 2,
+    "explanation": "Old instructions and clutter in long chats can mislead the AI."
+  },
+  "q_cwai_08": {
+    "correct_option_index": 3,
+    "explanation": "Goal, inputs and outputs, edge cases, constraints, done when."
+  },
+  "q_cwai_09": {
+    "correct_option_index": 0,
+    "explanation": "A plan is quick to read and cheap to change."
+  },
+  "q_cwai_10": {
+    "correct_option_index": 1,
+    "explanation": "Specific input, actual result, expected result and what to keep."
+  },
+  "q_cwai_11": {
+    "correct_option_index": 1,
+    "explanation": "Explain, predict, run, compare."
+  },
+  "q_cwai_12": {
+    "correct_option_index": 2,
+    "explanation": "Get the map first, then read the files it points to."
+  },
+  "q_cwai_13": {
+    "correct_option_index": 3,
+    "explanation": "The editor checks every use; the AI may miss some."
+  },
+  "q_cwai_14": {
+    "correct_option_index": 0,
+    "explanation": "Catch the errors you expect and report them."
+  },
+  "q_cwai_15": {
+    "correct_option_index": 1,
+    "explanation": "Silent wrong answers are worse than crashes."
+  },
+  "q_cwai_16": {
+    "correct_option_index": 2,
+    "explanation": "Red first: it proves the test can fail."
+  },
+  "q_cwai_17": {
+    "correct_option_index": 3,
+    "explanation": "Weakened tests hide bugs."
+  },
+  "q_cwai_18": {
+    "correct_option_index": 0,
+    "explanation": "Just below, on and just above the limit."
+  },
+  "q_cwai_19": {
+    "correct_option_index": 1,
+    "explanation": "This is the idea behind mutation testing."
+  },
+  "q_cwai_20": {
+    "correct_option_index": 2,
+    "explanation": "Coverage finds untested code; it doesn’t prove tests are good."
+  },
+  "q_cwai_21": {
+    "correct_option_index": 3,
+    "explanation": "Python prints the most recent call last."
+  },
+  "q_cwai_22": {
+    "correct_option_index": 0,
+    "explanation": "Shrinking often reveals the cause by itself."
+  },
+  "q_cwai_23": {
+    "correct_option_index": 1,
+    "explanation": "repr() shows hidden characters such as a byte order mark."
+  },
+  "q_cwai_24": {
+    "correct_option_index": 2,
+    "explanation": "Clamping hides the evidence and leaves the cause in place."
+  },
+  "q_cwai_25": {
+    "correct_option_index": 3,
+    "explanation": "Binary search over your commit history."
+  },
+  "q_cwai_26": {
+    "correct_option_index": 0,
+    "explanation": "Without the schema, the AI has to guess names."
+  },
+  "q_cwai_27": {
+    "correct_option_index": 1,
+    "explanation": "Total each table separately, then combine."
+  },
+  "q_cwai_28": {
+    "correct_option_index": 2,
+    "explanation": "Parameters keep data separate from the command."
+  },
+  "q_cwai_29": {
+    "correct_option_index": 3,
+    "explanation": "No half-finished imports."
+  },
+  "q_cwai_30": {
+    "correct_option_index": 0,
+    "explanation": "An index lets the database jump to matching rows."
+  },
+  "q_cwai_31": {
+    "correct_option_index": 1,
+    "explanation": "Same behaviour, better structure."
+  },
+  "q_cwai_32": {
+    "correct_option_index": 2,
+    "explanation": "They pin down current behaviour, bugs included."
+  },
+  "q_cwai_33": {
+    "correct_option_index": 3,
+    "explanation": "Keep refactors and fixes in separate commits."
+  },
+  "q_cwai_34": {
+    "correct_option_index": 0,
+    "explanation": "Type checkers find possible None values without running code."
+  },
+  "q_cwai_35": {
+    "correct_option_index": 1,
+    "explanation": "Consistent layout keeps real changes visible."
+  },
+  "q_cwai_36": {
+    "correct_option_index": 2,
+    "explanation": "Path traversal: resolve the path and check it stays in the folder."
+  },
+  "q_cwai_37": {
+    "correct_option_index": 3,
+    "explanation": "Check every suggested package before installing it."
+  },
+  "q_cwai_38": {
+    "correct_option_index": 0,
+    "explanation": "Avoid shells; use library functions where you can."
+  },
+  "q_cwai_39": {
+    "correct_option_index": 1,
+    "explanation": "Text an agent reads can contain hidden instructions."
+  },
+  "q_cwai_40": {
+    "correct_option_index": 2,
+    "explanation": "You are responsible for every change you submit."
+  },
+  "q_cwai_41": {
+    "correct_option_index": 3,
+    "explanation": "Limit what the code can do to what it needs."
+  },
+  "q_cwai_42": {
+    "correct_option_index": 0,
+    "explanation": "An integration test with a real query covers this gap."
+  },
+  "q_cwai_43": {
+    "correct_option_index": 1,
+    "explanation": "Understanding is part of done."
+  },
+  "q_cwai_44": {
+    "correct_option_index": 2,
+    "explanation": "It was the one place a habit was skipped."
+  },
+  "q_cwai_45": {
+    "correct_option_index": 3,
+    "explanation": "A cheap, regular check against reality."
+  },
   "q_iaw_pre_1": {
     "correct_option_index": 0,
     "explanation": "Browser code can be read by anyone. Covered in Modules 1 and 2."
@@ -3060,13 +3280,209 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_cwai_01": {
-    "correct_option_index": 0,
-    "explanation": "Explicit type contracts and automated tests catch subtle logic errors immediately and keep AI-generated code maintainable."
-  }
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "cwai_q_01": {
+    "correct_option_index": 0,
+    "explanation": "Fluent is not the same as correct."
+  },
+  "cwai_q_02": {
+    "correct_option_index": 1,
+    "explanation": "Invented names are the AI’s signature mistake."
+  },
+  "cwai_q_03": {
+    "correct_option_index": 2,
+    "explanation": "It knows nothing about your project unless you share it."
+  },
+  "cwai_q_04": {
+    "correct_option_index": 3,
+    "explanation": "Then commit, or give specific feedback and repeat."
+  },
+  "cwai_q_05": {
+    "correct_option_index": 0,
+    "explanation": "It returns files to the last commit."
+  },
+  "cwai_q_06": {
+    "correct_option_index": 1,
+    "explanation": "Assume a leaked key has already been copied."
+  },
+  "cwai_q_07": {
+    "correct_option_index": 2,
+    "explanation": "Precise requests leave fewer guesses."
+  },
+  "cwai_q_08": {
+    "correct_option_index": 3,
+    "explanation": "Show, don’t describe."
+  },
+  "cwai_q_09": {
+    "correct_option_index": 0,
+    "explanation": "The AI then fills in the implementation against your types."
+  },
+  "cwai_q_10": {
+    "correct_option_index": 1,
+    "explanation": "Give the relevant files, not everything."
+  },
+  "cwai_q_11": {
+    "correct_option_index": 2,
+    "explanation": "Each assumption is a decision someone should make deliberately."
+  },
+  "cwai_q_12": {
+    "correct_option_index": 3,
+    "explanation": "Don’t build on a pile of failed patches."
+  },
+  "cwai_q_13": {
+    "correct_option_index": 0,
+    "explanation": "It reveals dependencies and hidden assumptions."
+  },
+  "cwai_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Tests are documentation that can’t go out of date."
+  },
+  "cwai_q_15": {
+    "correct_option_index": 2,
+    "explanation": "Agents may change files you didn’t expect."
+  },
+  "cwai_q_16": {
+    "correct_option_index": 3,
+    "explanation": "No guessing between day-first and month-first."
+  },
+  "cwai_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Report bad data; let real bugs crash loudly."
+  },
+  "cwai_q_18": {
+    "correct_option_index": 1,
+    "explanation": "A second pair of eyes, not a replacement for yours."
+  },
+  "cwai_q_19": {
+    "correct_option_index": 2,
+    "explanation": "The base of the test pyramid."
+  },
+  "cwai_q_20": {
+    "correct_option_index": 3,
+    "explanation": "One test function, many cases."
+  },
+  "cwai_q_21": {
+    "correct_option_index": 0,
+    "explanation": "Write tests from the spec; decide expected values yourself."
+  },
+  "cwai_q_22": {
+    "correct_option_index": 1,
+    "explanation": "It passes for almost any answer, right or wrong."
+  },
+  "cwai_q_23": {
+    "correct_option_index": 2,
+    "explanation": "The spec decides which is wrong."
+  },
+  "cwai_q_24": {
+    "correct_option_index": 3,
+    "explanation": "Write it before fixing the bug."
+  },
+  "cwai_q_25": {
+    "correct_option_index": 0,
+    "explanation": "Check spelling, capitals and hidden characters."
+  },
+  "cwai_q_26": {
+    "correct_option_index": 1,
+    "explanation": "JavaScript lists the most recent call first."
+  },
+  "cwai_q_27": {
+    "correct_option_index": 2,
+    "explanation": "Fixed with encoding=\"utf-8-sig\"."
+  },
+  "cwai_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Symptom patches can’t explain everything."
+  },
+  "cwai_q_29": {
+    "correct_option_index": 0,
+    "explanation": "Logs are copied and read widely."
+  },
+  "cwai_q_30": {
+    "correct_option_index": 1,
+    "explanation": "Each test halves the range."
+  },
+  "cwai_q_31": {
+    "correct_option_index": 2,
+    "explanation": "Comparing with = NULL is never true."
+  },
+  "cwai_q_32": {
+    "correct_option_index": 3,
+    "explanation": "It is written starting with SELECT but runs starting with FROM."
+  },
+  "cwai_q_33": {
+    "correct_option_index": 0,
+    "explanation": "Other formats sort wrongly as text."
+  },
+  "cwai_q_34": {
+    "correct_option_index": 1,
+    "explanation": "SUM of no rows is NULL; COALESCE turns it into 0."
+  },
+  "cwai_q_35": {
+    "correct_option_index": 2,
+    "explanation": "Back up and check what happens to existing rows."
+  },
+  "cwai_q_36": {
+    "correct_option_index": 3,
+    "explanation": "Refactor to make future work easier."
+  },
+  "cwai_q_37": {
+    "correct_option_index": 0,
+    "explanation": "So each can be checked and undone on its own."
+  },
+  "cwai_q_38": {
+    "correct_option_index": 1,
+    "explanation": "It renames every use, and nothing else."
+  },
+  "cwai_q_39": {
+    "correct_option_index": 2,
+    "explanation": "It catches the empty-list edge case."
+  },
+  "cwai_q_40": {
+    "correct_option_index": 3,
+    "explanation": "Wrong docs mislead every reader, human or AI."
+  },
+  "cwai_q_41": {
+    "correct_option_index": 0,
+    "explanation": "Validate type, length and format at the boundary."
+  },
+  "cwai_q_42": {
+    "correct_option_index": 1,
+    "explanation": "No shell, a list of arguments, and a checked name."
+  },
+  "cwai_q_43": {
+    "correct_option_index": 2,
+    "explanation": "Anything that changes data needs both."
+  },
+  "cwai_q_44": {
+    "correct_option_index": 3,
+    "explanation": "On a clean machine, every time."
+  },
+  "cwai_q_45": {
+    "correct_option_index": 0,
+    "explanation": "A change too big to review is too big."
+  },
+  "cwai_q_46": {
+    "correct_option_index": 1,
+    "explanation": "Open access deliberately, knowing who can reach it."
+  },
+  "cwai_q_47": {
+    "correct_option_index": 2,
+    "explanation": "Plan before you build."
+  },
+  "cwai_q_48": {
+    "correct_option_index": 3,
+    "explanation": "Running is not the same as right."
+  },
+  "cwai_q_49": {
+    "correct_option_index": 0,
+    "explanation": "It records your judgement, and makes a great story."
+  },
+  "cwai_q_50": {
+    "correct_option_index": 1,
+    "explanation": "A hand-calculated test database exposes join multiplication."
+  },
   "iaw_q_01": {
     "correct_option_index": 0,
     "explanation": "Check for a simpler fix first."
