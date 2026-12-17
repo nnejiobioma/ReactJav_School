@@ -24,10 +24,12 @@ import {
   Check,
   Calendar,
   PlayCircle,
-  User
+  User,
+  Copy,
+  ExternalLink
 } from 'lucide-react';
 import { Course, Profile, LearningCheckpoint } from '@/types';
-import { ENROLLMENTS_EVENT, PROGRESS_EVENT, LocalDataService } from '@/lib/supabase/client';
+import { ENROLLMENTS_EVENT, PROGRESS_EVENT, LocalDataService, authedFetch } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatDuration, formatTimeMMSS } from '@/lib/utils';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
@@ -39,6 +41,40 @@ export default function StudentDashboardPage() {
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [enrolledCourses, setEnrolledCourses] = useState<{ course: Course; stats: { totalLessons: number; completedLessons: number; percentage: number } }[]>([]);
   const [selectedCertificateCourse, setSelectedCertificateCourse] = useState<Course | null>(null);
+  // Server verification for the open certificate: 'none' = this course has no final test,
+  // 'missing' = no pass recorded on the server for this learner
+  const [verification, setVerification] = useState<
+    | { status: 'loading' | 'none' | 'missing' }
+    | { status: 'ready'; url: string; code: string; passedAt: string; score: number | null }
+  >({ status: 'loading' });
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  useEffect(() => {
+    const examId = selectedCertificateCourse?.final_exam_id;
+    setLinkCopied(false);
+    if (!selectedCertificateCourse) return;
+    if (!examId) {
+      setVerification({ status: 'none' });
+      return;
+    }
+    let cancelled = false;
+    setVerification({ status: 'loading' });
+    authedFetch('/api/certificates')
+      .then((res) => (res.ok ? res.json() : { certificates: [] }))
+      .then(({ certificates }) => {
+        if (cancelled) return;
+        const found = (certificates || []).find((c: { exam_id: string }) => c.exam_id === examId);
+        setVerification(
+          found
+            ? { status: 'ready', code: found.code, url: `${window.location.origin}/verify/${found.code}`, passedAt: found.passed_at, score: found.score }
+            : { status: 'missing' }
+        );
+      })
+      .catch(() => !cancelled && setVerification({ status: 'missing' }));
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCertificateCourse]);
   const [lastCheckpoint, setLastCheckpoint] = useState<LearningCheckpoint | null>(null);
   const [isRecordModalOpen, setIsRecordModalOpen] = useState(false);
   const [autoPrintRecord, setAutoPrintRecord] = useState(false);
@@ -918,14 +954,16 @@ export default function StudentDashboardPage() {
           alignItems: 'center',
           justifyContent: 'center',
           zIndex: 500,
-          padding: '1.5rem',
+          padding: 'clamp(0.75rem, 3vw, 1.5rem)',
+          overflowY: 'auto',
         }}>
           <div className="glass-card animate-fade-in" style={{
             width: '100%',
             maxWidth: '750px',
+            margin: 'auto', // centred when it fits, scrollable from the top when it doesn't
             background: 'linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%)',
             border: '2px solid color-mix(in srgb, var(--primary) 50%, transparent)',
-            padding: '3rem 2.5rem',
+            padding: 'clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem)',
             position: 'relative',
             textAlign: 'center',
             boxShadow: 'var(--shadow-xl)',
@@ -1002,6 +1040,8 @@ export default function StudentDashboardPage() {
               display: 'flex',
               justifyContent: 'space-around',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '1rem',
               borderTop: '1px solid var(--border-subtle)',
               paddingTop: '1.5rem',
               marginBottom: '2rem',
@@ -1010,14 +1050,16 @@ export default function StudentDashboardPage() {
             }}>
               <div>
                 <span style={{ display: 'block', color: 'var(--text-primary)', fontWeight: 600 }}>
-                  {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                  {new Date(verification.status === 'ready' ? verification.passedAt : Date.now()).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                 </span>
                 <span>Date Issued</span>
               </div>
 
               <div>
                 <span style={{ display: 'block', color: 'var(--text-primary)', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
-                  EDF-{selectedCertificateCourse.id.substring(4, 12).toUpperCase()}
+                  {verification.status === 'ready'
+                    ? verification.code.split('.').pop()
+                    : `EDF-${selectedCertificateCourse.id.substring(4, 12).toUpperCase()}`}
                 </span>
                 <span>Credential Verification ID</span>
               </div>
@@ -1028,6 +1070,61 @@ export default function StudentDashboardPage() {
                 </span>
                 <span>Lead Instructor</span>
               </div>
+            </div>
+
+            {/* Verification link */}
+            <div
+              data-testid="certificate-verification"
+              style={{
+                border: '1px solid var(--border-subtle)',
+                borderRadius: '0.75rem',
+                padding: '0.9rem 1rem',
+                marginBottom: '1.5rem',
+                textAlign: 'left',
+                fontSize: '0.82rem',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
+                <ShieldCheck size={16} color="var(--accent-emerald)" aria-hidden="true" />
+                <span>Verify this certificate</span>
+              </div>
+              {verification.status === 'loading' && <p style={{ margin: 0 }}>Checking our records...</p>}
+              {verification.status === 'none' && (
+                <p style={{ margin: 0 }}>This course has no final test, so its certificate can&apos;t be verified online.</p>
+              )}
+              {verification.status === 'missing' && (
+                <p style={{ margin: 0 }}>
+                  We have no server record of your final test pass yet, so this certificate has no verification link.
+                  Make sure you&apos;re signed in, then take the final test again: your pass will be recorded and the link will appear here.
+                </p>
+              )}
+              {verification.status === 'ready' && (
+                <>
+                  <p style={{ margin: '0 0 0.6rem' }}>
+                    Anyone can confirm this certificate with this link. Add it to your CV or LinkedIn profile.
+                  </p>
+                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <code style={{ flex: '1 1 240px', minWidth: 0, wordBreak: 'break-all', fontSize: '0.75rem', padding: '0.45rem 0.6rem', borderRadius: '0.5rem', background: 'var(--bg-surface-elevated)', color: 'var(--text-primary)' }}>
+                      {verification.url}
+                    </code>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(verification.url).then(() => setLinkCopied(true), () => setLinkCopied(false));
+                      }}
+                    >
+                      {linkCopied ? <Check size={14} /> : <Copy size={14} />}
+                      <span>{linkCopied ? 'Copied' : 'Copy link'}</span>
+                    </button>
+                    <a href={verification.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                      <ExternalLink size={14} />
+                      <span>Open</span>
+                    </a>
+                  </div>
+                </>
+              )}
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>

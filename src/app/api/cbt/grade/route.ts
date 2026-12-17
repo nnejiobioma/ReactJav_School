@@ -3,11 +3,13 @@ import { getCbtExamWithAnswers, gradeAnswers } from '@/lib/server/answers';
 import { getCaller, getSupabaseServiceClient } from '@/lib/server/requestAuth';
 import { finalTestPassLessonId } from '@/lib/finalTestPass';
 import { toValidUuid } from '@/lib/utils';
+import { readPassNotes } from '@/lib/server/certificates';
 
 /**
  * Records a passed final test for a signed-in learner. Only this route writes
  * these rows, and only after grading the answers itself. A later fail never
- * overwrites a pass, because only passes are written.
+ * overwrites a pass, because only passes are written. A retake keeps the first
+ * pass date and the best score, which the certificate verification page shows.
  */
 async function recordPass(req: NextRequest, examId: string, score: number): Promise<boolean> {
   const caller = await getCaller(req);
@@ -16,16 +18,27 @@ async function recordPass(req: NextRequest, examId: string, score: number): Prom
   try {
     const userId = toValidUuid(caller.uid);
     const lessonId = finalTestPassLessonId(examId);
+    const id = `prog_${userId}_${lessonId}`;
+    const now = new Date().toISOString();
+    const { data: existing } = await supabase.from('lesson_progress').select('user_notes').eq('id', id).limit(1);
+    const previous = readPassNotes(existing?.[0]?.user_notes);
+    const notes = {
+      exam_id: examId,
+      score: Math.max(score, typeof previous.score === 'number' ? previous.score : 0),
+      email: caller.email,
+      full_name: caller.profileRow?.full_name || previous.full_name || undefined,
+      first_passed_at: previous.first_passed_at || now,
+    };
     const { error } = await supabase.from('lesson_progress').upsert(
       {
-        id: `prog_${userId}_${lessonId}`,
+        id,
         user_id: userId,
         lesson_id: lessonId,
         course_id: null,
         is_completed: true,
         last_position_seconds: 0,
-        user_notes: JSON.stringify({ exam_id: examId, score, email: caller.email }),
-        updated_at: new Date().toISOString(),
+        user_notes: JSON.stringify(notes),
+        updated_at: now,
       },
       { onConflict: 'id' }
     );
