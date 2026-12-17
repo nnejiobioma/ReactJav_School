@@ -7,17 +7,27 @@ import { INITIAL_COURSES } from '@/lib/supabase/courseData';
  * or file). The saved list can be older than the built-in content, so:
  * - a built-in course with a higher `content_version` replaces the saved copy
  *   (used when a whole course is rewritten);
+ * - a built-in course added after the list was saved (see COURSES_ADDED_LATER)
+ *   is added at the end;
  * - any lesson saved without a summary or tip gets the built-in one.
  * Otherwise what an admin has saved always wins.
  */
 const BUILT_IN_BY_ID: Record<string, Course> = Object.fromEntries(INITIAL_COURSES.map((c) => [c.id, c]));
 
-/** Courses with any saved copy older than its built-in version replaced by the built-in one. */
+/** Built-in courses added after the first saved course lists, newest last. */
+export const COURSES_ADDED_LATER: readonly string[] = ['crs_ai_agents_15'];
+
+/**
+ * Courses with any saved copy older than its built-in version replaced by the
+ * built-in one, and any course added later that the saved list lacks added at the end.
+ */
 export function withNewerBuiltInCourses(courses: Course[]): Course[] {
-  return courses.map((course) => {
+  const updated = courses.map((course) => {
     const builtIn = BUILT_IN_BY_ID[course.id];
     return builtIn && (builtIn.content_version ?? 0) > (course.content_version ?? 0) ? builtIn : course;
   });
+  const missing = COURSES_ADDED_LATER.filter((id) => BUILT_IN_BY_ID[id] && !courses.some((c) => c.id === id));
+  return missing.length ? [...updated, ...missing.map((id) => BUILT_IN_BY_ID[id])] : updated;
 }
 
 type LessonText = Pick<Lesson, 'summary' | 'implementation_tip'>;

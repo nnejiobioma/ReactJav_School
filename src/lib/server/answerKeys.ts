@@ -12,6 +12,246 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_aga_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "The model decides what to do next, and your code carries it out. Covered in Module 1."
+  },
+  "q_aga_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "Models read and write tokens, and you pay per token. Covered in Module 2."
+  },
+  "q_aga_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "Agents fill it quickly, which is why context management matters. Covered in Modules 2 and 5."
+  },
+  "q_aga_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Keys never go in code, prompts or repositories. Covered in Module 1."
+  },
+  "q_aga_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "The model only proposes; your code decides whether and how tools run. Covered in Module 3."
+  },
+  "q_aga_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "It gives a model knowledge it wasn’t trained on. Covered in Module 5."
+  },
+  "q_aga_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Fine-tuning shapes behaviour for a narrow job. Covered in Module 7."
+  },
+  "q_aga_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "It is the main security risk for agents that read the web. Covered in Module 8."
+  },
+  "q_aga_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "Evals turn “it seems better” into numbers. Covered in Module 8."
+  },
+  "q_aga_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "You package your agent with Docker before deploying it. Covered in Module 9."
+  },
+  "q_aga_01": {
+    "correct_option_index": 0,
+    "explanation": "When the path is unpredictable, the model has to choose the steps."
+  },
+  "q_aga_02": {
+    "correct_option_index": 1,
+    "explanation": "Agents call models in loops, and a bug can run for a long time."
+  },
+  "q_aga_03": {
+    "correct_option_index": 2,
+    "explanation": "Guardrails limit steps, spending and risky actions in code."
+  },
+  "q_aga_04": {
+    "correct_option_index": 3,
+    "explanation": "It installs exactly what pyproject.toml and the lock file say."
+  },
+  "q_aga_05": {
+    "correct_option_index": 0,
+    "explanation": "Local models suit simple, private or offline steps."
+  },
+  "q_aga_06": {
+    "correct_option_index": 1,
+    "explanation": "The API is stateless, so the history is resent each time."
+  },
+  "q_aga_07": {
+    "correct_option_index": 2,
+    "explanation": "Your loop runs the tool and sends back the result."
+  },
+  "q_aga_08": {
+    "correct_option_index": 3,
+    "explanation": "Any change in the prefix breaks the cache after it."
+  },
+  "q_aga_09": {
+    "correct_option_index": 0,
+    "explanation": "Open models trade some quality for control, privacy and cost."
+  },
+  "q_aga_10": {
+    "correct_option_index": 1,
+    "explanation": "An adapter keeps the choice of model in one place."
+  },
+  "q_aga_11": {
+    "correct_option_index": 2,
+    "explanation": "Keep the system prompt fixed; put changing details in the task message."
+  },
+  "q_aga_12": {
+    "correct_option_index": 3,
+    "explanation": "Read it from response.parsed_output."
+  },
+  "q_aga_13": {
+    "correct_option_index": 0,
+    "explanation": "Every tool_use needs a matching tool_result in the next message."
+  },
+  "q_aga_14": {
+    "correct_option_index": 1,
+    "explanation": "Clear errors let the model recover, for example by trying another source."
+  },
+  "q_aga_15": {
+    "correct_option_index": 2,
+    "explanation": "A step limit is the first guardrail every loop needs."
+  },
+  "q_aga_16": {
+    "correct_option_index": 3,
+    "explanation": "The description is the model’s only manual for the tool."
+  },
+  "q_aga_17": {
+    "correct_option_index": 0,
+    "explanation": "Fixed choices remove guessing and typos."
+  },
+  "q_aga_18": {
+    "correct_option_index": 1,
+    "explanation": "This blocks server-side request forgery (SSRF)."
+  },
+  "q_aga_19": {
+    "correct_option_index": 2,
+    "explanation": "Or avoid running code at all with specific tools."
+  },
+  "q_aga_20": {
+    "correct_option_index": 3,
+    "explanation": "Build a tool once and use it from many apps."
+  },
+  "q_aga_21": {
+    "correct_option_index": 0,
+    "explanation": "Keep results small, or read pages in a separate call."
+  },
+  "q_aga_22": {
+    "correct_option_index": 1,
+    "explanation": "A simple sub-agent keeps page text out of the main conversation."
+  },
+  "q_aga_23": {
+    "correct_option_index": 2,
+    "explanation": "Embeddings find text by meaning, not exact words."
+  },
+  "q_aga_24": {
+    "correct_option_index": 3,
+    "explanation": "Each chunk keeps a source label so it can be cited."
+  },
+  "q_aga_25": {
+    "correct_option_index": 0,
+    "explanation": "Store checked facts, approved work, preferences and lessons."
+  },
+  "q_aga_26": {
+    "correct_option_index": 1,
+    "explanation": "One revision round with specific feedback, then an error if it still fails."
+  },
+  "q_aga_27": {
+    "correct_option_index": 2,
+    "explanation": "Gate actions that publish, spend, contact people or delete."
+  },
+  "q_aga_28": {
+    "correct_option_index": 3,
+    "explanation": "Measure them against people before trusting them (lesson 8.1)."
+  },
+  "q_aga_29": {
+    "correct_option_index": 0,
+    "explanation": "Keep tools, prompts, checks and tests in your own code either way."
+  },
+  "q_aga_30": {
+    "correct_option_index": 1,
+    "explanation": "Use it only when a single agent has clearly hit its limits."
+  },
+  "q_aga_31": {
+    "correct_option_index": 2,
+    "explanation": "Facts come from tools and retrieval; fine-tuning shapes behaviour."
+  },
+  "q_aga_32": {
+    "correct_option_index": 3,
+    "explanation": "Usually less than 2% of the parameters are trained."
+  },
+  "q_aga_33": {
+    "correct_option_index": 0,
+    "explanation": "Keep the checkpoint with the best validation loss."
+  },
+  "q_aga_34": {
+    "correct_option_index": 1,
+    "explanation": "Results on seen data would flatter the model."
+  },
+  "q_aga_35": {
+    "correct_option_index": 2,
+    "explanation": "A helper model should never be able to break the main agent."
+  },
+  "q_aga_36": {
+    "correct_option_index": 1,
+    "explanation": "Scripted replies test limits, errors and approvals without cost."
+  },
+  "q_aga_37": {
+    "correct_option_index": 2,
+    "explanation": "Trajectory checks look at the path the agent took."
+  },
+  "q_aga_38": {
+    "correct_option_index": 3,
+    "explanation": "Instructions hidden in content the agent reads."
+  },
+  "q_aga_39": {
+    "correct_option_index": 0,
+    "explanation": "Follow redirects yourself with follow_redirects=False and check each one."
+  },
+  "q_aga_40": {
+    "correct_option_index": 1,
+    "explanation": "The key is the tool name plus its input as sorted JSON."
+  },
+  "q_aga_41": {
+    "correct_option_index": 0,
+    "explanation": "The job pattern: accept, work in the background, check back."
+  },
+  "q_aga_42": {
+    "correct_option_index": 1,
+    "explanation": "Every endpoint that runs the agent needs the key."
+  },
+  "q_aga_43": {
+    "correct_option_index": 2,
+    "explanation": "Store jobs in a database as you grow."
+  },
+  "q_aga_44": {
+    "correct_option_index": 3,
+    "explanation": "Secrets go in at start-up, never into the image."
+  },
+  "q_aga_45": {
+    "correct_option_index": 0,
+    "explanation": "Treat any committed key as leaked, even after deleting it."
+  },
+  "q_aga_46": {
+    "correct_option_index": 2,
+    "explanation": "It breaks the lethal trifecta completely."
+  },
+  "q_aga_47": {
+    "correct_option_index": 3,
+    "explanation": "Sam’s became the step limit, citation check, approval gate and spending limit."
+  },
+  "q_aga_48": {
+    "correct_option_index": 0,
+    "explanation": "Set these up early in your own project."
+  },
+  "q_aga_49": {
+    "correct_option_index": 1,
+    "explanation": "Avoid moving money, deleting data or messaging people unchecked."
+  },
+  "q_aga_50": {
+    "correct_option_index": 2,
+    "explanation": "Check it is better for your tasks, at a cost you accept."
+  },
   "q_cwai_pre_1": {
     "correct_option_index": 0,
     "explanation": "That’s why it can be confidently wrong. Covered in Module 1."
@@ -3283,6 +3523,206 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "aga_q_01": {
+    "correct_option_index": 0,
+    "explanation": "The model proposes; your code acts and returns the result."
+  },
+  "aga_q_02": {
+    "correct_option_index": 1,
+    "explanation": "If you can write the steps down in advance, a workflow is better."
+  },
+  "aga_q_03": {
+    "correct_option_index": 2,
+    "explanation": "Others include made-up facts, tool misuse and runaway costs."
+  },
+  "aga_q_04": {
+    "correct_option_index": 3,
+    "explanation": "Keys stay out of the repository."
+  },
+  "aga_q_05": {
+    "correct_option_index": 0,
+    "explanation": "A wrong model name gives NotFoundError instead."
+  },
+  "aga_q_06": {
+    "correct_option_index": 1,
+    "explanation": "About 0.75 words per token."
+  },
+  "aga_q_07": {
+    "correct_option_index": 2,
+    "explanation": "Tools bring fresh and private facts into the context."
+  },
+  "aga_q_08": {
+    "correct_option_index": 3,
+    "explanation": "All blocks, including tool requests and thinking."
+  },
+  "aga_q_09": {
+    "correct_option_index": 0,
+    "explanation": "Caching cuts the cost of the repeated prefix."
+  },
+  "aga_q_10": {
+    "correct_option_index": 1,
+    "explanation": "A little over 0.5 GB per billion parameters at 4 bits."
+  },
+  "aga_q_11": {
+    "correct_option_index": 2,
+    "explanation": "Without one, agents stop too early or never stop."
+  },
+  "aga_q_12": {
+    "correct_option_index": 3,
+    "explanation": "Change one thing at a time and rerun the cases."
+  },
+  "aga_q_13": {
+    "correct_option_index": 0,
+    "explanation": "One retry with specific feedback, then report the failure."
+  },
+  "aga_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Every tool_use needs a result with its id."
+  },
+  "aga_q_15": {
+    "correct_option_index": 2,
+    "explanation": "The tool runner is fine for simple agents."
+  },
+  "aga_q_16": {
+    "correct_option_index": 3,
+    "explanation": "Verb-noun names with shared prefixes group related tools."
+  },
+  "aga_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Still check the values in your code."
+  },
+  "aga_q_18": {
+    "correct_option_index": 1,
+    "explanation": "Small results keep the context manageable."
+  },
+  "aga_q_19": {
+    "correct_option_index": 2,
+    "explanation": "For example, saving a note with the same title updates it."
+  },
+  "aga_q_20": {
+    "correct_option_index": 3,
+    "explanation": "Tool descriptions go straight into the model’s context."
+  },
+  "aga_q_21": {
+    "correct_option_index": 0,
+    "explanation": "Also slower and costlier steps and vaguer answers."
+  },
+  "aga_q_22": {
+    "correct_option_index": 1,
+    "explanation": "Append new information instead."
+  },
+  "aga_q_23": {
+    "correct_option_index": 2,
+    "explanation": "Append the full reply so the compaction block is kept."
+  },
+  "aga_q_24": {
+    "correct_option_index": 3,
+    "explanation": "Similar meaning gives nearby vectors."
+  },
+  "aga_q_25": {
+    "correct_option_index": 0,
+    "explanation": "upsert with the same id updates instead of adding."
+  },
+  "aga_q_26": {
+    "correct_option_index": 1,
+    "explanation": "With a retry limit and approval for actions that matter."
+  },
+  "aga_q_27": {
+    "correct_option_index": 2,
+    "explanation": "A prompt can be talked round; code can’t."
+  },
+  "aga_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Gate only actions that matter."
+  },
+  "aga_q_29": {
+    "correct_option_index": 0,
+    "explanation": "Workers handle sub-tasks, often in parallel."
+  },
+  "aga_q_30": {
+    "correct_option_index": 1,
+    "explanation": "Otherwise valid citations would look unread."
+  },
+  "aga_q_31": {
+    "correct_option_index": 2,
+    "explanation": "Narrow, frequent tasks that need speed, low cost or privacy."
+  },
+  "aga_q_32": {
+    "correct_option_index": 3,
+    "explanation": "Label more examples of the rare classes if needed."
+  },
+  "aga_q_33": {
+    "correct_option_index": 0,
+    "explanation": "That lets training fit on a free Colab T4 GPU."
+  },
+  "aga_q_34": {
+    "correct_option_index": 1,
+    "explanation": "Off-diagonal cells show which mistakes it makes."
+  },
+  "aga_q_35": {
+    "correct_option_index": 2,
+    "explanation": "It must match the format used in training."
+  },
+  "aga_q_36": {
+    "correct_option_index": 3,
+    "explanation": "They cost money, so there are fewer of them."
+  },
+  "aga_q_37": {
+    "correct_option_index": 0,
+    "explanation": "An unchecked judge just adds a confident number."
+  },
+  "aga_q_38": {
+    "correct_option_index": 1,
+    "explanation": "Remove any one of the three to block the attack."
+  },
+  "aga_q_39": {
+    "correct_option_index": 2,
+    "explanation": "Even if a page fools it, it can only return text."
+  },
+  "aga_q_40": {
+    "correct_option_index": 3,
+    "explanation": "Input, cache write, cache read and output tokens."
+  },
+  "aga_q_41": {
+    "correct_option_index": 0,
+    "explanation": "A plain comparison can leak information through timing."
+  },
+  "aga_q_42": {
+    "correct_option_index": 1,
+    "explanation": "So rebuilds take seconds instead of minutes."
+  },
+  "aga_q_43": {
+    "correct_option_index": 2,
+    "explanation": "Use host.docker.internal to reach Ollama on your computer."
+  },
+  "aga_q_44": {
+    "correct_option_index": 3,
+    "explanation": "It falls back to 8000 when PORT isn’t set."
+  },
+  "aga_q_45": {
+    "correct_option_index": 0,
+    "explanation": "Alert only on what needs action."
+  },
+  "aga_q_46": {
+    "correct_option_index": 1,
+    "explanation": "The Must never row became limits, checks and gates."
+  },
+  "aga_q_47": {
+    "correct_option_index": 2,
+    "explanation": "Start simple and add parts only when tests show a need."
+  },
+  "aga_q_48": {
+    "correct_option_index": 3,
+    "explanation": "So every later change can be measured."
+  },
+  "aga_q_49": {
+    "correct_option_index": 0,
+    "explanation": "Numbers make a project believable; limits show judgement."
+  },
+  "aga_q_50": {
+    "correct_option_index": 1,
+    "explanation": "Details change fast; check the documentation."
+  },
   "cwai_q_01": {
     "correct_option_index": 0,
     "explanation": "Fluent is not the same as correct."

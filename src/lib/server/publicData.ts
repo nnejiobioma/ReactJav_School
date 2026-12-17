@@ -9,7 +9,7 @@ import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { getSupabaseServiceClient } from '@/lib/server/requestAuth';
 import { withQuizAnswers } from '@/lib/server/answers';
-import { withBuiltInLessonText, withNewerBuiltInCourses } from '@/lib/server/builtInCourses';
+import { COURSES_ADDED_LATER, withBuiltInLessonText, withNewerBuiltInCourses } from '@/lib/server/builtInCourses';
 
 /**
  * Public site data (site text, academy tracks, courses, blog posts) for server rendering
@@ -57,7 +57,8 @@ export function getPublicReadClient(): SupabaseClient | null {
 export function isValidCourseList(courses: any, requiredSection: string): boolean {
   return (
     Array.isArray(courses) &&
-    courses.length >= INITIAL_COURSES.length &&
+    // A list saved before a course was added is still valid; the course is added to it
+    courses.length >= INITIAL_COURSES.length - COURSES_ADDED_LATER.length &&
     courses.some((c: any) => c.id === 'crs_coding_with_ai_14') &&
     courses.some((c: any) => c.id === 'crs_ai_basics_02' && c.sections?.some((s: any) => s.id === requiredSection)) &&
     !courses.some((c: any) => c.id === 'crs_nextjs_supabase_01')
