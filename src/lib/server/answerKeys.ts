@@ -12,6 +12,146 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_apa_pre_1": {
+    "correct_option_index": 1,
+    "explanation": "Frequent tasks that need little judgement are the best to automate. Covered in Module 1."
+  },
+  "q_apa_pre_2": {
+    "correct_option_index": 2,
+    "explanation": "Automation tools run workflows whenever their trigger happens. Covered in Module 1."
+  },
+  "q_apa_pre_3": {
+    "correct_option_index": 3,
+    "explanation": "Context and format matter most in a good work prompt. Covered in Module 2."
+  },
+  "q_apa_pre_4": {
+    "correct_option_index": 0,
+    "explanation": "AI summaries can get people and decisions wrong, so check them first. Covered in Module 2."
+  },
+  "q_apa_pre_5": {
+    "correct_option_index": 1,
+    "explanation": "Test formulas on rows you can check yourself. Covered in Module 3."
+  },
+  "q_apa_pre_6": {
+    "correct_option_index": 2,
+    "explanation": "AI can invent or misread sources, so open and check them. Covered in Module 3."
+  },
+  "q_apa_pre_7": {
+    "correct_option_index": 0,
+    "explanation": "A trigger is the event that starts an automation. Covered in Module 4."
+  },
+  "q_apa_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "A person should approve anything customers will see. Covered in Module 4."
+  },
+  "q_apa_pre_9": {
+    "correct_option_index": 1,
+    "explanation": "Agents plan, act with tools and check results. Covered in Module 5."
+  },
+  "q_apa_pre_10": {
+    "correct_option_index": 2,
+    "explanation": "Start small, measure, then decide. Covered in Module 6."
+  },
+  "q_apa_02": {
+    "correct_option_index": 0,
+    "explanation": "A template is a reusable prompt with placeholders, such as [customer name]."
+  },
+  "q_apa_03": {
+    "correct_option_index": 1,
+    "explanation": "Telling AI what to do when it doesn’t know greatly reduces made-up answers."
+  },
+  "q_apa_04": {
+    "correct_option_index": 2,
+    "explanation": "Choose the summary level for the reader: five bullets suit a manager."
+  },
+  "q_apa_05": {
+    "correct_option_index": 3,
+    "explanation": "Asking for “Not agreed” stops the AI guessing and shows what still needs deciding."
+  },
+  "q_apa_06": {
+    "correct_option_index": 1,
+    "explanation": "Giving examples in a prompt is called few-shot prompting."
+  },
+  "q_apa_07": {
+    "correct_option_index": 1,
+    "explanation": "AI can’t see your sheet, so describe the app and the columns."
+  },
+  "q_apa_08": {
+    "correct_option_index": 3,
+    "explanation": "SUMIF adds up values that meet a condition."
+  },
+  "q_apa_09": {
+    "correct_option_index": 0,
+    "explanation": "Ambiguous values need a person to confirm them."
+  },
+  "q_apa_10": {
+    "correct_option_index": 2,
+    "explanation": "It tells the AI not to fill gaps with general knowledge."
+  },
+  "q_apa_11": {
+    "correct_option_index": 1,
+    "explanation": "AI can misread or invent sources. Open them and check key facts and dates."
+  },
+  "q_apa_12": {
+    "correct_option_index": 2,
+    "explanation": "The condition is the “only if” part that decides whether to continue."
+  },
+  "q_apa_13": {
+    "correct_option_index": 1,
+    "explanation": "Test with sample data, including unusual input, and check every result."
+  },
+  "q_apa_01": {
+    "correct_option_index": 0,
+    "explanation": "The next steps, such as conditions and sheet columns, need predictable fields to work reliably."
+  },
+  "q_apa_14": {
+    "correct_option_index": 3,
+    "explanation": "This is prompt injection. Never let an AI step trigger payments or refunds without a person approving."
+  },
+  "q_apa_15": {
+    "correct_option_index": 1,
+    "explanation": "Automations fail quietly. An owner and a list stop them being forgotten."
+  },
+  "q_apa_16": {
+    "correct_option_index": 3,
+    "explanation": "Agents repeat plan, act and check until the goal is done, they are stuck, or they need approval."
+  },
+  "q_apa_17": {
+    "correct_option_index": 1,
+    "explanation": "Anything that spends money, sends messages, shares information or deletes data needs approval."
+  },
+  "q_apa_18": {
+    "correct_option_index": 0,
+    "explanation": "An early wrong step can send every later step astray, and actions are harder to reverse than text."
+  },
+  "q_apa_19": {
+    "correct_option_index": 2,
+    "explanation": "Safeguards say what the assistant must never do and when to hand over to a person."
+  },
+  "q_apa_20": {
+    "correct_option_index": 1,
+    "explanation": "A good assistant admits when the answer isn’t in its files, rather than inventing one."
+  },
+  "q_apa_21": {
+    "correct_option_index": 2,
+    "explanation": "The honest saving is the old time minus the new time, including checking."
+  },
+  "q_apa_22": {
+    "correct_option_index": 0,
+    "explanation": "36 × ₦3,000 = ₦108,000, minus ₦25,000 in tool costs = ₦83,000."
+  },
+  "q_apa_23": {
+    "correct_option_index": 3,
+    "explanation": "A pilot lets you learn cheaply before changing how everyone works."
+  },
+  "q_apa_24": {
+    "correct_option_index": 1,
+    "explanation": "Complaints and refunds need judgement and care, so they skip AI drafting."
+  },
+  "q_apa_25": {
+    "correct_option_index": 0,
+    "explanation": "Explaining why, involving people, training and honesty about change help teams adopt AI."
+  },
   "q_aes_pre_1": {
     "correct_option_index": 0,
     "explanation": "AI ethics is about getting AI’s benefits while preventing its harms. Covered in Module 1."
@@ -1900,10 +2040,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_apa_01": {
-    "correct_option_index": 0,
-    "explanation": "Downstream automation steps rely on deterministic keys and types so they can map AI outputs directly into database columns or API payloads."
-  },
   "q_baa_01": {
     "correct_option_index": 0,
     "explanation": "The model emits a structured tool name and arguments; your application code safely executes the function and passes the result back to the model."
@@ -1935,6 +2071,150 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "apa_q_01": {
+    "correct_option_index": 1,
+    "explanation": "Augmenting keeps a person in charge; automation does the whole task every time."
+  },
+  "apa_q_02": {
+    "correct_option_index": 0,
+    "explanation": "Frequent tasks with little judgement are the best candidates for automation."
+  },
+  "apa_q_03": {
+    "correct_option_index": 2,
+    "explanation": "Relationship-based, sensitive work needs a person."
+  },
+  "apa_q_04": {
+    "correct_option_index": 3,
+    "explanation": "A task audit reveals your best opportunities for AI and automation."
+  },
+  "apa_q_05": {
+    "correct_option_index": 0,
+    "explanation": "Start with the simplest tool that does the job."
+  },
+  "apa_q_06": {
+    "correct_option_index": 2,
+    "explanation": "Use approved tools, protect data and check data settings."
+  },
+  "apa_q_07": {
+    "correct_option_index": 1,
+    "explanation": "Most disappointing answers come from missing context."
+  },
+  "apa_q_08": {
+    "correct_option_index": 0,
+    "explanation": "Placeholders mark the parts that change each time."
+  },
+  "apa_q_09": {
+    "correct_option_index": 3,
+    "explanation": "Give specific feedback, then add repeated feedback to the template."
+  },
+  "apa_q_10": {
+    "correct_option_index": 1,
+    "explanation": "Pointing to sources makes summaries easy to spot-check."
+  },
+  "apa_q_11": {
+    "correct_option_index": 2,
+    "explanation": "AI removes the blank page; you bring the judgement."
+  },
+  "apa_q_12": {
+    "correct_option_index": 0,
+    "explanation": "In many places telling people is legally required, and it is always good practice."
+  },
+  "apa_q_13": {
+    "correct_option_index": 3,
+    "explanation": "IF chooses between two results depending on a test."
+  },
+  "apa_q_14": {
+    "correct_option_index": 0,
+    "explanation": "Ranges that stop too early are a common formula mistake."
+  },
+  "apa_q_15": {
+    "correct_option_index": 2,
+    "explanation": "You keep control of the data and can see what each step does."
+  },
+  "apa_q_16": {
+    "correct_option_index": 1,
+    "explanation": "AI may suggest convincing reasons the data doesn’t support."
+  },
+  "apa_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Synthesis brings several sources into one clear picture."
+  },
+  "apa_q_18": {
+    "correct_option_index": 3,
+    "explanation": "Prices change; use sources you can open and check."
+  },
+  "apa_q_19": {
+    "correct_option_index": 1,
+    "explanation": "The trigger is the event that starts the automation."
+  },
+  "apa_q_20": {
+    "correct_option_index": 2,
+    "explanation": "Give each connection the minimum access it needs."
+  },
+  "apa_q_21": {
+    "correct_option_index": 0,
+    "explanation": "Map how automations connect and test carefully to avoid loops."
+  },
+  "apa_q_22": {
+    "correct_option_index": 3,
+    "explanation": "A safe “other” or “unknown” option is better than a confident wrong answer."
+  },
+  "apa_q_23": {
+    "correct_option_index": 1,
+    "explanation": "AI for messy text, fixed rules for routing, people for decisions."
+  },
+  "apa_q_24": {
+    "correct_option_index": 2,
+    "explanation": "A person should approve anything customers or the public see."
+  },
+  "apa_q_25": {
+    "correct_option_index": 0,
+    "explanation": "Agents work in a plan, act, check loop."
+  },
+  "apa_q_26": {
+    "correct_option_index": 3,
+    "explanation": "Choose the lowest level that still saves time; drafting keeps you in control."
+  },
+  "apa_q_27": {
+    "correct_option_index": 1,
+    "explanation": "Prompt injection hides instructions in content the AI reads."
+  },
+  "apa_q_28": {
+    "correct_option_index": 0,
+    "explanation": "Knowledge files should be current, clear and appropriate for the job."
+  },
+  "apa_q_29": {
+    "correct_option_index": 2,
+    "explanation": "Retesting catches new problems that a change may introduce."
+  },
+  "apa_q_30": {
+    "correct_option_index": 3,
+    "explanation": "Anyone using it may be able to get information out of its files."
+  },
+  "apa_q_31": {
+    "correct_option_index": 0,
+    "explanation": "Without a “before” figure you can’t show what improved."
+  },
+  "apa_q_32": {
+    "correct_option_index": 1,
+    "explanation": "Quality, speed and customer satisfaction can matter more than hours."
+  },
+  "apa_q_33": {
+    "correct_option_index": 2,
+    "explanation": "Decide based on the before-and-after measurements and people’s feedback."
+  },
+  "apa_q_34": {
+    "correct_option_index": 3,
+    "explanation": "The people who do the work know where the real problems are."
+  },
+  "apa_q_35": {
+    "correct_option_index": 1,
+    "explanation": "Logged data showed a courier problem nobody had noticed."
+  },
+  "apa_q_36": {
+    "correct_option_index": 0,
+    "explanation": "Be honest when the numbers don’t add up."
+  },
   "aes_q_01": {
     "correct_option_index": 0,
     "explanation": "Scale and speed mean a single flaw can affect many people at once."
