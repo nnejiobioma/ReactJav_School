@@ -25,7 +25,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { Course, Profile, CBTAttempt, MonthlyAttendanceSummary, TutoringAttendanceSession } from '@/types';
-import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
+import { ENROLLMENTS_EVENT, PROGRESS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatDuration } from '@/lib/utils';
 
@@ -74,7 +74,11 @@ export default function StudentRecordModal({
     };
     loadEnrolled();
     window.addEventListener(ENROLLMENTS_EVENT, loadEnrolled);
-    const stopListening = () => window.removeEventListener(ENROLLMENTS_EVENT, loadEnrolled);
+    window.addEventListener(PROGRESS_EVENT, loadEnrolled);
+    const stopListening = () => {
+      window.removeEventListener(ENROLLMENTS_EVENT, loadEnrolled);
+      window.removeEventListener(PROGRESS_EVENT, loadEnrolled);
+    };
 
     const attempts = LocalDataService.getCBTAttempts(user.id);
     setCbtAttempts(attempts);

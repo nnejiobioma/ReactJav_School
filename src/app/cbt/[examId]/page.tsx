@@ -15,7 +15,7 @@ import {
   X
 } from 'lucide-react';
 import { CBTExam, CBTAttempt, Profile } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
+import { LocalDataService, authedFetch } from '@/lib/supabase/client';
 import AccessGuard from '@/components/auth/AccessGuard';
 import { formatTimeMMSS } from '@/lib/utils';
 
@@ -110,7 +110,8 @@ export default function CBTActiveExamRunnerPage() {
     // Graded on the server: the answers are not in this page
     let graded: { score: number; passed: boolean; correct_count: number; total_questions: number; review: CBTAttempt['review'] };
     try {
-      const res = await fetch('/api/cbt/grade', {
+      // Signed in, so the server can record a pass
+      const res = await authedFetch('/api/cbt/grade', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ examId: exam.id, answers }),

@@ -1,11 +1,48 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCbtExamWithAnswers, gradeAnswers } from '@/lib/server/answers';
+import { getCaller, getSupabaseServiceClient } from '@/lib/server/requestAuth';
+import { finalTestPassLessonId } from '@/lib/finalTestPass';
+import { toValidUuid } from '@/lib/utils';
+
+/**
+ * Records a passed final test for a signed-in learner. Only this route writes
+ * these rows, and only after grading the answers itself. A later fail never
+ * overwrites a pass, because only passes are written.
+ */
+async function recordPass(req: NextRequest, examId: string, score: number): Promise<boolean> {
+  const caller = await getCaller(req);
+  const supabase = getSupabaseServiceClient();
+  if (!caller || !supabase) return false;
+  try {
+    const userId = toValidUuid(caller.uid);
+    const lessonId = finalTestPassLessonId(examId);
+    const { error } = await supabase.from('lesson_progress').upsert(
+      {
+        id: `prog_${userId}_${lessonId}`,
+        user_id: userId,
+        lesson_id: lessonId,
+        course_id: null,
+        is_completed: true,
+        last_position_seconds: 0,
+        user_notes: JSON.stringify({ exam_id: examId, score, email: caller.email }),
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'id' }
+    );
+    if (error) console.warn('[CBT grade] Could not record final test pass:', error.message);
+    return !error;
+  } catch (err) {
+    console.warn('[CBT grade] Could not record final test pass:', err);
+    return false;
+  }
+}
 
 /**
  * Grades a submitted CBT exam on the server and returns the answer review.
+ * A pass by a signed-in learner is also recorded on the server.
  *
  * POST { examId, answers: { [questionId]: chosenOptionIndex } }
- * ->   { score, passed, correct_count, total_questions, review: { [questionId]: {...} } }
+ * ->   { score, passed, correct_count, total_questions, review: { [questionId]: {...} }, recorded }
  */
 export async function POST(req: NextRequest) {
   let body: any;
@@ -27,9 +64,12 @@ export async function POST(req: NextRequest) {
   const { results, correctCount } = gradeAnswers(exam.questions, allAnswers);
   const total = exam.questions.length;
   const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+  const passed = score >= exam.passing_score_percent;
+  const recorded = passed ? await recordPass(req, exam.id, score) : false;
   return NextResponse.json({
     score,
-    passed: score >= exam.passing_score_percent,
+    passed,
+    recorded,
     correct_count: correctCount,
     total_questions: total,
     review: results,
