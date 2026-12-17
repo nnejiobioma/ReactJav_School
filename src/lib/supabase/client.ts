@@ -1266,6 +1266,27 @@ export class LocalDataService {
     return SAMPLE_CBT_ATTEMPTS.filter((a) => a.user_id === userId);
   }
 
+  /** True when the course has no final test, or the user has a passed attempt at it. */
+  static hasPassedFinalTest(course: Pick<Course, 'final_exam_id'>, userId: string): boolean {
+    if (!course.final_exam_id) return true;
+    return this.getCBTAttempts(userId).some((a) => a.exam_id === course.final_exam_id && a.passed);
+  }
+
+  /**
+   * Certificate status for a course: every lesson complete AND the final test passed
+   * (courses without a final test need only the lessons).
+   */
+  static getCertificateStatus(
+    course: Pick<Course, 'id' | 'final_exam_id'>,
+    userId: string,
+    stats?: { percentage: number }
+  ): { lessonsComplete: boolean; finalTestPassed: boolean; earned: boolean } {
+    const s = stats || this.getCourseStats(course.id, userId);
+    const lessonsComplete = s.percentage === 100;
+    const finalTestPassed = this.hasPassedFinalTest(course, userId);
+    return { lessonsComplete, finalTestPassed, earned: lessonsComplete && finalTestPassed };
+  }
+
   static getCBTAttemptById(attemptId: string): CBTAttempt | undefined {
     if (typeof window === 'undefined') return undefined;
     const stored = localStorage.getItem(STORAGE_KEYS.CBT_ATTEMPTS);

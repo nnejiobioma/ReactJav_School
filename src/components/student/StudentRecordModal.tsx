@@ -104,7 +104,9 @@ export default function StudentRecordModal({
 
   const matricNo = `RJ-2026-ENG-${(currentUser.id || 'usr_001').slice(-5).toUpperCase()}`;
   const totalCompletedLessons = enrolledCourses.reduce((acc, curr) => acc + curr.stats.completedLessons, 0);
-  const totalCertificates = enrolledCourses.filter((c) => c.stats.percentage === 100).length;
+  const totalCertificates = enrolledCourses.filter(
+    (c) => LocalDataService.getCertificateStatus(c.course, currentUser.id, c.stats).earned
+  ).length;
   const passedCbtCount = cbtAttempts.filter((a) => a.passed).length;
   const averageCbtScore = cbtAttempts.length > 0 
     ? Math.round(cbtAttempts.reduce((acc, curr) => acc + curr.score, 0) / cbtAttempts.length)
@@ -721,8 +723,13 @@ export default function StudentRecordModal({
                   </thead>
                   <tbody>
                     {enrolledCourses.map(({ course, stats }, index) => {
-                      const isComplete = stats.percentage === 100;
-                      const grade = isComplete ? 'A+ (Distinction)' : stats.percentage >= 60 ? 'In Progress (A-)' : 'In Progress';
+                      const cert = LocalDataService.getCertificateStatus(course, currentUser.id, stats);
+                      const isComplete = cert.earned;
+                      const grade = isComplete
+                        ? 'A+ (Distinction)'
+                        : cert.lessonsComplete
+                          ? 'Final Test Pending'
+                          : stats.percentage >= 60 ? 'In Progress (A-)' : 'In Progress';
 
                       return (
                         <tr 
