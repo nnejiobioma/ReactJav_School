@@ -77,7 +77,6 @@ export interface VerifiedCertificate {
   learnerName: string;
   courseTitle: string;
   courseSlug?: string;
-  instructorName?: string;
   examId: string;
   score: number | null;
   passedAt: string;
@@ -123,7 +122,6 @@ export async function verifyCertificate(code: string): Promise<VerifiedCertifica
     learnerName: learnerName || 'ReactJav learner',
     courseTitle: course?.title || parsed.examId,
     courseSlug: course?.slug,
-    instructorName: course?.instructor?.full_name || undefined,
     examId: parsed.examId,
     score: typeof notes.score === 'number' ? notes.score : null,
     passedAt: notes.first_passed_at || row.updated_at,

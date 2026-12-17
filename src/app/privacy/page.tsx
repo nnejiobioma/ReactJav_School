@@ -272,7 +272,7 @@ export default function PrivacyPolicyPage() {
             ReactJav School is the designated <strong>Data Controller</strong> responsible for your personal information. We maintain rigorous administrative, technical, and physical safeguards designed to guarantee the confidentiality, integrity, and availability of all learner and institutional records.
           </p>
           <p style={{ marginTop: '0.75rem' }}>
-            We adhere to strict data-minimization principles: we only collect information directly necessary to establish student enrollment, administer examinations, issue verified credentials, and guarantee safe, proctored virtual learning environments.
+            We adhere to strict data-minimization principles: we only collect information directly necessary to establish student enrolment, administer examinations, issue verified credentials, and guarantee safe, proctored virtual learning environments.
           </p>
         </section>
 
@@ -304,7 +304,7 @@ export default function PrivacyPolicyPage() {
                 B. Learning & Academic Progress
               </strong>
               <span style={{ fontSize: '0.85rem' }}>
-                Course enrollment records, completed lesson modules, quiz submissions, project milestone deliverables, live code execution history, and GitHub/GitLab portfolio links.
+                Course enrolment records, completed lesson modules, quiz submissions, project milestone deliverables, live code execution history, and GitHub/GitLab portfolio links.
               </span>
             </div>
 
@@ -378,7 +378,7 @@ export default function PrivacyPolicyPage() {
           }}>
             <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.88rem' }}>
               <li>Accounts for learners under 18 require verifiable <strong>Parental or Legal Guardian Consent</strong>.</li>
-              <li>A parent or legal guardian must provide their verified email address and telephone contact during direct tutoring enrollment.</li>
+              <li>A parent or legal guardian must provide their verified email address and telephone contact during direct tutoring enrolment.</li>
               <li>Parents maintain the unilateral right to inspect, review, or request the immediate deletion of their child’s personal records at any time.</li>
               <li>Under no circumstances is minor student data shared with third-party advertisers or commercial marketing brokers.</li>
             </ul>
@@ -425,7 +425,7 @@ export default function PrivacyPolicyPage() {
             <span>9. Data Retention & Erasure</span>
           </h2>
           <p>
-            We retain active student accounts for as long as you maintain enrollment or certification status with ReactJav. Upon student withdrawal or account deletion requests:
+            We retain active student accounts for as long as you maintain enrolment or certification status with ReactJav. Upon student withdrawal or account deletion requests:
           </p>
           <ul style={{ paddingLeft: '1.5rem', marginTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
             <li>Authentication identifiers and personal profile details are permanently purged within 30 calendar days.</li>

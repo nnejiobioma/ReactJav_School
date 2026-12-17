@@ -500,7 +500,7 @@ function AuthContent() {
               margin: '0 0 0.35rem',
               lineHeight: 1.3,
             }}>
-              {selectedCourse ? `Create Account to Enroll: ${selectedCourse.title}` : 'Account Required for Course Enrollment'}
+              {selectedCourse ? `Create Account to Enrol: ${selectedCourse.title}` : 'Account Required for Course Enrolment'}
             </h3>
             <p style={{
               fontSize: '0.84rem',
@@ -510,7 +510,7 @@ function AuthContent() {
             }}>
               {activeTab === 'signup'
                 ? 'Please create your student account to register for this programme, proceed to tuition payment, and unlock your curriculum access.'
-                : 'Already have an active account? Sign in below to continue with your course enrollment and tuition.'}
+                : 'Already have an active account? Sign in below to continue with your course enrolment and tuition.'}
             </p>
           </div>
         </div>
@@ -1301,8 +1301,8 @@ function AuthContent() {
                   <span>
                     {isEnrolling
                       ? activeTab === 'signup'
-                        ? 'Create Account & Continue to Enrollment'
-                        : 'Sign In & Continue to Enrollment'
+                        ? 'Create Account & Continue to Enrolment'
+                        : 'Sign In & Continue to Enrolment'
                       : activeTab === 'signin'
                         ? 'Sign In to ReactJav'
                         : 'Create Account'}

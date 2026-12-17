@@ -544,11 +544,11 @@ export default function AccessGuard({
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
               <Link href="/courses" className="btn btn-primary" style={{ gap: '0.5rem' }}>
                 <GraduationCap size={16} />
-                <span>Browse Programmes to Enroll & Pay</span>
+                <span>Browse courses</span>
                 <ArrowRight size={16} />
               </Link>
               <Link href="/subscribe" className="btn btn-secondary">
-                <span>Tuition Clearance Plans</span>
+                <span>Course passes</span>
               </Link>
             </div>
 

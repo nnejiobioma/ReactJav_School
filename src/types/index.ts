@@ -95,7 +95,7 @@ export interface Profile {
   created_at: string;
   // Intranet & Subscription Clearance
   subscription_status?: SubscriptionStatus;
-  subscription_plan?: 'term' | 'annual' | 'lifetime';
+  subscription_plan?: 'term' | 'annual' | 'lifetime' | 'monthly' | 'quarterly' | 'yearly';
   payment_reference?: string;
   payment_date?: string;
   admin_granted?: boolean;
@@ -403,7 +403,9 @@ export interface IntranetAccessRequest {
   user_name: string;
   user_email: string;
   user_avatar?: string;
-  plan_id: 'term' | 'annual' | 'lifetime';
+  plan_id: 'term' | 'annual' | 'lifetime' | 'monthly' | 'quarterly' | 'yearly';
+  /** For a course pass: when it stops giving access (set by the server on approval) */
+  expires_at?: string;
   plan_name: string;
   amount_paid: number;
   payment_method: 'credit_card' | 'bank_transfer' | 'campus_voucher';

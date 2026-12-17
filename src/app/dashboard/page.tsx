@@ -185,6 +185,7 @@ export default function StudentDashboardPage() {
                 ? 'Faculty Clearance Active: Manage courses, author curricula in builder, and audit tutoring attendances.'
                 : 'Keep advancing your curriculum milestones. Your progress is synced securely.'}
             </p>
+            {currentUser?.role === 'student' && <PassStatusLine user={currentUser} />}
             <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
               {(currentUser?.role === 'instructor' || currentUser?.role === 'admin' || currentUser?.role === 'super_admin') && (
                 <Link
@@ -709,6 +710,9 @@ export default function StudentDashboardPage() {
               const cert = LocalDataService.getCertificateStatus(course, currentUser?.id || '', stats);
               const isCompleted = cert.earned;
               const awaitingFinalTest = cert.lessonsComplete && !cert.finalTestPassed;
+              // A course locks when the student's pass ends (earned certificates stay)
+              const locked = !LocalDataService.hasCourseAccess(currentUser, course);
+              const passEnded = locked && !!LocalDataService.getExpiredPass(currentUser);
 
               return (
                 <div key={course.id} className="glass-card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -726,6 +730,8 @@ export default function StudentDashboardPage() {
                     <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
                       {isCompleted ? (
                         <span className="badge badge-emerald">Course Completed</span>
+                      ) : locked ? (
+                        <span className="badge badge-amber">{passEnded ? 'Pass Ended' : 'Pass Needed'}</span>
                       ) : awaitingFinalTest ? (
                         <span className="badge badge-primary">Final Test Pending</span>
                       ) : (
@@ -736,12 +742,9 @@ export default function StudentDashboardPage() {
 
                   <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
                     <div>
-                      <h3 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                      <h3 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: '1rem' }}>
                         {course.title}
                       </h3>
-                      <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-                        {course.instructor?.full_name}
-                      </p>
                     </div>
 
                     <div>
@@ -759,16 +762,23 @@ export default function StudentDashboardPage() {
                       </div>
 
                       <div style={{ display: 'flex', gap: '0.5rem' }}>
-                        <Link
-                          href={`/learn/${course.id}/${targetLessonId}`}
-                          className={`btn btn-sm ${isCompleted || awaitingFinalTest ? 'btn-secondary' : 'btn-primary'}`}
-                          style={{ flexGrow: 1 }}
-                        >
-                          <span>{isCompleted || awaitingFinalTest ? 'Review Material' : 'Resume Where You Stopped'}</span>
-                          <ArrowRight size={14} />
-                        </Link>
+                        {locked ? (
+                          <Link href={`/subscribe?courseId=${course.id}`} className="btn btn-sm btn-primary" style={{ flexGrow: 1 }}>
+                            <span>{passEnded ? 'Renew Pass to Continue' : 'Get a Pass to Continue'}</span>
+                            <ArrowRight size={14} />
+                          </Link>
+                        ) : (
+                          <Link
+                            href={`/learn/${course.id}/${targetLessonId}`}
+                            className={`btn btn-sm ${isCompleted || awaitingFinalTest ? 'btn-secondary' : 'btn-primary'}`}
+                            style={{ flexGrow: 1 }}
+                          >
+                            <span>{isCompleted || awaitingFinalTest ? 'Review Material' : 'Resume Where You Stopped'}</span>
+                            <ArrowRight size={14} />
+                          </Link>
+                        )}
 
-                        {awaitingFinalTest && course.final_exam_id && (
+                        {awaitingFinalTest && !locked && course.final_exam_id && (
                           <Link
                             href={`/cbt/${course.final_exam_id}`}
                             className="btn btn-primary btn-sm"
@@ -1109,13 +1119,6 @@ export default function StudentDashboardPage() {
                 </span>
                 <span>Credential Verification ID</span>
               </div>
-
-              <div>
-                <span style={{ display: 'block', color: 'var(--text-primary)', fontWeight: 600 }}>
-                  {selectedCertificateCourse.instructor?.full_name}
-                </span>
-                <span>Lead Instructor</span>
-              </div>
             </div>
 
             {/* Printed verification link with QR code (print only) */}
@@ -1229,5 +1232,44 @@ export default function StudentDashboardPage() {
         />
       </div>
     </AccessGuard>
+  );
+}
+
+/** One line about the student's course pass: active until, awaiting confirmation, or ended. */
+function PassStatusLine({ user }: { user: Profile }) {
+  const [, setVersion] = useState(0);
+  useEffect(() => {
+    const refresh = () => setVersion((v) => v + 1);
+    window.addEventListener('storage', refresh);
+    return () => window.removeEventListener('storage', refresh);
+  }, []);
+  const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const active = LocalDataService.getActivePass(user);
+  const pending = LocalDataService.getPendingPass(user);
+  const ended = LocalDataService.getExpiredPass(user);
+  const style: React.CSSProperties = { fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '-0.25rem 0 0.9rem' };
+  if (active) {
+    return (
+      <p data-testid="pass-status" style={style}>
+        Your {active.name.toLowerCase()} is active until <strong style={{ color: 'var(--text-primary)' }}>{day(active.expires_at)}</strong>.{' '}
+        <Link href="/subscribe" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Extend it</Link>
+      </p>
+    );
+  }
+  if (pending) {
+    return <p data-testid="pass-status" style={style}>Your {pending.plan_name.toLowerCase()} is waiting for the registrar to confirm your transfer.</p>;
+  }
+  if (ended) {
+    return (
+      <p data-testid="pass-status" style={style}>
+        Your {ended.name.toLowerCase()} ended on {day(ended.expires_at)}.{' '}
+        <Link href="/subscribe" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Renew it</Link> to unlock your courses again.
+      </p>
+    );
+  }
+  return (
+    <p data-testid="pass-status" style={style}>
+      <Link href="/subscribe" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Get a course pass</Link> to unlock every course, with its final test and certificate.
+    </p>
   );
 }

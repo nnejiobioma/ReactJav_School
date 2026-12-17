@@ -33,7 +33,6 @@ import LessonSidebar from '@/components/player/LessonSidebar';
 import QuizRunner from '@/components/quiz/QuizRunner';
 import StudentRecordModal from '@/components/student/StudentRecordModal';
 import LessonTabEditorModal, { LessonEditorSection } from '@/components/player/LessonTabEditorModal';
-import ProgrammeCheckoutModal from '@/components/checkout/ProgrammeCheckoutModal';
 import AIFoundationsAssessmentWorkspace from '@/components/course/AIFoundationsAssessmentWorkspace';
 import RichContentRenderer from '@/components/common/RichContentRenderer';
 
@@ -58,7 +57,6 @@ export default function CoursePlayerPage() {
   const [editingSection, setEditingSection] = useState<LessonEditorSection | null>(null);
   const [isAskModalOpen, setIsAskModalOpen] = useState(false);
   const [newQuestionText, setNewQuestionText] = useState('');
-  const [showCheckoutModal, setShowCheckoutModal] = useState(false);
 
   const latestPositionRef = useRef<number>(0);
   const isCompletedRef = useRef<boolean>(false);
@@ -72,7 +70,11 @@ export default function CoursePlayerPage() {
       setEnrollmentVersion((v) => v + 1);
     };
     window.addEventListener(ENROLLMENTS_EVENT, refresh);
-    return () => window.removeEventListener(ENROLLMENTS_EVENT, refresh);
+    window.addEventListener('storage', refresh);
+    return () => {
+      window.removeEventListener(ENROLLMENTS_EVENT, refresh);
+      window.removeEventListener('storage', refresh);
+    };
   }, []);
 
   // Load course, progress, and student workspace
@@ -84,6 +86,8 @@ export default function CoursePlayerPage() {
     const foundCourse = LocalDataService.getCourseById(courseId);
     if (foundCourse) {
       setCourse(foundCourse);
+      // Opening a lesson with a pass enrols the student
+      if (!LocalDataService.isEnrolled(user.id, foundCourse.id)) LocalDataService.startCourse(user, foundCourse);
 
       // Find current lesson (including any nested sub-lessons)
       const allLessons = foundCourse.sections?.flatMap((s) =>
@@ -184,11 +188,14 @@ export default function CoursePlayerPage() {
   const tipContent = currentLesson.implementation_tip || '';
   const notesContent = currentLesson.lecture_notes || currentLesson.content || '';
 
-  // Check enrollment / preview permission
+  // Lessons open with a current pass, or with an approved single-course payment (previews are open to all)
   const isFaculty = currentUser?.role === 'admin' || currentUser?.role === 'super_admin' || currentUser?.role === 'instructor';
-  const isEnrolled = currentUser ? LocalDataService.isEnrolled(currentUser.id, course.id) : false;
+  const hasAccess = LocalDataService.hasCourseAccess(currentUser, course);
+  const expiredPass = hasAccess ? null : LocalDataService.getExpiredPass(currentUser);
+  const pendingPass = hasAccess ? null : LocalDataService.getPendingPass(currentUser);
+  const isGuest = !currentUser || currentUser.id === 'guest';
 
-  if (!isEnrolled && !isFaculty && !currentLesson.is_free_preview) {
+  if (!hasAccess && !isFaculty && !currentLesson.is_free_preview) {
     return (
       <div className="container" style={{ padding: '5rem 1.5rem 6rem', maxWidth: '640px' }}>
         <div className="glass-card" style={{ textAlign: 'center', padding: '3.5rem 2rem' }}>
@@ -222,40 +229,42 @@ export default function CoursePlayerPage() {
             letterSpacing: '0.05em',
           }}>
             <ShieldCheck size={13} />
-            <span>Programme Tuition Required</span>
+            <span>{expiredPass ? 'Pass ended' : pendingPass ? 'Pass awaiting confirmation' : isGuest ? 'Sign in required' : 'Course pass required'}</span>
           </div>
 
           <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
-            Lesson Access Locked
+            {expiredPass ? 'Your pass has ended' : 'This lesson is locked'}
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
-            Full curriculum access, source code repositories, and interactive sandboxes in <strong>{course.title}</strong> are exclusively available to students who have completed programme enrollment and tuition payment.
+          <p data-testid="lesson-lock-message" style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
+            {isGuest
+              ? <>Sign in to study <strong>{course.title}</strong>.</>
+              : expiredPass
+                ? <>Your {expiredPass.name.toLowerCase()} ended on {new Date(expiredPass.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Renew it to continue <strong>{course.title}</strong>. Your progress and certificates are kept.</>
+                : pendingPass
+                  ? <>We have your payment for a {pendingPass.plan_name.toLowerCase()}. <strong>{course.title}</strong> unlocks as soon as the registrar confirms it, usually within one working day.</>
+                  : <><strong>{course.title}</strong> is included in a course pass, which unlocks every course, its final test and certificate.</>}
           </p>
 
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link
-              href={
-                !currentUser || currentUser.id === 'guest'
-                  ? `/auth?mode=signup&courseId=${course.id}&redirect=${encodeURIComponent(`/subscribe?courseId=${course.id}`)}`
-                  : `/subscribe?courseId=${course.id}`
-              }
-              className="btn btn-primary"
-              style={{ gap: '0.5rem' }}
-            >
-              <CreditCard size={16} />
-              <span>Pay Tuition & Unlock Programme</span>
-            </Link>
+            {!pendingPass && (
+              <Link
+                href={
+                  isGuest
+                    ? `/auth?mode=signin&courseId=${course.id}&redirect=${encodeURIComponent(`/learn/${course.id}/${currentLesson.id}`)}`
+                    : `/subscribe?courseId=${course.id}`
+                }
+                className="btn btn-primary"
+                style={{ gap: '0.5rem' }}
+              >
+                <CreditCard size={16} />
+                <span>{isGuest ? 'Sign in' : expiredPass ? 'Renew your pass' : 'Get a course pass'}</span>
+              </Link>
+            )}
             <Link href="/courses" className="btn btn-secondary">
-              <span>View All Programmes</span>
+              <span>View all courses</span>
             </Link>
           </div>
         </div>
-
-        <ProgrammeCheckoutModal
-          course={course}
-          isOpen={showCheckoutModal}
-          onClose={() => setShowCheckoutModal(false)}
-        />
       </div>
     );
   }

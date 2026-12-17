@@ -59,12 +59,6 @@ export default async function VerifyCertificatePage({ params }: Params) {
                   <dd style={{ margin: 0, fontWeight: 600, color: 'var(--text-primary)' }}>{cert.score}%</dd>
                 </div>
               )}
-              {cert.instructorName && (
-                <div>
-                  <dt style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Lead instructor</dt>
-                  <dd style={{ margin: 0, fontWeight: 600, color: 'var(--text-primary)' }}>{cert.instructorName}</dd>
-                </div>
-              )}
             </dl>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '1.5rem', wordBreak: 'break-all', fontFamily: 'var(--font-mono)' }}>
               Certificate code: {cert.code}
