@@ -29493,22 +29493,23 @@ You now have the foundations of web development. Some next steps:
     instructor_id: 'usr_instructor_001',
     title: 'Web Design with AI',
     slug: 'web-design-with-ai',
-    description: 'Master AI-powered UI/UX design, generative wireframing, visual brand systems, typography, color theory, and interactive prototyping. Transform text prompts into high-converting, accessible web designs and export production-ready styles.',
+    description: 'Learn to design websites that are clear, attractive and easy for everyone to use, with AI tools as helpers rather than decision-makers. Start with what web design is and the design process, then learn to understand users through simple research, personas and journey maps, and to plan sitemaps, navigation and content. Learn visual hierarchy, grids and spacing, and wireframe with and without AI. Choose type, build a colour palette with checked contrast, and use images and AI images responsibly. Build a mini design system in Figma with tokens and components, prototype every UI state, run usability tests and review accessibility, then hand off to developers and check AI-generated code. A worked example, the redesign of a small plant shop’s website, runs through every module, and you finish with your own design case study. Starts with a quick check of what you already know and ends with a timed final test.',
     category: 'Applied AI & Automation',
     track: 'Applied AI & Automation',
     level: 'Beginner',
-    outcome_hook: 'Design stunning, conversion-focused web interfaces, design systems, and brand assets using AI design tools.',
+    outcome_hook: 'Design clear, accessible websites from research to a tested prototype, using AI tools while you make the decisions.',
     duration_weeks: 6,
-    weekly_hours: '8-12 hrs/week',
+    weekly_hours: '4-5 hrs/week',
     skills: [
-      'AI UI/UX Design',
-      'Generative Wireframing',
-      'Design Systems & Tokens',
-      'AI Visual Asset Generation',
-      'Responsive Layout Architecture',
-      'Accessibility & Visual Hierarchy',
+      'User Research & Personas',
+      'Information Architecture',
+      'Layout, Grids & Hierarchy',
+      'Wireframing with AI Tools',
+      'Typography & Colour',
+      'Design Tokens & Components (Figma)',
+      'Prototyping & Usability Testing',
+      'Accessibility & Developer Handoff',
     ],
-    sponsorship_note: 'Sponsored / $0 Upfront',
     is_now_open: true,
     is_popular: true,
     cohort_date: 'Rolling Admissions',
@@ -29519,71 +29520,2926 @@ You now have the foundations of web development. Some next steps:
     enrollments_count: 4720,
     average_rating: 4.96,
     reviews_count: 590,
+    final_exam_id: 'cbt_web_design_ai_12',
+    content_version: 2,
     instructor: DEFAULT_INSTRUCTOR_PROFILE,
     sections: [
       {
-        id: 'sec_wdai_01',
+        id: 'sec_wdai_00',
         course_id: 'crs_web_design_ai_12',
-        title: 'Module 1: Generative UI/UX Wireframing, Visual Hierarchy & Design Systems',
+        title: 'Module 1: Getting started',
         position: 1,
         lessons: [
           {
-            id: 'les_wdai_01_01',
-            summary:
-              'This lesson shows how to ask AI design tools for good-looking pages: layouts that guide visitors to act, colours that work together, and fonts that are easy to read. You also learn to check that text stands out clearly from its background.',
-            section_id: 'sec_wdai_01',
-            title: '1.1 Prompting for High-Converting Layouts, Color Palettes & Typography Systems',
-            type: 'video',
-            video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-            content: 'How to direct AI design generators to produce cohesive design tokens, glassmorphic and minimalist UI cards, and accessible contrast ratios.',
-            duration_seconds: 510,
+            id: 'les_wdai_00_00',
+            section_id: 'sec_wdai_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each of the seven modules, a suggested six-week study plan, the tools you need, how the quizzes and the final test work, and exactly what you need to do to pass.',
+            implementation_tip: 'Choose the site you will redesign this week. A real site with real users, even a small one, makes every lesson more useful.',
+            content: `### Welcome to Web Design with AI
+
+Welcome! In this course you'll learn how to design websites that look good **and** work well for the people who use them. You'll learn to understand users, organise content, lay out pages, choose type and colour, build a small design system, make clickable prototypes and test them with real people. Finally, you'll hand a clear design over to whoever builds it.
+
+AI design tools can now produce layouts, colour palettes, images and even whole page mock-ups in seconds. They're genuinely useful, but they also produce designs that look polished while missing what users actually need, look like everyone else's, or quietly fail accessibility checks. This course teaches the **design judgement** that lets you use AI well: knowing what to ask for, how to judge the result and when to ignore it.
+
+Please read this guide before you start. It explains how the course works, what's in each module and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Explain the difference between UX, UI and visual design, and follow a design process from research to delivery.
+- Understand users through simple research, personas and journey maps.
+- Organise a site's content with a clear sitemap and navigation.
+- Create clear layouts using visual hierarchy, grids and spacing, and sketch and wireframe pages.
+- Choose and combine type and colour that are attractive, on-brand and accessible.
+- Use AI image and design tools responsibly, including checking image rights.
+- Build a small design system with tokens and components in Figma.
+- Make an interactive prototype, run a simple usability test and improve the design.
+- Hand a design over to developers clearly, and present your work as a case study.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Beginner. No design experience needed |
+| **Length** | 6 weeks at about 4 to 5 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | 7 |
+| **Lessons** | This guide, 14 reading lessons and 7 quizzes |
+| **Reading time** | About 7 hours including quizzes, plus practice |
+| **Final test** | 42 questions, 60 minutes, 70% to pass |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. Each module covers one part of designing a website, with plenty of diagrams and worked examples. Every lesson ends with a **Your turn** step: a short piece of practice on your own design project.
+
+**A running example.** Throughout the course you'll follow the redesign of *Fern & Fig*, a made-up local plant shop. Its old website is cluttered and hard to use: customers can't find plants that suit their homes, and many leave without buying. Module by module, you'll see the redesign develop from research to a tested prototype and a small design system, and in Module 7 you'll see the full before-and-after.
+
+**Your own project.** As you go, you'll redesign a site of your own choosing: a local business, a club, a charity or your own portfolio. By the end you'll have a design case study to show.
+
+Every reading lesson has the same layout: a short summary, the main lesson with diagrams and examples, a **Your turn** step, key points and a practical tip. Below each lesson you'll find tabs for **Notes** (key points and "Words to know"), **your own study notes**, and **Q&A**.
+
+When you finish a reading lesson, click **Mark complete**. Quizzes are marked complete automatically when you pass.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Reading time |
+|---|---|---|
+| **1. Getting started** | A starting quiz; what web design is and the design process; your toolkit and using AI responsibly | About 1 hour 10 minutes |
+| **2. Understanding users** | Users, goals and journeys; information architecture and content first | About 1 hour |
+| **3. Layout and wireframes** | Visual hierarchy, layout and grids; wireframing with and without AI | About 1 hour |
+| **4. Visual design** | Typography; colour, imagery and image rights | About 1 hour |
+| **5. Design systems** | Design tokens and components; building a mini design system in Figma | About 1 hour |
+| **6. Prototyping and testing** | Interactive prototypes and UI states; usability testing and inclusive design | About 1 hour |
+| **7. Handoff and project** | Handoff to developers and AI-to-code; the worked project and your case study | About 1 hour |
+
+#### 5. A suggested study plan
+
+| Week | Study and practice | About |
+|---|---|---|
+| **Week 1** | This guide and Module 1: choose your project and set up Figma | 4 hours |
+| **Week 2** | Module 2: talk to users, map journeys, plan the sitemap | 5 hours |
+| **Week 3** | Module 3: sketch and wireframe your key pages | 5 hours |
+| **Week 4** | Module 4: type, colour and images | 4 hours |
+| **Week 5** | Modules 5 and 6: build your design system and prototype, and test it | 5 hours |
+| **Week 6** | Module 7: prepare the handoff, write your case study, then take the final test | 4 hours |
+
+There are no deadlines, so take longer if you need to.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz (lesson 1.1)** is not graded. It shows you what you already know. Choose "I'm not sure" whenever you don't know an answer, rather than guessing.
+
+**Module quizzes** come at the end of Modules 2 to 7:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 7:
+
+- **42 questions** covering all seven modules, 6 from each.
+- **60 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 30 out of 42**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass Web Design with AI, you need to:
+
+1. **Complete every lesson**, marking each reading lesson complete.
+2. **Pass all six module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+#### 8. What you'll need
+
+- **A computer** with a modern browser. Figma runs in the browser, so you don't need to install anything.
+- **A free Figma account.** The free plan is enough for this course.
+- **Paper and a pen** for sketching. Seriously: it's the fastest design tool there is.
+- **An AI assistant** and, optionally, an AI image or design tool. Free plans are fine.
+- **A few people** willing to talk to you and try your designs for 15 minutes each.
+
+No paid services are needed, and no coding is required. If you'd like to build your designs, the **Website Development with AI** course teaches that.
+
+**A note on privacy:** when you talk to users, ask before recording, store notes safely and don't share people's names or personal details in your portfolio, the Q&A or an AI tool.
+
+#### 9. Tips for success
+
+- **Talk to real users early.** Most design mistakes come from guessing what people need.
+- **Sketch before you open Figma.** Ten rough sketches beat one polished guess.
+- **Use AI for ideas, not decisions.** Treat AI output as a starting point to judge, not a finished design.
+- **Check contrast and accessibility as you go**, not at the end.
+- **Keep a design diary**: what you tried, what you learned, why you decided. It becomes your case study.
+- **Revise before the final test.** Go through each lesson's Notes tab and retake any quiz you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson:** use the **Q&A** tab under the lesson.
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz** in lesson 1.1. Enjoy designing!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: 7 modules, 14 reading lessons and 7 quizzes, over about 6 weeks at 4 to 5 hours a week.
+- Beginner level: no design or coding experience needed. Figma's free plan is the main tool.
+- AI tools are used throughout, but the course teaches the judgement to use them well.
+- A running example, the made-up Fern & Fig plant shop, is redesigned from research to a tested prototype.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 42 questions, a 60-minute timer and a 70% pass mark (at least 30 correct).
+- To pass: complete every lesson, pass every module quiz and pass the final test.
+
+#### Your checklist
+- Read this guide and take the starting quiz.
+- Choose a site to redesign and set up a free Figma account (lesson 1.3).
+- Work through Modules 2 to 7, doing each Your turn step.
+- Pass each module quiz (70%).
+- Write your design case study, then pass the final test (70%).`,
+            duration_seconds: 600,
             position: 1,
             is_free_preview: true,
             is_completed: false,
           },
           {
-            id: 'les_wdai_01_02',
-            summary:
-              'Good design is clear and easy to use. This lesson covers leading the eye from the headline to the main button, using one set of agreed sizes, spacing and colours across the site, and making sure every section works well on phones as well as larger screens.',
-            section_id: 'sec_wdai_01',
-            title: '1.2 From AI Mockup to Interactive Component Specs & Responsive Breakpoints',
-            type: 'article',
-            content: `### Principles of AI-Driven Web Design
-
-Great web design blends aesthetic clarity with effortless usability. AI accelerates ideation while you control the creative direction.
-
-#### Core Design Pillars:
-1. **Visual Hierarchy & Whitespace**: Guide the visitor's eye from the primary headline and value proposition to the call-to-action (CTA).
-2. **Design Tokens**: Standardize spacing (\`4px / 8px\` grid), border radii, elevation shadows, and semantic color variables.
-3. **Mobile-First Responsiveness**: Ensure every AI-generated section adapts gracefully across desktop, tablet, and mobile viewports.`,
-            duration_seconds: 410,
-            position: 2,
-            is_free_preview: true,
-            is_completed: false,
-          },
-          {
-            id: 'les_wdai_01_03',
-            summary:
-              'A short quiz to check what you have learned so far. It asks why a shared set of colours, sizes and spacing helps keep AI-generated pages looking consistent.',
-            section_id: 'sec_wdai_01',
-            title: '1.3 Checkpoint Quiz: Web Design with AI',
+            id: 'les_wdai_00_01',
+            section_id: 'sec_wdai_00',
+            title: '1.1 Starting quiz: what do you already know?',
             type: 'quiz',
-            duration_seconds: 240,
-            position: 3,
+            summary: 'This quick check is not graded. It shows what you already know before you start. Choose "I’m not sure" whenever you are unsure, and read each explanation to see which module covers that topic.',
+            duration_seconds: 600,
+            position: 2,
             is_free_preview: true,
             is_completed: false,
             quiz_questions: [
               {
-                id: 'q_wdai_01',
-                lesson_id: 'les_wdai_01_03',
-                question: 'Why are Design Tokens important when generating web UI components with AI?',
+                id: 'q_wdai_pre_1',
+                lesson_id: 'les_wdai_00_01',
+                question: 'What is a persona?',
                 options: [
-                  'They enforce consistent typography, colors, spacing, and radii across every page and component',
-                  'They replace the domain name registrar',
-                  'They disable mobile responsiveness',
-                  'They encrypt browser cookies',
+                  'A short, research-based profile of a typical user',
+                  'The brand’s logo, colours and the fonts used across the whole website',
+                  'A list of pages on a website',
+                  'An AI chatbot on a website',
+                  'I’m not sure',
                 ],
                 position: 1,
+              },
+              {
+                id: 'q_wdai_pre_2',
+                lesson_id: 'les_wdai_00_01',
+                question: 'What does a sitemap (for design) show?',
+                options: [
+                  'How fast each page loads',
+                  'A site’s pages and how they are grouped',
+                  'Where the shop is on a map, with directions for visitors',
+                  'The colours used on each page',
+                  'I’m not sure',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wdai_pre_3',
+                lesson_id: 'les_wdai_00_01',
+                question: 'What is a wireframe?',
+                options: [
+                  'The final, full-colour design with every image, font and colour in place',
+                  'The code that builds a page',
+                  'A simple layout showing structure and content without styling',
+                  'A photo of the website on a phone',
+                  'I’m not sure',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wdai_pre_4',
+                lesson_id: 'les_wdai_00_01',
+                question: 'What minimum contrast ratio does WCAG AA set for normal body text?',
+                options: [
+                  '2:1',
+                  '3:1',
+                  '7:1 or higher',
+                  '4.5:1',
+                  'I’m not sure',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wdai_pre_5',
+                lesson_id: 'les_wdai_00_01',
+                question: 'What is a design token?',
+                options: [
+                  'A named value for a design decision, such as a colour or spacing',
+                  'A coin or credit used to pay for premium features and plugins in design tools',
+                  'A login password for Figma',
+                  'A small decorative icon',
+                  'I’m not sure',
+                ],
+                position: 5,
+              },
+              {
+                id: 'q_wdai_pre_6',
+                lesson_id: 'les_wdai_00_01',
+                question: 'Which button state is essential for people using a keyboard?',
+                options: [
+                  'Hover',
+                  'Focus',
+                  'Pressed',
+                  'Loading',
+                  'I’m not sure',
+                ],
+                position: 6,
+              },
+              {
+                id: 'q_wdai_pre_7',
+                lesson_id: 'les_wdai_00_01',
+                question: 'What is usability testing?',
+                options: [
+                  'Asking people whether they like the colours, fonts and pictures on the site',
+                  'Running an automated speed test',
+                  'Watching real people try to complete tasks with a design',
+                  'Checking the code for errors',
+                  'I’m not sure',
+                ],
+                position: 7,
+              },
+              {
+                id: 'q_wdai_pre_8',
+                lesson_id: 'les_wdai_00_01',
+                question: 'What is alt text?',
+                options: [
+                  'A different font for headings',
+                  'Text that appears on hover',
+                  'A backup copy of the page text, kept in case the main text fails to load',
+                  'A text description of an image for people who can’t see it',
+                  'I’m not sure',
+                ],
+                position: 8,
+              },
+              {
+                id: 'q_wdai_pre_9',
+                lesson_id: 'les_wdai_00_01',
+                question: 'An AI tool generates a wireframe for your page. What should you do?',
+                options: [
+                  'Judge it against your users’ goals, content and accessibility',
+                  'Use it exactly as it is',
+                  'Ask it for a more colourful version',
+                  'Skip user testing, because the AI has learned from thousands of websites',
+                  'I’m not sure',
+                ],
+                position: 9,
+              },
+              {
+                id: 'q_wdai_pre_10',
+                lesson_id: 'les_wdai_00_01',
+                question: 'What does "handoff" mean in web design?',
+                options: [
+                  'Giving the client the website’s login password and admin account details',
+                  'Passing a design to developers with everything needed to build it',
+                  'Letting an AI finish the design',
+                  'Publishing the site online',
+                  'I’m not sure',
+                ],
+                position: 10,
+              },
+            ],
+          },
+          {
+            id: 'les_wdai_01_01',
+            section_id: 'sec_wdai_00',
+            title: '1.2 What web design is',
+            type: 'article',
+            summary: 'Learn what web design covers, from the problem and structure to the look and feel, how it differs from development, and the design process from research to launch. Meet Fern & Fig, the plant shop whose website you will follow through the course.',
+            implementation_tip: 'Look at three websites you use often and ask: what is this page for, and what is the one thing it wants me to do?',
+            content: `### What web design is
+
+"Design" often makes people think of how something looks. But good web design is mostly about how something **works** for the people using it. In this lesson you'll learn the three layers of web design, what makes a design good, and the process designers follow to get there. You'll also meet Fern & Fig, the plant shop whose website you'll follow through the course.
+
+#### 1. Three layers of web design
+
+![Three layers of web design. Visual design is how it looks: type, colour, imagery, spacing and style. UI design is how you interact: layout, buttons, forms, navigation and states. UX design is how it works for people: research, goals, journeys, content and testing.](/lesson-images/web-design-ai/design-layers.svg)
+
+**UX design (user experience)** is about whether the site helps people do what they came to do. It covers research with users, the content they need, the paths they take through the site, and testing whether it works. The question is: *does it help people get their task done?*
+
+**UI design (user interface)** is about the parts people interact with: layout, navigation, buttons, forms, and how those respond. The question is: *can people see what to do next?*
+
+**Visual design** is about how it looks: typography, colour, images, spacing and overall style. The question is: *does it look trustworthy, clear and on-brand?*
+
+The layers depend on each other, from the bottom up. A beautiful site that doesn't meet people's needs still fails. In small teams, and in this course, one person often does all three, so you'll learn all three.
+
+#### 2. What makes a design good?
+
+A good web design is:
+
+| Quality | What it means | Fern & Fig example |
+|---|---|---|
+| **Useful** | It meets a real need | Helps people find plants that suit their home |
+| **Usable** | People can work it out quickly, without help | Clear navigation, obvious buttons, simple checkout |
+| **Accessible** | It works for people with disabilities | Readable contrast, keyboard use, alt text |
+| **Clear** | The most important things stand out | One headline and one main action per page |
+| **Consistent** | Similar things look and behave the same | Every product card and button follows one style |
+| **Credible** | It looks trustworthy and fits the brand | Real photos of the real shop and plants |
+
+Notice that "looks modern" or "looks impressive" isn't on the list. Style matters, but it serves these qualities, not the other way round.
+
+#### 3. Meet Fern & Fig
+
+Fern & Fig is a small, made-up plant shop with a loyal local following. Its website was built years ago, and the owner, Sam, has noticed that lots of people visit but few buy online. Customers phone the shop asking things like "Which plants are safe for cats?" and "What will grow in a dark bathroom?"
+
+A quick look at the old site shows why:
+
+- **11 items** in the main menu, using shop jargon like "Specimens" and "Sundries".
+- A home page with **six competing banners** for offers and news.
+- **Light grey text** on white that's hard to read.
+- **No way to filter** plants by light, pets or how easy they are to care for.
+- **No care information** on product pages.
+- An **account required** to buy anything.
+
+Sam's first instinct was "we need a more modern look". As you'll see, the real problems were mostly UX and UI, not visual style. That's very common.
+
+#### 4. The design process
+
+Designers don't jump straight to making screens look nice. They follow a process, repeating stages as they learn:
+
+![The design process in five stages, repeated as you learn: discover, by talking to users and studying the current site; define, by agreeing the problem, the users and the goals; design, from sketches to wireframes to visual designs; test, by watching real people use a prototype; and deliver, by handing a clear design to whoever builds it, then measuring results.](/lesson-images/web-design-ai/design-process.svg)
+
+| Stage | What you do | For Fern & Fig |
+|---|---|---|
+| **Discover** | Learn about users and the current situation | Interview six customers; review the old site and two competitors |
+| **Define** | Agree the problem, the users and what success means | "First-time plant owners can't find plants that suit their homes"; success = more online sales, fewer basic phone questions |
+| **Design** | Explore ideas from rough to polished | Sketches, wireframes, then visual design |
+| **Test** | Watch real people use it | Five people try to buy a pet-safe plant for a shady room |
+| **Deliver** | Hand over a clear design; measure results | Design files, components and notes for the developer |
+
+It's not a straight line. Testing often sends you back to designing; designing sometimes shows you need more research. That loop is normal and healthy: each round makes the design better.
+
+You'll go through each stage in this course: discover and define in Module 2, design in Modules 3 to 5, test in Module 6 and deliver in Module 7.
+
+#### 5. Design is decisions, not decoration
+
+The most useful habit you can build is to have a **reason** for every design decision, ideally one based on what you learned about users. Compare:
+
+| Weak reason | Strong reason |
+|---|---|
+| "I like green." | "Green suits a plant shop, and deep green on cream passes contrast checks." |
+| "Big buttons are trendy." | "Most customers shop on phones; big buttons are easier to tap." |
+| "The AI suggested this layout." | "This layout puts the light filter first, because that's what customers asked about most." |
+
+Strong reasons make your design easier to defend, easier to improve and much more impressive in a portfolio.
+
+#### 6. Where AI fits
+
+AI tools can help at every stage of the process:
+
+| Stage | How AI can help | What to watch for |
+|---|---|---|
+| Discover | Summarise interview notes; suggest questions | It can invent "insights" not in your notes |
+| Define | Help phrase problem statements | It can't know your users; you can |
+| Design | Generate layout ideas, palettes, images, copy drafts | Generic, look-alike results; failed contrast; invented content |
+| Test | Draft test tasks and survey questions | It can't replace watching real people |
+| Deliver | Draft documentation; turn designs into code | Code and specs need careful checking |
+
+The pattern: AI is fast at producing **options**; you supply the **judgement** about which ones fit your users. Lesson 1.3 covers how to use AI tools responsibly.
+
+#### Your turn
+
+1. Choose a website to redesign for your course project: a local business, club, charity, or your own site. Pick one you can talk to real users about.
+2. Spend 15 minutes using it as a visitor would. Write down every moment of confusion or frustration.
+3. Sort your notes into UX, UI and visual problems. Which group is biggest?
+4. Write one sentence describing what you think the main problem is. You'll test this guess in Module 2.
+
+#### Key points
+
+- Web design has three layers: UX (does it help people?), UI (can they see what to do?) and visual design (does it look clear and trustworthy?).
+- Good design is useful, usable, accessible, clear, consistent and credible.
+- Problems that look visual are often really UX or UI problems.
+- The design process: discover, define, design, test, deliver, repeated as you learn.
+- Have a reason, ideally based on users, for every design decision.
+- AI is fast at producing options; you provide the judgement.`,
+            lecture_notes: `#### Key points
+- UX: does it help people get their task done? UI: can people see what to do next? Visual: does it look clear, trustworthy and on-brand?
+- Good design: useful, usable, accessible, clear, consistent, credible.
+- Fern & Fig's old site: 11 menu items in jargon, six competing banners, light grey text, no filters, no care info, account required. Mostly UX/UI problems.
+- Process: discover → define → design → test → deliver; loops back as you learn.
+- Strong reasons for decisions come from users and evidence, not taste or AI suggestions.
+- AI produces options; designers provide judgement. Watch for invented insights, generic results, failed contrast, invented content.
+
+#### Words to know
+- **UX (user experience) design:** designing how a product works for the people who use it.
+- **UI (user interface) design:** designing the parts people interact with, such as buttons and navigation.
+- **Visual design:** the look of a design: type, colour, images and spacing.
+- **Usability:** how easily people can use something to reach their goal.
+- **Design process:** the repeated stages of discovering, defining, designing, testing and delivering.`,
+            duration_seconds: 1500,
+            position: 3,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_01_02',
+            section_id: 'sec_wdai_00',
+            title: '1.3 Your toolkit and using AI responsibly',
+            type: 'article',
+            summary: 'Set up a free Figma account and learn the basics, see which AI tools help at each stage of design, and agree the rules that keep you in charge: protect people’s data, check every fact, respect rights and test with real users.',
+            implementation_tip: 'Keep a short log of how you used AI on your project. It makes your case study honest and shows your judgement.',
+            content: `### Your toolkit and using AI responsibly
+
+In this lesson you'll set up the tools you need, learn the basics of Figma, and get to know what AI design tools can and can't do. You'll finish with clear rules for using AI responsibly: protecting originality, respecting rights and keeping users at the centre.
+
+#### 1. The toolkit
+
+![Your design toolkit: paper and pen, the fastest way to explore ideas; Figma’s free plan for wireframes, designs, components and prototypes; AI design tools for ideas, drafts, images and copy suggestions; a contrast checker; real users, the only way to know if a design works; and a phone, where most visitors will see it.](/lesson-images/web-design-ai/toolkit.svg)
+
+| Tool | Used for | Notes |
+|---|---|---|
+| **Paper and pen** | Sketching ideas quickly | Fast and free; you'll throw most sketches away, which is the point |
+| **Figma** | Wireframes, visual designs, components, prototypes | The most widely used web design tool; the free plan is enough |
+| **AI design tools** | Ideas, layout drafts, images, copy suggestions | Many options; they change fast. Use them as helpers |
+| **Contrast checker** | Checking text is readable | Figma has plugins; there are free websites too |
+| **Real users** | Finding out whether a design works | Nothing replaces them |
+| **A phone** | Seeing designs at real size | Figma's mobile app can show prototypes on your phone |
+
+#### 2. Figma in 10 minutes
+
+Sign up for a free account at figma.com and create a new **design file**. The parts you'll use most:
+
+| Part | What it is |
+|---|---|
+| **Canvas** | The endless space where you design |
+| **Frame** | A container, usually one screen. Press **F** and pick a size such as "iPhone" or "Desktop" |
+| **Layers panel** (left) | Everything in your file, in order. Name your layers clearly |
+| **Properties panel** (right) | Size, colour, text style and layout of whatever you've selected |
+| **Shapes and text** | **R** for rectangle, **T** for text |
+| **Auto layout** | Makes frames grow and arrange their contents automatically, like Flexbox in CSS. **Shift+A** |
+| **Components** | Reusable elements such as buttons (Module 5) |
+| **Prototype tab** | Links frames together so you can click through them (Module 6) |
+
+Three habits that save time later:
+
+- **Start with mobile frames.** Most visitors use phones, and designing small first forces you to prioritise.
+- **Name your layers and frames** ("Home – mobile", "Product card"). It makes files much easier to work with and hand over.
+- **Use real content**, not "lorem ipsum" placeholder text. Real headlines and product names change the design.
+
+Figma's own help pages and short tutorials are good. Don't try to learn every feature: you'll pick them up as you need them.
+
+#### 3. What AI design tools can do
+
+AI tools for design fall into a few groups:
+
+| Kind | What it does | Good for |
+|---|---|---|
+| **Chat assistants** | Answer questions, brainstorm, write and critique | Research questions, content drafts, feedback on ideas |
+| **Image generators** | Make images from text descriptions | Mood boards, illustrations, placeholder images |
+| **UI generators** | Produce screen layouts or whole mock-ups from a prompt | Quick layout ideas to react to |
+| **Assistants inside design tools** | Rename layers, fill in content, suggest layouts, create variations | Speeding up repetitive work |
+| **Design-to-code tools** | Turn designs into HTML, CSS or React | Prototypes and handoff (Module 7) |
+
+These tools improve and change quickly. This course focuses on the judgement to use any of them well, not on one product's buttons.
+
+#### 4. What AI design tools get wrong
+
+AI-generated designs often look polished at first glance. Look closer, and the same problems come up again and again:
+
+| Problem | What it looks like |
+|---|---|
+| **Generic, look-alike designs** | The same hero image, gradient and three-card layout as thousands of other sites |
+| **Invented content** | Made-up testimonials, prices, statistics and features |
+| **Failed accessibility** | Low-contrast text, tiny type, meaning carried by colour alone |
+| **Only the happy path** | No error messages, empty states or loading states |
+| **Ignores your users** | It designs for an imaginary "typical user", not the people you researched |
+| **Inconsistent details** | Slightly different button styles, spacing and fonts on each screen |
+
+None of this means you shouldn't use AI. It means **you** are the designer: AI is a fast, tireless assistant whose work you direct and check.
+
+#### 5. Prompting for design
+
+As with code, specific prompts get far better results. Include:
+
+- **Who it's for** and what they need: "first-time plant owners shopping on their phones".
+- **The goal of the page**: "help people find a plant for their light conditions".
+- **Content**: the real headline, products and text.
+- **Constraints**: brand colours, fonts, "must pass WCAG AA contrast", "mobile first".
+- **What you want back**: "three different layout ideas, described in words", or "a critique, listing problems by importance".
+
+For example, asking a chat assistant for a **critique** is often more useful than asking it for a design:
+
+\`\`\`text
+Here is a description of my home page design for a local plant
+shop. Our users are mostly first-time plant owners on phones.
+[describe or paste the layout]
+
+Critique it for clarity, visual hierarchy and accessibility.
+List the five most important problems, why each matters for
+these users, and one way to fix each. Don't redesign it.
+\`\`\`
+
+#### 6. Using AI responsibly
+
+| Rule | Why |
+|---|---|
+| **Check the tool's terms** before using AI images or designs commercially | Some tools restrict commercial use or require credit; terms change |
+| **Don't imitate a living artist's style or another brand's look** | It's unfair to creators, can create legal risk, and makes your client's brand less distinctive |
+| **Never fake real people, products, reviews or results** | It misleads customers and damages trust, and may break advertising rules |
+| **Use real photos where honesty matters** | Customers want to see the real shop, the real plants and the real team |
+| **Keep private data out of AI tools** | Don't paste users' names, interview recordings or client secrets |
+| **Say when AI was used, where it matters** | Clients and employers should know how work was made |
+| **Keep the decisions yours** | "The AI suggested it" isn't a design rationale |
+
+Laws and norms around AI-generated images, copyright and disclosure are still developing and differ by country. When in doubt, especially for commercial work, use your own photos, properly licensed images, or check with the client.
+
+#### 7. Fern & Fig's approach
+
+For the redesign, Sam and the designer agreed:
+
+- AI could be used for **brainstorming, summarising interview notes, drafting copy and early layout ideas**.
+- All **plant and shop photos** would be real, taken in the shop; AI images only for small decorative illustrations, checked against the tool's terms.
+- **No AI-written reviews or claims.** All product care information would be checked by Sam.
+- Every AI suggestion would be **judged against the research** before being used.
+
+#### Your turn
+
+1. Create a free Figma account and a new design file for your project. Add one mobile frame and one desktop frame, and name them.
+2. In the mobile frame, add a heading and a button using shapes and text, and try auto layout.
+3. Ask an AI UI or image tool to create a home page idea for your project. List every problem from section 4 that you can spot in the result.
+4. Write down three rules for how you'll use AI in your project, based on section 6.
+
+#### Key points
+
+- Your toolkit: paper, Figma, AI tools, a contrast checker, real users and a phone.
+- In Figma, work in named frames, start with mobile, use auto layout and real content.
+- AI tools include chat assistants, image generators, UI generators, built-in assistants and design-to-code tools.
+- Common AI design problems: generic looks, invented content, failed accessibility, missing states, ignoring your users and inconsistent details.
+- Prompt with users, goals, real content, constraints and the output you want; asking for critique is often most useful.
+- Check tool terms, don't copy others' styles, never fake people or reviews, use real photos where honesty matters, protect data and keep decisions yours.`,
+            lecture_notes: `#### Key points
+- Toolkit: paper and pen, Figma (free), AI tools, contrast checker, real users, phone.
+- Figma: frames (F), rectangle (R), text (T), auto layout (Shift+A), components, prototype tab. Mobile first, named layers, real content.
+- AI tool types: chat assistants, image generators, UI generators, in-tool assistants, design-to-code.
+- AI pitfalls: generic look, invented content, low contrast, happy path only, ignores your users, inconsistent details.
+- Design prompts: users, page goal, real content, constraints (brand, WCAG AA, mobile first), output. Ask for critique.
+- Responsible use: check terms; no imitating living artists or brands; never fake people, products, reviews; real photos where honesty matters; no private data; disclose; decisions stay yours.
+
+#### Words to know
+- **Figma:** a browser-based tool for designing and prototyping interfaces.
+- **Frame:** a container in Figma, usually representing one screen.
+- **Auto layout:** a Figma feature that arranges and resizes contents automatically.
+- **Mock-up:** a static picture of how a design will look.
+- **Critique:** a structured review of a design's strengths and problems.
+- **Lorem ipsum:** placeholder text; avoid it in favour of real content.`,
+            duration_seconds: 1500,
+            position: 4,
+            is_free_preview: true,
+            is_completed: false,
+          },
+        ],
+      },
+      {
+        id: 'sec_wdai_01',
+        course_id: 'crs_web_design_ai_12',
+        title: 'Module 2: Understanding users',
+        position: 2,
+        lessons: [
+          {
+            id: 'les_wdai_02_01',
+            section_id: 'sec_wdai_01',
+            title: '2.1 Users, goals and journeys',
+            type: 'article',
+            summary: 'Learn simple research methods such as interviews and watching people use a site, how to ask good questions, and how to turn findings into a research-based persona, a journey map and a clear problem statement with goals.',
+            implementation_tip: 'Ask about the last time someone did something, not what they would do. Real stories are far more reliable than predictions.',
+            content: `### Users, goals and journeys
+
+Every design decision is easier when you know who you're designing for and what they're trying to do. In this lesson you'll learn simple, practical research methods, how to turn what you learn into a **persona** and a **journey map**, and how to write a clear problem statement that guides the rest of the design.
+
+#### 1. Why research first?
+
+Designers are not their users. You know too much about the site, think differently, and probably use different devices. Without research you design for yourself, and AI design tools design for an imaginary "average user". Even a little research with real people changes designs dramatically.
+
+You don't need a big budget. For most small sites, **five to eight short conversations** and a careful look at how people use the current site will reveal the biggest problems.
+
+#### 2. Simple research methods
+
+| Method | What you learn | Effort |
+|---|---|---|
+| **User interviews** | People's goals, frustrations and how they decide | 20–30 minutes each, 5–8 people |
+| **Watching people use the current site** | Where they get stuck, in reality | 15 minutes each, 3–5 people |
+| **Talking to staff** | The questions customers ask again and again | One conversation |
+| **Analytics** (if available) | Which pages people visit and where they leave | An hour |
+| **Competitor review** | What similar sites do well and badly | An hour or two |
+| **Short survey** | Rough numbers on a few specific questions | Easy to send; harder to write well |
+
+Good interview questions ask about **real past behaviour**, not opinions about the future:
+
+| Instead of | Ask |
+|---|---|
+| "Would you use a plant filter?" | "Tell me about the last time you bought a plant. How did you choose it?" |
+| "Do you like our website?" | "Show me how you'd find a plant for your bedroom." |
+| "What features do you want?" | "What was the hardest part of choosing a plant?" |
+
+Listen more than you talk, ask "why?" and "can you tell me more?", and write down people's exact words. Always ask permission before recording, and keep notes private.
+
+#### 3. What Fern & Fig learned
+
+The designer interviewed six customers, talked to Sam and two staff, and watched three people try to buy a plant on the old site. Key findings:
+
+- **Most customers are new to plants.** Four of the six had "killed plants before" and were nervous about buying.
+- **Light and pets are the two big questions.** Staff confirmed these were the most common phone questions.
+- **People shop on phones**, often in the evening, after work.
+- **Care information builds confidence.** People wanted to know before buying how much light and water a plant needs.
+- **The account requirement put people off**, especially for a first purchase.
+
+#### 4. Personas
+
+A **persona** is a short profile of a typical user, based on research. It keeps the team focused on real people's needs.
+
+![A simple persona based on six customer interviews: Maya, 29, a first-time plant owner who rents a flat with little light and shops on her phone in the evening. Goals: find plants that will survive in her flat and know how to look after them. Frustrations: cannot tell which plants suit low light, and is worried about her cat.](/lesson-images/web-design-ai/persona-card.svg)
+
+A useful persona includes:
+
+- **A name and a short description** of their situation, relevant to your site.
+- **Goals**: what they're trying to achieve.
+- **Frustrations**: what gets in the way.
+- **Context**: device, time, place, experience.
+- **A real quote** from your research (anonymised).
+
+Keep it short, and keep it honest. A persona built on guesses, or generated by AI without research, gives you false confidence. Details like favourite coffee or star sign are just decoration: include only what affects design decisions.
+
+Fern & Fig had two personas: **Maya**, the nervous first-time plant owner (the main focus), and **Tom**, 62, an experienced gardener who knows exactly what he wants and just needs to find it and buy it quickly. Designing for both kept the site helpful without slowing experts down.
+
+#### 5. Journey maps
+
+A **journey map** shows the steps a person goes through to reach their goal, and how they feel at each step. It shows where the experience breaks down.
+
+![A journey map of Maya on the old Fern and Fig site: she searches for low light plants and is happy; lands on a home page full of offers, neutral; browses eleven menu items with no light filter, upset; finds care information missing, upset; and is asked to create an account at checkout, upset. The biggest drop is browsing and choosing.](/lesson-images/web-design-ai/journey-map.svg)
+
+To make one:
+
+1. Choose a persona and a goal: "Maya wants to buy a plant that will survive in her dark flat."
+2. List the steps, from before they reach the site to after they leave.
+3. For each step, note what they do, think and feel, based on research.
+4. Mark the low points: these are your **design opportunities**.
+
+Maya's journey shows clearly that the biggest problems are in **browsing and choosing**, not on the home page. That told the designer where to spend effort first, which was the opposite of Sam's original plan to redesign the home page.
+
+#### 6. Problem statements and goals
+
+Turn your research into a clear **problem statement**. A useful format:
+
+> **[User] needs a way to [goal] because [insight from research].**
+
+For Fern & Fig:
+
+> *First-time plant owners need a way to find plants that will thrive in their home and be safe for their pets, because they're nervous after past failures and the current site gives them no way to filter or learn about care.*
+
+Then agree **goals and measures**, so you'll know if the redesign worked:
+
+| Goal | Measure |
+|---|---|
+| More people find a suitable plant | Usability test: task success on "find a pet-safe plant for a shady room" |
+| More online sales | Online orders per week |
+| Fewer basic phone questions | Staff estimate of light and pet calls per week |
+
+#### 7. Using AI in research
+
+AI can help, carefully:
+
+- **Drafting interview questions**: then check they ask about past behaviour, not opinions.
+- **Summarising your notes**: paste anonymised notes and ask for themes. Then check every theme against the original notes, because AI sometimes invents or exaggerates findings.
+- **Spotting gaps**: "What questions haven't I asked that might matter for this kind of shop?"
+
+What AI **can't** do is replace talking to your actual users. "AI personas" or "synthetic users" generated without research reflect general patterns from the internet, not the specific people who use your site.
+
+#### Your turn
+
+1. Interview at least three people who use, or could use, your project site. Ask about real past experiences.
+2. Watch at least two people try a key task on the current site, without helping.
+3. Write one persona based on what you learned, with goals, frustrations, context and a real quote.
+4. Draw a journey map for that persona's main goal, and mark the low points.
+5. Write a problem statement and two or three goals with measures.
+
+#### Key points
+
+- You are not your user: even a little research with real people changes designs.
+- Use interviews, observation, staff conversations, analytics and competitor reviews; five to eight people reveal most big problems.
+- Ask about real past behaviour, not opinions about the future; ask permission and keep notes private.
+- A persona is a short, research-based profile with goals, frustrations, context and a real quote.
+- A journey map shows steps and feelings; its low points are your design opportunities.
+- Write a problem statement and goals with measures to guide and judge the design.
+- AI can draft questions and summarise notes, but can't replace real users; check its summaries.`,
+            lecture_notes: `#### Key points
+- Research first: designers and AI tools are not your users. 5–8 conversations find most big problems.
+- Methods: interviews, observing the current site, staff, analytics, competitor review, surveys.
+- Ask about real past behaviour; listen; exact words; permission; private notes.
+- Fern & Fig findings: mostly first-time owners; light and pets are the big questions; phones in the evening; care info builds confidence; accounts put people off.
+- Persona: name and situation, goals, frustrations, context, real quote; research-based; no decoration. Maya (main) and Tom (expert).
+- Journey map: persona + goal → steps → do/think/feel → low points = opportunities. Maya's low points: browsing and choosing.
+- Problem statement: [User] needs a way to [goal] because [insight]. Goals with measures.
+- AI: draft questions, summarise (then verify), spot gaps; no synthetic users instead of research.
+
+#### Words to know
+- **User research:** learning about the people who use a product.
+- **Persona:** a short, research-based profile of a typical user.
+- **Journey map:** a diagram of the steps and feelings of a user reaching a goal.
+- **Pain point:** a moment of frustration or difficulty for a user.
+- **Problem statement:** a clear sentence describing the user problem to solve.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_02_02',
+            section_id: 'sec_wdai_01',
+            title: '2.2 Information architecture and content first',
+            type: 'article',
+            summary: 'Plan what goes where: sitemaps, navigation patterns and labels in your users’ words, card sorting, designing with real content, and writing for people who scan. See how Fern & Fig went from 11 menu items to 4.',
+            implementation_tip: 'If a label needs explaining, it is the wrong label. Use the words your customers use when they talk to you.',
+            content: `### Information architecture and content first
+
+Before deciding how pages look, you need to decide **what goes where**: which pages exist, how they're grouped, what the navigation says, and what content each page needs. This is called **information architecture** (IA). In this lesson you'll learn to plan a sitemap and navigation that make sense to users, and why designing with real content produces better pages.
+
+#### 1. What information architecture is
+
+Information architecture is the structure of a site: how content is organised, labelled and connected so people can find what they need. Good IA is invisible: people just find things. Poor IA makes people feel lost, and they leave.
+
+IA answers questions like:
+- What pages does the site need?
+- How are they grouped?
+- What are they called in the navigation?
+- How do people move between them?
+
+#### 2. Sitemaps
+
+A **sitemap** (for design, not the SEO file) is a diagram of a site's pages and how they're grouped.
+
+![A simpler sitemap for Fern and Fig: Home leads to four sections. Shop plants, with by light, pet-safe and easy care; Plant care, with guides and ask us; Workshops, with dates and booking; and About and visit, with find us and contact. The old site had eleven top-level menu items; the new one has four.](/lesson-images/web-design-ai/sitemap.svg)
+
+Fern & Fig's old site had **11 top-level menu items**, including "Specimens", "Sundries", "Hardgoods" and "News". The new sitemap groups everything into **four sections**, named in the words customers actually used in interviews.
+
+Tips:
+- **Fewer top-level items** are easier to scan. Aim for about four to seven.
+- **Group by what users are trying to do**, not by how the business is organised internally.
+- **Keep it shallow**: most content should be reachable within two or three clicks.
+
+#### 3. Labels: use your users' words
+
+Labels in navigation, buttons and headings should use the words your users use, not your organisation's jargon.
+
+| Old label (shop jargon) | New label (customers' words) |
+|---|---|
+| Specimens | Shop plants |
+| Sundries | Pots and care products |
+| Hardgoods | (merged into Pots and care products) |
+| Horticultural advice | Plant care |
+| Events | Workshops |
+
+Where do the right words come from? From your interviews, your staff's list of common questions, the words people type into search, and what competitors call things.
+
+#### 4. Card sorting
+
+**Card sorting** is a simple technique for finding out how users group things:
+
+1. Write each piece of content on a card (or a digital note): "Snake plant", "Watering guide", "Ceramic pot", "Repotting workshop"…
+2. Ask five or more users to sort the cards into groups that make sense to them, and to name each group.
+3. Look for patterns: which items are always grouped together? What names do people use?
+
+Fern & Fig ran a quick card sort with six customers using sticky notes. Almost everyone grouped plants by **where they'd go in the home** ("bedroom", "bathroom", "shady corner") rather than by plant type. That led directly to the "Shop by light" filter.
+
+#### 5. Navigation patterns
+
+| Pattern | Use it for |
+|---|---|
+| **Top navigation bar** | Main sections on desktop |
+| **Menu button (often ☰)** on phones | Main sections when there's no space; label it "Menu" if you can |
+| **Filters** | Narrowing a list, such as plants by light, pets and care level |
+| **Search** | Sites with lots of content, or users who know what they want (like Tom) |
+| **Breadcrumbs** | Showing where you are in a deep site: Home › Shop plants › Pet-safe |
+| **Footer links** | Secondary pages: contact, delivery, returns, privacy |
+
+On phones, consider putting the most important action, such as "Shop plants" or a search box, directly on the page, not just hidden in the menu.
+
+#### 6. Content first
+
+Many designs are made with placeholder text and boxes, then real content is "poured in" later. It rarely fits: headlines are longer, products have no photos, the important information turns out to be different. **Designing with real content** from the start produces better pages.
+
+Before designing a page, write down:
+
+| Question | Fern & Fig product page |
+|---|---|
+| **Who is this page for?** | Mostly Maya: nervous, first-time owners |
+| **What do they need to know?** | Light needs, pet safety, how easy it is, size, price, care |
+| **What do they need to do?** | Add to basket; maybe ask a question |
+| **What's most important?** | Can it live in my home and is it safe for my cat? |
+
+Then order the content by importance. This **content priority list** becomes the backbone of your wireframes in Module 3.
+
+#### 7. Writing for the web
+
+People **scan** web pages rather than reading every word. Write so they can:
+
+- **Front-load**: put the most important words first in headings, links and sentences.
+- **Use clear, specific headings** that describe what's in each section.
+- **Keep paragraphs short**: two or three sentences.
+- **Use lists** for steps and features.
+- **Write link and button text that says what happens**: "Find a plant for low light", not "Click here".
+- **Use plain language**: short sentences, everyday words, no jargon.
+
+Compare:
+
+| Before | After |
+|---|---|
+| "Our extensive range of specimens includes many varieties suitable for a range of light conditions, from bright to shady." | "**Low light? No problem.** These 14 plants grow happily in shady rooms." |
+
+#### 8. Using AI for IA and content
+
+- **Brainstorm groupings and labels**: then test them with a card sort; don't just accept them.
+- **Rewrite in plain language**: "Rewrite this for first-time plant owners, at a reading age of about 12. Keep every fact. Don't add any new claims."
+- **Check content gaps**: "Here's our product page content. What would a nervous first-time plant buyer want to know that's missing?"
+
+Always check AI-written content for accuracy. A care tip that's wrong can kill a customer's plant, and their trust in the shop.
+
+#### Your turn
+
+1. List every page on your project site, then draw a new sitemap with no more than seven top-level sections.
+2. Rename any jargon labels using your users' words.
+3. Run a quick card sort with at least three people, using 15 to 20 cards.
+4. For your most important page, write a content priority list: who it's for, what they need to know and do, and what's most important.
+5. Rewrite one block of text on your site using the writing-for-the-web guidelines.
+
+#### Key points
+
+- Information architecture is how content is organised, labelled and connected.
+- A sitemap shows pages and groups; keep top-level sections few and the structure shallow.
+- Use your users' words for labels, not internal jargon.
+- Card sorting shows how users naturally group content.
+- Choose navigation patterns to suit the content: menus, filters, search, breadcrumbs, footers.
+- Design with real content, ordered by what matters most to users.
+- Write for scanning: front-load, clear headings, short paragraphs, lists, descriptive links, plain language.
+- AI can help brainstorm and rewrite, but test labels with users and check every fact.`,
+            lecture_notes: `#### Key points
+- IA = structure: what pages, how grouped, what labels, how connected.
+- Sitemap: ~4–7 top-level sections; group by user tasks; 2–3 clicks deep. Fern & Fig: 11 → 4.
+- Labels in users' words (Specimens → Shop plants; Horticultural advice → Plant care).
+- Card sort: cards → 5+ users group and name → patterns. Fern & Fig customers grouped by room/light → "Shop by light".
+- Navigation: top bar, menu button (label "Menu"), filters, search, breadcrumbs, footer.
+- Content first: who, need to know, need to do, most important → content priority list.
+- Web writing: front-load, clear headings, short paragraphs, lists, descriptive links, plain language.
+- AI: brainstorm (then test), plain-language rewrites (keep facts, no new claims), find gaps; check accuracy.
+
+#### Words to know
+- **Information architecture (IA):** how a site's content is organised, labelled and connected.
+- **Sitemap:** a diagram of a site's pages and how they're grouped.
+- **Card sorting:** a method where users group content to show how they think about it.
+- **Navigation:** the menus, links and filters people use to move around a site.
+- **Breadcrumbs:** a trail showing where a page sits in the site, such as Home › Shop.
+- **Content priority list:** a page's content ordered by importance to users.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_01_03',
+            section_id: 'sec_wdai_01',
+            title: '2.3 Module 2 quiz',
+            type: 'quiz',
+            summary: 'Five questions on users, journeys and information architecture. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wdai_02',
+                lesson_id: 'les_wdai_01_03',
+                question: 'Which interview question is most useful?',
+                options: [
+                  '“Would you use a plant filter?”',
+                  '“Do you like our website?”',
+                  '“Tell me about the last time you bought a plant.”',
+                  '“What features should we add to the website next year?”',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wdai_03',
+                lesson_id: 'les_wdai_01_03',
+                question: 'What makes a persona useful?',
+                options: [
+                  'It is based on research and focuses on goals, frustrations and context',
+                  'It includes lots of personal details, like a star sign, favourite food and hobbies',
+                  'It is generated by AI without talking to anyone',
+                  'It describes the average internet user',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wdai_04',
+                lesson_id: 'les_wdai_01_03',
+                question: 'On a journey map, what are the low points?',
+                options: [
+                  'Pages that load slowly',
+                  'Design opportunities where the experience breaks down',
+                  'The parts of the site with the fewest visitors over the last few months',
+                  'Steps that should be removed from the site',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wdai_05',
+                lesson_id: 'les_wdai_01_03',
+                question: 'Fern & Fig’s card sort showed customers group plants by room and light. What did this lead to?',
+                options: [
+                  'Removing the plant shop',
+                  'A longer menu with plant types',
+                  'More banners on the home page',
+                  'A “Shop by light” filter',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wdai_06',
+                lesson_id: 'les_wdai_01_03',
+                question: 'Which link text is best?',
+                options: [
+                  'Click here',
+                  'Read more about our plants here',
+                  'Find a plant for low light',
+                  'Link',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wdai_02',
+        course_id: 'crs_web_design_ai_12',
+        title: 'Module 3: Layout and wireframes',
+        position: 3,
+        lessons: [
+          {
+            id: 'les_wdai_03_01',
+            section_id: 'sec_wdai_02',
+            title: '3.1 Visual hierarchy, layout and grids',
+            type: 'article',
+            summary: 'Learn how size, contrast, position and whitespace guide the eye, how people scan pages, the Gestalt grouping principles, 12-column grids, an 8-based spacing scale and mobile-first responsive layout.',
+            implementation_tip: 'Squint at your page. Whatever still stands out is what people will notice first.',
+            content: `### Visual hierarchy, layout and grids
+
+When someone lands on a page, they decide within a few seconds whether it's what they want. **Visual hierarchy** guides their eyes to the most important thing first, and a consistent **grid** and **spacing system** make the page feel calm and organised. In this lesson you'll learn how to create hierarchy, the grouping principles that make layouts easy to read, and how to use grids and spacing.
+
+#### 1. What visual hierarchy is
+
+Visual hierarchy is the order in which people notice things on a page. You control it with:
+
+| Tool | How it creates importance |
+|---|---|
+| **Size** | Bigger things are noticed first |
+| **Contrast and colour** | Strong contrast or an accent colour stands out |
+| **Position** | Top and left are seen first (in left-to-right languages) |
+| **Whitespace** | Space around an element makes it stand out |
+| **Weight** | Bold text draws the eye |
+| **Imagery** | Faces and photos attract attention |
+
+The key rule: **if everything is important, nothing is.** A page needs one clear primary message and one main action.
+
+![Visual hierarchy before and after. Before: six banners compete for attention, so the eye has nowhere to land. After: one large headline, Plants that thrive in your home, a short line saying filter by light, pets and care level, one strong button, Find my plant, and a quieter link to workshops.](/lesson-images/web-design-ai/hierarchy.svg)
+
+Fern & Fig's old home page had **six banners** competing for attention: a sale, a new delivery service, workshops, a blog post, gift cards and opening hours. Each was important to someone in the shop, but together they created noise. The new design has one headline, one supporting line, one main button and a quieter secondary link. Everything else moved to its own section further down or to another page.
+
+#### 2. How people scan pages
+
+People rarely read web pages top to bottom. Eye-tracking research shows common scanning patterns:
+
+- **F-pattern** on text-heavy pages: people read across the top, then a little across further down, then scan down the left side. So put key words at the start of headings and lines.
+- **Z-pattern** on simple pages like landing pages: the eye moves from top left to top right, diagonally down, then across the bottom. So place the logo top left, the navigation or a key link top right, and the main action along the path.
+
+Practical takeaways: put the most important information near the top, start headings with the important words, and use clear headings and lists so scanners can find what they need.
+
+#### 3. Gestalt principles: how we group things
+
+Gestalt principles describe how our brains automatically group what we see. Four are especially useful:
+
+![Four grouping principles. Proximity: items close together look related. Similarity: items that look the same seem to have the same role. Alignment: lining things up creates order. Contrast: something different stands out.](/lesson-images/web-design-ai/gestalt.svg)
+
+| Principle | What it means | Example on Fern & Fig |
+|---|---|---|
+| **Proximity** | Things close together seem related | A plant's name, light level and price sit together; space separates cards |
+| **Similarity** | Things that look alike seem to do the same job | All buttons share one style; all links share another |
+| **Alignment** | Lining things up creates order | Text, cards and images share the same left edges |
+| **Contrast** | Something different stands out | The single terracotta button stands out from the green and cream |
+
+A very common beginner mistake is **equal spacing everywhere**. If the gap between a heading and its paragraph is the same as the gap between two sections, the page loses its structure. Use **smaller gaps inside groups** and **larger gaps between groups**.
+
+#### 4. Grids
+
+A **grid** is a set of invisible columns that you line content up against. Grids create consistency and make responsive design easier.
+
+![A 12-column grid on a desktop page: the header spans all 12 columns; the headline takes 7 columns and the photo 5; below, three product cards take 4 columns each. Spacing uses steps of 4, 8, 16, 24, 32, 48 and 64 pixels.](/lesson-images/web-design-ai/grid.svg)
+
+The **12-column grid** is common because 12 divides neatly into halves (6+6), thirds (4+4+4) and quarters (3+3+3+3). Typical settings:
+
+| Screen | Columns | Gutter (gap between columns) | Margins |
+|---|---|---|---|
+| Desktop | 12 | 24px | 24–80px or centred with a max width |
+| Tablet | 8 | 16–24px | 24px |
+| Phone | 4 | 16px | 16px |
+
+On Fern & Fig's home page, the hero uses 7 columns for the headline and 5 for the photo, and the featured plants use three cards of 4 columns each. On a phone, all of these stack into a single column.
+
+#### 5. A spacing system
+
+Instead of choosing spacing by eye each time (13px here, 17px there), use a **spacing scale**. The most common is based on 8, with 4 for small gaps:
+
+**4, 8, 16, 24, 32, 48, 64**
+
+| Use | Typical value |
+|---|---|
+| Between an icon and its label | 4–8px |
+| Inside a button or a small card | 8–16px |
+| Between items in a group | 16–24px |
+| Between groups | 32–48px |
+| Between page sections | 48–64px or more |
+
+A spacing scale makes designs look consistent, speeds up decisions, and makes it easy for developers to build. You'll turn it into **design tokens** in Module 5.
+
+#### 6. Whitespace
+
+Whitespace (or "negative space") is empty space around and between elements. It's not wasted space:
+
+- It **groups** related things and **separates** unrelated ones.
+- It **draws attention** to what's important.
+- It makes text **easier to read**.
+- It makes a design feel **calm and high quality**.
+
+When a page feels cluttered, the fix is often to remove things and add space, not to add more decoration.
+
+#### 7. Responsive layout
+
+Designs must work on every screen size. Plan at least two layouts: **phone** and **desktop**. Fern & Fig's research showed that most customers shop on phones, so the designer started with the phone layout (**mobile first**) and then expanded it.
+
+Common responsive patterns:
+- Columns **stack** on smaller screens.
+- Navigation **collapses** into a menu button.
+- Images **scale** to fit, or are cropped differently.
+- Touch targets stay at least **44 by 44 pixels**, so fingers can tap them easily.
+
+#### 8. Using AI to critique layouts
+
+AI can give a useful second opinion on hierarchy:
+
+> *"Here's a screenshot of our home page. Our main goal is for first-time plant buyers to start finding a plant. What do you notice first, second and third? What competes for attention? Suggest three changes to make the main action clearer."*
+
+Treat the answers as suggestions to check, not as a verdict. A quick test with a real person, asking "What can you do on this page?" after five seconds, is often more reliable.
+
+#### Your turn
+
+1. Take a screenshot of your project site's home page. Number the elements in the order your eye notices them. Is the most important thing first?
+2. Decide on one primary message and one main action for the page.
+3. Find one place where equal spacing hides the structure, and fix it with smaller gaps inside groups and larger gaps between them.
+4. Set up a 12-column grid (desktop) and a 4-column grid (phone) in your design tool, and a spacing scale of 4, 8, 16, 24, 32, 48 and 64.
+5. Ask a friend what they notice first after looking at the page for five seconds.
+
+#### Key points
+
+- Visual hierarchy controls what people notice first, through size, contrast, position, whitespace, weight and imagery.
+- If everything is important, nothing is: one primary message and one main action per page.
+- People scan pages in F and Z patterns; put key information high up and front-load headings.
+- Gestalt principles (proximity, similarity, alignment, contrast) explain how we group things; use smaller gaps inside groups and bigger gaps between them.
+- A 12-column grid and an 8-based spacing scale bring consistency and make responsive design easier.
+- Whitespace groups, separates and focuses attention.
+- Design mobile first when most users are on phones; keep touch targets at least 44 by 44 pixels.`,
+            lecture_notes: `#### Key points
+- Hierarchy tools: size, contrast/colour, position, whitespace, weight, imagery. One primary message + one main action.
+- Fern & Fig: six banners → one headline, one line, "Find my plant" button, quieter workshops link.
+- Scanning: F-pattern (text pages), Z-pattern (simple pages). Front-load headings.
+- Gestalt: proximity, similarity, alignment, contrast. Smaller gaps inside groups, larger between.
+- Grid: 12 columns desktop (6+6, 4+4+4, 3×4), 8 tablet, 4 phone; gutters 16–24px. Hero 7+5, cards 4+4+4.
+- Spacing scale: 4, 8, 16, 24, 32, 48, 64.
+- Whitespace: groups, separates, focuses, readability, calm.
+- Responsive: mobile first; stack columns; collapse nav; touch targets ≥ 44×44px.
+- AI critique as a second opinion; check with a 5-second test.
+
+#### Words to know
+- **Visual hierarchy:** the order in which people notice things on a page.
+- **Gestalt principles:** rules describing how people group what they see.
+- **Grid:** invisible columns used to line up content.
+- **Gutter:** the gap between grid columns.
+- **Whitespace:** empty space around and between elements.
+- **Mobile first:** designing for small screens first, then expanding.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_03_02',
+            section_id: 'sec_wdai_02',
+            title: '3.2 Wireframing with and without AI',
+            type: 'article',
+            summary: 'Move from sketches to low-, mid- and high-fidelity designs, generate ideas with Crazy 8s, wireframe for phone and desktop with real content, and use AI wireframing tools while judging their results against your users’ needs.',
+            implementation_tip: 'Show rough wireframes to people early. They will tell you about structure instead of colours.',
+            content: `### Wireframing with and without AI
+
+A **wireframe** is a simple layout of a page, showing structure and content without colours, fonts or images. Wireframes let you try ideas quickly and cheaply before spending time on visual design. In this lesson you'll learn the levels of fidelity, quick sketching techniques, how to wireframe for different screens, and how to use AI wireframing tools without letting them make your decisions.
+
+#### 1. Why wireframe?
+
+Changing a sketch takes seconds. Changing a finished design takes hours. Changing a built website takes days. Wireframes let you:
+
+- **Explore several ideas** before committing to one.
+- **Focus on structure and content**, without getting distracted by colours and fonts.
+- **Get feedback early**, from users and the team, when changes are cheap.
+- **Agree what goes where** before visual design begins.
+
+#### 2. Levels of fidelity
+
+**Fidelity** means how detailed and realistic a design is. You move from low to high as your ideas become clearer.
+
+![Four levels of fidelity, from left to right. A sketch, made in minutes with pen and paper. A low-fidelity wireframe, made in about an hour, with grey boxes and real headings. A mid-fidelity wireframe, made in a few hours, with real content and a clear layout. A high-fidelity design, made over days, with real colours, type and images.](/lesson-images/web-design-ai/fidelity.svg)
+
+| Level | What it looks like | Time | Good for |
+|---|---|---|---|
+| **Sketch** | Pen and paper, rough boxes | Minutes | Exploring many ideas fast |
+| **Low-fidelity wireframe** | Grey boxes, real headings, simple shapes | About an hour | Agreeing structure |
+| **Mid-fidelity wireframe** | Real content, clear layout, still greyscale | Hours | Testing with users, planning detail |
+| **High-fidelity design** | Real colours, fonts, images, components | Days | Final design and handoff |
+
+Don't jump straight to high fidelity. People give feedback on what they see: show them a polished design and they'll comment on colours, not on whether the structure works.
+
+#### 3. Sketching and "Crazy 8s"
+
+Start with paper. It's fast and stops you getting attached to one idea.
+
+**Crazy 8s** is a quick exercise for generating ideas:
+
+1. Fold a sheet of paper into eight sections.
+2. Set a timer for eight minutes.
+3. Sketch eight different ideas for the same page or screen, one per minute.
+4. Don't worry about quality: boxes, lines and a few words are enough.
+5. Afterwards, pick the best parts of each and combine them.
+
+The Fern & Fig designer used Crazy 8s for the product listing page. Ideas included filters across the top, filters in a side panel, a quiz ("Tell us about your room"), cards grouped by room and a big search box. The final design combined **filter chips at the top** (easy on phones) with an optional **"Help me choose"** quiz for nervous beginners like Maya.
+
+#### 4. Wireframing in a design tool
+
+Once you've chosen a direction, make a digital wireframe:
+
+- **Use real content**, from your content priority list in Module 2, not "Lorem ipsum". Real headings show whether things fit and make sense.
+- **Use simple shapes**: grey rectangles for images, lines for text, outlined boxes for buttons.
+- **Stick to your grid and spacing scale** from the previous lesson.
+- **Show the important states**: what does the page look like with no results? (You'll do this properly in Module 6.)
+- **Annotate**: add short notes explaining behaviour, such as "Filters update results without reloading" or "Only shows pet-safe badge if true".
+
+#### 5. Responsive wireframes
+
+Wireframe at least **phone** and **desktop** versions of key pages. Decide:
+
+| Question | Fern & Fig product listing |
+|---|---|
+| What's the order of content on a phone? | Heading → filter chips → result count → plant cards |
+| What collapses? | Filters become scrolling chips; full filters open in a panel |
+| How many cards per row? | 1 on phone, 2 on tablet, 3 or 4 on desktop |
+| Is the main action reachable? | "Add to basket" on every card, easy to tap |
+
+Start with the phone version when most users are on phones; it forces you to decide what really matters.
+
+#### 6. AI wireframing tools
+
+Many design tools can now generate wireframes or whole layouts from a text prompt or a sketch. They're useful for:
+
+- **Getting started quickly** when you face a blank screen.
+- **Seeing variations** you might not have thought of.
+- **Turning a sketch into a digital wireframe** quickly.
+
+A good prompt includes your research:
+
+> *"Create a mobile wireframe for a product listing page for a small plant shop. Main users are nervous first-time plant owners who shop on their phones. They need to filter by light level (low, medium, bright), pet safety and care level. Each product card shows a photo, name, light level, care level, price and an add-to-basket button. Greyscale, low fidelity, use these exact headings: …"*
+
+#### 7. Judging AI-generated wireframes
+
+AI output is a starting point to judge, not a finished design. Check every generated wireframe against this list:
+
+| Check | Question to ask |
+|---|---|
+| **Goals** | Does it help *our* users do *their* main task? |
+| **Content** | Does it use our real content, or generic filler? |
+| **Hierarchy** | Is there one clear main message and action? |
+| **Patterns** | Are familiar patterns used where users expect them? |
+| **Extras** | Has it added features nobody asked for (carousels, pop-ups, chatbots)? |
+| **Accessibility** | Are there labels, readable text sizes and big enough targets? |
+| **Responsive** | Does it work on a phone? |
+
+AI tools tend to produce **generic, average layouts**: they've learned from thousands of sites. Sometimes that's fine (familiar patterns help users). But they don't know your users' specific needs, like Maya's nervousness or her cat. Your research is what makes the design right.
+
+At Fern & Fig, the designer generated three AI wireframes for the product page. All three were tidy, but none included **pet safety** prominently and one added a newsletter pop-up. The designer kept the useful card layout from one, added the pet-safe badge and care information, removed the pop-up, and tested the result.
+
+#### 8. Getting feedback on wireframes
+
+Wireframes are for feedback. Show them to:
+
+- **Users**: "What would you do on this page? What do you expect to happen if you tap this?"
+- **Sam and the staff**: "Does this match what customers ask about? Is anything missing?"
+- **A developer**, early: "Is anything here difficult or expensive to build?"
+
+Make it clear it's a draft: "This is rough on purpose; I'm interested in what goes where, not the look."
+
+#### Your turn
+
+1. Do a Crazy 8s for one key page of your project site.
+2. Choose the best ideas and make a low-fidelity wireframe for phone and desktop, using real content.
+3. Generate one AI wireframe for the same page using a detailed prompt. Judge it with the checklist above.
+4. Combine the best of both into a mid-fidelity wireframe with annotations.
+5. Show it to at least two people and note what they found confusing.
+
+#### Key points
+
+- Wireframes let you explore and agree structure cheaply before visual design.
+- Move from sketch to low-, mid- and high-fidelity; don't jump to polish too early.
+- Crazy 8s generates many ideas fast; combine the best parts.
+- Use real content, your grid and spacing scale, and annotations in wireframes.
+- Wireframe phone and desktop versions; mobile first forces clear priorities.
+- AI wireframe tools help you start and explore, but produce generic results; judge them against your goals, content, hierarchy, accessibility and responsiveness.
+- Get feedback from users, the client and developers while changes are cheap.`,
+            lecture_notes: `#### Key points
+- Wireframe = structure and content, no styling. Cheap to change.
+- Fidelity: sketch (minutes), low-fi (an hour), mid-fi (hours), high-fi (days). Polish too early → feedback on colours, not structure.
+- Crazy 8s: 8 ideas in 8 minutes, then combine. Fern & Fig: filter chips + "Help me choose" quiz.
+- Digital wireframes: real content, simple shapes, grid and spacing, states, annotations.
+- Responsive: content order, what collapses, cards per row (1/2/3–4), reachable action.
+- AI tools: start fast, variations, sketch → wireframe. Prompt with research and real content.
+- Judge AI output: goals, content, hierarchy, patterns, unwanted extras, accessibility, responsive. AI = generic; research makes it right.
+- Feedback from users, client, developers; say it's a draft.
+
+#### Words to know
+- **Wireframe:** a simple layout of a page showing structure and content without styling.
+- **Fidelity:** how detailed and realistic a design is.
+- **Crazy 8s:** sketching eight ideas in eight minutes.
+- **Annotation:** a note on a design explaining behaviour or decisions.
+- **Lorem ipsum:** placeholder text; avoid it in favour of real content.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_03_03',
+            section_id: 'sec_wdai_02',
+            title: '3.3 Module 3 quiz',
+            type: 'quiz',
+            summary: 'Five questions on hierarchy, layout and wireframes. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wdai_07',
+                lesson_id: 'les_wdai_03_03',
+                question: 'Fern & Fig’s old home page had six competing banners. What was the main problem?',
+                options: [
+                  'The banners used the wrong font',
+                  'Everything competed, so nothing stood out',
+                  'There were not enough images of plants for customers to see',
+                  'The page loaded too slowly',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wdai_08',
+                lesson_id: 'les_wdai_03_03',
+                question: 'Which Gestalt principle says items close together seem related?',
+                options: [
+                  'Proximity',
+                  'Similarity',
+                  'Contrast',
+                  'Alignment',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wdai_09',
+                lesson_id: 'les_wdai_03_03',
+                question: 'Why is a 12-column grid popular?',
+                options: [
+                  'It is the only grid browsers support',
+                  'It is required for accessibility',
+                  'It works only on large desktop screens, never on phones or tablets',
+                  'It divides evenly into halves, thirds and quarters',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wdai_10',
+                lesson_id: 'les_wdai_03_03',
+                question: 'Why shouldn’t you jump straight to a high-fidelity design?',
+                options: [
+                  'High-fidelity designs cannot be clicked through or tested with real users',
+                  'People comment on colours instead of whether the structure works',
+                  'Design tools don’t allow it',
+                  'Developers can’t read them',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wdai_11',
+                lesson_id: 'les_wdai_03_03',
+                question: 'An AI tool generates a tidy product page wireframe that leaves out pet safety. What should you do?',
+                options: [
+                  'Accept it as it is, because it already looks tidy, modern and professional',
+                  'Ask the AI for more colours',
+                  'Keep the useful parts and add what your research says users need',
+                  'Remove pet safety from your plans',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wdai_03',
+        course_id: 'crs_web_design_ai_12',
+        title: 'Module 4: Visual design',
+        position: 4,
+        lessons: [
+          {
+            id: 'les_wdai_04_01',
+            section_id: 'sec_wdai_03',
+            title: '4.1 Typography',
+            type: 'article',
+            summary: 'Learn the kinds of typeface, how to choose and pair one or two families, how to build a type scale from a base size and a ratio, how to set comfortable, readable text, and how to use web fonts without slowing the site down.',
+            implementation_tip: 'Judge fonts with your real content on a real phone, not with the sample sentence on a font website.',
+            content: `### Typography
+
+Most of the web is text, so typography, the way text is styled and arranged, has a huge effect on how a site looks and how easy it is to use. In this lesson you'll learn how to choose fonts, build a type scale, set text so it's comfortable to read, and use web fonts without slowing the site down.
+
+#### 1. Why typography matters
+
+Good typography is mostly invisible: people just read easily and find what they need. Poor typography makes text tiring to read, hides the structure of the page and can make a brand look untrustworthy. Typography also carries personality: a rounded friendly font says something different from a sharp, formal one.
+
+#### 2. Kinds of typeface
+
+| Kind | What it looks like | Typical use |
+|---|---|---|
+| **Sans-serif** | Clean letters without small "feet" | Most interfaces and body text on screens |
+| **Serif** | Small strokes ("serifs") at the ends of letters | Headings, editorial and traditional brands; body text in long reading |
+| **Display** | Decorative, characterful | Large headings and logos only, used sparingly |
+| **Monospace** | Every letter the same width | Code, numbers in tables |
+
+**Typeface** is the design (such as "Inter"); a **font** is one specific style of it (Inter Bold). In everyday use, people use the words interchangeably.
+
+#### 3. Choosing and pairing fonts
+
+For most sites, **one or two font families** is plenty. Common approaches:
+
+- **One family** in different weights and sizes: simple and consistent.
+- **A serif for headings and a sans-serif for body text** (or the reverse): adds personality while keeping text readable.
+
+Tips for pairing:
+- Choose fonts with **similar proportions** (letter heights and widths) so they feel related.
+- Make the difference **clear**: two very similar sans-serifs look like a mistake.
+- Check that the fonts include all the **characters and weights** you need, such as £, accents and bold.
+- Choose a body font designed for **screens**, with open letter shapes and good spacing.
+
+Fern & Fig chose a **friendly serif for headings** (warm and a little traditional, like the shop itself) and a **clean sans-serif for body text and interface** (easy to read on phones).
+
+#### 4. A type scale
+
+A **type scale** is a set of font sizes based on a ratio, so sizes relate to each other harmoniously, instead of being picked at random.
+
+![A type scale with a base of 16 pixels and a ratio of 1.25: Body text 16, Large text 20, Heading 3 at 25, Heading 2 at 31, Heading 1 at 39 and Display at 49 pixels. Each size is the one before multiplied by 1.25.](/lesson-images/web-design-ai/type-scale.svg)
+
+Fern & Fig uses a **base of 16px** and a **ratio of 1.25**:
+
+| Name | Size | Use |
+|---|---|---|
+| Body text | 16px | Paragraphs, forms, most text |
+| Large text | 20px | Introductions, product prices |
+| Heading 3 | 25px | Card titles, small sections |
+| Heading 2 | 31px | Section headings |
+| Heading 1 | 39px | Page titles |
+| Display | 49px | The home page headline |
+
+Each step is the previous one multiplied by 1.25 (and rounded). Smaller ratios (like 1.2) give subtle differences, good for dense interfaces; larger ones (like 1.333 or 1.5) give dramatic contrast, good for marketing pages. On phones, you might use a slightly smaller ratio so headings don't get too big.
+
+#### 5. Readable text
+
+![Settings for readable text: lines of 45 to 75 characters, about max-width 65ch; line height around 1.5; body text at least 16 pixels; left-aligned text; one or two font families; bold used sparingly for emphasis.](/lesson-images/web-design-ai/readability.svg)
+
+| Setting | Recommendation | Why |
+|---|---|---|
+| **Line length** | 45–75 characters (about \`max-width: 65ch\`) | Long lines are hard to track; short lines feel choppy |
+| **Line height** | About 1.5 for body text; tighter (1.1–1.3) for headings | Gives the eye room to move between lines |
+| **Body size** | At least 16px | Smaller text is hard to read, especially on phones |
+| **Alignment** | Left-aligned for body text | Justified text creates uneven gaps; centred text is hard to read in long blocks |
+| **Paragraph spacing** | A clear gap between paragraphs | Shows where ideas change |
+| **Emphasis** | Bold sparingly; avoid long passages in italics or capitals | Too much emphasis means none stands out |
+
+Also make sure people can **zoom text** to at least 200% without the layout breaking: never stop users resizing text.
+
+#### 6. Weight, case and spacing
+
+- **Weight** (regular, medium, bold) creates hierarchy without changing size. Use two or three weights at most.
+- **All capitals** are harder to read in long text, but can work for short labels like "PET-SAFE" with a little extra letter spacing.
+- **Letter spacing** (tracking) rarely needs changing for body text. Large headings sometimes look better slightly tighter.
+
+#### 7. Web fonts and performance
+
+Custom fonts must be downloaded, which can slow the page down or cause text to "jump" when the font arrives.
+
+| Good practice | Why |
+|---|---|
+| Use **few families and weights** | Each one is another download |
+| Use modern formats like **WOFF2** | Smaller files |
+| Use \`font-display: swap\` | Text shows immediately in a fallback font, then switches |
+| Choose **similar fallback fonts** | Less jumping when the web font loads |
+| Consider **system fonts** | No download at all; they look native on each device |
+
+Check a font's **licence** before using it. Many free fonts, such as those on Google Fonts, use open licences; others need a paid licence for web use.
+
+#### 8. Using AI for typography
+
+AI can help you explore:
+
+> *"Suggest three font pairings for a friendly independent plant shop. The audience is first-time plant owners shopping on phones. Body text must be very readable on small screens. Only suggest fonts with open licences available as web fonts. For each, explain the personality."*
+
+Then **test** the suggestions with your real content at real sizes on a real phone. AI can't see how a font actually looks on your pages, and it sometimes suggests fonts that don't exist or have different licences, so check each one.
+
+#### Your turn
+
+1. Choose one or two font families for your project and write down why.
+2. Build a type scale with a 16px base and a ratio of your choice. List each size and its use.
+3. Set your body text with a line length of 45–75 characters, line height of about 1.5 and size of at least 16px.
+4. Check your fonts' licences and file sizes.
+5. View your text on a real phone. Is it comfortable to read?
+
+#### Key points
+
+- Typography strongly affects readability, structure and personality.
+- Use one or two families: often a serif or display font for headings and a readable sans-serif for body text.
+- A type scale (base size times a ratio) gives harmonious sizes; Fern & Fig uses 16px and 1.25.
+- Readable text: 45–75 characters per line, line height about 1.5, at least 16px, left-aligned, emphasis used sparingly.
+- Web fonts cost performance: few weights, WOFF2, font-display swap, good fallbacks, or system fonts.
+- Check font licences.
+- AI can suggest pairings, but test them with real content on real devices and check they exist.`,
+            lecture_notes: `#### Key points
+- Typeface kinds: sans-serif (interfaces), serif (headings, editorial), display (sparingly), monospace (code).
+- 1–2 families. Pairing: similar proportions, clear difference, all characters and weights, screen-friendly body font.
+- Fern & Fig: friendly serif headings, clean sans-serif body.
+- Type scale: base 16, ratio 1.25 → 16/20/25/31/39/49.
+- Readability: 45–75 characters (65ch), line height ~1.5, ≥16px, left-aligned, bold sparingly, zoom to 200%.
+- Performance: few weights, WOFF2, font-display swap, similar fallbacks, system fonts. Check licences.
+- AI: suggest pairings; test on real devices; verify fonts exist and licences.
+
+#### Words to know
+- **Typography:** the style and arrangement of text.
+- **Serif / sans-serif:** fonts with or without small strokes at the ends of letters.
+- **Type scale:** a set of font sizes based on a ratio.
+- **Line height:** the vertical space between lines of text.
+- **Line length:** how many characters fit on one line.
+- **Web font:** a font downloaded by the browser to display a site.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_04_02',
+            section_id: 'sec_wdai_03',
+            title: '4.2 Colour, imagery and image rights',
+            type: 'article',
+            summary: 'Build a colour palette with clear roles using the 60-30-10 rule, check contrast against WCAG, choose honest and consistent images, check image rights and AI image terms, prepare images for the web and write good alt text.',
+            implementation_tip: 'Check contrast for every text and background pair, including buttons and links. It takes seconds and prevents real problems.',
+            content: `### Colour, imagery and image rights
+
+Colour and images create the mood of a site and guide attention, but they also affect who can use it. In this lesson you'll learn to build a colour palette with clear roles, check contrast so everyone can read your text, choose and prepare images, use AI images responsibly, and write good alt text.
+
+#### 1. What colour does
+
+Colour on a website has several jobs:
+
+- **Brand and mood**: Fern & Fig's deep green and cream feel natural and calm.
+- **Hierarchy**: an accent colour draws the eye to the main action.
+- **Meaning**: red for errors, green for success.
+- **Grouping**: similar colours show that things belong together.
+
+Colour must never be the **only** way to show meaning. About 1 in 12 men and 1 in 200 women have some form of colour blindness. An error shown only by a red border may not be noticed: add an icon and a message too.
+
+#### 2. Building a palette with roles
+
+Rather than picking colours one by one, decide on **roles**. A simple guide is the **60-30-10 rule**:
+
+![Colour roles for Fern and Fig using the 60-30-10 rule. Cream for about 60 percent: backgrounds. Deep green for about 30 percent: headings, navigation and footer. Dark terracotta for about 10 percent: buttons and key actions. Plus semantic colours for text, success, warning and error.](/lesson-images/web-design-ai/colour-roles.svg)
+
+| Role | Colour | Share | Used for |
+|---|---|---|---|
+| **Main (neutral)** | Cream #f7f3ea | About 60% | Page backgrounds |
+| **Secondary (brand)** | Deep green #1f4d3a | About 30% | Headings, navigation, footer |
+| **Accent (action)** | Dark terracotta #a14f2c | About 10% | Buttons and key actions |
+| **Text** | Ink #22261f | | Body text |
+| **Semantic** | Success, warning, error colours | Small amounts | Messages and states |
+
+Keeping the accent for actions means users learn quickly: **terracotta means "you can do something here".** If you use it for decoration too, it loses that meaning.
+
+You'll also need **lighter and darker versions** (tints and shades) of your main colours for backgrounds, borders and hover states. Many tools can generate these from a base colour.
+
+#### 3. Contrast and accessibility
+
+Text needs enough **contrast** with its background to be readable. The Web Content Accessibility Guidelines (WCAG) set minimum **contrast ratios** at level AA:
+
+| Content | Minimum ratio (AA) |
+|---|---|
+| Normal text | **4.5:1** |
+| Large text (about 24px, or 19px bold, and up) | **3:1** |
+| Icons, input borders and other important graphics | **3:1** |
+
+![Checking Fern and Fig colour pairs against WCAG AA. Green on cream, 8.7 to 1, passes. Terracotta on cream, 3.7 to 1, is fine for large text only. Dark terracotta on cream, 5.2 to 1, passes. The old grey on white, 2.8 to 1, fails. White on dark terracotta, 5.7 to 1, passes for buttons.](/lesson-images/web-design-ai/contrast-pairs.svg)
+
+When the designer checked Fern & Fig's colours:
+
+- **Green on cream: 8.7:1**: passes easily, great for headings and text.
+- **The original terracotta on cream: 3.7:1**: only OK for large text.
+- **White on the original terracotta: about 4.1:1**: fails for normal button text. So the designer created a **darker terracotta (#a14f2c)**.
+- **White on dark terracotta: 5.7:1**: passes, so it became the button colour.
+- **Dark terracotta on cream: 5.2:1**: passes for links.
+- **The old site's grey text on white: 2.8:1**: fails. This was one reason customers found the old site hard to read.
+
+Use a contrast checker (many are free online and built into design tools and browser developer tools) for every text and background pair. Also check **dark mode**, if you offer one, separately.
+
+#### 4. Choosing images
+
+Images make a site feel real and help people decide. For a plant shop, photos of the plants **in real homes** help Maya imagine them in her flat.
+
+Good images:
+- **Show the real thing**: the real product, the real shop, the real team.
+- **Are consistent**: similar lighting, style and backgrounds across the site.
+- **Have a purpose**: they help people understand or decide, not just fill space.
+- **Show diversity** when they include people, reflecting your real audience.
+- **Work when cropped** for different screen sizes.
+
+Fern & Fig took its own product photos on a simple cream background, plus some photos of plants in customers' homes (with permission). These were more useful and more honest than polished stock photos.
+
+#### 5. Image rights and AI images
+
+Before using any image, check you're allowed to:
+
+![Five checks before using an image: do you have the right to use it; if it was AI-generated, do the tool's terms allow commercial use; does it show real people or brands that need permission; is it honest, not showing a product that does not exist or results you cannot promise; and is it web-ready, compressed, sized and with alt text.](/lesson-images/web-design-ai/image-rights.svg)
+
+1. **Do you have the right to use it?** Photos found on search engines are usually copyrighted. Use your own photos, properly licensed stock, or images with clear open licences, and follow any attribution rules.
+2. **If it's AI-generated, do the tool's terms allow your use?** Terms differ between tools and plans, especially for commercial use. Copyright rules for AI images are still developing and differ between countries.
+3. **Does it show real people or brands?** You need permission to use photos of identifiable people for marketing, and shouldn't generate images that look like real people or use others' logos.
+4. **Is it honest?** Never use AI images that show a product, a place or results that don't exist. A generated photo of a "perfect" plant that looks nothing like the one you'll deliver misleads customers.
+5. **Is it web-ready?** Compressed, sized correctly and with alt text.
+
+Fern & Fig's rule: **real photos for products and the shop; AI images only for illustrations** like a small decorative drawing on the plant-care page, clearly not pretending to be photos.
+
+#### 6. Preparing images for the web
+
+Large images are the most common reason pages load slowly:
+
+| Practice | Why |
+|---|---|
+| **Resize** to the largest size actually shown | A 4000px photo shown at 400px wastes downloads |
+| **Compress** and use modern formats (WebP, AVIF) | Much smaller files |
+| **Provide several sizes** for different screens | Phones download smaller images |
+| **Lazy-load** images further down the page | They only load when needed |
+| **Use SVG** for logos, icons and simple illustrations | Sharp at any size and usually small |
+
+#### 7. Alt text
+
+**Alt text** describes an image for people who can't see it, such as screen reader users, and appears if the image fails to load.
+
+| Image | Good alt text |
+|---|---|
+| Product photo | "Snake plant in a white ceramic pot, about 60cm tall" |
+| Photo that's also a link | Describe where it goes: "Snake plant: view details" |
+| Decorative image | Empty alt (\`alt=""\`) so screen readers skip it |
+| Chart or diagram | A summary of what it shows, with the details in the text |
+
+Tips: describe what matters in context, be concise, don't start with "Image of", and never stuff keywords. AI can draft alt text from an image, but check it: AI sometimes describes the wrong details or guesses incorrectly.
+
+#### Your turn
+
+1. Define your project's palette with roles: main, secondary, accent, text and semantic colours.
+2. Check the contrast of every text and background pair with a contrast checker. Fix any that fail.
+3. Check every image on your site against the five image checks.
+4. Compress and resize your largest images, and note the size before and after.
+5. Write or improve alt text for five important images.
+
+#### Key points
+
+- Colour creates mood, hierarchy, meaning and grouping, but must never be the only way to show meaning.
+- Give colours roles; the 60-30-10 rule is a helpful guide, and the accent colour should mean "action".
+- WCAG AA contrast: 4.5:1 for normal text, 3:1 for large text and important graphics. Check every pair.
+- Fern & Fig darkened its terracotta so white button text reached 5.7:1.
+- Choose real, consistent, purposeful images; prepare them for the web (resize, compress, modern formats, lazy-load, SVG).
+- Check image rights, AI tool terms, permissions for people and brands, and honesty before using any image.
+- Write concise, meaningful alt text; use empty alt for decorative images; check AI-drafted alt text.`,
+            lecture_notes: `#### Key points
+- Colour jobs: brand/mood, hierarchy, meaning, grouping. Never colour alone (colour blindness ~1 in 12 men).
+- 60-30-10: cream backgrounds (60), deep green headings/nav/footer (30), dark terracotta buttons (10); plus text and semantic colours. Accent = action.
+- WCAG AA: 4.5:1 normal text; 3:1 large text and graphics.
+- Fern & Fig: green/cream 8.7 pass; terracotta/cream 3.7 large only; white/terracotta ~4.1 fails → dark terracotta; white/dark terracotta 5.7 pass; dark terracotta/cream 5.2 pass; old grey/white 2.8 fail.
+- Images: real, consistent, purposeful, diverse, crop well.
+- Image checks: rights; AI tool terms; real people/brands; honest; web-ready. Fern & Fig: real photos for products, AI only for illustrations.
+- Web images: resize, compress (WebP/AVIF), multiple sizes, lazy-load, SVG for icons.
+- Alt text: meaningful and concise; links describe destination; decorative alt=""; check AI drafts.
+
+#### Words to know
+- **Palette:** the set of colours used in a design.
+- **60-30-10 rule:** a guide for balancing main, secondary and accent colours.
+- **Contrast ratio:** a measure of the difference in brightness between two colours.
+- **WCAG:** the Web Content Accessibility Guidelines.
+- **Alt text:** a text description of an image for people who can't see it.
+- **Lazy loading:** loading images only when they're about to appear on screen.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_04_03',
+            section_id: 'sec_wdai_03',
+            title: '4.3 Module 4 quiz',
+            type: 'quiz',
+            summary: 'Five questions on typography, colour and images. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wdai_12',
+                lesson_id: 'les_wdai_04_03',
+                question: 'With a base of 16px and a ratio of 1.25, what is the next size up?',
+                options: [
+                  '18px',
+                  '20px',
+                  '24px',
+                  '32px',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wdai_13',
+                lesson_id: 'les_wdai_04_03',
+                question: 'What is a comfortable line length for body text?',
+                options: [
+                  '10–20 characters',
+                  '100–150 characters',
+                  'As wide as the screen',
+                  '45–75 characters',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wdai_14',
+                lesson_id: 'les_wdai_04_03',
+                question: 'White text on the original terracotta measured about 4.1:1. What did the designer do?',
+                options: [
+                  'Used it anyway for button text, since buttons are short',
+                  'Made the text smaller',
+                  'Created a darker terracotta, reaching 5.7:1',
+                  'Removed all buttons',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wdai_15',
+                lesson_id: 'les_wdai_04_03',
+                question: 'Why should colour never be the only way to show an error?',
+                options: [
+                  'Some people can’t tell colours apart',
+                  'Red is not allowed on websites by the accessibility guidelines',
+                  'Colours slow down the page',
+                  'Screen readers announce colours',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wdai_16',
+                lesson_id: 'les_wdai_04_03',
+                question: 'What alt text should a purely decorative image have?',
+                options: [
+                  'The file name',
+                  'Empty alt text, so screen readers skip it',
+                  'The word “image”',
+                  'A list of keywords to help the page rank higher in search',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wdai_04',
+        course_id: 'crs_web_design_ai_12',
+        title: 'Module 5: Design systems',
+        position: 5,
+        lessons: [
+          {
+            id: 'les_wdai_05_01',
+            section_id: 'sec_wdai_04',
+            title: '5.1 Design tokens and components',
+            type: 'article',
+            summary: 'Learn what a design system is, how design tokens turn decisions into named values in three tiers (primitive, semantic and component), how tokens become CSS variables, and how to design components with variants and every state.',
+            implementation_tip: 'Name tokens by what they are for, not how they look. “action” still makes sense if the colour changes; “orange” does not.',
+            content: `### Design tokens and components
+
+As a site grows, small inconsistencies creep in: five slightly different greens, buttons with different corners, spacing that varies from page to page. A **design system** prevents this by turning your decisions into reusable pieces. In this lesson you'll learn about **design tokens**, the named values behind every style, and **components**, the reusable building blocks of an interface, including their states.
+
+#### 1. What a design system is
+
+A design system is a shared set of:
+
+- **Foundations**: colours, type, spacing, corners, shadows (stored as tokens).
+- **Components**: buttons, inputs, cards, navigation and so on.
+- **Patterns**: how components combine for common tasks, like a search with filters.
+- **Guidelines**: when and how to use each piece.
+
+Big companies have large design systems, but even a small site benefits from a **mini design system**: one place where all your decisions live. It makes designing faster, keeps the site consistent, and makes building much easier for developers.
+
+#### 2. Design tokens
+
+A **design token** is a named value for a design decision. Instead of "#a14f2c" scattered everywhere, you use a name like \`action\`. If you change the token, everything that uses it updates.
+
+Tokens are usually organised in **three tiers**:
+
+![Three tiers of design tokens. Primitive tokens are raw values, such as green-700 equals 1f4d3a, terracotta-700 equals a14f2c and space-4 equals 16 pixels. Semantic tokens give them meaning: primary equals green-700, action equals terracotta-700, card-space equals space-4. Component tokens apply them to parts: button-bg equals action, card-pad equals card-space, nav-bg equals primary.](/lesson-images/web-design-ai/token-tiers.svg)
+
+| Tier | What it holds | Fern & Fig examples |
+|---|---|---|
+| **Primitive** | Raw values, the full set of options | \`green-700 = #1f4d3a\`, \`terracotta-700 = #a14f2c\`, \`space-4 = 16px\` |
+| **Semantic** | Meaning: what a value is for | \`primary = green-700\`, \`action = terracotta-700\`, \`card-space = space-4\` |
+| **Component** | Where a value is used | \`button-bg = action\`, \`card-pad = card-space\`, \`nav-bg = primary\` |
+
+Why bother with tiers? Imagine Fern & Fig decides to change its action colour. With semantic tokens, you change **one line** (\`action\`), and every button, link and badge that uses it updates. Without tokens, you'd hunt through every design file and every line of code.
+
+Semantic tokens also make **themes** possible. A dark mode can point \`background\` and \`text\` at different primitives, without touching any component.
+
+#### 3. Kinds of tokens
+
+| Category | Examples |
+|---|---|
+| **Colour** | \`text\`, \`text-muted\`, \`background\`, \`surface\`, \`primary\`, \`action\`, \`error\`, \`success\` |
+| **Typography** | Font families, sizes from your type scale, weights, line heights |
+| **Spacing** | Your scale: 4, 8, 16, 24, 32, 48, 64 |
+| **Radius** | Corner rounding: \`radius-sm = 4px\`, \`radius-md = 8px\` |
+| **Shadow** | Elevation for cards and menus |
+| **Motion** | Animation durations and easing |
+
+Name tokens by **purpose, not appearance**. \`action\` is better than \`orange-button\`, because if the colour changes, the name still makes sense.
+
+#### 4. Tokens in code
+
+Developers usually turn tokens into **CSS custom properties** (CSS variables):
+
+\`\`\`css
+:root {
+  /* primitive */
+  --green-700: #1f4d3a;
+  --terracotta-700: #a14f2c;
+  --space-4: 16px;
+
+  /* semantic */
+  --color-primary: var(--green-700);
+  --color-action: var(--terracotta-700);
+  --card-space: var(--space-4);
+}
+
+.button {
+  background: var(--color-action);
+  color: #ffffff;
+  padding: 12px var(--space-4);
+}
+\`\`\`
+
+Design tools can store the same tokens as **variables**, so designers and developers share one source of truth. You'll set these up in the next lesson.
+
+#### 5. Components
+
+A **component** is a reusable interface element: a button, input, card, menu or alert. Each component is designed once and reused everywhere, so a change in one place updates the whole site.
+
+Good components have:
+
+- **A clear purpose**: what it's for and when to use it.
+- **Variants**: different versions, such as primary and secondary buttons, or small and large.
+- **States**: how it looks and behaves in different situations.
+- **Accessible behaviour**: works with a keyboard and screen readers, with enough contrast and size.
+
+#### 6. Component states
+
+Interactive components need a design for every **state**, not just the default. Buttons are the classic example:
+
+![Six states of the Fern and Fig button. Default; hover, a little darker; focus, with a clear outline for keyboard users; pressed, darker still; disabled, faded and not clickable; and loading, showing Adding with a spinner.](/lesson-images/web-design-ai/button-states.svg)
+
+| State | What it tells the user | Design note |
+|---|---|---|
+| **Default** | "You can press me" | Dark terracotta with white text (5.7:1) |
+| **Hover** | "Your pointer is on me" | Slightly darker; only on devices with a mouse |
+| **Focus** | "Keyboard focus is here" | A clear, visible outline; essential for keyboard users |
+| **Pressed** | "You've pressed me" | Darker still, or slightly pushed in |
+| **Disabled** | "You can't use this yet" | Faded; explain why nearby if possible |
+| **Loading** | "Working on it" | "Adding…" with a spinner, so people don't press twice |
+
+The **focus state** is often forgotten, and removing the browser's focus outline without replacing it makes a site unusable for keyboard users. Always design one.
+
+Inputs need states too: default, focus, filled, error (with a message, not only red), disabled and read-only.
+
+#### 7. Using AI with design systems
+
+AI can help with the tedious parts:
+
+- **Generating tints and shades** from a base colour, then checking contrast for each.
+- **Drafting token names** and structure: "Suggest a semantic colour token structure for a small e-commerce site."
+- **Writing component documentation**: "Write usage guidelines for a primary button: when to use it, when not to, accessibility notes."
+- **Converting tokens** from one format to another, such as a design tool export to CSS variables.
+
+Check everything: AI may invent contrast ratios (always measure them), suggest inconsistent names, or miss states like focus and loading.
+
+#### Your turn
+
+1. List your project's primitive tokens: colours, spacing, font sizes, radii.
+2. Create semantic tokens that give them meaning, such as \`text\`, \`background\`, \`primary\`, \`action\` and \`error\`.
+3. Write your tokens as CSS custom properties.
+4. Design all six states for your main button, and at least four for a text input.
+5. Check the contrast of every state, including focus outlines.
+
+#### Key points
+
+- A design system holds foundations (tokens), components, patterns and guidelines in one place.
+- Design tokens are named values; organise them as primitive, semantic and component tokens.
+- Semantic tokens let you change a decision in one place and support themes like dark mode.
+- Name tokens by purpose, not appearance; developers use them as CSS custom properties.
+- Components are reusable elements with variants, states and accessible behaviour.
+- Design every state: default, hover, focus, pressed, disabled and loading for buttons; never remove focus without replacing it.
+- AI can help generate, name, document and convert tokens, but check contrast and completeness yourself.`,
+            lecture_notes: `#### Key points
+- Design system: foundations (tokens), components, patterns, guidelines. Even small sites benefit.
+- Token = named value for a decision. Tiers: primitive (green-700 = #1f4d3a) → semantic (action = terracotta-700) → component (button-bg = action).
+- Change one semantic token → everything updates; enables themes.
+- Token categories: colour, type, spacing, radius, shadow, motion. Name by purpose.
+- In code: CSS custom properties (--color-action).
+- Components: purpose, variants, states, accessibility.
+- Button states: default, hover, focus, pressed, disabled, loading ("Adding…"). Focus is essential.
+- Input states: default, focus, filled, error (with message), disabled, read-only.
+- AI: tints/shades, names, docs, conversion; measure contrast yourself.
+
+#### Words to know
+- **Design system:** a shared set of tokens, components, patterns and guidelines.
+- **Design token:** a named value representing a design decision.
+- **Semantic token:** a token named for its purpose, such as \`action\`.
+- **Component:** a reusable interface element.
+- **Variant:** a version of a component, such as a secondary button.
+- **State:** how a component looks in a situation, such as hover or disabled.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_05_02',
+            section_id: 'sec_wdai_04',
+            title: '5.2 Build a mini design system in Figma',
+            type: 'article',
+            summary: 'Set up variables, collections and text styles, use auto layout, build a product card component with properties and variants, document how to use it, and export your tokens for developers as CSS variables.',
+            implementation_tip: 'Only turn something into a component when you need it twice. A small system that is used beats a big one that isn’t.',
+            content: `### Build a mini design system in Figma
+
+In this lesson you'll put the ideas from the previous lesson into practice and build a mini design system for your project in Figma: variables and styles, auto layout, components with variants, and short documentation. You'll then see how the tokens can be exported for developers. The same ideas apply in other design tools, though the names of features differ.
+
+Design tools change their interfaces often. If a button or menu has moved, search the tool's help for the feature name; the concepts stay the same.
+
+#### 1. Set up the file
+
+Create a new Figma file with a few pages:
+
+| Page | Contents |
+|---|---|
+| **Foundations** | Colours, type, spacing, radii |
+| **Components** | Buttons, inputs, cards, navigation |
+| **Designs** | Your actual page designs |
+| **Archive** | Old ideas you might want later |
+
+Keeping the system separate from the designs makes it easy to find and maintain.
+
+#### 2. Variables and styles
+
+Figma has two ways to store reusable values:
+
+- **Variables** store single values such as colours, numbers (spacing, radii) and text. They can be organised into **collections** and **modes**, which is how you create primitive and semantic tiers, and light and dark themes.
+- **Styles** store combinations, such as a text style (font, size, weight, line height together) or an effect style (a shadow).
+
+For Fern & Fig:
+
+1. Create a **Primitives** collection with colour variables like \`green/700\`, \`terracotta/700\`, \`cream/100\`, and number variables like \`space/4 = 16\`.
+2. Create a **Semantic** collection where each variable refers to a primitive: \`color/primary → green/700\`, \`color/action → terracotta/700\`, \`color/background → cream/100\`.
+3. Create **text styles** for each step of the type scale: Body (16), Large (20), H3 (25), H2 (31), H1 (39), Display (49), with font, weight and line height.
+4. Apply **semantic** variables in designs, not primitives, so future changes are easy.
+
+#### 3. Auto layout
+
+**Auto layout** makes frames behave like flexible boxes on the web: content is arranged in a row or column with set spacing and padding, and the frame grows or shrinks to fit.
+
+Why it matters:
+- A button grows when its label gets longer.
+- A card's height adjusts to its content.
+- Lists keep consistent gaps when you add or remove items.
+- It's very close to how developers build layouts with CSS flexbox, which makes handoff easier.
+
+Useful settings: **direction** (row or column), **gap** between items (use your spacing variables), **padding**, **alignment**, and whether each item should **hug** its content or **fill** the available space.
+
+#### 4. Building a component
+
+Let's build Fern & Fig's **product card**:
+
+![Anatomy of the Fern and Fig product card component: a Pet-safe badge, a product photo with alt text, the title Snake plant, details Low light and Easy care, the price 18 pounds, and an Add to basket button. Variants: with or without badge, sold out, and on sale.](/lesson-images/web-design-ai/component-anatomy.svg)
+
+1. **Build the parts** with auto layout in a vertical column: image, badge, title (H3 style), details (Body, muted colour), price (Large), button.
+2. Apply **variables** for colours, spacing (\`card-pad\`) and radius.
+3. Turn it into a **component** (select it and use "Create component").
+4. Use **component properties** to make it flexible: a text property for the title, a boolean to show or hide the badge, an instance swap for the image.
+5. Add **variants** for different situations: default, sold out (button disabled, "Sold out" label), and on sale (sale price and original price).
+6. Make sure the **button inside** is an instance of your button component, so button changes flow through.
+
+Now every product card on every page is an **instance** of this one component. Change the main component and they all update.
+
+#### 5. Variants and naming
+
+Organise variants with clear **properties**, for example:
+
+| Component | Property | Values |
+|---|---|---|
+| Button | Type | Primary, Secondary, Text |
+| Button | State | Default, Hover, Focus, Pressed, Disabled, Loading |
+| Button | Size | Small, Medium |
+| Product card | Status | Default, Sold out, On sale |
+| Product card | Badge | True, False |
+
+Consistent naming makes components easy to find and makes it easier for developers to match them to code.
+
+#### 6. Documentation
+
+A component without guidance gets misused. Next to each component, add a short note:
+
+- **What it's for** and **when to use it**.
+- **When not to use it** (for example, "Only one primary button per section").
+- **Content rules** ("Button labels start with a verb: Add, Book, Find").
+- **Accessibility notes** ("Focus outline must stay visible; minimum target 44 by 44 pixels").
+
+AI can draft this documentation quickly from a description of the component. Edit it so it reflects your real decisions.
+
+#### 7. Exporting tokens for developers
+
+Tokens are most useful when designers and developers share the same values. Common approaches:
+
+- Developers **read the variables** in Figma's developer view and copy the values.
+- A **plugin or export** converts variables to a file, often JSON, which is then turned into CSS variables.
+- Teams store tokens in the codebase as the **single source of truth**, and keep the design file in step with it.
+
+A small JSON export might look like this:
+
+\`\`\`json
+{
+  "color": {
+    "primary": { "value": "#1f4d3a" },
+    "action": { "value": "#a14f2c" },
+    "background": { "value": "#f7f3ea" }
+  },
+  "space": {
+    "4": { "value": "16px" }
+  }
+}
+\`\`\`
+
+Which becomes CSS:
+
+\`\`\`css
+:root {
+  --color-primary: #1f4d3a;
+  --color-action: #a14f2c;
+  --color-background: #f7f3ea;
+  --space-4: 16px;
+}
+\`\`\`
+
+AI is good at converting between formats like these, but always compare the output with the source values: a single wrong character changes a colour.
+
+#### 8. Keeping it small and useful
+
+For a small site, a mini design system might be just:
+
+- Colour, type, spacing and radius variables
+- Text styles for the type scale
+- Buttons (3 types, all states), inputs, a product card, navigation, an alert and a footer
+- One page of guidelines
+
+Start small, add components when you need them twice, and remove anything nobody uses.
+
+#### Your turn
+
+1. Set up a Figma file with Foundations, Components and Designs pages.
+2. Create primitive and semantic variable collections, and text styles for your type scale.
+3. Build a button component with types and all six states, using auto layout.
+4. Build one more component important for your site (like a card), with at least two variants.
+5. Write short documentation for both components.
+6. Export or write your tokens as CSS custom properties, and check every value.
+
+#### Key points
+
+- Organise your file into foundations, components and designs.
+- Variables store single values (with collections and modes for tiers and themes); styles store combinations like text styles.
+- Apply semantic variables in designs, not primitives.
+- Auto layout makes components flexible and mirrors how developers build with flexbox.
+- Components have properties and variants; instances update when the main component changes.
+- Document each component: purpose, when not to use it, content rules and accessibility.
+- Share tokens with developers through developer view, exports or code; check AI conversions carefully.
+- Keep a mini design system small and add components only when needed.`,
+            lecture_notes: `#### Key points
+- Pages: Foundations, Components, Designs, Archive.
+- Variables: single values, collections (Primitives, Semantic), modes (themes). Styles: combinations (text styles, effects). Apply semantic variables.
+- Auto layout: direction, gap, padding, alignment, hug/fill; like flexbox.
+- Product card: badge, photo + alt, title, details, price, button instance. Properties (text, boolean, instance swap); variants (default, sold out, on sale).
+- Variant properties: Type, State, Size, Status, Badge.
+- Documentation: purpose, when not to use, content rules, accessibility.
+- Tokens to developers: developer view, export to JSON → CSS variables, code as source of truth. Check AI conversions.
+- Start small; add components when needed twice.
+
+#### Words to know
+- **Variable (Figma):** a stored single value, such as a colour or number.
+- **Style (Figma):** a stored combination of properties, such as a text style.
+- **Auto layout:** a Figma feature that arranges content with set spacing and padding, like flexbox.
+- **Instance:** a copy of a component that updates when the main component changes.
+- **Component property:** a setting that changes part of a component, such as its text.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_05_03',
+            section_id: 'sec_wdai_04',
+            title: '5.3 Module 5 quiz',
+            type: 'quiz',
+            summary: 'Five questions on design tokens, components and Figma. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wdai_01',
+                lesson_id: 'les_wdai_05_03',
+                question: 'Why are design tokens important in a design system?',
+                options: [
+                  'Changing one token updates every place it is used, in design and code',
+                  'They make the website load faster',
+                  'They replace the need for components',
+                  'They are required before a Figma file can be shared with developers or published',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wdai_17',
+                lesson_id: 'les_wdai_05_03',
+                question: 'Which is a semantic token?',
+                options: [
+                  '#a14f2c',
+                  'green-700',
+                  'action',
+                  '16px',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wdai_18',
+                lesson_id: 'les_wdai_05_03',
+                question: 'Which button state shows "Adding…" so people don’t press twice?',
+                options: [
+                  'Hover',
+                  'Focus',
+                  'Disabled',
+                  'Loading',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wdai_19',
+                lesson_id: 'les_wdai_05_03',
+                question: 'What does auto layout in Figma do?',
+                options: [
+                  'Arranges content with set spacing and padding, so frames grow to fit',
+                  'Generates a complete page design automatically from a short written text prompt',
+                  'Exports the design as a website',
+                  'Checks the design for accessibility',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wdai_20',
+                lesson_id: 'les_wdai_05_03',
+                question: 'You change the main product card component. What happens to its instances?',
+                options: [
+                  'Nothing; each must be edited by hand',
+                  'They update to match',
+                  'They are deleted',
+                  'They become separate components',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wdai_05',
+        course_id: 'crs_web_design_ai_12',
+        title: 'Module 6: Prototyping and testing',
+        position: 6,
+        lessons: [
+          {
+            id: 'les_wdai_06_01',
+            section_id: 'sec_wdai_05',
+            title: '6.1 Interactive prototypes and UI states',
+            type: 'article',
+            summary: 'Plan user flows, build a clickable prototype, design the empty, loading, error and success states, give clear feedback with microinteractions, and write error messages that help people fix problems.',
+            implementation_tip: 'For every screen, ask: what does this look like with nothing in it, while loading, and when something goes wrong?',
+            content: `### Interactive prototypes and UI states
+
+A static design shows what a page looks like; a **prototype** shows how it works. Prototypes let you test whole tasks with users before anything is built. In this lesson you'll learn to plan user flows, build clickable prototypes, design every **UI state** (not just the happy one), and write helpful feedback and error messages.
+
+#### 1. What a prototype is
+
+A prototype is a simulation of a product that people can click or tap through. It can be:
+
+| Kind | What it is | Good for |
+|---|---|---|
+| **Paper prototype** | Sketches you swap by hand as the "user" taps | Very early ideas |
+| **Clickable prototype** | Linked screens in a design tool | Testing tasks and flows |
+| **High-fidelity prototype** | Realistic design with transitions and interactions | Testing details, presenting to clients |
+| **Coded prototype** | A rough working version in code | Testing real data or complex interactions |
+
+For most usability testing, a clickable mid- or high-fidelity prototype is enough. It only needs to work for the **tasks you're testing**, not the whole site.
+
+#### 2. User flows
+
+A **user flow** is the path someone takes to complete a task. Map it before building the prototype:
+
+**Fern & Fig: "Find a pet-safe plant for a shady room and add it to your basket"**
+
+1. Home page → taps "Find my plant"
+2. Plant listing → taps the "Low light" filter
+3. Taps the "Pet-safe" filter → sees 6 results
+4. Taps "Calathea" → product page with care guide
+5. Taps "Add to basket" → confirmation
+6. Taps "Checkout" → guest checkout
+
+Also map **alternative paths**: what if they use search instead? What if no plants match both filters? What if the plant is sold out? These alternatives often reveal missing screens.
+
+#### 3. Building a clickable prototype
+
+In Figma and similar tools:
+
+1. Create a frame for each screen in the flow, using your components.
+2. Switch to **prototype mode** and connect hotspots (buttons, links, cards) to the next screen.
+3. Choose **triggers** (on tap, on hover) and **transitions** (instant, dissolve, slide).
+4. Set the **starting frame** and the device size, such as a phone.
+5. Use **interactive components** for things like toggles and filter chips, so they change state when tapped.
+6. Test it yourself on a real phone, using the tool's mobile viewer.
+
+Keep transitions simple and quick. Long, showy animations slow people down and can make some people feel unwell. Respect the "reduce motion" setting by keeping essential information available without animation.
+
+#### 4. The four UI states
+
+Designers often design only the "ideal" state: a page full of perfect content. Real interfaces spend a lot of time in other states.
+
+![Four UI states for the Fern and Fig plant list. Empty: no plants match your filters, with a button to clear filters. Loading: grey placeholder cards while plants load. Error: we could not load plants, with a Try again button. Success: Snake plant added to your basket, with a link to view the basket.](/lesson-images/web-design-ai/ui-states.svg)
+
+| State | When it happens | What to design |
+|---|---|---|
+| **Empty** | No data yet, or no results | Explain why and offer a next step: "No plants match these filters. Try removing 'Bright light'." with a **Clear filters** button |
+| **Loading** | Waiting for data | Placeholder ("skeleton") cards or a spinner, so people know something is happening |
+| **Error** | Something went wrong | Say what happened in plain words and how to fix it: "We couldn't load plants. Check your connection and **Try again**." |
+| **Success** | An action worked | Confirm clearly: "Snake plant added to your basket. **View basket**" |
+
+There are other states too: **partial** (only some data), **too much** (very long names, hundreds of results), **first use** (a new user with no history) and **offline**. Thinking about these early avoids nasty surprises when the site is built.
+
+#### 5. Feedback and microinteractions
+
+**Microinteractions** are small moments of feedback: a button changing colour when pressed, a heart filling when you save an item, a basket icon updating its count. They tell people their action worked.
+
+Good feedback is:
+- **Immediate**: within about a tenth of a second, so it feels connected to the action.
+- **Clear**: obvious what happened.
+- **Proportionate**: small actions get subtle feedback; big ones (like placing an order) get clear confirmation.
+- **Accessible**: not only visual; important messages should be announced to screen reader users too.
+
+On Fern & Fig, adding to the basket changes the button to "Adding…", then shows a short confirmation and updates the basket count. Without this, people tapped "Add to basket" several times and ended up with three plants.
+
+#### 6. Writing error messages
+
+Error messages are part of the design. A good error message:
+
+| Rule | Bad | Good |
+|---|---|---|
+| **Says what happened** | "Error 422" | "Your card was declined." |
+| **Says how to fix it** | "Invalid input" | "Enter a UK postcode, like SW1A 1AA." |
+| **Is polite and blame-free** | "You entered an illegal value" | "That date is in the past. Choose a future date." |
+| **Appears near the problem** | A message at the top of a long form | Next to the field, and summarised at the top |
+| **Doesn't rely on colour alone** | A red border only | An icon, a message and a red border |
+
+Also **prevent** errors where you can: use clear labels, show formats ("DD/MM/YYYY"), offer choices instead of free text, and don't clear the form when there's an error.
+
+#### 7. Using AI for prototypes and states
+
+AI can help you:
+
+- **Find missing states**: "Here's our plant listing page. List all the states this page might be in, including edge cases."
+- **Draft microcopy**: "Write an empty-state message for when no plants match the filters. Friendly, under 15 words, with a clear next step."
+- **Generate realistic test content**: long plant names, missing photos, very high prices, so you can see how designs cope.
+- **Build quick prototypes**: some tools can turn designs or descriptions into interactive prototypes or rough code.
+
+As always, review the output. AI-written messages can be vague, too cheerful for serious problems ("Oops! 🙈" on a payment error), or promise things your site can't do.
+
+#### Your turn
+
+1. Map the user flow for your project's main task, including at least two alternative paths.
+2. Build a clickable prototype of the main flow, on a phone frame.
+3. Design the empty, loading, error and success states for one key page.
+4. Rewrite three error messages on your site using the rules above.
+5. Test the prototype yourself on a real phone and fix anything awkward.
+
+#### Key points
+
+- Prototypes simulate how a product works, so you can test tasks before building.
+- Map user flows, including alternative paths, before building the prototype.
+- Clickable prototypes need only cover the tasks you're testing; keep transitions quick and respect reduced motion.
+- Design all UI states: empty, loading, error and success, plus edge cases like partial, too much, first use and offline.
+- Microinteractions give immediate, clear, proportionate and accessible feedback.
+- Good error messages say what happened and how to fix it, politely, near the problem, not by colour alone; prevent errors where possible.
+- AI helps find states, draft microcopy and generate test content, but review its tone and accuracy.`,
+            lecture_notes: `#### Key points
+- Prototype kinds: paper, clickable, high-fidelity, coded. Only needs the tasks you test.
+- User flow: Fern & Fig task path home → filters → product → add → checkout; plus alternatives (search, no results, sold out).
+- Building: frames, hotspots, triggers, transitions, starting frame, interactive components; test on a phone; keep motion short.
+- UI states: empty (why + next step), loading (skeletons), error (plain words + fix), success (clear confirmation). Also partial, too much, first use, offline.
+- Microinteractions: immediate (~0.1s), clear, proportionate, accessible. "Adding…" stopped double taps.
+- Error messages: what happened, how to fix, polite, near the problem, not colour alone; prevent errors.
+- AI: find states, draft microcopy, test content, quick prototypes; check tone and accuracy.
+
+#### Words to know
+- **Prototype:** an interactive simulation of a product.
+- **User flow:** the path a user takes to complete a task.
+- **UI state:** how an interface looks in a situation, such as empty or loading.
+- **Skeleton screen:** grey placeholder shapes shown while content loads.
+- **Microinteraction:** a small piece of feedback after an action.
+- **Microcopy:** short interface text such as button labels and messages.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_06_02',
+            section_id: 'sec_wdai_05',
+            title: '6.2 Usability testing and inclusive design',
+            type: 'article',
+            summary: 'Plan and run a simple usability test with about five people, measure task success and time, rate problems by severity, review your design for accessibility and design inclusively for permanent, temporary and situational needs.',
+            implementation_tip: 'When someone gets stuck in a test, stay quiet and count to ten. The most useful moments come just after the silence.',
+            content: `### Usability testing and inclusive design
+
+You can't tell whether a design works by looking at it: you have to watch real people use it. **Usability testing** is the most reliable way to find problems before launch, and it's cheaper than most people think. In this lesson you'll learn how to plan and run a simple test, how to make sense of the results, and how to review your design for accessibility and inclusion.
+
+#### 1. Why test?
+
+Designers know their designs too well to see the problems. In almost every usability test, people struggle with something the team thought was obvious. Testing turns opinions ("I think the filter is clear") into evidence ("4 of 5 people didn't see the filter").
+
+Research by usability experts has shown that testing with about **five users** finds most of the major problems in a design. It's better to run several small rounds (test, fix, test again) than one big one.
+
+#### 2. Planning a test
+
+![A six-step usability test plan: recruit about five people who match your users; write realistic tasks; ask them to think aloud; watch, do not help; record what happens, with permission; then rank the problems and fix the worst first.](/lesson-images/web-design-ai/test-plan.svg)
+
+1. **Recruit about five people** who match your users. For Fern & Fig: people who are new to plants, ideally including someone with a pet and someone who mostly uses a phone. Friends who are designers don't count.
+2. **Write realistic tasks**, based on real goals, without giving away the answer. Bad: "Click the Pet-safe filter." Good: "You have a cat and a shady bedroom. Find a plant you could buy."
+3. **Ask them to think aloud**: to say what they're looking at, thinking and expecting as they go.
+4. **Watch, don't help.** This is the hardest part. If they're stuck, ask "What would you do if you were at home?" rather than pointing.
+5. **Record what happens**, with their permission: notes, and ideally a screen and voice recording.
+6. **Rank the problems and fix the worst first.**
+
+Tests can be **in person** or **remote** (on a video call with screen sharing), and **moderated** (you're present and can ask questions) or **unmoderated** (people complete tasks alone using a testing tool). For beginners, moderated tests teach you the most.
+
+#### 3. Running a session
+
+A typical 30-minute session:
+
+| Part | Time | What happens |
+|---|---|---|
+| Welcome | 3 min | Explain the purpose, get consent, reassure them: "We're testing the design, not you. You can't do anything wrong." |
+| Background questions | 3 min | "Do you have any houseplants? How do you usually buy them?" |
+| Tasks | 15–20 min | Two to four tasks, thinking aloud |
+| Follow-up questions | 5 min | "What was easiest? What was most confusing?" |
+| Thank you | 2 min | Thank them; give any promised reward |
+
+Useful phrases: "What are you thinking now?", "What did you expect to happen?", "Tell me more about that." Avoid leading questions like "Did you find that easy?"
+
+#### 4. What to measure
+
+| Measure | How |
+|---|---|
+| **Task success** | Did they complete the task? (Yes, with difficulty, no) |
+| **Time on task** | How long it took |
+| **Errors** | Wrong turns, mistakes, dead ends |
+| **Observations** | Where they hesitated, what they said |
+| **Satisfaction** | A quick rating after each task, or a short questionnaire |
+
+Pay most attention to **what people do**, not what they say they like. People often say a design is "fine" just after struggling with it.
+
+#### 5. Fern & Fig's results
+
+The designer tested the old site and the new prototype with five people each, using the same task.
+
+![Usability test results for the task, find a pet-safe plant for a shady room and add it to your basket. On the old site 2 of 5 people succeeded, taking 4 minutes 10 seconds on average. On the new prototype 5 of 5 succeeded, taking 1 minute 20 seconds.](/lesson-images/web-design-ai/test-results.svg)
+
+| | Old site | New prototype |
+|---|---|---|
+| **Task success** | 2 of 5 | 5 of 5 |
+| **Average time** | 4 min 10 s | 1 min 20 s |
+
+The test also found problems with the prototype: two people didn't notice the "Help me choose" quiz, and one person thought "Easy care" meant "easy to deliver". The designer moved the quiz link higher and changed the label to "Easy to look after".
+
+With five people, numbers like these are **indications, not statistics**. They're very useful for finding and comparing problems, but don't present them as precise measurements.
+
+#### 6. Making sense of results
+
+After testing, list every problem and give it a **severity**:
+
+| Severity | Meaning | Example |
+|---|---|---|
+| **Critical** | Stops people completing the task | Checkout button hidden below a pop-up on phones |
+| **Serious** | Causes major delay or frustration | Filter not noticed by most people |
+| **Minor** | Small annoyance | Label slightly unclear |
+| **Suggestion** | Idea for improvement | "It would be nice to see the plant's size next to a person" |
+
+Fix critical and serious problems first, then test again. AI can help you **group observations** from notes into themes, but check every theme against your notes: AI sometimes invents or exaggerates findings.
+
+#### 7. Accessibility review
+
+Usability testing with five people won't catch every accessibility problem, so also review the design against accessibility guidelines. A practical checklist for designs:
+
+| Check | What to look for |
+|---|---|
+| **Contrast** | Text 4.5:1 (3:1 large); icons and borders 3:1 |
+| **Not colour alone** | Errors, links and states also use text, icons or underlines |
+| **Text size and zoom** | Body at least 16px; works at 200% zoom |
+| **Focus** | Visible focus states on every interactive element; logical tab order |
+| **Touch targets** | At least 44 by 44 pixels, with space between |
+| **Labels** | Every input has a visible label (not just a placeholder) |
+| **Headings** | A clear heading structure (one H1, then H2s and H3s in order) |
+| **Images** | Meaningful alt text; decorative images marked as such |
+| **Motion** | No flashing; animations can be reduced |
+| **Plain language** | Short sentences and familiar words |
+
+If you can, also test with people who use **assistive technology**, such as screen readers or keyboard-only navigation. They will find problems no checklist will.
+
+#### 8. Inclusive design
+
+Accessibility is about meeting needs; **inclusive design** is about designing for the full range of people from the start. A helpful idea is that disabilities can be:
+
+- **Permanent**: someone who is blind.
+- **Temporary**: someone with a broken arm.
+- **Situational**: someone holding a baby, or using a phone in bright sunlight.
+
+A design that works for one-handed use helps all three groups. Captions help deaf users and people on a noisy train. Clear language helps people with cognitive disabilities, people reading in a second language, and people who are tired or distracted.
+
+Inclusive design also means thinking about **different situations**: slow connections, older phones, different languages and cultures, and people who are new to the internet. For Fern & Fig, it led to guest checkout (no account needed), clear care information for beginners, and pages that load quickly on slow mobile connections.
+
+#### Your turn
+
+1. Write a test plan for your project: who you'll recruit, two or three realistic tasks, and what you'll measure.
+2. Run the test with at least three people (five if you can), thinking aloud. Don't help.
+3. List the problems with their severity and fix the critical and serious ones.
+4. Review your design against the accessibility checklist above.
+5. Test again with one or two new people and compare the results.
+
+#### Key points
+
+- Usability testing turns opinions into evidence; about five users find most major problems.
+- Plan: recruit matching users, write realistic tasks, ask people to think aloud, watch without helping, record, then rank and fix.
+- Measure task success, time, errors, observations and satisfaction; focus on what people do.
+- Fern & Fig's task success rose from 2 of 5 to 5 of 5, and time fell from 4 min 10 s to 1 min 20 s; small-sample numbers are indications.
+- Rate problems by severity and fix critical and serious ones first, then retest.
+- Review designs against an accessibility checklist, and test with assistive technology users where possible.
+- Inclusive design considers permanent, temporary and situational disabilities and different situations.`,
+            lecture_notes: `#### Key points
+- Test to replace opinion with evidence. ~5 users find most major problems; several small rounds.
+- Plan: recruit 5 matching users; realistic tasks (no answers given); think aloud; watch, don't help; record with permission; rank and fix.
+- Session: welcome and consent, background, 2–4 tasks, follow-up, thanks. Avoid leading questions.
+- Measures: success, time, errors, observations, satisfaction. Watch behaviour.
+- Fern & Fig: 2/5 → 5/5; 4m 10s → 1m 20s. Found quiz link missed, "Easy care" confusing → "Easy to look after". Indications, not statistics.
+- Severity: critical, serious, minor, suggestion.
+- Accessibility checklist: contrast, not colour alone, size and zoom, focus, targets, labels, headings, images, motion, plain language.
+- Inclusive: permanent, temporary, situational. Guest checkout, care info, fast pages.
+
+#### Words to know
+- **Usability testing:** watching real people try to complete tasks with a design.
+- **Think aloud:** asking participants to say what they're thinking as they work.
+- **Moderated test:** a test where a facilitator is present.
+- **Severity:** how serious a usability problem is.
+- **Assistive technology:** tools such as screen readers that help disabled people use computers.
+- **Inclusive design:** designing for the full range of people and situations from the start.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_06_03',
+            section_id: 'sec_wdai_05',
+            title: '6.3 Module 6 quiz',
+            type: 'quiz',
+            summary: 'Five questions on prototypes, states and usability testing. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wdai_21',
+                lesson_id: 'les_wdai_06_03',
+                question: 'No plants match the user’s filters. What should the empty state do?',
+                options: [
+                  'Show a blank page',
+                  'Show an error code',
+                  'Reload the page automatically until some matching plants appear',
+                  'Explain why and offer a next step, such as clearing filters',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wdai_22',
+                lesson_id: 'les_wdai_06_03',
+                question: 'Which error message is best?',
+                options: [
+                  '“Error 422”',
+                  '“Invalid input”',
+                  '“Enter a UK postcode, like SW1A 1AA.”',
+                  '“You entered an illegal value. Please try again later.”',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wdai_23',
+                lesson_id: 'les_wdai_06_03',
+                question: 'About how many users find most major problems in one round of testing?',
+                options: [
+                  'Five',
+                  'One',
+                  'Fifty',
+                  'Five hundred',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wdai_24',
+                lesson_id: 'les_wdai_06_03',
+                question: 'A test participant gets stuck. What should you do?',
+                options: [
+                  'Show them where to click so the test can carry on smoothly',
+                  'Ask what they would do if they were at home',
+                  'End the test immediately',
+                  'Tell them the answer and move on',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wdai_25',
+                lesson_id: 'les_wdai_06_03',
+                question: 'Someone holding a baby uses your site with one hand. What kind of disability is this?',
+                options: [
+                  'Permanent',
+                  'Temporary',
+                  'Situational',
+                  'Not a disability need at all',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_wdai_06',
+        course_id: 'crs_web_design_ai_12',
+        title: 'Module 7: Handoff and project',
+        position: 7,
+        lessons: [
+          {
+            id: 'les_wdai_07_01',
+            section_id: 'sec_wdai_06',
+            title: '7.1 Handoff to developers and AI-to-code',
+            type: 'article',
+            summary: 'Learn what a complete handoff includes (the design, the system and the why), how developers use inspect views and annotations, how to export assets, and how to check code generated by AI design-to-code tools.',
+            implementation_tip: 'Tab through any page built from your design. If you can’t see where you are or reach every button, it isn’t finished.',
+            content: `### Handoff to developers and AI-to-code
+
+A design only helps users once it's built. **Handoff** is how you pass your design to the people (or tools) who build it, with everything they need to build it correctly. In this lesson you'll learn what a good handoff includes, how developers use design files, how to export assets, and how to judge code generated by AI design-to-code tools.
+
+#### 1. Why handoff goes wrong
+
+Common problems when designs are built:
+
+- Spacing, sizes and colours are "nearly right" but not quite.
+- States (hover, focus, error, empty) were never designed, so the developer guesses.
+- The design only shows desktop, so the phone version is improvised.
+- The developer doesn't know *why* decisions were made, so "simplifies" something important.
+- Content in the design differs from the real content.
+
+Most of these are solved by a complete handoff and, above all, by **talking**.
+
+#### 2. What a good handoff includes
+
+![A good handoff has three parts. The design: final screens for phone and desktop, every state, and real content. The system: tokens, components with variants, and exported assets. The why: the goals, research findings and decisions behind the design. Plus a 20-minute walkthrough with the developer.](/lesson-images/web-design-ai/handoff.svg)
+
+| Part | Includes |
+|---|---|
+| **The design** | Final screens for phone and desktop (and tablet if different); every state (empty, loading, error, success, hover, focus, disabled); real content; annotated interactions |
+| **The system** | Design tokens and their names; components with variants; exported assets (icons, images, logos) |
+| **The why** | The problem, the users, key research findings and the reasons behind important decisions |
+
+And a **walkthrough**: a 20-minute call or meeting where you show the design, explain the flows, and answer questions. Developers often spot issues ("this filter would need a new database field") that are easier to solve together.
+
+#### 3. Developer view and specs
+
+Design tools have a **developer mode** or inspect view where developers can:
+
+- Select any element to see its **size, spacing, colours and fonts**.
+- See which **tokens or variables** are used (much better than raw values).
+- Copy **CSS or other code snippets** as a starting point.
+- **Download assets** that have been marked for export.
+- See which **component** an element is, and its properties.
+
+To make this work well, design carefully: use auto layout, variables and components consistently. A design built with random values and detached components produces messy specs.
+
+Annotate what the inspect view can't show:
+- **Behaviour**: "Filters apply instantly; the URL updates so results can be shared."
+- **Responsive rules**: "Cards: 1 column under 600px, 2 up to 1024px, then 3."
+- **Content rules**: "Plant names can be up to 40 characters; truncate with '…' after 2 lines."
+- **Accessibility**: "Filter chips are toggle buttons with aria-pressed; results count is announced."
+
+#### 4. Exporting assets
+
+| Asset | Format | Notes |
+|---|---|---|
+| Icons and logos | **SVG** | Sharp at any size, small, can be recoloured with CSS |
+| Photos | **WebP** or **AVIF** (with JPEG fallback if needed) | Export at the largest display size, plus smaller versions |
+| Illustrations | SVG if simple; WebP if complex | |
+| Favicons and app icons | PNG and SVG at required sizes | |
+
+Name files clearly and consistently: \`icon-pet-safe.svg\`, \`plant-snake-800.webp\`. Remove hidden layers and unnecessary detail from SVGs before export.
+
+#### 5. AI design-to-code
+
+Several tools can now turn designs, screenshots or descriptions into code. Some work as plugins in design tools; others are AI coding assistants that take an image or a description. They can save a lot of time, especially for simple pages and prototypes.
+
+But generated code needs checking just as carefully as AI-generated designs. Common problems:
+
+| Problem | What to look for |
+|---|---|
+| **Hard-coded values** | Raw colours and pixel values instead of your tokens |
+| **Fixed sizes** | Layouts with fixed widths and heights that break on other screens |
+| **Wrong elements** | Clickable \`div\`s instead of real \`button\` and \`a\` elements; missing form labels |
+| **Missing states** | No focus, hover, error or empty states |
+| **Poor accessibility** | Missing alt text, wrong heading order, no keyboard support |
+| **Messy structure** | Many nested wrappers, duplicated code, unclear names |
+| **Invented content or features** | Text and functions that weren't in the design |
+
+A quick comparison shows why the right elements matter:
+
+Generated (looks like a button but isn't one):
+
+\`\`\`jsx
+<div className="btn" onClick={addToBasket}>Add to basket</div>
+\`\`\`
+
+Better (a real button works with keyboards and screen readers):
+
+\`\`\`jsx
+<button type="button" className="btn" onClick={addToBasket}>
+  Add to basket
+</button>
+\`\`\`
+
+The \`div\` version can't be reached with the Tab key or activated with Enter or Space, and a screen reader won't announce it as a button.
+
+#### 6. Checking AI-generated code as a designer
+
+You don't need to be a developer to check the most important things:
+
+1. **Compare visually** with your design at phone, tablet and desktop widths.
+2. **Resize the browser window** slowly: does anything overlap or overflow?
+3. **Use only the keyboard**: Tab through the page. Can you reach and use everything? Is the focus visible?
+4. **Zoom to 200%**: is everything still readable and usable?
+5. **Run an automated accessibility checker** (several are built into browsers or free as extensions).
+6. **Check every state**: empty results, errors, loading.
+7. **Ask a developer to review** the code quality before it goes live.
+
+At Fern & Fig, the designer used an AI tool to generate the first version of the product card. It looked right, but the "Add to basket" was a clickable \`div\`, colours were hard-coded, and the card had a fixed height that cut off long plant names. The developer fixed these in an hour, much faster than writing from scratch, but they'd have gone live unnoticed without checking.
+
+#### 7. After handoff
+
+Handoff isn't the end of the designer's job:
+
+- **Stay available** for questions while it's built.
+- **Review the build** (design QA) before launch, using the checks above.
+- **Keep the design file and code in step** when changes are made.
+- **Measure** after launch against the goals you set in Module 2.
+
+#### Your turn
+
+1. Prepare a handoff for one page of your project: all screens and states, tokens, components and assets.
+2. Write annotations for behaviour, responsive rules, content rules and accessibility.
+3. Write a short "why" page: the problem, users, key findings and decisions.
+4. Generate code for one component with an AI tool, and check it with the seven checks above. List the problems you found.
+5. If you work with a developer, run a 20-minute walkthrough.
+
+#### Key points
+
+- Handoff passes everything needed to build the design correctly; talking matters most.
+- Include the design (all screens, states and real content), the system (tokens, components, assets) and the why, plus a walkthrough.
+- Developer view shows specs and tokens; annotate behaviour, responsive rules, content rules and accessibility.
+- Export icons as SVG and photos as WebP or AVIF, with clear names.
+- AI design-to-code saves time but often hard-codes values, uses fixed sizes and wrong elements, and misses states and accessibility.
+- Check generated code: visual comparison, resizing, keyboard, zoom, accessibility checker, states, developer review.
+- Stay involved after handoff: answer questions, review the build, keep files in step and measure results.`,
+            lecture_notes: `#### Key points
+- Handoff problems: nearly-right values, missing states, desktop only, no reasons, different content.
+- Handoff = the design (screens, states, real content, annotations) + the system (tokens, components, assets) + the why (problem, users, findings, decisions) + 20-minute walkthrough.
+- Developer view: sizes, spacing, colours, fonts, tokens, code snippets, assets, components. Needs consistent auto layout, variables, components.
+- Annotate behaviour, responsive rules, content rules, accessibility.
+- Assets: SVG icons/logos; WebP/AVIF photos; clear names.
+- AI-to-code issues: hard-coded values, fixed sizes, wrong elements (div vs button), missing states, accessibility, messy structure, invented content.
+- Checks: compare, resize, keyboard, 200% zoom, accessibility checker, states, developer review.
+- After: stay available, design QA, keep in step, measure.
+
+#### Words to know
+- **Handoff:** passing a design to developers with everything needed to build it.
+- **Developer mode / inspect:** a design tool view showing specs and code for each element.
+- **Annotation:** a note explaining behaviour or rules a design can't show.
+- **Design QA:** checking that the built product matches the design.
+- **Design-to-code:** tools that generate code from designs or descriptions.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_07_02',
+            section_id: 'sec_wdai_06',
+            title: '7.2 Worked project and your design case study',
+            type: 'article',
+            summary: 'Follow the full Fern & Fig redesign from brief to before-and-after, see where AI helped and where people were essential, then learn how to write a design case study and complete your own final project.',
+            implementation_tip: 'Show your messy sketches and rejected ideas in your case study. They prove how you think.',
+            content: `### Worked project and your design case study
+
+In this final lesson you'll see the whole Fern & Fig redesign from start to finish, so you can see how all the pieces of the course fit together. Then you'll learn how to present your own project as a **design case study**: the main way designers show their skills to clients and employers.
+
+#### 1. The brief
+
+Fern & Fig is an independent plant shop run by Sam. The shop is busy, but online sales are low and staff spend a lot of time answering the same questions by phone. Sam's first idea was: "Make the home page look nicer."
+
+#### 2. Research (Module 2)
+
+The designer interviewed six customers, talked to Sam and two staff, and watched three people try to buy a plant on the old site. They learned that:
+
+- most customers are **new to plants** and nervous about buying;
+- **light** and **pet safety** are the biggest questions;
+- people shop **on phones in the evening**;
+- **care information** builds confidence;
+- **requiring an account** put people off.
+
+This produced the persona **Maya** (a first-time plant owner in a low-light flat with a cat) and a journey map showing the biggest problems were in **browsing and choosing**, not the home page. The designer reframed the problem: *first-time plant owners need a way to find plants that will thrive in their home and be safe for their pets.*
+
+#### 3. Structure (Modules 2 and 3)
+
+- A card sort showed customers think in terms of **rooms and light**, not plant types.
+- The sitemap went from **11 menu items to 4**: Shop plants, Plant care, Workshops, About & visit.
+- Labels changed to customers' words ("Specimens" became "Shop plants").
+- Crazy 8s and wireframes led to **filter chips** for light, pets and care level, plus an optional "Help me choose" quiz.
+- AI-generated wireframes were useful starting points, but missed pet safety; the designer added it.
+
+#### 4. Visual design and system (Modules 4 and 5)
+
+- A **type scale** of 16/20/25/31/39/49, with a friendly serif for headings and a readable sans-serif for body text.
+- A **colour palette** with roles: cream backgrounds, deep green for headings and navigation, dark terracotta for actions.
+- The original terracotta failed contrast for button text, so a **darker terracotta** was created, reaching 5.7:1.
+- Real product photos; AI images only for small illustrations.
+- A mini design system with **tokens**, buttons with **all six states**, and a **product card** component with variants.
+
+#### 5. Prototype and testing (Module 6)
+
+- A clickable phone prototype with **empty, loading, error and success** states.
+- Usability testing with five people: task success went from **2 of 5** on the old site to **5 of 5**, and average time from **4 min 10 s to 1 min 20 s**.
+- Problems found and fixed: the quiz link was moved higher, and "Easy care" became "Easy to look after".
+- An accessibility review checked contrast, focus states, labels and touch targets.
+
+#### 6. Handoff and build (Module 7)
+
+- A handoff with screens and states, tokens, components, assets and the reasons behind decisions, plus a walkthrough with the developer.
+- AI-generated code for the product card was checked and fixed (a clickable \`div\`, hard-coded colours, a fixed height).
+- Design QA before launch, using keyboard, zoom and an accessibility checker.
+
+#### 7. Before and after
+
+![Fern and Fig before and after the redesign. Navigation: 11 menu items became 4 clear sections. Home page: six competing banners became one headline and one main action. Text contrast: grey at 2.8 to 1 became text at 8.7 to 1 and buttons at 5.7 to 1. Finding plants: no filters became filters for light, pets and care. Care information: missing became a care guide on every plant. Checkout: account required became guest checkout. Test task success: 2 of 5 became 5 of 5.](/lesson-images/web-design-ai/before-after.svg)
+
+| | Before | After |
+|---|---|---|
+| **Navigation** | 11 menu items | 4 clear sections |
+| **Home page** | Six competing banners | One headline and one main action |
+| **Text contrast** | Grey at 2.8:1 (fails) | Text at 8.7:1; buttons at 5.7:1 |
+| **Finding plants** | No filters | Filters for light, pets and care |
+| **Care information** | Missing | A care guide on every plant |
+| **Checkout** | Account required | Guest checkout |
+| **Test task success** | 2 of 5 | 5 of 5 |
+
+Notice that most of the improvements came from **research and structure**, not from making things "look nicer". The visual design matters, but it works because it supports the right structure.
+
+The team agreed to measure online orders and phone questions for three months after launch, against the goals set in Module 2. Results like these should be reported honestly: if something doesn't improve, that's useful to learn.
+
+#### 8. Where AI helped, and where it didn't
+
+| AI helped with | People were essential for |
+|---|---|
+| Drafting interview questions and summarising notes (checked against originals) | Talking to customers and understanding Maya's worries |
+| Generating wireframe variations | Choosing what mattered: pet safety, care info |
+| Suggesting font pairings and colour shades | Measuring contrast and testing on real phones |
+| Drafting microcopy and component documentation | Judging tone, accuracy and brand voice |
+| Generating a first version of component code | Checking accessibility and quality, and fixing problems |
+| Small illustrations | Real product photos and honest representation |
+
+AI made the work **faster**; research, judgement and testing made it **right**.
+
+#### 9. Your design case study
+
+A **case study** tells the story of a project: the problem, how you approached it, and what changed. It's the most important part of a design portfolio, because it shows **how you think**, not just what you made.
+
+![The structure of a design case study: the problem, the research, the design, the testing, the results, and your reflection on what you learned and would do differently.](/lesson-images/web-design-ai/case-study.svg)
+
+| Section | What to include | Length |
+|---|---|---|
+| **Problem** | The client or context, the goal, your role, the timeline | A short paragraph |
+| **Research** | Methods, key findings, persona and journey map | A few paragraphs and images |
+| **Design** | Sitemap, sketches, wireframes, visual design, key decisions and *why* | The longest section, with images |
+| **Testing** | What you tested, with whom, what you found and changed | A paragraph and a before/after |
+| **Results** | Measurable changes, or what you'll measure | A short list |
+| **Reflection** | What you learned, what you'd do differently | A short paragraph |
+
+Tips:
+- **Show your process**, including messy sketches and ideas you rejected, and explain why.
+- **Be honest about your role**, especially in team projects, and about how you used AI.
+- **Use real numbers** where you have them, and don't exaggerate small-sample results.
+- **Respect confidentiality**: get permission before sharing client work, and anonymise user research.
+- **Keep it scannable**: headings, short paragraphs, images with captions.
+- **Lead with the outcome**: a short summary at the top, for busy readers.
+
+#### Your turn: your final project
+
+Bring together everything from the course for your project site:
+
+1. **Research**: at least three interviews, a persona, a journey map and a problem statement.
+2. **Structure**: a sitemap and content priority list for the main page.
+3. **Wireframes**: phone and desktop, including at least one AI-generated option you judged.
+4. **Visual design**: a type scale, a palette with roles and checked contrast, and real images with alt text.
+5. **Design system**: tokens, a button with all states and one other component.
+6. **Prototype and test**: a clickable prototype of the main task, tested with at least three people.
+7. **Handoff**: annotated screens and states, and a short "why" page.
+8. **Case study**: a one-page case study using the structure above.
+
+#### Key points
+
+- The Fern & Fig redesign started with research, which changed the problem from "make the home page nicer" to helping first-time owners find the right plant.
+- Structure (sitemap, labels, filters) produced most of the improvement; visual design supported it.
+- Testing provided evidence: task success rose from 2 of 5 to 5 of 5.
+- AI made the work faster; research, judgement and testing made it right.
+- A case study covers problem, research, design, testing, results and reflection, showing how you think.
+- Be honest about your role, AI use and the size of your results; respect confidentiality.`,
+            lecture_notes: `#### Key points
+- Brief: low online sales, repeated phone questions; Sam wanted a nicer home page.
+- Research: six interviews; first-time owners; light and pets; phones in the evening; care info; accounts put people off. Persona Maya; journey low points in browsing and choosing.
+- Structure: card sort by room/light; 11 → 4 menu items; customers' words; filter chips + "Help me choose".
+- Visual and system: 16/20/25/31/39/49; cream/green/dark terracotta; 5.7:1 buttons; real photos; tokens, six button states, product card.
+- Testing: 2/5 → 5/5; 4m 10s → 1m 20s; fixed quiz link and "Easy to look after".
+- Handoff: design, system, why, walkthrough; AI code fixed (div, hard-coded colours, fixed height).
+- AI: faster. People: right.
+- Case study: problem, research, design, testing, results, reflection. Honest role, AI use and numbers; confidentiality; scannable; lead with outcome.
+
+#### Words to know
+- **Case study:** the story of a design project from problem to results.
+- **Portfolio:** a collection of case studies showing a designer's work.
+- **Design QA:** checking that the built product matches the design.
+- **Reflection:** looking back at what you learned and would change.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_wdai_07_03',
+            section_id: 'sec_wdai_06',
+            title: '7.3 Module 7 quiz',
+            type: 'quiz',
+            summary: 'Five questions on handoff, AI-to-code and case studies. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_wdai_26',
+                lesson_id: 'les_wdai_07_03',
+                question: 'Which three parts make a good handoff?',
+                options: [
+                  'The logo, the colours and the fonts',
+                  'The design, the system and the why',
+                  'The code, the server and the domain',
+                  'The persona, the sitemap and the invoice',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_wdai_27',
+                lesson_id: 'les_wdai_07_03',
+                question: 'Which format is best for icons and logos?',
+                options: [
+                  'JPEG',
+                  'GIF',
+                  'SVG',
+                  'BMP',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_wdai_28',
+                lesson_id: 'les_wdai_07_03',
+                question: 'AI-generated code uses a clickable div for “Add to basket”. Why is that a problem?',
+                options: [
+                  'Divs are always invisible',
+                  'Divs make the page load much more slowly than buttons, especially on older phones',
+                  'It changes the button’s colour',
+                  'It can’t be reached or used with a keyboard and isn’t announced as a button',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_wdai_29',
+                lesson_id: 'les_wdai_07_03',
+                question: 'What produced most of Fern & Fig’s improvement?',
+                options: [
+                  'Research and structure, supported by the visual design',
+                  'A new logo and a fresh set of brand colours for the whole shop',
+                  'More animations',
+                  'Adding a chatbot',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_wdai_30',
+                lesson_id: 'les_wdai_07_03',
+                question: 'What should a design case study show most of all?',
+                options: [
+                  'Only the final screens',
+                  'How you think: the problem, process, decisions and results',
+                  'Every tool you used, with a screenshot of each one and its settings',
+                  'As many pages as possible',
+                ],
+                position: 5,
               },
             ],
           },
