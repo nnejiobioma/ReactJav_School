@@ -4,8 +4,7 @@
  * paid by bank transfer and start when the registrar approves the payment; they do
  * not renew automatically.
  *
- * PRICES ARE PLACEHOLDERS until the academy sets them. Change them here: the
- * checkout page, the course pages and the server all read them.
+ * Prices are in US dollars. Change them here: the checkout page, the course pages and the server all read them.
  */
 export type PassPlanId = 'monthly' | 'quarterly' | 'yearly';
 
@@ -21,9 +20,9 @@ export interface PassPlan {
 }
 
 export const PASS_PLANS: Record<PassPlanId, PassPlan> = {
-  monthly: { id: 'monthly', name: 'Monthly pass', price: 15, months: 1, note: 'All courses for 1 month' },
-  quarterly: { id: 'quarterly', name: '3-month pass', price: 40, months: 3, note: 'All courses for 3 months' },
-  yearly: { id: 'yearly', name: 'Yearly pass', price: 120, months: 12, note: 'All courses for 12 months' },
+  monthly: { id: 'monthly', name: 'Monthly pass', price: 10, months: 1, note: 'All courses for 1 month' },
+  quarterly: { id: 'quarterly', name: '3-month pass', price: 25, months: 3, note: 'All courses for 3 months' },
+  yearly: { id: 'yearly', name: 'Yearly pass', price: 80, months: 12, note: 'All courses for 12 months' },
 };
 
 export const PASS_PLAN_LIST: PassPlan[] = [PASS_PLANS.monthly, PASS_PLANS.quarterly, PASS_PLANS.yearly];
