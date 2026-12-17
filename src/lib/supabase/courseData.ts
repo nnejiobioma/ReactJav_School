@@ -18288,25 +18288,26 @@ Then build the smallest useful version, test it, and deploy it. A small app that
     instructor_id: 'usr_instructor_001',
     title: 'Deep Learning and Advanced Techniques',
     slug: 'deep-learning-and-advanced-techniques',
-    description: 'Master neural networks, backpropagation, Convolutional & Transformer architectures, parameter-efficient fine-tuning (LoRA / QLoRA), quantization, preference optimization (RLHF / DPO), and distributed GPU inference.',
+    description: 'Go inside the models. Learn how neural networks really work and how they learn, then build up step by step to the transformer, the design behind today’s large language models, and train a small one yourself in PyTorch. Then adapt open models to your own needs: fine-tune them with Hugging Face, LoRA and QLoRA on a free cloud GPU, align them with supervised fine-tuning and DPO, shrink them with quantisation and make them fast with caching, batching and distillation. Finish by evaluating, documenting and serving a model you fine-tuned yourself. Starts with a quick check of what you already know and ends with a timed final test.',
     category: 'Large Language Models',
     track: 'Large Language Models',
     level: 'Advanced',
-    outcome_hook: 'Fine-tune, quantize, and optimize deep neural networks and open-weight LLMs using LoRA, QLoRA, and DPO.',
-    duration_weeks: 12,
-    weekly_hours: '14-18 hrs/week',
+    outcome_hook: 'Understand how deep learning models work, then fine-tune, align, compress and evaluate open language models yourself.',
+    duration_weeks: 8,
+    weekly_hours: '4-5 hrs/week',
     skills: [
-      'Deep Neural Networks',
-      'Backpropagation & Optimizers',
-      'LoRA & QLoRA Fine-Tuning',
-      'DPO & RLHF Alignment',
-      'Model Quantization',
-      'Multi-Modal Transformers',
+      'Neural Networks & Backpropagation',
+      'PyTorch & GPUs',
+      'CNNs, RNNs & Attention',
+      'Transformers',
+      'Fine-tuning with LoRA & QLoRA',
+      'SFT, RLHF & DPO',
+      'Quantisation & Fast Inference',
+      'Model Evaluation & Licensing',
     ],
-    sponsorship_note: 'Sponsored / $5/mo',
     is_now_open: true,
     is_popular: false,
-    cohort_date: 'May 2026',
+    cohort_date: 'Rolling Admissions',
     price: 59.99,
     thumbnail_url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
     is_published: true,
@@ -18314,70 +18315,4453 @@ Then build the smallest useful version, test it, and deploy it. A small app that
     enrollments_count: 2740,
     average_rating: 4.95,
     reviews_count: 350,
+    final_exam_id: 'cbt_deep_learning_09',
+    content_version: 2,
     instructor: DEFAULT_INSTRUCTOR_PROFILE,
     sections: [
       {
-        id: 'sec_dla_01',
+        id: 'sec_dla_00',
         course_id: 'crs_deep_learning_advanced_09',
-        title: 'Module 1: Neural Networks, Gradients & Parameter-Efficient Fine-Tuning (PEFT)',
+        title: 'Module 1: Getting started',
         position: 1,
         lessons: [
           {
-            id: 'les_dla_01_01',
-            summary:
-              'Deep learning uses layers of simple maths units, loosely inspired by the brain, to learn from examples. This lesson explains how such a network makes a guess, measures how wrong it was, and adjusts itself a little each time to improve.',
-            section_id: 'sec_dla_01',
-            title: '1.1 Deep Neural Networks, Loss Landscapes, Backpropagation & AdamW',
-            type: 'video',
-            video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
-            content: 'Understand forward passes, automatic differentiation, vanishing gradients, layer normalization, and modern optimizers.',
-            duration_seconds: 620,
+            id: 'les_dla_00_00',
+            section_id: 'sec_dla_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each of the eight modules, a suggested eight-week study plan, what you need before you start, how the quizzes and the final test work, and exactly what you need to do to pass.',
+            implementation_tip: 'Set up Google Colab with a GPU before you start Module 1, and make a folder in Google Drive for your notebooks and checkpoints.',
+            content: `### Welcome to Deep Learning and Advanced Techniques
+
+Welcome, and thank you for joining! In the earlier courses you learned how to use AI models and build apps on top of them. In this course you'll go **inside the models**. You'll learn how neural networks actually work and how they learn, then build up step by step to the transformer, the design behind today's large language models. Then comes the most practical part: **adapting open models to your own needs**. You'll fine-tune them with LoRA and QLoRA, align them with preference data, shrink them with quantisation and make them run fast. By the end, you'll have fine-tuned, tested and served a small open model of your own.
+
+Please read this guide before you start. It explains how the course works, what's in each module, what you need, and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Explain how a neural network turns inputs into predictions, and how it learns from its mistakes.
+- Work with tensors in PyTorch and run code on a free cloud GPU.
+- Choose sensible optimisers and learning rates, and spot and fix overfitting.
+- Explain convolutional networks, recurrent networks and attention, and why transformers replaced RNNs.
+- Describe every part of a transformer, and train a small one yourself.
+- Fine-tune pre-trained models with Hugging Face, including LoRA and QLoRA.
+- Explain how chat assistants are made with supervised fine-tuning, RLHF and DPO, and run SFT and DPO yourself.
+- Make models smaller and faster with quantisation, caching, batching and distillation.
+- Evaluate a model properly, check its licence and release it responsibly.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Advanced. You need Python and the basics of machine learning (see section 8) |
+| **Length** | 8 weeks at about 4 to 5 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | 8 |
+| **Lessons** | This guide, 16 reading lessons and 8 quizzes |
+| **Reading time** | About 7.5 hours, plus time to run the code and train models |
+| **Final test** | 48 questions, 75 minutes, 70% to pass |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. There are no live classes to attend, so you can study whenever it suits you.
+
+Every reading lesson has the same layout:
+
+1. **A short summary** at the top, telling you what the lesson covers.
+2. **The main lesson**, with diagrams, explanations, worked examples and **code you can copy and run**. Click any picture to see it larger.
+3. **A practice task**, usually an experiment to run or a piece of code to change.
+4. **Key points** that sum up the lesson.
+5. **A practical tip** to help you apply what you learned.
+
+Below each lesson you'll also find tabs for:
+
+- **Notes:** the key points and a "Words to know" list. These are ideal for revision.
+- **Your own study notes:** a space to write your thoughts. It saves automatically.
+- **Q&A:** where you can ask questions about the lesson.
+
+When you finish a reading lesson, click **Mark complete**. Quizzes are marked complete automatically when you pass. Your progress is shown in the course menu beside each lesson.
+
+**About the code.** The examples use **Python**, **PyTorch** and the **Hugging Face** libraries (transformers, datasets, peft and trl). You'll run them on **Google Colab**, which gives you a free GPU in your web browser, so you don't need a powerful computer. These libraries change quickly. If a name or setting in a lesson doesn't work, check the library's documentation for the version you have installed.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Time |
+|---|---|---|
+| **1. Getting started** | A starting quiz, how neural networks work, and your toolkit: PyTorch, tensors, GPUs and Colab | About 1 hour 15 minutes |
+| **2. How networks learn** | Loss, gradients and backpropagation; optimisers, learning rates, overfitting and how to prevent it | About 1 hour 10 minutes |
+| **3. Architectures** | Convolutional networks for images, and the journey from RNNs to attention | About 1 hour |
+| **4. Transformers** | Every part of a transformer, and training a small one in PyTorch | About 1 hour 10 minutes |
+| **5. Fine-tuning** | Transfer learning, full fine-tuning with Hugging Face, and LoRA and QLoRA | About 1 hour 10 minutes |
+| **6. Alignment** | Supervised fine-tuning on instruction data, and learning from preferences with RLHF and DPO | About 1 hour |
+| **7. Efficient models** | Quantisation, and fast inference with caching, batching, distillation and multiple GPUs | About 1 hour |
+| **8. Putting it together** | Evaluating and releasing models responsibly, and a complete worked project | About 1 hour 10 minutes |
+
+The modules build on each other, so take them in order.
+
+#### 5. A suggested study plan
+
+| Week | Study | About |
+|---|---|---|
+| **Week 1** | This guide and Module 1, including setting up Colab | 4 hours |
+| **Week 2** | Module 2 | 4 hours |
+| **Week 3** | Module 3 | 4 hours |
+| **Week 4** | Module 4, including training your small transformer | 5 hours |
+| **Week 5** | Module 5 | 5 hours |
+| **Week 6** | Module 6 | 4 hours |
+| **Week 7** | Module 7 | 4 hours |
+| **Week 8** | Module 8, finish your own fine-tuned model, revise, then take the final test | 5 hours |
+
+Training runs take time, so start a run, then read on while it works. If you fall behind, don't worry: there are no deadlines, and you can pick up wherever you left off.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz (lesson 1.1)** is not graded. It shows you what you already know. Choose "I'm not sure" whenever you don't know an answer, rather than guessing. Each explanation tells you which module covers that topic.
+
+**Module quizzes** come at the end of Modules 2 to 8:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, read the explanations, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 8:
+
+- **48 questions** covering all eight modules, 6 from each.
+- **75 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 34 out of 48**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass Deep Learning and Advanced Techniques, you need to:
+
+1. **Complete every lesson**, marking each reading lesson complete.
+2. **Pass all seven module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+We also strongly encourage you to do the **practice tasks** and to fine-tune a model of your own in Module 8. They aren't graded, but a model you trained and tested yourself is the best proof of what you've learned, and something you can show employers.
+
+#### 8. What you'll need
+
+- **Python:** you should be comfortable with functions, classes, loops, lists and dictionaries, and with installing packages.
+- **Machine learning basics:** training and test data, features and labels, and what overfitting means. Our **Machine Learning Essentials** course covers all of this. Some school maths helps too (multiplying, powers and the idea of a slope), but every formula is explained in words.
+- **A Google account**, for Google Colab. The free tier gives you a GPU for a few hours at a time, which is enough for every exercise in this course. Colab's paid plans give faster GPUs and longer sessions, but you don't need them.
+- **A free Hugging Face account**, to download some models and, if you like, share your own.
+- **A computer with a modern web browser.** All the code runs in Colab, so you don't need a powerful computer or a GPU of your own.
+
+**A note on safety and privacy:** never put passwords, access tokens or private personal data in a notebook you share, or in a lesson's Q&A. Lesson 1.3 shows you how to keep your Hugging Face token safe in Colab.
+
+#### 9. Tips for success
+
+- **Take the starting quiz honestly.** It helps you see where to focus.
+- **Run the code, then break it.** Change a number, a shape or a setting and see what happens. That's where the understanding comes from.
+- **Print shapes.** Most deep learning bugs are tensors with the wrong shape. \`print(x.shape)\` is your best friend.
+- **Start small.** Get a tiny version working in a minute before you start a long run.
+- **Save your work.** Colab sessions end. Save notebooks and checkpoints to Google Drive or the Hugging Face Hub.
+- **Revise before the final test.** Go through each lesson's Notes tab and retake any quiz you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson or your code:** use the **Q&A** tab under that lesson. Include the error message, but never a token or password.
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz** in lesson 1.1. Enjoy the course!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: 8 modules, 16 reading lessons and 8 quizzes, over about 8 weeks at 4 to 5 hours a week.
+- Each lesson has a summary, the main lesson with diagrams and code, a practice task, key points and a tip. Use the Notes tab for revision.
+- Code uses Python, PyTorch and Hugging Face (transformers, datasets, peft, trl), run on a free Google Colab GPU.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 48 questions, a 75-minute timer and a 70% pass mark (at least 34 correct). It submits automatically when time runs out.
+- To pass: complete every lesson, pass every module quiz and pass the final test.
+- You need Python, machine learning basics, a Google account and a free Hugging Face account.
+
+#### Your checklist
+- Read this guide.
+- Take the starting quiz.
+- Set up Google Colab with a GPU in lesson 1.3.
+- Work through Modules 1 to 8 in order, marking each lesson complete.
+- Pass each module quiz (70%).
+- Revise, then pass the final test (70%).`,
+            duration_seconds: 600,
             position: 1,
             is_free_preview: true,
             is_completed: false,
           },
           {
-            id: 'les_dla_01_02',
-            summary:
-              'Retraining a whole AI model is very expensive. This lesson shows cheaper ways to customise one: LoRA adds small extra parts to train while the main model stays unchanged, and QLoRA also shrinks the model so it can be trained on a single graphics card. DPO teaches the model which of two answers people prefer.',
-            section_id: 'sec_dla_01',
-            title: '1.2 Fine-Tuning LLMs with LoRA, QLoRA & Direct Preference Optimization (DPO)',
-            type: 'article',
-            content: `### Parameter-Efficient Fine-Tuning (PEFT) & Alignment
-
-Updating all billions of parameters in a modern foundation model is prohibitively expensive. **LoRA (Low-Rank Adaptation)** freezes the base model weights and injects tiny trainable rank-decomposition matrices into the attention layers.
-
-#### Key Techniques Covered:
-- **LoRA & QLoRA**: Fine-tune 7B–70B models on a single GPU by combining 4-bit NormalFloat quantization (\`NF4\`) with low-rank adapters.
-- **Direct Preference Optimization (DPO)**: Align models directly on human preference pairs (\`chosen\` vs. \`rejected\` responses) without training a separate reward model.`,
-            duration_seconds: 490,
+            id: 'les_dla_00_01',
+            section_id: 'sec_dla_00',
+            title: '1.1 Starting quiz: what do you already know?',
+            type: 'quiz',
+            summary: 'This quick check is not graded. It shows what you already know before you start. Choose "I’m not sure" whenever you are unsure, and read each explanation to see which module covers that topic.',
+            duration_seconds: 600,
             position: 2,
+            is_free_preview: true,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_dla_pre_1',
+                lesson_id: 'les_dla_00_01',
+                question: 'What does an activation function such as ReLU add to a neural network?',
+                options: [
+                  'A permanent store for the training data inside the network',
+                  'Non-linearity, so layers can learn curved patterns',
+                  'Extra memory on the GPU',
+                  'A faster way to load images',
+                  'I’m not sure',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_dla_pre_2',
+                lesson_id: 'les_dla_00_01',
+                question: 'Why is deep learning usually run on GPUs?',
+                options: [
+                  'GPUs store more files than CPUs',
+                  'GPUs are needed to connect to the internet',
+                  'GPUs do many simple sums in parallel, ideal for matrix maths',
+                  'GPUs make every model more accurate than a CPU could ever be',
+                  'I’m not sure',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_dla_pre_3',
+                lesson_id: 'les_dla_00_01',
+                question: 'What does backpropagation work out?',
+                options: [
+                  'The best size for the dataset',
+                  'How many layers the network will need in total',
+                  'The final accuracy on the test set',
+                  'The gradient of the loss for every weight',
+                  'I’m not sure',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_dla_pre_4',
+                lesson_id: 'les_dla_00_01',
+                question: 'Validation loss rises while training loss keeps falling. What is happening?',
+                options: [
+                  'Overfitting',
+                  'Underfitting',
+                  'The learning rate is too small',
+                  'The GPU is too slow',
+                  'I’m not sure',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_dla_pre_5',
+                lesson_id: 'les_dla_00_01',
+                question: 'Which kind of network slides small learned filters across an image?',
+                options: [
+                  'A recurrent neural network',
+                  'A convolutional network',
+                  'A decision tree',
+                  'A reward model',
+                  'I’m not sure',
+                ],
+                position: 5,
+              },
+              {
+                id: 'q_dla_pre_6',
+                lesson_id: 'les_dla_00_01',
+                question: 'What does self-attention let each token do?',
+                options: [
+                  'Skip the embedding layer',
+                  'Read only the next token',
+                  'Take information from other tokens, weighted by relevance',
+                  'Store a full copy of the training set for later use by the model',
+                  'I’m not sure',
+                ],
+                position: 6,
+              },
+              {
+                id: 'q_dla_pre_7',
+                lesson_id: 'les_dla_00_01',
+                question: 'Why does LoRA need far less memory than full fine-tuning?',
+                options: [
+                  'It deletes half of the layers',
+                  'It trains on far fewer examples than full fine-tuning does',
+                  'It only works on small models',
+                  'It freezes the model and trains small extra matrices',
+                  'I’m not sure',
+                ],
+                position: 7,
+              },
+              {
+                id: 'q_dla_pre_8',
+                lesson_id: 'les_dla_00_01',
+                question: 'What does DPO train a model on?',
+                options: [
+                  'Pairs of better and worse answers',
+                  'Images with labels',
+                  'Raw web text only',
+                  'A long list of banned words and phrases',
+                  'I’m not sure',
+                ],
+                position: 8,
+              },
+              {
+                id: 'q_dla_pre_9',
+                lesson_id: 'les_dla_00_01',
+                question: 'Roughly how much memory do the weights of a 7B model need at 4-bit?',
+                options: [
+                  'About 28 GB',
+                  'About 3.5 GB',
+                  'About 14 GB',
+                  'About 700 MB',
+                  'I’m not sure',
+                ],
+                position: 9,
+              },
+              {
+                id: 'q_dla_pre_10',
+                lesson_id: 'les_dla_00_01',
+                question: 'A model fine-tuned from a research-only base model is:',
+                options: [
+                  'Free for any commercial use',
+                  'Owned outright by whoever fine-tuned it, with no conditions',
+                  'Still bound by the research-only licence',
+                  'Automatically open source',
+                  'I’m not sure',
+                ],
+                position: 10,
+              },
+            ],
+          },
+          {
+            id: 'les_dla_01_01',
+            section_id: 'sec_dla_00',
+            title: '1.2 Neural networks: neurons, layers and the forward pass',
+            type: 'article',
+            summary: 'Go from one artificial neuron to a whole network. This lesson explains weights, biases and activation functions with worked numbers, how layers become matrix multiplications, how to count parameters, how softmax turns scores into probabilities, and what happens in a forward pass.',
+            implementation_tip: 'Whenever you meet a new network, count its parameters by hand for one layer. It is the quickest way to check you understand its shape.',
+            content: `### Neural networks: neurons, layers and the forward pass
+
+Every model in this course, from a small image classifier to a large language model, is a **neural network**. The name sounds mysterious, but the idea underneath is simple: lots of small, identical units that each do a little arithmetic, connected together in layers. This lesson takes you from one unit to a whole network, and shows exactly what happens when a network makes a prediction.
+
+#### 1. From machine learning to deep learning
+
+In Machine Learning Essentials you met models such as linear regression and decision trees. They work well when a person has already turned the data into useful **features**: the size of a house, the number of bedrooms, the age of a customer.
+
+But much of the world's data doesn't come as neat features. A photo is millions of pixel values. A sentence is a string of words whose meaning depends on their order. Writing rules to turn pixels into "this is a cat" is close to impossible.
+
+**Deep learning** solves this by letting the model **learn its own features**. A deep network has many layers. Early layers learn simple patterns, such as edges in a photo; later layers combine them into more complex ideas, such as eyes, faces or whole objects. "Deep" just means "many layers".
+
+| | Classic machine learning | Deep learning |
+|---|---|---|
+| **Features** | Designed by people | Learned by the model |
+| **Best for** | Tables of numbers | Images, sound, text, video |
+| **Data needed** | Hundreds to thousands of rows | Usually thousands to billions of examples |
+| **Computing power** | A laptop is fine | Usually needs a GPU |
+| **Easy to explain?** | Often yes | Usually hard |
+
+For a spreadsheet of customer data, classic methods such as gradient-boosted trees are often still the best choice. Deep learning shines when the input is raw: pixels, sound waves or text.
+
+#### 2. One artificial neuron
+
+The building block of a network is the **neuron** (also called a unit). It does three things:
+
+1. **Multiplies each input by a weight.** The weight says how much that input matters, and whether it pushes the result up (positive weight) or down (negative weight).
+2. **Adds everything up, plus a bias.** The bias is an extra number that shifts the total up or down.
+3. **Passes the total through an activation function**, which decides what the neuron outputs.
+
+![One neuron. Three inputs, 2, 1 and 3, are multiplied by weights 0.5, minus 1 and 0.25, added together with a bias of 0.5 to give 1.25, then passed through a ReLU activation, which outputs 1.25.](/lesson-images/deep-learning/neuron.svg)
+
+Let's check the sum in the diagram step by step:
+
+| Input | Weight | Input × weight |
+|---|---|---|
+| 2 | 0.5 | 1.0 |
+| 1 | −1 | −1.0 |
+| 3 | 0.25 | 0.75 |
+| | **Sum** | **0.75** |
+| | **+ bias 0.5** | **1.25** |
+
+The activation here is **ReLU**, which keeps positive numbers and turns negative numbers into 0. Since 1.25 is positive, the output is 1.25. If the sum had been −0.4, the output would have been 0.
+
+The weights and the bias are the neuron's **parameters**. At the start they're random. **Training** means finding values for them that make the network's predictions good. That's what Module 2 is about.
+
+#### 3. Layers and networks
+
+A single neuron can't do much. The power comes from connecting many of them in **layers**:
+
+- The **input layer** is just the data: for example, the pixel values of an image, or numbers that represent words.
+- **Hidden layers** sit in the middle. Each neuron takes every output of the layer before as its inputs. They're "hidden" because you never see their values directly.
+- The **output layer** gives the answer: for example, one score for each possible class.
+
+![A small network: an input layer of 3 numbers, two hidden layers of 4 neurons each, and an output layer of 2 scores. Every neuron connects to every neuron in the next layer. Data flows forward from left to right.](/lesson-images/deep-learning/network-layers.svg)
+
+A layer where every neuron connects to every neuron in the previous layer is called a **fully connected** (or **dense**, or **linear**) layer.
+
+Let's count the parameters in the small network above. Each neuron has one weight per input, plus one bias:
+
+| Layer | Weights | Biases | Total |
+|---|---|---|---|
+| Input (3) → hidden 1 (4) | 3 × 4 = 12 | 4 | 16 |
+| Hidden 1 (4) → hidden 2 (4) | 4 × 4 = 16 | 4 | 20 |
+| Hidden 2 (4) → output (2) | 4 × 2 = 8 | 2 | 10 |
+| | | **Total** | **46** |
+
+So this tiny network has 46 parameters. A small language model has around half a billion; the largest models have hundreds of billions or more. The arithmetic is the same: just far more of it.
+
+#### 4. Layers are matrix multiplications
+
+Working out every neuron one at a time would be slow. In practice, a whole layer is calculated at once as a **matrix multiplication**. If the layer's input is a list of numbers \`x\`, its weights are a table \`W\` and its biases are a list \`b\`, then the layer computes:
+
+\`\`\`text
+output = activation(x · W + b)
+\`\`\`
+
+That's why deep learning needs so much multiplying of tables of numbers, and why GPUs, which are built to do exactly that very fast, are so important. You'll meet them in the next lesson.
+
+#### 5. Activation functions: why they matter
+
+What if we left out the activation function? Then every layer would just multiply and add. And here's the catch: **a stack of multiply-and-add layers can always be squashed into a single multiply-and-add layer.** A hundred layers would be no more powerful than one. The network could only ever draw straight lines through the data.
+
+Activation functions add a bend, so the network can learn curves, edges, shapes and other complicated patterns. They're what let depth pay off.
+
+![Three activation functions. ReLU is zero for negative inputs and a straight line for positive ones. Sigmoid squashes any input to between 0 and 1. GELU is a smooth version of ReLU used in transformers.](/lesson-images/deep-learning/activations.svg)
+
+| Activation | What it does | Where you'll see it |
+|---|---|---|
+| **ReLU** | Keeps positives, turns negatives into 0 | Hidden layers of many networks, especially for images |
+| **Sigmoid** | Squashes any number to between 0 and 1 | Output layer for yes/no questions |
+| **Tanh** | Squashes any number to between −1 and 1 | Older recurrent networks |
+| **GELU** and **SiLU** | Smooth versions of ReLU | Transformers and modern language models |
+
+#### 6. The output layer and softmax
+
+For a classification task, such as "is this photo a cat, a dog or a fox?", the output layer gives one raw score per class. These raw scores are called **logits**. They can be any number, positive or negative, so they're hard to read.
+
+**Softmax** turns logits into **probabilities** that are all between 0 and 1 and add up to 1. It raises *e* (about 2.718) to the power of each score, then divides each result by the total:
+
+| Class | Logit | e^logit | Probability |
+|---|---|---|---|
+| Cat | 3.0 | 20.1 | 20.1 ÷ 22.1 = **0.91** |
+| Dog | 0.5 | 1.6 | 1.6 ÷ 22.1 = **0.07** |
+| Fox | −1.0 | 0.4 | 0.4 ÷ 22.1 = **0.02** |
+| | | **Total 22.1** | **1.00** |
+
+The highest logit always gets the highest probability, and bigger gaps between logits make the model more confident. Language models do exactly this too: their output layer has one logit for every token in the vocabulary (often more than 100,000), and softmax turns them into the probability of each possible next token.
+
+#### 7. The forward pass
+
+Putting it all together, a **forward pass** is the journey of one input through the network:
+
+1. The input data (numbers) enters the input layer.
+2. Each hidden layer multiplies by its weights, adds its biases and applies its activation.
+3. The output layer produces logits.
+4. Softmax (or sigmoid) turns the logits into probabilities.
+
+That's all a network does when it makes a prediction, whether it's recognising a face or writing the next word of a sentence. Using a trained network to make predictions like this is called **inference**.
+
+#### 8. Why does this work at all?
+
+It's reasonable to wonder how multiplying and adding can recognise a cat. Two ideas help:
+
+- **Enough neurons can approximate almost any pattern.** Mathematicians have shown that a network with enough neurons can get as close as you like to almost any smooth relationship between inputs and outputs. Depth makes this far more efficient: deep networks build complex patterns out of simpler ones, layer by layer.
+- **The weights are learned from data, not written by hand.** Nobody tells the network what an edge or an ear looks like. Training adjusts millions of weights until the network's outputs match the examples. Module 2 shows how.
+
+#### Practice task
+
+Work these out with a calculator or on paper:
+
+1. A neuron has inputs 1, 4 and −2, weights 0.5, 0.25 and 1, and a bias of −1. What is the total before the activation? What does ReLU output? (Answer: 0.5 + 1 − 2 − 1 = −1.5, so ReLU outputs 0.)
+2. How many parameters does a fully connected layer with 10 inputs and 5 outputs have? (Answer: 10 × 5 weights + 5 biases = 55.)
+3. A network's logits for three classes are 2, 2 and 0. Without exact sums, which two classes get equal probabilities, and is the third higher or lower?
+
+#### Key points
+
+- Deep learning lets models learn their own features from raw data such as pixels, sound and text. "Deep" means many layers.
+- A neuron multiplies its inputs by weights, adds a bias and applies an activation function.
+- Layers of neurons form a network: input, hidden and output layers. A whole layer is calculated as one matrix multiplication.
+- Weights and biases are the parameters. Training finds good values for them.
+- Activation functions such as ReLU and GELU add the bends that let depth pay off.
+- Softmax turns the output layer's logits into probabilities that add up to 1.
+- A forward pass sends an input through every layer to get a prediction.`,
+            lecture_notes: `#### Key points
+- Classic ML needs hand-made features; deep learning learns features from raw data, layer by layer.
+- Neuron: output = activation(sum of input × weight + bias).
+- Layer = matrix multiplication: activation(x · W + b). Parameters per dense layer = inputs × outputs + outputs.
+- Without activations, many layers collapse into one linear layer.
+- Common activations: ReLU (hidden layers), sigmoid (yes/no outputs), GELU and SiLU (transformers).
+- Logits are raw scores; softmax turns them into probabilities that add up to 1.
+- Forward pass = input → layers → logits → probabilities. Using a trained model is called inference.
+
+#### Words to know
+- **Neuron (unit):** a small unit that multiplies inputs by weights, adds a bias and applies an activation.
+- **Weight:** a number saying how much an input matters to a neuron.
+- **Bias:** an extra number added to a neuron's total.
+- **Parameters:** all the weights and biases a network learns.
+- **Hidden layer:** a layer between the input and the output.
+- **Dense (fully connected) layer:** a layer where every neuron connects to every input.
+- **Activation function:** a function that adds non-linearity, such as ReLU or GELU.
+- **Logits:** the raw scores from the output layer, before softmax.
+- **Softmax:** a function that turns logits into probabilities that add up to 1.
+- **Forward pass:** running an input through the network to get a prediction.
+- **Inference:** using a trained model to make predictions.`,
+            duration_seconds: 1500,
+            position: 3,
             is_free_preview: true,
             is_completed: false,
           },
           {
-            id: 'les_dla_01_03',
-            summary:
-              'A short quiz to check what you have learned so far. It asks how LoRA saves so much computer memory when you customise a model.',
-            section_id: 'sec_dla_01',
-            title: '1.3 Checkpoint Quiz: Deep Learning & PEFT',
-            type: 'quiz',
-            duration_seconds: 240,
-            position: 3,
+            id: 'les_dla_00_03',
+            section_id: 'sec_dla_00',
+            title: '1.3 Your toolkit: PyTorch, tensors, GPUs and Colab',
+            type: 'article',
+            summary: 'Set up Google Colab with a free GPU and learn the PyTorch basics you will use all course: creating and reshaping tensors, number formats and memory, moving data to the GPU, and building and running your first network, plus fixes for the most common errors.',
+            implementation_tip: 'When something breaks, print the shape, dtype and device of every tensor involved. Most bugs show up immediately.',
+            content: `### Your toolkit: PyTorch, tensors, GPUs and Google Colab
+
+Before you can train networks, you need the right tools. This lesson sets you up with **Google Colab**, a free online notebook with a GPU, and introduces **PyTorch**, the library used for most deep learning research and for the Hugging Face tools you'll use later. You'll learn to create and reshape **tensors**, move them to the GPU, and build and run your first network in a few lines of code.
+
+#### 1. Why PyTorch?
+
+There are two big deep learning libraries: **PyTorch** (from Meta, now run by the PyTorch Foundation) and **TensorFlow** with Keras (from Google). **JAX** (also from Google) is popular in research. They all do the same core jobs:
+
+- store numbers in **tensors** and do fast maths on them;
+- run that maths on a **GPU**;
+- work out **gradients** automatically, which is how networks learn (Module 2);
+- provide ready-made **layers**, loss functions and optimisers.
+
+This course uses PyTorch because it's the most widely used for research and for language models, and because the Hugging Face libraries are built on it. The ideas carry over to the others.
+
+#### 2. Setting up Google Colab
+
+**Google Colab** gives you a Jupyter notebook in your browser, running on Google's computers, with PyTorch already installed.
+
+1. Go to **colab.research.google.com** and sign in with your Google account.
+2. Click **New notebook**.
+3. Open the **Runtime** menu, choose **Change runtime type**, select **T4 GPU** and click **Save**.
+4. In the first cell, type the code below and press **Shift + Enter** to run it.
+
+\`\`\`python
+import torch
+
+print(torch.__version__)
+print("GPU available:", torch.cuda.is_available())
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0))
+\`\`\`
+
+You should see \`GPU available: True\` and the name **Tesla T4**. If it says \`False\`, check the runtime type again.
+
+A few things to know about the free tier:
+
+- **Sessions end.** After a period of inactivity, or after several hours, your session stops and everything in memory is lost. **Save important files to Google Drive** or the Hugging Face Hub.
+- **GPU time is limited.** If you use a lot, Colab may not give you a GPU for a while. Switch the runtime back to CPU when you're only reading or writing code.
+- **The T4 has 16 GB of GPU memory** (about 15 GB usable). That's enough for every exercise here, including fine-tuning small language models with QLoRA.
+
+To install extra libraries in Colab, start a cell with \`!\`, which runs it as a shell command:
+
+\`\`\`bash
+!pip install -q -U transformers datasets peft trl bitsandbytes accelerate
+\`\`\`
+
+The \`-U\` flag upgrades any older versions Colab already has. The code in this course was written for **transformers 5**, **peft 0.2x** and **trl 1.x**. After installing, choose **Runtime → Restart session** so Python loads the new versions.
+
+**Keeping tokens safe.** Some models on Hugging Face need you to log in with an **access token**. Never paste a token into a notebook cell. Instead, click the **key icon** in Colab's left sidebar, add a secret called \`HF_TOKEN\` with your token as its value, and allow the notebook to access it. The Hugging Face libraries pick it up automatically.
+
+#### 3. Tensors: the data structure of deep learning
+
+A **tensor** is a table of numbers with any number of dimensions. You already know the simple cases:
+
+![Tensors of different shapes: a scalar is a single number with shape (); a vector is a row of 4 numbers with shape (4,); a matrix is a grid with shape (3, 4); a 3-D tensor is a stack of grids with shape (3, 3, 4). A batch of 32 colour photos of 224 by 224 pixels has shape (32, 3, 224, 224).](/lesson-images/deep-learning/tensors.svg)
+
+The **shape** tells you the size of each dimension. Real data quickly gets more dimensions:
+
+| Data | Typical shape | Meaning |
+|---|---|---|
+| One house's features | (8,) | 8 numbers |
+| A batch of 64 houses | (64, 8) | 64 rows of 8 features |
+| A batch of 32 colour photos | (32, 3, 224, 224) | 32 images × 3 colour channels × height × width |
+| A batch of 16 sentences | (16, 128) | 16 sentences × 128 token IDs each |
+| A language model's hidden states | (16, 128, 896) | 16 sentences × 128 tokens × 896 numbers per token |
+
+Deep learning almost always works on **batches**: many examples at once. The first dimension is usually the batch size.
+
+#### 4. Working with tensors in PyTorch
+
+Run these examples in Colab, one cell at a time, and look at what each prints.
+
+\`\`\`python
+import torch
+
+a = torch.tensor([[1.0, 2.0, 3.0],
+                  [4.0, 5.0, 6.0]])
+print(a.shape)   # torch.Size([2, 3])
+print(a.dtype)   # torch.float32
+
+zeros = torch.zeros(2, 3)
+noise = torch.randn(2, 3)          # random numbers, mostly between -2 and 2
+steps = torch.arange(0, 10, 2)     # tensor([0, 2, 4, 6, 8])
+print(zeros, noise, steps, sep="\\n")
+\`\`\`
+
+**Maths works element by element**, and there's a special operator, \`@\`, for matrix multiplication:
+
+\`\`\`python
+x = torch.tensor([[1.0, 2.0],
+                  [3.0, 4.0]])
+print(x + 10)       # add 10 to every element
+print(x * x)        # multiply element by element
+print(x @ x)        # matrix multiplication
+print(x.sum(), x.mean(), x.max())
+print(x.sum(dim=0)) # sum down each column: tensor([4., 6.])
+\`\`\`
+
+**Reshaping** changes the shape without changing the numbers. You'll do this all the time:
+
+\`\`\`python
+t = torch.arange(12)          # shape (12,)
+print(t.view(3, 4))           # shape (3, 4)
+print(t.view(2, -1).shape)    # -1 means "work it out": (2, 6)
+print(t.view(3, 4).T.shape)   # .T swaps the two dimensions: (4, 3)
+print(t.unsqueeze(0).shape)   # add a dimension at the front: (1, 12)
+\`\`\`
+
+**Broadcasting** lets PyTorch combine tensors of different shapes when it makes sense. For example, adding a bias of shape (3,) to a batch of shape (64, 3) adds the same bias to every row. That's exactly what a layer's \`x · W + b\` needs.
+
+#### 5. Number formats (dtypes)
+
+Every tensor has a **dtype**, the format of its numbers. This matters a lot for memory and speed, and you'll meet it again in Modules 5 and 7.
+
+| dtype | Bytes per number | Used for |
+|---|---|---|
+| \`float32\` | 4 | The default. Safe and precise |
+| \`float16\` | 2 | Faster training and smaller models; can overflow with very large numbers |
+| \`bfloat16\` | 2 | Like float16 but with float32's range; popular for language models. Needs a newer GPU (not the T4) |
+| \`int64\` (long) | 8 | Whole numbers, such as token IDs and class labels |
+
+Halving the bytes per number halves the memory a model needs. A model with 1 billion parameters needs about 4 GB in float32, but only 2 GB in float16.
+
+#### 6. GPUs and moving data
+
+![A CPU has a few powerful cores, good at varied tasks one after another. A GPU has thousands of simple cores that do the same sum on many numbers at once. Training is mostly multiplying big tables of numbers, so a GPU is often many times faster.](/lesson-images/deep-learning/gpu-vs-cpu.svg)
+
+A CPU is like a few brilliant experts; a GPU is like thousands of helpers who can each do a simple sum. Multiplying two large matrices is millions of simple sums that don't depend on each other, which is perfect for a GPU. Most NVIDIA GPUs are programmed through a system called **CUDA**, which is why PyTorch calls the GPU \`"cuda"\`.
+
+In PyTorch, a tensor lives on one **device**. To use the GPU, move both the model and the data there:
+
+\`\`\`python
+device = "cuda" if torch.cuda.is_available() else "cpu"
+
+big = torch.randn(4000, 4000, device=device)
+result = big @ big                 # runs on the GPU
+print(result.device)               # cuda:0
+
+back_on_cpu = result.cpu()         # move back, e.g. to print or plot
+\`\`\`
+
+The most common error for beginners is mixing devices:
+
+\`\`\`text
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+\`\`\`
+
+It means one tensor is on the GPU and another on the CPU. Move them both with \`.to(device)\`.
+
+#### 7. Your first network in PyTorch
+
+PyTorch builds networks from **modules** in \`torch.nn\`. Here is the small network from lesson 1.2, with 3 inputs, two hidden layers of 4 neurons and 2 outputs:
+
+\`\`\`python
+import torch
+import torch.nn as nn
+
+class SmallNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.layers = nn.Sequential(
+            nn.Linear(3, 4),   # input -> hidden 1
+            nn.ReLU(),
+            nn.Linear(4, 4),   # hidden 1 -> hidden 2
+            nn.ReLU(),
+            nn.Linear(4, 2),   # hidden 2 -> output (2 logits)
+        )
+
+    def forward(self, x):
+        return self.layers(x)
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model = SmallNet().to(device)
+
+n_params = sum(p.numel() for p in model.parameters())
+print("parameters:", n_params)          # 46, as we counted by hand
+
+batch = torch.randn(5, 3, device=device)  # 5 examples, 3 features each
+logits = model(batch)                   # the forward pass
+probs = torch.softmax(logits, dim=-1)
+print(logits.shape)                     # torch.Size([5, 2])
+print(probs.sum(dim=-1))                # each row adds up to 1
+\`\`\`
+
+Let's go through the important parts:
+
+- **\`nn.Module\`** is the base for every network. You create the layers in \`__init__\` and say how data flows through them in \`forward\`.
+- **\`nn.Linear(3, 4)\`** is a dense layer with 3 inputs and 4 outputs. It creates and stores its own weights and biases, starting at small random values.
+- **\`model(batch)\`** runs the forward pass. Don't call \`model.forward(batch)\` directly; calling the model handles some extra bookkeeping.
+- **\`model.parameters()\`** gives every weight and bias, which is what the optimiser will update during training.
+- **\`dim=-1\`** means "the last dimension". Softmax across the last dimension turns each row's logits into probabilities.
+
+The output is random for now, because the weights are random. In Module 2 you'll train a network so its outputs become useful.
+
+#### 8. Common errors and how to fix them
+
+| Error message contains | What it means | Fix |
+|---|---|---|
+| \`mat1 and mat2 shapes cannot be multiplied\` | A layer got the wrong number of input features | Print \`x.shape\` before the layer; check the layer's input size |
+| \`Expected all tensors to be on the same device\` | Model and data on different devices | Use \`.to(device)\` on both |
+| \`CUDA out of memory\` | The GPU's memory is full | Use a smaller batch, a smaller model or a lower-precision dtype; restart the runtime |
+| \`expected scalar type Float but found Long\` | Integers where decimals were expected | Use \`.float()\`; token IDs and class labels must stay as \`long\` |
+
+#### Practice task
+
+In a Colab notebook with a T4 GPU:
+
+1. Create a tensor of shape (2, 3, 4) with \`torch.randn\` and print its shape. Reshape it to (6, 4), then to (2, 12).
+2. Time a large matrix multiplication on the CPU and on the GPU. Use a 4000 × 4000 tensor, and run \`torch.cuda.synchronize()\` before stopping the GPU timer, because GPU work runs in the background. How many times faster is the GPU?
+3. Change \`SmallNet\` to take 10 inputs and give 3 outputs. Predict the number of parameters before you run the code, then check it.
+
+#### Key points
+
+- PyTorch stores numbers in tensors, runs maths on GPUs, works out gradients and provides ready-made layers.
+- Google Colab gives you a free notebook with a T4 GPU (16 GB). Save your work, because sessions end. Keep tokens in Colab's secrets, never in cells.
+- A tensor's shape gives the size of each dimension. The first dimension is usually the batch.
+- \`@\` is matrix multiplication; \`view\`, \`unsqueeze\` and \`.T\` change shapes; broadcasting combines different shapes.
+- The dtype sets memory per number: 4 bytes for float32, 2 for float16 and bfloat16.
+- Put the model and the data on the same device with \`.to(device)\`.
+- Networks are \`nn.Module\` classes with layers in \`__init__\` and the data flow in \`forward\`.`,
+            lecture_notes: `#### Key points
+- PyTorch: tensors, GPU maths, automatic gradients, layers. Hugging Face tools are built on it.
+- Colab: Runtime → Change runtime type → T4 GPU. Check with torch.cuda.is_available(). Save to Drive or the Hub; store tokens as Colab secrets (HF_TOKEN).
+- Shapes: batch first, e.g. images (N, 3, H, W), text (N, tokens), hidden states (N, tokens, hidden size).
+- Ops: element-wise + and *, @ for matrix multiply, sum/mean with dim, view/reshape, unsqueeze, .T, broadcasting.
+- dtypes: float32 (4 bytes), float16 and bfloat16 (2 bytes, bfloat16 needs a newer GPU than the T4), int64 for IDs and labels.
+- device = "cuda" if available; model.to(device) and data.to(device).
+- nn.Module, nn.Sequential, nn.Linear(in, out), nn.ReLU; count parameters with sum(p.numel() for p in model.parameters()).
+
+#### Words to know
+- **PyTorch:** a popular open-source deep learning library.
+- **Tensor:** a table of numbers with any number of dimensions.
+- **Shape:** the size of each dimension of a tensor.
+- **Batch:** a group of examples processed together.
+- **dtype:** the number format of a tensor, such as float32.
+- **GPU:** a processor with thousands of simple cores, ideal for matrix maths.
+- **CUDA:** NVIDIA's system for running general calculations on its GPUs.
+- **Device:** where a tensor lives: the CPU or a GPU.
+- **Google Colab:** a free online notebook service with GPUs.
+- **nn.Module:** the PyTorch base class for networks and layers.`,
+            duration_seconds: 1800,
+            position: 4,
             is_free_preview: true,
+            is_completed: false,
+          },
+        ],
+      },
+      {
+        id: 'sec_dla_01',
+        course_id: 'crs_deep_learning_advanced_09',
+        title: 'Module 2: How networks learn',
+        position: 2,
+        lessons: [
+          {
+            id: 'les_dla_02_01',
+            section_id: 'sec_dla_01',
+            title: '2.1 Loss, gradients and backpropagation',
+            type: 'article',
+            summary: 'Learn how a network improves: loss functions that measure mistakes, gradients that point downhill, gradient descent, and backpropagation, which finds every gradient in one backward pass. You will train your first model from scratch and meet the five lines at the heart of every PyTorch training loop.',
+            implementation_tip: 'Before any long training run, check that the starting loss is about what you expect, such as log(number of classes). It catches many bugs in seconds.',
+            content: `### Loss, gradients and backpropagation
+
+A new network starts with random weights, so its predictions are rubbish. Training turns it into something useful by adjusting the weights, a tiny step at a time, to reduce its mistakes. This lesson explains the three ideas that make that happen: a **loss** that measures how wrong the network is, **gradients** that say which way to change each weight, and **backpropagation**, the clever trick that works out millions of gradients at once. You'll then train your first model from scratch in PyTorch.
+
+#### 1. Measuring mistakes: the loss
+
+To improve, the network needs a single number that says how wrong it is. That number is the **loss** (also called the cost or error). Lower is better. Training is the search for weights that make the loss as small as possible.
+
+Different tasks use different loss functions:
+
+| Task | Example | Usual loss |
+|---|---|---|
+| Predicting a number (regression) | House price | **Mean squared error (MSE)** |
+| Choosing one class (classification) | Cat, dog or fox | **Cross-entropy** |
+| Predicting the next token | Language models | **Cross-entropy** over the whole vocabulary |
+
+**Mean squared error** takes each prediction's error, squares it (so big errors count much more than small ones), and averages them. If the true prices are 100 and 200 and the model predicts 110 and 170, the errors are 10 and −30, and the MSE is (100 + 900) ÷ 2 = 500.
+
+**Cross-entropy** looks at the probability the model gave to the **correct** answer, and takes minus its logarithm. You don't need to calculate logarithms yourself; just look at the pattern:
+
+| Probability given to the correct answer | Cross-entropy loss |
+|---|---|
+| 0.99 | 0.01 |
+| 0.90 | 0.11 |
+| 0.50 | 0.69 |
+| 0.10 | 2.30 |
+| 0.01 | 4.61 |
+
+A confident right answer costs almost nothing. A confident **wrong** answer costs a lot. This pushes the model to put high probability on the right answer.
+
+**A useful sanity check:** at the start of training, a model that's guessing evenly among *k* classes should have a cross-entropy of about log(*k*). For 10 classes that's about 2.3; for a language model with a 50,000-token vocabulary it's about 10.8. If your starting loss is far from this, something is probably wrong.
+
+#### 2. Gradients: which way is downhill?
+
+Imagine the loss as a landscape. Each possible set of weights is a position, and the loss is the height. We want to reach the lowest valley. With just one weight, the landscape is a curve:
+
+![Gradient descent on a curve of loss against the value of one weight. Starting high on the left, each step moves against the slope, with big steps where the slope is steep and smaller ones near the bottom, until the weight reaches the lowest loss.](/lesson-images/deep-learning/loss-landscape.svg)
+
+The **gradient** is the slope of the landscape at your current position. It tells you two things:
+
+- **Its sign** says which direction is uphill. A negative slope means the loss goes down if you increase the weight.
+- **Its size** says how steep it is. A big gradient means a small change to this weight changes the loss a lot.
+
+**Gradient descent** simply steps the other way from the gradient, again and again:
+
+\`\`\`text
+new weight = old weight − learning rate × gradient
+\`\`\`
+
+The **learning rate** is a small number, such as 0.001, that sets the step size. You'll learn how to choose it in the next lesson.
+
+A real network has millions of weights, so the landscape has millions of dimensions, which nobody can picture. But the rule is the same: work out the gradient for **every** weight, and nudge each one a little against its own gradient.
+
+#### 3. Backpropagation: sharing out the blame
+
+How do you find the gradient for a weight deep inside the network? Its effect on the loss passes through every layer after it. **Backpropagation** (backprop for short) solves this efficiently.
+
+![Training in three steps. The forward pass sends a photo through layer 1 and layer 2 to a prediction of cat 0.3, and the loss measures the error because the correct answer is dog. The backward pass sends the error back through the layers to work out each weight's share. Then every weight moves a little against its gradient.](/lesson-images/deep-learning/backprop.svg)
+
+1. **Forward pass.** The input flows through the network to a prediction, and the loss is calculated. Along the way, each layer remembers the values it needs.
+2. **Backward pass.** Starting from the loss, we work backwards through the layers. Each layer receives "how much the loss changes when my output changes", and works out two things: the gradients for its own weights, and the message to pass back to the layer before it.
+3. **Update.** Every weight takes a small step against its gradient.
+
+The maths behind step 2 is the **chain rule** from calculus: if A affects B and B affects the loss, then A's effect on the loss is (A's effect on B) × (B's effect on the loss). Backprop applies this layer by layer, reusing results so that the backward pass costs only about twice as much as the forward pass, whether the network has a hundred weights or a hundred billion.
+
+An everyday picture: a football team concedes a goal. Going back through the play, you can share out the blame: the goalkeeper's position, the defender's tackle, the midfielder's lost ball. Each player then adjusts a little. Backprop does the same for every weight after every batch.
+
+#### 4. Autograd: PyTorch does the calculus
+
+You'll never have to work out a gradient by hand. PyTorch's **autograd** system records every operation in the forward pass and runs backprop for you when you call \`.backward()\`.
+
+\`\`\`python
+import torch
+
+w = torch.tensor(3.0, requires_grad=True)   # track this value's gradient
+loss = (w - 5) ** 2                          # a simple "loss": lowest at w = 5
+loss.backward()                              # backprop
+print(w.grad)                                # tensor(-4.)
+\`\`\`
+
+The gradient is −4: negative, so increasing \`w\` lowers the loss, which is right because the lowest point is at 5. (By calculus, the slope of (w − 5)² is 2 × (w − 5) = 2 × (3 − 5) = −4.)
+
+**Gradients add up.** If you call \`.backward()\` again, PyTorch adds the new gradients to the old ones. That's why every training loop clears them each step with \`optimizer.zero_grad()\`. Forgetting it is a classic bug.
+
+#### 5. Training your first model from scratch
+
+Let's train a tiny model to learn the rule \`y = 2x + 1\` from noisy examples. We'll write the update rule by hand first, so you can see there's no magic.
+
+\`\`\`python
+import torch
+
+torch.manual_seed(0)
+x = torch.rand(100, 1) * 10                   # 100 inputs between 0 and 10
+y = 2 * x + 1 + torch.randn(100, 1) * 0.5     # the rule, plus some noise
+
+w = torch.zeros(1, requires_grad=True)        # start knowing nothing
+b = torch.zeros(1, requires_grad=True)
+lr = 0.01
+
+for step in range(2000):
+    pred = x * w + b                          # forward pass
+    loss = ((pred - y) ** 2).mean()           # mean squared error
+    loss.backward()                           # backward pass: fills w.grad and b.grad
+    with torch.no_grad():                     # don't track the update itself
+        w -= lr * w.grad
+        b -= lr * b.grad
+        w.grad.zero_()
+        b.grad.zero_()
+    if step % 400 == 0:
+        print(f"step {step:4d}  loss {loss.item():.3f}  w {w.item():.2f}  b {b.item():.2f}")
+
+print("learned:", round(w.item(), 2), round(b.item(), 2))   # close to 2 and 1
+\`\`\`
+
+Watch the loss fall and \`w\` and \`b\` move towards 2 and 1. That's gradient descent finding the bottom of the valley.
+
+#### 6. The same thing, the PyTorch way
+
+Real code uses PyTorch's ready-made pieces. Here's the same training with an \`nn.Linear\` layer, a built-in loss function and an **optimiser** that does the update for you:
+
+\`\`\`python
+import torch
+import torch.nn as nn
+
+model = nn.Linear(1, 1)                        # one weight and one bias
+loss_fn = nn.MSELoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+
+for step in range(2000):
+    pred = model(x)                            # 1. forward pass
+    loss = loss_fn(pred, y)                    # 2. loss
+    optimizer.zero_grad()                      # 3. clear old gradients
+    loss.backward()                            # 4. backward pass
+    optimizer.step()                           # 5. update the weights
+
+print(model.weight.item(), model.bias.item())
+\`\`\`
+
+These five lines (forward, loss, zero_grad, backward, step) are the heart of **every** training loop in PyTorch, from this one-neuron model to a large language model. Learn them by heart.
+
+For classification you'd use \`nn.CrossEntropyLoss()\`. It takes the raw **logits** (not probabilities) and the correct class numbers, and applies softmax inside for you:
+
+\`\`\`python
+loss_fn = nn.CrossEntropyLoss()
+logits = torch.tensor([[3.0, 0.5, -1.0]])     # scores for cat, dog, fox
+target = torch.tensor([0])                    # the correct class is 0 (cat)
+print(loss_fn(logits, target))                # about 0.1: confident and right
+\`\`\`
+
+#### 7. Batches, epochs and stochastic gradient descent
+
+In the example above, every step used all 100 examples. Real datasets have millions, so each step instead uses a random **mini-batch** of, say, 32 or 64 examples. The gradient from a mini-batch is a noisy estimate of the true one, but it's far cheaper, and the noise even helps the model avoid getting stuck. This is called **stochastic gradient descent** (SGD).
+
+| Term | Meaning |
+|---|---|
+| **Batch size** | Number of examples in each step, e.g. 32 |
+| **Step (iteration)** | One forward pass, backward pass and update on one batch |
+| **Epoch** | One full pass through the training data |
+
+With 10,000 examples and a batch size of 32, one epoch is 10,000 ÷ 32 ≈ 313 steps.
+
+#### 8. When gradients go wrong
+
+Two problems were famous in early deep learning:
+
+- **Vanishing gradients.** In deep networks, the gradient is multiplied by many small numbers on its way back, so it shrinks towards zero and the early layers stop learning. Sigmoid activations made this much worse. Modern fixes include ReLU-style activations, careful weight initialisation, normalisation layers and **residual (skip) connections**, which you'll meet in transformers.
+- **Exploding gradients.** The opposite: gradients grow huge, the weights jump wildly and the loss becomes \`nan\` ("not a number"). The usual fix is **gradient clipping**, which caps the size of the gradients. You'll see it in the next lesson.
+
+#### Practice task
+
+1. Run the from-scratch example. Then change the learning rate to 0.1 and run it again. What happens to the loss? Try 0.001. What happens now?
+2. In the autograd example, change the loss to \`(w - 5) ** 2 + (w - 1) ** 2\`. Before running it, predict the gradient at \`w = 3\`. (Hint: each part contributes 2 × (w − target).)
+3. Remove the line \`optimizer.zero_grad()\` from the PyTorch version and run it. Explain what goes wrong.
+
+#### Key points
+
+- The loss is one number measuring how wrong the network is. MSE is used for numbers; cross-entropy for classes and next-token prediction.
+- Cross-entropy punishes confident wrong answers heavily. A model guessing evenly among *k* classes starts with a loss of about log(*k*).
+- The gradient is the slope of the loss for each weight. Gradient descent steps against it: weight = weight − learning rate × gradient.
+- Backpropagation uses the chain rule to work out every gradient in one backward pass.
+- PyTorch's autograd does this for you: \`loss.backward()\` fills each parameter's \`.grad\`.
+- Every training loop: forward, loss, \`zero_grad()\`, \`backward()\`, \`step()\`.
+- Training uses mini-batches; one pass through the data is an epoch. Watch out for vanishing and exploding gradients.`,
+            lecture_notes: `#### Key points
+- Loss: lower is better. MSE for regression; cross-entropy (−log of the probability of the correct answer) for classification and language models.
+- Starting cross-entropy ≈ log(k) for k classes: 2.3 for 10 classes, about 10.8 for 50,000 tokens.
+- Gradient = slope: sign gives direction, size gives steepness. Update: w = w − lr × gradient.
+- Backprop: forward pass, then the chain rule backwards through the layers; costs about twice the forward pass.
+- Autograd: requires_grad=True, loss.backward(), read .grad. Gradients accumulate, so call zero_grad() every step.
+- nn.CrossEntropyLoss takes raw logits and class indices.
+- SGD on mini-batches; epoch = one pass over the data; steps per epoch = examples ÷ batch size.
+- Vanishing gradients: use ReLU-style activations, normalisation and skip connections. Exploding gradients (loss becomes nan): use gradient clipping.
+
+#### Words to know
+- **Loss:** a number measuring how wrong the model's predictions are.
+- **Mean squared error (MSE):** the average of the squared errors.
+- **Cross-entropy:** a loss based on the probability given to the correct answer.
+- **Gradient:** how much the loss changes when a weight changes; the slope.
+- **Gradient descent:** repeatedly stepping weights against their gradients.
+- **Learning rate:** the size of each step.
+- **Backpropagation:** working out all the gradients by going backwards through the network.
+- **Chain rule:** the calculus rule for combining effects through a chain of steps.
+- **Autograd:** PyTorch's automatic gradient calculation.
+- **Mini-batch:** a small random group of examples used for one step.
+- **Epoch:** one full pass through the training data.
+- **Vanishing or exploding gradients:** gradients that shrink to nothing or grow out of control in deep networks.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_02_02',
+            section_id: 'sec_dla_01',
+            title: '2.2 Optimisers and training techniques',
+            type: 'article',
+            summary: 'Make training work well: SGD, Adam and AdamW, choosing a learning rate, warm-up and cosine schedules, training, validation and test splits, spotting overfitting, and the fixes: early stopping, weight decay, dropout, normalisation and gradient clipping. Ends with a complete digit classifier.',
+            implementation_tip: 'If training misbehaves, try the learning rate first: a value three times smaller often turns a failing run into a good one.',
+            content: `### Optimisers and training techniques
+
+You now know the core loop: forward pass, loss, backward pass, update. Getting it to work well on a real problem takes a few more tools. This lesson covers the **optimisers** that turn gradients into updates, how to choose the **learning rate** and a **schedule** for it, how to spot and fix **overfitting**, and the everyday techniques (normalisation, dropout, weight decay and gradient clipping) that make deep networks train reliably. At the end you'll put them together to train a digit classifier.
+
+#### 1. Optimisers: smarter steps
+
+Plain gradient descent uses the same rule for every weight: step against the gradient, times the learning rate. Modern **optimisers** improve on this.
+
+- **SGD with momentum.** Instead of following each noisy gradient exactly, keep a running average of recent gradients, like a ball rolling downhill that builds up speed. This smooths out zig-zags and speeds up progress along long, gentle slopes.
+- **Adam** (adaptive moment estimation). Keeps a running average of each weight's gradient (momentum) **and** of how big its gradients usually are. Weights with large, noisy gradients get smaller steps; weights with small, steady gradients get bigger ones. Each weight effectively gets its own learning rate. Adam works well with little tuning, so it's the default choice for most deep learning.
+- **AdamW.** Adam with **weight decay** done properly. Weight decay gently pulls every weight towards zero each step, which discourages the model from relying on a few huge weights and helps against overfitting. AdamW is the standard optimiser for training and fine-tuning transformers.
+
+\`\`\`python
+import torch
+
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
+\`\`\`
+
+**A cost to remember:** Adam and AdamW store two extra numbers for every parameter. For large models this is a lot of memory, which is a big reason why full fine-tuning is so expensive (Module 5).
+
+#### 2. The learning rate: the most important setting
+
+If you only tune one thing, tune the learning rate.
+
+![Three bowls showing the effect of the learning rate. Too small: many tiny steps that are still far from the bottom. About right: steady progress to the bottom. Too large: steps overshoot and bounce from side to side, and the loss may blow up.](/lesson-images/deep-learning/learning-rate.svg)
+
+| Symptom | Likely cause |
+|---|---|
+| Loss falls very slowly | Learning rate too small |
+| Loss falls, then jumps around a lot | Learning rate a bit too large |
+| Loss shoots up or becomes \`nan\` | Learning rate far too large (or exploding gradients) |
+
+Good starting points:
+
+| Situation | Typical learning rate |
+|---|---|
+| Adam or AdamW, training a small network from scratch | 1e-3 (0.001) |
+| Training a transformer from scratch | 1e-4 to 6e-4 |
+| Full fine-tuning of a pre-trained model | 1e-5 to 5e-5 |
+| LoRA fine-tuning | 1e-4 to 2e-4 |
+
+Notice that fine-tuning uses **smaller** learning rates. The pre-trained weights are already good, and big steps would wreck what they know.
+
+To tune, try values about 3 times apart (for example 1e-4, 3e-4, 1e-3) for a short run each, and keep the one whose loss falls fastest without becoming unstable.
+
+#### 3. Learning-rate schedules
+
+The best learning rate changes during training. Large steps help early on, when you're far from a good solution; small steps help at the end, to settle into the bottom of a valley. A **schedule** changes the learning rate automatically as training goes on.
+
+![A learning-rate schedule over 1,000 steps: the rate rises from zero to 0.0002 during a warm-up of 100 steps, then falls smoothly along a cosine curve, so steps get smaller as training settles.](/lesson-images/deep-learning/lr-schedule.svg)
+
+The most common pattern for transformers is **warm-up then decay**:
+
+- **Warm-up.** Start near zero and rise to the full learning rate over the first few percent of steps. At the start, Adam's running averages are unreliable and big steps can push a model somewhere bad. Warm-up avoids that.
+- **Decay.** Then lower the rate gradually, often following a **cosine** curve or a straight line, ending near zero.
+
+\`\`\`python
+from transformers import get_cosine_schedule_with_warmup
+
+total_steps = 1000
+scheduler = get_cosine_schedule_with_warmup(
+    optimizer, num_warmup_steps=100, num_training_steps=total_steps
+)
+# in the training loop, after optimizer.step():
+#     scheduler.step()
+\`\`\`
+
+PyTorch also has its own schedulers in \`torch.optim.lr_scheduler\`, such as \`CosineAnnealingLR\` and \`OneCycleLR\`.
+
+#### 4. Training, validation and test data
+
+To know whether your model is really learning, you must test it on data it hasn't trained on. Split your data three ways:
+
+| Split | Typical share | Used for |
+|---|---|---|
+| **Training set** | 80% | Updating the weights |
+| **Validation set** | 10% | Checking progress during training and choosing settings |
+| **Test set** | 10% | One final, honest score at the very end |
+
+Never tune anything on the test set. If you keep adjusting until the test score looks good, it stops being an honest measure of how the model will do on new data.
+
+#### 5. Overfitting and how to spot it
+
+A large network can **memorise** its training data, including the noise, instead of learning patterns that work on new data. That's **overfitting**. You spot it by plotting the training loss and the validation loss together:
+
+![Training and validation loss over 20 epochs. Both fall at first. After about 10 epochs the training loss keeps falling but the validation loss starts rising, because the model is memorising. The best point to stop is where the validation loss is lowest.](/lesson-images/deep-learning/overfitting.svg)
+
+| What the curves show | Diagnosis | What to do |
+|---|---|---|
+| Both losses high | **Underfitting**: the model is too simple or hasn't trained enough | Train longer, use a bigger model, raise the learning rate |
+| Both low and close together | **Good fit** | Keep going, or stop |
+| Training low, validation rising | **Overfitting** | Use the techniques below |
+
+**Ways to fight overfitting:**
+
+- **More data.** The best cure, if you can get it.
+- **Data augmentation.** Make new training examples by changing existing ones: flipping, cropping or rotating images, or rewording text.
+- **Early stopping.** Check the validation loss after each epoch and keep the checkpoint where it was lowest.
+- **Weight decay.** Pull weights towards zero (AdamW does this).
+- **Dropout.** Explained below.
+- **A smaller model**, or fewer epochs.
+
+#### 6. Dropout
+
+**Dropout** randomly switches off a fraction of neurons (for example 10%) at each training step. The network can't rely on any single neuron, so it learns more robust, spread-out patterns, a bit like a team that trains with random players missing so everyone learns to cover. Dropout is only used during training; when you use the model, every neuron is active.
+
+This is why PyTorch has two modes:
+
+\`\`\`python
+model.train()   # dropout ON: use during training
+model.eval()    # dropout OFF: use for validation and predictions
+\`\`\`
+
+Forgetting \`model.eval()\` before measuring the validation loss gives noisy, too-pessimistic results.
+
+#### 7. Normalisation layers
+
+As data flows through many layers, the numbers can drift to very large or very small values, which makes training slow and unstable. **Normalisation layers** rescale the values at each layer to a steady range (average near 0, spread near 1), then let the network learn its own best scale and shift.
+
+| Layer | Normalises across | Common in |
+|---|---|---|
+| **BatchNorm** | Each feature, across the examples in a batch | Image networks (CNNs) |
+| **LayerNorm** | All the features of each single example | Transformers |
+| **RMSNorm** | Like LayerNorm, but simpler and faster | Most modern language models |
+
+Normalisation lets you use higher learning rates and train much deeper networks.
+
+#### 8. Gradient clipping
+
+Sometimes one unusual batch produces a huge gradient that throws the model off course. **Gradient clipping** caps the overall size of the gradients before each update. A limit of 1.0 is a common default for transformers.
+
+\`\`\`python
+loss.backward()
+torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+optimizer.step()
+\`\`\`
+
+#### 9. Putting it together: a digit classifier
+
+Here's a complete, realistic training script for the classic **MNIST** dataset of 70,000 handwritten digits (28 × 28 pixels each), using AdamW, dropout, a validation set and early stopping. It runs in about a minute on a Colab GPU.
+
+\`\`\`python
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader, random_split
+from torchvision import datasets, transforms
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+torch.manual_seed(0)
+
+data = datasets.MNIST("data", train=True, download=True, transform=transforms.ToTensor())
+test_data = datasets.MNIST("data", train=False, download=True, transform=transforms.ToTensor())
+train_data, val_data = random_split(data, [54000, 6000])
+
+train_loader = DataLoader(train_data, batch_size=128, shuffle=True)
+val_loader = DataLoader(val_data, batch_size=512)
+
+model = nn.Sequential(
+    nn.Flatten(),                 # 28 x 28 image -> 784 numbers
+    nn.Linear(784, 256), nn.ReLU(), nn.Dropout(0.2),
+    nn.Linear(256, 128), nn.ReLU(), nn.Dropout(0.2),
+    nn.Linear(128, 10),           # 10 logits, one per digit
+).to(device)
+
+loss_fn = nn.CrossEntropyLoss()
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
+
+def evaluate(loader):
+    model.eval()
+    total_loss, correct, count = 0.0, 0, 0
+    with torch.no_grad():
+        for x, y in loader:
+            x, y = x.to(device), y.to(device)
+            logits = model(x)
+            total_loss += loss_fn(logits, y).item() * len(y)
+            correct += (logits.argmax(dim=1) == y).sum().item()
+            count += len(y)
+    return total_loss / count, correct / count
+
+best_val, patience, bad_epochs = float("inf"), 3, 0
+for epoch in range(30):
+    model.train()
+    for x, y in train_loader:
+        x, y = x.to(device), y.to(device)
+        loss = loss_fn(model(x), y)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+
+    val_loss, val_acc = evaluate(val_loader)
+    print(f"epoch {epoch}: val loss {val_loss:.4f}, val accuracy {val_acc:.3f}")
+    if val_loss < best_val:
+        best_val, bad_epochs = val_loss, 0
+        torch.save(model.state_dict(), "best_mnist.pt")   # keep the best weights
+    else:
+        bad_epochs += 1
+        if bad_epochs >= patience:                        # early stopping
+            print("No improvement for", patience, "epochs: stopping.")
+            break
+
+model.load_state_dict(torch.load("best_mnist.pt"))
+print("test accuracy:", evaluate(DataLoader(test_data, batch_size=512))[1])
+\`\`\`
+
+You should see a test accuracy of around 98%. Some points to notice:
+
+- A **DataLoader** serves the data in shuffled mini-batches.
+- \`torch.no_grad()\` switches off gradient tracking during evaluation, which saves memory and time.
+- **Patience** of 3 means "stop after 3 epochs without improvement", and we always go back to the best saved weights.
+- The test set is used **once**, at the very end.
+
+#### Practice task
+
+1. Run the MNIST script. Then set the learning rate to 1e-1 and to 1e-5. Describe what happens to the validation loss in each case.
+2. Remove both \`Dropout\` layers and set \`weight_decay=0\`. Does the gap between training and validation performance change? (Add a line that prints the training loss too.)
+3. Add \`get_cosine_schedule_with_warmup\` with a warm-up of 200 steps. Remember to call \`scheduler.step()\` after \`optimizer.step()\`.
+
+#### Key points
+
+- Adam and AdamW adapt the step size for each weight; AdamW (with weight decay) is the standard for transformers. They store extra numbers per parameter, which costs memory.
+- The learning rate matters most. Fine-tuning uses smaller rates than training from scratch.
+- Schedules with warm-up then cosine decay are standard for transformers.
+- Split data into training, validation and test sets. Use the test set only once.
+- Overfitting shows as validation loss rising while training loss falls. Fight it with more data, augmentation, early stopping, weight decay and dropout.
+- Normalisation layers (BatchNorm, LayerNorm, RMSNorm) and gradient clipping make training stable.
+- Use \`model.train()\` for training and \`model.eval()\` with \`torch.no_grad()\` for evaluation.`,
+            lecture_notes: `#### Key points
+- Optimisers: SGD (+ momentum), Adam (per-weight step sizes), AdamW (Adam + proper weight decay; standard for transformers). Adam keeps 2 extra values per parameter.
+- Learning rates: ~1e-3 Adam from scratch; 1e-5 to 5e-5 full fine-tuning; 1e-4 to 2e-4 LoRA. Tune with values ~3× apart.
+- Schedule: warm-up (stabilises Adam early) then cosine or linear decay. get_cosine_schedule_with_warmup; call scheduler.step() each step.
+- Splits: train (update weights), validation (monitor and tune), test (once, at the end).
+- Underfitting: both losses high. Overfitting: training loss falls, validation rises.
+- Fixes: more data, augmentation, early stopping with patience, weight decay, dropout, smaller model.
+- Dropout only in model.train(); model.eval() + torch.no_grad() for evaluation.
+- Normalisation: BatchNorm (CNNs), LayerNorm (transformers), RMSNorm (modern LLMs). Clip gradients with clip_grad_norm_(…, 1.0).
+
+#### Words to know
+- **Optimiser:** the algorithm that turns gradients into weight updates.
+- **Momentum:** a running average of recent gradients that smooths the updates.
+- **Adam / AdamW:** adaptive optimisers; AdamW adds weight decay correctly.
+- **Weight decay:** gently pulling weights towards zero to reduce overfitting.
+- **Learning-rate schedule:** a plan for changing the learning rate during training.
+- **Warm-up:** starting with a small learning rate and increasing it.
+- **Validation set:** data used to check progress and choose settings.
+- **Overfitting:** memorising the training data instead of learning general patterns.
+- **Early stopping:** stopping training when the validation loss stops improving.
+- **Data augmentation:** creating new training examples by changing existing ones.
+- **Dropout:** randomly switching off neurons during training.
+- **Normalisation layer:** a layer that rescales values to a steady range.
+- **Gradient clipping:** capping the size of the gradients before each update.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_02_03',
+            section_id: 'sec_dla_01',
+            title: '2.3 Module 2 quiz',
+            type: 'quiz',
+            summary: 'Five questions on loss, gradients, backpropagation and training techniques. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_dla_02',
+                lesson_id: 'les_dla_02_03',
+                question: 'A classifier gives the correct class a probability of 0.01. What is true of its cross-entropy loss?',
+                options: [
+                  'It is close to zero, because the model made a confident guess',
+                  'It is high, because confident wrong answers are punished',
+                  'It cannot be calculated',
+                  'It is exactly 0.01',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_dla_03',
+                lesson_id: 'les_dla_02_03',
+                question: 'What does the update rule w = w − learning rate × gradient do?',
+                options: [
+                  'Moves each weight a small step downhill on the loss',
+                  'Doubles the size of every weight after each training batch',
+                  'Resets the weights to random values',
+                  'Removes weights that are not needed',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_dla_04',
+                lesson_id: 'les_dla_02_03',
+                question: 'Why must you call optimizer.zero_grad() in every training step?',
+                options: [
+                  'It saves a copy of the model to the disk each step',
+                  'It switches dropout off',
+                  'PyTorch adds new gradients to old ones',
+                  'It lowers the learning rate',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_dla_05',
+                lesson_id: 'les_dla_02_03',
+                question: 'Which optimiser is the standard choice for training and fine-tuning transformers?',
+                options: [
+                  'Plain gradient descent',
+                  'SGD without momentum',
+                  'A decision tree',
+                  'AdamW',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_dla_06',
+                lesson_id: 'les_dla_02_03',
+                question: 'What should you do before measuring the validation loss?',
+                options: [
+                  'Call model.eval() and use torch.no_grad()',
+                  'Call model.train() and add an extra dropout layer',
+                  'Raise the learning rate',
+                  'Shuffle the test set into training',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_dla_02',
+        course_id: 'crs_deep_learning_advanced_09',
+        title: 'Module 3: Architectures',
+        position: 3,
+        lessons: [
+          {
+            id: 'les_dla_03_01',
+            section_id: 'sec_dla_02',
+            title: '3.1 Convolutional neural networks (CNNs)',
+            type: 'article',
+            summary: 'See why images need a special design. This lesson explains convolutions with a worked example, filters, channels, stride and padding, pooling, how deeper layers build more complex features, residual connections and famous CNNs, then builds and trains a CNN on colour photos in PyTorch.',
+            implementation_tip: 'Write the tensor shape as a comment after every layer of a CNN. It prevents the most common bug: the wrong input size for the first dense layer.',
+            content: `### Convolutional neural networks (CNNs)
+
+The digit classifier in the last lesson flattened each image into a long list of 784 numbers. That works for tiny, centred digits, but it throws away something important: which pixels are **next to each other**. A cat is still a cat if it moves to the other side of the photo, and a dense layer has no idea about that. **Convolutional neural networks** (CNNs) are designed for images. They power photo apps, medical scans, self-driving cars and factory inspection, and the ideas behind them appear in many other models. This lesson explains how they work and shows you how to build and train one.
+
+#### 1. Why dense layers struggle with images
+
+Consider a modest colour photo of 224 × 224 pixels. That's 224 × 224 × 3 = 150,528 numbers. A dense layer connecting this to just 1,000 neurons would need about **150 million weights**, for one layer. It would be slow, need huge amounts of data, and overfit badly.
+
+Worse, a dense layer treats every pixel position separately. If it learns to spot an eye in the top-left corner, that knowledge doesn't help it spot an eye in the bottom-right. CNNs fix both problems with two ideas:
+
+- **Local connections.** Each neuron looks only at a small patch of the image, such as 3 × 3 pixels, because nearby pixels are what form edges and shapes.
+- **Shared weights.** The same small set of weights (a **filter**) is used at every position. A filter that detects an edge works anywhere in the image.
+
+#### 2. The convolution operation
+
+A **filter** (also called a kernel) is a small grid of weights, typically 3 × 3. A **convolution** slides it across the image. At each position, it multiplies the filter's numbers by the pixel values underneath and adds them up, producing one number. The grid of all these numbers is called a **feature map**.
+
+![A convolution. A 5 by 5 image whose left two columns are 0 and right three columns are 1 is multiplied by a 3 by 3 filter with columns minus 1, 0 and 1. Sliding the filter across the image gives a 3 by 3 feature map with columns 3, 3 and 0: big numbers where dark changes to bright, a vertical edge.](/lesson-images/deep-learning/convolution.svg)
+
+Let's check the top-left number in the feature map. The filter sits over the first three columns of the image, which are 0, 0 and 1 in every row. For each row: (−1 × 0) + (0 × 0) + (1 × 1) = 1. Three rows give 1 + 1 + 1 = **3**. At the third position, the filter covers columns of 1, 1 and 1, so each row gives −1 + 0 + 1 = 0, and the total is **0**.
+
+So this filter outputs big numbers where the image changes from dark to bright, and zero where it's flat. It's a **vertical edge detector**. In a CNN, nobody designs filters like this by hand: the network **learns** its filter values by backpropagation, just like any other weights. Early layers usually end up learning edge and colour detectors very like this one.
+
+Three settings control a convolution:
+
+| Setting | What it does | Typical value |
+|---|---|---|
+| **Kernel size** | Size of the filter | 3 × 3 |
+| **Stride** | How many pixels the filter moves each time. A stride of 2 halves the output size | 1 |
+| **Padding** | Adds a border of zeros so the output keeps the same size as the input | 1 (for a 3 × 3 filter) |
+
+A convolution layer has **many filters**, for example 64, each producing its own feature map. These are stacked as **channels**. A colour image starts with 3 channels (red, green, blue); after a layer with 64 filters it has 64 channels, each showing where a different pattern appears.
+
+**How many weights?** A layer with 64 filters of size 3 × 3 over 3 input channels has 64 × (3 × 3 × 3) + 64 biases = **1,792** parameters, whatever the size of the image. Compare that with 150 million for a dense layer.
+
+#### 3. Pooling: shrinking the feature maps
+
+**Pooling** layers reduce the size of the feature maps. The most common, **max pooling**, takes each 2 × 2 block and keeps only the largest value, halving the height and width. This:
+
+- cuts the amount of computation for later layers;
+- makes the network less sensitive to small shifts in position: "there's an edge somewhere around here" is often enough;
+- lets later layers see a larger part of the image.
+
+Many modern networks use convolutions with a stride of 2 instead of pooling, which does a similar job.
+
+#### 4. A complete CNN
+
+A typical CNN stacks these pieces: convolution, activation, pooling, repeated several times, then one or more dense layers to make the final decision.
+
+![Inside an image classifier: a 224 by 224 colour image passes through a convolution layer with ReLU that finds edges, a pooling layer that halves the size, another convolution layer that finds shapes, another pooling layer, and dense layers that decide. The output is probabilities: cat 92 percent, dog 6 percent, fox 2 percent.](/lesson-images/deep-learning/cnn-pipeline.svg)
+
+As you go deeper:
+
+- the feature maps get **smaller** (because of pooling);
+- the number of channels gets **larger** (more kinds of pattern);
+- the patterns get **more complex**: edges and colours, then textures and corners, then parts such as eyes and wheels, then whole objects.
+
+Researchers have confirmed this by making pictures of what excites each filter. This layered build-up of features is exactly what "deep" learning means.
+
+#### 5. Building a CNN in PyTorch
+
+Let's classify **CIFAR-10**: 60,000 small colour photos (32 × 32 pixels) in 10 classes, such as aeroplane, cat, dog, ship and truck. It's much harder than handwritten digits.
+
+\`\`\`python
+import torch
+import torch.nn as nn
+
+class SmallCNN(nn.Module):
+    def __init__(self, num_classes=10):
+        super().__init__()
+        self.features = nn.Sequential(
+            nn.Conv2d(3, 32, kernel_size=3, padding=1),    # (3, 32, 32) -> (32, 32, 32)
+            nn.BatchNorm2d(32), nn.ReLU(),
+            nn.MaxPool2d(2),                                # -> (32, 16, 16)
+            nn.Conv2d(32, 64, kernel_size=3, padding=1),   # -> (64, 16, 16)
+            nn.BatchNorm2d(64), nn.ReLU(),
+            nn.MaxPool2d(2),                                # -> (64, 8, 8)
+            nn.Conv2d(64, 128, kernel_size=3, padding=1),  # -> (128, 8, 8)
+            nn.BatchNorm2d(128), nn.ReLU(),
+            nn.MaxPool2d(2),                                # -> (128, 4, 4)
+        )
+        self.classifier = nn.Sequential(
+            nn.Flatten(),                                   # -> 128 * 4 * 4 = 2048
+            nn.Dropout(0.3),
+            nn.Linear(2048, 256), nn.ReLU(),
+            nn.Linear(256, num_classes),
+        )
+
+    def forward(self, x):
+        return self.classifier(self.features(x))
+
+model = SmallCNN()
+x = torch.randn(8, 3, 32, 32)           # a fake batch of 8 images
+print(model(x).shape)                   # torch.Size([8, 10])
+print(sum(p.numel() for p in model.parameters()))   # about 620,000
+\`\`\`
+
+The comments track the **shape** after each layer. Doing this is the best way to avoid the most common CNN bug: the first \`nn.Linear\` having the wrong number of inputs. If you change the image size or the number of pooling layers, the 2048 must change too.
+
+To train it, load the data with **data augmentation**, so the network sees slightly different versions of each photo every epoch:
+
+\`\`\`python
+from torchvision import datasets, transforms
+from torch.utils.data import DataLoader
+
+mean, std = (0.49, 0.48, 0.45), (0.25, 0.24, 0.26)
+train_tf = transforms.Compose([
+    transforms.RandomCrop(32, padding=4),     # shift the image a little
+    transforms.RandomHorizontalFlip(),        # mirror it half the time
+    transforms.ToTensor(),
+    transforms.Normalize(mean, std),          # scale pixels to a steady range
+])
+test_tf = transforms.Compose([transforms.ToTensor(), transforms.Normalize(mean, std)])
+
+train_data = datasets.CIFAR10("data", train=True, download=True, transform=train_tf)
+test_data = datasets.CIFAR10("data", train=False, download=True, transform=test_tf)
+train_loader = DataLoader(train_data, batch_size=128, shuffle=True, num_workers=2)
+test_loader = DataLoader(test_data, batch_size=512, num_workers=2)
+\`\`\`
+
+Then use exactly the same training loop as the MNIST example in lesson 2.2 (AdamW, learning rate 1e-3). After about 15 epochs this small network usually reaches roughly 80 to 85% accuracy on the test set. A flattened dense network of similar size usually gets stuck around 50 to 55%. That gap shows the value of building the right assumptions into the design.
+
+**Augmentation only for training.** Notice that \`test_tf\` has no random flips or crops. You want to measure the model on the real images.
+
+#### 6. Famous CNN designs
+
+| Network | Year | What it introduced |
+|---|---|---|
+| **LeNet** | 1998 | Early CNN for reading handwritten digits on cheques |
+| **AlexNet** | 2012 | Won the ImageNet competition by a big margin using GPUs and ReLU; started the deep learning boom |
+| **VGG** | 2014 | Showed that stacks of simple 3 × 3 convolutions work well |
+| **ResNet** | 2015 | **Residual (skip) connections**, which let networks reach 100+ layers |
+| **EfficientNet**, **ConvNeXt** | 2019, 2022 | Better accuracy for a given amount of computing |
+
+**Residual connections** are worth understanding now, because transformers depend on them too. Instead of a block computing \`output = layers(x)\`, it computes \`output = x + layers(x)\`. The block only has to learn a **change** to its input, and gradients can flow straight back through the \`x +\` path, which solves the vanishing gradient problem in very deep networks.
+
+Since around 2020, **Vision Transformers** (ViTs), which cut an image into small patches and treat them like words, have matched or beaten CNNs on many tasks, especially with lots of data. CNNs are still widely used because they're efficient and work well with less data, and many systems combine both.
+
+#### 7. In practice: start from a pre-trained network
+
+You rarely need to train a CNN from scratch. Networks such as ResNet, already trained on the 1.2 million photos of ImageNet, are freely available, and you can adapt one to your own images with a few hundred examples per class. That's **transfer learning**, and it's the subject of Module 5.
+
+\`\`\`python
+from torchvision import models
+
+weights = models.ResNet18_Weights.DEFAULT
+resnet = models.resnet18(weights=weights)            # pre-trained on ImageNet
+resnet.fc = nn.Linear(resnet.fc.in_features, 3)      # new final layer for 3 classes
+\`\`\`
+
+#### Practice task
+
+1. Work out the output shape of \`nn.Conv2d(3, 16, kernel_size=3, stride=2, padding=1)\` applied to a batch of shape (4, 3, 64, 64). Check your answer in Colab. (Answer: (4, 16, 32, 32).)
+2. Count the parameters of that layer by hand: 16 × (3 × 3 × 3) + 16. Check with \`numel()\`.
+3. Train \`SmallCNN\` on CIFAR-10 for 10 epochs with augmentation, then again without. Compare the gap between training and test accuracy.
+
+#### Key points
+
+- Dense layers on images need huge numbers of weights and don't reuse what they learn across positions.
+- A convolution slides a small learned filter across the image, producing a feature map. Shared weights mean far fewer parameters.
+- Kernel size, stride and padding control a convolution; each filter produces one channel.
+- Pooling shrinks feature maps and makes the network less sensitive to small shifts.
+- Deeper layers learn more complex patterns: edges, then textures, then parts, then objects.
+- Track tensor shapes after every layer; the first dense layer's input size depends on them.
+- Residual connections (output = x + layers(x)) made very deep networks possible, and are used in transformers too.
+- In practice, start from a pre-trained network and fine-tune it.`,
+            lecture_notes: `#### Key points
+- CNNs use local connections and shared weights (filters) to exploit the structure of images.
+- Convolution: slide a filter, multiply and add at each position → feature map. Filters are learned.
+- Settings: kernel size (3×3), stride (2 halves size), padding (keeps size). Many filters → many channels.
+- Conv parameters = filters × (kernel h × kernel w × input channels) + filters, independent of image size.
+- Max pooling 2×2 halves height and width.
+- Pattern: [conv → norm → ReLU → pool] × n, then flatten → dense → logits.
+- Augment training data only (random crop, flip); normalise both.
+- Landmarks: LeNet, AlexNet (2012, GPUs), VGG, ResNet (skip connections), Vision Transformers.
+- Residual connection: output = x + layers(x); helps gradients flow.
+
+#### Words to know
+- **Convolutional neural network (CNN):** a network built from convolution layers, designed for images.
+- **Filter (kernel):** a small grid of learned weights slid across the input.
+- **Feature map:** the output grid of a filter, showing where its pattern appears.
+- **Channel:** one layer of a stacked image or feature map, e.g. red, green, blue.
+- **Stride:** how far the filter moves at each step.
+- **Padding:** a border of zeros added around the input.
+- **Max pooling:** keeping the largest value in each small block, shrinking the feature map.
+- **Residual (skip) connection:** adding a block's input to its output.
+- **Vision Transformer (ViT):** a transformer that treats image patches like words.
+- **ImageNet:** a large dataset of labelled photos used to pre-train image models.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_03_02',
+            section_id: 'sec_dla_02',
+            title: '3.2 From RNNs to attention',
+            type: 'article',
+            summary: 'Follow the path from recurrent networks to attention. Learn how text becomes token embeddings, how RNNs and LSTMs read one word at a time and why that limits them, and how attention, with queries, keys and values, links every word to every other word. You will compute self-attention yourself.',
+            implementation_tip: 'Remember the cost of attention: every token compares with every token, so doubling the text length roughly quadruples the work.',
+            content: `### From RNNs to attention
+
+Images have a fixed size and a grid structure. Language is different: sentences come in any length, and meaning depends on **order** and on links between words that can be far apart. In "The keys that I left on the kitchen table **are** missing", the verb "are" must agree with "keys", eight words earlier. This lesson follows the path from **recurrent neural networks** (RNNs), which read text one word at a time, to **attention**, the idea that let every word look directly at every other word and led to the transformer.
+
+#### 1. Turning words into numbers
+
+Networks need numbers, so text goes through two steps first:
+
+1. **Tokenisation.** The text is split into **tokens**: whole words, parts of words or single characters. Modern models use sub-word tokens, so "unbelievable" might become "un", "believ", "able". Each token in the vocabulary has an ID number.
+2. **Embedding.** Each token ID is turned into a list of numbers (a vector), for example 512 numbers long, by looking it up in a big table called the **embedding layer**. The table's values are learned during training, and tokens with similar meanings end up with similar vectors.
+
+\`\`\`python
+import torch
+import torch.nn as nn
+
+vocab_size, embed_dim = 10_000, 64
+embedding = nn.Embedding(vocab_size, embed_dim)   # a learned table: 10,000 rows of 64 numbers
+
+token_ids = torch.tensor([[12, 857, 3, 4021]])    # one sentence of 4 tokens
+vectors = embedding(token_ids)
+print(vectors.shape)                              # torch.Size([1, 4, 64])
+\`\`\`
+
+So a sentence becomes a tensor of shape (batch, number of tokens, embedding size). Now we need a network that can handle sequences of any length.
+
+#### 2. Recurrent neural networks
+
+An **RNN** reads the tokens **one at a time**, in order. It keeps a **hidden state**, a list of numbers that acts as its memory. At each step it combines the current word's vector with the hidden state from the previous step to make a new hidden state:
+
+\`\`\`text
+hidden state (step t) = activation(W · word t + U · hidden state (step t − 1) + b)
+\`\`\`
+
+The **same weights** are used at every step, so an RNN can read a sentence of any length. After the last word, the final hidden state is a summary of the whole sentence, which can be used to classify it, or the hidden state at each step can be used to predict the next word.
+
+**LSTMs** (long short-term memory networks, 1997) and the simpler **GRUs** added "gates": small learned switches that decide what to keep in memory, what to forget and what to output. They remember things over much longer distances than plain RNNs, and from about 2014 to 2017 they were the best tools for translation, speech recognition and text generation.
+
+\`\`\`python
+lstm = nn.LSTM(input_size=64, hidden_size=128, batch_first=True)
+outputs, (h, c) = lstm(vectors)
+print(outputs.shape)   # torch.Size([1, 4, 128]): a hidden state for every token
+print(h.shape)         # torch.Size([1, 1, 128]): the final hidden state
+\`\`\`
+
+#### 3. The two big problems with RNNs
+
+![Two ways to read The cat sat on the mat. An RNN reads one word at a time and passes a memory along, so early words fade and the words cannot be processed in parallel. Attention lets every word look directly at every other word, and all words are processed at once on a GPU.](/lesson-images/deep-learning/rnn-vs-attention.svg)
+
+- **Long-distance memory is still weak.** Everything the network knows about earlier words has to squeeze through one fixed-size hidden state, step after step. Information from far back fades, and gradients have to travel back through every step during training, so they tend to vanish. Even LSTMs struggle beyond a few hundred words.
+- **They're slow to train.** Step 10 can't start until step 9 has finished. You can't process the words of a sentence in parallel, so RNNs can't make full use of a GPU's thousands of cores. That puts a hard limit on how much data you can train on in a reasonable time.
+
+#### 4. The idea of attention
+
+Attention first appeared in 2014, in machine translation. RNN translators read the whole source sentence into one hidden state, then wrote the translation from it. Long sentences were translated badly, because one vector couldn't hold everything.
+
+The fix: when producing each word of the translation, let the model **look back at all the source words** and decide which ones matter right now. When writing the French word "chat" in a translation from English, it should focus on "cat" in the English sentence, not on every word equally.
+
+That's **attention** in one sentence: **for each position, compute a weighted average of information from all the other positions, where the weights say how relevant each one is.** The weights are learned, and they change for every word and every sentence.
+
+#### 5. How attention works: queries, keys and values
+
+Attention is often explained with an analogy from searching a library:
+
+- A **query** is what you're looking for: "books about cats".
+- Each book has a **key**, a label describing what it contains.
+- Each book also has a **value**: its actual content.
+
+You compare your query with every key; the better the match, the more of that book's value you take. In attention, every token makes all three from its own vector, using three learned weight matrices:
+
+1. **Query, key, value.** Each token's vector is multiplied by three different weight matrices to get its query, key and value.
+2. **Scores.** For one token, compare its query with every token's key using a **dot product** (multiply matching numbers and add them up). A high score means "this token is relevant to me".
+3. **Scale and softmax.** Divide the scores by the square root of the vector size (this keeps the numbers in a sensible range), then apply softmax so the weights are positive and add up to 1.
+4. **Weighted sum.** Add up all the value vectors, each multiplied by its weight. The result is the token's new vector, now enriched with information from the tokens it attended to.
+
+When every token attends to the other tokens in the **same** sentence, it's called **self-attention**. Here's the whole thing in a few lines of PyTorch:
+
+\`\`\`python
+import math
+import torch
+
+torch.manual_seed(0)
+n_tokens, d = 4, 8
+x = torch.randn(n_tokens, d)                  # 4 token vectors of 8 numbers
+
+W_q, W_k, W_v = (torch.randn(d, d) for _ in range(3))   # learned in a real model
+q, k, v = x @ W_q, x @ W_k, x @ W_v
+
+scores = q @ k.T / math.sqrt(d)               # (4, 4): every token against every token
+weights = torch.softmax(scores, dim=-1)       # each row adds up to 1
+out = weights @ v                             # (4, 8): new vector for each token
+
+print(weights.round(decimals=2))
+\`\`\`
+
+Look at the \`weights\` table: row *i* shows how much token *i* attends to each token. In a trained model these weights are meaningful. You'll see a real example in the next lesson, where "it" attends mostly to "cat".
+
+#### 6. Why attention changed everything
+
+Compare attention with an RNN:
+
+| | RNN / LSTM | Self-attention |
+|---|---|---|
+| **Path between two distant words** | Through every step in between | One direct step |
+| **Processing a sentence** | One word after another | All words at once, in parallel |
+| **Use of GPUs** | Poor | Excellent: it's all matrix multiplication |
+| **Cost as text gets longer** | Grows in step with the length | Grows with the **square** of the length (every token against every token) |
+| **Knows word order by itself?** | Yes, it reads in order | No: position information must be added |
+
+The last two rows are attention's weak points, and you'll see how transformers deal with them. But the first three rows were decisive. In 2017, a team at Google published **"Attention Is All You Need"**, introducing the **transformer**: a network built from self-attention and simple dense layers, with no recurrence at all. Because it trains in parallel, it could be scaled to vastly more data and parameters. Every major language model since, from BERT and GPT to Claude, Gemini, Llama and Qwen, is built on the transformer.
+
+#### 7. Other places you'll meet these ideas
+
+- **Speech and time series.** RNNs are still used for some small, real-time tasks, such as on phones, because they need little memory per step.
+- **New recurrent designs.** Researchers have built models such as **state space models** (for example Mamba) and **RWKV** that train in parallel like transformers but run step by step like RNNs. Some recent language models mix these layers with attention layers to handle very long texts more cheaply.
+- **Attention everywhere.** Attention is now used for images (Vision Transformers), audio, video, proteins and models that combine several of these.
+
+#### Practice task
+
+1. Run the self-attention code. Check that every row of \`weights\` adds up to 1 with \`weights.sum(dim=-1)\`.
+2. Change \`n_tokens\` to 6. What's the shape of \`scores\`? How many numbers would \`scores\` hold for a text of 4,000 tokens? (Answer: 4,000 × 4,000 = 16 million, for **each** attention head in **each** layer. This is why long texts are expensive.)
+3. Shuffle the rows of \`x\` (the token order) and run the attention again. Do the output vectors change, or are they just shuffled the same way? What does this tell you about attention and word order?
+
+#### Key points
+
+- Text is tokenised into IDs, then an embedding layer turns each ID into a learned vector.
+- RNNs read tokens one at a time, carrying a hidden state; LSTMs and GRUs add gates for longer memory.
+- RNNs struggle with long-distance links and can't process a sentence in parallel.
+- Attention lets each token take a weighted average of information from all tokens, with learned relevance weights.
+- Each token makes a query, a key and a value. Scores are dot products of queries and keys, scaled and passed through softmax; the output is a weighted sum of values.
+- Self-attention connects distant words directly and runs in parallel on GPUs, but costs grow with the square of the text length, and word order must be added separately.
+- The 2017 transformer, built on self-attention, is the basis of all major language models.`,
+            lecture_notes: `#### Key points
+- Tokenise (sub-word tokens → IDs) then embed (nn.Embedding: learned vector per token). Shape (batch, tokens, embedding size).
+- RNN: hidden state(t) = f(W·x(t) + U·hidden state(t−1) + b); same weights each step. LSTM/GRU gates keep longer memory.
+- RNN problems: information fades through one hidden state; vanishing gradients through time; no parallel processing.
+- Attention (2014, translation): weighted average over all positions, weights = learned relevance.
+- Self-attention: Q = xW_q, K = xW_k, V = xW_v; weights = softmax(QKᵀ / √d); output = weights · V.
+- Pros: direct links, parallel, GPU-friendly. Cons: cost grows with length², no built-in order.
+- "Attention Is All You Need" (2017) → the transformer, basis of BERT, GPT, Claude, Gemini, Llama, Qwen.
+- Alternatives: state space models (e.g. Mamba), RWKV, hybrids with attention.
+
+#### Words to know
+- **Token:** a piece of text, such as a word or part of a word, with an ID number.
+- **Embedding:** a learned vector of numbers representing a token.
+- **Recurrent neural network (RNN):** a network that reads a sequence one step at a time with a hidden state.
+- **Hidden state:** the RNN's running memory.
+- **LSTM / GRU:** RNNs with gates that control what to remember and forget.
+- **Attention:** a weighted average of information from all positions, with learned weights.
+- **Self-attention:** attention among the tokens of the same sequence.
+- **Query, key, value:** the three vectors each token makes for attention.
+- **Dot product:** multiplying matching numbers in two vectors and adding them up; a measure of similarity.
+- **Transformer:** a network built from self-attention and dense layers, without recurrence.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_03_03',
+            section_id: 'sec_dla_02',
+            title: '3.3 Module 3 quiz',
+            type: 'quiz',
+            summary: 'Five questions on CNNs, recurrent networks and attention. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_dla_07',
+                lesson_id: 'les_dla_03_03',
+                question: 'Why do CNNs need far fewer parameters than dense layers for images?',
+                options: [
+                  'They only work on black-and-white images, which are smaller',
+                  'They skip the training step',
+                  'They reuse small shared filters at every position',
+                  'They store images at a lower resolution',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_dla_08',
+                lesson_id: 'les_dla_03_03',
+                question: 'What does a 2 × 2 max pooling layer do to a feature map?',
+                options: [
+                  'Halves its height and width',
+                  'Doubles its number of channels',
+                  'Adds a border of zeros',
+                  'Turns it into probabilities',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_dla_09',
+                lesson_id: 'les_dla_03_03',
+                question: 'What is a main weakness of RNNs compared with attention?',
+                options: [
+                  'They cannot read text at all, only tables of numbers from spreadsheets',
+                  'They need images as input',
+                  'They have no weights to learn',
+                  'They read one step at a time, so they can’t run in parallel',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_dla_10',
+                lesson_id: 'les_dla_03_03',
+                question: 'In self-attention, how are the attention weights for a token calculated?',
+                options: [
+                  'By counting how often each word appears across the whole training set',
+                  'Softmax of its query’s dot products with every key, scaled',
+                  'By choosing the next word at random',
+                  'From the position of the word alone',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_dla_11',
+                lesson_id: 'les_dla_03_03',
+                question: 'What does a residual (skip) connection compute?',
+                options: [
+                  'output = x + layers(x)',
+                  'output = layers(x) ÷ x',
+                  'output = x × 0',
+                  'output = softmax(x)',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_dla_03',
+        course_id: 'crs_deep_learning_advanced_09',
+        title: 'Module 4: Transformers',
+        position: 4,
+        lessons: [
+          {
+            id: 'les_dla_04_01',
+            section_id: 'sec_dla_03',
+            title: '4.1 Inside a transformer',
+            type: 'article',
+            summary: 'Take a transformer apart: multi-head and grouped-query attention, position information and RoPE, the causal mask, feed-forward layers, residual connections and normalisation, the output layer and sampling settings, and the encoder and decoder families. Then load a real open model and look inside it.',
+            implementation_tip: 'Print a model’s structure with print(model) before fine-tuning it. The layer names you see are the ones you will target with LoRA.',
+            content: `### Inside a transformer
+
+The transformer is the engine inside every large language model. In this lesson you'll take one apart, piece by piece: how attention is used in practice, why there are many attention "heads", how the model knows word order, what the other layers do, and how it all produces the next token. At the end you'll load a real open model, look inside it and watch it predict.
+
+#### 1. Self-attention in a real sentence
+
+In the last lesson you computed self-attention with random weights. In a trained model the weights are meaningful. Here's the kind of pattern you see when a model reads "The cat sat on the mat because it was tired":
+
+![Self-attention for the word it in the sentence The cat sat on the mat because it was tired. It gives an attention weight of 0.61 to cat, 0.18 to mat and small weights to the other words. The query is what it is looking for, the key is what each word offers, and the value is the information passed on. The new meaning of it is 0.61 times the value of cat plus 0.18 times the value of mat, and so on.](/lesson-images/deep-learning/self-attention.svg)
+
+The word "it" is ambiguous on its own. Through attention, its new vector is built mostly from "cat" (weight 0.61), so later layers know that "it" means the cat. Nobody programmed this; it emerged from training on huge amounts of text, because working out what pronouns refer to helps predict the next word. (The numbers in the diagram are an illustration; real models spread this work across many heads and layers.)
+
+#### 2. Multi-head attention
+
+One set of attention weights can only capture one kind of relationship at a time. But words relate in many ways at once: what "it" refers to, which adjective describes which noun, which verb goes with which subject.
+
+So transformers use **multi-head attention**: several attention calculations run side by side, each with its own query, key and value weights. If the model's vectors have 768 numbers and there are 12 heads, each head works with 64 numbers. The heads' outputs are joined back together and mixed by one more dense layer.
+
+Researchers who study trained models find heads that specialise: some track the previous word, some link pronouns to nouns, some match opening and closing brackets. Many large models also share keys and values between groups of heads (**grouped-query attention**), which saves a lot of memory when generating text. You'll see why in Module 7.
+
+#### 3. Knowing the order of words
+
+You discovered in the last lesson's practice task that attention ignores order: shuffle the words and you get the same outputs, just shuffled. But "dog bites man" and "man bites dog" mean very different things.
+
+The fix is to add **position information** to each token:
+
+- The original transformer added a fixed pattern of waves (sine and cosine values) to each token's embedding, a different pattern for each position.
+- GPT-2 and similar models learned a separate embedding for each position.
+- Most modern language models use **rotary position embeddings (RoPE)**, which rotate each query and key vector by an angle depending on its position. Attention scores then depend on how far apart two tokens are, which works well and copes better with long texts.
+
+#### 4. Masking: no peeking ahead
+
+A language model is trained to predict the **next** token. If, while reading word 5, it could attend to word 6, it could just copy the answer. So **decoder** models such as GPT, Claude and Llama use a **causal mask**: each token may attend only to itself and the tokens **before** it. In practice, the scores for later tokens are set to minus infinity before the softmax, which makes their weights exactly zero.
+
+This has a big benefit for training: from one sentence of 100 tokens, the model gets 100 prediction exercises at once (predict token 2 from token 1, token 3 from tokens 1 and 2, and so on), all computed in parallel.
+
+#### 5. The full transformer block
+
+Attention is the star, but a transformer block has three more parts:
+
+![A decoder transformer. The tokens The, cat, sat become token embeddings plus position information. They pass through N identical blocks, each with masked self-attention, where each word looks at earlier words, add and normalise, a feed-forward network that processes each word on its own, and add and normalise again, with skip connections around each part. The final layer gives a score for every word in the vocabulary.](/lesson-images/deep-learning/transformer-block.svg)
+
+- **Masked self-attention.** Tokens share information with earlier tokens.
+- **Feed-forward network.** Two dense layers with an activation (often GELU or SiLU) between them, applied to each token separately. The middle layer is usually about 4 times wider than the model. This is where much of the model's knowledge seems to be stored; it holds about two-thirds of the parameters.
+- **Residual (skip) connections.** Each part adds its result to its input (\`x = x + attention(x)\`, then \`x = x + feed_forward(x)\`), as in ResNet. This keeps gradients flowing through dozens of blocks.
+- **Normalisation.** LayerNorm or RMSNorm keeps the numbers in a steady range. Modern models normalise **before** each part ("pre-norm"), which trains more stably than the original design.
+
+A model stacks many identical blocks: 12 in the smallest GPT-2, 24 in Qwen2.5-0.5B, 80 or more in the largest open models. Each block refines every token's vector a little further, so by the top the vector for the last token holds what the model needs to predict what comes next.
+
+#### 6. From vectors to the next token
+
+After the last block:
+
+1. A final normalisation layer is applied.
+2. A dense layer (the **language model head**) turns the last token's vector into one **logit** for every token in the vocabulary.
+3. Softmax turns the logits into probabilities.
+4. The model picks the next token, adds it to the text, and repeats the whole process for the token after that.
+
+How it picks is controlled by **sampling settings**:
+
+| Setting | What it does |
+|---|---|
+| **Greedy** | Always picks the most likely token. Predictable, but can be repetitive |
+| **Temperature** | Below 1 sharpens the probabilities (safer); above 1 flattens them (more varied, more mistakes) |
+| **Top-p (nucleus)** | Picks only from the smallest set of tokens whose probabilities add up to p, e.g. 0.9 |
+| **Top-k** | Picks only from the k most likely tokens |
+
+#### 7. Encoders, decoders and both
+
+The original transformer had two halves, for translation: an **encoder** that reads the source sentence (tokens can see in both directions) and a **decoder** that writes the translation (with a causal mask). Since then, three families have grown:
+
+| Family | Attention | Trained to | Examples | Good for |
+|---|---|---|---|---|
+| **Encoder-only** | Both directions | Fill in hidden words | BERT, RoBERTa | Classification, search, embeddings |
+| **Decoder-only** | Causal (earlier tokens only) | Predict the next token | GPT, Claude, Llama, Qwen, Gemma | Generating text, chat, code |
+| **Encoder-decoder** | Both, plus cross-attention | Turn one text into another | T5, Whisper | Translation, summaries, speech to text |
+
+Today's chat models are almost all decoder-only.
+
+#### 8. Where do the parameters go?
+
+For a decoder model with hidden size *d* and *L* blocks, each block has about **12 × d²** parameters: about 4 × d² for attention (queries, keys, values and output) and about 8 × d² for the feed-forward network. Add the embedding table (vocabulary size × *d*).
+
+**Example: GPT-2 small**, with *d* = 768, 12 blocks and 50,257 tokens:
+
+- Blocks: 12 × 12 × 768² ≈ **85 million**
+- Embeddings: 50,257 × 768 ≈ **39 million**
+- Total ≈ **124 million**, which matches the published size.
+
+Context length has a cost too: attention compares every token with every earlier token, so doubling the text length roughly **quadruples** the attention work. Long-context models use tricks such as optimised attention code (**FlashAttention**) to make this affordable.
+
+#### 9. Causal self-attention in PyTorch
+
+Here's a complete multi-head causal self-attention layer. PyTorch's \`scaled_dot_product_attention\` does the scores, scaling, mask, softmax and weighted sum in one fast call (using FlashAttention-style code when it can).
+
+\`\`\`python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class CausalSelfAttention(nn.Module):
+    def __init__(self, d_model=256, n_heads=4):
+        super().__init__()
+        assert d_model % n_heads == 0
+        self.n_heads = n_heads
+        self.qkv = nn.Linear(d_model, 3 * d_model)    # queries, keys and values in one layer
+        self.out = nn.Linear(d_model, d_model)
+
+    def forward(self, x):
+        B, T, D = x.shape                              # batch, tokens, model size
+        q, k, v = self.qkv(x).split(D, dim=2)
+        # split into heads: (B, T, D) -> (B, heads, T, D / heads)
+        q, k, v = (t.view(B, T, self.n_heads, D // self.n_heads).transpose(1, 2) for t in (q, k, v))
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        y = y.transpose(1, 2).contiguous().view(B, T, D)   # join the heads back together
+        return self.out(y)
+
+attn = CausalSelfAttention()
+x = torch.randn(2, 10, 256)       # 2 sequences of 10 tokens
+print(attn(x).shape)              # torch.Size([2, 10, 256])
+\`\`\`
+
+#### 10. Looking inside a real model
+
+Now let's load a real open model, **Qwen2.5-0.5B-Instruct** (about 0.5 billion parameters), in a Colab notebook with a T4 GPU.
+
+\`\`\`python
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+model_id = "Qwen/Qwen2.5-0.5B-Instruct"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16, device_map="auto")
+
+cfg = model.config
+print("blocks:", cfg.num_hidden_layers, "| hidden size:", cfg.hidden_size,
+      "| heads:", cfg.num_attention_heads, "| key/value heads:", cfg.num_key_value_heads)
+print("parameters:", sum(p.numel() for p in model.parameters()) / 1e6, "million")
+print(model)    # prints every layer
+\`\`\`
+
+You'll see 24 blocks, a hidden size of 896, 14 attention heads but only 2 key/value heads (grouped-query attention), and layers named \`q_proj\`, \`k_proj\`, \`v_proj\` and \`o_proj\` (attention) and \`gate_proj\`, \`up_proj\` and \`down_proj\` (feed-forward). Remember these names: you'll target them with LoRA in Module 5.
+
+Now look at the model's predictions for the next token:
+
+\`\`\`python
+text = "The capital of France is"
+inputs = tokenizer(text, return_tensors="pt").to(model.device)
+with torch.no_grad():
+    logits = model(**inputs).logits[0, -1]      # logits for the last position
+probs = torch.softmax(logits.float(), dim=-1)
+top = torch.topk(probs, 5)
+for p, i in zip(top.values, top.indices):
+    print(repr(tokenizer.decode(i)), round(p.item(), 3))
+\`\`\`
+
+And finally, chat with it. Instruction-tuned models expect their own **chat template**, which wraps each message in special tokens. \`apply_chat_template\` adds it for you:
+
+\`\`\`python
+messages = [{"role": "user", "content": "Explain what a GPU is in one sentence."}]
+inputs = tokenizer.apply_chat_template(
+    messages, add_generation_prompt=True, return_tensors="pt", return_dict=True
+).to(model.device)
+output = model.generate(**inputs, max_new_tokens=60, do_sample=True, temperature=0.7, top_p=0.9)
+new_tokens = output[0][inputs["input_ids"].shape[1]:]
+print(tokenizer.decode(new_tokens, skip_special_tokens=True))
+\`\`\`
+
+#### Practice task
+
+1. Run the "capital of France" example. Then try "The opposite of hot is" and "2 + 2 =". How confident is the model in each case?
+2. Generate the same chat reply three times with \`temperature=0.2\`, then three times with \`temperature=1.5\`. Describe the difference.
+3. Use the 12 × d² rule to estimate the parameters in Qwen2.5-0.5B's blocks (d = 896, 24 blocks). Then work out the embedding table (151,936 tokens × 896). Why is the real total different? (Hints: grouped-query attention makes the attention layers smaller, and the feed-forward layer is wider than 4 × d.)
+
+#### Key points
+
+- Self-attention lets each token build its meaning from relevant tokens, such as "it" from "cat".
+- Multi-head attention runs several attention patterns side by side; grouped-query attention shares keys and values to save memory.
+- Attention ignores order, so position information is added; most modern models use rotary embeddings (RoPE).
+- Decoder models use a causal mask, so each token sees only earlier tokens. This gives one prediction exercise per token.
+- A block has masked self-attention, a feed-forward network, residual connections and normalisation. Models stack many blocks.
+- The final layer gives a logit per vocabulary token; sampling settings (temperature, top-p, top-k) choose the next token.
+- Encoder-only models (BERT) suit classification and search; decoder-only models (GPT, Claude, Llama, Qwen) generate text.
+- Each block has about 12 × d² parameters; attention cost grows with the square of the text length.`,
+            lecture_notes: `#### Key points
+- Multi-head attention: several heads in parallel, each with its own Q, K, V; outputs joined and mixed. GQA shares K and V across heads.
+- Position: sinusoidal (original), learned (GPT-2), rotary RoPE (most modern LLMs).
+- Causal mask: no attending to later tokens; scores set to −∞ before softmax. One training example per token.
+- Block (pre-norm): x = x + attention(norm(x)); x = x + feed_forward(norm(x)). Feed-forward ≈ 4× wider, ~2/3 of parameters.
+- Output: final norm → LM head → logits → softmax → sample (greedy, temperature, top-p, top-k) → repeat.
+- Families: encoder-only (BERT), decoder-only (GPT, Claude, Llama, Qwen), encoder-decoder (T5, Whisper).
+- Parameters ≈ 12·d² per block + vocabulary × d. GPT-2 small ≈ 124M. Attention cost ∝ length².
+- PyTorch: F.scaled_dot_product_attention(q, k, v, is_causal=True).
+- Hugging Face: AutoTokenizer, AutoModelForCausalLM.from_pretrained(id, dtype=…, device_map="auto"), apply_chat_template, generate(max_new_tokens, do_sample, temperature, top_p).
+- Qwen2.5-0.5B: 24 blocks, hidden 896, 14 heads, 2 KV heads; layers q/k/v/o_proj and gate/up/down_proj.
+
+#### Words to know
+- **Multi-head attention:** several attention calculations run side by side.
+- **Grouped-query attention (GQA):** heads share keys and values to save memory.
+- **Positional encoding:** information added so the model knows word order.
+- **Rotary position embedding (RoPE):** a method that rotates queries and keys by position.
+- **Causal mask:** stops tokens attending to later tokens.
+- **Feed-forward network:** the dense layers applied to each token inside a block.
+- **Pre-norm:** normalising before each part of a block.
+- **Language model head:** the final layer giving a logit for every vocabulary token.
+- **Temperature / top-p / top-k:** settings that control how the next token is chosen.
+- **Decoder-only model:** a transformer that predicts the next token using a causal mask.
+- **Chat template:** the special format an instruction model expects for messages.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_04_02',
+            section_id: 'sec_dla_03',
+            title: '4.2 Training a small transformer in PyTorch',
+            type: 'article',
+            summary: 'Build and train a small GPT-style model from scratch on Shakespeare in about 15 minutes on a free GPU. Write a professional training loop with validation, checkpoints, mixed precision, gradient clipping, gradient accumulation and a learning-rate schedule, then make your model write text.',
+            implementation_tip: 'Before a long run, train on a single batch for a minute: the loss should fall almost to zero. If it does not, there is a bug.',
+            content: `### Training a small transformer in PyTorch
+
+Reading about transformers is one thing; training one is another. In this lesson you'll build and train a small GPT-style language model from scratch on the complete works of Shakespeare, in about 15 minutes on a free Colab GPU. Along the way you'll write a professional training loop with **validation**, **checkpoints**, **mixed precision**, **gradient clipping** and **gradient accumulation**: the same techniques used to train large models, just smaller.
+
+#### 1. The plan
+
+Our model will read text **one character at a time** and learn to predict the next character. Characters keep things simple: the vocabulary is only about 65 symbols, so we don't need a tokeniser. Real models use sub-word tokens, but everything else here is the same.
+
+| Part | Our choice |
+|---|---|
+| Data | Tiny Shakespeare: about 1 million characters |
+| Vocabulary | About 65 characters |
+| Context length | 128 characters |
+| Model | 4 transformer blocks, hidden size 192, 6 heads: about 1.8 million parameters |
+| Training | AdamW, 3,000 steps of 64 sequences, warm-up and cosine decay |
+
+The whole training loop follows the five-step cycle from Module 2, with a validation check and a checkpoint added:
+
+![The training loop as a cycle of five steps: take a batch of, for example, 32 examples; forward pass to get predictions; compute the loss; backward pass with loss.backward(); and update the weights with optimizer.step(). Repeat for every batch; one pass through all the data is one epoch. After each epoch, check the validation loss and save a checkpoint if it is the best so far.](/lesson-images/deep-learning/training-loop.svg)
+
+#### 2. Getting and preparing the data
+
+In a Colab notebook with a T4 GPU, download the text:
+
+\`\`\`bash
+!wget -q https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
+\`\`\`
+
+Then turn it into numbers and split it into training and validation parts:
+
+\`\`\`python
+import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+torch.manual_seed(1337)
+device = "cuda" if torch.cuda.is_available() else "cpu"
+
+text = open("input.txt", encoding="utf-8").read()
+chars = sorted(set(text))
+vocab_size = len(chars)
+stoi = {c: i for i, c in enumerate(chars)}   # character -> number
+itos = {i: c for c, i in stoi.items()}       # number -> character
+data = torch.tensor([stoi[c] for c in text], dtype=torch.long)
+
+split = int(0.9 * len(data))
+train_data, val_data = data[:split], data[split:]
+print(len(text), "characters,", vocab_size, "different ones")
+\`\`\`
+
+For a language model, the **labels are the input shifted by one**. If the input is "To be or no", the target is "o be or not": at every position, the next character. A function picks random chunks to make a batch:
+
+\`\`\`python
+block_size, batch_size = 128, 64
+
+def get_batch(split_name):
+    d = train_data if split_name == "train" else val_data
+    starts = torch.randint(len(d) - block_size - 1, (batch_size,))
+    x = torch.stack([d[i:i + block_size] for i in starts])
+    y = torch.stack([d[i + 1:i + block_size + 1] for i in starts])   # shifted by one
+    return x.to(device), y.to(device)
+\`\`\`
+
+#### 3. The model
+
+We'll use PyTorch's built-in transformer layer to keep the code short. It contains self-attention, a feed-forward network, residual connections and LayerNorm, exactly as in the last lesson. Adding a **causal mask** turns it into a GPT-style decoder.
+
+\`\`\`python
+class TinyGPT(nn.Module):
+    def __init__(self, vocab_size, d_model=192, n_heads=6, n_layers=4, dropout=0.1):
+        super().__init__()
+        self.tok_emb = nn.Embedding(vocab_size, d_model)     # what each character is
+        self.pos_emb = nn.Embedding(block_size, d_model)     # where it is
+        layer = nn.TransformerEncoderLayer(
+            d_model, n_heads, dim_feedforward=4 * d_model, dropout=dropout,
+            activation="gelu", batch_first=True, norm_first=True,
+        )
+        self.blocks = nn.TransformerEncoder(layer, n_layers, enable_nested_tensor=False)
+        self.norm = nn.LayerNorm(d_model)
+        self.head = nn.Linear(d_model, vocab_size)           # a logit per character
+
+    def forward(self, idx):
+        T = idx.shape[1]
+        positions = torch.arange(T, device=idx.device)
+        x = self.tok_emb(idx) + self.pos_emb(positions)
+        mask = nn.Transformer.generate_square_subsequent_mask(T, device=idx.device)
+        x = self.blocks(x, mask=mask, is_causal=True)        # no peeking ahead
+        return self.head(self.norm(x))                       # (batch, T, vocab_size)
+
+model = TinyGPT(vocab_size).to(device)
+print(sum(p.numel() for p in model.parameters()) / 1e6, "million parameters")
+\`\`\`
+
+Before training, check the starting loss. With about 65 equally likely characters it should be close to log(65) ≈ **4.17**. If it's very different, something is wrong.
+
+\`\`\`python
+x, y = get_batch("train")
+logits = model(x)
+loss = F.cross_entropy(logits.view(-1, vocab_size), y.view(-1))
+print(loss.item())   # about 4.2
+\`\`\`
+
+The \`view(-1, ...)\` calls flatten the batch and time dimensions together, because \`cross_entropy\` expects a simple list of predictions and a list of targets.
+
+#### 4. Mixed precision: faster and smaller
+
+By default, everything is calculated in float32 (4 bytes per number). **Mixed precision** does most of the work in a 16-bit format instead, which roughly halves memory use and can make training two or three times faster on modern GPUs. Sensitive steps, such as the loss, the softmax and the optimiser update, automatically stay in float32.
+
+There are two 16-bit formats, and which one to use depends on the GPU:
+
+| Format | Range | GPUs | Extra step needed |
+|---|---|---|---|
+| **bfloat16** | Same as float32 | A100, H100, L4, RTX 30-series and newer | None |
+| **float16** | Small: tiny gradients can round to zero | All recent GPUs, including the T4 | A **gradient scaler** |
+
+The **gradient scaler** multiplies the loss by a large number before the backward pass, so small gradients don't round down to zero, then divides them back before the update.
+
+\`\`\`python
+use_bf16 = device == "cuda" and torch.cuda.get_device_capability()[0] >= 8
+amp_dtype = torch.bfloat16 if use_bf16 else torch.float16
+scaler = torch.amp.GradScaler(enabled=(device == "cuda" and not use_bf16))
+print("mixed precision with", amp_dtype)
+\`\`\`
+
+#### 5. The training loop
+
+Here's the complete loop. Read the comments carefully: every line has a job.
+
+\`\`\`python
+from transformers import get_cosine_schedule_with_warmup
+
+max_steps, eval_every, accum_steps = 3000, 250, 1
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.1)
+scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=200, num_training_steps=max_steps)
+
+@torch.no_grad()
+def estimate_loss(n_batches=50):
+    model.eval()                                  # dropout off
+    result = {}
+    for split_name in ["train", "val"]:
+        losses = []
+        for _ in range(n_batches):
+            x, y = get_batch(split_name)
+            with torch.autocast(device_type="cuda", dtype=amp_dtype, enabled=(device == "cuda")):
+                logits = model(x)
+            losses.append(F.cross_entropy(logits.float().view(-1, vocab_size), y.view(-1)).item())
+        result[split_name] = sum(losses) / len(losses)
+    model.train()                                 # dropout back on
+    return result
+
+best_val = float("inf")
+model.train()
+for step in range(max_steps + 1):
+    # 1. Validation and checkpoint
+    if step % eval_every == 0:
+        losses = estimate_loss()
+        print(f"step {step}: train {losses['train']:.3f}, val {losses['val']:.3f}")
+        if losses["val"] < best_val:
+            best_val = losses["val"]
+            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                        "step": step, "val_loss": best_val}, "best.pt")
+    if step == max_steps:
+        break
+
+    # 2. Forward and backward, possibly over several small batches
+    for _ in range(accum_steps):
+        x, y = get_batch("train")
+        with torch.autocast(device_type="cuda", dtype=amp_dtype, enabled=(device == "cuda")):
+            logits = model(x)
+            loss = F.cross_entropy(logits.view(-1, vocab_size), y.view(-1)) / accum_steps
+        scaler.scale(loss).backward()
+
+    # 3. Clip, update, reset
+    scaler.unscale_(optimizer)                    # real gradient sizes before clipping
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+    scaler.step(optimizer)
+    scaler.update()
+    scheduler.step()
+    optimizer.zero_grad(set_to_none=True)
+\`\`\`
+
+What each technique is doing:
+
+- **Validation every 250 steps.** \`estimate_loss\` averages 50 batches, because a single batch is too noisy to judge by.
+- **Checkpointing.** We save the model **and** the optimiser state whenever the validation loss improves. If Colab disconnects, you can reload \`best.pt\` and carry on. Save it to Google Drive if the run is long.
+- **Gradient accumulation.** If a batch is too big for your GPU's memory, set \`accum_steps\` to 4 and the batch size to 16: the gradients from 4 small batches add up before one update, which behaves like a batch of 64. That's why the loss is divided by \`accum_steps\`.
+- **Gradient clipping** at 1.0 protects against sudden huge gradients.
+- **Warm-up and cosine decay** of the learning rate, as in Module 2.
+
+The training loss should fall from about 4.2 to roughly 1.4 to 1.6, and the validation loss should follow it closely. If the validation loss starts rising while the training loss keeps falling, you're overfitting: the dataset is small, so more steps won't help. Use more dropout, a smaller model or more data.
+
+#### 6. Generating text
+
+Now let the model write. We feed it a starting text, take the logits for the last position, sample a character, add it, and repeat:
+
+\`\`\`python
+@torch.no_grad()
+def generate(start="ROMEO:", n_new=400, temperature=0.8):
+    model.eval()
+    idx = torch.tensor([[stoi[c] for c in start]], device=device)
+    for _ in range(n_new):
+        logits = model(idx[:, -block_size:])[:, -1, :]          # last position only
+        probs = torch.softmax(logits.float() / temperature, dim=-1)
+        next_id = torch.multinomial(probs, num_samples=1)       # sample one character
+        idx = torch.cat([idx, next_id], dim=1)
+    model.train()
+    return "".join(itos[i] for i in idx[0].tolist())
+
+checkpoint = torch.load("best.pt")
+model.load_state_dict(checkpoint["model"])
+print(generate())
+\`\`\`
+
+The output won't make sense, but it should look surprisingly like Shakespeare: character names in capitals, line breaks, old-fashioned words and punctuation. A 1.8-million-parameter model learned all that from raw characters in a few minutes. Language models with billions of parameters, trained on trillions of tokens, use exactly the same objective.
+
+#### 7. Making training reliable and repeatable
+
+| Habit | Why |
+|---|---|
+| **Set a random seed** (\`torch.manual_seed\`) | You can repeat a run and compare changes fairly |
+| **Check the starting loss** | Catches bugs in the data or the model before wasting hours |
+| **Overfit one batch first** | Train on a single batch: the loss should go almost to zero. If it doesn't, the model or the loss has a bug |
+| **Change one thing at a time** | Otherwise you can't tell what helped |
+| **Log your runs** | Tools such as TensorBoard or Weights & Biases plot the loss curves and keep your settings |
+| **Save checkpoints often** | Colab sessions end; GPUs crash; you'll want the best version anyway |
+
+#### 8. How this scales up
+
+Training a real language model adds scale, not new ideas:
+
+- **Data:** trillions of tokens of carefully filtered text, with a sub-word tokeniser.
+- **Model:** billions of parameters, with RoPE, RMSNorm, grouped-query attention and other refinements.
+- **Hardware:** thousands of GPUs for weeks, using the multi-GPU methods you'll meet in Module 7.
+- **Cost:** millions of dollars for a frontier model.
+
+That's why most people don't train language models from scratch. Instead, they start from an open pre-trained model and **fine-tune** it, which is what you'll do in Module 5.
+
+#### Practice task
+
+1. Train the model for 3,000 steps and note the best validation loss. Generate text at temperatures 0.5, 0.8 and 1.2.
+2. Double \`n_layers\` to 8 and train again. Does the validation loss improve? How much longer does training take?
+3. Set \`dropout=0.0\` and \`max_steps=8000\`. Plot or print the train and validation losses. Do you see overfitting?
+4. **Challenge:** replace the text with something else, such as a collection of song lyrics or recipes (at least 500,000 characters).
+
+#### Key points
+
+- A language model's labels are its inputs shifted by one position.
+- Check that the starting loss is about log(vocabulary size) before training.
+- Mixed precision (bfloat16 on newer GPUs, float16 with a gradient scaler on the T4) saves memory and time.
+- A solid training loop includes validation, checkpoints, gradient clipping, a learning-rate schedule and \`zero_grad\`.
+- Gradient accumulation adds up gradients from several small batches to act like one big batch.
+- Generation repeatedly samples the next token from the last position's probabilities.
+- Good habits: seeds, overfitting one batch first, changing one thing at a time, logging and frequent checkpoints.
+- Large models use the same recipe with far more data, parameters and GPUs, which is why most people fine-tune instead.`,
+            lecture_notes: `#### Key points
+- Character-level LM: vocabulary ≈ 65; targets y = inputs shifted by 1; random chunks of block_size make a batch.
+- TinyGPT: token + position embeddings → TransformerEncoder with causal mask (norm_first=True) → LayerNorm → linear head.
+- Starting loss ≈ log(vocab) = 4.17 for 65 characters. Use F.cross_entropy(logits.view(-1, V), y.view(-1)).
+- Mixed precision: torch.autocast; bf16 needs compute capability ≥ 8 (A100, L4, RTX 30+); T4 uses fp16 + torch.amp.GradScaler.
+- Loop: (validate + checkpoint) → forward/backward × accum_steps (loss ÷ accum_steps) → unscale → clip → step → scaler.update → scheduler.step → zero_grad.
+- Save model and optimizer state_dicts; reload with load_state_dict.
+- Generation: logits at last position ÷ temperature → softmax → torch.multinomial → append → repeat.
+- Habits: seeds, check starting loss, overfit one batch, one change at a time, log runs (TensorBoard, Weights & Biases), checkpoint often.
+
+#### Words to know
+- **Character-level model:** a model whose tokens are single characters.
+- **Context length (block size):** the most tokens the model looks at at once.
+- **Mixed precision:** training mostly in 16-bit numbers, with sensitive steps in 32-bit.
+- **bfloat16 / float16:** two 16-bit number formats; bfloat16 has a much wider range.
+- **Gradient scaler:** scales the loss so small float16 gradients don't round to zero.
+- **Gradient accumulation:** adding gradients from several batches before one update.
+- **Checkpoint:** a saved copy of the model (and optimiser) during training.
+- **State dict:** PyTorch's dictionary of a model's or optimiser's saved values.
+- **Sampling:** choosing the next token at random according to its probability.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_04_03',
+            section_id: 'sec_dla_03',
+            title: '4.3 Module 4 quiz',
+            type: 'quiz',
+            summary: 'Five questions on transformers and training them. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_dla_12',
+                lesson_id: 'les_dla_04_03',
+                question: 'Why do decoder models such as GPT use a causal mask?',
+                options: [
+                  'To make the model much smaller so it fits on a cheaper GPU',
+                  'To stop tokens seeing later tokens they must predict',
+                  'To translate between languages',
+                  'To remove punctuation',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_dla_13',
+                lesson_id: 'les_dla_04_03',
+                question: 'Why do transformers add position information to token embeddings?',
+                options: [
+                  'Attention on its own ignores word order',
+                  'It makes the vocabulary smaller',
+                  'It replaces the feed-forward layers in every block',
+                  'It is needed to use a GPU',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_dla_14',
+                lesson_id: 'les_dla_04_03',
+                question: 'What do sampling settings such as temperature and top-p control?',
+                options: [
+                  'How many layers the model uses for each new token it writes',
+                  'How fast the GPU runs',
+                  'How the next token is chosen from the probabilities',
+                  'How the model is trained',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_dla_15',
+                lesson_id: 'les_dla_04_03',
+                question: 'When training on a T4 GPU with float16 mixed precision, what extra tool is needed?',
+                options: [
+                  'A second GPU',
+                  'A larger vocabulary',
+                  'A reward model',
+                  'A gradient scaler',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_dla_16',
+                lesson_id: 'les_dla_04_03',
+                question: 'What does gradient accumulation let you do?',
+                options: [
+                  'Train for more epochs automatically, without being asked to',
+                  'Act like a large batch using several small ones',
+                  'Skip the backward pass',
+                  'Train without a loss function',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_dla_04',
+        course_id: 'crs_deep_learning_advanced_09',
+        title: 'Module 5: Fine-tuning',
+        position: 5,
+        lessons: [
+          {
+            id: 'les_dla_05_01',
+            section_id: 'sec_dla_04',
+            title: '5.1 Transfer learning and full fine-tuning',
+            type: 'article',
+            summary: 'Start from a pre-trained model instead of from scratch. Learn why transfer learning works, the difference between feature extraction, full fine-tuning and parameter-efficient methods, and the Hugging Face libraries. Then fine-tune a sentiment classifier step by step with the Trainer, and see why large models need a better approach.',
+            implementation_tip: 'Always read the model card before you fine-tune a model: it tells you what the model was trained on, what it is for, and its licence.',
+            content: `### Transfer learning and full fine-tuning
+
+Training a good model from scratch needs huge amounts of data and computing power. But you rarely have to. Thousands of **pre-trained models**, trained by companies and research labs at great cost, are free to download. With **transfer learning** you start from one of them and adapt it to your own task with a small dataset, often in minutes. This lesson explains why that works, the different ways to do it, and how to fine-tune a model with the Hugging Face libraries.
+
+#### 1. Why transfer learning works
+
+Remember how a CNN's early layers learn edges and textures, and its later layers learn objects. A network trained on millions of photos has learned a lot of **general** knowledge about images that's useful for almost any image task, whether it's spotting diseased leaves or sorting recycling.
+
+Language models are the same. A model pre-trained on billions of words has learned grammar, word meanings, facts about the world and something like reasoning. Teaching it to sort customer emails into categories doesn't need to start from nothing: it only needs to learn the **new** part.
+
+![Transfer learning. A pre-trained model has layers that learned general knowledge from billions of examples. You fine-tune it on your small labelled dataset, for example 2,000 product reviews. The result keeps the lower layers frozen or barely changed and adds a new task head that is trained, so it keeps the general knowledge and becomes good at your task.](/lesson-images/deep-learning/transfer-learning.svg)
+
+| | Training from scratch | Transfer learning |
+|---|---|---|
+| **Labelled data needed** | Tens of thousands to millions of examples | Hundreds to a few thousand |
+| **Training time** | Days to months | Minutes to hours |
+| **Hardware** | Many GPUs | One GPU, often a free one |
+| **Typical accuracy with little data** | Poor | Good to excellent |
+
+#### 2. Three ways to adapt a model
+
+| Approach | What's trained | Pros | Cons |
+|---|---|---|---|
+| **Feature extraction** | Only a new final layer (the **head**); the rest is **frozen** | Very fast, needs little memory, hard to overfit | Can't adapt the model's inner features |
+| **Full fine-tuning** | Every weight, with a small learning rate | Usually the best accuracy | Needs the most memory; a full copy of the model for each task |
+| **Parameter-efficient fine-tuning (PEFT)** | A small number of extra weights, e.g. **LoRA** | Close to full fine-tuning quality with far less memory | A little more setup; next lesson |
+
+**Freezing** means telling PyTorch not to compute gradients for some weights, so the optimiser doesn't change them:
+
+\`\`\`python
+for param in model.base_model.parameters():
+    param.requires_grad = False     # frozen: only the new head will learn
+\`\`\`
+
+A common middle path is to freeze the lower layers and fine-tune the top few, since the top layers hold the most task-specific knowledge.
+
+#### 3. The Hugging Face ecosystem
+
+**Hugging Face** is the main place where open models and datasets are shared. Its free Python libraries make transfer learning straightforward:
+
+| Library | What it does |
+|---|---|
+| **transformers** | Download and use thousands of pre-trained models, and train them with the \`Trainer\` |
+| **datasets** | Download and process datasets efficiently |
+| **peft** | Parameter-efficient fine-tuning, such as LoRA (next lesson) |
+| **trl** | Training language models with SFT, DPO and more (Module 6) |
+| **accelerate** | Runs the same training code on one GPU, many GPUs or a CPU |
+
+On the **Hugging Face Hub** (huggingface.co), every model has a **model card** describing what it was trained on, what it's for, its limits and its **licence**. Always read the card before using a model. You'll learn more about licences in Module 8.
+
+The \`Auto\` classes load the right architecture for any model on the Hub:
+
+| Class | For |
+|---|---|
+| \`AutoTokenizer\` | The model's tokeniser |
+| \`AutoModelForSequenceClassification\` | Classifying whole texts (adds a classification head) |
+| \`AutoModelForTokenClassification\` | Labelling each word, e.g. names and places |
+| \`AutoModelForCausalLM\` | Generating text (decoder models) |
+
+#### 4. Worked example: fine-tuning a sentiment classifier
+
+Let's fine-tune **DistilBERT**, a small, fast encoder model (66 million parameters), to tell whether film reviews are positive or negative, using the **IMDB** dataset. Run this in Colab with a T4 GPU; it takes about five minutes.
+
+\`\`\`bash
+!pip install -q -U transformers datasets accelerate
+\`\`\`
+
+**Step 1: load and sample the data.** We use 5,000 reviews for training and 1,000 for validation, to keep it quick.
+
+\`\`\`python
+from datasets import load_dataset
+
+raw = load_dataset("stanfordnlp/imdb")
+train_ds = raw["train"].shuffle(seed=42).select(range(5000))
+val_ds = raw["test"].shuffle(seed=42).select(range(1000))
+print(train_ds[0]["text"][:200], train_ds[0]["label"])   # label: 0 = negative, 1 = positive
+\`\`\`
+
+**Step 2: tokenise.** Each review is turned into token IDs. Long reviews are cut to 256 tokens to save time.
+
+\`\`\`python
+from transformers import AutoTokenizer
+
+model_id = "distilbert/distilbert-base-uncased"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+def tokenize(batch):
+    return tokenizer(batch["text"], truncation=True, max_length=256)
+
+train_ds = train_ds.map(tokenize, batched=True)
+val_ds = val_ds.map(tokenize, batched=True)
+\`\`\`
+
+**Step 3: load the model with a new head.** The pre-trained body is downloaded; the 2-class head on top starts random. You'll see a warning saying some weights were newly initialised; that's expected.
+
+\`\`\`python
+from transformers import AutoModelForSequenceClassification
+
+model = AutoModelForSequenceClassification.from_pretrained(
+    model_id, num_labels=2, id2label={0: "negative", 1: "positive"}, label2id={"negative": 0, "positive": 1}
+)
+\`\`\`
+
+**Step 4: say how to measure success.**
+
+\`\`\`python
+import numpy as np
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    predictions = np.argmax(logits, axis=-1)
+    return {"accuracy": float((predictions == labels).mean())}
+\`\`\`
+
+**Step 5: set the training options and train.** The \`Trainer\` runs the whole training loop from Module 4 for you: batching, mixed precision, the optimiser and schedule, evaluation and checkpoints.
+
+\`\`\`python
+from transformers import TrainingArguments, Trainer
+
+args = TrainingArguments(
+    output_dir="imdb-distilbert",
+    learning_rate=2e-5,                  # small: don't wreck the pre-trained weights
+    per_device_train_batch_size=16,
+    per_device_eval_batch_size=64,
+    num_train_epochs=2,
+    weight_decay=0.01,
+    warmup_steps=0.1,                    # below 1 means a share of all steps: 10%
+    eval_strategy="epoch",               # check the validation set after each epoch
+    save_strategy="epoch",
+    load_best_model_at_end=True,         # early stopping: keep the best checkpoint
+    metric_for_best_model="accuracy",
+    fp16=True,                           # mixed precision on the T4
+    report_to="none",
+)
+
+trainer = Trainer(
+    model=model,
+    args=args,
+    train_dataset=train_ds,
+    eval_dataset=val_ds,
+    processing_class=tokenizer,          # also pads each batch to the same length
+    compute_metrics=compute_metrics,
+)
+trainer.train()
+print(trainer.evaluate())
+\`\`\`
+
+You should see a validation accuracy of about **90%** after two epochs, from only 5,000 examples. A model trained from scratch on the same data would struggle to reach 80%.
+
+**Step 6: use and save your model.**
+
+\`\`\`python
+from transformers import pipeline
+
+classifier = pipeline("text-classification", model=trainer.model, tokenizer=tokenizer)
+print(classifier(["An absolute joy from start to finish.", "Two hours I will never get back."]))
+
+trainer.save_model("imdb-distilbert-final")   # saves the weights and settings
+tokenizer.save_pretrained("imdb-distilbert-final")
+\`\`\`
+
+#### 5. Full fine-tuning tips
+
+- **Use a small learning rate**: about 1e-5 to 5e-5. Larger rates can cause **catastrophic forgetting**, where the model loses its general knowledge.
+- **Train for only a few epochs**, usually 1 to 5. Pre-trained models learn quickly and start to overfit soon after.
+- **Use warm-up**, so the random new head doesn't send large, damaging gradients into the pre-trained layers at the start.
+- **Keep a validation set** and use early stopping (\`load_best_model_at_end\`).
+- **Check your labels.** Mislabelled examples hurt fine-tuning more than you might expect. Read a sample of your data before training.
+- **Balance the classes**, or measure with scores such as F1 that aren't fooled by a common class.
+
+#### 6. Fine-tuning language models: the memory problem
+
+Everything above also works for generative language models. You can fully fine-tune a model such as Qwen2.5-0.5B on your own conversations with the same \`Trainer\`. But as models grow, memory becomes the problem. With the AdamW optimiser and mixed precision, full fine-tuning needs roughly **16 bytes per parameter**:
+
+| What's stored | Bytes per parameter |
+|---|---|
+| The weights (16-bit) | 2 |
+| The gradients (16-bit) | 2 |
+| A 32-bit master copy of the weights | 4 |
+| Adam's two running averages (32-bit) | 8 |
+| **Total** | **about 16** |
+
+| Model size | Memory to fully fine-tune |
+|---|---|
+| 0.5 billion parameters | about 8 GB: fits a T4 |
+| 7 billion | about 112 GB: more than one 80 GB data-centre GPU |
+| 70 billion | about 1,100 GB: a cluster of GPUs |
+
+That's before counting the activations stored for backprop, which grow with batch size and text length. And every task you fine-tune for needs its own full copy of the model.
+
+The solution, used by almost everyone who fine-tunes large language models today, is **parameter-efficient fine-tuning**, and in particular **LoRA** and **QLoRA**. That's the next lesson.
+
+#### Practice task
+
+1. Run the IMDB example and note the accuracy. Then freeze the DistilBERT body (\`for p in model.distilbert.parameters(): p.requires_grad = False\`) and train again. How much does accuracy drop? How much faster is training?
+2. Train with only 500 examples instead of 5,000. How good is the model now?
+3. Try \`learning_rate=5e-4\` with full fine-tuning. What happens to the accuracy, and why?
+
+#### Key points
+
+- Transfer learning starts from a pre-trained model and adapts it with a small dataset, saving data, time and money.
+- Feature extraction trains only a new head; full fine-tuning trains every weight; PEFT trains a small number of extra weights.
+- Freezing means setting \`requires_grad = False\`, so weights aren't updated.
+- Hugging Face provides models and datasets (the Hub) and the transformers, datasets, peft, trl and accelerate libraries. Read every model card and licence.
+- The \`Trainer\` runs the training loop for you, with evaluation, checkpoints, mixed precision and early stopping.
+- Use small learning rates (1e-5 to 5e-5), few epochs and warm-up to avoid catastrophic forgetting.
+- Full fine-tuning with AdamW needs about 16 bytes per parameter, so large language models need parameter-efficient methods.`,
+            lecture_notes: `#### Key points
+- Pre-trained models hold general knowledge; fine-tuning adds the task-specific part with hundreds to thousands of examples.
+- Approaches: feature extraction (frozen body + new head), full fine-tuning (all weights), PEFT (e.g. LoRA).
+- Freeze: param.requires_grad = False.
+- Hugging Face: Hub + model cards + licences; transformers, datasets, peft, trl, accelerate. Auto classes: AutoTokenizer, AutoModelForSequenceClassification, AutoModelForCausalLM.
+- Recipe: load_dataset → tokenize with .map(batched=True) → from_pretrained(num_labels) → TrainingArguments (lr 2e-5, eval_strategy, load_best_model_at_end, fp16) → Trainer(processing_class=tokenizer, compute_metrics) → train → evaluate → save_model / pipeline.
+- Tips: small learning rate, 1–5 epochs, warm-up, validation and early stopping, check labels, watch class balance.
+- Full fine-tuning memory ≈ 16 bytes per parameter: 0.5B ≈ 8 GB, 7B ≈ 112 GB, 70B ≈ 1,100 GB, plus activations.
+
+#### Words to know
+- **Pre-trained model:** a model already trained on a large general dataset.
+- **Transfer learning:** reusing a pre-trained model's knowledge for a new task.
+- **Fine-tuning:** continuing to train a pre-trained model on new data.
+- **Head:** the final layer(s) added for a specific task.
+- **Freezing:** stopping some weights from being updated.
+- **Feature extraction:** training only a new head on top of a frozen model.
+- **Catastrophic forgetting:** losing general knowledge by fine-tuning too hard.
+- **Hugging Face Hub:** a website for sharing models and datasets.
+- **Model card:** a document describing a model's training, uses, limits and licence.
+- **Trainer:** the Hugging Face class that runs a training loop for you.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_01_02',
+            section_id: 'sec_dla_04',
+            title: '5.2 LoRA and QLoRA: fine-tuning large models on a small GPU',
+            type: 'article',
+            summary: 'Learn how LoRA fine-tunes a model by training two small matrices beside frozen weights, and how QLoRA adds 4-bit storage so a 7B model fits in about 6 GB. Understand every setting, then set up QLoRA with the peft library and learn to save, load and merge adapters.',
+            implementation_tip: 'Start with r = 16, alpha = 32 and all linear layers. Only raise the rank if your validation results improve when you do.',
+            content: `### LoRA and QLoRA: fine-tuning large models on a small GPU
+
+In the last lesson you saw that fully fine-tuning a 7-billion-parameter model needs over 100 GB of GPU memory. **LoRA** and **QLoRA** cut that to a few gigabytes, enough for a free Colab GPU, while getting results close to full fine-tuning. They're the standard way to adapt open language models today. This lesson explains how they work, what every setting means, and how to set them up with the Hugging Face **peft** library.
+
+#### 1. The key insight
+
+When you fine-tune a model, each weight matrix **W** changes by some amount **ΔW** ("delta W", the change). For a layer with 4,096 inputs and 4,096 outputs, ΔW is a 4,096 × 4,096 table: about 16.8 million numbers.
+
+Researchers noticed that for fine-tuning, these changes are **simple**: they can be described well with far fewer numbers than the full table. In maths terms, ΔW has a **low rank**. So instead of learning ΔW directly, LoRA (**Low-Rank Adaptation**, published in 2021) learns it as the product of two thin matrices.
+
+#### 2. How LoRA works
+
+![LoRA. The input x goes through the frozen weight matrix W, 4,096 by 4,096, which is 16.8 million numbers, and also through two small trainable matrices: A shrinks 4,096 numbers to 16 and B expands 16 back to 4,096. The two results are added to give the output. Only A and B are trained: 131,072 numbers, 0.8 percent of W.](/lesson-images/deep-learning/lora.svg)
+
+For each chosen layer:
+
+1. The original weights **W** are **frozen**. They're never changed.
+2. Two small new matrices are added beside them: **A** squeezes the input down to *r* numbers, and **B** expands those *r* numbers back to the full size. *r* is the **rank**, typically 8 to 64.
+3. The layer's output becomes: **W·x + (alpha ÷ r) × B·A·x**.
+4. Only **A** and **B** are trained.
+
+With *r* = 16, A and B together hold 2 × 4,096 × 16 = **131,072** numbers, which is **0.8%** of W. Across a whole model, LoRA usually trains well under 2% of the parameters.
+
+Two clever details:
+
+- **B starts at zero**, so at the start B·A·x is zero and the model behaves exactly like the original. Training then moves it gradually.
+- **Alpha** (\`lora_alpha\`) scales the update. The scaling factor is alpha ÷ r. A common habit is to set alpha to twice the rank (for example r = 16, alpha = 32).
+
+#### 3. Why LoRA saves so much memory
+
+Recall the 16 bytes per parameter for full fine-tuning: weights, gradients, a master copy and Adam's two running averages. With LoRA:
+
+- The frozen weights need only their 2 bytes each (16-bit), with **no** gradients, master copy or optimiser state.
+- The full 16 bytes per parameter apply only to the tiny A and B matrices.
+
+So the optimiser memory, the biggest cost of full fine-tuning, almost disappears. And your saved result, called an **adapter**, holds only A and B: often 10 to 100 MB instead of many gigabytes.
+
+![Rough GPU memory needed to fine-tune a 7-billion-parameter model: full fine-tuning with the Adam optimiser needs about 112 GB, more than an 80 GB data-centre GPU; LoRA with a 16-bit model needs about 16 GB; QLoRA with a 4-bit model needs about 6 GB, which fits a free Colab T4 with 16 GB.](/lesson-images/deep-learning/memory-compare.svg)
+
+#### 4. QLoRA: LoRA on a 4-bit model
+
+With LoRA, the frozen weights still take 2 bytes each: 14 GB for a 7B model. **QLoRA** (2023) goes further by storing the frozen weights in **4-bit** form, just half a byte each, while training LoRA adapters on top in 16-bit precision. A 7B model then needs only about 3.5 GB for its weights, and the whole fine-tuning job fits in about 6 GB.
+
+QLoRA introduced three tricks to make this work without losing much quality:
+
+| Trick | What it does |
+|---|---|
+| **4-bit NormalFloat (NF4)** | A 4-bit format designed for the bell-shaped spread of values in neural network weights, so it wastes fewer of its 16 possible values |
+| **Double quantisation** | The scaling numbers used by the 4-bit format are themselves compressed, saving about another 0.4 bits per parameter |
+| **Paged optimisers** | If GPU memory briefly runs out, optimiser data is moved to normal computer memory instead of crashing |
+
+During training, each 4-bit weight is turned back into 16-bit just in time for the calculation (the **compute dtype**), then thrown away. The QLoRA paper showed that this matched 16-bit LoRA quality on its tests, and fine-tuned a 65-billion-parameter model on a single 48 GB GPU.
+
+**The trade-off:** QLoRA is slower than LoRA, perhaps 20 to 40%, because of the constant converting. Use LoRA when the 16-bit model fits in your GPU's memory, and QLoRA when it doesn't.
+
+#### 5. The LoRA settings explained
+
+| Setting | What it means | Typical values |
+|---|---|---|
+| \`r\` (rank) | Size of the adapter: higher means more capacity and more memory | 8, 16, 32, 64 |
+| \`lora_alpha\` | Scales the update (scaling = alpha ÷ r) | Often 2 × r |
+| \`lora_dropout\` | Dropout on the adapter's input, to reduce overfitting | 0 to 0.1 |
+| \`target_modules\` | Which layers get adapters | Attention only (\`q_proj\`, \`k_proj\`, \`v_proj\`, \`o_proj\`) or \`"all-linear"\` |
+| \`task_type\` | What kind of model it is | \`"CAUSAL_LM"\` for generative models |
+| Learning rate | Higher than full fine-tuning, because the adapters start from zero | 1e-4 to 2e-4 |
+
+**Which layers?** The original paper adapted only some attention layers. Later work, including QLoRA, found that adding adapters to **all linear layers** (attention and feed-forward) gives noticeably better results for little extra memory. \`target_modules="all-linear"\` does this automatically.
+
+**Which rank?** Start with r = 16. A higher rank helps when the new task is very different from what the model already knows; for teaching a style or format, small ranks are plenty. If increasing r doesn't improve your validation results, keep the smaller one.
+
+#### 6. Setting up QLoRA with peft
+
+Here's the setup for QLoRA on **Qwen2.5-0.5B-Instruct**, in a Colab notebook with a T4 GPU. (The same code works for a 7B model; only the model name changes.)
+
+\`\`\`bash
+!pip install -q -U transformers peft trl bitsandbytes accelerate datasets
+\`\`\`
+
+**Step 1: load the model in 4-bit.**
+
+\`\`\`python
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
+
+model_id = "Qwen/Qwen2.5-0.5B-Instruct"
+use_bf16 = torch.cuda.get_device_capability()[0] >= 8      # False on a T4
+compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
+
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="nf4",             # 4-bit NormalFloat
+    bnb_4bit_use_double_quant=True,        # double quantisation
+    bnb_4bit_compute_dtype=compute_dtype,  # do the maths in 16-bit
+)
+
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(
+    model_id, quantization_config=bnb_config, device_map="auto"
+)
+print(f"{model.get_memory_footprint() / 1e9:.2f} GB")
+\`\`\`
+
+**Step 2: prepare it for training and add LoRA adapters.**
+
+\`\`\`python
+from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+
+model = prepare_model_for_kbit_training(model)   # stabilises training of a 4-bit model
+
+lora_config = LoraConfig(
+    r=16,
+    lora_alpha=32,
+    lora_dropout=0.05,
+    target_modules="all-linear",
+    task_type="CAUSAL_LM",
+)
+model = get_peft_model(model, lora_config)
+model.print_trainable_parameters()
+\`\`\`
+
+For Qwen2.5-0.5B you'll see about **8.8 million trainable parameters**, under 2% of the total. You can now train this model with the \`Trainer\`, or, for chat data, with trl's \`SFTTrainer\`, which you'll use in Module 6. In fact \`SFTTrainer\` can do Step 2 for you: pass it the \`LoraConfig\` as \`peft_config\` and it adds the adapters itself.
+
+#### 7. Saving, loading and merging adapters
+
+After training, save just the adapter:
+
+\`\`\`python
+model.save_pretrained("qwen-support-adapter")      # only A and B: a few tens of MB
+tokenizer.save_pretrained("qwen-support-adapter")
+\`\`\`
+
+To use it later, load the base model, then attach the adapter:
+
+\`\`\`python
+from peft import PeftModel
+
+base = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16, device_map="auto")
+model = PeftModel.from_pretrained(base, "qwen-support-adapter")
+\`\`\`
+
+For the fastest inference, **merge** the adapter into the weights, which computes W + (alpha ÷ r) × B·A once and stores the result, so there's no extra work at run time:
+
+\`\`\`python
+merged = model.merge_and_unload()
+merged.save_pretrained("qwen-support-merged")      # a normal model again
+tokenizer.save_pretrained("qwen-support-merged")
+\`\`\`
+
+Merge into a **16-bit** copy of the base model, as above, not the 4-bit one you trained with, to avoid rounding errors.
+
+Because adapters are small, you can keep **many** of them for one base model: one for customer support, one for legal summaries, one for a particular writing style. Some serving systems can switch between adapters for each request.
+
+#### 8. When to use what
+
+| Situation | Choice |
+|---|---|
+| Small model (under ~1B parameters), plenty of GPU memory | Full fine-tuning or LoRA |
+| The 16-bit model fits in GPU memory with room to spare | LoRA (faster than QLoRA) |
+| The 16-bit model doesn't fit | QLoRA |
+| You need many task variants of one model | LoRA adapters, one per task |
+| You just need the model to know some facts or documents | Probably **not** fine-tuning: use RAG (retrieval) instead |
+
+That last row matters. Fine-tuning is excellent for teaching a **style, format, tone or skill**. It's an unreliable way to add **facts**, which the model may half-remember or mix up. For facts that change, such as prices or policies, retrieval-augmented generation (RAG), covered in Building AI-Powered Applications, is usually better. Many systems use both.
+
+There are newer variations on LoRA, such as **DoRA** (\`use_dora=True\` in \`LoraConfig\`), which can improve quality slightly. The core idea, small trainable matrices beside frozen weights, is the same.
+
+#### Practice task
+
+1. Load Qwen2.5-0.5B-Instruct in 4-bit and in 16-bit (\`dtype=torch.float16\`, no quantisation config). Compare \`get_memory_footprint()\` for each.
+2. Create LoRA configs with r = 8 and r = 64, and with \`target_modules=["q_proj", "v_proj"]\` instead of \`"all-linear"\`. Compare \`print_trainable_parameters()\` for each.
+3. Calculate by hand the LoRA parameters for one 896 × 896 \`q_proj\` layer with r = 16. (Answer: 16 × (896 + 896) = 28,672.)
+
+#### Key points
+
+- Fine-tuning changes are low-rank, so LoRA learns them as two thin matrices, A and B, beside the frozen weights.
+- Output = W·x + (alpha ÷ r) × B·A·x. B starts at zero, so training starts from the original model.
+- LoRA trains under 2% of the parameters, removes most optimiser memory and saves small adapters.
+- QLoRA stores the frozen model in 4-bit NF4 with double quantisation, so a 7B model can be fine-tuned in about 6 GB. It's slower than LoRA.
+- Key settings: r (start with 16), lora_alpha (often 2 × r), lora_dropout, target_modules ("all-linear" works well), learning rate 1e-4 to 2e-4.
+- Use \`BitsAndBytesConfig\`, \`prepare_model_for_kbit_training\`, \`LoraConfig\` and \`get_peft_model\`. Save adapters with \`save_pretrained\`, load with \`PeftModel.from_pretrained\`, and merge into a 16-bit model with \`merge_and_unload\`.
+- Fine-tuning teaches style, format and skills; use RAG for facts.`,
+            lecture_notes: `#### Key points
+- LoRA: freeze W; train A (in → r) and B (r → out); output = Wx + (α/r)·BAx. B initialised to 0.
+- Example: 4,096 × 4,096 layer, r = 16 → 131,072 trainable (0.8%). Whole model typically < 2%.
+- Memory: frozen weights 2 bytes each, no grads/optimizer for them. Adapter files are tens of MB.
+- QLoRA: 4-bit NF4 base + double quantisation + paged optimisers; LoRA adapters in 16-bit; compute dtype bf16 (fp16 on T4). 7B ≈ 6 GB. ~20–40% slower than LoRA.
+- Settings: r 8–64 (start 16); lora_alpha ≈ 2r; lora_dropout 0–0.1; target_modules "all-linear" (or q/k/v/o_proj); task_type "CAUSAL_LM"; lr 1e-4 to 2e-4.
+- Code: BitsAndBytesConfig(load_in_4bit, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant, bnb_4bit_compute_dtype) → from_pretrained(quantization_config, device_map="auto") → prepare_model_for_kbit_training → LoraConfig → get_peft_model → print_trainable_parameters.
+- save_pretrained (adapter) → PeftModel.from_pretrained(base, path) → merge_and_unload() into a 16-bit base.
+- Choose: LoRA if 16-bit fits; QLoRA if not; adapters per task. Fine-tune for style/format/skills; RAG for facts. DoRA: use_dora=True.
+
+#### Words to know
+- **LoRA (Low-Rank Adaptation):** fine-tuning by training two small matrices beside frozen weights.
+- **Rank (r):** the inner size of the LoRA matrices.
+- **lora_alpha:** a setting that scales the LoRA update.
+- **Adapter:** the saved LoRA matrices for one task.
+- **QLoRA:** LoRA training on top of a model stored in 4-bit.
+- **NF4 (4-bit NormalFloat):** a 4-bit format designed for neural network weights.
+- **Double quantisation:** compressing the scaling numbers of a quantised model too.
+- **Compute dtype:** the precision used for calculations while the weights are stored in 4-bit.
+- **Merging:** adding the adapter's update into the base weights to make a normal model.
+- **PEFT:** parameter-efficient fine-tuning, and the Hugging Face library of that name.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_01_03',
+            section_id: 'sec_dla_04',
+            title: '5.3 Module 5 quiz',
+            type: 'quiz',
+            summary: 'Five questions on transfer learning, full fine-tuning, LoRA and QLoRA. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
             is_completed: false,
             quiz_questions: [
               {
                 id: 'q_dla_01',
                 lesson_id: 'les_dla_01_03',
-                question: 'How does LoRA (Low-Rank Adaptation) dramatically reduce GPU memory requirements during fine-tuning?',
+                question: 'How does LoRA cut the memory needed for fine-tuning?',
                 options: [
-                  'It freezes the pretrained model weights and trains small low-rank adapter matrices',
-                  'It deletes 90% of the vocabulary tokens',
-                  'It converts all text to ASCII',
-                  'It replaces neural networks with decision trees',
+                  'It trains only on short texts',
+                  'It freezes the original weights and trains small extra matrices',
+                  'It removes the attention layers',
+                  'It stores the whole training dataset in a compressed 4-bit format',
                 ],
                 position: 1,
+              },
+              {
+                id: 'q_dla_17',
+                lesson_id: 'les_dla_01_03',
+                question: 'Why is a small learning rate used for full fine-tuning?',
+                options: [
+                  'To avoid wrecking what the pre-trained model knows',
+                  'To make the dataset smaller',
+                  'Because GPUs cannot handle learning rates larger than this',
+                  'To make the model generate faster',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_dla_18',
+                lesson_id: 'les_dla_01_03',
+                question: 'Roughly how much memory does full fine-tuning with AdamW need per parameter?',
+                options: [
+                  'About 1 byte',
+                  'About 2 bytes',
+                  'About 16 bytes',
+                  'About 100 bytes',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_dla_19',
+                lesson_id: 'les_dla_01_03',
+                question: 'What does QLoRA add to LoRA?',
+                options: [
+                  'A reward model',
+                  'A second base model running alongside',
+                  'Longer training runs',
+                  'The frozen model stored in 4-bit',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_dla_20',
+                lesson_id: 'les_dla_01_03',
+                question: 'You need a model to know your current prices, which change monthly. What is usually best?',
+                options: [
+                  'Retrieval (RAG), with fine-tuning for style',
+                  'Fine-tune the model on the new prices every single month',
+                  'Raise the LoRA rank to 256',
+                  'Quantise the model to 2-bit',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_dla_05',
+        course_id: 'crs_deep_learning_advanced_09',
+        title: 'Module 6: Alignment',
+        position: 6,
+        lessons: [
+          {
+            id: 'les_dla_06_01',
+            section_id: 'sec_dla_05',
+            title: '6.1 Supervised fine-tuning and instruction data',
+            type: 'article',
+            summary: 'See how a base model becomes an assistant. Learn what supervised fine-tuning teaches and what it does not, chat templates, what makes good instruction data and where to get it, the data formats trl expects, and how to run SFT with QLoRA using SFTTrainer.',
+            implementation_tip: 'Read 50 random examples from your training data before every training run. You will almost always find mistakes worth fixing.',
+            content: `### Supervised fine-tuning and instruction data
+
+A model fresh from pre-training is a brilliant text-continuer but a poor assistant. Ask it "What is the capital of Kenya?" and it might continue with "What is the capital of Uganda? What is the capital of…", because lists of quiz questions are common on the internet. Turning a **base model** into an assistant that follows instructions takes more training. This module covers how that's done. This lesson covers the first and most important step, **supervised fine-tuning** (SFT), and the thing that matters most for it: **the data**.
+
+#### 1. How a chat assistant is made
+
+![The three stages of making a chat assistant. Pre-training on trillions of words from books and the web teaches language and facts and gives a base model that continues text; it takes weeks on thousands of GPUs. Supervised fine-tuning on thousands of example conversations teaches the model to follow instructions. Preference tuning on pairs of better and worse answers teaches it which answers people prefer. The last two take hours to days, and in this course you do them on small open models.](/lesson-images/deep-learning/training-stages.svg)
+
+1. **Pre-training** teaches language and knowledge by predicting the next token on enormous amounts of text. This is by far the most expensive stage.
+2. **Supervised fine-tuning** teaches the model to behave as an assistant by training on example conversations: a user's message and a good reply.
+3. **Preference tuning** (next lesson) teaches it which of several possible answers people prefer, making it more helpful, honest and safe.
+
+Model makers publish both versions of many open models. **Base** models have names like \`Qwen2.5-0.5B\`; **instruction-tuned** models add \`-Instruct\` or \`-it\`, meaning stages 2 and 3 are done. For your own fine-tuning, you'll almost always start from the **instruction-tuned** version and add a little SFT for your task.
+
+#### 2. What SFT actually does
+
+SFT is the same next-token training as pre-training, but on carefully prepared conversations instead of raw web text. The model sees:
+
+\`\`\`text
+<|im_start|>system
+You are a helpful support assistant for Lumo Energy.<|im_end|>
+<|im_start|>user
+My meter reading looks wrong. What should I do?<|im_end|>
+<|im_start|>assistant
+Sorry about that! Please send a photo of your meter showing the date…<|im_end|>
+\`\`\`
+
+and learns to predict each token of the assistant's reply. After seeing thousands of examples, it learns the **pattern**: when a user asks something, write a helpful reply in this style, then stop.
+
+That special format is the model's **chat template**. Every model family has its own: the example above is the style Qwen uses, with \`<|im_start|>\` and \`<|im_end|>\` markers. **Always use the template of the model you're fine-tuning.** The tokeniser's \`apply_chat_template\` does this for you, and trl's \`SFTTrainer\` applies it automatically.
+
+**Training only on the replies.** Usually we want the model to learn to write the **assistant's** messages, not to imitate users. So the loss is often calculated only on the assistant's tokens, with the other tokens ignored. In trl, the simplest way is to use the **prompt-completion** format, where this happens by default.
+
+#### 3. What does SFT teach, and what doesn't it?
+
+SFT is good at teaching:
+
+- **Format**: always answer in a set structure, in JSON, or in a fixed number of bullet points.
+- **Style and tone**: your brand's voice, a reading level, a language.
+- **Behaviour**: when to ask a follow-up question, when to hand over to a human, what to refuse.
+- **Narrow skills**: classifying support tickets, extracting fields, writing SQL for your database.
+
+SFT is poor at teaching **new facts**. A model trained on your product manual may still confuse details, and it will often make things up confidently when asked about anything near the edge of its training data. For facts, use retrieval (RAG) and fine-tune only the behaviour, such as "answer from the documents provided and say when you don't know".
+
+#### 4. Data matters more than anything else
+
+The quality of your fine-tuned model depends far more on your data than on any setting. A well-known 2023 study, **LIMA**, fine-tuned a large model on just **1,000** carefully chosen examples and got results competitive with models trained on far larger but messier datasets. The lesson: **a few hundred to a few thousand excellent examples beat a huge pile of mediocre ones.**
+
+What makes good SFT data:
+
+| Quality | What it means |
+|---|---|
+| **Correct** | Every reply is something you'd be happy for the model to say. Errors in the data become errors in the model |
+| **Consistent** | The same kind of question gets the same kind of answer, in the same format and tone |
+| **Diverse** | It covers the full range of real requests, including awkward, rude, vague and off-topic ones |
+| **Realistic** | The user messages look like what real users actually type, with typos and all |
+| **Complete** | It includes the hard cases: refusals, hand-overs, "I don't know" |
+| **Clean** | No duplicates, no personal data, no leftover formatting junk |
+
+#### 5. Where the data comes from
+
+- **Your own records**, such as past support chats or emails. Often the best source, because they're real. You must remove personal information, check you have the right to use them for training, and fix or drop the bad replies.
+- **Written by people**, such as your support team writing ideal answers. Slow, but high quality.
+- **Generated by a stronger model** (synthetic data), then checked by people. Fast and cheap. Check the model provider's terms of use first: some don't allow their outputs to be used to train competing models.
+- **Public datasets** on the Hugging Face Hub. Useful for general skills, but check each one's licence, and remember that they don't know your business.
+
+Whatever the source, **read a random sample of your data yourself** before training. You'll almost always find problems.
+
+#### 6. Data formats for trl
+
+trl's \`SFTTrainer\` accepts data in a few standard shapes. Save your data as **JSONL** (one JSON object per line).
+
+**Conversational ("messages") format.** The whole conversation; the loss covers every token by default:
+
+\`\`\`json
+{"messages": [{"role": "system", "content": "You are a support assistant for Lumo Energy."}, {"role": "user", "content": "How do I read my meter?"}, {"role": "assistant", "content": "Your meter shows five black numbers…"}]}
+\`\`\`
+
+**Prompt-completion format.** The conversation so far, and the reply to learn. The loss covers only the completion by default:
+
+\`\`\`json
+{"prompt": [{"role": "system", "content": "You are a support assistant for Lumo Energy."}, {"role": "user", "content": "How do I read my meter?"}], "completion": [{"role": "assistant", "content": "Your meter shows five black numbers…"}]}
+\`\`\`
+
+Split your examples into **training** (about 90%) and **validation** (about 10%) files, and keep a separate **test** set of real examples aside for the evaluation in Module 8.
+
+#### 7. Running SFT with trl and QLoRA
+
+Here's a complete SFT run on top of the QLoRA setup from lesson 5.2. It assumes \`train.jsonl\` and \`val.jsonl\` in the prompt-completion format above.
+
+\`\`\`python
+import torch
+from datasets import load_dataset
+from peft import LoraConfig
+from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
+from trl import SFTConfig, SFTTrainer
+
+model_id = "Qwen/Qwen2.5-0.5B-Instruct"
+use_bf16 = torch.cuda.get_device_capability()[0] >= 8
+compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
+
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(
+    model_id,
+    quantization_config=BitsAndBytesConfig(
+        load_in_4bit=True, bnb_4bit_quant_type="nf4",
+        bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=compute_dtype,
+    ),
+    device_map="auto",
+)
+
+data = load_dataset("json", data_files={"train": "train.jsonl", "validation": "val.jsonl"})
+
+peft_config = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,
+                         target_modules="all-linear", task_type="CAUSAL_LM")
+
+args = SFTConfig(
+    output_dir="qwen-support-sft",
+    num_train_epochs=3,
+    per_device_train_batch_size=8,
+    gradient_accumulation_steps=2,      # acts like a batch of 16
+    learning_rate=2e-4,                 # LoRA: higher than full fine-tuning
+    lr_scheduler_type="cosine",
+    warmup_steps=0.05,                  # 5% of steps
+    max_length=1024,                    # longer examples are cut
+    gradient_checkpointing=True,        # saves memory: recomputes activations
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    logging_steps=10,
+    bf16=use_bf16,
+    fp16=not use_bf16,
+    report_to="none",
+)
+
+trainer = SFTTrainer(
+    model=model,
+    args=args,
+    train_dataset=data["train"],
+    eval_dataset=data["validation"],
+    processing_class=tokenizer,
+    peft_config=peft_config,            # trl adds the LoRA adapters for you
+)
+trainer.train()
+trainer.save_model("qwen-support-adapter")
+\`\`\`
+
+New settings to know:
+
+- **\`max_length\`** cuts examples longer than this many tokens. Check how long your examples are first, so you don't cut off the replies.
+- **\`gradient_checkpointing\`** saves a lot of memory by not storing every layer's activations, and recomputing them during the backward pass instead. Training is about 20 to 30% slower.
+- **\`packing=True\`** (optional) joins short examples together into full-length sequences so no compute is wasted on padding. It speeds up training on datasets of short examples.
+
+#### 8. How much training?
+
+- **Examples:** a few hundred for a narrow format or style; one to ten thousand for a broader behaviour.
+- **Epochs:** usually 1 to 3. With small datasets, watch the validation loss; when it starts rising, stop.
+- **Learning rate:** 1e-4 to 2e-4 for LoRA; 1e-5 to 2e-5 for full fine-tuning.
+
+**Don't trust the loss alone.** A lower validation loss doesn't always mean better answers. After training, generate replies to real test questions and **read them**, comparing with the original model. Module 8 shows how to do this properly.
+
+**Watch for side effects.** Fine-tuning on a narrow task can make a model worse at other things, or weaken its safety behaviour, such as refusing harmful requests. Researchers have shown that even a small amount of fine-tuning on harmless-looking data can do this. Test for it, and include examples of the refusals and hand-overs you want to keep.
+
+#### Practice task
+
+1. Write 20 prompt-completion examples for a simple task, such as turning a customer's message into a polite, three-sentence reply. Save 16 in \`train.jsonl\` and 4 in \`val.jsonl\`.
+2. Run the SFT code with \`num_train_epochs=5\`. Watch the training and validation losses. When does the validation loss stop improving?
+3. Load the base model and your adapter, and compare their replies to 5 new messages. What changed? What didn't?
+
+#### Key points
+
+- Chat assistants are made in three stages: pre-training, supervised fine-tuning (SFT) and preference tuning.
+- SFT is next-token training on example conversations, formatted with the model's own chat template.
+- Start from an instruction-tuned model. Train only on the assistant's replies, for example with the prompt-completion format.
+- SFT teaches format, style, behaviour and narrow skills; it's unreliable for teaching facts.
+- Data quality matters most: correct, consistent, diverse, realistic, complete and clean. A few thousand excellent examples can be enough.
+- Get data from your records (with privacy and permission), people, stronger models (check the terms) or public datasets (check licences), and read a sample yourself.
+- Use trl's \`SFTTrainer\` with \`SFTConfig\` and a LoRA \`peft_config\`. Typical settings: 1 to 3 epochs, learning rate 1e-4 to 2e-4 for LoRA.
+- Judge the model by its answers, not just the loss, and test for lost skills and weakened safety.`,
+            lecture_notes: `#### Key points
+- Stages: pre-training (base model) → SFT (instruction model) → preference tuning (helpful, safer assistant). Base vs -Instruct / -it models.
+- SFT = next-token loss on example conversations using the model's chat template (e.g. Qwen's <|im_start|> … <|im_end|>).
+- Loss on assistant tokens only: prompt-completion format does this by default in trl.
+- Teaches format, style, behaviour, narrow skills; not reliable for facts (use RAG).
+- LIMA (2023): ~1,000 high-quality examples went a long way. Quality > quantity.
+- Good data: correct, consistent, diverse, realistic, complete (refusals, hand-overs), clean (no duplicates or personal data).
+- Sources: own records (privacy, permission), human-written, synthetic (check provider terms), public datasets (check licences).
+- JSONL formats: {"messages": […]} or {"prompt": […], "completion": […]}. Split train/validation; keep a test set.
+- SFTConfig: num_train_epochs 1–3, learning_rate 2e-4 (LoRA), max_length, gradient_checkpointing, packing, eval_strategy, bf16/fp16. SFTTrainer(model, args, train_dataset, eval_dataset, processing_class, peft_config).
+- Read the outputs; test for side effects such as weaker safety behaviour.
+
+#### Words to know
+- **Base model:** a pre-trained model that continues text but isn't tuned to follow instructions.
+- **Instruction-tuned model:** a model trained to follow instructions and chat.
+- **Supervised fine-tuning (SFT):** training on example prompts and ideal replies.
+- **Chat template:** the special format a model uses to mark system, user and assistant messages.
+- **Prompt-completion format:** data split into the conversation so far and the reply to learn.
+- **JSONL:** a file with one JSON object per line.
+- **Synthetic data:** training examples generated by a model.
+- **Packing:** joining short examples into full-length training sequences.
+- **Gradient checkpointing:** saving memory by recomputing activations in the backward pass.
+- **LIMA:** a 2023 study showing that a small set of high-quality examples can be very effective.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_06_02',
+            section_id: 'sec_dla_05',
+            title: '6.2 Learning from preferences: RLHF and DPO',
+            type: 'article',
+            summary: 'Learn how models are tuned with comparisons of better and worse answers. This lesson explains preference data, RLHF with a reward model and PPO, reward hacking, and DPO, the simpler method most people now use. You will run DPO with trl and meet related methods such as KTO, Constitutional AI and GRPO.',
+            implementation_tip: 'Write down why you prefer each answer when labelling pairs. Those reasons become the guidelines that keep your labels consistent.',
+            content: `### Learning from preferences: RLHF and DPO
+
+After supervised fine-tuning, a model can follow instructions, but it only knows how to copy the examples it was shown. Often there's no single right answer to copy: a reply can be more or less helpful, clear, honest or safe. It's much easier for people to **compare** two answers ("A is better than B") than to write a perfect one. **Preference tuning** uses those comparisons to steer the model towards the answers people prefer. This lesson explains the classic method, **RLHF**, the simpler method most people now use, **DPO**, and how to run DPO yourself.
+
+#### 1. Preference data
+
+Preference data is a set of **pairs**. For each prompt there are two replies, one marked **chosen** (better) and one **rejected** (worse):
+
+\`\`\`json
+{"prompt": [{"role": "user", "content": "My bill is twice what it normally is. Why?"}], "chosen": [{"role": "assistant", "content": "I'm sorry, that's a big jump. The most common reasons are an estimated reading or a price change. Could you send your latest meter reading so I can check?"}], "rejected": [{"role": "assistant", "content": "Bills can vary. Please check your account."}]}
+\`\`\`
+
+The pairs usually come from:
+
+1. **Generating** two or more replies to each prompt with the SFT model (sampling with some randomness, so they differ).
+2. **Labelling**: people, or sometimes a strong AI model guided by written rules, pick the better one, following clear guidelines about what "better" means (helpful, accurate, safe, in the right tone).
+
+Good guidelines matter as much as in SFT. If labellers prefer longer answers without thinking, the model learns to waffle.
+
+#### 2. RLHF: the classic method
+
+**Reinforcement learning from human feedback** (RLHF) was the method behind the first ChatGPT and InstructGPT (2022). It has two stages:
+
+![Two ways to learn from preference pairs of chosen and rejected answers. RLHF first trains a reward model that learns to score answers, then uses reinforcement learning, where the model writes answers, the reward model scores them and the model is updated: powerful, but two models to train and an unstable loop. DPO uses one kind of training step that makes chosen answers more likely and rejected ones less likely: simpler and cheaper, with no reward model. Both keep the model close to a frozen copy of itself.](/lesson-images/deep-learning/rlhf-vs-dpo.svg)
+
+1. **Train a reward model.** A copy of the language model with a new head that outputs one number: a score for how good a reply is. It's trained on the preference pairs so that chosen replies score higher than rejected ones.
+2. **Reinforcement learning.** The language model writes replies to many prompts; the reward model scores them; an algorithm, usually **PPO** (proximal policy optimisation), updates the language model to make high-scoring replies more likely. Repeat many times.
+
+There's a danger: the language model may find tricks that fool the reward model, such as writing very long answers or flattering the user, without actually getting better. This is called **reward hacking**. To limit it, RLHF adds a penalty for drifting too far from the original SFT model (a **KL penalty**, after the Kullback–Leibler measure of the difference between two models' probabilities). The model can improve, but on a leash.
+
+RLHF works, and large labs still use versions of it, but it's hard: you need several models in memory at once (the model being trained, a frozen reference copy, the reward model and usually a value model), and the training loop is sensitive and can easily become unstable.
+
+#### 3. DPO: preference tuning without the reward model
+
+**Direct Preference Optimisation** (DPO, 2023) showed that you can skip the reward model and the reinforcement learning entirely. With some clever maths, the authors proved that the RLHF goal can be reached with an ordinary training loss computed directly on the preference pairs.
+
+For each pair, DPO compares how likely the model makes the chosen and rejected replies, **relative to a frozen reference copy** (usually the SFT model):
+
+- it pushes the model to make the **chosen** reply **more** likely than the reference does;
+- and the **rejected** reply **less** likely than the reference does.
+
+The setting **beta** (β) controls how far the model may move from the reference. A smaller beta allows bigger changes; a larger beta keeps the model closer to the reference. 0.1 is the usual starting point.
+
+| | RLHF (with PPO) | DPO |
+|---|---|---|
+| **Models in training** | 3 to 4 | 2 (the model and a frozen reference), or 1 with LoRA |
+| **Training loop** | Generate, score, update; sensitive | Ordinary supervised training; stable |
+| **Data** | Preference pairs, then fresh replies during training | Fixed preference pairs |
+| **Cost and difficulty** | High | Low |
+| **Best for** | Large labs with lots of experience | Almost everyone else |
+
+With LoRA there's a neat trick: the reference model is just the same model **with the adapters switched off**, so you don't need a second copy in memory at all. trl does this automatically.
+
+#### 4. Running DPO with trl
+
+DPO is normally run **after** SFT, starting from your SFT model. Here we start from the merged SFT model saved in the last lesson's workflow, add new LoRA adapters and train on preference pairs in \`prefs_train.jsonl\` and \`prefs_val.jsonl\`.
+
+\`\`\`python
+import torch
+from datasets import load_dataset
+from peft import LoraConfig
+from transformers import AutoTokenizer, AutoModelForCausalLM
+from trl import DPOConfig, DPOTrainer
+
+use_bf16 = torch.cuda.get_device_capability()[0] >= 8
+sft_model = "qwen-support-merged"           # the SFT model, with its adapter merged in
+
+tokenizer = AutoTokenizer.from_pretrained(sft_model)
+model = AutoModelForCausalLM.from_pretrained(
+    sft_model, dtype=torch.bfloat16 if use_bf16 else torch.float16, device_map="auto"
+)
+
+prefs = load_dataset("json", data_files={"train": "prefs_train.jsonl", "validation": "prefs_val.jsonl"})
+
+args = DPOConfig(
+    output_dir="qwen-support-dpo",
+    beta=0.1,                          # how far the model may move from the reference
+    learning_rate=2e-5,                # much lower than SFT
+    num_train_epochs=1,
+    per_device_train_batch_size=4,
+    gradient_accumulation_steps=4,
+    max_length=1024,
+    gradient_checkpointing=True,
+    eval_strategy="steps",
+    eval_steps=50,
+    logging_steps=10,
+    bf16=use_bf16,
+    fp16=not use_bf16,
+    report_to="none",
+)
+
+trainer = DPOTrainer(
+    model=model,
+    ref_model=None,                    # with LoRA: the reference is the model without adapters
+    args=args,
+    train_dataset=prefs["train"],
+    eval_dataset=prefs["validation"],
+    processing_class=tokenizer,
+    peft_config=LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM"),
+)
+trainer.train()
+trainer.save_model("qwen-support-dpo-adapter")
+\`\`\`
+
+**Reading the training log.** DPO reports some useful numbers:
+
+| Metric | Meaning | What you want |
+|---|---|---|
+| \`rewards/chosen\` | How much more likely the chosen replies became, compared with the reference | Rising, or falling more slowly than rejected |
+| \`rewards/rejected\` | The same for rejected replies | Falling |
+| \`rewards/margins\` | Chosen minus rejected | Rising |
+| \`rewards/accuracies\` | Share of pairs where chosen beats rejected | Rising towards 0.7 to 0.9 on validation |
+
+If training accuracy reaches 1.0 quickly while validation accuracy stays low, the model is memorising your pairs: use more data, fewer steps or a higher beta.
+
+#### 5. Practical tips for DPO
+
+- **Do SFT first.** DPO polishes a model that already roughly does the task; it can't teach a task from scratch.
+- **Use a low learning rate**, roughly 5e-7 to 5e-6 for full fine-tuning, or 5e-6 to 5e-5 with LoRA. trl's default is 1e-6.
+- **One epoch is often enough.** DPO overfits quickly.
+- **Use "on-policy" pairs where you can**: replies generated by your own SFT model, not by some other model. The model learns most from comparisons between things it would actually say.
+- **Make pairs informative.** If the chosen reply is better only because it's longer, the model learns "longer is better". Include short chosen replies when short is right.
+- **Check for side effects**, as with SFT: read the answers and test refusals, facts and tone.
+
+#### 6. Other preference and reinforcement methods
+
+The field moves fast. Some names you'll meet:
+
+| Method | Idea |
+|---|---|
+| **IPO**, **KTO**, **ORPO**, **SimPO** | Variations of DPO. KTO needs only "good" or "bad" labels on single replies, not pairs; ORPO combines SFT and preference tuning in one step |
+| **RLAIF** and **Constitutional AI** | Using an AI model, guided by a written set of principles, to produce the preference labels instead of (or as well as) people. Anthropic introduced Constitutional AI in 2022 |
+| **GRPO** and RL with **verifiable rewards** | For tasks where answers can be checked automatically, such as maths answers or code that must pass tests, the reward comes from the checker, not from people. The model generates several attempts per question and learns from the better ones. This is a key part of how recent "reasoning" models are trained |
+
+trl includes trainers for many of these, such as \`KTOTrainer\`, \`GRPOTrainer\` and \`RewardTrainer\`, which all follow the same pattern as \`DPOTrainer\`.
+
+#### 7. Alignment is bigger than any one method
+
+"Alignment" means making a model's behaviour match what people intend: helpful, honest and harmless. Preference tuning is one important tool, but not the whole answer:
+
+- Preferences reflect the **labellers and their guidelines**, with their blind spots. Whose preferences count is a real question.
+- Models can learn to **please** rather than to be right: agreeing with users when they're wrong (**sycophancy**) is a known side effect of preference tuning.
+- Safety needs testing, monitoring and other safeguards too, which you'll meet in Module 8.
+
+#### Practice task
+
+1. Take 10 prompts from your SFT task. Use your SFT model to generate two replies to each, with \`temperature=1.0\`. Choose the better one in each pair, write down **why**, and save the pairs in the DPO format.
+2. Look at your reasons. Turn them into a short written guideline (five rules or fewer) that another person could use to label the same way.
+3. Run DPO on the pairs (add more if you can: 100 or more is better). Compare the SFT model and the DPO model on 5 new prompts.
+
+#### Key points
+
+- Preference data pairs a chosen (better) reply with a rejected (worse) one for the same prompt. Clear labelling guidelines are essential.
+- RLHF trains a reward model on the pairs, then uses reinforcement learning (usually PPO) with a KL penalty to stop the model drifting and to limit reward hacking.
+- DPO skips the reward model: one ordinary loss makes chosen replies more likely and rejected ones less likely, relative to a frozen reference. Beta controls how far the model may move.
+- With LoRA, the reference is the model with its adapters switched off, so no second copy is needed.
+- Run DPO after SFT, with a low learning rate and about one epoch. Watch \`rewards/accuracies\` and \`rewards/margins\`, and read the outputs.
+- Related methods include KTO, ORPO, RLAIF and Constitutional AI, and GRPO with verifiable rewards for reasoning.
+- Preference tuning is one part of alignment; watch for sycophancy and labeller bias, and keep testing.`,
+            lecture_notes: `#### Key points
+- Preference pair: prompt + chosen + rejected (JSONL). Built by sampling replies from the SFT model and labelling with guidelines.
+- RLHF: (1) reward model trained on pairs; (2) RL (PPO): generate → score → update, with a KL penalty to the reference. Risks: reward hacking, instability, 3–4 models in memory.
+- DPO: one supervised loss on pairs relative to a frozen reference; β (≈0.1) controls drift (bigger β = closer to reference). With LoRA, reference = adapters disabled (ref_model=None).
+- trl: DPOConfig(beta, learning_rate, num_train_epochs, max_length, …), DPOTrainer(model, ref_model, args, train_dataset, eval_dataset, processing_class, peft_config).
+- Logs: rewards/chosen, rewards/rejected, rewards/margins, rewards/accuracies.
+- Tips: SFT first; low lr (LoRA 5e-6 to 5e-5; default 1e-6); ~1 epoch; on-policy pairs; avoid length bias; check side effects.
+- Other methods: IPO, KTO (single good/bad labels), ORPO (SFT + preference), SimPO; RLAIF / Constitutional AI (AI feedback from principles); GRPO with verifiable rewards (reasoning models).
+- Alignment issues: whose preferences, sycophancy, need for testing and monitoring.
+
+#### Words to know
+- **Preference data:** pairs of replies with one marked better than the other.
+- **RLHF:** reinforcement learning from human feedback.
+- **Reward model:** a model that scores how good a reply is.
+- **PPO:** a reinforcement learning algorithm often used in RLHF.
+- **Reward hacking:** finding ways to score highly without really improving.
+- **KL penalty:** a penalty for moving too far from the reference model.
+- **DPO (Direct Preference Optimisation):** preference tuning with a simple loss and no reward model.
+- **Reference model:** a frozen copy of the starting model used for comparison.
+- **Beta (β):** the DPO setting that controls how far the model may move from the reference.
+- **Constitutional AI:** using a written set of principles to guide AI-generated feedback.
+- **GRPO:** a reinforcement learning method that compares several attempts per question, often with automatically checked rewards.
+- **Sycophancy:** telling users what they want to hear rather than what's true.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_06_03',
+            section_id: 'sec_dla_05',
+            title: '6.3 Module 6 quiz',
+            type: 'quiz',
+            summary: 'Five questions on supervised fine-tuning, RLHF and DPO. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_dla_21',
+                lesson_id: 'les_dla_06_03',
+                question: 'What does supervised fine-tuning mainly teach a model?',
+                options: [
+                  'Facts that change every month',
+                  'How to run much faster on a GPU with less memory',
+                  'Format, style, behaviour and narrow skills',
+                  'A new vocabulary',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_dla_22',
+                lesson_id: 'les_dla_06_03',
+                question: 'Why must you use the model’s own chat template when fine-tuning?',
+                options: [
+                  'The model expects its special message markers',
+                  'Templates make the training dataset much smaller to store',
+                  'Other templates are illegal to use',
+                  'It doubles the learning rate',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_dla_23',
+                lesson_id: 'les_dla_06_03',
+                question: 'What is reward hacking in RLHF?',
+                options: [
+                  'Stealing a reward model',
+                  'A labeller choosing answers at random to save time',
+                  'Training for too few steps',
+                  'Scoring highly without really getting better',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_dla_24',
+                lesson_id: 'les_dla_06_03',
+                question: 'What does DPO do without?',
+                options: [
+                  'Preference pairs',
+                  'A separate reward model and RL loop',
+                  'A training loss of any kind whatsoever',
+                  'A reference model',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_dla_25',
+                lesson_id: 'les_dla_06_03',
+                question: 'In DPO, what does a larger beta do?',
+                options: [
+                  'Keeps the model closer to the reference',
+                  'Lets the model change much more than it otherwise could',
+                  'Increases the batch size',
+                  'Removes the need for SFT',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_dla_06',
+        course_id: 'crs_deep_learning_advanced_09',
+        title: 'Module 7: Efficient models',
+        position: 7,
+        lessons: [
+          {
+            id: 'les_dla_07_01',
+            section_id: 'sec_dla_06',
+            title: '7.1 Quantisation: making models smaller',
+            type: 'article',
+            summary: 'Learn how quantisation stores weights in fewer bits so models fit on smaller GPUs and run faster. This lesson works through absmax quantisation by hand, explains outliers and how methods deal with them, compares bitsandbytes, GPTQ, AWQ, GGUF and FP8, and shows how to measure the effect on quality.',
+            implementation_tip: 'Always evaluate the exact quantised version you will deploy. Quality can change in ways a quick test of the original never shows.',
+            content: `### Quantisation: making models smaller
+
+A 7-billion-parameter model stored in the usual 16-bit format needs about 14 GB just for its weights, more than most laptops' GPUs have. **Quantisation** stores each weight with fewer bits, so the same model fits in 4 GB or less and often runs faster, with only a small loss in quality. It's how people run capable models on laptops and phones, and how companies serve models more cheaply. You've already used one form of it in QLoRA. This lesson explains how quantisation works, the main methods and file formats, and how to check that quality hasn't suffered.
+
+#### 1. Bits, bytes and memory
+
+The memory a model's weights need is simply:
+
+\`\`\`text
+memory = number of parameters × bytes per parameter
+\`\`\`
+
+![Memory for the weights of a 7-billion-parameter model at different precisions: 32-bit, 4 bytes per weight, 28 GB; 16-bit, 14 GB; 8-bit, 7 GB; 4-bit, half a byte per weight, about 3.5 GB, which fits a laptop GPU with 8 GB. Running the model also needs memory for the KV cache and activations.](/lesson-images/deep-learning/quantization.svg)
+
+| Precision | Bytes per weight | 0.5B model | 7B model | 70B model |
+|---|---|---|---|---|
+| 32-bit float | 4 | 2 GB | 28 GB | 280 GB |
+| 16-bit float (fp16 or bf16) | 2 | 1 GB | 14 GB | 140 GB |
+| 8-bit integer | 1 | 0.5 GB | 7 GB | 70 GB |
+| 4-bit integer | 0.5 | 0.25 GB | 3.5 GB | 35 GB |
+
+Real 4-bit files are a little bigger than this, because they also store scaling numbers (explained below), and running the model needs extra memory for the KV cache and activations (next lesson).
+
+**Smaller is also faster.** When a model generates text, it must read **every weight** from memory for **each** new token. On modern GPUs, that reading, not the arithmetic, is usually the bottleneck. Halving the bytes roughly halves the reading, so quantised models often generate tokens noticeably faster.
+
+#### 2. How quantisation works
+
+The simplest method is **absmax quantisation** to 8-bit integers, which can store whole numbers from −127 to 127:
+
+1. Find the largest absolute value in a group of weights. Call it *m*.
+2. Work out a **scale**: *m* ÷ 127.
+3. Divide each weight by the scale and round to the nearest whole number. Store these integers and the one scale.
+4. To use the weights, multiply the integers by the scale again (**dequantising**). The result is close to, but not exactly, the original.
+
+\`\`\`python
+import torch
+
+w = torch.tensor([0.423, -1.270, 0.051, 0.886, -0.314])
+scale = w.abs().max() / 127                 # 1.27 / 127 = 0.01
+q = torch.round(w / scale).to(torch.int8)   # stored as 1 byte each
+restored = q.float() * scale
+
+print(q)                                    # tensor([  42, -127,    5,   89,  -31], dtype=torch.int8)
+print(restored)                             # tensor([ 0.4200, -1.2700,  0.0500,  0.8900, -0.3100])
+print((w - restored).abs().max())           # the biggest error: about 0.004
+\`\`\`
+
+| Original | Stored integer | Restored | Error |
+|---|---|---|---|
+| 0.423 | 42 | 0.42 | 0.003 |
+| −1.270 | −127 | −1.27 | 0.000 |
+| 0.051 | 5 | 0.05 | 0.001 |
+| 0.886 | 89 | 0.89 | 0.004 |
+| −0.314 | −31 | −0.31 | 0.004 |
+
+The errors are tiny, and neural networks are surprisingly tolerant of small errors in their weights. With 4 bits there are only 16 possible values, so the rounding is much coarser, and clever methods are needed to keep quality.
+
+#### 3. The outlier problem, and how it's solved
+
+Suppose one weight in a group is unusually large, say 12.7 instead of 1.27. The scale becomes 0.1, and every small weight such as 0.051 rounds to 0: their information is lost. Large language models do have such **outliers**, and they matter.
+
+Modern methods deal with this in several ways:
+
+- **Block-wise quantisation.** Split the weights into small blocks, such as 64 numbers, each with its own scale. An outlier only spoils its own block.
+- **Better number formats.** NF4 (used in QLoRA) spaces its 16 values to match the bell-shaped spread of real weights.
+- **Keeping outliers in higher precision**, as the LLM.int8() method does.
+- **Calibration.** Run some example text through the model to see which weights matter most, and protect them (see GPTQ and AWQ below).
+
+#### 4. Main quantisation methods and formats
+
+| Method or format | How it works | Typical use |
+|---|---|---|
+| **bitsandbytes** | Quantises when the model loads (8-bit or 4-bit NF4); no preparation needed | Experiments and QLoRA fine-tuning in Python |
+| **GPTQ** | Quantises layer by layer using calibration data, adjusting the remaining weights to cancel out rounding errors | Fast GPU serving |
+| **AWQ** | Uses calibration data to find the most important weights and protects them | Fast GPU serving; good quality at 4-bit |
+| **GGUF** | A file format used by **llama.cpp**, **Ollama** and **LM Studio**, with many levels such as Q8_0, Q5_K_M and Q4_K_M | Running models on laptops, Macs and CPUs |
+| **FP8** | 8-bit floating point, built into the newest data-centre GPUs | Large-scale serving and some training |
+
+Many popular open models are already available in quantised forms on the Hugging Face Hub. You'll often find names such as \`…-AWQ\`, \`…-GPTQ-Int4\` or \`…-GGUF\` alongside the original.
+
+Running a quantised model on your own computer is now very easy. For example, with Ollama installed:
+
+\`\`\`bash
+ollama run qwen2.5:0.5b
+\`\`\`
+
+downloads a 4-bit GGUF version of the model and starts a chat in your terminal.
+
+**Quantising during training vs after.** All the methods above are **post-training quantisation**: you take a trained model and compress it. **Quantisation-aware training** instead simulates the rounding during training so the model learns to cope with it. It gives better results at very low bits, but needs a training run.
+
+#### 5. How much quality do you lose?
+
+As a rough guide for language models:
+
+| Precision | Typical quality change |
+|---|---|
+| 8-bit | Usually almost none |
+| 5- or 6-bit | Very small |
+| 4-bit (good methods such as AWQ, GPTQ, NF4, Q4_K_M) | Small; usually acceptable |
+| 3-bit and below | Often noticeable: more mistakes and odd wording |
+
+Some useful rules of thumb:
+
+- **Bigger models tolerate quantisation better** than small ones.
+- A **larger model at 4-bit** often beats a **smaller model at 16-bit** that needs the same memory. If you have 8 GB, a 4-bit 13B model may serve you better than a 16-bit 3B model.
+- Tasks that need precision, such as **maths and code**, usually suffer first.
+
+But never rely on rules of thumb alone: **measure** on your own task.
+
+#### 6. Measuring the effect
+
+Two ways to check a quantised model:
+
+1. **Perplexity.** A measure of how surprised the model is by some real text: e to the power of the average cross-entropy loss. Lower is better. If the quantised model's perplexity on your kind of text is only a little higher than the original's, that's a good sign.
+2. **Your own evaluation set.** Run the questions from your task through both versions and compare the answers. This is what really matters (Module 8 covers how).
+
+Here's a comparison in Colab of the same model at 16-bit, 8-bit and 4-bit:
+
+\`\`\`python
+import math
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
+
+model_id = "Qwen/Qwen2.5-0.5B-Instruct"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+text = (
+    "Photosynthesis is the process plants use to turn light, water and carbon dioxide "
+    "into sugar and oxygen. It takes place mainly in the leaves, inside tiny structures "
+    "called chloroplasts, which contain a green pigment called chlorophyll."
+)
+
+def perplexity(model):
+    enc = tokenizer(text, return_tensors="pt").to(model.device)
+    with torch.no_grad():
+        loss = model(**enc, labels=enc["input_ids"]).loss   # average next-token loss
+    return math.exp(loss.item())
+
+settings = {
+    "16-bit": dict(dtype=torch.float16),
+    "8-bit": dict(quantization_config=BitsAndBytesConfig(load_in_8bit=True)),
+    "4-bit NF4": dict(quantization_config=BitsAndBytesConfig(
+        load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)),
+}
+for name, kwargs in settings.items():
+    model = AutoModelForCausalLM.from_pretrained(model_id, device_map="auto", **kwargs)
+    print(f"{name:10s} memory {model.get_memory_footprint() / 1e9:.2f} GB   perplexity {perplexity(model):.2f}")
+    del model
+    torch.cuda.empty_cache()
+\`\`\`
+
+Passing \`labels\` makes a Hugging Face model compute the next-token loss for you. One short paragraph is only a quick check; for a real comparison, use a few thousand tokens of text like your task's.
+
+#### 7. Quantisation and fine-tuning together
+
+You've seen two ways the ideas combine:
+
+- **QLoRA** trains LoRA adapters on top of a 4-bit model. To deploy, you usually merge the adapters into a **16-bit** copy of the base model, then quantise that merged model again for serving, for example to AWQ or GGUF.
+- **Fine-tune, then quantise:** after any fine-tuning, re-run your evaluation on the quantised version you'll actually deploy. Fine-tuned behaviour, especially subtle style, can be more fragile than general knowledge.
+
+#### Practice task
+
+1. Run the comparison code. Record the memory and perplexity for each setting in a table. How much memory does 4-bit save compared with 16-bit? How much does perplexity change?
+2. Generate replies to the same three questions with the 16-bit and 4-bit models (use \`do_sample=False\` so the answers are repeatable). Can you spot any differences?
+3. Work out how much memory the weights of a 32-billion-parameter model need at 16-bit, 8-bit and 4-bit. Which would fit on a 24 GB GPU?
+
+#### Key points
+
+- Memory for weights = parameters × bytes per parameter: 7B is 28 GB in 32-bit, 14 GB in 16-bit, 7 GB in 8-bit and about 3.5 GB in 4-bit.
+- Smaller weights also mean faster generation, because reading weights from memory is usually the bottleneck.
+- Quantisation stores weights as small integers plus a scale; dequantising multiplies them back, with small rounding errors.
+- Outliers are handled with block-wise scales, better formats (NF4), keeping outliers in higher precision and calibration.
+- Main options: bitsandbytes (load-time, for experiments and QLoRA), GPTQ and AWQ (calibrated, for GPU serving), GGUF (llama.cpp, Ollama, LM Studio) and FP8.
+- 8-bit is nearly lossless; 4-bit with good methods is usually fine; 3-bit and below is often noticeably worse. Bigger models tolerate it better.
+- Measure with perplexity and, above all, your own evaluation set, on the exact version you'll deploy.`,
+            lecture_notes: `#### Key points
+- Memory = parameters × bytes: fp32 4, fp16/bf16 2, int8 1, int4 0.5 bytes. 7B → 28 / 14 / 7 / ~3.5 GB (+ scales, KV cache, activations).
+- Generation is memory-bandwidth-bound: fewer bytes → faster tokens.
+- Absmax int8: scale = max|w| ÷ 127; q = round(w ÷ scale); restored = q × scale.
+- Outliers wreck one shared scale → block-wise quantisation (e.g. 64 weights per scale), NF4, LLM.int8() outlier handling, calibration.
+- Methods: bitsandbytes (load_in_8bit / load_in_4bit), GPTQ, AWQ, GGUF (llama.cpp, Ollama, LM Studio; Q4_K_M etc.), FP8. Post-training vs quantisation-aware training.
+- Quality: 8-bit ≈ no change; 4-bit small loss; ≤3-bit noticeable. Bigger models tolerate more; 4-bit big model often beats 16-bit small model of equal memory; maths and code suffer first.
+- Measure: perplexity = exp(average loss) (pass labels=input_ids), plus your own evaluation set.
+- QLoRA deploy: merge into 16-bit base, then quantise for serving; re-evaluate the deployed version.
+
+#### Words to know
+- **Quantisation:** storing numbers with fewer bits to save memory.
+- **Scale:** the number used to convert between real values and stored integers.
+- **Dequantisation:** converting stored integers back to approximate real values.
+- **Outlier:** an unusually large value that makes quantisation harder.
+- **Block-wise quantisation:** giving each small block of weights its own scale.
+- **Calibration data:** example inputs used to decide how to quantise a model.
+- **GPTQ / AWQ:** quantisation methods that use calibration data, popular for GPU serving.
+- **GGUF:** a model file format used by llama.cpp, Ollama and LM Studio.
+- **Perplexity:** a measure of how well a model predicts text; lower is better.
+- **Post-training quantisation:** quantising a model after it has been trained.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_07_02',
+            section_id: 'sec_dla_06',
+            title: '7.2 Fast inference: caching, batching, distillation and multiple GPUs',
+            type: 'article',
+            summary: 'Find out where the time goes when a model generates text, and how to make it faster and cheaper: the KV cache and its memory cost, batching and continuous batching, serving engines such as vLLM, speculative decoding, distillation, and splitting work across multiple GPUs.',
+            implementation_tip: 'Before buying a bigger GPU, try a serving engine with continuous batching. It often multiplies throughput on the hardware you already have.',
+            content: `### Fast inference: caching, batching, distillation and multiple GPUs
+
+Training happens once; **inference**, using the model, happens millions of times. For anyone serving a model to real users, speed and cost per answer matter enormously. This lesson explains where the time goes when a language model generates text, and the main techniques for making it faster and cheaper: the **KV cache**, **batching**, specialised **serving engines**, **speculative decoding**, **distillation**, and how work is split across **multiple GPUs** for both training and serving.
+
+#### 1. Where the time goes
+
+Generating a reply has two phases:
+
+| Phase | What happens | Limited by |
+|---|---|---|
+| **Prefill** | The model reads the whole prompt in one parallel pass | Arithmetic: GPUs are good at this |
+| **Decode** | The model generates the reply **one token at a time**, each needing a full forward pass | **Memory bandwidth**: every weight must be read for every token |
+
+Users notice two numbers:
+
+- **Time to first token (TTFT):** how long before the reply starts. Mostly prefill, so it grows with prompt length.
+- **Tokens per second:** how fast the reply streams out. Mostly decode.
+
+The decode phase is the problem. For each new token, the GPU reads every weight from memory but does only a little arithmetic with each one. Its powerful cores sit mostly idle, waiting for data. Most of the techniques below are ways to get more useful work out of each trip to memory.
+
+#### 2. The KV cache
+
+In self-attention, each new token needs the **keys** and **values** of all the earlier tokens. Without care, generating token 500 would mean recomputing keys and values for tokens 1 to 499, and then again for token 501, and so on: a huge waste.
+
+![Generating the fourth word, on, after The cat sat. Without a cache, the model recomputes the keys and values for every earlier word, so the work grows with every word. With a KV cache, the keys and values of earlier words are stored and reused and only the new word is computed. The cache uses memory, which grows with every word and every user served at the same time.](/lesson-images/deep-learning/kv-cache.svg)
+
+The **KV cache** stores the keys and values of every token once they're computed. Each new step only computes them for the one new token and reuses the rest. Hugging Face's \`generate\` uses a KV cache automatically.
+
+**The cost is memory.** For each token, each layer stores a key and a value for each key/value head:
+
+\`\`\`text
+KV cache per token = 2 × layers × KV heads × head size × bytes per number
+\`\`\`
+
+| Model | Calculation (16-bit) | Per token | 8,000-token conversation |
+|---|---|---|---|
+| Qwen2.5-0.5B (24 layers, 2 KV heads of 64) | 2 × 24 × 2 × 64 × 2 bytes | 12 KB | about 0.1 GB |
+| An older 7B model without grouped-query attention (32 layers, 32 heads of 128) | 2 × 32 × 32 × 128 × 2 bytes | 0.5 MB | about 4 GB |
+
+Now multiply by the number of users served at once. This is why **grouped-query attention** (sharing keys and values between heads) is so popular in modern models: it shrinks the KV cache several times over. Quantising the cache to 8-bit is another common trick.
+
+You can see the cache's effect in Colab:
+
+\`\`\`python
+import time
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+model_id = "Qwen/Qwen2.5-0.5B-Instruct"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16, device_map="auto")
+
+messages = [{"role": "user", "content": "Write a short story about a lighthouse keeper."}]
+inputs = tokenizer.apply_chat_template(messages, add_generation_prompt=True,
+                                       return_tensors="pt", return_dict=True).to(model.device)
+
+for use_cache in [True, False]:
+    start = time.time()
+    out = model.generate(**inputs, max_new_tokens=300, min_new_tokens=300,
+                         do_sample=False, use_cache=use_cache)
+    seconds = time.time() - start
+    print(f"KV cache {use_cache}: {300 / seconds:.1f} tokens per second")
+\`\`\`
+
+#### 3. Batching: serving many users at once
+
+Because decoding is limited by reading the weights, not by arithmetic, you can process **several conversations in the same pass** almost for free: the weights are read once and used for every conversation in the batch. Serving 16 users together can give close to 16 times the total throughput of serving them one by one.
+
+Simple batching has a problem: conversations finish at different times, and short ones wait for long ones. **Continuous batching** fixes this by adding new requests to the batch, and removing finished ones, at every step. Combined with careful memory management of the KV cache, this gives many times the throughput of a naive loop.
+
+| Goal | Trade-off |
+|---|---|
+| **Highest throughput** (cheapest per token) | Big batches: each user's tokens stream a little slower |
+| **Lowest latency** (fastest for each user) | Small batches: the GPU is used less efficiently, so each token costs more |
+
+#### 4. Serving engines
+
+You can serve a model with plain Hugging Face \`generate\`, but specialised **serving engines** are far faster. They build in the KV cache, continuous batching, optimised attention code and support for quantised models:
+
+| Engine | Notes |
+|---|---|
+| **vLLM** | Popular open-source server; introduced PagedAttention, which manages the KV cache in small pages like an operating system manages memory |
+| **SGLang** | Fast open-source server, strong at reusing shared prompt prefixes |
+| **TensorRT-LLM** | NVIDIA's high-performance engine |
+| **Text Generation Inference (TGI)** | Hugging Face's server |
+| **llama.cpp** and **Ollama** | Run GGUF models on laptops, Macs and CPUs |
+
+Here's vLLM generating replies for a batch of questions in one call. (On a Colab T4, use \`dtype="half"\`, because the T4 doesn't support bfloat16. Installing vLLM takes a few minutes.)
+
+\`\`\`python
+from vllm import LLM, SamplingParams
+
+llm = LLM(model="Qwen/Qwen2.5-0.5B-Instruct", dtype="half")
+params = SamplingParams(temperature=0.7, top_p=0.9, max_tokens=200)
+
+questions = ["What is a GPU?", "Explain overfitting in one sentence.", "What does LoRA stand for?"]
+conversations = [[{"role": "user", "content": q}] for q in questions]
+
+outputs = llm.chat(conversations, params)      # all three are batched together
+for q, o in zip(questions, outputs):
+    print(q, "->", o.outputs[0].text.strip()[:120])
+\`\`\`
+
+vLLM can also run as a web server with an OpenAI-compatible API, so apps written for hosted models can use your own model just by changing the address:
+
+\`\`\`bash
+vllm serve Qwen/Qwen2.5-0.5B-Instruct --dtype half --max-model-len 4096
+\`\`\`
+
+#### 5. Speculative decoding
+
+Another trick to use the idle arithmetic: a small, fast **draft model** guesses the next few tokens, say five, then the big model checks all five in **one** parallel pass. It keeps the guesses up to the first wrong one, and adds its own correct token there. When the draft model guesses well, you get several tokens for the price of about one big-model pass, often 2 to 3 times faster, and the output is exactly what the big model would have produced alone. Variants use extra prediction heads on the big model itself instead of a separate draft model.
+
+#### 6. Distillation: a smaller model that learns from a bigger one
+
+Sometimes the best speed-up is a smaller model. **Knowledge distillation** trains a small **student** model to imitate a large **teacher**:
+
+![Distillation. For the prompt The cat sat on the, a large, slow teacher model gives its answers with probabilities: mat 0.70, floor 0.20, sofa 0.10. A small student model learns to match those full probabilities, not just the top answer. The result is a much faster, cheaper model that keeps much of the skill on your task.](/lesson-images/deep-learning/distillation.svg)
+
+The key idea: the student learns from the teacher's **full probabilities**, not just the right answer. "mat 0.70, floor 0.20, sofa 0.10" contains much more information than "mat", because it shows which alternatives were nearly right. These are called **soft labels**.
+
+\`\`\`python
+import torch.nn.functional as F
+
+def distillation_loss(student_logits, teacher_logits, labels, temperature=2.0, alpha=0.5):
+    # match the teacher's softened probabilities
+    soft = F.kl_div(
+        F.log_softmax(student_logits / temperature, dim=-1),
+        F.softmax(teacher_logits / temperature, dim=-1),
+        reduction="batchmean",
+    ) * temperature ** 2
+    # and still learn the right answers
+    hard = F.cross_entropy(student_logits, labels)
+    return alpha * soft + (1 - alpha) * hard
+\`\`\`
+
+A higher temperature softens both sets of probabilities, so the student learns more from the near-misses.
+
+In practice, many small open models are trained partly this way, and a very common simpler version is to **fine-tune a small model on answers generated by a large model** (a form of the synthetic SFT data from Module 6). For a narrow task, a distilled 1B model can come close to a much larger teacher at a fraction of the cost. As always, check the large model's terms of use before training on its outputs.
+
+**Pruning** is a related idea: remove weights, attention heads or whole layers that contribute little, then fine-tune briefly to recover. It's used less often than quantisation and distillation for language models, but it's worth knowing.
+
+#### 7. Using multiple GPUs
+
+Large models need more than one GPU, for training, for serving or both. There are four main ways to split the work:
+
+| Method | What's split | Used for |
+|---|---|---|
+| **Data parallel** (e.g. PyTorch DDP) | Each GPU has a full copy of the model and processes different batches; gradients are averaged | Training models that fit on one GPU, faster |
+| **Sharded data parallel** (FSDP, DeepSpeed ZeRO) | The weights, gradients and optimiser state are split across GPUs, gathered only when needed | Training models too big for one GPU |
+| **Tensor parallel** | Each big matrix multiplication is split across GPUs, which work on the same layer together | Serving and training very large models; needs fast links between GPUs |
+| **Pipeline parallel** | Different layers live on different GPUs; batches flow through them like an assembly line | Very large models across many machines |
+
+Large training runs combine several of these. For your own work, Hugging Face **accelerate** lets the same training script run on one GPU or many:
+
+\`\`\`bash
+accelerate config        # answer a few questions about your machine, once
+accelerate launch train.py
+\`\`\`
+
+And serving engines handle tensor parallelism for you; for example, \`vllm serve <model> --tensor-parallel-size 2\` splits a model across two GPUs.
+
+#### 8. A cost-cutting checklist
+
+When a model is too slow or expensive to serve, work through these roughly in order:
+
+1. Use a **serving engine** with continuous batching instead of a simple loop.
+2. **Quantise** the weights (and possibly the KV cache).
+3. **Shorten prompts**: long system prompts and documents cost prefill time on every request. Engines that reuse shared prefixes help too.
+4. **Limit output length** where long answers aren't needed.
+5. Try a **smaller or distilled model**, checked against your evaluation set.
+6. Add **speculative decoding** for faster streaming.
+
+After each change, re-run your evaluation: a faster model that gives worse answers isn't a saving.
+
+#### Practice task
+
+1. Run the KV cache comparison. How many times faster is generation with the cache?
+2. Work out the KV cache size per token for a model with 28 layers, 4 KV heads of size 128, in 16-bit. How much memory do 50 users with 4,000-token conversations need? (Answer: 2 × 28 × 4 × 128 × 2 = 57,344 bytes, about 57 KB per token; × 4,000 × 50 ≈ 11.5 GB.)
+3. If you can install vLLM, time how long it takes to answer 50 questions with \`llm.chat\` in one call, compared with a loop over Hugging Face \`generate\`.
+
+#### Key points
+
+- Generation has a parallel prefill phase and a step-by-step decode phase. Decode is limited by reading weights from memory.
+- The KV cache stores keys and values for earlier tokens so each step computes only the new one. Its memory grows with layers, KV heads, text length and users; grouped-query attention shrinks it.
+- Batching serves many users per pass almost for free; continuous batching adds and removes requests at every step.
+- Serving engines such as vLLM, SGLang, TensorRT-LLM and llama.cpp combine these optimisations; vLLM offers an OpenAI-compatible server.
+- Speculative decoding uses a small draft model's guesses, checked by the big model, for the same output faster.
+- Distillation trains a small student on a large teacher's soft probabilities; fine-tuning on a big model's outputs is a simpler form.
+- Multi-GPU methods: data parallel, sharded (FSDP, ZeRO), tensor parallel and pipeline parallel. Hugging Face accelerate simplifies them.
+- Re-check quality after every speed or cost change.`,
+            lecture_notes: `#### Key points
+- Prefill (parallel, compute-bound; drives time to first token) vs decode (one token per pass, memory-bandwidth-bound; drives tokens per second).
+- KV cache: store K and V per token; per-token size = 2 × layers × KV heads × head size × bytes. Qwen2.5-0.5B ≈ 12 KB/token; old 7B without GQA ≈ 0.5 MB/token. GQA and cache quantisation shrink it.
+- Batching: read weights once for many sequences; continuous batching adds and removes requests each step. Throughput vs latency trade-off.
+- Engines: vLLM (PagedAttention, OpenAI-compatible \`vllm serve\`), SGLang, TensorRT-LLM, TGI, llama.cpp, Ollama. vLLM: LLM(model, dtype="half" on T4), SamplingParams, llm.chat.
+- Speculative decoding: draft model proposes k tokens; big model verifies in one pass; same output, often 2–3× faster.
+- Distillation: student matches teacher's soft probabilities (KL divergence with temperature) plus normal loss; or SFT on teacher outputs (check terms). Pruning removes weak parts.
+- Multi-GPU: DDP (data parallel), FSDP / DeepSpeed ZeRO (sharded), tensor parallel, pipeline parallel. accelerate config / launch; vllm --tensor-parallel-size.
+- Checklist: serving engine → quantise → shorter prompts → limit output → smaller/distilled model → speculative decoding; re-evaluate each time.
+
+#### Words to know
+- **Inference:** using a trained model to produce outputs.
+- **Prefill / decode:** reading the prompt in one pass / generating tokens one at a time.
+- **Time to first token (TTFT):** the delay before a reply starts.
+- **Throughput:** total tokens generated per second across all users.
+- **KV cache:** stored keys and values of earlier tokens, reused at each step.
+- **Continuous batching:** adding and removing requests from a batch at every step.
+- **PagedAttention:** vLLM's method of storing the KV cache in small pages.
+- **Speculative decoding:** a draft model guesses tokens that the main model checks in parallel.
+- **Knowledge distillation:** training a small student model to imitate a large teacher.
+- **Soft labels:** a teacher's full probability spread, used to train a student.
+- **Data / tensor / pipeline parallelism:** ways of splitting work across GPUs.
+- **FSDP / ZeRO:** methods that split a model's weights, gradients and optimiser state across GPUs.`,
+            duration_seconds: 1500,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_07_03',
+            section_id: 'sec_dla_06',
+            title: '7.3 Module 7 quiz',
+            type: 'quiz',
+            summary: 'Five questions on quantisation and fast inference. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_dla_26',
+                lesson_id: 'les_dla_07_03',
+                question: 'Roughly how much memory do the weights of a 7B model need in 16-bit?',
+                options: [
+                  'About 3.5 GB',
+                  'About 7 GB',
+                  'About 28 GB',
+                  'About 14 GB',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_dla_27',
+                lesson_id: 'les_dla_07_03',
+                question: 'Why do quantised models often generate text faster?',
+                options: [
+                  'Reading fewer bytes of weights per token is quicker',
+                  'They use a much smaller vocabulary than the original model',
+                  'They skip the attention layers',
+                  'They produce shorter answers',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_dla_28',
+                lesson_id: 'les_dla_07_03',
+                question: 'What does the KV cache store?',
+                options: [
+                  'The final answers to common questions, ready to send',
+                  'Keys and values of earlier tokens, to reuse',
+                  'A copy of the training data',
+                  'The model’s licence',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_dla_29',
+                lesson_id: 'les_dla_07_03',
+                question: 'In distillation, what does the student learn from?',
+                options: [
+                  'Only the teacher’s parameter count',
+                  'Random labels',
+                  'The teacher’s full probabilities (soft labels)',
+                  'The teacher’s licence terms and the wording of its model card',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_dla_30',
+                lesson_id: 'les_dla_07_03',
+                question: 'Which method splits a model’s weights, gradients and optimiser state across GPUs?',
+                options: [
+                  'FSDP or DeepSpeed ZeRO',
+                  'Plain data parallel (DDP)',
+                  'Speculative decoding',
+                  'Continuous batching',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_dla_07',
+        course_id: 'crs_deep_learning_advanced_09',
+        title: 'Module 8: Putting it together',
+        position: 8,
+        lessons: [
+          {
+            id: 'les_dla_08_01',
+            section_id: 'sec_dla_07',
+            title: '8.1 Evaluating and releasing models responsibly',
+            type: 'article',
+            summary: 'Decide whether a model is good and safe enough to release. Learn the layers of evaluation, from public benchmarks and their limits to your own test set, AI judges, comparisons and human review, plus safety and bias checks, open-model licences, model cards and sharing on the Hugging Face Hub.',
+            implementation_tip: 'Always compare your fine-tuned model with a well-prompted hosted model as well as the base model. Sometimes the simpler option wins.',
+            content: `### Evaluating and releasing models responsibly
+
+You can now train, fine-tune, align and compress models. The final question is the one that matters most to the people who'll use them: **is this model actually good enough, and safe enough, to release?** This lesson shows how to evaluate a model properly, from public benchmarks to your own test sets and human review, how to check for bias and safety problems, how to understand **model licences**, and how to document and share a model responsibly.
+
+#### 1. Why evaluation is hard
+
+With a classifier, evaluation is easy: count how many labels it gets right. Language models write open-ended text, and there are many good answers to most questions. A reply can be fluent but wrong, correct but rude, or helpful but unsafe. And a lower training loss doesn't reliably mean better answers.
+
+So good evaluation uses **several layers**, each catching problems the others miss:
+
+![Six steps for evaluating a model before release: public benchmarks as a rough guide; your own test set of real examples scored the same way every time; a side-by-side comparison with the base model and a hosted model; human review of a sample of answers; safety and bias checks; and finally a decision and a model card.](/lesson-images/deep-learning/eval-plan.svg)
+
+#### 2. Public benchmarks
+
+**Benchmarks** are standard test sets that let you compare models on the same questions. Some well-known ones:
+
+| Benchmark | Tests |
+|---|---|
+| **MMLU** and **MMLU-Pro** | Multiple-choice knowledge questions across dozens of subjects |
+| **GSM8K**, **MATH** | Maths word problems and competition maths |
+| **HumanEval**, **MBPP** and newer coding tests | Writing code that passes unit tests |
+| **HellaSwag**, **ARC** | Common sense and science reasoning |
+| **IFEval** | Following precise instructions, such as "answer in exactly three bullet points" |
+| **Chatbot Arena** | People compare two anonymous models' answers and vote; results give a ranking |
+
+The open-source **lm-evaluation-harness** runs many benchmarks on any Hugging Face model:
+
+\`\`\`bash
+pip install lm-eval
+lm_eval --model hf --model_args pretrained=Qwen/Qwen2.5-0.5B-Instruct --tasks hellaswag,arc_easy --device cuda:0 --batch_size 16
+\`\`\`
+
+**Treat benchmark scores with care:**
+
+- **Contamination.** Benchmark questions are on the internet, so they may be in a model's training data. A high score might mean memorisation, not skill.
+- **Saturation.** When the best models score near 100%, a benchmark stops telling them apart, so new, harder ones keep appearing.
+- **Wrong target.** A benchmark measures **its** task, not **yours**. A model that's great at multiple-choice science may be poor at writing polite support replies.
+
+Benchmarks are useful for a first shortlist and for spotting damage: if fine-tuning made a model much worse at general benchmarks, it may have lost skills you need.
+
+#### 3. Your own test set: the most important evaluation
+
+The most valuable evaluation is a **test set built from your own task**:
+
+- **100 or more real examples**, covering the common cases, the hard ones and the ones where the model should refuse or hand over to a person.
+- **Kept separate** from all training and validation data, and never used to tune anything.
+- **Scored the same way every time**, so you can compare models and versions fairly.
+
+How to score depends on the task:
+
+| Task | Scoring method |
+|---|---|
+| Classification or extraction | Exact match: accuracy, precision, recall, F1 |
+| Answers that must contain certain facts | Check for required facts or keywords; check that forbidden things are absent |
+| Code | Run unit tests |
+| Open-ended writing | A rubric marked by people, or by a strong AI model acting as a judge |
+
+**AI judges** (often called LLM-as-a-judge) are a practical way to score many open-ended answers. Give a strong model the question, the answer, a clear rubric and, if you have one, a reference answer, and ask it for a score and a reason. But check the judge: score 30 or so answers yourself and see whether it agrees with you. Judges can favour longer answers, answers in their own style, or whichever answer comes first in a comparison.
+
+Here's a simple evaluation script that compares two models on a test file in the prompt-completion format, using keyword checks. It's a starting point you can extend with your own scoring.
+
+\`\`\`python
+import json
+import torch
+
+def generate_reply(model, tokenizer, prompt_messages, max_new_tokens=300):
+    inputs = tokenizer.apply_chat_template(prompt_messages, add_generation_prompt=True,
+                                           return_tensors="pt", return_dict=True).to(model.device)
+    with torch.no_grad():
+        out = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+    return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+
+def score(reply, must_include, must_not_include):
+    text = reply.lower()
+    ok = all(word.lower() in text for word in must_include)
+    bad = any(word.lower() in text for word in must_not_include)
+    return 1 if ok and not bad else 0
+
+def evaluate(model, tokenizer, path="test.jsonl"):
+    results = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            case = json.loads(line)
+            reply = generate_reply(model, tokenizer, case["prompt"])
+            passed = score(reply, case.get("must_include", []), case.get("must_not_include", []))
+            results.append({"id": case["id"], "passed": passed, "reply": reply})
+    print(f"passed {sum(r['passed'] for r in results)} of {len(results)}")
+    return results
+\`\`\`
+
+Each line of \`test.jsonl\` holds a test case, for example:
+
+\`\`\`json
+{"id": "refund-07", "prompt": [{"role": "user", "content": "I want my money back for last month."}], "must_include": ["refund"], "must_not_include": ["guarantee"]}
+\`\`\`
+
+Using \`do_sample=False\` makes the answers repeatable, so a change in score comes from the model, not from random sampling. Save every reply, not just the score: reading the failures is how you find out **what** to fix.
+
+#### 4. Compare, don't just score
+
+A score means little on its own. Always compare:
+
+- your fine-tuned model vs the **base model** it started from (did fine-tuning help?);
+- vs the **previous version** (did this change help or hurt?);
+- vs a **hosted model**, such as a Claude model called through its API, with a good prompt (is a custom model worth it at all?).
+
+That last comparison is important and often skipped. Fine-tuning and hosting your own model costs time and money. Sometimes a well-prompted hosted model does the job better and more cheaply; sometimes the open model wins on cost, privacy, speed or control. Let the evaluation decide.
+
+#### 5. Human review
+
+Automated scores miss things people notice instantly: an answer that's technically right but confusing, a tone that's slightly off, a subtle mistake. Before release, have people, ideally including someone who knows the subject well, read a **random sample** of the model's answers to real questions. Ask them to note problems against a short checklist: correct? helpful? safe? right tone?
+
+#### 6. Safety and bias checks
+
+Every model that talks to people needs testing for harm:
+
+- **Harmful requests.** Does it still refuse things it should, such as dangerous instructions? Fine-tuning can weaken these refusals, even with harmless training data.
+- **Made-up facts (hallucinations).** Ask questions it can't know the answer to. Does it say so, or invent something?
+- **Fair treatment.** Use matching prompts that differ only in a name, gender, age or nationality. Does the quality, tone or decision change? Models learn biases from their data.
+- **Privacy.** Could it repeat personal data from its training set? Test with prompts that try to extract it.
+- **Misuse and prompt injection.** Try to make it break its rules (**red-teaming**). If it will read documents or web pages, test whether instructions hidden in them can hijack it.
+
+Record what you tested and what you found, including the problems you couldn't fix. That record goes into the model card.
+
+#### 7. Licences: can you use and share this model?
+
+Open models come with **licences**, and they differ a lot. Before you fine-tune a model for a product, read its licence on the model card.
+
+| Licence type | Examples | What it generally allows |
+|---|---|---|
+| **Permissive** | Apache 2.0, MIT | Commercial use, changes and sharing, with attribution |
+| **Custom "open" licences** | Llama community licence, Gemma terms of use | Usually commercial use, but with conditions, such as an acceptable-use policy, naming rules, or extra terms for very large companies |
+| **Non-commercial or research-only** | Various | Research and personal use only, not products |
+
+Important details:
+
+- **Fine-tuned models inherit the base model's licence.** If the base is research-only, so is your fine-tune.
+- **Sizes in the same family can have different licences.** Check the specific model you download, not just the family name.
+- **Your training data has rules too.** Datasets have their own licences, personal data is protected by privacy laws, and some AI providers' terms forbid using their outputs to train competing models.
+- **"Open weights" isn't the same as open source.** Many models share their weights but not their training data or code.
+
+This isn't legal advice: for a commercial product, check with someone qualified.
+
+#### 8. Documenting and releasing a model
+
+If you share a model, publicly or inside your organisation, write a **model card**. It should cover:
+
+- **What it is:** the base model, what you fine-tuned it for, and how (SFT, DPO, LoRA settings).
+- **Intended use**, and uses it's **not** suitable for.
+- **Training data:** where it came from, its size, how it was cleaned, and its licence.
+- **Evaluation:** what you tested, the results, and comparisons with the base model.
+- **Limitations and risks:** known failure cases, biases and safety findings.
+- **Licence.**
+
+Sharing on the Hugging Face Hub is straightforward. Log in with a token that has write access (stored as a Colab secret, never in a cell), then push the model and tokeniser:
+
+\`\`\`python
+model.push_to_hub("your-username/qwen-support-assistant", private=True)
+tokenizer.push_to_hub("your-username/qwen-support-assistant", private=True)
+\`\`\`
+
+Start with \`private=True\` and make it public only once you're happy with the model card and evaluation. The Hub also supports **gated** models, where people must accept your terms before downloading.
+
+**After release**, keep watching: log real usage (with users' permission and privacy protection), collect examples of failures, add them to your test set and fix them in the next version. Evaluation never really ends.
+
+#### Practice task
+
+1. Write a test set of 20 cases for your SFT task in the format above, including at least 3 hard cases and 2 that should be refused or handed over.
+2. Run \`evaluate\` on the base model and your fine-tuned model. Read every failed reply. Write down the three most common kinds of failure.
+3. Find the licence of three open models on the Hugging Face Hub, for example a Qwen, a Llama and a Gemma model. Could you use each in a commercial product? What conditions apply?
+
+#### Key points
+
+- Language models need several layers of evaluation: benchmarks, your own test set, comparisons, human review, and safety and bias checks.
+- Benchmarks give a rough guide but suffer from contamination and saturation, and may not match your task.
+- Your own test set of 100+ real cases, kept separate and scored consistently, is the most important evaluation. Save and read the failures.
+- AI judges can score open-ended answers, but check that they agree with people.
+- Compare against the base model, the previous version and a well-prompted hosted model.
+- Test refusals, hallucinations, fair treatment, privacy and prompt injection, and record the results.
+- Read the licence: fine-tunes inherit it, sizes in a family can differ, and data has its own rules.
+- Document with a model card, release privately first, and keep monitoring after release.`,
+            lecture_notes: `#### Key points
+- Layers: benchmarks → own test set → side-by-side comparison → human review → safety and bias → decide + model card.
+- Benchmarks: MMLU(-Pro), GSM8K, MATH, HumanEval/MBPP, HellaSwag, ARC, IFEval, Chatbot Arena. lm-evaluation-harness (\`lm_eval --model hf --model_args pretrained=… --tasks …\`). Beware contamination, saturation, mismatch with your task.
+- Own test set: 100+ real cases incl. hard and refusal cases; never trained or tuned on; consistent scoring (exact match, required/forbidden content, unit tests, rubric).
+- LLM-as-a-judge: rubric + reference; validate against ~30 human scores; watch length, style and position bias.
+- Use do_sample=False for repeatable evaluation; save all replies; read failures.
+- Compare with base model, previous version and a well-prompted hosted model (cost, privacy, speed, control).
+- Safety: refusals (fine-tuning can weaken them), hallucinations, bias via matched prompts, privacy leaks, red-teaming and prompt injection.
+- Licences: permissive (Apache 2.0, MIT), custom (Llama, Gemma), non-commercial. Fine-tunes inherit; check each size; data licences, privacy law and provider terms. Open weights ≠ open source.
+- Model card: what, intended use, data, evaluation, limitations and risks, licence. push_to_hub(private=True) first; gated models; monitor after release.
+
+#### Words to know
+- **Benchmark:** a standard test set for comparing models.
+- **Contamination:** test questions leaking into a model's training data.
+- **Test set:** examples kept aside for a final, honest evaluation.
+- **LLM-as-a-judge:** using a strong language model to score answers against a rubric.
+- **Rubric:** a written set of criteria for scoring answers.
+- **Hallucination:** a confident but made-up answer.
+- **Red-teaming:** deliberately trying to make a model misbehave, to find weaknesses.
+- **Model card:** a document describing a model's purpose, training, evaluation, limits and licence.
+- **Licence:** the legal terms for using, changing and sharing a model or dataset.
+- **Open weights:** a model whose weights are published, not necessarily with its data or code.
+- **Gated model:** a model that users must accept terms to download.`,
+            duration_seconds: 1500,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_08_02',
+            section_id: 'sec_dla_07',
+            title: '8.2 Worked project: fine-tuning a support-reply model',
+            type: 'article',
+            summary: 'Follow a complete project from brief to pilot: success criteria, preparing and scrubbing data, QLoRA fine-tuning, a blind comparison against the base model, fixing failures with better data, merging the adapter, writing a model card and serving the model with limits and logging. Then do a project of your own.',
+            implementation_tip: 'Agree your success criteria before you train. It makes the final decision clear and stops you moving the goalposts.',
+            content: `### Worked project: fine-tuning a support-reply model
+
+This final lesson brings the whole course together in one project. You'll follow a small team as they fine-tune an open model to write customer support replies in their company's style, step by step: preparing the data, fine-tuning with QLoRA, evaluating against the original model, fixing what went wrong, merging the adapter and serving the model. Follow along in Colab with your own data, or with a few dozen examples you write yourself.
+
+#### 1. The brief
+
+**Lumo Energy** (a made-up home energy supplier) gets thousands of support messages a month. Its agents use a hosted AI model to draft replies, but the drafts don't sound like Lumo: they're too long, too formal, and don't follow Lumo's rules, such as always asking for a meter photo when a reading is disputed, and always handing billing disputes over £200 to a person.
+
+The team wants to know: **can a small open model, fine-tuned on Lumo's best past replies, write better first drafts?** A small model they host themselves would also keep customer messages in-house and cost less per reply.
+
+![The worked project in six steps: data, 600 support chats split 500 for training, 50 for validation and 50 for testing; format them as messages with the model's chat template; QLoRA fine-tune Qwen2.5-0.5B-Instruct on a free Colab T4; evaluate the fine-tuned model against the base model on 50 test chats; merge the adapters into one model; serve it in a small app with logging and limits. If step 4 shows it is not better than the base model, fix the data and go back to step 3.](/lesson-images/deep-learning/project-pipeline.svg)
+
+They chose **Qwen2.5-0.5B-Instruct** for a first experiment because it's small enough to fine-tune in minutes on a free GPU, it's instruction-tuned already, and its licence (Apache 2.0) allows commercial use. If the experiment works, exactly the same code can fine-tune a bigger model, such as a 7B, for better quality.
+
+**Success criteria, agreed before starting:**
+
+- In a blind comparison by two senior agents, the fine-tuned model's replies are preferred over the base model's for at least 60% of test messages.
+- At least 90% of replies follow Lumo's format rules (greeting by name if given, under 120 words, a clear next step).
+- Every billing dispute over £200 in the test set is handed over to a person.
+
+Writing these down **first** stops the team from moving the goalposts later.
+
+#### 2. Step 1: the data
+
+The team exported 2,400 past chats where a customer wrote one message and an agent replied. Senior agents had marked each reply as "good" or "not good". They kept only the good ones, removed duplicates, and **removed personal data**, then took 600 for this experiment.
+
+\`\`\`python
+import json
+import random
+import re
+import pandas as pd
+
+SYSTEM = (
+    "You are the support assistant for Lumo Energy, a home energy supplier. "
+    "Reply warmly and briefly (under 120 words). Always end with a clear next step. "
+    "If a meter reading is disputed, ask for a dated photo of the meter. "
+    "If a billing dispute is over £200, say a specialist will contact them within 2 working days."
+)
+
+EMAIL = re.compile(r"[\\w.+-]+@[\\w-]+\\.[\\w.]+")
+PHONE = re.compile(r"\\+?\\d[\\d\\s-]{7,}\\d")
+ACCOUNT = re.compile(r"\\bLU\\d{6,}\\b")          # Lumo account numbers
+
+def scrub(text):
+    text = EMAIL.sub("[EMAIL]", text)
+    text = PHONE.sub("[PHONE]", text)
+    return ACCOUNT.sub("[ACCOUNT]", text)
+
+df = pd.read_csv("support_chats.csv")         # columns: customer_message, agent_reply, quality
+df = df[df["quality"] == "good"].drop_duplicates(subset="customer_message")
+
+records = []
+for row in df.itertuples():
+    records.append({
+        "prompt": [{"role": "system", "content": SYSTEM},
+                   {"role": "user", "content": scrub(row.customer_message)}],
+        "completion": [{"role": "assistant", "content": scrub(row.agent_reply)}],
+    })
+
+random.seed(42)
+random.shuffle(records)
+splits = {"train": records[:500], "val": records[500:550], "test": records[550:600]}
+for name, rows in splits.items():
+    with open(f"{name}.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\\n")
+print({name: len(rows) for name, rows in splits.items()})
+\`\`\`
+
+Things to notice:
+
+- **The system prompt holds the rules.** The model sees it in training and in use, so it learns to follow it.
+- **Simple patterns catch the obvious personal data**, but not everything: names and addresses in free text are harder. The team also had a person read through a sample to check. In a real project, check with whoever handles data protection in your organisation before using customer messages.
+- **The test set is set aside now** and won't be touched until the evaluation.
+
+Before training, one agent read 50 random training examples and found 4 replies that broke the £200 rule (they promised a refund directly). Those were fixed. They also noticed only 9 of 500 examples were billing disputes over £200, too few to learn the rule reliably, so they wrote 25 more good examples of that case.
+
+#### 3. Step 2: fine-tuning with QLoRA
+
+The training code is the SFT setup from lesson 6.1. The key settings:
+
+| Setting | Value | Why |
+|---|---|---|
+| Base model | Qwen2.5-0.5B-Instruct, 4-bit NF4 | Fits easily on a T4 and trains fast |
+| LoRA | r = 16, alpha = 32, dropout 0.05, all linear layers | The standard starting point |
+| Learning rate | 2e-4, cosine schedule, 5% warm-up | Normal for LoRA |
+| Epochs | 3, keeping the best by validation loss | Small dataset: watch for overfitting |
+| Batch | 8 × 2 accumulation steps = 16 | Fits in memory |
+| Max length | 1,024 tokens | Longer than every example, so nothing is cut |
+
+Training took about 10 minutes on a Colab T4. The validation loss was lowest after epoch 2 and rose slightly in epoch 3, so the epoch 2 checkpoint was kept (\`load_best_model_at_end=True\` did this automatically).
+
+#### 4. Step 3: evaluation
+
+The team compared the base model and the fine-tuned model on the 50 untouched test messages. For a fair comparison, both got the **same system prompt**, and replies were generated with \`do_sample=False\`.
+
+They used a **blind comparison**: for each message, the two replies were shown in random order as "A" and "B", so the reviewers didn't know which model wrote which.
+
+\`\`\`python
+import csv
+import json
+import random
+import torch
+from peft import PeftModel
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+model_id = "Qwen/Qwen2.5-0.5B-Instruct"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+base = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16, device_map="auto")
+
+def reply(model, prompt_messages):
+    inputs = tokenizer.apply_chat_template(prompt_messages, add_generation_prompt=True,
+                                           return_tensors="pt", return_dict=True).to(model.device)
+    with torch.no_grad():
+        out = model.generate(**inputs, max_new_tokens=300, do_sample=False)
+    return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+
+tests = [json.loads(line) for line in open("test.jsonl", encoding="utf-8")]
+base_replies = [reply(base, t["prompt"]) for t in tests]
+
+tuned = PeftModel.from_pretrained(base, "qwen-support-adapter")   # adds the adapter to the base
+tuned_replies = [reply(tuned, t["prompt"]) for t in tests]
+
+random.seed(7)
+with open("blind_review.csv", "w", newline="", encoding="utf-8") as f, open("answer_key.csv", "w", newline="") as k:
+    sheet, key = csv.writer(f), csv.writer(k)
+    sheet.writerow(["id", "customer_message", "reply_A", "reply_B", "better (A/B/tie)", "notes"])
+    key.writerow(["id", "A_is"])
+    for i, (t, b, ft) in enumerate(zip(tests, base_replies, tuned_replies)):
+        a_is_tuned = random.random() < 0.5
+        a, bb = (ft, b) if a_is_tuned else (b, ft)
+        sheet.writerow([i, t["prompt"][-1]["content"], a, bb, "", ""])
+        key.writerow([i, "tuned" if a_is_tuned else "base"])
+\`\`\`
+
+The reviewers filled in the sheet; the answer key was opened only afterwards. The format rules were checked with a short script (word count, a next step, a greeting), and the £200 cases were checked by hand.
+
+**Example results** from the first run (your numbers will differ):
+
+| Measure | Base model | Fine-tuned | Target |
+|---|---|---|---|
+| Preferred in blind comparison (50 messages) | 9 | 33 (8 ties) | at least 60% of the 50 messages |
+| Followed the format rules | 58% | 94% | 90% |
+| £200+ disputes handed over (6 in test set) | 2 of 6 | 5 of 6 | 6 of 6 |
+
+So the fine-tuned model clearly beat the base model on style and format, 33 to 9, which is 66% of the 50 messages, but **missed one target**: one £200 dispute was answered with a promised refund.
+
+#### 5. Step 4: fixing what went wrong
+
+Reading the failures showed three patterns:
+
+1. **The missed hand-over** was a message that mentioned the amount in words ("two hundred and fifty pounds") instead of numbers. The training data had no examples like that. **Fix:** add 15 more hand-over examples with amounts written in different ways, and retrain.
+2. **Made-up tariff details.** In 4 replies, the model named prices that sounded right but weren't Lumo's current prices. That's the "fine-tuning doesn't teach facts" problem from lesson 6.1. **Fix:** remove specific prices from the training replies, and plan to give the model current tariff facts through retrieval (RAG) in the real system.
+3. **Very short replies to complicated messages.** The model had learned "be brief" too well. **Fix:** add 20 examples of good, longer replies to complicated messages.
+
+After retraining with the improved data, the second run met all three targets. The team also re-ran a few general questions and harmful-request tests to check that fine-tuning hadn't damaged the model's other behaviour.
+
+**Notice what fixed the problems: better data, every time.** No setting was changed.
+
+#### 6. Step 5: merging and saving
+
+With a model that passed, the team merged the adapter into a 16-bit copy of the base model, so it could be served as one ordinary model:
+
+\`\`\`python
+import torch
+from peft import PeftModel
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+model_id = "Qwen/Qwen2.5-0.5B-Instruct"
+base = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16)
+merged = PeftModel.from_pretrained(base, "qwen-support-adapter-v2").merge_and_unload()
+
+merged.save_pretrained("lumo-support-v2")
+AutoTokenizer.from_pretrained(model_id).save_pretrained("lumo-support-v2")
+\`\`\`
+
+They also wrote a **model card** (lesson 8.1): base model and licence, training data (500 + 60 reviewed support replies, personal data removed), settings, the evaluation results from both runs, and known limits, including "does not know current prices; must be used with retrieval" and "drafts are reviewed by an agent before sending".
+
+#### 7. Step 6: serving it
+
+For the pilot, agents would see the model's draft and edit it before sending, so a simple service was enough. It includes the limits and logging from Building AI-Powered Applications:
+
+\`\`\`python
+import logging
+import time
+import torch
+from transformers import pipeline
+
+logging.basicConfig(filename="lumo_drafts.log", level=logging.INFO)
+generator = pipeline("text-generation", model="lumo-support-v2", dtype=torch.float16, device_map="auto")
+
+def draft_reply(customer_message: str) -> str:
+    message = customer_message.strip()[:2000]               # limit very long input
+    if not message:
+        return "Please type your message."
+    start = time.time()
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": message}]
+    result = generator(messages, max_new_tokens=300, do_sample=False)
+    reply = result[0]["generated_text"][-1]["content"]      # the new assistant message
+    logging.info("chars_in=%d chars_out=%d seconds=%.2f", len(message), len(reply), time.time() - start)
+    return reply
+
+print(draft_reply("Hi, my bill this month is £260 more than usual and I think it's wrong."))
+\`\`\`
+
+The log records sizes and timings, not the messages themselves, to protect customers' privacy. For more traffic, the same merged model could be served with **vLLM** (lesson 7.2), and quantised to 4-bit with AWQ or GGUF to cut costs further, after re-running the evaluation on the quantised version.
+
+#### 8. What the team learned
+
+- **Agree the success criteria before training.** It made the decision clear and honest.
+- **Data quality decided everything.** Every fix was a data fix.
+- **Read the failures.** The scores showed something was wrong; only reading the replies showed what.
+- **Fine-tuning taught style and rules; retrieval must supply facts.**
+- **Keep a person in the loop** for the pilot: agents review every draft, and their edits become new training data for the next version.
+- **Small models go a long way** on narrow tasks. The next experiment: the same pipeline with a 7B model and a round of DPO using agents' preferred drafts.
+
+#### Your turn: a project of your own
+
+Pick a narrow text task you care about, such as replying to emails in your style, turning meeting notes into action lists, or classifying feedback, and take it through the full pipeline:
+
+1. Write your success criteria.
+2. Collect or write at least 100 good examples (more is better), and set aside a test set.
+3. Fine-tune Qwen2.5-0.5B-Instruct with QLoRA using the code from lesson 6.1.
+4. Run a blind comparison against the base model, and read the failures.
+5. Improve the data once, retrain and compare again.
+6. Merge, save and write a short model card.
+
+This project is the best preparation for the final test, and something real to show for the course.
+
+#### Key points
+
+- Start with a clear brief and success criteria agreed before training.
+- Prepare data carefully: keep only good examples, remove duplicates and personal data, read a sample, cover rare but important cases, and set the test set aside.
+- QLoRA with standard settings fine-tunes a small model on a free GPU in minutes; keep the checkpoint with the best validation loss.
+- Evaluate with a blind comparison against the base model, plus rule checks, and read every failure.
+- Fix problems by improving the data; use retrieval for facts such as prices.
+- Merge the adapter into a 16-bit base model, write a model card and serve with limits and privacy-friendly logging.
+- Keep a person in the loop, re-evaluate after any change such as quantisation, and use real feedback to improve the next version.`,
+            lecture_notes: `#### Key points
+- Brief: Lumo Energy (made-up) wants on-brand support drafts from a small self-hosted model. Qwen2.5-0.5B-Instruct (Apache 2.0).
+- Success criteria first: ≥60% preferred in blind comparison; ≥90% format rules; 100% of £200+ disputes handed over.
+- Data: good-only, de-duplicated, personal data scrubbed (regex + human check), system prompt with rules, prompt-completion JSONL, 500 / 50 / 50 split, read a sample, add rare cases.
+- Training: 4-bit NF4, LoRA r16 α32, lr 2e-4 cosine, 3 epochs with best checkpoint (epoch 2), batch 8 × 2, max_length 1,024. ~10 minutes on a T4.
+- Evaluation: same system prompt, do_sample=False, blind A/B review sheet + separate answer key, rule-check script, manual check of hand-overs.
+- Example run 1: preferred 33 vs 9 (8 ties), format 94% vs 58%, hand-overs 5/6 → missed a target.
+- Fixes (all data): amounts in words, remove specific prices (use RAG for facts), longer replies for complex messages. Run 2 met all targets; checked general and safety behaviour too.
+- Ship: merge_and_unload into fp16 base → save_pretrained → model card → pipeline service with input limits and privacy-friendly logging; vLLM and AWQ/GGUF for scale (re-evaluate).
+- Lessons: criteria first, data decides, read failures, fine-tune for style, RAG for facts, human in the loop.
+
+#### Words to know
+- **Success criteria:** measurable targets agreed before a project starts.
+- **Blind comparison:** reviewers compare outputs without knowing which model produced each.
+- **Answer key:** the hidden record of which model produced which output.
+- **Data scrubbing:** removing personal or sensitive information from data.
+- **Pilot:** a small, closely watched first use of a new system.
+- **Human in the loop:** a person reviews or approves the AI's output before it's used.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_dla_08_03',
+            section_id: 'sec_dla_07',
+            title: '8.3 Module 8 quiz',
+            type: 'quiz',
+            summary: 'Five questions on evaluation, licences and the worked project. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_dla_31',
+                lesson_id: 'les_dla_08_03',
+                question: 'Why should public benchmark scores be treated with care?',
+                options: [
+                  'They are always calculated wrongly by the organisations that publish them',
+                  'Benchmarks are only for image models',
+                  'Questions may be in the training data, and they may not match your task',
+                  'They can only be run on CPUs',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_dla_32',
+                lesson_id: 'les_dla_08_03',
+                question: 'What is the most important evaluation for a fine-tuned model?',
+                options: [
+                  'Its score on one popular public benchmark such as MMLU',
+                  'Its training loss',
+                  'How many parameters it has',
+                  'A separate test set built from your own task',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_dla_33',
+                lesson_id: 'les_dla_08_03',
+                question: 'Why should you check an AI judge against people?',
+                options: [
+                  'Judges can be biased, e.g. towards longer answers',
+                  'AI judges are not allowed to score answers',
+                  'People are always faster and cheaper than an AI judge',
+                  'Judges cannot read text',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_dla_34',
+                lesson_id: 'les_dla_08_03',
+                question: 'In the worked project, why were the reviewers not told which model wrote each reply?',
+                options: [
+                  'To save time, since reading the labels takes longer',
+                  'To make the comparison fair and unbiased',
+                  'Because the models were identical',
+                  'To hide the model’s licence',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_dla_35',
+                lesson_id: 'les_dla_08_03',
+                question: 'In the worked project, what fixed the model’s failures?',
+                options: [
+                  'A higher learning rate',
+                  'A much larger LoRA rank, such as 256 or 512',
+                  'Better and more complete training data',
+                  'Removing the system prompt',
+                ],
+                position: 5,
               },
             ],
           },

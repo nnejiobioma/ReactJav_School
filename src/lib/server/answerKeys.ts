@@ -12,6 +12,186 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_dla_pre_1": {
+    "correct_option_index": 1,
+    "explanation": "Without activations, stacked layers collapse into one linear layer. Covered in Module 1."
+  },
+  "q_dla_pre_2": {
+    "correct_option_index": 2,
+    "explanation": "Training is mostly matrix multiplication, which GPUs do in parallel. Covered in Module 1."
+  },
+  "q_dla_pre_3": {
+    "correct_option_index": 3,
+    "explanation": "Backprop uses the chain rule to find every gradient. Covered in Module 2."
+  },
+  "q_dla_pre_4": {
+    "correct_option_index": 0,
+    "explanation": "The model is memorising the training data. Covered in Module 2."
+  },
+  "q_dla_pre_5": {
+    "correct_option_index": 1,
+    "explanation": "CNNs use convolutions with shared filters. Covered in Module 3."
+  },
+  "q_dla_pre_6": {
+    "correct_option_index": 2,
+    "explanation": "Each token builds its meaning from relevant tokens. Covered in Modules 3 and 4."
+  },
+  "q_dla_pre_7": {
+    "correct_option_index": 3,
+    "explanation": "Only small adapter matrices are trained. Covered in Module 5."
+  },
+  "q_dla_pre_8": {
+    "correct_option_index": 0,
+    "explanation": "DPO learns from preference pairs. Covered in Module 6."
+  },
+  "q_dla_pre_9": {
+    "correct_option_index": 1,
+    "explanation": "7 billion × 0.5 bytes ≈ 3.5 GB. Covered in Module 7."
+  },
+  "q_dla_pre_10": {
+    "correct_option_index": 2,
+    "explanation": "Fine-tuned models inherit the base model’s licence. Covered in Module 8."
+  },
+  "q_dla_02": {
+    "correct_option_index": 1,
+    "explanation": "Cross-entropy is −log(0.01) ≈ 4.6: a confident wrong answer costs a lot."
+  },
+  "q_dla_03": {
+    "correct_option_index": 0,
+    "explanation": "Stepping against the gradient lowers the loss."
+  },
+  "q_dla_04": {
+    "correct_option_index": 2,
+    "explanation": "Gradients accumulate, so they must be cleared each step."
+  },
+  "q_dla_05": {
+    "correct_option_index": 3,
+    "explanation": "AdamW adapts step sizes and applies weight decay properly."
+  },
+  "q_dla_06": {
+    "correct_option_index": 0,
+    "explanation": "Evaluation mode turns dropout off; no_grad saves memory and time."
+  },
+  "q_dla_07": {
+    "correct_option_index": 2,
+    "explanation": "Shared filters mean the parameter count doesn’t depend on image size."
+  },
+  "q_dla_08": {
+    "correct_option_index": 0,
+    "explanation": "It keeps the largest value in each 2 × 2 block."
+  },
+  "q_dla_09": {
+    "correct_option_index": 3,
+    "explanation": "Sequential processing is slow, and early information fades."
+  },
+  "q_dla_10": {
+    "correct_option_index": 1,
+    "explanation": "Scores are query-key dot products, scaled and passed through softmax."
+  },
+  "q_dla_11": {
+    "correct_option_index": 0,
+    "explanation": "Adding the input helps gradients flow through very deep networks."
+  },
+  "q_dla_12": {
+    "correct_option_index": 1,
+    "explanation": "Each token may only attend to earlier tokens."
+  },
+  "q_dla_13": {
+    "correct_option_index": 0,
+    "explanation": "Without positions, shuffled words give the same result."
+  },
+  "q_dla_14": {
+    "correct_option_index": 2,
+    "explanation": "They control randomness when picking each next token."
+  },
+  "q_dla_15": {
+    "correct_option_index": 3,
+    "explanation": "The scaler stops small float16 gradients rounding to zero."
+  },
+  "q_dla_16": {
+    "correct_option_index": 1,
+    "explanation": "Gradients from several small batches are added before one update."
+  },
+  "q_dla_01": {
+    "correct_option_index": 1,
+    "explanation": "Only the small A and B matrices need gradients and optimiser state."
+  },
+  "q_dla_17": {
+    "correct_option_index": 0,
+    "explanation": "Large steps can cause catastrophic forgetting."
+  },
+  "q_dla_18": {
+    "correct_option_index": 2,
+    "explanation": "Weights, gradients, a master copy and two Adam averages add up to about 16 bytes."
+  },
+  "q_dla_19": {
+    "correct_option_index": 3,
+    "explanation": "QLoRA stores the base in 4-bit NF4 and trains 16-bit adapters."
+  },
+  "q_dla_20": {
+    "correct_option_index": 0,
+    "explanation": "Fine-tuning is unreliable for facts; retrieval supplies current facts."
+  },
+  "q_dla_21": {
+    "correct_option_index": 2,
+    "explanation": "SFT teaches how to respond; facts are better supplied by retrieval."
+  },
+  "q_dla_22": {
+    "correct_option_index": 0,
+    "explanation": "Each model family marks system, user and assistant messages its own way."
+  },
+  "q_dla_23": {
+    "correct_option_index": 3,
+    "explanation": "E.g. long or flattering answers that fool the reward model."
+  },
+  "q_dla_24": {
+    "correct_option_index": 1,
+    "explanation": "DPO uses one ordinary loss on pairs, relative to a reference."
+  },
+  "q_dla_25": {
+    "correct_option_index": 0,
+    "explanation": "Beta controls how far the model may move from the reference."
+  },
+  "q_dla_26": {
+    "correct_option_index": 3,
+    "explanation": "7 billion × 2 bytes ≈ 14 GB."
+  },
+  "q_dla_27": {
+    "correct_option_index": 0,
+    "explanation": "Decoding is limited by memory bandwidth, so smaller weights help."
+  },
+  "q_dla_28": {
+    "correct_option_index": 1,
+    "explanation": "Each step then computes keys and values only for the new token."
+  },
+  "q_dla_29": {
+    "correct_option_index": 2,
+    "explanation": "Soft labels show which alternatives were nearly right."
+  },
+  "q_dla_30": {
+    "correct_option_index": 0,
+    "explanation": "Sharded data parallel lets models too big for one GPU be trained."
+  },
+  "q_dla_31": {
+    "correct_option_index": 2,
+    "explanation": "Contamination and mismatch with your task limit what they tell you."
+  },
+  "q_dla_32": {
+    "correct_option_index": 3,
+    "explanation": "Real cases from your task, scored consistently, matter most."
+  },
+  "q_dla_33": {
+    "correct_option_index": 0,
+    "explanation": "Score a sample yourself and check the judge agrees."
+  },
+  "q_dla_34": {
+    "correct_option_index": 1,
+    "explanation": "A blind comparison stops reviewers favouring the model they expect to win."
+  },
+  "q_dla_35": {
+    "correct_option_index": 2,
+    "explanation": "Every fix was a data fix; prices moved to retrieval."
+  },
   "q_baa_pre_1": {
     "correct_option_index": 1,
     "explanation": "The key must stay on the server, never in a page, app or code. Covered in Module 1."
@@ -2200,10 +2380,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_dla_01": {
-    "correct_option_index": 0,
-    "explanation": "By freezing the base weights and only computing gradients for compact low-rank adapter matrices, LoRA cuts trainable parameters by over 99%."
-  },
   "q_cap_01": {
     "correct_option_index": 0,
     "explanation": "Without a fixed evaluation benchmark, you cannot objectively verify whether a prompt or retrieval change improved or degraded system quality."
@@ -2227,6 +2403,198 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "dla_q_01": {
+    "correct_option_index": 1,
+    "explanation": "2×0.5 + 4×(−1) + 1 = −2, and ReLU turns negatives into 0."
+  },
+  "dla_q_02": {
+    "correct_option_index": 2,
+    "explanation": "10 × 5 weights plus 5 biases = 55."
+  },
+  "dla_q_03": {
+    "correct_option_index": 0,
+    "explanation": "Softmax makes positive values that sum to 1."
+  },
+  "dla_q_04": {
+    "correct_option_index": 3,
+    "explanation": "Batch, channels, height, width."
+  },
+  "dla_q_05": {
+    "correct_option_index": 1,
+    "explanation": "One tensor is on the GPU and another on the CPU."
+  },
+  "dla_q_06": {
+    "correct_option_index": 2,
+    "explanation": "1 billion × 2 bytes = 2 GB."
+  },
+  "dla_q_07": {
+    "correct_option_index": 0,
+    "explanation": "log(10) ≈ 2.3; a very different value suggests a bug."
+  },
+  "dla_q_08": {
+    "correct_option_index": 3,
+    "explanation": "Forward pass, compute the loss, clear old gradients, backpropagate, update."
+  },
+  "dla_q_09": {
+    "correct_option_index": 1,
+    "explanation": "10,000 ÷ 50 = 200 steps."
+  },
+  "dla_q_10": {
+    "correct_option_index": 0,
+    "explanation": "It avoids damaging big steps while Adam’s averages are unreliable."
+  },
+  "dla_q_11": {
+    "correct_option_index": 2,
+    "explanation": "More epochs on the same data usually makes overfitting worse."
+  },
+  "dla_q_12": {
+    "correct_option_index": 1,
+    "explanation": "It caps the size of the gradients before each update."
+  },
+  "dla_q_13": {
+    "correct_option_index": 3,
+    "explanation": "It detects vertical edges."
+  },
+  "dla_q_14": {
+    "correct_option_index": 1,
+    "explanation": "16 × (3 × 3 × 3) + 16 biases = 448."
+  },
+  "dla_q_15": {
+    "correct_option_index": 0,
+    "explanation": "Augmentation adds variety for training; testing uses real data."
+  },
+  "dla_q_16": {
+    "correct_option_index": 2,
+    "explanation": "Gradients flow back through the skip path."
+  },
+  "dla_q_17": {
+    "correct_option_index": 3,
+    "explanation": "It’s a learned table with one vector per token."
+  },
+  "dla_q_18": {
+    "correct_option_index": 1,
+    "explanation": "Every token compares with every token: length squared."
+  },
+  "dla_q_19": {
+    "correct_option_index": 0,
+    "explanation": "It shrinks the KV cache during generation."
+  },
+  "dla_q_20": {
+    "correct_option_index": 2,
+    "explanation": "Decoder-only models predict the next token."
+  },
+  "dla_q_21": {
+    "correct_option_index": 1,
+    "explanation": "About 4d² for attention and 8d² for the feed-forward network."
+  },
+  "dla_q_22": {
+    "correct_option_index": 3,
+    "explanation": "Each position learns to predict the next token."
+  },
+  "dla_q_23": {
+    "correct_option_index": 0,
+    "explanation": "Adam’s running averages are needed to continue smoothly."
+  },
+  "dla_q_24": {
+    "correct_option_index": 2,
+    "explanation": "On a T4, use float16 with a gradient scaler."
+  },
+  "dla_q_25": {
+    "correct_option_index": 1,
+    "explanation": "Frozen weights get no gradients and don’t change."
+  },
+  "dla_q_26": {
+    "correct_option_index": 0,
+    "explanation": "Use small learning rates and few epochs to avoid it."
+  },
+  "dla_q_27": {
+    "correct_option_index": 3,
+    "explanation": "B·A·x is zero at first, so nothing changes until training moves it."
+  },
+  "dla_q_28": {
+    "correct_option_index": 2,
+    "explanation": "2 × 4,096 × 8 = 65,536."
+  },
+  "dla_q_29": {
+    "correct_option_index": 1,
+    "explanation": "Merging into 4-bit weights adds avoidable rounding errors."
+  },
+  "dla_q_30": {
+    "correct_option_index": 0,
+    "explanation": "QLoRA saves memory but is slower than LoRA."
+  },
+  "dla_q_31": {
+    "correct_option_index": 3,
+    "explanation": "Each stage builds on the one before."
+  },
+  "dla_q_32": {
+    "correct_option_index": 2,
+    "explanation": "Around 1,000 carefully chosen examples worked well."
+  },
+  "dla_q_33": {
+    "correct_option_index": 0,
+    "explanation": "So the model learns to write the replies, not the prompts."
+  },
+  "dla_q_34": {
+    "correct_option_index": 1,
+    "explanation": "It keeps the model on a leash while it improves."
+  },
+  "dla_q_35": {
+    "correct_option_index": 3,
+    "explanation": "So no second copy is needed in memory."
+  },
+  "dla_q_36": {
+    "correct_option_index": 0,
+    "explanation": "The reward comes from an automatic checker."
+  },
+  "dla_q_37": {
+    "correct_option_index": 1,
+    "explanation": "Weights are divided by the scale and rounded."
+  },
+  "dla_q_38": {
+    "correct_option_index": 2,
+    "explanation": "One outlier no longer spoils every weight’s precision."
+  },
+  "dla_q_39": {
+    "correct_option_index": 0,
+    "explanation": "GGUF files come in levels such as Q4_K_M."
+  },
+  "dla_q_40": {
+    "correct_option_index": 3,
+    "explanation": "Finished requests leave and new ones join without waiting."
+  },
+  "dla_q_41": {
+    "correct_option_index": 1,
+    "explanation": "The big model checks every guess, so quality is unchanged."
+  },
+  "dla_q_42": {
+    "correct_option_index": 0,
+    "explanation": "Every weight is read for every new token."
+  },
+  "dla_q_43": {
+    "correct_option_index": 2,
+    "explanation": "Random sampling would add noise to comparisons."
+  },
+  "dla_q_44": {
+    "correct_option_index": 3,
+    "explanation": "Compare quality, tone and decisions across groups."
+  },
+  "dla_q_45": {
+    "correct_option_index": 1,
+    "explanation": "Apache 2.0 and MIT are permissive."
+  },
+  "dla_q_46": {
+    "correct_option_index": 0,
+    "explanation": "It tells users what the model is for and where it falls short."
+  },
+  "dla_q_47": {
+    "correct_option_index": 2,
+    "explanation": "Release publicly only when you’re happy with it."
+  },
+  "dla_q_48": {
+    "correct_option_index": 3,
+    "explanation": "Criteria set in advance keep the evaluation honest."
+  },
   "baa_q_01": {
     "correct_option_index": 1,
     "explanation": "Your server adds the key and calls the model; the browser never sees the key."
