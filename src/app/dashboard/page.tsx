@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
+import qrcode from 'qrcode-generator';
 import Link from 'next/link';
 import { 
   BookOpen, 
@@ -48,6 +50,15 @@ export default function StudentDashboardPage() {
     | { status: 'ready'; url: string; code: string; passedAt: string; score: number | null }
   >({ status: 'loading' });
   const [linkCopied, setLinkCopied] = useState(false);
+  const verificationUrl = verification.status === 'ready' ? verification.url : '';
+  // QR code of the verification link, for the printed certificate
+  const verificationQrSvg = useMemo(() => {
+    if (!verificationUrl) return '';
+    const qr = qrcode(0, 'M');
+    qr.addData(verificationUrl);
+    qr.make();
+    return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }, [verificationUrl]);
 
   useEffect(() => {
     const examId = selectedCertificateCourse?.final_exam_id;
@@ -945,8 +956,8 @@ export default function StudentDashboardPage() {
       </div>
 
       {/* Completion Certificate Modal */}
-      {selectedCertificateCourse && (
-        <div style={{
+      {selectedCertificateCourse && createPortal(
+        <div className="certificate-print-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0,0,0,0.85)',
@@ -957,7 +968,41 @@ export default function StudentDashboardPage() {
           padding: 'clamp(0.75rem, 3vw, 1.5rem)',
           overflowY: 'auto',
         }}>
-          <div className="glass-card animate-fade-in" style={{
+          {/* Printing shows only the certificate, on one landscape page, without the buttons */}
+          <style>{`
+            .certificate-print-only { display: none; }
+            @media print {
+              @page { size: A4 landscape; margin: 12mm; }
+              body > *:not(.certificate-print-overlay) { display: none !important; }
+              html, body { background: #ffffff !important; }
+              .certificate-print-overlay {
+                position: static !important;
+                display: block !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                overflow: visible !important;
+              }
+              .certificate-sheet {
+                --text-primary: #0f172a;
+                --text-secondary: #334155;
+                --text-muted: #64748b;
+                --border-subtle: #cbd5e1;
+                --border-accent: #94a3b8;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 1.75rem 2.5rem !important;
+                background: #ffffff !important;
+                box-shadow: none !important;
+                animation: none !important;
+                break-inside: avoid;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+              }
+              .certificate-sheet .no-print { display: none !important; }
+              .certificate-print-only { display: flex; }
+            }
+          `}</style>
+          <div className="glass-card animate-fade-in certificate-sheet" style={{
             width: '100%',
             maxWidth: '750px',
             margin: 'auto', // centred when it fits, scrollable from the top when it doesn't
@@ -969,6 +1014,7 @@ export default function StudentDashboardPage() {
             boxShadow: 'var(--shadow-xl)',
           }}>
             <button aria-label="Close certificate"
+              className="no-print"
               onClick={() => setSelectedCertificateCourse(null)}
               style={{
                 position: 'absolute',
@@ -1072,9 +1118,43 @@ export default function StudentDashboardPage() {
               </div>
             </div>
 
+            {/* Printed verification link with QR code (print only) */}
+            {verification.status === 'ready' && (
+              <div
+                className="certificate-print-only"
+                data-testid="certificate-print-verification"
+                style={{
+                  alignItems: 'center',
+                  gap: '1.25rem',
+                  textAlign: 'left',
+                  borderTop: '1px solid var(--border-subtle)',
+                  paddingTop: '1rem',
+                }}
+              >
+                <div
+                  aria-label="QR code for the verification link"
+                  role="img"
+                  style={{ width: '88px', height: '88px', flexShrink: 0 }}
+                  dangerouslySetInnerHTML={{ __html: verificationQrSvg }}
+                />
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', minWidth: 0 }}>
+                  <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.2rem' }}>
+                    Verify this certificate
+                  </div>
+                  <div style={{ marginBottom: '0.3rem' }}>
+                    Scan the code or visit this link to confirm this certificate with ReactJav AI Academy:
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-primary)', wordBreak: 'break-all' }}>
+                    {verification.url}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Verification link */}
             <div
               data-testid="certificate-verification"
+              className="no-print"
               style={{
                 border: '1px solid var(--border-subtle)',
                 borderRadius: '0.75rem',
@@ -1127,7 +1207,7 @@ export default function StudentDashboardPage() {
               )}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>
+            <div className="no-print" style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>
               <button
                 onClick={() => window.print()}
                 className="btn btn-primary"
@@ -1137,7 +1217,8 @@ export default function StudentDashboardPage() {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
         {/* Student Academic Record & Transcript Modal */}
