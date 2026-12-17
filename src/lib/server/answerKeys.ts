@@ -12,6 +12,166 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_baa_pre_1": {
+    "correct_option_index": 1,
+    "explanation": "The key must stay on the server, never in a page, app or code. Covered in Module 1."
+  },
+  "q_baa_pre_2": {
+    "correct_option_index": 2,
+    "explanation": "You pay per token sent and received. Covered in Module 1."
+  },
+  "q_baa_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "The API has no memory, so the app sends the history. Covered in Module 2."
+  },
+  "q_baa_pre_4": {
+    "correct_option_index": 0,
+    "explanation": "Streaming shows text as it is written. Covered in Module 2."
+  },
+  "q_baa_pre_5": {
+    "correct_option_index": 3,
+    "explanation": "The model only asks; your code runs it. Covered in Module 3."
+  },
+  "q_baa_pre_6": {
+    "correct_option_index": 0,
+    "explanation": "RAG retrieves passages so answers are grounded in your documents. Covered in Module 4."
+  },
+  "q_baa_pre_7": {
+    "correct_option_index": 1,
+    "explanation": "Similar meanings get similar embeddings. Covered in Module 4."
+  },
+  "q_baa_pre_8": {
+    "correct_option_index": 0,
+    "explanation": "Step limits stop agents looping forever. Covered in Module 5."
+  },
+  "q_baa_pre_9": {
+    "correct_option_index": 2,
+    "explanation": "Hidden instructions in content are indirect prompt injection. Covered in Module 6."
+  },
+  "q_baa_pre_10": {
+    "correct_option_index": 3,
+    "explanation": "Users get friendly messages; details go to your logs. Covered in Module 7."
+  },
+  "q_baa_02": {
+    "correct_option_index": 1,
+    "explanation": "The API has no memory; the app must send the history each time."
+  },
+  "q_baa_03": {
+    "correct_option_index": 2,
+    "explanation": "The system prompt sets the assistant’s role, rules, tone and facts."
+  },
+  "q_baa_04": {
+    "correct_option_index": 0,
+    "explanation": "max_tokens means the reply ran out of room; raise the limit."
+  },
+  "q_baa_05": {
+    "correct_option_index": 3,
+    "explanation": "A schema makes the API return data in exactly the shape your code expects."
+  },
+  "q_baa_06": {
+    "correct_option_index": 0,
+    "explanation": "Safe options stop the model guessing when no category fits."
+  },
+  "q_baa_07": {
+    "correct_option_index": 2,
+    "explanation": "The model decides from the tool’s name, description and schema."
+  },
+  "q_baa_01": {
+    "correct_option_index": 2,
+    "explanation": "The model writes a tool request with inputs; your code runs the function and sends the result back."
+  },
+  "q_baa_08": {
+    "correct_option_index": 0,
+    "explanation": "Run them all and send every tool_result in a single message."
+  },
+  "q_baa_09": {
+    "correct_option_index": 3,
+    "explanation": "Permission must come from your code, never from the model."
+  },
+  "q_baa_10": {
+    "correct_option_index": 1,
+    "explanation": "Risky actions should go to a person for approval."
+  },
+  "q_baa_11": {
+    "correct_option_index": 0,
+    "explanation": "Embeddings put texts with similar meanings close together."
+  },
+  "q_baa_12": {
+    "correct_option_index": 2,
+    "explanation": "Embeddings from different models can’t be compared."
+  },
+  "q_baa_13": {
+    "correct_option_index": 1,
+    "explanation": "Single-topic chunks of sensible size, with overlap and their source."
+  },
+  "q_baa_14": {
+    "correct_option_index": 3,
+    "explanation": "Telling the model to admit missing information keeps answers grounded."
+  },
+  "q_baa_15": {
+    "correct_option_index": 0,
+    "explanation": "Most RAG problems come from retrieval: check what was found."
+  },
+  "q_baa_16": {
+    "correct_option_index": 1,
+    "explanation": "Session state keeps data between Streamlit’s re-runs."
+  },
+  "q_baa_17": {
+    "correct_option_index": 3,
+    "explanation": "Input tokens grow because the history is resent."
+  },
+  "q_baa_18": {
+    "correct_option_index": 0,
+    "explanation": "A summary keeps key facts while staying short."
+  },
+  "q_baa_19": {
+    "correct_option_index": 2,
+    "explanation": "Caching reuses an identical, long start of a request."
+  },
+  "q_baa_20": {
+    "correct_option_index": 1,
+    "explanation": "Workflows follow fixed steps; agents decide as they go."
+  },
+  "q_baa_21": {
+    "correct_option_index": 0,
+    "explanation": "Not-covered questions catch invented answers."
+  },
+  "q_baa_22": {
+    "correct_option_index": 3,
+    "explanation": "Check the judge against human grading and improve the rubric."
+  },
+  "q_baa_23": {
+    "correct_option_index": 2,
+    "explanation": "Indirect injection hides in content the app reads, not what the user types."
+  },
+  "q_baa_24": {
+    "correct_option_index": 1,
+    "explanation": "A model can’t misuse tools it doesn’t have."
+  },
+  "q_baa_25": {
+    "correct_option_index": 0,
+    "explanation": "Measure quality as well as cost after every change."
+  },
+  "q_baa_26": {
+    "correct_option_index": 1,
+    "explanation": "Hosts store secrets separately and provide them as environment variables."
+  },
+  "q_baa_27": {
+    "correct_option_index": 3,
+    "explanation": "The SDK retries some errors; you can set max_retries."
+  },
+  "q_baa_28": {
+    "correct_option_index": 0,
+    "explanation": "Test before every update, watch afterwards, and be able to roll back."
+  },
+  "q_baa_29": {
+    "correct_option_index": 2,
+    "explanation": "Money-related actions need human approval."
+  },
+  "q_baa_30": {
+    "correct_option_index": 1,
+    "explanation": "The wrong times came from an old document still in the index."
+  },
   "q_apa_pre_1": {
     "correct_option_index": 1,
     "explanation": "Frequent tasks that need little judgement are the best to automate. Covered in Module 1."
@@ -2040,10 +2200,6 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "correct_option_index": 0,
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
-  "q_baa_01": {
-    "correct_option_index": 0,
-    "explanation": "The model emits a structured tool name and arguments; your application code safely executes the function and passes the result back to the model."
-  },
   "q_dla_01": {
     "correct_option_index": 0,
     "explanation": "By freezing the base weights and only computing gradients for compact low-rank adapter matrices, LoRA cuts trainable parameters by over 99%."
@@ -2071,6 +2227,174 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "baa_q_01": {
+    "correct_option_index": 1,
+    "explanation": "Your server adds the key and calls the model; the browser never sees the key."
+  },
+  "baa_q_02": {
+    "correct_option_index": 0,
+    "explanation": "Anything in a page can be read by anyone who opens it."
+  },
+  "baa_q_03": {
+    "correct_option_index": 2,
+    "explanation": "A token is a word or part of a word: about 0.75 words on average."
+  },
+  "baa_q_04": {
+    "correct_option_index": 3,
+    "explanation": "1,000 × $4/1M = $0.004, plus 500 × $20/1M = $0.010, total $0.014."
+  },
+  "baa_q_05": {
+    "correct_option_index": 0,
+    "explanation": "It keeps secret and generated files out of your repository."
+  },
+  "baa_q_06": {
+    "correct_option_index": 1,
+    "explanation": "It is a ceiling, not a target; you pay only for tokens used."
+  },
+  "baa_q_07": {
+    "correct_option_index": 2,
+    "explanation": "The first message is from the user, then roles alternate."
+  },
+  "baa_q_08": {
+    "correct_option_index": 3,
+    "explanation": "Filter by type == \"text\" so other block types don’t break your app."
+  },
+  "baa_q_09": {
+    "correct_option_index": 1,
+    "explanation": "Current Claude models use the effort setting; they don’t accept temperature."
+  },
+  "baa_q_10": {
+    "correct_option_index": 0,
+    "explanation": "text_stream yields text in small pieces as it arrives."
+  },
+  "baa_q_11": {
+    "correct_option_index": 2,
+    "explanation": "The shape is guaranteed; you still need to check important values."
+  },
+  "baa_q_12": {
+    "correct_option_index": 3,
+    "explanation": "Get it working well first, then measure whether cheaper models are good enough."
+  },
+  "baa_q_13": {
+    "correct_option_index": 0,
+    "explanation": "A tool_use stop reason means the reply contains tool requests."
+  },
+  "baa_q_14": {
+    "correct_option_index": 1,
+    "explanation": "Each tool_result carries the id of the tool_use it answers."
+  },
+  "baa_q_15": {
+    "correct_option_index": 2,
+    "explanation": "A step limit protects against endless loops and costs."
+  },
+  "baa_q_16": {
+    "correct_option_index": 3,
+    "explanation": "Schemas check shape; your code checks that values make sense."
+  },
+  "baa_q_17": {
+    "correct_option_index": 3,
+    "explanation": "Money, messages, sharing and deleting need approval."
+  },
+  "baa_q_18": {
+    "correct_option_index": 0,
+    "explanation": "Return a clear, safe error (is_error) and log the details privately."
+  },
+  "baa_q_19": {
+    "correct_option_index": 1,
+    "explanation": "Scores near 1 mean very similar meaning."
+  },
+  "baa_q_20": {
+    "correct_option_index": 2,
+    "explanation": "Start simple; move to RAG when documents are too big or too many."
+  },
+  "baa_q_21": {
+    "correct_option_index": 0,
+    "explanation": "Sources let users and staff check answers."
+  },
+  "baa_q_22": {
+    "correct_option_index": 3,
+    "explanation": "Hybrid search combines meaning with exact matching."
+  },
+  "baa_q_23": {
+    "correct_option_index": 1,
+    "explanation": "Vector stores save embeddings and return the most similar."
+  },
+  "baa_q_24": {
+    "correct_option_index": 0,
+    "explanation": "Re-run the Prepare step whenever documents change."
+  },
+  "baa_q_25": {
+    "correct_option_index": 2,
+    "explanation": "It shows the streamed text and returns the full reply to save in the history."
+  },
+  "baa_q_26": {
+    "correct_option_index": 3,
+    "explanation": "Only the page is sent to the browser; the code and key stay on the server."
+  },
+  "baa_q_27": {
+    "correct_option_index": 0,
+    "explanation": "The history sent to the API must start with a user message."
+  },
+  "baa_q_28": {
+    "correct_option_index": 1,
+    "explanation": "Caching needs an identical start; keep changing details later in the request."
+  },
+  "baa_q_29": {
+    "correct_option_index": 2,
+    "explanation": "Follow data protection principles and the law."
+  },
+  "baa_q_30": {
+    "correct_option_index": 3,
+    "explanation": "A clear “I couldn’t” beats a confident wrong answer."
+  },
+  "baa_q_31": {
+    "correct_option_index": 0,
+    "explanation": "Evals let you measure whether changes help or hurt."
+  },
+  "baa_q_32": {
+    "correct_option_index": 1,
+    "explanation": "Use fast, free code checks for facts and phrases."
+  },
+  "baa_q_33": {
+    "correct_option_index": 2,
+    "explanation": "Change one thing and compare the whole test set."
+  },
+  "baa_q_34": {
+    "correct_option_index": 3,
+    "explanation": "If a user can’t see or do something on your site, neither can the assistant."
+  },
+  "baa_q_35": {
+    "correct_option_index": 0,
+    "explanation": "Batch APIs are often about half price for work that can wait."
+  },
+  "baa_q_36": {
+    "correct_option_index": 1,
+    "explanation": "What matters is the total cost of actually helping the user."
+  },
+  "baa_q_37": {
+    "correct_option_index": 2,
+    "explanation": "Hosts install the packages listed in requirements.txt."
+  },
+  "baa_q_38": {
+    "correct_option_index": 3,
+    "explanation": "Separate keys, each with its own limit, isolate problems."
+  },
+  "baa_q_39": {
+    "correct_option_index": 0,
+    "explanation": "A bad request means something in the request you built is wrong."
+  },
+  "baa_q_40": {
+    "correct_option_index": 1,
+    "explanation": "These show problems with reliability, budget, experience and answers."
+  },
+  "baa_q_41": {
+    "correct_option_index": 2,
+    "explanation": "Keep the model in one setting and test new ones before switching."
+  },
+  "baa_q_42": {
+    "correct_option_index": 3,
+    "explanation": "They fixed failures one at a time and re-ran the full test set."
+  },
   "apa_q_01": {
     "correct_option_index": 1,
     "explanation": "Augmenting keeps a person in charge; automation does the whole task every time."
