@@ -111,10 +111,36 @@ export interface PublicSiteData {
   blogPosts: BlogPost[];
 }
 
+type SiteDataKey = 'siteContent' | 'tracks' | 'courses' | 'blogPosts';
+const ALL_KEYS: SiteDataKey[] = ['siteContent', 'tracks', 'courses', 'blogPosts'];
+
+/** Raw admin edits from Supabase `site_data`, by key. Empty when Supabase is unavailable. */
+type StoredSiteData = Partial<Record<SiteDataKey, unknown>>;
+
+async function readStoredSiteData(keys: SiteDataKey[]): Promise<StoredSiteData> {
+  const stored: StoredSiteData = {};
+  const reader = getSupabaseServiceClient() || getPublicReadClient();
+  if (!reader) return stored;
+  try {
+    const { data: rows, error } = await reader.from('site_data').select('key, data').in('key', keys);
+    if (!error && rows) {
+      rows.forEach((row: any) => {
+        if ((keys as string[]).includes(row.key)) stored[row.key as SiteDataKey] = row.data;
+      });
+    }
+  } catch (dbErr) {
+    console.warn('[publicData] Supabase site_data fetch fallback:', dbErr);
+  }
+  return stored;
+}
+
 /** Uncached read: Supabase site_data first, then bundled files. */
-export async function loadPublicSiteData(
-  keys: Array<'siteContent' | 'tracks' | 'courses' | 'blogPosts'> = ['siteContent', 'tracks', 'courses', 'blogPosts']
-): Promise<PublicSiteData> {
+export async function loadPublicSiteData(keys: SiteDataKey[] = ALL_KEYS): Promise<PublicSiteData> {
+  return buildPublicSiteData(await readStoredSiteData(keys), keys);
+}
+
+/** Merges stored admin edits over the bundled files. */
+function buildPublicSiteData(stored: StoredSiteData, keys: SiteDataKey[]): PublicSiteData {
   let siteContent: any = DEFAULT_SITE_CONTENT;
   let tracks: AcademyTrack[] = ACADEMY_TRACKS;
   let courses: Course[] = INITIAL_COURSES;
@@ -134,22 +160,10 @@ export async function loadPublicSiteData(
     if (Array.isArray(fromFile)) blogPosts = fromFile;
   }
 
-  const reader = getSupabaseServiceClient() || getPublicReadClient();
-  if (reader) {
-    try {
-      const { data: rows, error } = await reader.from('site_data').select('key, data').in('key', keys);
-      if (!error && rows) {
-        rows.forEach((row: any) => {
-          if (row.key === 'siteContent' && isUsableSiteContent(row.data)) siteContent = row.data;
-          if (row.key === 'courses' && isValidCourseList(row.data, 'sec_aif_06')) courses = row.data;
-          if (row.key === 'tracks' && Array.isArray(row.data)) tracks = row.data;
-          if (row.key === 'blogPosts' && Array.isArray(row.data)) blogPosts = row.data;
-        });
-      }
-    } catch (dbErr) {
-      console.warn('[publicData] Supabase site_data fetch fallback:', dbErr);
-    }
-  }
+  if (keys.includes('siteContent') && isUsableSiteContent(stored.siteContent)) siteContent = stored.siteContent;
+  if (keys.includes('courses') && isValidCourseList(stored.courses, 'sec_aif_06')) courses = stored.courses as Course[];
+  if (keys.includes('tracks') && Array.isArray(stored.tracks)) tracks = stored.tracks;
+  if (keys.includes('blogPosts') && Array.isArray(stored.blogPosts)) blogPosts = stored.blogPosts;
 
   // The saved list may predate newer built-in courses or lesson summaries, and
   // built-in courses ship without quiz answers; the server fills in all three
@@ -158,11 +172,27 @@ export async function loadPublicSiteData(
   return { siteContent, tracks, courses, blogPosts };
 }
 
-/** Cached public site data for server-rendered pages. */
-export const getPublicSiteData = unstable_cache(() => loadPublicSiteData(), ['public-site-data-v2'], {
+/**
+ * Only the stored admin edits are cached, not the merged result: Next.js can't
+ * cache items over 2 MB, and the merged data with every built-in lesson is
+ * larger. When an item can't be cached, Next.js keeps serving the last entry
+ * that fit, which was out of date. The bundled files never change while the
+ * server runs, so the merge is reused until the stored rows change.
+ */
+const getStoredSiteData = unstable_cache(() => readStoredSiteData(ALL_KEYS), ['public-site-data-rows-v1'], {
   revalidate: 60,
   tags: [SITE_DATA_TAG],
 });
+
+let merged: { key: string; data: PublicSiteData } | null = null;
+
+/** Public site data for server-rendered pages and quiz grading. Treat the result as read-only. */
+export async function getPublicSiteData(): Promise<PublicSiteData> {
+  const stored = await getStoredSiteData();
+  const key = JSON.stringify(stored);
+  if (merged?.key !== key) merged = { key, data: buildPublicSiteData(stored, ALL_KEYS) };
+  return merged.data;
+}
 
 /** Site text merged with defaults, as pages display it. */
 export async function getSiteContentForRender(): Promise<SiteContentConfig> {
