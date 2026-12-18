@@ -3,26 +3,11 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { 
-  Key, 
-  Check, 
-  ArrowRight,
-  LogOut,
-  AlertCircle,
-  RefreshCw,
-  Lock,
-  Mail,
-  User,
-  KeyRound,
-  ArrowLeft,
-  CheckCircle2,
-  Sparkles,
-  GraduationCap
-} from 'lucide-react';
+import { Check, ArrowRight, LogOut, RefreshCw, User, KeyRound, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { LocalDataService } from '@/lib/supabase/client';
 import { Profile, Course } from '@/types';
 import { hasAcceptedCookies, acceptCookies } from '@/lib/cookies';
-import { isFirebaseConfigured } from '@/lib/firebase/env';
+import { Field, Notice, formStyles as s } from '@/components/profile/ProfileFormParts';
 import { needsPrivacyAcceptance } from '@/lib/privacyPolicy';
 
 /*
@@ -85,6 +70,14 @@ function AuthContent() {
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [acceptedCookiesOnLogin, setAcceptedCookiesOnLogin] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  // Hide the small confirmation message after a few seconds
+  useEffect(() => {
+    if (!toastMessage) return;
+    const timer = setTimeout(() => setToastMessage(null), 3500);
+    return () => clearTimeout(timer);
+  }, [toastMessage]);
 
   const loadCurrentUser = () => {
     setCurrentUser(LocalDataService.getCurrentUser());
@@ -139,7 +132,7 @@ function AuthContent() {
   const handleSignOut = async () => {
     await signOutUser();
     setCurrentUser(null);
-    setToastMessage('Signed out successfully.');
+    setToastMessage('You are signed out.');
   };
 
   // Sign in / Sign up submit
@@ -148,8 +141,8 @@ function AuthContent() {
     setErrorMessage(null);
     setIsSubmitting(true);
 
-    if (!email || !password) {
-      setErrorMessage('Please provide both email and password.');
+    if (!email.trim() || !password) {
+      setErrorMessage('Please enter your email and password.');
       setIsSubmitting(false);
       return;
     }
@@ -164,26 +157,26 @@ function AuthContent() {
           return;
         }
 
+        if (password.length < 6) {
+          setErrorMessage('Please use a password with at least 6 characters.');
+          setIsSubmitting(false);
+          return;
+        }
+
         if (!acceptedPrivacy || !acceptedTerms) {
-          if (!acceptedPrivacy && !acceptedTerms) {
-            setErrorMessage('Access not granted: You must accept both the Terms of Service and Privacy Policy before your account can be created.');
-          } else if (!acceptedTerms) {
-            setErrorMessage('Access not granted: You must accept the Terms of Service before your account can be created.');
-          } else {
-            setErrorMessage('Access not granted: You must accept the Privacy Policy before your account can be created.');
-          }
+          setErrorMessage('Please tick both boxes to agree to the Terms of Service and the Privacy Policy.');
           setIsSubmitting(false);
           return;
         }
 
         const res = await (await loadFirebaseAuth()).signUpWithFirebase(cleanEmail, password, fullName.trim(), acceptedPrivacy, acceptedTerms);
         if (!res.success) {
-          setErrorMessage(res.error || 'Registration failed. Please try again.');
+          setErrorMessage(res.error || 'We could not create your account. Please try again.');
           setIsSubmitting(false);
           return;
         }
 
-        setToastMessage(res.message || 'Account created successfully!');
+        setToastMessage('Your account is ready.');
         loadCurrentUser();
 
         setTimeout(() => {
@@ -198,7 +191,7 @@ function AuthContent() {
         }, 800);
       } else {
         if (!acceptedCookiesOnLogin) {
-          setErrorMessage('Access not granted: You must accept session cookies to sign in to ReactJav.');
+          setErrorMessage('Please tick the box to allow the cookies that keep you signed in.');
           setIsSubmitting(false);
           return;
         }
@@ -207,12 +200,12 @@ function AuthContent() {
 
         const res = await (await loadFirebaseAuth()).signInWithFirebase(cleanEmail, password);
         if (!res.success) {
-          setErrorMessage(res.error || 'Invalid credentials or user not found.');
+          setErrorMessage(res.error || 'The email or password is not right. Please try again.');
           setIsSubmitting(false);
           return;
         }
 
-        setToastMessage(res.message || 'Signed in successfully!');
+        setToastMessage('You are signed in.');
         loadCurrentUser();
 
         // If existing user has not accepted the Privacy Policy, let the PrivacyPolicyPopup appear immediately
@@ -258,7 +251,7 @@ function AuthContent() {
     setErrorMessage(null);
 
     if (!email.trim()) {
-      setErrorMessage('Please enter your registered email address.');
+      setErrorMessage('Please enter your email address.');
       return;
     }
 
@@ -270,12 +263,12 @@ function AuthContent() {
       const res = await (await loadFirebaseAuth()).sendPasswordResetFirebase(cleanEmail);
 
       if (!res.success) {
-        setErrorMessage(res.error || 'Unable to send password reset email.');
+        setErrorMessage(res.error || 'We could not send the reset email. Please try again.');
         setIsSubmitting(false);
         return;
       }
       setResetSuccess(true);
-      setToastMessage(res.message || 'Password reset link sent to your email!');
+      setToastMessage('Reset link sent.');
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Password reset failed';
       setErrorMessage(msg);
@@ -290,12 +283,12 @@ function AuthContent() {
     setErrorMessage(null);
 
     if (!newPassword || newPassword.length < 6) {
-      setErrorMessage('Password must be at least 6 characters long.');
+      setErrorMessage('Please use a password with at least 6 characters.');
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      setErrorMessage('Passwords do not match. Please re-enter.');
+      setErrorMessage('The two passwords are not the same. Please type them again.');
       return;
     }
 
@@ -304,7 +297,7 @@ function AuthContent() {
       const effectiveCode = oobCodeParam;
       const res = await (await loadFirebaseAuth()).updatePasswordFirebase(newPassword, currentPassword || undefined, effectiveCode || undefined);
       if (res.success) {
-        setToastMessage(res.message || 'Password updated successfully!');
+        setToastMessage('Your password is changed.');
         setResetSuccess(true);
         setRequiresRecentLogin(false);
         setTimeout(() => {
@@ -317,16 +310,16 @@ function AuthContent() {
       } else {
         if (res.error === 'auth/requires-recent-login' || (res.error && res.error.includes('requires-recent-login'))) {
           setRequiresRecentLogin(true);
-          setErrorMessage('Security Verification Required: For your protection, Firebase requires recent confirmation before updating your password. Please enter your current password below to confirm, or click the button below to send a secure reset link to your email.');
+          setErrorMessage('For your safety, please enter your current password to confirm it is you. If you do not know it, we can email you a reset link instead.');
         } else {
-          setErrorMessage(res.error || 'Failed to update password.');
+          setErrorMessage(res.error || 'We could not change your password. Please try again.');
         }
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Password update failed';
       if (msg.includes('requires-recent-login')) {
         setRequiresRecentLogin(true);
-        setErrorMessage('Security Verification Required: Please enter your current password below to confirm, or send a reset link to your email.');
+        setErrorMessage('For your safety, please enter your current password to confirm it is you. If you do not know it, we can email you a reset link instead.');
       } else {
         setErrorMessage(msg);
       }
@@ -339,21 +332,21 @@ function AuthContent() {
     const targetEmail = (email || verifiedResetEmail || currentUser?.email || '').trim().toLowerCase();
     if (!targetEmail) {
       setActiveTab('forgot');
-      setErrorMessage('Please enter your account email address to receive a secure password reset link.');
+      setErrorMessage('Please enter your email address and we will send you a reset link.');
       return;
     }
     setIsSendingResetEmail(true);
     try {
       const res = await (await loadFirebaseAuth()).sendPasswordResetFirebase(targetEmail);
       if (res.success) {
-        setToastMessage(`Password reset link sent to ${targetEmail}! Check your inbox.`);
+        setToastMessage('Reset link sent. Check your email.');
         setActiveTab('forgot');
         setResetSuccess(true);
       } else {
-        setErrorMessage(res.error || 'Failed to send reset email.');
+        setErrorMessage(res.error || 'We could not send the reset email. Please try again.');
       }
     } catch (err: any) {
-      setErrorMessage(err?.message || 'Failed to send reset email.');
+      setErrorMessage(err?.message || 'We could not send the reset email. Please try again.');
     } finally {
       setIsSendingResetEmail(false);
     }
@@ -364,13 +357,13 @@ function AuthContent() {
     setIsSubmitting(true);
 
     if (activeTab === 'signin' && !acceptedCookiesOnLogin) {
-      setErrorMessage('Access not granted: You must accept session cookies to sign in to ReactJav.');
+      setErrorMessage('Please tick the box to allow the cookies that keep you signed in.');
       setIsSubmitting(false);
       return;
     }
 
     if (activeTab === 'signup' && (!acceptedPrivacy || !acceptedTerms)) {
-      setErrorMessage('Access not granted: You must accept both the Terms of Service and Privacy Policy before continuing with Google.');
+      setErrorMessage('Please tick both boxes to agree to the Terms of Service and the Privacy Policy first.');
       setIsSubmitting(false);
       return;
     }
@@ -380,12 +373,12 @@ function AuthContent() {
     try {
       const res = await (await loadFirebaseAuth()).signInWithGoogleFirebase(acceptedPrivacy || true, acceptedTerms || true);
       if (!res.success) {
-        setErrorMessage(res.error || 'Google authentication failed.');
+        setErrorMessage(res.error || 'Google sign-in did not work. Please try again.');
         setIsSubmitting(false);
         return;
       }
 
-      setToastMessage('Signed in with Google successfully!');
+      setToastMessage('You are signed in.');
       loadCurrentUser();
 
       if (res.user && needsPrivacyAcceptance(res.user)) {
@@ -401,681 +394,276 @@ function AuthContent() {
         }
       }, 800);
     } catch (err: any) {
-      setErrorMessage(err?.message || 'Google sign-in error.');
+      setErrorMessage(err?.message || 'Google sign-in did not work. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const goTo = (tab: 'signin' | 'signup' | 'forgot' | 'reset') => {
+    setActiveTab(tab);
+    setErrorMessage(null);
+    setResetSuccess(false);
+  };
+
+  const homeFor = (u: Profile) =>
+    u.role === 'instructor' ? '/instructor' : (u.role === 'admin' || u.role === 'super_admin') ? '/admin/access' : '/dashboard';
+
+  const isAuthTab = activeTab === 'signin' || activeTab === 'signup';
+  const showSession = !!currentUser && isAuthTab;
+
+  const heading = showSession
+    ? { title: "You're signed in", lead: 'Carry on where you left off, or sign out.' }
+    : activeTab === 'signup'
+      ? { title: 'Create your account', lead: 'It takes a minute. Next, you tell us a little about yourself.' }
+      : activeTab === 'forgot'
+        ? { title: 'Reset your password', lead: "Enter your email and we'll send you a link to choose a new password." }
+        : activeTab === 'reset'
+          ? { title: 'Choose a new password', lead: 'Use at least 6 characters.' }
+          : { title: 'Welcome back', lead: 'Sign in to carry on with your courses.' };
+
+  const submitLabel = isEnrolling
+    ? activeTab === 'signup' ? 'Create account and continue' : 'Sign in and continue'
+    : activeTab === 'signup' ? 'Create account' : 'Sign in';
+
+  const passwordToggle = (
+    <button
+      type="button"
+      className={s.showPassword}
+      onClick={() => setShowPassword((v) => !v)}
+      aria-label={showPassword ? 'Hide password' : 'Show password'}
+      aria-pressed={showPassword}
+    >
+      {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+    </button>
+  );
+
   return (
-    <div className="container" style={{ padding: 'clamp(2.5rem, 5vw, 3.5rem) clamp(0.75rem, 3vw, 1.5rem) clamp(2.5rem, 4vw, 3.5rem)', maxWidth: '600px' }}>
-      {/* Brand Header */}
-      <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-        <h1 style={{ fontSize: '2rem', color: 'var(--text-primary)', marginBottom: '0.5rem', fontWeight: 800 }}>
-          Authentication & Access Control
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-          Sign in or create an account to access campus courses and resources.
-        </p>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          padding: '0.25rem 0.75rem',
-          borderRadius: '9999px',
-          background: isFirebaseConfigured() ? 'color-mix(in srgb, var(--success) 12%, transparent)' : 'color-mix(in srgb, var(--warning) 12%, transparent)',
-          border: isFirebaseConfigured() ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
-          color: isFirebaseConfigured() ? 'var(--success)' : 'var(--warning)',
-          fontSize: '0.75rem',
-          fontWeight: 700,
-          marginTop: '0.75rem',
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-        }}>
-          <Sparkles size={12} />
-          <span>{isFirebaseConfigured() ? 'Firebase Auth Active' : 'Firebase Auth Configured (Local Mode)'}</span>
-        </div>
-      </div>
+    <div className={s.authPage}>
+      <header className={s.authHeader}>
+        <h1 className={s.title}>{heading.title}</h1>
+        <p className={s.lead}>{heading.lead}</p>
+      </header>
 
-      {/* Course Enrollment Notification Banner */}
-      {isEnrolling && (
-        <div style={{
-          background: 'var(--bg-surface-elevated)',
-          border: '1px solid var(--border-accent)',
-          borderRadius: '1rem',
-          padding: '1.25rem',
-          marginBottom: '2rem',
-          display: 'flex',
-          gap: '1rem',
-          alignItems: 'center',
-          boxShadow: 'var(--shadow-md)',
-        }}>
-          {selectedCourse?.thumbnail_url ? (
-            <img
-              src={selectedCourse.thumbnail_url}
-              alt={selectedCourse.title}
-              style={{
-                width: '68px',
-                height: '68px',
-                borderRadius: '0.65rem',
-                objectFit: 'cover',
-                flexShrink: 0,
-                border: '1px solid var(--border-subtle)',
-              }}
-            />
-          ) : (
-            <div style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: '0.75rem',
-              background: 'color-mix(in srgb, var(--primary) 25%, transparent)',
-              border: '1px solid color-mix(in srgb, var(--primary) 40%, transparent)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-              color: 'var(--primary)',
-            }}>
-              <GraduationCap size={28} />
-            </div>
-          )}
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              color: 'var(--primary)',
-              marginBottom: '0.25rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-            }}>
-              <Sparkles size={13} />
-              <span>{selectedCourse?.track || 'Course Selection Action'}</span>
-            </div>
-            <h3 style={{
-              fontSize: '1.05rem',
-              fontWeight: 800,
-              color: 'var(--text-primary)',
-              margin: '0 0 0.35rem',
-              lineHeight: 1.3,
-            }}>
-              {selectedCourse ? `Create Account to Enrol: ${selectedCourse.title}` : 'Account Required for Course Enrolment'}
-            </h3>
-            <p style={{
-              fontSize: '0.84rem',
-              color: 'var(--text-secondary)',
-              margin: 0,
-              lineHeight: 1.45,
-            }}>
-              {activeTab === 'signup'
-                ? 'Please create your student account to register for this programme, proceed to tuition payment, and unlock your curriculum access.'
-                : 'Already have an active account? Sign in below to continue with your course enrolment and tuition.'}
-            </p>
+      {/* The course the student was about to start */}
+      {isEnrolling && !currentUser && isAuthTab && (
+        <div className={s.courseBanner}>
+          {selectedCourse?.thumbnail_url && <img src={selectedCourse.thumbnail_url} alt="" />}
+          <div style={{ minWidth: 0 }}>
+            <span className={s.hint} style={{ display: 'block' }}>
+              {activeTab === 'signup' ? 'Create an account to start' : 'Sign in to start'}
+            </span>
+            <strong style={{ color: 'var(--text-primary)', fontSize: '0.95rem' }}>
+              {selectedCourse?.title || 'your course'}
+            </strong>
           </div>
         </div>
       )}
 
-      {/* If already logged in, show Current Session Card with Sign Out & Change Password option */}
-      {currentUser && (
-        <div style={{
-          background: 'var(--bg-surface-elevated)',
-          border: '1px solid var(--border-accent)',
-          borderRadius: '1rem',
-          padding: '1.25rem',
-          marginBottom: '2rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '1rem',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-            <img
-              src={currentUser.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'}
-              alt={currentUser.full_name || 'User'}
-              style={{ width: '42px', height: '42px', borderRadius: '50%', objectFit: 'cover' }}
-            />
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                  {currentUser.full_name || 'Active User'}
-                </span>
-                <span className={`badge ${currentUser.role === 'super_admin' ? 'badge-purple' : currentUser.role === 'admin' ? 'badge-amber' : currentUser.role === 'instructor' ? 'badge-emerald' : 'badge-primary'}`} style={{ fontSize: '0.8125rem' }}>
-                  {currentUser.role.toUpperCase().replace('_', ' ')}
-                </span>
+      {isAuthTab && !showSession && (
+        <div className={s.switch} role="group" aria-label="Sign in or create an account">
+          <button type="button" className={s.switchButton} aria-pressed={activeTab === 'signin'} onClick={() => goTo('signin')}>
+            Sign in
+          </button>
+          <button type="button" className={s.switchButton} aria-pressed={activeTab === 'signup'} onClick={() => goTo('signup')}>
+            Create account
+          </button>
+        </div>
+      )}
+
+      {errorMessage && <Notice kind="error">{errorMessage}</Notice>}
+
+      <div className={s.card}>
+        {/* ---------- Already signed in ---------- */}
+        {showSession && currentUser && (
+          <div>
+            <div className={s.sessionCard}>
+              <img
+                src={currentUser.avatar_url || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(currentUser.full_name || currentUser.email)}`}
+                alt=""
+                className={s.sessionAvatar}
+              />
+              <div className={s.sessionText}>
+                <span className={s.sessionName}>{currentUser.full_name || 'Your account'}</span>
+                <span className={s.sessionEmail}>{currentUser.email}</span>
               </div>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                {currentUser.email}
-              </span>
+            </div>
+            <div className={s.stack} style={{ gap: '0.6rem' }}>
+              <Link href={redirectUrl || homeFor(currentUser)} className="btn btn-primary" style={{ justifyContent: 'center', gap: '0.45rem' }}>
+                <span>{redirectUrl ? 'Continue' : 'Go to my dashboard'}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <div className={s.sessionButtons}>
+                <Link href="/profile" className="btn btn-secondary btn-sm" style={{ justifyContent: 'center', gap: '0.4rem' }}>
+                  <User size={14} aria-hidden="true" />
+                  <span>Edit profile</span>
+                </Link>
+                <button type="button" onClick={() => goTo('reset')} className="btn btn-secondary btn-sm" style={{ justifyContent: 'center', gap: '0.4rem' }}>
+                  <KeyRound size={14} aria-hidden="true" />
+                  <span>Change password</span>
+                </button>
+                <button type="button" onClick={handleSignOut} className="btn btn-secondary btn-sm" style={{ justifyContent: 'center', gap: '0.4rem', color: 'var(--danger)' }}>
+                  <LogOut size={14} aria-hidden="true" />
+                  <span>Sign out</span>
+                </button>
+              </div>
             </div>
           </div>
+        )}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            {redirectUrl ? (
-              <Link href={redirectUrl} className="btn btn-primary btn-sm">
-                <span>Continue to Page</span>
-                <ArrowRight size={14} />
-              </Link>
-            ) : (
-              <Link href={currentUser.role === 'instructor' ? '/instructor' : (currentUser.role === 'admin' || currentUser.role === 'super_admin') ? '/admin/access' : '/dashboard'} className="btn btn-primary btn-sm">
-                <span>{currentUser.role === 'instructor' ? 'Instructor Studio' : (currentUser.role === 'admin' || currentUser.role === 'super_admin') ? 'Admin Clearance' : 'Student Dashboard'}</span>
-                <ArrowRight size={14} />
-              </Link>
-            )}
-
-            <Link
-              href="/profile"
-              className="btn btn-secondary btn-sm"
-              title="Edit Profile & Avatar"
-              style={{ color: 'var(--text-primary)', gap: '0.4rem' }}
-            >
-              <User size={14} />
-              <span>Edit Profile</span>
-            </Link>
-
-            <button
-              onClick={() => { setActiveTab('reset'); setErrorMessage(null); setResetSuccess(false); }}
-              className="btn btn-secondary btn-sm"
-              title="Change Password"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              <KeyRound size={14} />
-              <span>Change Password</span>
-            </button>
-
-            <button
-              onClick={handleSignOut}
-              className="btn btn-secondary btn-sm"
-              title="Sign Out"
-              style={{ color: 'var(--danger)' }}
-            >
-              <LogOut size={14} />
-              <span>Sign Out</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Tabs (Shown only for signin and signup) */}
-      {(activeTab === 'signin' || activeTab === 'signup') && (
-        <div style={{
-          display: 'flex',
-          background: 'var(--bg-surface-elevated)',
-          borderRadius: '0.75rem',
-          padding: '0.35rem',
-          marginBottom: '2rem',
-          border: '1px solid var(--border-subtle)',
-        }}>
-          <button
-            onClick={() => { setActiveTab('signin'); setErrorMessage(null); }}
-            style={{
-              flex: 1,
-              padding: '0.65rem',
-              borderRadius: '0.5rem',
-              background: activeTab === 'signin' ? 'var(--bg-surface)' : 'transparent',
-              color: activeTab === 'signin' ? 'var(--text-primary)' : 'var(--text-muted)',
-              border: activeTab === 'signin' ? '1px solid var(--border-subtle)' : 'none',
-              boxShadow: activeTab === 'signin' ? 'var(--shadow-sm)' : 'none',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-            }}
-          >
-            Sign In
-          </button>
-
-          <button
-            onClick={() => { setActiveTab('signup'); setErrorMessage(null); }}
-            style={{
-              flex: 1,
-              padding: '0.65rem',
-              borderRadius: '0.5rem',
-              background: activeTab === 'signup' ? 'var(--bg-surface)' : 'transparent',
-              color: activeTab === 'signup' ? 'var(--text-primary)' : 'var(--text-muted)',
-              border: activeTab === 'signup' ? '1px solid var(--border-subtle)' : 'none',
-              boxShadow: activeTab === 'signup' ? 'var(--shadow-sm)' : 'none',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-            }}
-          >
-            Sign Up
-          </button>
-        </div>
-      )}
-
-      {/* Error notification */}
-      {errorMessage && (
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          padding: '0.85rem 1rem',
-          borderRadius: '0.75rem',
-          background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
-          border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
-          color: 'var(--danger)',
-          fontSize: '0.86rem',
-          marginBottom: '1.5rem',
-        }}>
-          <AlertCircle size={18} style={{ flexShrink: 0 }} />
-          <span>{errorMessage}</span>
-        </div>
-      )}
-
-      {/* MAIN AUTH CONTAINER */}
-      <div className="glass-card" style={{ padding: 'clamp(1.25rem, 3.5vw, 2.25rem)' }}>
-        {/* ================= MODE 1: FORGOT PASSWORD ================= */}
+        {/* ---------- Forgot password ---------- */}
         {activeTab === 'forgot' && (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-              <div style={{
-                width: '2.5rem',
-                height: '2.5rem',
-                borderRadius: '0.65rem',
-                background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)',
-              }}>
-                <KeyRound size={20} />
-              </div>
-              <div>
-                <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', fontWeight: 800, margin: 0 }}>
-                  Reset Your Password
-                </h3>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0' }}>
-                  Enter your registered email address to receive a secure recovery link.
-                </p>
-              </div>
-            </div>
-
             {resetSuccess ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '1.5rem' }}>
-                <div style={{
-                  padding: '1.25rem',
-                  borderRadius: '0.75rem',
-                  background: 'color-mix(in srgb, var(--success) 12%, transparent)',
-                  border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
-                  color: 'var(--success)',
-                  fontSize: '0.88rem',
-                  lineHeight: 1.5,
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '0.75rem',
-                }}>
-                  <CheckCircle2 size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <div>
-                    <strong style={{ display: 'block', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-                      Password Reset Initiated
-                    </strong>
-                    A password recovery email has been requested for <strong style={{ color: 'var(--text-primary)' }}>{email}</strong> via Firebase Authentication.
-                  </div>
-                </div>
-
-                {/* Detailed Email Delivery Guidance */}
-                <div style={{
-                  padding: '1.1rem 1.25rem',
-                  borderRadius: '0.75rem',
-                  background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
-                  border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
-                  fontSize: '0.82rem',
-                  lineHeight: 1.55,
-                  color: 'var(--text-secondary)',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '0.5rem' }}>
-                    <AlertCircle size={16} />
-                    <span>If the reset email does not appear in your inbox:</span>
-                  </div>
-                  <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                    <li>
-                      <strong style={{ color: 'var(--text-primary)' }}>Check your Spam or Junk folder:</strong> Firebase sends emails from <em>noreply@reactjav-6531c.firebaseapp.com</em>, which email providers (Gmail, Outlook) often categorize as Spam or Promotions.
-                    </li>
-                    <li>
-                      <strong style={{ color: 'var(--text-primary)' }}>Verify the exact email:</strong> Due to Firebase Security (Email Enumeration Protection), if an email is not yet registered in Firebase Authentication, Firebase returns success but silently does not dispatch an email.
-                    </li>
+              <div className={s.stack}>
+                <Notice kind="success">
+                  If there is an account for <strong>{email || 'that email'}</strong>, a reset link is on its way.
+                </Notice>
+                <div>
+                  <p className={s.hint} style={{ margin: '0 0 0.35rem', fontWeight: 600 }}>Can&apos;t see the email?</p>
+                  <ul className={s.tipList}>
+                    <li>Wait a minute, then check your spam or junk folder.</li>
+                    <li>Make sure you typed the email you signed up with.</li>
                   </ul>
                 </div>
-
-                  <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
-                    <button
-                      type="button"
-                      onClick={() => setResetSuccess(false)}
-                      className="btn btn-secondary"
-                      style={{ fontSize: '0.82rem', padding: '0.5rem 1rem' }}
-                    >
-                      <RefreshCw size={14} />
-                      <span>Try Another Email</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setActiveTab('signup'); setResetSuccess(false); }}
-                      className="btn btn-secondary"
-                      style={{ fontSize: '0.82rem', padding: '0.5rem 1rem' }}
-                    >
-                      <User size={14} />
-                      <span>Create New Account</span>
-                    </button>
-                  </div>
+                <button type="button" onClick={() => setResetSuccess(false)} className="btn btn-secondary" style={{ justifyContent: 'center', gap: '0.4rem' }}>
+                  <RefreshCw size={14} aria-hidden="true" />
+                  <span>Try another email</span>
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleForgotSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <div>
-                  <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block', marginBottom: '0.4rem' }}>
-                    Account Email Address
-                  </label>
-                  <div style={{ position: 'relative' }}>
-                    <input
-                      type="email"
-                      placeholder="name@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="form-input"
-                      autoCapitalize="none"
-                      autoCorrect="off"
-                      spellCheck={false}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  style={{ width: '100%', justifyContent: 'center' }}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <RefreshCw className="animate-spin" size={16} />
-                      <span>Sending Reset Link...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Mail size={16} />
-                      <span>Send Password Reset Link</span>
-                    </>
-                  )}
+              <form onSubmit={handleForgotSubmit} className={s.stack} noValidate>
+                <Field id="auth-forgot-email" label="Email">
+                  <input
+                    id="auth-forgot-email"
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    placeholder="name@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="form-input"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                  />
+                </Field>
+                <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center' }} disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending…' : 'Send reset link'}
                 </button>
               </form>
             )}
-
-            <div style={{ borderTop: '1px solid var(--border-subtle)', marginTop: '1.5rem', paddingTop: '1rem', textAlign: 'center' }}>
-              <button
-                type="button"
-                onClick={() => { setActiveTab('signin'); setErrorMessage(null); setResetSuccess(false); }}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontWeight: 600,
-                }}
-              >
-                <ArrowLeft size={14} />
-                <span>Back to Sign In</span>
+            <div className={s.cardFooter}>
+              <button type="button" className={s.linkButton} onClick={() => goTo('signin')} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <ArrowLeft size={14} aria-hidden="true" />
+                <span>Back to sign in</span>
               </button>
             </div>
           </div>
         )}
 
-        {/* ================= MODE 2: SET NEW PASSWORD ================= */}
+        {/* ---------- Set a new password ---------- */}
         {activeTab === 'reset' && (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-              <div style={{
-                width: '2.5rem',
-                height: '2.5rem',
-                borderRadius: '0.65rem',
-                background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--accent-purple)',
-              }}>
-                <Lock size={20} />
-              </div>
-              <div>
-                <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', fontWeight: 800, margin: 0 }}>
-                  Set New Password
-                </h3>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0' }}>
-                  Create and confirm your new secure password below.
-                </p>
-              </div>
-            </div>
-
             {resetSuccess ? (
-              <div style={{
-                padding: '1.25rem',
-                borderRadius: '0.75rem',
-                background: 'color-mix(in srgb, var(--success) 12%, transparent)',
-                border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
-                color: 'var(--success)',
-                fontSize: '0.88rem',
-                marginBottom: '1.5rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.75rem',
-              }}>
-                <CheckCircle2 size={20} />
-                <span>Password updated successfully! Redirecting...</span>
-              </div>
+              <Notice kind="success">Your password is changed. Taking you to sign in…</Notice>
             ) : (
-              <form onSubmit={handleResetSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <form onSubmit={handleResetSubmit} className={s.stack} noValidate>
                 {verifiedResetEmail && (
-                  <div style={{
-                    padding: '0.75rem 1rem',
-                    borderRadius: '0.65rem',
-                    background: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-subtle)',
-                    fontSize: '0.82rem',
-                    color: 'var(--text-secondary)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                  }}>
-                    <Mail size={15} color="var(--primary)" />
-                    <span>Resetting password for: <strong style={{ color: 'var(--text-primary)' }}>{verifiedResetEmail}</strong></span>
-                  </div>
+                  <p className={s.hint} style={{ margin: 0 }}>
+                    For <strong style={{ color: 'var(--text-primary)' }}>{verifiedResetEmail}</strong>
+                  </p>
                 )}
 
-                {/* Current password for re-authentication when required */}
                 {(requiresRecentLogin || (!oobCodeParam && !!currentUser)) && (
-                  <div>
-                    <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block', marginBottom: '0.4rem' }}>
-                      Current Password {requiresRecentLogin && <span style={{ color: 'var(--warning)', fontWeight: 700 }}>* (Required to verify identity)</span>}
-                    </label>
+                  <Field id="auth-current-password" label="Current password">
                     <input
-                      type="password"
-                      placeholder="Enter your current password"
+                      id="auth-current-password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       className="form-input"
-                      autoCapitalize="none"
-                      autoCorrect="off"
                     />
-                  </div>
+                  </Field>
                 )}
 
-                <div>
-                  <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block', marginBottom: '0.4rem' }}>
-                    New Password (min. 6 characters)
-                  </label>
-                  <input
-                    type="password"
-                    placeholder="••••••••••••"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    className="form-input"
-                    required
-                    minLength={6}
-                  />
-                </div>
+                <Field id="auth-new-password" label="New password" hint="At least 6 characters.">
+                  <div className={s.passwordWrap}>
+                    <input
+                      id="auth-new-password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      className="form-input"
+                      aria-describedby="auth-new-password-hint"
+                    />
+                    {passwordToggle}
+                  </div>
+                </Field>
 
-                <div>
-                  <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block', marginBottom: '0.4rem' }}>
-                    Confirm New Password
-                  </label>
+                <Field id="auth-confirm-password" label="Type the new password again">
                   <input
-                    type="password"
-                    placeholder="••••••••••••"
+                    id="auth-confirm-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     className="form-input"
-                    required
-                    minLength={6}
                   />
-                </div>
+                </Field>
 
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  style={{ width: '100%', justifyContent: 'center' }}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <RefreshCw className="animate-spin" size={16} />
-                      <span>Updating Password...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Lock size={16} />
-                      <span>Save New Password</span>
-                    </>
-                  )}
+                <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center' }} disabled={isSubmitting}>
+                  {isSubmitting ? 'Saving…' : 'Save new password'}
                 </button>
 
-                {/* Fallback option if user doesn't remember current password */}
                 {requiresRecentLogin && (
-                  <div style={{
-                    padding: '1rem',
-                    borderRadius: '0.75rem',
-                    background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
-                    border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
-                    fontSize: '0.82rem',
-                    marginTop: '0.25rem',
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '0.35rem' }}>
-                      <AlertCircle size={15} />
-                      <span>Don't know your current password?</span>
-                    </div>
-                    <p style={{ margin: '0 0 0.75rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                      No problem. We can send a secure, 1-click password reset link directly to your registered email inbox so you don't need your old password.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={handleSendEmailResetInstead}
-                      disabled={isSendingResetEmail}
-                      className="btn btn-secondary btn-sm"
-                      style={{ gap: '0.4rem', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)', width: '100%', justifyContent: 'center' }}
-                    >
-                      <Mail size={14} />
-                      <span>{isSendingResetEmail ? 'Sending Reset Link...' : 'Send Password Reset Email Link Instead'}</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSendEmailResetInstead}
+                    disabled={isSendingResetEmail}
+                    className="btn btn-secondary"
+                    style={{ justifyContent: 'center' }}
+                  >
+                    {isSendingResetEmail ? 'Sending…' : 'Email me a reset link instead'}
+                  </button>
                 )}
               </form>
             )}
-
-            <div style={{ borderTop: '1px solid var(--border-subtle)', marginTop: '1.5rem', paddingTop: '1rem', textAlign: 'center' }}>
-              <button
-                type="button"
-                onClick={() => { setActiveTab('signin'); setErrorMessage(null); setResetSuccess(false); }}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontWeight: 600,
-                }}
-              >
-                <ArrowLeft size={14} />
-                <span>Back to Sign In</span>
+            <div className={s.cardFooter}>
+              <button type="button" className={s.linkButton} onClick={() => goTo('signin')} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <ArrowLeft size={14} aria-hidden="true" />
+                <span>{currentUser ? 'Back' : 'Back to sign in'}</span>
               </button>
             </div>
           </div>
         )}
 
-        {/* ================= MODE 3: SIGN IN / SIGN UP ================= */}
-        {(activeTab === 'signin' || activeTab === 'signup') && (
-          <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {/* Google Authentication Button via Firebase */}
-            <button
-              type="button"
-              onClick={handleGoogleSignIn}
-              disabled={isSubmitting}
-              className="btn btn-secondary"
-              style={{
-                width: '100%',
-                justifyContent: 'center',
-                gap: '0.65rem',
-                padding: '0.75rem 1rem',
-                fontSize: '0.925rem',
-                fontWeight: 600,
-                background: 'var(--bg-surface-elevated)',
-                border: '1px solid var(--border-subtle)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-              </svg>
-              <span>{activeTab === 'signup' ? 'Sign up with Google' : 'Continue with Google'}</span>
-            </button>
-
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '1rem',
-              margin: '0.1rem 0',
-            }}>
-              <div style={{ flex: 1, height: '1px', background: 'var(--border-subtle)' }} />
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>
-                Or with email
-              </span>
-              <div style={{ flex: 1, height: '1px', background: 'var(--border-subtle)' }} />
-            </div>
-
+        {/* ---------- Sign in / create account ---------- */}
+        {isAuthTab && !showSession && (
+          <form onSubmit={handleAuthSubmit} className={s.stack} noValidate>
             {activeTab === 'signup' && (
-              <div>
-                <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block', marginBottom: '0.4rem' }}>
-                  Full Name
-                </label>
+              <Field id="auth-name" label="Full name" hint="Shown on your certificates.">
                 <input
+                  id="auth-name"
                   type="text"
-                  placeholder="e.g. Alex Morgan"
+                  autoComplete="name"
+                  placeholder="e.g. Ada Okafor"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className="form-input"
-                  required
+                  aria-describedby="auth-name-hint"
                 />
-              </div>
+              </Field>
             )}
 
-            <div>
-              <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', display: 'block', marginBottom: '0.4rem' }}>
-                Email Address
-              </label>
+            <Field id="auth-email" label="Email">
               <input
+                id="auth-email"
                 type="email"
+                autoComplete="email"
+                inputMode="email"
                 placeholder="name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -1083,259 +671,120 @@ function AuthContent() {
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                required
               />
-            </div>
+            </Field>
 
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  Password
-                </label>
-                {activeTab === 'signin' && (
-                  <button
-                    type="button"
-                    onClick={() => { setActiveTab('forgot'); setErrorMessage(null); setResetSuccess(false); }}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--primary)',
-                      fontSize: '0.8rem',
-                      cursor: 'pointer',
-                      padding: 0,
-                      fontWeight: 700,
-                    }}
-                  >
-                    Forgot password?
-                  </button>
-                )}
+            <Field id="auth-password" label="Password" hint={activeTab === 'signup' ? 'At least 6 characters.' : undefined}>
+              <div className={s.passwordWrap}>
+                <input
+                  id="auth-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete={activeTab === 'signup' ? 'new-password' : 'current-password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="form-input"
+                  {...(activeTab === 'signup' ? { 'aria-describedby': 'auth-password-hint' } : {})}
+                />
+                {passwordToggle}
               </div>
-              <input
-                type="password"
-                placeholder="••••••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="form-input"
-                required
-              />
-            </div>
+            </Field>
 
             {activeTab === 'signin' && (
-              <div style={{
-                background: 'var(--bg-surface-elevated)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '0.75rem',
-                padding: '0.85rem 1rem',
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '0.75rem',
-              }}>
+              <div style={{ marginTop: '-0.5rem', textAlign: 'right' }}>
+                <button type="button" className={s.linkButton} onClick={() => goTo('forgot')}>
+                  Forgot your password?
+                </button>
+              </div>
+            )}
+
+            {activeTab === 'signin' ? (
+              <label className={s.checkRow} htmlFor="cookieConsentSigninCheckbox">
                 <input
                   type="checkbox"
                   id="cookieConsentSigninCheckbox"
                   checked={acceptedCookiesOnLogin}
                   onChange={(e) => setAcceptedCookiesOnLogin(e.target.checked)}
-                  style={{
-                    width: '18px',
-                    height: '18px',
-                    accentColor: 'var(--primary)',
-                    marginTop: '2px',
-                    cursor: 'pointer',
-                    flexShrink: 0,
-                  }}
-                  required
                 />
-                <label
-                  htmlFor="cookieConsentSigninCheckbox"
-                  style={{
-                    fontSize: '0.825rem',
-                    color: 'var(--text-primary)',
-                    lineHeight: 1.5,
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                    fontWeight: 500,
-                  }}
-                >
-                  I accept the use of session & functional cookies to authenticate my login session and remember my course progress. (
-                  <Link
-                    href="/cookies"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      color: 'var(--primary)',
-                      fontWeight: 700,
-                      textDecoration: 'underline',
-                    }}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    Cookie Policy
-                  </Link>
-                  )
-                </label>
-              </div>
-            )}
-
-            {activeTab === 'signup' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{
-                  background: 'var(--bg-surface-elevated)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '0.75rem',
-                  padding: '0.85rem 1rem',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '0.75rem',
-                }}>
+                <span>
+                  I allow the cookies that keep me signed in and save my progress (
+                  <Link href="/cookies" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Cookie Policy</Link>).
+                </span>
+              </label>
+            ) : (
+              <div className={s.stack} style={{ gap: '0.75rem' }}>
+                <label className={s.checkRow} htmlFor="termsOfServiceCheckbox">
                   <input
                     type="checkbox"
                     id="termsOfServiceCheckbox"
                     checked={acceptedTerms}
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    style={{
-                      width: '18px',
-                      height: '18px',
-                      accentColor: 'var(--primary)',
-                      marginTop: '2px',
-                      cursor: 'pointer',
-                      flexShrink: 0,
-                    }}
-                    required
                   />
-                  <label
-                    htmlFor="termsOfServiceCheckbox"
-                    style={{
-                      fontSize: '0.825rem',
-                      color: 'var(--text-primary)',
-                      lineHeight: 1.5,
-                      cursor: 'pointer',
-                      userSelect: 'none',
-                      fontWeight: 500,
-                    }}
-                  >
-                    I have read and agree to the{' '}
-                    <Link
-                      href="/terms"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        color: 'var(--primary)',
-                        fontWeight: 700,
-                        textDecoration: 'underline',
-                      }}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      ReactJav Terms of Service
-                    </Link>
-                    . I understand that academic honor code, tuition policies, and intranet conduct rules apply.
-                  </label>
-                </div>
-
-                <div style={{
-                  background: 'var(--bg-surface-elevated)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '0.75rem',
-                  padding: '0.85rem 1rem',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '0.75rem',
-                }}>
+                  <span>
+                    I agree to the{' '}
+                    <Link href="/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Terms of Service</Link>.
+                  </span>
+                </label>
+                <label className={s.checkRow} htmlFor="privacyPolicyCheckbox">
                   <input
                     type="checkbox"
                     id="privacyPolicyCheckbox"
                     checked={acceptedPrivacy}
                     onChange={(e) => setAcceptedPrivacy(e.target.checked)}
-                    style={{
-                      width: '18px',
-                      height: '18px',
-                      accentColor: 'var(--primary)',
-                      marginTop: '2px',
-                      cursor: 'pointer',
-                      flexShrink: 0,
-                    }}
-                    required
                   />
-                  <label
-                    htmlFor="privacyPolicyCheckbox"
-                    style={{
-                      fontSize: '0.825rem',
-                      color: 'var(--text-primary)',
-                      lineHeight: 1.5,
-                      cursor: 'pointer',
-                      userSelect: 'none',
-                      fontWeight: 500,
-                    }}
-                  >
-                    I have read and accept the{' '}
-                    <Link
-                      href="/privacy"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        color: 'var(--primary)',
-                        fontWeight: 700,
-                        textDecoration: 'underline',
-                      }}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      ReactJav Privacy Policy
-                    </Link>
-                    . I understand that access to courses, proctored examinations, and the student intranet is not granted without accepting these terms.
-                  </label>
-                </div>
+                  <span>
+                    I have read the{' '}
+                    <Link href="/privacy" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Privacy Policy</Link>.
+                  </span>
+                </label>
               </div>
             )}
 
-
-            <button 
-              type="submit" 
-              className="btn btn-primary" 
-              style={{ marginTop: '0.5rem', width: '100%', justifyContent: 'center' }}
-              disabled={isSubmitting}
-            >
+            <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center', gap: '0.45rem' }} disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
-                  <RefreshCw className="animate-spin" size={16} />
-                  <span>Authenticating...</span>
+                  <RefreshCw className="animate-spin" size={16} aria-hidden="true" />
+                  <span>{activeTab === 'signup' ? 'Creating your account…' : 'Signing in…'}</span>
                 </>
               ) : (
                 <>
-                  <span>
-                    {isEnrolling
-                      ? activeTab === 'signup'
-                        ? 'Create Account & Continue to Enrolment'
-                        : 'Sign In & Continue to Enrolment'
-                      : activeTab === 'signin'
-                        ? 'Sign In to ReactJav'
-                        : 'Create Account'}
-                  </span>
-                  <ArrowRight size={16} />
+                  <span>{submitLabel}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </>
               )}
             </button>
+
+            <div className={s.divider}>or</div>
+
+            <button
+              type="button"
+              onClick={handleGoogleSignIn}
+              disabled={isSubmitting}
+              className="btn btn-secondary"
+              style={{ justifyContent: 'center', gap: '0.6rem' }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <p className={s.hint} style={{ textAlign: 'center', margin: 0 }}>
+              {activeTab === 'signin' ? (
+                <>New here? <button type="button" className={s.linkButton} onClick={() => goTo('signup')}>Create an account</button></>
+              ) : (
+                <>Already have an account? <button type="button" className={s.linkButton} onClick={() => goTo('signin')}>Sign in</button></>
+              )}
+            </p>
           </form>
         )}
       </div>
 
-      {/* Notification Toast */}
       {toastMessage && (
-        <div style={{
-          position: 'fixed',
-          bottom: '2rem',
-          right: '2rem',
-          background: 'var(--primary-strong)',
-          color: '#ffffff',
-          padding: '0.75rem 1.25rem',
-          borderRadius: '0.75rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          boxShadow: 'var(--shadow-lg)',
-          fontSize: '0.875rem',
-          fontWeight: 600,
-          zIndex: 600,
-          animation: 'fadeIn 0.2s ease',
-        }}>
-          <Check size={18} />
+        <div className={s.toast} role="status">
+          <Check size={18} aria-hidden="true" />
           <span>{toastMessage}</span>
         </div>
       )}
