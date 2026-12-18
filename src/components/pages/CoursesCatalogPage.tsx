@@ -35,6 +35,7 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
     'AI Foundations',
     'Large Language Models',
     'Applied AI & Automation',
+    'Python Programming',
   ];
 
   const levels = ['All Levels', 'Beginner', 'Intermediate', 'Advanced'];
