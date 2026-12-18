@@ -78,127 +78,108 @@ export function isPyodideReady(): boolean {
 // ----------------------------------------------------
 // Python Execution Engine
 // ----------------------------------------------------
+// Runs the student's code exactly as written, as a file called main.py, in a
+// fresh namespace each time. Tracebacks show the student's own line numbers,
+// input() opens a browser prompt, and libraries Pyodide ships with (numpy,
+// pandas and others) are loaded when the code imports them.
+const PYTHON_RUNNER = `
+import ast, asyncio, builtins, contextlib, inspect, io, linecache, sys, traceback
+import js
+
+def _reactjav_asyncio_run(main, **kwargs):
+    if inspect.iscoroutine(main):
+        main.close()
+    raise RuntimeError(
+        "asyncio.run() can't start a new event loop in the browser sandbox. "
+        "Here, write  await main()  instead. On your own computer, asyncio.run(main()) is right."
+    )
+
+asyncio.run = _reactjav_asyncio_run
+
+def _reactjav_input(prompt=""):
+    prompt = str(prompt)
+    sys.stdout.write(prompt)
+    answer = js.window.prompt(prompt or "Your input")
+    if answer is None:
+        sys.stdout.write("\\n")
+        raise EOFError("no input was given (the input box was cancelled)")
+    sys.stdout.write(answer + "\\n")
+    return answer
+
+def _reactjav_error(e):
+    if isinstance(e, SyntaxError):
+        return "".join(traceback.format_exception_only(e))
+    tb = e.__traceback__
+    while tb is not None and tb.tb_frame.f_code.co_filename != "main.py":
+        tb = tb.tb_next
+    return "".join(traceback.format_exception(type(e), e, tb))
+
+async def _reactjav_run(source):
+    out, err = io.StringIO(), io.StringIO()
+    linecache.cache["main.py"] = (len(source), None, source.splitlines(True), "main.py")
+    namespace = {"__name__": "__main__", "__file__": "main.py", "__builtins__": builtins, "input": _reactjav_input}
+    failed = False
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        try:
+            code = compile(source, "main.py", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            result = eval(code, namespace)
+            if inspect.iscoroutine(result):
+                await result
+        except SystemExit as e:
+            if e.code not in (None, 0):
+                failed = True
+                err.write(f"SystemExit: {e.code}\\n")
+        except BaseException as e:
+            failed = True
+            err.write(_reactjav_error(e))
+    return out.getvalue(), err.getvalue(), failed
+`;
+
+let pythonRunnerReady = false;
+
 export async function executePythonCode(code: string): Promise<ExecutionResult> {
   const startTime = performance.now();
   const timestamp = new Date().toLocaleTimeString();
+  const finish = (stdout: string, stderr: string, hasError: boolean): ExecutionResult => ({
+    stdout,
+    stderr,
+    outputType: 'text',
+    executionTimeMs: Math.round(performance.now() - startTime),
+    hasError,
+    timestamp,
+  });
 
+  let pyodide: any;
   try {
-    const pyodide = await initPyodide();
-
-    // Prepare wrapper that captures stdout and stderr via io.StringIO
-    const wrappedCode = `
-import sys
-import io
-
-_captured_stdout = io.StringIO()
-_captured_stderr = io.StringIO()
-_old_stdout = sys.stdout
-_old_stderr = sys.stderr
-sys.stdout = _captured_stdout
-sys.stderr = _captured_stderr
-
-_execution_result = None
-_has_exception = False
-_err_message = ""
-
-try:
-${code.split('\n').map(line => '    ' + line).join('\n')}
-except Exception as e:
-    import traceback
-    _has_exception = True
-    _err_message = traceback.format_exc()
-finally:
-    sys.stdout = _old_stdout
-    sys.stderr = _old_stderr
-
-_captured_output = _captured_stdout.getvalue()
-_captured_error = _captured_stderr.getvalue()
-`;
-
-    await pyodide.runPythonAsync(wrappedCode);
-
-    const stdout = pyodide.globals.get('_captured_output') || '';
-    const stderr = pyodide.globals.get('_captured_error') || '';
-    const hasException = pyodide.globals.get('_has_exception') || false;
-    const errMessage = pyodide.globals.get('_err_message') || '';
-
-    const executionTimeMs = Math.round(performance.now() - startTime);
-
-    if (hasException) {
-      return {
-        stdout: stdout ? stdout + '\n' : '',
-        stderr: errMessage || stderr || 'Execution error occurred.',
-        outputType: 'text',
-        executionTimeMs,
-        hasError: true,
-        timestamp
-      };
+    pyodide = await initPyodide();
+    if (!pyodide) throw new Error('Python can only run in the browser.');
+    if (!pythonRunnerReady) {
+      await pyodide.runPythonAsync(PYTHON_RUNNER);
+      pythonRunnerReady = true;
     }
-
-    return {
-      stdout: stdout || '(Program executed successfully with no console output)',
-      stderr: stderr || '',
-      outputType: 'text',
-      executionTimeMs,
-      hasError: false,
-      timestamp
-    };
   } catch (err: any) {
-    // If Pyodide CDN loading fails or network is disconnected, fallback to simulated runner
-    const executionTimeMs = Math.round(performance.now() - startTime);
-    return fallbackPythonRunner(code, executionTimeMs, timestamp, err.message);
+    pyodideLoadPromise = null; // let the next run try again
+    return finish('', `Python could not be loaded in your browser, so the code did not run.\n${err?.message || ''}\nCheck your internet connection and press Run again.`, true);
   }
-}
-
-// Lightweight fallback interpreter in case network CDN is blocked or loading
-function fallbackPythonRunner(code: string, executionTimeMs: number, timestamp: string, networkError?: string): ExecutionResult {
-  const logs: string[] = [];
-  const errors: string[] = [];
 
   try {
-    // Simple evaluation of print statements and expressions
-    const lines = code.split('\n');
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (trimmed.startsWith('print(') && trimmed.endsWith(')')) {
-        const inner = trimmed.substring(6, trimmed.length - 1);
-        try {
-          // evaluate clean string or numbers
-          if ((inner.startsWith('"') && inner.endsWith('"')) || (inner.startsWith("'") && inner.endsWith("'"))) {
-            logs.push(inner.substring(1, inner.length - 1));
-          } else {
-            logs.push(inner);
-          }
-        } catch {
-          logs.push(inner);
-        }
-      }
-    }
+    await pyodide.loadPackagesFromImports(code);
+  } catch {
+    // An import Pyodide can't provide will fail with a normal ModuleNotFoundError below
+  }
 
-    if (logs.length === 0) {
-      logs.push("⚡ Pyodide WebAssembly is downloading in the background. Initial run captured basic syntax.");
-      if (networkError) {
-        logs.push(`Note: ${networkError}`);
-      }
-    }
-
-    return {
-      stdout: logs.join('\n'),
-      stderr: '',
-      outputType: 'text',
-      executionTimeMs,
-      hasError: false,
-      timestamp
-    };
-  } catch (e: any) {
-    return {
-      stdout: '',
-      stderr: e.message,
-      outputType: 'text',
-      executionTimeMs,
-      hasError: true,
-      timestamp
-    };
+  const run = pyodide.globals.get('_reactjav_run');
+  let result: any;
+  try {
+    result = await run(code);
+    const [stdout, stderr, failed] = result.toJs();
+    if (failed) return finish(stdout, stderr || 'The program stopped with an error.', true);
+    return finish(stdout || '(Program executed successfully with no console output)', stderr, false);
+  } catch (err: any) {
+    return finish('', err?.message || 'Execution error occurred.', true);
+  } finally {
+    result?.destroy?.();
+    run.destroy();
   }
 }
 

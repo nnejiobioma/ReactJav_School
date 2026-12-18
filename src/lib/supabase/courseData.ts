@@ -45989,4 +45989,10373 @@ When you pass, you'll receive your certificate of completion.
       },
     ],
   },
+  {
+    id: 'crs_python_beginner_16',
+    instructor_id: 'usr_instructor_001',
+    title: 'Python 1: Beginner',
+    slug: 'python-1-beginner',
+    description: 'Learn Python from your very first line of code, with no experience needed. Start by setting up the tools Python developers use every day: install Python, find your way around the terminal, write and run scripts in VS Code, and run code in your browser in the ReactJav sandbox. Then manage packages with pip, virtual environments and uv, explore Jupyter notebooks and Google Colab, save your work with Git and GitHub, find bugs with the debugger, and learn to use AI assistants without letting them do your learning for you. With your toolkit ready, learn the language step by step: values, variables and operators; input and reading error messages; strings and f-strings; decisions with if, elif and else; while and for loops; lists, tuples, dictionaries and sets; functions; files, CSV and exceptions; and modules and the standard library. Every module has two lessons full of short examples to try, a practice lab with Warm-up, Core and Challenge exercises and full solutions, and a quiz. A running example follows Amara as she builds pennywise, a budget tracker that saves her spending and reports on it. Starts with a quick check of what you already know and ends with a timed final test. The first course in a three-part Python series.',
+    category: 'Python Programming',
+    track: 'Python Programming',
+    level: 'Beginner',
+    outcome_hook: 'Set up a real Python toolkit and write complete programs of your own, from your first line of code to a working budget tracker.',
+    duration_weeks: 8,
+    weekly_hours: '4-5 hrs/week',
+    skills: [
+      'Python Setup, the Terminal & VS Code',
+      'pip, Virtual Environments & uv',
+      'Notebooks, Colab, Git & the Debugger',
+      'Variables, Types, Input & Error Messages',
+      'Strings, Slicing & f-strings',
+      'Decisions & Loops',
+      'Lists, Tuples, Dictionaries & Sets',
+      'Functions, Files, Exceptions & Modules',
+    ],
+    is_now_open: true,
+    is_popular: false,
+    cohort_date: 'Rolling Admissions',
+    price: 39.99,
+    thumbnail_url: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=800&q=80',
+    is_published: true,
+    created_at: '2026-12-17T09:00:00Z',
+    enrollments_count: 0,
+    average_rating: 0,
+    reviews_count: 0,
+    final_exam_id: 'cbt_python_beginner_16',
+    content_version: 1,
+    instructor: DEFAULT_INSTRUCTOR_PROFILE,
+    sections: [
+      {
+        id: 'sec_pyb_00',
+        course_id: 'crs_python_beginner_16',
+        title: 'Getting started',
+        position: 1,
+        lessons: [
+          {
+            id: 'les_pyb_00_00',
+            section_id: 'sec_pyb_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each module, how the lessons, practice labs and quizzes fit together, a suggested eight-week study plan, what you need before you start, and exactly what you need to do to pass.',
+            implementation_tip: 'Type the examples rather than copying and pasting them. Typing makes you notice every bracket, quote and colon, and you will remember far more.',
+            content: `### Welcome to Python 1: Beginner
+
+Welcome! This is the first of three Python courses at ReactJav AI Academy. In it you'll go from never having written a line of code to writing complete Python programs of your own. You'll set up the tools that Python developers use every day, then learn the language step by step: values and variables, text, decisions, loops, lists, dictionaries, functions, files and modules.
+
+Python is the main language of AI and data work. Almost every AI library, notebook and tutorial uses it. It's also one of the friendliest languages to learn first: it reads almost like English, and you can see the result of each line straight away.
+
+Please read this guide before you start. It explains how the course works, what's in each module and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Install Python and use the terminal, VS Code, the ReactJav sandbox, Jupyter notebooks and Google Colab.
+- Install packages with pip, keep each project's packages separate with virtual environments, and save your work with Git and GitHub.
+- Use the VS Code debugger to watch your program run line by line, and use AI assistants without letting them do your learning for you.
+- Work with numbers, text and true-or-false values, and read the error messages Python gives you.
+- Make decisions with \`if\`, repeat work with \`while\` and \`for\` loops, and store data in lists, tuples, dictionaries and sets.
+- Write your own functions with parameters, return values and default arguments.
+- Read and write text and CSV files, handle errors with \`try\` and \`except\`, and organise code into modules.
+- Plan and build a complete command-line program from start to finish.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Beginner. No programming experience needed |
+| **Length** | About 8 weeks at 4 to 5 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | Getting started, then 10 modules |
+| **Lessons** | This guide, a starting quiz, 20 teaching lessons, 10 practice labs and 10 module quizzes |
+| **Reading and practice time** | About 18 hours including labs and quizzes, plus your own practice |
+| **Final test** | 50 questions, 75 minutes, 70% to pass |
+| **Python version** | Python 3.12 or later |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. Every module has the same shape:
+
+1. **Two teaching lessons.** Each explains one topic with short examples and diagrams. Every few paragraphs there's a **Try it** step: a small piece of code to type and run yourself. Each lesson ends with key points and a practical tip.
+2. **A practice lab.** Eight to ten exercises in three levels: **Warm-up** (short and direct), **Core** (the main skills of the module) and **Challenge** (harder, often mixing in skills from earlier modules). Each exercise has a hint, and full solutions with explanations are at the end of the lab. Try each exercise properly before you look.
+3. **A quiz** of five questions.
+
+**A running example.** Throughout the course you'll follow Amara, a beginner who wants to keep track of her spending. Module by module she builds **pennywise**, a small budget tracker that runs in the terminal. It starts as a few lines that add up two numbers. By Module 10 it reads and saves spending records in a file, sums them by category, checks a budget and prints a monthly report. You can build pennywise alongside her, or build a tracker for something you care about: books read, running distances, study hours.
+
+**Where you run your code.** You'll install Python on your own computer and write code in **VS Code**: that's how real projects are built. You can also run Python straight in your browser in the **ReactJav sandbox**, with nothing to install. It's ideal for the Try it steps and the labs. Lesson 1.2 shows you both.
+
+Below each lesson you'll find tabs for **Notes** (key points and "Words to know"), **your own study notes**, and **Q&A**. When you finish a teaching lesson or lab, click **Mark complete**. Quizzes are marked complete automatically when you pass.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Time |
+|---|---|---|
+| **Getting started** | This guide and a starting quiz | About 20 minutes |
+| **1. Your Python toolkit, part 1** | Installing Python and using the terminal; VS Code, your first script and the ReactJav sandbox | About 1 hour 50 minutes |
+| **2. Your Python toolkit, part 2** | pip, virtual environments and uv; notebooks, Colab, Git, the debugger and AI assistants | About 1 hour 50 minutes |
+| **3. Your first programs** | Values, variables, types and operators; input, conversion and reading errors | About 1 hour 50 minutes |
+| **4. Working with text** | Strings, indexing and slicing; string methods and f-strings | About 1 hour 50 minutes |
+| **5. Making decisions** | Booleans and comparisons; if, elif and else | About 1 hour 50 minutes |
+| **6. Loops** | while loops; for loops and range | About 1 hour 50 minutes |
+| **7. Lists and tuples** | Lists; tuples and working with lists | About 1 hour 50 minutes |
+| **8. Dictionaries and sets** | Dictionaries; sets and choosing the right collection | About 1 hour 50 minutes |
+| **9. Functions** | Defining functions; arguments, return values and scope | About 1 hour 50 minutes |
+| **10. Files, errors and modules** | Files and handling errors; modules, the standard library and finishing pennywise | About 1 hour 50 minutes |
+
+#### 5. A suggested study plan
+
+| Week | Study and practice | About |
+|---|---|---|
+| **Week 1** | This guide, the starting quiz and Module 1: install Python and VS Code, and try the sandbox | 4 hours |
+| **Week 2** | Module 2: virtual environments, packages, notebooks, Git and the debugger | 5 hours |
+| **Week 3** | Modules 3 and 4: values, variables, input and text | 5 hours |
+| **Week 4** | Module 5: decisions | 4 hours |
+| **Week 5** | Module 6: loops | 5 hours |
+| **Week 6** | Modules 7 and 8: lists, tuples, dictionaries and sets | 5 hours |
+| **Week 7** | Module 9: functions | 4 hours |
+| **Week 8** | Module 10: files, errors and modules, then the final test | 5 hours |
+
+There are no deadlines, so take longer if you need to. Practice matters far more than reading: programming is a skill you learn with your fingers. If a lab feels hard, that's normal and it's where the learning happens.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz** is not graded. It shows you what you already know. Choose "I'm not sure" whenever you don't know an answer, rather than guessing.
+
+**Module quizzes** come at the end of Modules 1 to 10:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 10:
+
+- **50 questions** covering all ten modules. Many show a few lines of code and ask what they print.
+- **75 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 35 out of 50**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass Python 1: Beginner, you need to:
+
+1. **Complete every lesson and lab**, marking each one complete.
+2. **Pass all ten module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+#### 8. What you'll need
+
+- **No programming experience.** If you can use a web browser and create a folder, you're ready.
+- **A computer** running Windows, macOS or Linux, where you can install programs. Any computer from the last ten years is fine. Lesson 1.1 walks you through installing Python, and lesson 1.2 VS Code.
+- **No computer of your own, or not allowed to install software?** You can do almost all of the course in your browser, using the ReactJav sandbox and Google Colab. Lessons 1.2 and 2.2 show you how.
+- **Free accounts** with GitHub (Module 2) and Google (for Colab, Module 2). Everything in the course is free.
+
+**A note on safety and privacy:** never paste passwords, API keys or other people's personal data into a lesson's Q&A, an AI assistant, your code or a public repository. pennywise uses made-up spending records; keep it that way when you share your work.
+
+#### 9. Tips for success
+
+- **Type the code; don't copy and paste it.** Typing makes you notice every bracket and colon, and you'll remember far more.
+- **Run code often.** Run after every few lines, not after fifty. Small steps make mistakes easy to find.
+- **Read the error message.** It tells you the file, the line and what went wrong. Module 3 shows you how to read one.
+- **Change the examples.** After each Try it, change a number or a word and predict what will happen before you run it.
+- **Try before you look.** Give each lab exercise a real try, even if your answer is wrong. Then compare with the solution.
+- **Revise before the final test.** Go through each lesson's Notes tab and redo any lab exercise you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson or lab:** use the **Q&A** tab under the lesson. Include your code and the full error message, so others can see exactly what happened.
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz**. Enjoy learning Python!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: Getting started plus 10 modules, each with two teaching lessons, a practice lab and a quiz, over about 8 weeks at 4 to 5 hours a week.
+- Beginner level: no programming experience needed. The course uses Python 3.12 or later.
+- You'll run code on your own computer in VS Code, and in your browser in the ReactJav sandbox. Google Colab is another browser option.
+- A running example follows Amara as she builds pennywise, a budget tracker that runs in the terminal.
+- Practice labs have Warm-up, Core and Challenge exercises, with hints and full solutions at the end.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 50 questions, a 75-minute timer and a 70% pass mark (at least 35 correct).
+- To pass: complete every lesson and lab, pass every module quiz and pass the final test.
+
+#### Your checklist
+- Read this guide and take the starting quiz.
+- Install Python and VS Code, and open the ReactJav sandbox (Module 1).
+- Work through Modules 1 to 10, doing every Try it step and every lab.
+- Pass each module quiz (70%).
+- Finish pennywise, then pass the final test (70%).`,
+            duration_seconds: 600,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_00_01',
+            section_id: 'sec_pyb_00',
+            title: 'Starting quiz: what do you already know?',
+            type: 'quiz',
+            summary: 'This quick check is not graded. It shows what you already know before you start. Choose "I’m not sure" whenever you are unsure, and read each explanation to see which module covers that topic.',
+            duration_seconds: 600,
+            position: 2,
+            is_free_preview: true,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_pre_1',
+                lesson_id: 'les_pyb_00_01',
+                question: 'What does the Python interpreter do?',
+                options: [
+                  'It reads Python code and carries out each instruction',
+                  'It translates Python code into plain English for people to read',
+                  'It checks your spelling in comments and text',
+                  'It downloads Python programs from the internet',
+                  'I’m not sure',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_pre_2',
+                lesson_id: 'les_pyb_00_01',
+                question: 'What is a virtual environment?',
+                options: [
+                  'A website where you can run Python code online for free',
+                  'A private folder of packages for one project',
+                  'A Python program that runs inside a game',
+                  'A backup copy of your code kept on GitHub',
+                  'I’m not sure',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_pre_3',
+                lesson_id: 'les_pyb_00_01',
+                question: 'What type of value does input() always give you?',
+                options: [
+                  'A whole number (int)',
+                  'A decimal number (float)',
+                  'A piece of text (str)',
+                  'True or False (bool)',
+                  'I’m not sure',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_pre_4',
+                lesson_id: 'les_pyb_00_01',
+                question: 'In Python, what is "pennywise"[0]?',
+                options: [
+                  '"e"',
+                  '"pennywise"',
+                  '"w"',
+                  '"p"',
+                  'I’m not sure',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_pre_5',
+                lesson_id: 'les_pyb_00_01',
+                question: 'What is the difference between = and == in Python?',
+                options: [
+                  '= assigns a value; == checks whether two values are equal',
+                  '= checks whether two values are equal; == assigns a value to a name',
+                  'They mean exactly the same thing in every case',
+                  '= is for numbers and == is for pieces of text',
+                  'I’m not sure',
+                ],
+                position: 5,
+              },
+              {
+                id: 'q_pyb_pre_6',
+                lesson_id: 'les_pyb_00_01',
+                question: 'Which numbers does range(1, 5) give?',
+                options: [
+                  '1, 2, 3, 4, 5',
+                  '1, 2, 3, 4',
+                  '0, 1, 2, 3, 4',
+                  '2, 3, 4, 5',
+                  'I’m not sure',
+                ],
+                position: 6,
+              },
+              {
+                id: 'q_pyb_pre_7',
+                lesson_id: 'les_pyb_00_01',
+                question: 'Which collection lets you look up a value by a name, such as a budget for "food"?',
+                options: [
+                  'A list of values',
+                  'A tuple',
+                  'A dictionary',
+                  'A string',
+                  'I’m not sure',
+                ],
+                position: 7,
+              },
+              {
+                id: 'q_pyb_pre_8',
+                lesson_id: 'les_pyb_00_01',
+                question: 'What does the return statement do in a function?',
+                options: [
+                  'Prints a value on the screen for the user to read',
+                  'Starts the function again from the top',
+                  'Asks the user to type in another value',
+                  'Sends a value back to the code that called it',
+                  'I’m not sure',
+                ],
+                position: 8,
+              },
+              {
+                id: 'q_pyb_pre_9',
+                lesson_id: 'les_pyb_00_01',
+                question: 'What does try and except let a program do?',
+                options: [
+                  'Catch an error and carry on instead of crashing',
+                  'Try running the same code on two different computers',
+                  'Skip every line that has a comment on it',
+                  'Make a program run faster on large files',
+                  'I’m not sure',
+                ],
+                position: 9,
+              },
+              {
+                id: 'q_pyb_pre_10',
+                lesson_id: 'les_pyb_00_01',
+                question: 'What is Git used for?',
+                options: [
+                  'Running Python code inside a web browser',
+                  'Saving versions of your project so you can go back',
+                  'Installing new versions of Python on Windows',
+                  'Checking that your code has no spelling mistakes in it',
+                  'I’m not sure',
+                ],
+                position: 10,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_01',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 1: Your Python toolkit, part 1',
+        position: 2,
+        lessons: [
+          {
+            id: 'les_pyb_01_01',
+            section_id: 'sec_pyb_01',
+            title: '1.1 Installing Python and meeting the terminal',
+            type: 'article',
+            summary: 'Install Python 3.12 or later on Windows, macOS or Linux, learn the handful of terminal commands you need to move around and create folders, and type your first code at the Python prompt. Use Python as a calculator, make a mistake on purpose, and read your first error message.',
+            implementation_tip: 'Always open a new terminal after installing anything. An old terminal window doesn’t know about the program you just installed.',
+            content: `### Installing Python and meeting the terminal
+
+In this lesson you'll install Python on your computer, learn just enough of the **terminal** to move around and run commands, and type your first Python code at the **Python prompt**. By the end you'll be using Python as a calculator, which is exactly how Amara starts pennywise.
+
+#### 1. What Python is, and what "running a program" means
+
+A **program** is a list of instructions for a computer, written in a **programming language**. Python is one of those languages. Here is a complete Python program:
+
+\`\`\`python
+print("Hello, world!")
+\`\`\`
+
+The computer can't understand this text directly. A program called the **Python interpreter** reads your code one line at a time, works out what each line means and carries it out. When people say "install Python", they mean installing the interpreter. When they say "run your code", they mean handing your code to the interpreter.
+
+![How Python runs your code. You write instructions in a .py file or type them at the prompt. The Python interpreter reads them one line at a time and carries each one out. The results appear as output in the terminal, or as an error message that names the line that went wrong.](/lesson-images/python-1-beginner/how-python-runs.svg)
+
+Why Python? It's used for AI and machine learning, data analysis, websites, automation, science and teaching. Its code is short and readable, and it comes with a huge **standard library** of ready-made tools. Millions of people use it, so almost any question you have has been answered somewhere.
+
+Python has versions. This course uses **Python 3.12 or later**. Python 2 is long retired: if a tutorial writes \`print "hello"\` without brackets, it's Python 2 and very out of date.
+
+#### 2. Installing Python
+
+First check whether Python is already installed. You do that in a terminal, so read the steps for your system.
+
+**Windows**
+
+1. Open **PowerShell**: press the Windows key, type \`powershell\` and press Enter.
+2. Type \`py --version\` and press Enter. If you see something like \`Python 3.13.1\`, you already have Python 3.12 or later and can skip to section 3. If you see an error, or a version below 3.12, carry on.
+3. Go to **python.org/downloads** and download the latest version for Windows. Run the download.
+4. If the installer shows a checkbox called **Add python.exe to PATH**, tick it. (PATH is the list of folders where Windows looks for commands. Without it, typing \`python\` won't work.) Newer downloads from python.org are the **Python install manager**, which sets up the commands for you.
+5. When it finishes, **close PowerShell and open a new one**. Type \`py --version\` and \`python --version\`. Both should print the new version.
+
+If typing \`python\` opens the Microsoft Store instead, use \`py\`, which always works after installing from python.org. You can also turn off the Store shortcut: search for **Manage app execution aliases** in Settings and switch off the two Python entries.
+
+**macOS**
+
+1. Open **Terminal**: press Cmd+Space, type \`terminal\` and press Enter.
+2. Type \`python3 --version\`. A Mac may have an old Python 3 installed, or ask to install developer tools.
+3. Download the latest macOS installer from **python.org/downloads** and run it.
+4. Open a new Terminal window and type \`python3 --version\` again.
+
+On a Mac, the command is usually **\`python3\`**, not \`python\`. When this course says \`python\`, type \`python3\`.
+
+**Linux**
+
+Most Linux systems already include Python 3. Open a terminal and type \`python3 --version\`. On Ubuntu and Debian, install the extra parts you'll need in Module 2 with:
+
+\`\`\`bash
+sudo apt install python3 python3-venv python3-pip
+\`\`\`
+
+**No computer you can install on?** Skip ahead to lesson 1.2, which introduces the ReactJav sandbox, and lesson 2.2, which introduces Google Colab. Both run Python in your browser. You'll still find it useful to read this lesson, because the terminal and the prompt appear everywhere.
+
+#### 3. Terminal basics
+
+The **terminal** (also called the command line, shell or console) is a window where you type commands as text instead of clicking. Programmers use it all the time, because it's fast and every command can be written down and repeated. It looks plain, but you only need a handful of commands.
+
+The terminal is always "in" one folder, called the **current directory** (directory is another word for folder). Commands work on that folder unless you say otherwise.
+
+| What you want | Windows PowerShell | macOS and Linux |
+|---|---|---|
+| Show the current folder | \`pwd\` | \`pwd\` |
+| List what's in it | \`ls\` or \`dir\` | \`ls\` |
+| Go into a folder | \`cd Documents\` | \`cd Documents\` |
+| Go up one level | \`cd ..\` | \`cd ..\` |
+| Make a new folder | \`mkdir pennywise\` | \`mkdir pennywise\` |
+| Clear the screen | \`cls\` or \`clear\` | \`clear\` |
+| Repeat an earlier command | Up arrow | Up arrow |
+| Finish a name for you | Tab | Tab |
+
+Two keys save a lot of typing. The **up arrow** brings back your last command, and **Tab** completes a folder or file name after you type its first few letters.
+
+**Try it.** Open a terminal and create a folder for this course:
+
+\`\`\`bash
+pwd
+cd Documents
+mkdir python-course
+cd python-course
+pwd
+\`\`\`
+
+The last \`pwd\` should show a path ending in \`python-course\`. You'll keep your work for the whole course here.
+
+A few habits help. Commands are exact: \`cd documents\` may fail where \`cd Documents\` works, and a missing space matters. If a folder name has spaces, put it in quotes: \`cd "My Projects"\`. And if a command seems stuck, **Ctrl+C** stops it.
+
+#### 4. The Python prompt
+
+Type \`python\` (Windows can also use \`py\`; macOS and Linux use \`python3\`) and press Enter. You'll see something like this:
+
+\`\`\`text
+Python 3.13.1 (main, ...) on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+\`\`\`
+
+The **\`>>>\`** is the **Python prompt**. Python is waiting for you to type some code. It runs each line as soon as you press Enter and shows the result. This is also called the **REPL**, short for read, evaluate, print, loop: it reads what you type, works it out, prints the answer and waits for the next line.
+
+**Try it.** Type each line at the prompt and press Enter:
+
+\`\`\`python
+>>> 2 + 3
+5
+>>> 7 * 6
+42
+>>> 10 / 4
+2.5
+>>> 2 ** 10
+1024
+>>> "pennywise"
+'pennywise'
+>>> print("Hello, world!")
+Hello, world!
+\`\`\`
+
+You don't type the \`>>>\`; Python shows it. \`**\` means "to the power of", so \`2 ** 10\` is 2 multiplied by itself ten times. Notice that the prompt shows the value of whatever you type. In a script, which you'll write in lesson 1.2, nothing appears unless you use \`print\`.
+
+Here's how Amara starts. She wants to know how much she spent on Saturday: 12.50 for lunch, 3.20 for the bus and 40 for groceries.
+
+\`\`\`python
+>>> 12.50 + 3.20 + 40
+55.7
+\`\`\`
+
+That's the first version of pennywise: Python as a calculator. Python drops the trailing zero, so 55.70 shows as 55.7. You'll learn to format money properly in Module 4.
+
+**Making mistakes is fine.** Type something Python doesn't understand:
+
+\`\`\`python
+>>> pront("hi")
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    pront("hi")
+    ^^^^^
+NameError: name 'pront' is not defined. Did you mean: 'print'?
+\`\`\`
+
+This is an **error message**. Nothing is broken: Python is telling you it doesn't know a command called \`pront\`, and even suggests what you meant. The last line is the most useful. You'll learn to read error messages properly in lesson 3.2.
+
+To **leave the prompt**, type \`exit()\` and press Enter (or press Ctrl+D on macOS and Linux, or Ctrl+Z then Enter on Windows). You're back at the normal terminal prompt.
+
+The Python prompt is perfect for quick experiments: checking a calculation, or seeing what a piece of code does. But anything you type there is lost when you close it. Real programs are saved in files, which is the subject of the next lesson.
+
+#### Your turn
+
+1. Install Python 3.12 or later, then check the version in a **new** terminal.
+2. Create the \`python-course\` folder in your Documents folder using \`mkdir\` and \`cd\`. Use \`ls\` to check it's there.
+3. Start the Python prompt and use it to work out: the number of seconds in a day (\`60 * 60 * 24\`), what \`17 / 5\` gives, and what \`17 // 5\` and \`17 % 5\` give. Can you guess what \`//\` and \`%\` do? (Module 3 explains them.)
+4. Total a week of your own spending, or Amara's: 12.50, 3.20, 40, 8.75, 22 and 5.
+5. Make a deliberate mistake, such as \`print("hi"\` without the closing bracket. Read the error, then exit the prompt.
+
+#### Key points
+
+- The Python interpreter reads your code and carries it out, one line at a time. Installing Python means installing the interpreter.
+- Use Python 3.12 or later. On Windows, tick **Add python.exe to PATH** if the installer offers it, and use \`py\` if \`python\` doesn't work. On macOS and Linux, type \`python3\`.
+- Always open a new terminal after installing, so it picks up the new commands.
+- The terminal works in a current directory. \`pwd\`, \`ls\`, \`cd\`, \`cd ..\` and \`mkdir\` cover most of what you need. Use the up arrow, Tab and Ctrl+C.
+- \`>>>\` is the Python prompt (the REPL). It runs each line straight away and shows the result. \`exit()\` leaves it.
+- Error messages are normal and helpful. Read the last line first.`,
+            lecture_notes: `#### Key points
+- A program is a list of instructions. The Python interpreter reads them one line at a time and carries them out.
+- Use Python 3.12 or later. Check with \`py --version\` (Windows) or \`python3 --version\` (macOS and Linux).
+- Windows: install from python.org, tick **Add python.exe to PATH** if offered, open a new terminal. Use \`py\` if \`python\` opens the Store.
+- macOS: install from python.org; use \`python3\`. Linux: usually installed; on Ubuntu add \`python3-venv\` and \`python3-pip\`.
+- Terminal: \`pwd\` shows where you are, \`ls\` (or \`dir\`) lists files, \`cd name\` goes in, \`cd ..\` goes up, \`mkdir name\` makes a folder. Up arrow repeats; Tab completes; Ctrl+C stops.
+- The Python prompt (\`>>>\`, the REPL) runs code straight away and shows each value. Leave with \`exit()\`.
+- Operators so far: \`+\`, \`-\`, \`*\`, \`/\`, \`**\` (power).
+- Error messages name the line and the problem. Read the last line first.
+
+#### Words to know
+- **Program:** a list of instructions for a computer, written in a programming language.
+- **Interpreter:** the program that reads Python code and carries it out.
+- **Terminal:** a window where you type commands as text. Also called the command line, shell or console.
+- **Current directory:** the folder the terminal is working in.
+- **PATH:** the list of folders your system searches for commands such as \`python\`.
+- **Python prompt (REPL):** the \`>>>\` prompt, where Python runs each line as you type it.
+- **Error message:** Python's report of what went wrong and on which line.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_01_02',
+            section_id: 'sec_pyb_01',
+            title: '1.2 VS Code, your first script and the ReactJav sandbox',
+            type: 'article',
+            summary: 'Install VS Code and the Python extension, take a tour of the editor, and write your first script. Run it with the Run button and from the terminal. Then open the ReactJav sandbox in the Campus Intranet and run Python in your browser: choose the Python scratchpad, run code, save your work, and learn what the sandbox can and can’t do.',
+            implementation_tip: 'Glance at the bottom right of VS Code before you run anything. It shows which Python will run your code, and the wrong one is behind many confusing errors.',
+            content: `### VS Code, your first script and the ReactJav sandbox
+
+The Python prompt forgets everything when you close it. Real programs live in **files**. In this lesson you'll install **VS Code**, the code editor used throughout this course, write your first Python **script** and run it in two ways. Then you'll meet the **ReactJav sandbox**, which runs Python in your browser with nothing to install. By the end, pennywise will be a file you can run whenever you like.
+
+#### 1. Code editors
+
+You could write Python in Notepad, but a **code editor** makes it much easier. It colours your code so you can see its parts, spots mistakes as you type, suggests names, and runs your program with one click. A code editor with lots of built-in tools is often called an **IDE** (integrated development environment).
+
+This course uses **Visual Studio Code** (VS Code): it's free, runs on Windows, macOS and Linux, and is the most popular editor for Python. Other good choices are **PyCharm** (an IDE made just for Python), **Cursor** (based on VS Code, with built-in AI) and **IDLE** (a very simple editor that comes with Python). The ideas in this lesson work in all of them.
+
+#### 2. Installing VS Code and the Python extension
+
+1. Download VS Code from **code.visualstudio.com** and install it. On Windows, tick **Add to PATH** if it's offered, so you can open folders from the terminal with \`code .\`.
+2. Open VS Code. Click the **Extensions** icon on the left (four small squares), or press Ctrl+Shift+X (Cmd+Shift+X on a Mac).
+3. Search for **Python** and install the extension published by **Microsoft**. It also installs **Pylance**, which checks your code as you type, and the **Python Debugger**, which you'll use in lesson 2.2.
+
+Extensions add features to VS Code. Only install extensions from publishers you trust, because they run on your computer.
+
+#### 3. A tour of the VS Code window
+
+![The VS Code window. On the far left, the activity bar switches between the Explorer, Search, Source Control, Run and Debug, and Extensions. Next to it, the Explorer lists the files in your project folder. The editor in the middle shows the open file, with the Run Python File button at the top right. The terminal panel sits below the editor. The status bar along the bottom shows the Python version VS Code is using.](/lesson-images/python-1-beginner/vscode-layout.svg)
+
+| Part | What it's for |
+|---|---|
+| **Activity bar** | Switches the side panel: Explorer, Search, Source Control (Git), Run and Debug, Extensions |
+| **Explorer** | The files and folders of the project you have open |
+| **Editor** | Where you write code. Each open file gets a tab |
+| **Run Python File button** | The ▷ triangle at the top right of the editor. Runs the current file |
+| **Terminal panel** | A terminal inside VS Code. Open it with **Terminal → New Terminal**, or Ctrl+\\\` (the key above Tab) |
+| **Status bar** | Shows information about your file, including which Python VS Code is using |
+
+The most useful shortcut of all is the **Command Palette**: press **Ctrl+Shift+P** (Cmd+Shift+P on a Mac) and type what you want, such as "Python: Select Interpreter". Every command in VS Code can be found there.
+
+#### 4. Your first script
+
+A **script** is a file of Python code, saved with the extension **\`.py\`**. Python runs it from top to bottom.
+
+1. In VS Code, choose **File → Open Folder** and open the \`python-course\` folder you made in lesson 1.1. (Or, in a terminal in that folder, type \`code .\`.) If VS Code asks whether you trust the authors of the folder, say yes: it's your folder.
+2. Create a folder inside it called \`pennywise\`, and inside that a file called \`pennywise.py\`. You can use the **New Folder** and **New File** icons at the top of the Explorer.
+3. Type this code into \`pennywise.py\`:
+
+\`\`\`python
+# pennywise: Amara's budget tracker, version 1
+print("pennywise")
+print("Saturday's spending:")
+print(12.50 + 3.20 + 40)
+\`\`\`
+
+4. Save the file with **Ctrl+S** (Cmd+S). A white dot on the file's tab means it has unsaved changes. To save automatically, turn on **File → Auto Save**.
+
+The first line is a **comment**. Python ignores everything after a \`#\` on a line. Comments are notes for people, including you in three months' time.
+
+**Choose the interpreter.** Look at the bottom right of the window. VS Code shows the Python version it will use, such as \`3.13.1\`. If it says **Select Interpreter**, or shows an old version, click it and choose the Python you installed in lesson 1.1. You can also find this in the Command Palette as **Python: Select Interpreter**.
+
+#### 5. Running the script, two ways
+
+**Way 1: the Run button.** Click the ▷ **Run Python File** button at the top right of the editor. VS Code opens the terminal panel and runs your file:
+
+\`\`\`text
+pennywise
+Saturday's spending:
+55.7
+\`\`\`
+
+**Way 2: the terminal.** Open a terminal (in VS Code, **Terminal → New Terminal**), make sure you're in the \`pennywise\` folder, and type:
+
+\`\`\`bash
+cd pennywise
+python pennywise.py
+\`\`\`
+
+On Windows you can also type \`py pennywise.py\`; on macOS and Linux, type \`python3 pennywise.py\`. You'll get the same output. Both ways do exactly the same thing: the Run button simply types a command like this one for you. It's worth knowing the terminal way, because it works everywhere, even on a computer with no editor.
+
+**Scripts need \`print\`.** At the Python prompt, typing \`12.50 + 3.20 + 40\` showed the answer. In a script, a line like that is worked out and then thrown away, so nothing appears. Use \`print()\` for anything you want to see.
+
+**Try it.** Add a fourth \`print\` line that shows Sunday's total: 9.80 for a cinema ticket and 4.50 for coffee. Run the script again. Then remove a closing bracket on purpose, save, and look at what happens: VS Code underlines the problem in red before you even run it, and running it gives a \`SyntaxError\`.
+
+#### 6. The ReactJav sandbox: Python in your browser
+
+The **ReactJav sandbox** is a code editor in the Campus Intranet that runs Python inside your web browser. There's nothing to install and nothing to set up, so it's ideal for the **Try it** steps and the practice labs, or for practising on a computer that isn't yours.
+
+![The ReactJav sandbox page. At the top, language tabs: choose Python 3. Below them, the template list, where you choose Python • Scratchpad & Free Practice, and the buttons for font size, Reset, Copy, Save and Run Code. The editor shows main.py. The Terminal / Console panel below it shows your output and errors. The Challenge Brief panel on the left describes the template and can be hidden.](/lesson-images/python-1-beginner/sandbox-tour.svg)
+
+**Opening the sandbox**
+
+1. Sign in to ReactJav AI Academy.
+2. In the navigation bar at the top, open the **Campus Intranet** menu and choose **IDE Sandbox**. (On a phone, open the menu and look under **Campus Intranet**.) The page is called **Campus Engineering IDE & Sandbox**.
+3. Under the title, click the **Python 3** tab.
+4. In the template list, choose **Python • Scratchpad & Free Practice**. This gives you a file called \`main.py\` with a little sample code. The other Python templates are bigger worked examples you can explore later.
+
+The sandbox is part of the Campus Intranet, which is open to students with an active course pass. If it says your access is restricted, do the course on your own computer, or use Google Colab (lesson 2.2).
+
+**Running code**
+
+1. Click in the editor, select all the sample code (Ctrl+A) and delete it.
+2. Type your code, for example the pennywise script from section 4.
+3. Click **Run Code**, or press **Ctrl+Enter**.
+4. Read the result in the **Terminal / Console** panel below the editor. Error messages appear there too.
+
+The **first run takes a few seconds**, because your browser downloads Python itself. After that, runs are quick. Each run starts fresh: variables from your last run are gone, exactly as when you run a script on your computer.
+
+**The buttons**
+
+| Button | What it does |
+|---|---|
+| **Run Code** (or Ctrl+Enter) | Runs everything in the editor |
+| **Save** | Downloads your code as a \`.py\` file. You can open it in VS Code later |
+| **Copy** | Copies your code to the clipboard, for example to paste into the lesson's Q&A |
+| **Reset** | Puts the template's original code back. It asks first, because your own code is replaced |
+| **− and +** (beside the font size) | Make the code smaller or larger |
+| **Copy Output** and **Clear Console** | Copy or clear what's in the Terminal / Console panel |
+| **Hide Challenge Brief** | Hides the side panel to give the editor more room |
+
+**Your work is saved as you type**, in this browser, separately for each template. Close the tab and come back tomorrow, and your code is still there. It's only kept in this browser on this computer, though, so use **Save** to download anything you want to keep.
+
+**Try it.** Open the sandbox, choose the scratchpad, and run:
+
+\`\`\`python
+print("Hello from the sandbox!")
+print("Seconds in a week:", 60 * 60 * 24 * 7)
+name = input("What's your name? ")
+print("Nice to meet you,", name)
+\`\`\`
+
+When the program reaches \`input\`, a small box opens in your browser asking for your name. Type it and click OK. What you typed appears in the output, just as it would in a terminal. You'll learn about \`input\` properly in lesson 3.2.
+
+**What the sandbox can't do**
+
+The sandbox runs a full version of Python 3.12, but because it lives inside a web page it has some limits:
+
+- **One file.** You always work in \`main.py\`. Programs made of several files (Module 10) need your own computer.
+- **No terminal.** You can't type commands such as \`pip install\`. Many popular packages, including \`numpy\` and \`pandas\`, load automatically when you \`import\` them. Packages that need the internet, such as \`requests\`, don't work.
+- **Files don't last.** Your program can create and read files, but they disappear when you reload the page.
+- **A loop that never ends freezes the tab.** If the page stops responding, close or reload the tab. Your code is saved, so fix the loop and run again.
+- **Charts don't display.** Use Google Colab (lesson 2.2) for charts.
+
+#### 7. Which should you use?
+
+| Situation | Best choice |
+|---|---|
+| A quick check: "what does this line do?" | The Python prompt, or the sandbox |
+| A Try it step or a lab exercise | The sandbox or VS Code: your choice |
+| A project with several files, such as pennywise in Module 10 | VS Code on your own computer |
+| Installing packages, or saving your work with Git | VS Code on your own computer |
+| No computer of your own, or you can't install software | The sandbox, or Google Colab |
+| Charts and data exploration | A notebook: Jupyter in VS Code, or Colab |
+
+You're encouraged to work in VS Code as much as you can, because that's how real projects are built. The sandbox is there whenever it's more convenient.
+
+#### Your turn
+
+1. Install VS Code and the Python extension, and open your \`python-course\` folder.
+2. Create \`pennywise/pennywise.py\` with Amara's script. Run it with the Run button **and** from the terminal.
+3. Add lines that print a total for each day of a weekend, with a heading for each. Run it again.
+4. Open the ReactJav sandbox, choose **Python • Scratchpad & Free Practice**, and run the same script there. Then click **Save** and open the downloaded file in VS Code.
+5. Write a three-line script that prints your name, your favourite food, and the result of \`365 * 24\`. Run it wherever you like.
+
+#### Key points
+
+- A script is a \`.py\` file that Python runs from top to bottom. In a script, use \`print()\` to show results.
+- VS Code with Microsoft's Python extension is the editor for this course. Check the Python version in the status bar; change it with **Python: Select Interpreter**.
+- Run a script with the ▷ **Run Python File** button, or in a terminal with \`python file.py\` (\`py\` on Windows, \`python3\` on macOS and Linux).
+- \`#\` starts a comment, which Python ignores.
+- The ReactJav sandbox (Campus Intranet → IDE Sandbox → Python 3 → Python • Scratchpad & Free Practice) runs Python in your browser. Run with **Run Code** or Ctrl+Enter. Output appears in the Terminal / Console panel.
+- The sandbox saves your draft as you type. **Save** downloads a \`.py\` file; **Reset** restores the template's code.
+- Sandbox limits: one file, no terminal or pip, files vanish on reload, endless loops freeze the tab, no charts.`,
+            lecture_notes: `#### Key points
+- Code editor: VS Code, plus the Python extension from Microsoft (includes Pylance and the Python Debugger). Alternatives: PyCharm, Cursor, IDLE.
+- VS Code parts: activity bar, Explorer, editor, Run Python File button (▷), terminal panel (Ctrl+\\\`), status bar. The Command Palette is Ctrl+Shift+P.
+- A script is a \`.py\` file. Save with Ctrl+S, or turn on File → Auto Save.
+- Choose the Python version with **Python: Select Interpreter** (or click the version in the status bar).
+- Run a script: the ▷ button, or \`python pennywise.py\` in the terminal (\`py\` on Windows, \`python3\` on macOS and Linux).
+- In a script, only \`print()\` shows results. \`#\` starts a comment.
+- Sandbox: Campus Intranet → IDE Sandbox → **Python 3** → **Python • Scratchpad & Free Practice** → type code → **Run Code** or Ctrl+Enter → output in **Terminal / Console**.
+- Sandbox buttons: Save (downloads a \`.py\` file), Copy, Reset (restores the template, asks first), font size, Copy Output, Clear Console. Drafts autosave in your browser.
+- Sandbox limits: only \`main.py\`; no pip; numpy and pandas load on import, internet packages don't work; files vanish on reload; an endless loop freezes the tab (reload it; your draft is kept); no charts; \`input()\` opens a browser box.
+
+#### Words to know
+- **Code editor:** a program for writing code, with colours, error checking and suggestions.
+- **IDE:** integrated development environment, an editor with many built-in tools such as a debugger.
+- **Extension:** an add-on that gives VS Code new features.
+- **Script:** a file of Python code, ending in \`.py\`, run from top to bottom.
+- **Comment:** text after \`#\` that Python ignores; a note for people.
+- **Interpreter (in VS Code):** the installed Python that VS Code uses to run your code.
+- **Sandbox:** a safe, separate place to run code. The ReactJav sandbox runs Python inside your browser.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_01_03',
+            section_id: 'sec_pyb_01',
+            title: '1.3 Practice lab: your toolkit',
+            type: 'article',
+            summary: 'Ten exercises to get comfortable with the terminal, the Python prompt, VS Code and the ReactJav sandbox: create folders, calculate, fix broken scripts, print a receipt and a banner, and convert units. Hints and full solutions are at the end.',
+            implementation_tip: 'Python reports one error at a time. Fix the first, run again, and read the next: that loop is normal, not a sign you’re doing it wrong.',
+            content: `### Practice lab: your toolkit
+
+This lab gets you comfortable with the tools from Module 1: the terminal, the Python prompt, VS Code and the ReactJav sandbox. The Python itself is simple, so you can focus on the tools.
+
+**How to do the labs.** Work through the exercises in order. Each has a **hint** if you get stuck. Full solutions, with explanations, are in the **Solutions** section at the end of the lab. Give every exercise a real try before you look: a wrong answer you worked out yourself teaches you more than a right answer you read. You can do the Python exercises in VS Code or in the ReactJav sandbox (Campus Intranet → IDE Sandbox → Python 3 → Python • Scratchpad & Free Practice).
+
+| Level | What to expect |
+|---|---|
+| **Warm-up** | Short exercises that use one idea from the lessons |
+| **Core** | The main skills of the module |
+| **Challenge** | Harder exercises that make you think, or combine ideas |
+
+#### Warm-up
+
+**Exercise 1: The terminal.** In a terminal, go to your \`python-course\` folder, make a new folder called \`lab1\`, go into it, and show the full path of where you are. Then go back up to \`python-course\` and list its contents to check \`lab1\` is there.
+
+*Hint:* you need \`cd\`, \`mkdir\`, \`pwd\`, \`cd ..\` and \`ls\` (or \`dir\` on Windows).
+
+**Exercise 2: The calculator.** Start the Python prompt and work out:
+
+- the number of hours in a year (365 days)
+- 2 to the power of 16
+- 100 divided by 8
+
+Then leave the prompt.
+
+*Hint:* \`**\` means "to the power of". Leave with \`exit()\`.
+
+**Exercise 3: Your first file.** In VS Code, create \`lab1/hello.py\` that prints three lines: your name, the city you live in, and the sentence \`I am learning Python.\` Run it with the ▷ button.
+
+*Hint:* each line needs its own \`print("...")\`, with the text inside quotes.
+
+#### Core
+
+**Exercise 4: Find the mistakes.** This script has three mistakes. Run it, read each error, and fix them one at a time until it prints \`Python is fun\` and then \`Total: 17\`.
+
+\`\`\`python
+Print("Python is fun")
+print("Total:" 12 + 5)
+print("Done)
+\`\`\`
+
+*Hint:* Python is case-sensitive. Separate the things you give \`print\` with commas. Every opening quote needs a closing quote.
+
+**Exercise 5: Prompt or script?** Save this as \`lab1/predict.py\`. Before you run it, write down exactly what you expect to see. Then run it and compare.
+
+\`\`\`python
+10 + 5
+print(10 + 5)
+"hello"
+print("hello")
+\`\`\`
+
+*Hint:* think about what the Python prompt shows automatically, and what a script shows.
+
+**Exercise 6: A receipt.** Write a script \`lab1/receipt.py\` that prints this receipt for Amara's Saturday. Python should work out the total: don't type 55.7 yourself.
+
+\`\`\`text
+pennywise receipt
+Lunch 12.5
+Bus 3.2
+Groceries 40
+Total 55.7
+\`\`\`
+
+*Hint:* \`print("Lunch", 12.50)\` prints the word, a space and the number.
+
+**Exercise 7: The sandbox.** Open the ReactJav sandbox, choose **Python • Scratchpad & Free Practice**, delete the sample code and run your \`receipt.py\` code there. Then:
+
+1. Click **Save** and find the downloaded file.
+2. Reload the page. Is your code still there?
+3. Click **Reset**. What happens to your code?
+
+*Hint:* the sandbox saves drafts in your browser as you type.
+
+**Exercise 8: A banner.** Print this banner, exactly as shown:
+
+\`\`\`text
++------------------+
+|    pennywise     |
+|  budget tracker  |
++------------------+
+\`\`\`
+
+*Hint:* each line is one \`print\`. Spaces inside the quotes are printed exactly as you type them.
+
+#### Challenge
+
+**Exercise 9: Unit converter.** Write \`lab1/convert.py\` that prints two conversions, with Python doing the maths:
+
+- 5 kilometres in miles (1 kilometre is 0.621371 miles)
+- 30 degrees Celsius in Fahrenheit (multiply by 9, divide by 5, then add 32)
+
+Your output should look like this:
+
+\`\`\`text
+5 km in miles: 3.106855
+30 C in F: 86.0
+\`\`\`
+
+*Hint:* \`print("5 km in miles:", 5 * 0.621371)\`.
+
+**Exercise 10: Amara's week.** Amara spent 12.50, 3.20, 40, 8.75, 22 and 5 this week, and nothing on the seventh day. Write a script that prints her total for the week and her average spending per day over all 7 days. Use brackets so that Python adds before it divides.
+
+*Hint:* \`(a + b) / 7\` adds first. Without the brackets, Python divides first.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`bash
+cd Documents/python-course
+mkdir lab1
+cd lab1
+pwd
+cd ..
+ls
+\`\`\`
+
+\`pwd\` should show a path ending in \`python-course/lab1\` (on Windows, \`python-course\\lab1\`). \`ls\` lists \`lab1\` among the contents of \`python-course\`. If \`cd Documents/python-course\` fails, use \`pwd\` to see where you are first: your terminal may already be somewhere else.
+
+**Exercise 2**
+
+\`\`\`python
+>>> 365 * 24
+8760
+>>> 2 ** 16
+65536
+>>> 100 / 8
+12.5
+>>> exit()
+\`\`\`
+
+**Exercise 3**
+
+\`\`\`python
+print("Amara")
+print("Leeds")
+print("I am learning Python.")
+\`\`\`
+
+Use your own name and city. If nothing appears when you click ▷, check that you saved the file and that the terminal panel is open.
+
+**Exercise 4**
+
+\`\`\`python
+print("Python is fun")
+print("Total:", 12 + 5)
+print("Done")
+\`\`\`
+
+\`\`\`text
+Python is fun
+Total: 17
+Done
+\`\`\`
+
+Three fixes: \`Print\` must be \`print\` (Python is case-sensitive, so it doesn't recognise \`Print\`); a comma is needed between \`"Total:"\` and \`12 + 5\`; and the text \`"Done"\` needs a closing quote. Notice that Python reports only one error at a time, so you fix one, run again and find the next. That's normal.
+
+**Exercise 5**
+
+\`\`\`text
+15
+hello
+\`\`\`
+
+Only the two \`print\` lines produce output. In a script, \`10 + 5\` is worked out and then thrown away, and so is \`"hello"\`. The Python prompt shows the value of every line, but a script doesn't. This is the most common surprise for beginners moving from the prompt to files.
+
+**Exercise 6**
+
+\`\`\`python
+print("pennywise receipt")
+print("Lunch", 12.50)
+print("Bus", 3.20)
+print("Groceries", 40)
+print("Total", 12.50 + 3.20 + 40)
+\`\`\`
+
+\`\`\`text
+pennywise receipt
+Lunch 12.5
+Bus 3.2
+Groceries 40
+Total 55.7
+\`\`\`
+
+Python shows 12.50 as 12.5 because the trailing zero doesn't change the number. In Module 4 you'll learn to show money with two decimal places.
+
+**Exercise 7**
+
+1. Save downloads a file called something like \`reactjav_py-blank.py\`. You can open it in VS Code.
+2. Yes. The sandbox saves your draft in your browser as you type, so it survives a reload. It's only stored in that browser, though, which is why Save is useful.
+3. Reset asks you to confirm, then puts the template's sample code back. Your own code in the editor is replaced, so save anything you want to keep first.
+
+**Exercise 8**
+
+\`\`\`python
+print("+------------------+")
+print("|    pennywise     |")
+print("|  budget tracker  |")
+print("+------------------+")
+\`\`\`
+
+The spaces inside the quotes are part of the text, so they're printed exactly. Count them carefully to make the right-hand edges line up.
+
+**Exercise 9**
+
+\`\`\`python
+print("5 km in miles:", 5 * 0.621371)
+print("30 C in F:", 30 * 9 / 5 + 32)
+\`\`\`
+
+\`\`\`text
+5 km in miles: 3.106855
+30 C in F: 86.0
+\`\`\`
+
+\`30 * 9 / 5 + 32\` works left to right for \`*\` and \`/\`, then adds: 270, then 54.0, then 86.0. Division with \`/\` always gives a decimal number, which is why the answer is \`86.0\` rather than \`86\`. Module 3 explains why.
+
+**Exercise 10**
+
+\`\`\`python
+print("Week total:", 12.50 + 3.20 + 40 + 8.75 + 22 + 5)
+print("Average per day:", (12.50 + 3.20 + 40 + 8.75 + 22 + 5) / 7)
+\`\`\`
+
+\`\`\`text
+Week total: 91.45
+Average per day: 13.064285714285715
+\`\`\`
+
+Without the brackets, Python would divide only the 5 by 7 and add that to the rest, because division happens before addition. The long decimal is correct; you'll learn to round it in Module 4. Typing the same numbers twice is clumsy, too: in Module 3 you'll store the total in a **variable** and reuse it.`,
+            lecture_notes: `#### Key points
+- Labs have Warm-up, Core and Challenge exercises. Try each one before reading its solution.
+- \`pwd\`, \`ls\`, \`cd\`, \`cd ..\` and \`mkdir\` move you around and create folders.
+- Python is case-sensitive: \`Print\` is not \`print\`.
+- Separate the values you give \`print\` with commas; it puts a space between them.
+- Every opening quote and bracket needs a closing one.
+- Python reports one error at a time. Fix it, run again, repeat.
+- A script only shows what you \`print\`. The prompt shows every value.
+- \`*\` and \`/\` happen before \`+\` and \`-\`. Use brackets to change the order.
+- \`/\` always gives a decimal number, such as \`86.0\`.
+
+#### Words to know
+- **Case-sensitive:** treating capital and small letters as different, so \`Print\` and \`print\` are different names.
+- **Syntax error:** a mistake in how code is written, such as a missing quote, that stops Python running it at all.
+- **Order of operations:** the rule that some operations, such as multiplication, happen before others, such as addition.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_01_04',
+            section_id: 'sec_pyb_01',
+            title: '1.4 Module 1 quiz',
+            type: 'quiz',
+            summary: 'Five questions on installing Python, the terminal, VS Code and the sandbox. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_01',
+                lesson_id: 'les_pyb_01_04',
+                question: 'On Windows, typing python opens the Microsoft Store instead of Python. What is the simplest fix?',
+                options: [
+                  'Use the py command, which the python.org installer sets up',
+                  'Uninstall Windows and install Linux instead',
+                  'Rename every Python file so it ends in .exe',
+                  'Open the Microsoft Store and buy a paid copy of Python from it',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_02',
+                lesson_id: 'les_pyb_01_04',
+                question: 'Which terminal command takes you up one folder?',
+                options: [
+                  'cd ~',
+                  'cd ..',
+                  'ls ..',
+                  'pwd ..',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_03',
+                lesson_id: 'les_pyb_01_04',
+                question: 'A script contains only the line 10 + 5. What does running it show?',
+                options: [
+                  '15',
+                  '10 + 5',
+                  'Nothing at all',
+                  'An error message',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_04',
+                lesson_id: 'les_pyb_01_04',
+                question: 'How do you run code in the ReactJav sandbox?',
+                options: [
+                  'Type python main.py into the Challenge Brief panel',
+                  'Save the file, then reload the sandbox page',
+                  'Press the Reset button and then the Save button',
+                  'Click Run Code or press Ctrl+Enter',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_05',
+                lesson_id: 'les_pyb_01_04',
+                question: 'Which is a limit of the ReactJav sandbox?',
+                options: [
+                  'Files your program creates disappear when you reload the page',
+                  'It can only run programs that are one line long',
+                  'It runs Python 2 rather than Python 3',
+                  'It can’t show the output of the print function anywhere on the page',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_02',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 2: Your Python toolkit, part 2',
+        position: 3,
+        lessons: [
+          {
+            id: 'les_pyb_02_01',
+            section_id: 'sec_pyb_02',
+            title: '2.1 Packages, pip and virtual environments',
+            type: 'article',
+            summary: 'Learn the difference between the standard library and packages from PyPI, and install packages with pip. Create, activate and use a virtual environment for each project, record your packages in requirements.txt and rebuild them anywhere. Then meet uv, a fast tool that does all of this in one.',
+            implementation_tip: 'If you see ModuleNotFoundError for a package you know you installed, check which Python is running before you reinstall anything. It is almost always the wrong environment.',
+            content: `### Packages, pip and virtual environments
+
+Python comes with a lot built in, but much of its power comes from **packages**: code that other people have written and shared for free. In this lesson you'll install packages with **pip**, keep each project's packages separate with **virtual environments**, record them in a **requirements file**, and meet **uv**, a newer tool that does all of this in one. These are the everyday tools of every Python developer.
+
+#### 1. Modules, the standard library and packages
+
+A **module** is a file of Python code you can use in your own program with \`import\`. Python ships with hundreds of them, called the **standard library**. You'll use them throughout the course. For example:
+
+\`\`\`python
+import random
+import math
+
+print(random.randint(1, 6))   # roll a die: a whole number from 1 to 6
+print(math.sqrt(81))          # square root
+\`\`\`
+
+\`\`\`text
+4
+9.0
+\`\`\`
+
+The roll will give a different number each time you run it. The standard library is always there: nothing to install.
+
+A **package** is a bundle of modules you install separately. People publish packages on the **Python Package Index**, called **PyPI** (pypi.org), which holds over half a million of them: \`numpy\` and \`pandas\` for data, \`requests\` for the web, \`rich\` for colourful terminal output, and the libraries used for AI. The tool that installs them is called **pip**, and it comes with Python.
+
+#### 2. Why you need virtual environments
+
+You could install every package into your main Python, but that causes trouble quickly. Say project A needs version 1 of a package and project B needs version 2: only one can be installed at a time. Your main Python also fills up with packages you no longer remember installing. On some systems, such as many Linux computers and Macs with Python from Homebrew, pip refuses to install into the main Python at all, with an error that says **externally-managed-environment**.
+
+The answer is a **virtual environment**: a private folder of packages for one project. Each project gets its own, so projects can't interfere with each other, and you can delete one and recreate it at any time.
+
+![Virtual environments keep projects apart. Without them, every project shares one Python and its packages, so two projects that need different versions of the same package clash. With them, each project folder has its own .venv folder holding its own copy of Python's tools and exactly the packages that project needs: pennywise has rich 15, and an older project keeps rich 13.](/lesson-images/python-1-beginner/venv-isolation.svg)
+
+#### 3. Creating and using a virtual environment
+
+Open a terminal in your \`pennywise\` folder (in VS Code, **Terminal → New Terminal** opens one in the folder you have open). Then:
+
+**1. Create it.** This makes a folder called \`.venv\` inside your project. The dot at the start is a convention that marks it as a tool's folder, not your code.
+
+\`\`\`bash
+python -m venv .venv
+\`\`\`
+
+(Use \`py -m venv .venv\` on Windows if \`python\` doesn't work, and \`python3 -m venv .venv\` on macOS and Linux.)
+
+**2. Activate it.** This tells your terminal to use the environment's Python and pip.
+
+| System | Command to activate |
+|---|---|
+| Windows PowerShell | \`.venv\\Scripts\\Activate.ps1\` |
+| Windows Command Prompt | \`.venv\\Scripts\\activate.bat\` |
+| macOS and Linux | \`source .venv/bin/activate\` |
+
+When it's active, the prompt starts with **\`(.venv)\`**. From now on in this terminal, \`python\` and \`pip\` mean the environment's versions, even on a Mac.
+
+If PowerShell says that **running scripts is disabled on this system**, run this once, then activate again:
+
+\`\`\`bash
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+\`\`\`
+
+**3. Deactivate it** when you're done by typing \`deactivate\`. Closing the terminal does the same.
+
+**VS Code and your environment.** VS Code usually notices a new \`.venv\` and asks whether to use it. If not, open the Command Palette (Ctrl+Shift+P), choose **Python: Select Interpreter** and pick the one marked \`.venv\`. Once it's selected, the ▷ button and new terminals use the environment automatically.
+
+#### 4. Installing packages with pip
+
+With the environment active, install a package:
+
+\`\`\`bash
+python -m pip install rich
+\`\`\`
+
+pip downloads \`rich\` from PyPI, along with any packages it depends on, and installs them into \`.venv\`. Writing \`python -m pip\` rather than just \`pip\` makes sure you use the pip that belongs to the Python you're running. It avoids a common mix-up where pip installs into one Python and your code runs with another.
+
+**Try it.** Create \`fancy.py\` in your \`pennywise\` folder:
+
+\`\`\`python
+from rich import print
+
+print("[bold green]pennywise[/bold green] is ready!")
+print("Saturday's spending:", 12.50 + 3.20 + 40)
+\`\`\`
+
+Run it. The title appears in bold green. Now deactivate the environment and run the file again with your main Python: you'll get \`ModuleNotFoundError: No module named 'rich'\`, because \`rich\` is only installed in the environment. That error is the most common sign that you're using the wrong Python or forgot to activate.
+
+Other useful pip commands:
+
+| Command | What it does |
+|---|---|
+| \`python -m pip list\` | Lists the installed packages and versions |
+| \`python -m pip show rich\` | Shows details of one package |
+| \`python -m pip install rich==15.0.0\` | Installs one exact version |
+| \`python -m pip install --upgrade rich\` | Upgrades to the newest version |
+| \`python -m pip uninstall rich\` | Removes a package |
+
+**Be careful what you install.** Anyone can publish on PyPI, and attackers sometimes publish packages with names one letter away from popular ones, hoping you'll mistype. Copy package names from the official documentation, and check a package's page on pypi.org before installing something you haven't heard of.
+
+#### 5. Recording your packages: requirements.txt
+
+How does someone else, or you on another computer, get the same packages? You write them down in a **requirements file**:
+
+\`\`\`bash
+python -m pip freeze > requirements.txt
+\`\`\`
+
+\`pip freeze\` lists every installed package with its exact version, and \`>\` saves that list into a file. The file looks something like this:
+
+\`\`\`text
+markdown-it-py==4.4.0
+mdurl==0.1.2
+Pygments==2.21.0
+rich==15.0.0
+\`\`\`
+
+(\`rich\` needs the other three, directly or through each other, so pip installed them too.) To recreate the environment anywhere, create and activate a new virtual environment, then:
+
+\`\`\`bash
+python -m pip install -r requirements.txt
+\`\`\`
+
+This is why you **never share or save the \`.venv\` folder** itself. It's large, it only works on the computer that made it, and it can always be rebuilt from \`requirements.txt\`. In lesson 2.2 you'll tell Git to ignore it.
+
+#### 6. uv: one fast tool for everything
+
+**uv** is a newer tool that does the work of \`venv\` and \`pip\`, and more, in one command, and does it much faster. Many Python developers now use it, and the later courses in this series do too. It's worth knowing both: pip and venv come with every Python, and you'll see them in countless tutorials.
+
+Install uv (instructions are at docs.astral.sh/uv):
+
+\`\`\`bash
+# Windows PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+# macOS and Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+\`\`\`
+
+Then, in a new terminal:
+
+\`\`\`bash
+uv init budget-demo     # create a project folder with the files it needs
+cd budget-demo
+uv add rich             # install a package and record it
+uv run main.py          # run code using the project's environment
+\`\`\`
+
+| uv | What it does | The pip and venv way |
+|---|---|---|
+| \`uv init name\` | Creates a project with a \`pyproject.toml\` file | \`mkdir\`, then \`python -m venv .venv\` |
+| \`uv add rich\` | Installs a package and records it in \`pyproject.toml\` | \`pip install rich\`, then \`pip freeze\` |
+| \`uv run file.py\` | Runs code in the project's environment, creating it if needed | Activate, then \`python file.py\` |
+| \`uv sync\` | Recreates the environment exactly from the project's files | \`pip install -r requirements.txt\` |
+| \`uv python install 3.13\` | Installs a version of Python itself | Download an installer |
+
+With uv you rarely need to activate anything: \`uv run\` always uses the right environment. Its \`pyproject.toml\` and \`uv.lock\` files do the job of \`requirements.txt\`.
+
+For the rest of this course you can use either way. The lessons show pip and venv, because they come with Python.
+
+#### Your turn
+
+1. In your \`pennywise\` folder, create a virtual environment, activate it, and check the prompt shows \`(.venv)\`.
+2. Install \`rich\` and run \`fancy.py\`. Then deactivate and run it again to see the \`ModuleNotFoundError\`.
+3. Save your packages to \`requirements.txt\` and open the file in VS Code.
+4. In VS Code, select the \`.venv\` interpreter and run \`fancy.py\` with the ▷ button.
+5. Install uv and try \`uv init\`, \`uv add rich\` and \`uv run\` in a new folder.
+
+#### Key points
+
+- The **standard library** comes with Python; use it with \`import\`. **Packages** come from **PyPI** and are installed with **pip**.
+- A **virtual environment** is a private folder of packages for one project. Create one with \`python -m venv .venv\`.
+- Activate it with \`.venv\\Scripts\\Activate.ps1\` (PowerShell) or \`source .venv/bin/activate\` (macOS and Linux). The prompt shows \`(.venv)\`. \`deactivate\` turns it off.
+- Install with \`python -m pip install name\`. \`ModuleNotFoundError\` usually means the wrong Python or an inactive environment.
+- \`pip freeze > requirements.txt\` records your packages; \`pip install -r requirements.txt\` recreates them. Never share the \`.venv\` folder.
+- **uv** does it all in one fast tool: \`uv init\`, \`uv add\`, \`uv run\`, \`uv sync\`.
+- Check package names before installing: look-alike names can be malicious.`,
+            lecture_notes: `#### Key points
+- Module: a file of Python code you \`import\`. Standard library: the modules that come with Python, such as \`random\` and \`math\`.
+- Package: installable code from PyPI (pypi.org). pip installs packages.
+- Virtual environment: a private set of packages for one project, in a \`.venv\` folder. Avoids version clashes and \`externally-managed-environment\` errors.
+- Create: \`python -m venv .venv\`. Activate: \`.venv\\Scripts\\Activate.ps1\` (PowerShell), \`.venv\\Scripts\\activate.bat\` (Command Prompt), \`source .venv/bin/activate\` (macOS and Linux). Leave: \`deactivate\`.
+- PowerShell "running scripts is disabled": \`Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser\`, once.
+- In VS Code: **Python: Select Interpreter** → \`.venv\`.
+- \`python -m pip install / list / show / uninstall / install --upgrade\`; \`name==1.2.3\` pins a version.
+- \`python -m pip freeze > requirements.txt\`; \`python -m pip install -r requirements.txt\`. Don't share \`.venv\`.
+- uv: \`uv init\`, \`uv add\`, \`uv run\`, \`uv sync\`, \`uv python install\`. Uses \`pyproject.toml\` and \`uv.lock\`.
+
+#### Words to know
+- **Module:** a file of Python code that other code can \`import\`.
+- **Standard library:** the collection of modules that comes with Python.
+- **Package:** a bundle of modules, usually installed from PyPI.
+- **PyPI:** the Python Package Index, the public store of Python packages.
+- **pip:** the tool that installs packages from PyPI.
+- **Virtual environment:** a private folder of packages for one project.
+- **Dependency:** a package that another package or project needs in order to work.
+- **requirements.txt:** a file listing a project's packages and versions.
+- **uv:** a fast all-in-one tool for Python projects, environments and packages.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_02_02',
+            section_id: 'sec_pyb_02',
+            title: '2.2 Notebooks, Colab, Git, the debugger and AI assistants',
+            type: 'article',
+            summary: 'Run code in Jupyter notebooks in VS Code and in Google Colab, and learn the one trap of notebooks. Save your work with Git and publish it to GitHub. Pause a program with the debugger to find a bug line by line. Finally, learn to use AI assistants as a tutor rather than a shortcut.',
+            implementation_tip: 'Run git status before every commit. If .venv or a file with a password in it appears in the list, stop and fix your .gitignore first.',
+            content: `### Notebooks, Colab, Git, the debugger and AI assistants
+
+This lesson finishes your toolkit with five tools you'll use for the rest of your Python life. **Jupyter notebooks** let you mix code, results and notes. **Google Colab** runs notebooks in your browser. **Git** and **GitHub** save every version of your work. The **debugger** lets you pause a program and look inside it. And **AI assistants** can help you learn faster, if you use them well. You don't need to master any of them today: the goal is to know what each one is for and to have used it once.
+
+#### 1. Jupyter notebooks
+
+A **notebook** (a file ending in \`.ipynb\`) is a document made of **cells**. A **code cell** holds Python; when you run it, the result appears right underneath. A **Markdown cell** holds formatted notes: headings, lists and explanations. Notebooks are the standard tool for data analysis and AI work, because you can try something, see the result, and try the next thing, with your notes alongside.
+
+**Notebooks in VS Code**
+
+1. Install the **Jupyter** extension by Microsoft, in the same way as the Python extension.
+2. Open the Command Palette (Ctrl+Shift+P) and choose **Create: New Jupyter Notebook**.
+3. Click **Select Kernel** at the top right and choose your \`.venv\` environment. (The **kernel** is the Python that runs the notebook's code.) If VS Code offers to install \`ipykernel\`, accept: the notebook needs it.
+4. Type code in the first cell and press **Shift+Enter** to run it and move to the next cell.
+5. Use **+ Code** and **+ Markdown** to add cells, and save the notebook with Ctrl+S.
+
+**Try it.** In a new notebook, run these as three separate cells:
+
+\`\`\`python
+spent = 12.50 + 3.20 + 40
+\`\`\`
+
+\`\`\`python
+spent
+\`\`\`
+
+\`\`\`python
+spent / 3
+\`\`\`
+
+The second cell shows \`55.7\`: like the Python prompt, a notebook shows the value of a cell's last line, without \`print\`. The third cell can use \`spent\` because it was created in the first.
+
+**The one thing to watch.** A notebook remembers everything you've run, in the order you ran it, not the order on the page. Run cells out of order, or delete a cell, and the results can stop making sense. The number beside each cell, such as \`[3]\`, shows the order they ran in. When in doubt, choose **Restart** and then **Run All**: the notebook runs from top to bottom on a clean slate, as a script would.
+
+#### 2. Google Colab
+
+**Google Colab** (colab.research.google.com) runs notebooks on Google's computers, in your browser. You need a free Google account and nothing else. It's useful when you can't install software, and in later courses for its free GPUs, which train AI models far faster than an ordinary laptop.
+
+1. Go to **colab.research.google.com** and sign in.
+2. Choose **New notebook**.
+3. Type code in the cell and click the ▷ button beside it, or press Shift+Enter. The first run takes a few seconds while Colab connects you to a computer.
+
+Colab already has many packages installed, including \`numpy\`, \`pandas\` and the main AI libraries. To install another, start a cell with \`!\`, which runs a terminal command:
+
+\`\`\`text
+!pip install rich
+\`\`\`
+
+Two things to know about Colab. Your **notebooks** are saved to a **Colab Notebooks** folder in your Google Drive. But the **computer** you're connected to is temporary: files you upload or create there, and packages you install, disappear when the session ends after a period of inactivity. Save anything important to Drive, or download it. And because your code runs on Google's computers, don't put private data in a Colab notebook unless you're allowed to.
+
+#### 3. Git and GitHub
+
+**Git** is a **version control** system: it records snapshots of your project, called **commits**, so you can see what changed, when and why, and go back to any earlier version. It's like an unlimited undo with labels. **GitHub** is a website that stores Git projects online, so you have a backup, can share your work, and can work with other people. Every professional developer uses Git.
+
+![The Git workflow. You change files in your project folder. git add chooses which changes go into the next snapshot, placing them in the staging area. git commit saves the staged changes as a commit in the project's history, with a message. git push copies your commits to GitHub, which keeps an online copy for backup and sharing.](/lesson-images/python-1-beginner/git-workflow.svg)
+
+**Set Git up once**
+
+Download Git from **git-scm.com** (on a Mac, typing \`git --version\` in Terminal offers to install it). Then tell Git who you are, which it records in every commit, and name the main branch \`main\`, as GitHub does:
+
+\`\`\`bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+\`\`\`
+
+**Your first commits**
+
+In a terminal in your \`pennywise\` folder:
+
+\`\`\`bash
+git init                      # start tracking this folder
+git status                    # see what Git notices
+\`\`\`
+
+Before your first commit, create a file called **\`.gitignore\`** in the \`pennywise\` folder. It lists things Git should never save:
+
+\`\`\`text
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+\`\`\`
+
+Your virtual environment doesn't belong in Git (you can rebuild it from \`requirements.txt\`), and the other two are folders that Python and Jupyter make for themselves. Now save a snapshot:
+
+\`\`\`bash
+git add .                     # stage every change in this folder
+git status                    # check: .venv must NOT be listed
+git commit -m "Start pennywise"
+git log --oneline             # list your commits
+\`\`\`
+
+The **commit message** after \`-m\` should say what the change does, such as \`Add weekend totals\`. Each time you reach a working point, \`git add\` and \`git commit\` again. If you ever add a password or key to a file by mistake, don't commit it: once it's on GitHub, treat it as public.
+
+**Git in VS Code.** The **Source Control** icon in the activity bar shows your changed files. Type a message and click **Commit** to do the same as the commands above.
+
+**Putting it on GitHub.** Create a free account at **github.com**. Then, in VS Code's Source Control panel, click **Publish Branch** (or **Publish to GitHub**), sign in when asked, and choose a **private** or **public** repository. VS Code creates the repository on GitHub and uploads your commits. After that, each time you commit, click **Sync Changes** to upload, which runs \`git push\` for you.
+
+#### 4. The debugger
+
+When a program gives the wrong answer, you could add \`print\` lines everywhere. The **debugger** is a better way: it pauses your program at a line you choose and lets you look at every value, then run one line at a time and watch what changes.
+
+Amara wants the average of her three Saturday purchases. This program runs without an error, but the answer is wrong. (The names on the left are **variables**, names for values, which you'll learn properly in Module 3.)
+
+\`\`\`python
+lunch = 12.50
+bus = 3.20
+groceries = 40
+total = lunch + bus + groceries
+average = lunch + bus + groceries / 3
+print("Total:", total)
+print("Average:", average)
+\`\`\`
+
+\`\`\`text
+Total: 55.7
+Average: 29.03333333333333
+\`\`\`
+
+The average of three purchases that total 55.7 should be about 18.57. Let's find out why.
+
+1. Save the program as \`average.py\`. Click just to the left of the line number of the \`total = ...\` line. A **red dot** appears: that's a **breakpoint**, a place where the program will pause.
+2. Press **F5**, or open **Run and Debug** in the activity bar and click **Run and Debug**. If asked, choose **Python Debugger**, then **Python File**.
+3. The program pauses at the breakpoint, with the line highlighted. It hasn't run yet. The **Variables** panel on the left shows the values so far: \`lunch\`, \`bus\` and \`groceries\`.
+4. Press **F10** (**Step Over**) to run one line. \`total\` appears with \`55.7\`. Correct so far.
+5. Press F10 again. \`average\` appears with \`29.03...\`. The bug is on that line: Python divided only \`groceries\` by 3, then added the rest, because division happens before addition.
+6. Press **Shift+F5** to stop. Fix the line to \`average = (lunch + bus + groceries) / 3\` and run again.
+
+| Control | Key | What it does |
+|---|---|---|
+| Continue | F5 | Runs until the next breakpoint, or the end |
+| Step Over | F10 | Runs the current line, then pauses |
+| Step Into | F11 | Goes inside a function you wrote (Module 9) |
+| Stop | Shift+F5 | Ends the debugging session |
+
+The debugger is one of the most useful tools a programmer has, and beginners often skip it. Make a habit of reaching for it whenever a result surprises you.
+
+#### 5. Using AI assistants well
+
+AI assistants such as ChatGPT, Claude, Gemini and GitHub Copilot can write Python, explain errors and answer questions. Used well, they're a patient tutor available at any hour. Used badly, they do your learning for you, and you finish the course unable to write code on your own. Some ground rules:
+
+| Do | Don't |
+|---|---|
+| Try the exercise yourself first | Paste the exercise in and copy the answer |
+| Ask for a **hint**, or an explanation of a concept or an error message | Ask for the full solution while you're still learning the topic |
+| Ask it to explain code line by line, then check you could rewrite it yourself | Run code you don't understand |
+| Check what it says by running the code | Trust it blindly: it can invent functions and make mistakes confidently |
+| Share only made-up or public data | Paste passwords, keys, or anyone's personal data |
+
+A good request gives the code, the full error, what you expected and what you've tried:
+
+\`\`\`text
+I'm learning Python (beginner). This line should print the average of
+three numbers, but prints 29.03 instead of about 18.57:
+    average = lunch + bus + groceries / 3
+Please don't give me the corrected code. Explain why the result is
+wrong and give me a hint for fixing it.
+\`\`\`
+
+**AI suggestions in your editor.** Tools such as GitHub Copilot suggest code as you type. While you're learning the basics, consider turning inline suggestions off, so the thinking stays yours. In VS Code, click the Copilot icon in the status bar to switch them off. Turn them back on once writing code yourself feels comfortable. For the final test you'll be on your own, so practise that way.
+
+#### Your turn
+
+1. Install the Jupyter extension, create a notebook, select your \`.venv\` kernel, and run three cells. Then use Restart and Run All.
+2. Open Google Colab, create a notebook, and run \`print("Hello from Colab")\`.
+3. Set up Git, add a \`.gitignore\`, and commit your \`pennywise\` folder. Check \`git status\` doesn't list \`.venv\`.
+4. Publish \`pennywise\` to GitHub as a private repository and check it on github.com: \`.venv\` should not be there.
+5. Debug \`average.py\` with a breakpoint and Step Over, fix it, and commit the fix.
+6. Ask an AI assistant to explain one error from this module without giving you the answer.
+
+#### Key points
+
+- A **notebook** mixes code cells, their results and Markdown notes. Run a cell with Shift+Enter. Cells share what's been run, in the order it ran: use Restart and Run All to check.
+- **Google Colab** runs notebooks in your browser for free. Use \`!pip install\` for extra packages. Its files are temporary; notebooks are saved in Google Drive.
+- **Git** saves snapshots called commits: \`git init\`, \`git status\`, \`git add .\`, \`git commit -m "message"\`, \`git log --oneline\`. **GitHub** keeps an online copy.
+- \`.gitignore\` keeps \`.venv/\` and other generated folders out of Git. Never commit secrets.
+- The **debugger** pauses at a **breakpoint** (F5) and runs one line at a time (F10), showing every variable.
+- Use **AI assistants** for hints and explanations after you've tried, check everything they say, and never share secrets or personal data.`,
+            lecture_notes: `#### Key points
+- Jupyter notebook (\`.ipynb\`): code cells and Markdown cells. Shift+Enter runs a cell. The last line's value is shown without \`print\`.
+- In VS Code: the Jupyter extension, **Create: New Jupyter Notebook**, **Select Kernel** → \`.venv\` (install \`ipykernel\` if asked).
+- Notebook state depends on the order cells ran in. Restart and Run All checks it works top to bottom.
+- Colab: colab.research.google.com, free with a Google account. Packages such as numpy and pandas are preinstalled; \`!pip install name\` adds more. Notebooks are saved to Drive; the session's files and installs are temporary.
+- Git setup: \`git config --global user.name\`, \`user.email\`, \`init.defaultBranch main\`.
+- Git workflow: change → \`git add\` (stage) → \`git commit -m "..."\` → \`git push\` (or Sync Changes) to GitHub. Check with \`git status\`; history with \`git log --oneline\`.
+- \`.gitignore\`: \`.venv/\`, \`__pycache__/\`, \`.ipynb_checkpoints/\`.
+- Debugger: click left of a line number for a breakpoint; F5 starts or continues, F10 steps over, F11 steps into, Shift+F5 stops. Read values in the Variables panel.
+- AI assistants: try first, ask for hints and explanations, verify by running, never paste secrets or personal data. Consider turning off inline suggestions while learning.
+
+#### Words to know
+- **Notebook:** a document of code cells, their output and notes. Jupyter is the most common kind.
+- **Cell:** one block of a notebook, holding code or Markdown.
+- **Kernel:** the Python process that runs a notebook's code.
+- **Version control:** a system that records versions of files over time. Git is the most widely used.
+- **Commit:** a saved snapshot of a project, with a message.
+- **Repository:** a project tracked by Git, on your computer or on GitHub.
+- **Debugger:** a tool that pauses a running program so you can inspect it.
+- **Breakpoint:** a line where the debugger pauses the program.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_02_03',
+            section_id: 'sec_pyb_02',
+            title: '2.3 Practice lab: environments, notebooks, Git and the debugger',
+            type: 'article',
+            summary: 'Eleven hands-on exercises: create and rebuild virtual environments, install packages, see notebook state in action, make commits and publish to GitHub, debug a program, try Colab and uv, and write a good question for an AI assistant.',
+            implementation_tip: 'When something works in one place but not another, compare which Python each is using. python -c "import sys; print(sys.prefix)" tells you in one line.',
+            content: `### Practice lab: environments, notebooks, Git and the debugger
+
+This lab gives you hands-on practice with every tool from Module 2. Most exercises happen in the terminal and VS Code, so do this lab on your own computer if you can. If you can't install software, do exercises 3, 7 and 10 in Google Colab and the ReactJav sandbox, and read through the rest.
+
+Work through the exercises in order. Try each one before you look at its solution at the end of the lab.
+
+#### Warm-up
+
+**Exercise 1: A fresh environment.** Make a new folder \`lab2\` inside \`python-course\`. In it, create a virtual environment called \`.venv\` and activate it. Then run this one-line command, which prints the folder of the Python you're using:
+
+\`\`\`bash
+python -c "import sys; print(sys.prefix)"
+\`\`\`
+
+Deactivate the environment and run the command again. What changes?
+
+*Hint:* \`python -c\` runs the code in quotes without needing a file.
+
+**Exercise 2: pip.** With your \`lab2\` environment active, install the package \`rich\`. Then use pip to list what's installed, and to show the details of \`rich\`, including its version and what it **requires**.
+
+*Hint:* the commands are \`install\`, \`list\` and \`show\`. Start each with \`python -m pip\`.
+
+**Exercise 3: Notebook order.** Create a notebook (in VS Code or Colab) with three code cells:
+
+\`\`\`python
+x = 10
+\`\`\`
+
+\`\`\`python
+x = x + 5
+\`\`\`
+
+\`\`\`python
+x
+\`\`\`
+
+Run them in order: what does the last cell show? Now run the **second** cell two more times, then the last cell again. What does it show now, and why? Finally, use Restart and Run All. What does it show?
+
+*Hint:* a notebook remembers what has run, in the order it ran.
+
+#### Core
+
+**Exercise 4: Rebuild an environment.** In \`lab2\`, save your installed packages to \`requirements.txt\`. Then delete the \`.venv\` folder completely, create a new one, activate it, and reinstall everything from the file. Use \`pip list\` to check \`rich\` is back.
+
+*Hint:* delete the folder in VS Code's Explorer, or with \`rm -r .venv\` (macOS and Linux) or \`Remove-Item -Recurse .venv\` (PowerShell). Deactivate first.
+
+**Exercise 5: A colourful script.** With \`rich\` installed, write \`lab2/banner.py\` that prints \`pennywise\` in bold blue and, on the next line, \`Week total: \` followed by the sum of 12.50, 3.20 and 40. Run it with the ▷ button in VS Code. If you get \`ModuleNotFoundError\`, fix it without reinstalling anything.
+
+*Hint:* \`from rich import print\`, then \`print("[bold blue]pennywise[/bold blue]")\`. The error means VS Code is using a different Python: look at the status bar.
+
+**Exercise 6: Your first repository.** Make \`lab2\` a Git repository. Add a \`.gitignore\` that ignores \`.venv/\`, then commit \`banner.py\`, \`requirements.txt\` and \`.gitignore\` with the message \`Add banner\`. Change \`banner.py\` to print a third line, and make a second commit. Show the history on one line per commit.
+
+*Hint:* \`git init\`, \`git add .\`, \`git status\`, \`git commit -m "..."\`, \`git log --oneline\`.
+
+**Exercise 7: Colab.** In Google Colab, make a new notebook and:
+
+1. Run \`import sys\` and then \`sys.version\` in one cell, to see which Python Colab uses.
+2. In a new cell, run \`!pip list\` and find \`pandas\` in the list.
+3. Add a Markdown cell (**+ Text** in Colab) at the top with a heading such as \`# My first Colab notebook\`.
+
+*Hint:* the last line of a cell is shown automatically, so \`sys.version\` needs no \`print\`.
+
+**Exercise 8: Debug it.** This program should print the cost per person when three friends share a meal of 45 plus a 5 tip. It prints the wrong answer. Use the **debugger**, not \`print\`, to find the bad line: set a breakpoint on the first line, then Step Over (F10) line by line while you watch the Variables panel.
+
+\`\`\`python
+meal = 45
+tip = 5
+people = 3
+total = meal + tip
+share = meal + tip / people
+print("Total:", total)
+print("Each pays:", share)
+\`\`\`
+
+*Hint:* compare each new variable with what you'd work out on paper.
+
+#### Challenge
+
+**Exercise 9: Publish and check.** Publish your \`lab2\` repository to GitHub as a **private** repository using VS Code's Source Control panel. Then, on github.com, check that \`.venv\` isn't there. Make one more change locally, commit it, and use **Sync Changes** to upload it. Check the change appears on GitHub.
+
+*Hint:* if \`.venv\` appears on GitHub, it was committed before \`.gitignore\` existed. See the solution for how to remove it.
+
+**Exercise 10: uv.** Install uv and use it to create a project called \`uvdemo\`, add \`rich\`, and run a file that prints \`Hello from uv\` in green. Then open \`pyproject.toml\` and find where \`rich\` is recorded. Which file replaces \`requirements.txt\`?
+
+*Hint:* \`uv init\`, \`uv add\`, \`uv run\`.
+
+**Exercise 11: A good question.** A classmate asked an AI assistant this: "my code doesnt work fix it". Rewrite their request so that it would actually help them learn. Their code is Exercise 8's program, and they've already checked the numbers are right.
+
+*Hint:* a good request includes the code, what it does, what was expected, what was tried, and what kind of help is wanted.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`bash
+mkdir lab2
+cd lab2
+python -m venv .venv
+.venv\\Scripts\\Activate.ps1           # Windows PowerShell
+source .venv/bin/activate            # macOS and Linux
+python -c "import sys; print(sys.prefix)"
+deactivate
+python -c "import sys; print(sys.prefix)"
+\`\`\`
+
+With the environment active, the path ends in \`lab2/.venv\` (or \`lab2\\.venv\`). After \`deactivate\`, it shows the folder where your main Python is installed. This is a quick way to check which Python you're really using.
+
+**Exercise 2**
+
+\`\`\`bash
+python -m pip install rich
+python -m pip list
+python -m pip show rich
+\`\`\`
+
+\`pip list\` shows \`rich\` and three other packages: \`markdown-it-py\`, \`mdurl\` and \`Pygments\`. \`pip show rich\` prints its version, a summary, its home page, where it's installed and, on the \`Requires:\` line, the packages it depends on: \`markdown-it-py\` and \`pygments\`. Where did \`mdurl\` come from? \`markdown-it-py\` needs it, so pip installed that too. Packages that need other packages are called **dependencies**, and pip sorts them all out for you.
+
+**Exercise 3**
+
+Run in order, the last cell shows \`15\`. After running the second cell two more times, it shows \`25\`: each run added 5 to whatever \`x\` was at the time. After Restart and Run All, it shows \`15\` again, because the notebook ran each cell exactly once, from top to bottom. This is why notebooks can be confusing, and why Restart and Run All is the way to check a notebook really works.
+
+**Exercise 4**
+
+\`\`\`bash
+python -m pip freeze > requirements.txt
+deactivate
+Remove-Item -Recurse .venv           # PowerShell (or: rm -r .venv)
+python -m venv .venv
+.venv\\Scripts\\Activate.ps1           # or: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip list
+\`\`\`
+
+The environment is rebuilt exactly, from one small text file. This is what you do on a new computer, or after cloning someone else's project.
+
+**Exercise 5**
+
+\`\`\`python
+from rich import print
+
+print("[bold blue]pennywise[/bold blue]")
+print("Week total:", 12.50 + 3.20 + 40)
+\`\`\`
+
+If the ▷ button gives \`ModuleNotFoundError: No module named 'rich'\`, VS Code is running a Python that doesn't have \`rich\`, usually your main Python. Click the Python version in the status bar (or use **Python: Select Interpreter**) and choose the one in \`lab2/.venv\`. Then run again. \`rich\` was installed correctly all along; VS Code just wasn't looking in the right place.
+
+**Exercise 6**
+
+\`\`\`bash
+git init
+\`\`\`
+
+Create \`.gitignore\` containing the line \`.venv/\`, then:
+
+\`\`\`bash
+git add .
+git status                           # .venv must not be listed
+git commit -m "Add banner"
+\`\`\`
+
+Edit \`banner.py\`, for example adding \`print("Made with Python")\`, then:
+
+\`\`\`bash
+git add .
+git commit -m "Add a third line to the banner"
+git log --oneline
+\`\`\`
+
+\`git log --oneline\` shows two lines, newest first, each with a short code (the commit's id) and its message.
+
+**Exercise 7**
+
+The first cell shows a version string beginning with \`3.\`, such as \`'3.12.…'\` followed by build details. Colab updates its Python from time to time. \`!pip list\` prints a very long list: Colab comes with hundreds of packages, including \`pandas\` and \`numpy\`. A Markdown cell with \`# My first Colab notebook\` shows a large heading when it isn't being edited.
+
+**Exercise 8**
+
+Stepping through, \`meal\`, \`tip\`, \`people\` and \`total\` (\`50\`) are all correct. After the \`share = ...\` line, \`share\` is \`46.666666666666664\` instead of about \`16.67\`. The fix is brackets, so the addition happens first:
+
+\`\`\`python
+meal = 45
+tip = 5
+people = 3
+total = meal + tip
+share = (meal + tip) / people
+print("Total:", total)
+print("Each pays:", share)
+\`\`\`
+
+\`\`\`text
+Total: 50
+Each pays: 16.666666666666668
+\`\`\`
+
+The debugger showed the exact line where a correct value turned into a wrong one, without changing the program at all. In Module 4 you'll learn to round the answer to 16.67.
+
+**Exercise 9**
+
+In the Source Control panel, click **Publish Branch**, sign in to GitHub if asked, and choose **Publish to GitHub private repository**. On github.com you should see your files and \`.gitignore\`, but no \`.venv\`. After the next commit, **Sync Changes** uploads it, and refreshing the GitHub page shows it.
+
+If \`.venv\` was uploaded, it was committed before \`.gitignore\` listed it. Remove it from Git (but not from your computer) like this, then commit and sync:
+
+\`\`\`bash
+git rm -r --cached .venv
+git commit -m "Stop tracking .venv"
+\`\`\`
+
+**Exercise 10**
+
+\`\`\`bash
+uv init uvdemo
+cd uvdemo
+uv add rich
+\`\`\`
+
+Put this in \`main.py\` (uv created one), then run it:
+
+\`\`\`python
+from rich import print
+
+print("[green]Hello from uv[/green]")
+\`\`\`
+
+\`\`\`bash
+uv run main.py
+\`\`\`
+
+\`pyproject.toml\` lists \`rich\` under \`dependencies\`, for example \`"rich>=15.0.0"\`. \`uv.lock\` records the exact versions of \`rich\` and everything it needs; together, these two files replace \`requirements.txt\`. Notice that you never created or activated an environment: uv did it for you.
+
+**Exercise 11**
+
+\`\`\`text
+I'm a beginner learning Python. This program should work out how much
+each of three people pays for a meal of 45 plus a 5 tip, which should be
+about 16.67 each. It prints 46.67 instead:
+
+    meal = 45
+    tip = 5
+    people = 3
+    total = meal + tip
+    share = meal + tip / people
+    print("Each pays:", share)
+
+I've checked the numbers are right. Please don't rewrite the code for me:
+explain which line is wrong and why, so I can fix it myself.
+\`\`\`
+
+It gives the code, what it should do, what it actually does, what's been checked, and asks for an explanation instead of an answer. The assistant can only help with what it's told, and asking for an explanation means your classmate learns why, not just what.`,
+            lecture_notes: `#### Key points
+- \`python -c "import sys; print(sys.prefix)"\` shows which Python, and which environment, you're using.
+- \`python -m pip show name\` shows a package's version and what it requires.
+- A notebook's variables depend on the order cells ran in. Restart and Run All gives the true result.
+- A whole environment can be rebuilt from \`requirements.txt\`, so \`.venv\` never needs to be shared.
+- \`ModuleNotFoundError\` in VS Code usually means the wrong interpreter is selected, not a missing install.
+- Commit early and often with clear messages. \`git status\` before each commit catches files that shouldn't be there.
+- \`git rm -r --cached folder\` stops tracking a folder without deleting it from your computer.
+- The debugger shows the exact line where a right value becomes wrong.
+- uv records packages in \`pyproject.toml\` and \`uv.lock\`, and creates the environment for you.
+- Good questions to an AI assistant include the code, the expected and actual results, what you tried, and the kind of help you want.
+
+#### Words to know
+- **Staging:** choosing, with \`git add\`, which changes go into the next commit.
+- **Private repository:** a GitHub repository only you, and people you invite, can see.
+- **Step Over:** running the current line in the debugger and pausing at the next one.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_02_04',
+            section_id: 'sec_pyb_02',
+            title: '2.4 Module 2 quiz',
+            type: 'quiz',
+            summary: 'Five questions on packages, virtual environments, notebooks, Git and the debugger. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_06',
+                lesson_id: 'les_pyb_02_04',
+                question: 'Why should you not commit the .venv folder to Git?',
+                options: [
+                  'Git can’t store folders whose names start with a dot',
+                  'It’s large, only works on one computer, and can be rebuilt from requirements.txt',
+                  'GitHub deletes it automatically during every push',
+                  'It contains all of your Python code, which should always stay private and never be shared',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_07',
+                lesson_id: 'les_pyb_02_04',
+                question: 'Which command records your installed packages in a file?',
+                options: [
+                  'python -m pip install --save requirements.txt',
+                  'python -m pip list --save',
+                  'python -m pip freeze > requirements.txt',
+                  'python -m venv requirements.txt',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_08',
+                lesson_id: 'les_pyb_02_04',
+                question: 'In a notebook, you ran the cell x = x + 5 three times. What is the safest way to check the notebook really works?',
+                options: [
+                  'Delete the cell and write it out again',
+                  'Save the notebook under a different name and reopen it',
+                  'Run only the last cell a few more times',
+                  'Restart and Run All, so each cell runs once in order',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_09',
+                lesson_id: 'les_pyb_02_04',
+                question: 'In the VS Code debugger, what does Step Over (F10) do?',
+                options: [
+                  'Runs the current line, then pauses at the next one',
+                  'Runs the whole program to the end without stopping at all',
+                  'Removes the breakpoint from the current line',
+                  'Restarts the program from its first line',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_10',
+                lesson_id: 'les_pyb_02_04',
+                question: 'Which is the best way to use an AI assistant while learning?',
+                options: [
+                  'Paste each exercise in and copy the full answer',
+                  'Try first, then ask for a hint or an explanation of the error',
+                  'Paste your passwords and keys so it can test your code properly',
+                  'Run its code without reading it to save time',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_03',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 3: Your first programs',
+        position: 4,
+        lessons: [
+          {
+            id: 'les_pyb_03_01',
+            section_id: 'sec_pyb_03',
+            title: '3.1 Values, variables, types and operators',
+            type: 'article',
+            summary: 'Meet Python’s basic types: whole numbers, decimals, text and true-or-false values. Store values in variables, update them, and name them well. Use the arithmetic operators, including floor division and remainder, learn the order of operations, and see why decimals aren’t always exact.',
+            implementation_tip: 'Choose variable names that say what a value means, such as grocery_total rather than gt. You will read your code many more times than you write it.',
+            content: `### Values, variables, types and operators
+
+Now you'll start learning Python itself. Every program works with **values**: numbers, pieces of text, true or false. In this lesson you'll learn the main **types** of value, store values in **variables** so you can use them again, and combine them with **operators**. Amara will use variables to make pennywise easier to read and change.
+
+#### 1. Values and types
+
+Every value in Python has a **type**, which decides what you can do with it. These are the four basic types:
+
+| Type | Name in Python | Examples | Used for |
+|---|---|---|---|
+| Whole number (integer) | \`int\` | \`40\`, \`0\`, \`-7\`, \`1_000_000\` | Counting things |
+| Decimal number (floating point) | \`float\` | \`12.5\`, \`3.2\`, \`-0.75\`, \`2.0\` | Measurements and money (with care) |
+| Text (string) | \`str\` | \`"Lunch"\`, \`'bus'\`, \`""\` | Words, names, messages |
+| True or false (Boolean) | \`bool\` | \`True\`, \`False\` | Yes-or-no answers (Module 5) |
+
+The \`type\` function tells you the type of any value. **Try it** at the Python prompt:
+
+\`\`\`python
+>>> type(40)
+<class 'int'>
+>>> type(12.5)
+<class 'float'>
+>>> type("Lunch")
+<class 'str'>
+>>> type(True)
+<class 'bool'>
+>>> type("40")
+<class 'str'>
+\`\`\`
+
+The last one matters: \`"40"\` in quotes is **text** that happens to contain the digits 4 and 0, not a number. You can't do sums with it. A number with a decimal point is always a \`float\`, even \`2.0\`. You can write long numbers with underscores, as in \`1_000_000\`, to make them easier to read; Python ignores the underscores.
+
+Strings can use single or double quotes, as long as they match. Use double quotes when the text contains an apostrophe: \`"Amara's budget"\`.
+
+#### 2. Variables
+
+A **variable** is a name that refers to a value. You create one with \`=\`, which is called **assignment**:
+
+\`\`\`python
+lunch = 12.50
+bus = 3.20
+groceries = 40
+total = lunch + bus + groceries
+print(total)
+\`\`\`
+
+\`\`\`text
+55.7
+\`\`\`
+
+Read \`=\` as "is set to", not "equals". \`total = lunch + bus + groceries\` means: work out the right-hand side, then make the name \`total\` refer to the result.
+
+![Variables are names attached to values. The names lunch, bus, groceries and total each point to a value: 12.5, 3.2, 40 and 55.7. Python works out the right-hand side of an assignment first, then attaches the name on the left to the result. Assigning a new value to a name, such as budget = 60 and then budget = 75, moves the label to the new value; the old value is no longer reachable through that name.](/lesson-images/python-1-beginner/variables-labels.svg)
+
+Variables make code readable (compare \`lunch + bus + groceries\` with \`12.50 + 3.20 + 40\`) and easy to change: to update the bus fare, you change one line.
+
+**Changing a variable.** You can assign a new value to a name at any time. A very common pattern updates a variable using its own old value:
+
+\`\`\`python
+spent = 0
+spent = spent + 12.50
+spent = spent + 3.20
+print(spent)
+spent += 40          # a short way to write spent = spent + 40
+print(spent)
+\`\`\`
+
+\`\`\`text
+15.7
+55.7
+\`\`\`
+
+\`spent = spent + 12.50\` makes no sense as maths, but it makes perfect sense as an instruction: take the current value of \`spent\`, add 12.50, and store the result back in \`spent\`. The short forms \`+=\`, \`-=\`, \`*=\` and \`/=\` do the same with less typing.
+
+**Naming rules.** Variable names can contain letters, digits and underscores, but can't start with a digit, and can't contain spaces or hyphens. They're case-sensitive: \`Total\` and \`total\` are different variables. A few words, such as \`if\`, \`for\`, \`True\` and \`class\`, are **keywords** that Python reserves for itself, so you can't use them as names.
+
+| Name | Allowed? | Why |
+|---|---|---|
+| \`weekly_budget\` | Yes, and good style | Lower case, words joined with underscores |
+| \`total2\` | Yes | Digits are fine after the first character |
+| \`2total\` | No | Starts with a digit |
+| \`weekly-budget\` | No | A hyphen means minus |
+| \`class\` | No | A keyword |
+| \`x\` | Yes, but unclear | Says nothing about what it holds |
+
+Python programmers write variable names in **snake_case**: lower-case words joined by underscores. Choose names that say what the value means: \`grocery_total\`, not \`gt\`. A name written in capitals, such as \`WEEKLY_BUDGET = 150\`, tells readers it's a **constant**: a value set once and never changed.
+
+#### 3. Arithmetic operators
+
+| Operator | Meaning | Example | Result |
+|---|---|---|---|
+| \`+\` | Add | \`7 + 2\` | \`9\` |
+| \`-\` | Subtract | \`7 - 2\` | \`5\` |
+| \`*\` | Multiply | \`7 * 2\` | \`14\` |
+| \`/\` | Divide | \`7 / 2\` | \`3.5\` |
+| \`//\` | Divide and round down (floor division) | \`7 // 2\` | \`3\` |
+| \`%\` | Remainder (modulo) | \`7 % 2\` | \`1\` |
+| \`**\` | Power | \`7 ** 2\` | \`49\` |
+
+\`/\` **always** gives a \`float\`, even when the answer is whole: \`10 / 2\` is \`5.0\`. Use \`//\` when you want a whole number of something, and \`%\` for what's left over. **Try it**:
+
+\`\`\`python
+>>> minutes = 135
+>>> minutes // 60
+2
+>>> minutes % 60
+15
+>>> 10 / 2
+5.0
+>>> 2 + 3 * 4
+14
+>>> (2 + 3) * 4
+20
+\`\`\`
+
+135 minutes is 2 hours and 15 minutes. \`%\` is also handy for checking whether a number divides evenly: \`n % 2\` is \`0\` when \`n\` is even.
+
+**Order of operations.** Python follows the same rules as maths: \`**\` first, then \`*\`, \`/\`, \`//\` and \`%\`, then \`+\` and \`-\`. Operators at the same level work left to right. Brackets come before everything, so when in doubt, add brackets: they make your meaning clear to readers too.
+
+**Mixing types.** An \`int\` combined with a \`float\` gives a \`float\`: \`40 + 12.5\` is \`52.5\`.
+
+#### 4. Floats aren't exact
+
+**Try it:**
+
+\`\`\`python
+>>> 0.1 + 0.2
+0.30000000000000004
+>>> round(0.1 + 0.2, 2)
+0.3
+>>> round(16.666666, 2)
+16.67
+\`\`\`
+
+This isn't a Python bug. Computers store floats in binary, and many decimals, such as 0.1, can't be stored exactly, just as 1/3 can't be written exactly in decimal. The errors are tiny, but they show up when you print. \`round(value, digits)\` rounds to a number of decimal places. For pennywise, rounding to 2 places when showing amounts is enough. (Banking software uses Python's \`decimal\` module for exact money; you'll meet it in Python 2.)
+
+#### 5. Operators on strings
+
+Some operators also work on text. \`+\` joins strings together, which is called **concatenation**, and \`*\` repeats a string:
+
+\`\`\`python
+>>> "penny" + "wise"
+'pennywise'
+>>> "=" * 20
+'===================='
+>>> "Total: " + str(55.7)
+'Total: 55.7'
+\`\`\`
+
+But you can't add a string to a number:
+
+\`\`\`python
+>>> "Total: " + 55.7
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    "Total: " + 55.7
+    ~~~~~~~~~~^~~~~~
+TypeError: can only concatenate str (not "float") to str
+\`\`\`
+
+Python won't guess whether you meant text or arithmetic. Convert the number to text first with \`str()\`, as in the example above, or give both to \`print\` separated by a comma, which converts for you. Lesson 3.2 covers converting between types.
+
+#### 6. pennywise with variables
+
+Amara rewrites her script using variables. Now the meaning is clear, and her budget is one line to change:
+
+\`\`\`python
+# pennywise version 2: variables
+WEEKLY_BUDGET = 150
+
+lunch = 12.50
+bus = 3.20
+groceries = 40
+cinema = 9.80
+
+spent = lunch + bus + groceries + cinema
+left = WEEKLY_BUDGET - spent
+
+print("pennywise")
+print("=" * 20)
+print("Spent this week:", spent)
+print("Left to spend:", round(left, 2))
+print("Average per day:", round(spent / 7, 2))
+\`\`\`
+
+\`\`\`text
+pennywise
+====================
+Spent this week: 65.5
+Left to spend: 84.5
+Average per day: 9.36
+\`\`\`
+
+**Try it.** Change \`WEEKLY_BUDGET\` to 60 and run it again. What does a negative "left to spend" tell Amara? In Module 5 she'll make pennywise print a warning when that happens.
+
+#### Your turn
+
+1. At the prompt, use \`type\` on \`7\`, \`7.0\`, \`"7"\` and \`7 / 7\`. Explain each result.
+2. Use \`//\` and \`%\` to turn 1,000 seconds into minutes and seconds.
+3. Write a script with variables for the length and width of a room in metres. Print its area and its perimeter.
+4. Copy Amara's version 2, add two more purchases of your own, and run it.
+5. Predict, then check: \`10 - 2 * 3\`, \`(10 - 2) * 3\`, \`2 ** 3 ** 2\`, \`17 % 5\`, \`-17 // 5\`.
+
+#### Key points
+
+- Every value has a type: \`int\` (whole numbers), \`float\` (decimals), \`str\` (text) and \`bool\` (\`True\`/\`False\`). \`type()\` tells you which.
+- \`"40"\` in quotes is text, not a number.
+- \`=\` assigns: it works out the right side, then attaches the name on the left. \`x += 1\` is short for \`x = x + 1\`.
+- Names use letters, digits and underscores, can't start with a digit, are case-sensitive and can't be keywords. Use snake_case; capitals mean a constant.
+- Operators: \`+ - * / // % **\`. \`/\` always gives a float; \`//\` rounds down; \`%\` gives the remainder. Brackets first, then \`**\`, then \`* / // %\`, then \`+ -\`.
+- Floats aren't exact: use \`round(value, 2)\` when showing amounts.
+- \`+\` joins strings and \`*\` repeats them. Adding a string to a number is a \`TypeError\`.`,
+            lecture_notes: `#### Key points
+- Types: \`int\` (\`40\`), \`float\` (\`12.5\`), \`str\` (\`"Lunch"\`), \`bool\` (\`True\`, \`False\`). Check with \`type(value)\`.
+- A variable is a name for a value. \`name = value\` assigns. The right side is worked out first.
+- Update in place: \`spent = spent + 12.5\`, or \`spent += 12.5\`. Also \`-=\`, \`*=\`, \`/=\`.
+- Names: letters, digits, underscores; not starting with a digit; case-sensitive; not keywords. snake_case for variables, UPPER_CASE for constants.
+- Operators: \`+\`, \`-\`, \`*\`, \`/\` (always a float), \`//\` (floor division), \`%\` (remainder), \`**\` (power).
+- Order: brackets, \`**\`, then \`* / // %\`, then \`+ -\`; same level left to right.
+- int with float gives float. \`0.1 + 0.2\` is \`0.30000000000000004\`; \`round(x, 2)\` rounds.
+- Strings: \`+\` concatenates, \`*\` repeats. \`"text" + 5\` is a TypeError; use \`str(5)\` or a comma in \`print\`.
+
+#### Words to know
+- **Value:** a piece of data, such as \`40\` or \`"Lunch"\`.
+- **Type:** the kind of a value, which decides what you can do with it.
+- **Integer (\`int\`):** a whole number.
+- **Float:** a number with a decimal point.
+- **String (\`str\`):** a piece of text in quotes.
+- **Variable:** a name that refers to a value.
+- **Assignment:** giving a variable a value with \`=\`.
+- **Operator:** a symbol that does something to values, such as \`+\` or \`%\`.
+- **Keyword:** a word reserved by Python, such as \`if\` or \`for\`.
+- **Constant:** a value meant never to change, written in capitals by convention.
+- **Concatenation:** joining strings end to end.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_03_02',
+            section_id: 'sec_pyb_03',
+            title: '3.2 Input, conversion and reading errors',
+            type: 'article',
+            summary: 'Control print with sep and end, ask the user questions with input, and convert their answers into numbers with int and float. Then learn to read a traceback: the error type, the line number and the marked code, and the six errors beginners meet most often.',
+            implementation_tip: 'Read the last line of an error first. It names the error and usually tells you exactly what is wrong.',
+            content: `### Input, conversion and reading errors
+
+So far your programs have done the same thing every time. In this lesson you'll make them **interactive**: ask the user a question with \`input\`, convert the answer into a number, and print results neatly. You'll also learn the most important skill in programming that nobody talks about: **reading error messages**. By the end, pennywise will ask Amara for her spending instead of having it typed into the code.
+
+#### 1. More about print
+
+\`print\` can take any number of values, separated by commas. It turns each into text, puts a space between them and ends with a new line. Two optional settings change that: \`sep\` (what goes between values) and \`end\` (what goes at the end).
+
+\`\`\`python
+print("Lunch", 12.5, "Bus", 3.2)
+print("2026", "12", "17", sep="-")
+print("Loading", end="...")
+print("done")
+print()
+print("After a blank line")
+\`\`\`
+
+\`\`\`text
+Lunch 12.5 Bus 3.2
+2026-12-17
+Loading...done
+
+After a blank line
+\`\`\`
+
+\`print()\` with nothing inside prints an empty line. A **special character** inside a string can start with a backslash: \`\\n\` is a new line and \`\\t\` is a tab. So \`print("Line one\\nLine two")\` prints two lines.
+
+#### 2. Asking for input
+
+\`input\` shows a message, called a **prompt**, waits for the user to type something and press Enter, and gives back what they typed:
+
+\`\`\`python
+name = input("What's your name? ")
+print("Hello,", name)
+\`\`\`
+
+\`\`\`text
+What's your name? Amara
+Hello, Amara
+\`\`\`
+
+The program pauses at \`input\` until the user presses Enter. End the prompt with a space, so the answer doesn't touch the question. In the ReactJav sandbox, \`input\` opens a small box in your browser instead of waiting in the console; what you type then appears in the output.
+
+**\`input\` always gives you a string.** Even if the user types \`40\`, you get the text \`"40"\`. Watch what happens if you forget:
+
+\`\`\`python
+amount = input("How much did you spend? ")
+print(amount + 10)
+\`\`\`
+
+\`\`\`text
+How much did you spend? 40
+Traceback (most recent call last):
+  File "pennywise.py", line 2, in <module>
+    print(amount + 10)
+          ~~~~~~~^~~~
+TypeError: can only concatenate str (not "int") to str
+\`\`\`
+
+#### 3. Converting between types
+
+To do arithmetic with what the user typed, convert it with a conversion function:
+
+| Function | Converts to | Example | Result |
+|---|---|---|---|
+| \`int(x)\` | Whole number | \`int("40")\` | \`40\` |
+| \`float(x)\` | Decimal number | \`float("12.50")\` | \`12.5\` |
+| \`str(x)\` | Text | \`str(55.7)\` | \`'55.7'\` |
+| \`round(x)\` | Nearest whole number | \`round(2.7)\` | \`3\` |
+| \`int(x)\` on a float | Whole number, cutting off the decimals | \`int(2.7)\` | \`2\` |
+
+Wrap \`input\` in the conversion, so the variable holds a number from the start:
+
+\`\`\`python
+amount = float(input("How much did you spend? "))
+print("With a 10 tip:", amount + 10)
+\`\`\`
+
+\`\`\`text
+How much did you spend? 40
+With a 10 tip: 50.0
+\`\`\`
+
+Use \`float\` for amounts of money and anything that might have decimals, and \`int\` for counts such as "how many people". If the text isn't a valid number, conversion fails with a \`ValueError\`:
+
+\`\`\`python
+>>> int("12.50")
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    int("12.50")
+    ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '12.50'
+>>> float("twelve")
+Traceback (most recent call last):
+  File "<python-input-1>", line 1, in <module>
+    float("twelve")
+    ~~~~~^^^^^^^^^^
+ValueError: could not convert string to float: 'twelve'
+\`\`\`
+
+\`int\` won't accept text with a decimal point; use \`float\` for that. In Module 10 you'll learn to catch these errors and ask the user again, instead of letting the program stop.
+
+#### 4. Interactive pennywise
+
+Amara's version 3 asks for each amount:
+
+\`\`\`python
+# pennywise version 3: ask for the amounts
+WEEKLY_BUDGET = 150
+
+print("pennywise: enter today's spending")
+food = float(input("Food: "))
+transport = float(input("Transport: "))
+other = float(input("Other: "))
+
+spent = food + transport + other
+print("-" * 24)
+print("Spent today:", round(spent, 2))
+print("Share of weekly budget:", round(spent / WEEKLY_BUDGET * 100, 1), "%")
+\`\`\`
+
+\`\`\`text
+pennywise: enter today's spending
+Food: 12.50
+Transport: 3.20
+Other: 40
+------------------------
+Spent today: 55.7
+Share of weekly budget: 37.1 %
+\`\`\`
+
+**Try it.** Run it in VS Code or the sandbox with your own numbers. Then run it and type \`ten\` for one amount, and read the error. Can you tell, from the error alone, which line failed and why?
+
+#### 5. Reading error messages
+
+When something goes wrong, Python stops and prints a **traceback**: a report of where the error happened and what kind of error it is. Beginners often see a wall of red text and panic. Professionals read it, because it usually tells you exactly what's wrong.
+
+![The anatomy of a traceback. The first line, Traceback (most recent call last), says an error report follows. The File line names the file and the line number where the error happened. Next comes the line of code itself, with markers underneath pointing at the part that failed. The last line gives the type of error, here ValueError, followed by a message explaining it: could not convert string to float: 'ten'. Read the last line first, then go to the line number.](/lesson-images/python-1-beginner/traceback-anatomy.svg)
+
+**How to read one:**
+
+1. **Read the last line first.** It gives the error type and a message, such as \`ValueError: could not convert string to float: 'ten'\`.
+2. **Find the line number** on the \`File\` line just above, and look at that line in your code. The markers (\`^^^^\`) point at the exact part that failed.
+3. **Ask what that line was given.** Here: the user typed \`ten\`, which isn't a number.
+
+**The errors you'll meet most often:**
+
+| Error | What it means | Typical cause |
+|---|---|---|
+| \`SyntaxError\` | Python can't understand how the code is written | A missing bracket, quote or colon |
+| \`IndentationError\` | The spaces at the start of a line are wrong | Mixing indents (Module 5) |
+| \`NameError\` | A name Python doesn't know | A typo, or using a variable before creating it |
+| \`TypeError\` | An operation on the wrong type of value | Adding text to a number |
+| \`ValueError\` | The right type, but an unusable value | \`int("ten")\` |
+| \`ZeroDivisionError\` | Dividing by zero | A count that turned out to be 0 |
+
+**Syntax errors are found before the program runs.** If any line is badly written, Python refuses to run any of it. The line number can point **just after** the real mistake, because Python only notices something is missing when the next thing appears. If line 5 looks fine, check the end of line 4 for a missing bracket or quote:
+
+\`\`\`python
+food = float(input("Food: ")
+print(food)
+\`\`\`
+
+\`\`\`text
+  File "pennywise.py", line 1
+    food = float(input("Food: ")
+                ^
+SyntaxError: '(' was never closed
+\`\`\`
+
+**\`NameError\` usually means a typo.** Python often suggests what you meant:
+
+\`\`\`python
+total = 55.7
+print(totl)
+\`\`\`
+
+\`\`\`text
+Traceback (most recent call last):
+  File "pennywise.py", line 2, in <module>
+    print(totl)
+          ^^^^
+NameError: name 'totl' is not defined. Did you mean: 'total'?
+\`\`\`
+
+**A debugging routine for when you're stuck:**
+
+1. Read the last line of the error, then the line it points to.
+2. Check what each value on that line really is: add a \`print\`, or use the debugger.
+3. Make one change, run again, and read the new result.
+4. If you're still stuck, search for the last line of the error (without your own variable names), or ask in the Q&A with your code and the full error.
+
+Errors aren't failures. Every programmer sees dozens a day. The difference between beginners and experts isn't fewer errors; it's how quickly they read them.
+
+#### Your turn
+
+1. Write a program that asks for your name and the year you were born, and prints how old you'll be at the end of this year.
+2. Write a tip calculator: ask for a bill and a tip percentage, and print the tip and the total, rounded to 2 places.
+3. Run Amara's version 3 and make it fail in three different ways: type a word, type nothing at all, and delete a closing bracket. Read each error.
+4. Use \`sep\` to print the time \`09:05:00\` from three separate values.
+5. Write a program that asks for a number of minutes and prints it as hours and minutes, using \`//\` and \`%\`.
+
+#### Key points
+
+- \`print(a, b, sep="-", end="")\` controls what goes between and after values. \`\\n\` is a new line.
+- \`input("Prompt: ")\` waits for the user and always returns a **string**.
+- Convert with \`int()\`, \`float()\` and \`str()\`. Use \`float(input(...))\` for amounts. Bad text gives a \`ValueError\`.
+- A **traceback** reports an error. Read the last line first (error type and message), then the line number and the marked code.
+- Common errors: \`SyntaxError\`, \`IndentationError\`, \`NameError\`, \`TypeError\`, \`ValueError\`, \`ZeroDivisionError\`.
+- A syntax error stops the whole program from running, and the real mistake is often at the end of the line before the one reported.`,
+            lecture_notes: `#### Key points
+- \`print(...)\` joins values with spaces and ends with a new line. \`sep=\` changes the separator; \`end=\` changes the ending. \`print()\` prints a blank line.
+- \`\\n\` is a new line and \`\\t\` a tab inside a string.
+- \`input(prompt)\` returns what the user typed as a \`str\`. End prompts with a space.
+- Convert: \`int("40")\`, \`float("12.50")\`, \`str(55.7)\`. \`int(2.7)\` cuts to \`2\`; \`round(2.7)\` gives \`3\`.
+- \`int("12.50")\` and \`float("twelve")\` raise \`ValueError\`.
+- Traceback: last line = error type and message; \`File ... line N\` = where; markers point at the failing part.
+- SyntaxError: badly written code; nothing runs; check the line before too. NameError: unknown name, usually a typo. TypeError: wrong type for an operation. ValueError: right type, bad value. ZeroDivisionError: divided by zero.
+- Routine: read the last line, inspect the values on that line, change one thing, run again.
+
+#### Words to know
+- **Prompt (input prompt):** the message \`input\` shows before the user types.
+- **Conversion:** turning a value of one type into another, such as text into a number.
+- **Traceback:** Python's report of an error, showing where it happened and what kind it was.
+- **Exception:** the general name for an error that happens while a program runs, such as \`ValueError\`.
+- **Escape sequence:** a backslash code in a string, such as \`\\n\` for a new line.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_03_03',
+            section_id: 'sec_pyb_03',
+            title: '3.3 Practice lab: values, variables and input',
+            type: 'article',
+            summary: 'Eleven exercises on types, variable names, operators and input: convert minutes and temperatures, split a bill, read and fix error messages, check a budget, give change in coins, swap two variables and work out savings growth.',
+            implementation_tip: 'Keep the full values for your sums and only round when you print. Rounding along the way lets small errors add up.',
+            content: `### Practice lab: values, variables and input
+
+Time to write real programs. This lab practises types, variables, operators, \`input\` and conversion, and reading errors. Do it in VS Code or the ReactJav sandbox. In the sandbox, each \`input\` opens a small box in your browser.
+
+Where an exercise shows example output, the parts after a prompt such as \`Bill: \` are what the user typed. Your program should produce the same output for the same input. Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Predict the type.** Without running anything, write down the type of each value. Then check with \`type()\` at the prompt.
+
+\`\`\`python
+3
+3.0
+"3"
+3 / 1
+3 // 1
+3 * 1.0
+"3" * 3
+\`\`\`
+
+*Hint:* \`/\` always gives a float. What does \`*\` do to a string?
+
+**Exercise 2: Good names.** Which of these variable names are allowed? For each one that isn't, say why, and suggest a good name instead.
+
+\`\`\`text
+total spent    2nd_item    item2    for    grocery-total    groceryTotal    _hidden
+\`\`\`
+
+*Hint:* letters, digits and underscores only; no digit at the start; no keywords.
+
+**Exercise 3: A sentence from variables.** Create variables \`name\`, \`city\` and \`years\` (a whole number) with your own values. Print one sentence that uses all three, such as \`Amara has lived in Leeds for 6 years.\`
+
+*Hint:* give \`print\` the pieces separated by commas, and it adds the spaces.
+
+#### Core
+
+**Exercise 4: Minutes to hours.** Ask the user for a number of minutes and print it in hours and minutes:
+
+\`\`\`text
+Minutes: 135
+135 minutes is 2 hours and 15 minutes
+\`\`\`
+
+*Hint:* use \`int(input(...))\`, then \`//\` for the hours and \`%\` for the minutes left over.
+
+**Exercise 5: Temperature converter.** Ask for a temperature in Celsius and print it in Fahrenheit, rounded to 1 decimal place. The formula is: Fahrenheit = Celsius × 9 ÷ 5 + 32.
+
+\`\`\`text
+Celsius: 21.5
+21.5 C is 70.7 F
+\`\`\`
+
+*Hint:* Celsius can have decimals, so use \`float\`.
+
+**Exercise 6: Splitting the bill.** Ask for the bill, the tip as a percentage, and the number of people. Print the tip, the total and what each person pays, each rounded to 2 places.
+
+\`\`\`text
+Bill: 84.60
+Tip %: 10
+People: 4
+Tip: 8.46
+Total: 93.06
+Each pays: 23.27
+\`\`\`
+
+*Hint:* the tip is the bill × the percentage ÷ 100. Which inputs should be \`float\`, and which \`int\`?
+
+**Exercise 7: Read the errors.** Each program below stops with an error. For each one, write down the error type and the line number you expect, explain the problem in one sentence, and fix it. Then run them to check.
+
+Program A:
+
+\`\`\`python
+price = 12.50
+quantity = 3
+print("Cost: " + price * quantity)
+\`\`\`
+
+Program B:
+
+\`\`\`python
+apples = 5
+print("Apples:", apples)
+print("Pears:", pears)
+\`\`\`
+
+Program C:
+
+\`\`\`python
+people = int(input("People: "))
+print("Each pays", 60 / people)
+\`\`\`
+
+(For program C, type \`0\` when it asks.)
+
+*Hint:* read the last line of each error first.
+
+**Exercise 8: pennywise budget check.** Write a version of pennywise that asks for Amara's weekly budget and then three amounts (food, transport, other). Print the total spent, the amount left, and the percentage of the budget used, rounded to 1 place.
+
+\`\`\`text
+Weekly budget: 150
+Food: 62.40
+Transport: 18
+Other: 25.35
+Spent: 105.75
+Left: 44.25
+Budget used: 70.5 %
+\`\`\`
+
+*Hint:* percentage used = spent ÷ budget × 100.
+
+#### Challenge
+
+**Exercise 9: Coin change.** A shop owes a customer some change, given as a whole number of pence. Print how many 50p, 20p, 10p, 5p, 2p and 1p coins to give, using as few coins as possible.
+
+\`\`\`text
+Change in pence: 88
+50p: 1
+20p: 1
+10p: 1
+5p: 1
+2p: 1
+1p: 1
+\`\`\`
+
+*Hint:* how many 50s fit? \`change // 50\`. What's left after that? \`change % 50\`. Repeat for each coin.
+
+**Exercise 10: Swap.** You have \`a = "tea"\` and \`b = "coffee"\`. Write code that swaps them, so that \`a\` is \`"coffee"\` and \`b\` is \`"tea"\`, then prints both. Why doesn't this work?
+
+\`\`\`python
+a = "tea"
+b = "coffee"
+a = b
+b = a
+print(a, b)
+\`\`\`
+
+*Hint:* after \`a = b\`, what has happened to \`"tea"\`? You need somewhere to keep it.
+
+**Exercise 11: Savings growth.** Amara saves 1,000 in an account that pays 3% interest a year, added at the end of each year. Ask for the amount, the interest rate and the number of years, and print what she'll have, rounded to 2 places.
+
+\`\`\`text
+Amount: 1000
+Interest %: 3
+Years: 5
+After 5 years: 1159.27
+\`\`\`
+
+*Hint:* each year the amount is multiplied by 1.03. Over several years, that's a power: \`amount * (1 + rate / 100) ** years\`.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+| Value | Type | Why |
+|---|---|---|
+| \`3\` | \`int\` | A whole number |
+| \`3.0\` | \`float\` | It has a decimal point |
+| \`"3"\` | \`str\` | It's in quotes |
+| \`3 / 1\` | \`float\` | \`/\` always gives a float: \`3.0\` |
+| \`3 // 1\` | \`int\` | \`//\` on two ints gives an int: \`3\` |
+| \`3 * 1.0\` | \`float\` | int with float gives float |
+| \`"3" * 3\` | \`str\` | Repeats the text: \`"333"\` |
+
+**Exercise 2**
+
+\`item2\`, \`groceryTotal\` and \`_hidden\` are allowed. (\`groceryTotal\` works, but Python style is \`grocery_total\`. A leading underscore, as in \`_hidden\`, is a convention meaning "for internal use".)
+
+| Name | Problem | Better |
+|---|---|---|
+| \`total spent\` | Spaces aren't allowed | \`total_spent\` |
+| \`2nd_item\` | Starts with a digit | \`second_item\` |
+| \`for\` | A keyword | \`period\` or \`for_week\`, depending on the meaning |
+| \`grocery-total\` | A hyphen means minus | \`grocery_total\` |
+
+**Exercise 3**
+
+\`\`\`python
+name = "Amara"
+city = "Leeds"
+years = 6
+print(name, "has lived in", city, "for", years, "years.")
+\`\`\`
+
+\`\`\`text
+Amara has lived in Leeds for 6 years.
+\`\`\`
+
+**Exercise 4**
+
+\`\`\`python
+minutes = int(input("Minutes: "))
+hours = minutes // 60
+left = minutes % 60
+print(minutes, "minutes is", hours, "hours and", left, "minutes")
+\`\`\`
+
+\`\`\`text
+Minutes: 135
+135 minutes is 2 hours and 15 minutes
+\`\`\`
+
+**Exercise 5**
+
+\`\`\`python
+celsius = float(input("Celsius: "))
+fahrenheit = celsius * 9 / 5 + 32
+print(celsius, "C is", round(fahrenheit, 1), "F")
+\`\`\`
+
+\`\`\`text
+Celsius: 21.5
+21.5 C is 70.7 F
+\`\`\`
+
+**Exercise 6**
+
+\`\`\`python
+bill = float(input("Bill: "))
+tip_percent = float(input("Tip %: "))
+people = int(input("People: "))
+
+tip = bill * tip_percent / 100
+total = bill + tip
+print("Tip:", round(tip, 2))
+print("Total:", round(total, 2))
+print("Each pays:", round(total / people, 2))
+\`\`\`
+
+\`\`\`text
+Bill: 84.60
+Tip %: 10
+People: 4
+Tip: 8.46
+Total: 93.06
+Each pays: 23.27
+\`\`\`
+
+The bill and tip can have decimals, so they're \`float\`; people come in whole numbers, so \`int\`. Notice that the program keeps the unrounded values for its sums and only rounds when printing. Rounding along the way can make small errors add up.
+
+**Exercise 7**
+
+**Program A:** \`TypeError\` on line 3: \`can only concatenate str (not "float") to str\`. \`price * quantity\` is a float, and \`+\` can't join text and a number. Fix it with a comma: \`print("Cost:", price * quantity)\`, or convert: \`print("Cost: " + str(price * quantity))\`.
+
+**Program B:** \`NameError\` on line 3: \`name 'pears' is not defined\`. The program uses \`pears\` without ever creating it. Notice that line 2 ran and printed \`Apples: 5\` before the error: Python runs lines in order until one fails. Fix it by assigning \`pears = 3\` (or any number) before line 3.
+
+**Program C:** \`ZeroDivisionError\` on line 2: \`division by zero\`. Dividing by the number of people fails when it's 0. The code is right for every other number; the problem is the input. In Module 5 you'll learn to check for 0 with \`if\` before dividing.
+
+**Exercise 8**
+
+\`\`\`python
+budget = float(input("Weekly budget: "))
+food = float(input("Food: "))
+transport = float(input("Transport: "))
+other = float(input("Other: "))
+
+spent = food + transport + other
+left = budget - spent
+print("Spent:", round(spent, 2))
+print("Left:", round(left, 2))
+print("Budget used:", round(spent / budget * 100, 1), "%")
+\`\`\`
+
+\`\`\`text
+Weekly budget: 150
+Food: 62.40
+Transport: 18
+Other: 25.35
+Spent: 105.75
+Left: 44.25
+Budget used: 70.5 %
+\`\`\`
+
+**Exercise 9**
+
+\`\`\`python
+change = int(input("Change in pence: "))
+
+print("50p:", change // 50)
+change = change % 50
+print("20p:", change // 20)
+change = change % 20
+print("10p:", change // 10)
+change = change % 10
+print("5p:", change // 5)
+change = change % 5
+print("2p:", change // 2)
+change = change % 2
+print("1p:", change)
+\`\`\`
+
+\`\`\`text
+Change in pence: 88
+50p: 1
+20p: 1
+10p: 1
+5p: 1
+2p: 1
+1p: 1
+\`\`\`
+
+Each step uses \`//\` to count the coins that fit, then \`%\` to keep only what's left over. Try \`67\`: you should get one 50p, no 20p, one 10p, one 5p, one 2p and no 1p. You'll notice the code repeats the same two lines six times: in Module 6 a loop will do this in three lines.
+
+**Exercise 10**
+
+The broken version prints \`coffee coffee\`. After \`a = b\`, both names refer to \`"coffee"\`, and nothing refers to \`"tea"\` any more, so it's lost. Keep it in a third, temporary variable first:
+
+\`\`\`python
+a = "tea"
+b = "coffee"
+temp = a
+a = b
+b = temp
+print(a, b)
+\`\`\`
+
+\`\`\`text
+coffee tea
+\`\`\`
+
+Python also has a shortcut, \`a, b = b, a\`, which works out both values on the right before assigning either. You'll see why it works when you meet tuples in Module 7.
+
+**Exercise 11**
+
+\`\`\`python
+amount = float(input("Amount: "))
+rate = float(input("Interest %: "))
+years = int(input("Years: "))
+
+final = amount * (1 + rate / 100) ** years
+print("After", years, "years:", round(final, 2))
+\`\`\`
+
+\`\`\`text
+Amount: 1000
+Interest %: 3
+Years: 5
+After 5 years: 1159.27
+\`\`\`
+
+Each year multiplies the amount by 1.03, so five years multiply it by 1.03 five times, which is \`1.03 ** 5\`. Note the brackets: \`(1 + rate / 100)\` must be worked out before the power is applied.`,
+            lecture_notes: `#### Key points
+- \`/\` gives a float; \`//\` on two ints gives an int; an int with a float gives a float; \`"3" * 3\` is \`"333"\`.
+- Good names are snake_case, start with a letter, and say what the value means.
+- \`print\` with commas mixes text and numbers safely. \`+\` only joins strings.
+- Use \`float(input())\` for amounts and \`int(input())\` for counts.
+- Keep full values for sums; round only when printing.
+- Python runs lines in order until one fails, so output can appear before an error.
+- \`//\` and \`%\` together split a quantity into units and what's left over.
+- To swap two variables, keep one in a temporary variable, or use \`a, b = b, a\`.
+- Repeated growth is a power: \`amount * (1 + rate / 100) ** years\`.
+
+#### Words to know
+- **Temporary variable:** a variable used briefly to hold a value, such as during a swap.
+- **Compound interest:** interest added to an amount each period, so later interest is earned on earlier interest too.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_03_04',
+            section_id: 'sec_pyb_03',
+            title: '3.4 Module 3 quiz',
+            type: 'quiz',
+            summary: 'Five questions on values, variables, input and errors. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_11',
+                lesson_id: 'les_pyb_03_04',
+                question: 'What is the value of 17 // 5?',
+                options: [
+                  '3.4',
+                  '2',
+                  '3',
+                  '12',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_12',
+                lesson_id: 'les_pyb_03_04',
+                question: 'Which is a valid Python variable name?',
+                options: [
+                  '2nd_total',
+                  'weekly-budget',
+                  'class',
+                  'weekly_budget',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_13',
+                lesson_id: 'les_pyb_03_04',
+                question: 'A user types 40 for amount = input("Amount: "). What does amount + 10 do?',
+                options: [
+                  'Raises a TypeError, because amount is a string',
+                  'Gives the number 50',
+                  'Gives the text "4010", joining the two values together',
+                  'Gives the number 4010',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_14',
+                lesson_id: 'les_pyb_03_04',
+                question: 'What does print("2026", "12", "17", sep="-") show?',
+                options: [
+                  '2026 12 17',
+                  '2026-12-17',
+                  '2026-12-17-',
+                  '"2026"-"12"-"17"',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_15',
+                lesson_id: 'les_pyb_03_04',
+                question: 'A program stops with ValueError: could not convert string to float: \'ten\'. What happened?',
+                options: [
+                  'A variable was used before it was created',
+                  'A bracket or quote was missing from a line',
+                  'float() was given text that isn’t a number',
+                  'The program tried to divide by zero',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_04',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 4: Working with text',
+        position: 5,
+        lessons: [
+          {
+            id: 'les_pyb_04_01',
+            section_id: 'sec_pyb_04',
+            title: '4.1 Strings, indexing and slicing',
+            type: 'article',
+            summary: 'Write strings with single, double and triple quotes and escape sequences. Measure them with len, pick out characters by index, counting from 0 or from the end, and cut out pieces with slices. Learn why strings can’t be changed, check for text with in, and take dates apart with slicing.',
+            implementation_tip: 'A slice stops before its stop index, so text[:5] + text[5:] is always the whole string. If a slice looks one character off, check the stop.',
+            content: `### Strings, indexing and slicing
+
+Programs handle a lot of text: names, messages, dates, file contents, and the prompts and answers of AI models. In Python, text is a **string**. In this lesson you'll learn how to write strings of every kind, measure them, pick out single characters by their position, and cut out pieces with **slicing**. Amara will use slicing to pull the year, month and day out of a date.
+
+#### 1. Writing strings
+
+A string is a sequence of **characters**: letters, digits, spaces, punctuation, even emoji. You can write one with single or double quotes:
+
+\`\`\`python
+item = "Groceries"
+note = 'Paid by card'
+quote = "Amara's budget"        # double quotes around an apostrophe
+reply = 'She said "yes"'        # single quotes around double quotes
+\`\`\`
+
+For text that spans several lines, use **triple quotes** (three double or three single quotes). The line breaks are kept:
+
+\`\`\`python
+banner = """pennywise
+a budget tracker
+version 4"""
+print(banner)
+\`\`\`
+
+\`\`\`text
+pennywise
+a budget tracker
+version 4
+\`\`\`
+
+**Escape sequences.** A backslash inside a string starts a special character:
+
+| Write | You get |
+|---|---|
+| \`\\n\` | A new line |
+| \`\\t\` | A tab |
+| \`\\"\` and \`\\'\` | A quote that doesn't end the string |
+| \`\\\\\` | One backslash |
+
+Windows file paths are full of backslashes, so either double them (\`"C:\\\\Users\\\\amara"\`) or put an \`r\` in front of the string to switch escapes off: \`r"C:\\Users\\amara"\`. This is called a **raw string**.
+
+An **empty string**, \`""\`, has no characters at all. It's still a string, just like 0 is still a number.
+
+#### 2. Length
+
+\`len\` gives the number of characters in a string, counting spaces and punctuation:
+
+\`\`\`python
+>>> len("pennywise")
+9
+>>> len("Bus fare")
+8
+>>> len("")
+0
+\`\`\`
+
+#### 3. Indexing: one character by position
+
+Every character in a string has a position number called its **index**. Python counts from **0**, so the first character is at index 0, the second at index 1, and so on. Put the index in square brackets after the string:
+
+![Indexes and slices of the string "pennywise". Each of its nine characters has a positive index counting from 0 on the left, so p is 0 and the final e is 8, and a negative index counting from -1 on the right, so the final e is -1 and p is -9. A slice from index 0 up to but not including index 5 gives "penny". A slice from index 5 to the end gives "wise".](/lesson-images/python-1-beginner/string-indexes.svg)
+
+\`\`\`python
+>>> word = "pennywise"
+>>> word[0]
+'p'
+>>> word[4]
+'y'
+>>> word[8]
+'e'
+\`\`\`
+
+Counting from 0 feels strange at first, but nearly all programming languages do it. One way to think of it: the index is how many characters you skip from the start.
+
+**Negative indexes** count from the end. \`-1\` is the last character, \`-2\` the one before it, and so on. They're handy when you don't know how long the string is:
+
+\`\`\`python
+>>> word[-1]
+'e'
+>>> word[-4]
+'w'
+\`\`\`
+
+Ask for a position that doesn't exist and you get an \`IndexError\`:
+
+\`\`\`python
+>>> word[9]
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    word[9]
+    ~~~~^^^
+IndexError: string index out of range
+\`\`\`
+
+A string of length 9 has indexes 0 to 8. The last valid index is always \`len(word) - 1\`.
+
+#### 4. Slicing: a piece of a string
+
+A **slice** takes a run of characters: \`word[start:stop]\` gives the characters from index \`start\` **up to but not including** index \`stop\`.
+
+\`\`\`python
+>>> word = "pennywise"
+>>> word[0:5]
+'penny'
+>>> word[5:9]
+'wise'
+>>> word[2:4]
+'nn'
+\`\`\`
+
+Leave out \`start\` to begin at the start, or \`stop\` to go to the end:
+
+\`\`\`python
+>>> word[:5]
+'penny'
+>>> word[5:]
+'wise'
+>>> word[-4:]
+'wise'
+>>> word[:]
+'pennywise'
+\`\`\`
+
+Why "up to but not including"? It makes slices fit together neatly: \`word[:5] + word[5:]\` is always the whole string, and \`word[2:6]\` has exactly \`6 - 2 = 4\` characters.
+
+Slices never give an \`IndexError\`. If \`stop\` is past the end, Python stops at the end: \`word[5:100]\` is \`'wise'\`.
+
+**A step.** A third number gives a step: \`word[start:stop:step]\`. A step of 2 takes every second character, and a step of -1 goes backwards, which reverses the string:
+
+\`\`\`python
+>>> word[::2]
+'pnyie'
+>>> word[::-1]
+'esiwynnep'
+\`\`\`
+
+#### 5. Strings can't be changed
+
+Strings are **immutable**: once made, a string can't be changed. You can't replace one character:
+
+\`\`\`python
+>>> word[0] = "P"
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    word[0] = "P"
+    ~~~~^^^
+TypeError: 'str' object does not support item assignment
+\`\`\`
+
+Instead, build a **new** string and assign it to the name:
+
+\`\`\`python
+>>> word = "P" + word[1:]
+>>> word
+'Pennywise'
+\`\`\`
+
+#### 6. Checking what's inside: in
+
+The \`in\` operator checks whether one string appears inside another. It gives \`True\` or \`False\`:
+
+\`\`\`python
+>>> "wise" in "pennywise"
+True
+>>> "Wise" in "pennywise"
+False
+>>> "x" not in "pennywise"
+True
+\`\`\`
+
+Like everything with strings, \`in\` is case-sensitive. In lesson 4.2 you'll learn to make comparisons ignore case.
+
+#### 7. pennywise: taking dates apart
+
+Amara records each purchase with a date written as **year-month-day**, such as \`2026-12-17\`. Because the format is fixed, the pieces are always in the same positions, so she can slice them out:
+
+\`\`\`python
+date = "2026-12-17"
+year = date[:4]
+month = date[5:7]
+day = date[8:]
+print("Year:", year)
+print("Month:", month)
+print("Day:", day)
+print("Month and year:", month + "/" + year)
+\`\`\`
+
+\`\`\`text
+Year: 2026
+Month: 12
+Day: 17
+Month and year: 12/2026
+\`\`\`
+
+The slices are strings. To do arithmetic with them, such as working out next year, convert them: \`int(year) + 1\` is \`2027\`.
+
+Writing dates as year-month-day is a good habit: sorted as text, they come out in date order. It's also the international standard (ISO 8601). Python has a whole module for dates, \`datetime\`, which you'll meet in Module 10.
+
+**Try it.** Change \`date\` to \`"2027-01-05"\` and run it again. Then print just the last two digits of the year.
+
+#### Your turn
+
+1. Create a string with your full name. Print its length, its first character, its last character and your name reversed.
+2. Given \`code = "PY-2026-BEG"\`, use slicing to print \`PY\`, \`2026\` and \`BEG\`.
+3. Write a multi-line string with triple quotes that prints a three-line address.
+4. Predict, then check: \`"banana"[1:4]\`, \`"banana"[::2]\`, \`"banana"[-3:]\`, \`"an" in "banana"\`.
+5. Ask the user for a date in the form \`2026-12-17\` and print the day, month and year on separate lines.
+
+#### Key points
+
+- A string is a sequence of characters, in single, double or triple quotes. Triple quotes keep line breaks.
+- Escape sequences: \`\\n\`, \`\\t\`, \`\\"\`, \`\\\\\`. A raw string, \`r"..."\`, turns them off.
+- \`len(s)\` counts characters.
+- \`s[i]\` gets the character at index \`i\`. Indexes start at 0; negative indexes count from the end, with \`-1\` the last. A bad index is an \`IndexError\`.
+- \`s[start:stop]\` slices from \`start\` up to but not including \`stop\`. Leave either out to go to the start or end. \`s[::-1]\` reverses.
+- Strings are immutable: build a new string instead of changing one.
+- \`in\` and \`not in\` check whether text appears inside a string. They're case-sensitive.`,
+            lecture_notes: `#### Key points
+- Strings: \`"..."\`, \`'...'\`, \`"""..."""\` (multi-line). Use the other kind of quote for text containing quotes.
+- Escapes: \`\\n\` new line, \`\\t\` tab, \`\\"\` quote, \`\\\\\` backslash. \`r"C:\\path"\` is a raw string.
+- \`len("pennywise")\` is 9. \`""\` is the empty string.
+- Index from 0: \`word[0]\` is the first character, \`word[len(word) - 1]\` the last. \`word[-1]\` is also the last.
+- Out-of-range index: \`IndexError: string index out of range\`.
+- Slice: \`word[start:stop]\` excludes \`stop\`. \`word[:5]\`, \`word[5:]\`, \`word[-4:]\`, \`word[:]\`. Slices never raise IndexError.
+- Step: \`word[::2]\` every second character; \`word[::-1]\` reversed.
+- Immutable: \`word[0] = "P"\` is a TypeError; use \`word = "P" + word[1:]\`.
+- \`"wise" in "pennywise"\` is \`True\`; \`not in\` is the opposite. Case-sensitive.
+- Dates as \`YYYY-MM-DD\` slice neatly: \`date[:4]\`, \`date[5:7]\`, \`date[8:]\`.
+
+#### Words to know
+- **Character:** a single letter, digit, space, symbol or emoji.
+- **Index:** the position number of an item, counting from 0.
+- **Slice:** a part of a sequence, chosen by start and stop positions.
+- **Immutable:** impossible to change after it's created.
+- **Escape sequence:** a backslash code inside a string, such as \`\\n\`.
+- **Raw string:** a string with an \`r\` in front, where backslashes are ordinary characters.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_04_02',
+            section_id: 'sec_pyb_04',
+            title: '4.2 String methods and f-strings',
+            type: 'article',
+            summary: 'Use string methods to change case, trim spaces, find and replace text, check what a string contains, and split text into a list. Then build text with f-strings and format numbers to two decimal places, with thousands separators, as percentages, and aligned in columns for a neat receipt.',
+            implementation_tip: 'String methods return a new string; they never change the original. Write item = item.strip(), not just item.strip().',
+            content: `### String methods and f-strings
+
+Strings come with dozens of built-in tools called **methods**: for changing case, trimming spaces, finding and replacing text, and checking what a string contains. In this lesson you'll learn the most useful ones, then meet **f-strings**, the modern way to build text from values, with full control over decimal places and alignment. By the end, pennywise prints a neat receipt with every amount lined up to two decimal places.
+
+#### 1. Methods
+
+A **method** is a function that belongs to a value. You call it by writing a dot after the value, then the method's name and brackets:
+
+\`\`\`python
+>>> item = "groceries"
+>>> item.upper()
+'GROCERIES'
+>>> item.title()
+'Groceries'
+>>> item
+'groceries'
+\`\`\`
+
+Notice the last line: \`item\` hasn't changed. Strings are immutable, so string methods never change the string; they **return a new one**. To keep the result, assign it:
+
+\`\`\`python
+>>> item = item.title()
+>>> item
+'Groceries'
+\`\`\`
+
+Forgetting this is one of the most common beginner bugs: writing \`item.upper()\` on its own line and wondering why nothing changed.
+
+#### 2. Changing case and trimming
+
+| Method | What it returns | Example | Result |
+|---|---|---|---|
+| \`.upper()\` | All capitals | \`"Bus".upper()\` | \`'BUS'\` |
+| \`.lower()\` | All small letters | \`"Bus".lower()\` | \`'bus'\` |
+| \`.title()\` | Each word capitalised | \`"bus fare".title()\` | \`'Bus Fare'\` |
+| \`.capitalize()\` | Only the first letter capitalised | \`"bus fare".capitalize()\` | \`'Bus fare'\` |
+| \`.strip()\` | Spaces removed from both ends | \`"  bus  ".strip()\` | \`'bus'\` |
+| \`.lstrip()\` and \`.rstrip()\` | Spaces removed from the left, or the right | \`"  bus  ".rstrip()\` | \`'  bus'\` |
+
+\`.strip()\` and \`.lower()\` are especially useful for **cleaning input**. Users type extra spaces and random capitals. Clean the answer before you use it:
+
+\`\`\`python
+>>> answer = "  Groceries "
+>>> answer.strip().lower()
+'groceries'
+\`\`\`
+
+That's **method chaining**: \`.strip()\` returns a new string, and \`.lower()\` is called on that. You'll often see \`input("Category: ").strip().lower()\`.
+
+#### 3. Finding and replacing
+
+| Method | What it does | Example | Result |
+|---|---|---|---|
+| \`.replace(old, new)\` | Replaces every \`old\` with \`new\` | \`"12,50".replace(",", ".")\` | \`'12.50'\` |
+| \`.find(text)\` | Index of the first match, or \`-1\` if none | \`"pennywise".find("wise")\` | \`5\` |
+| \`.count(text)\` | How many times it appears | \`"banana".count("a")\` | \`3\` |
+| \`.startswith(text)\` | \`True\` if the string starts with it | \`"2026-12-17".startswith("2026")\` | \`True\` |
+| \`.endswith(text)\` | \`True\` if the string ends with it | \`"report.csv".endswith(".csv")\` | \`True\` |
+
+**Try it.** Some people write decimals with a comma, as in \`12,50\`. Amara wants pennywise to accept both:
+
+\`\`\`python
+typed = "12,50"
+amount = float(typed.replace(",", "."))
+print(amount + 1)
+\`\`\`
+
+\`\`\`text
+13.5
+\`\`\`
+
+#### 4. Checking what a string contains
+
+Methods that start with \`is\` answer a yes-or-no question about the whole string:
+
+\`\`\`python
+>>> "2026".isdigit()
+True
+>>> "12.50".isdigit()
+False
+>>> "Amara".isalpha()
+True
+>>> "Amara 2".isalpha()
+False
+>>> "BUS".isupper()
+True
+\`\`\`
+
+\`.isdigit()\` is \`False\` for \`"12.50"\` because the dot isn't a digit. It's useful for checking whole numbers before calling \`int\`. You'll use these checks with \`if\` in Module 5.
+
+#### 5. Splitting text into pieces
+
+\`.split()\` breaks a string into a **list** of pieces. With nothing in the brackets, it splits wherever there are spaces; give it a separator to split there instead:
+
+\`\`\`python
+>>> "Lunch 12.50 food".split()
+['Lunch', '12.50', 'food']
+>>> "2026-12-17".split("-")
+['2026', '12', '17']
+\`\`\`
+
+The square brackets show a list: a collection of values in order. You'll learn all about lists in Module 7. For now, you can pick items out with an index, just like characters in a string:
+
+\`\`\`python
+>>> parts = "2026-12-17".split("-")
+>>> parts[0]
+'2026'
+>>> parts[2]
+'17'
+\`\`\`
+
+The opposite of \`.split()\` is \`.join()\`, which glues a list of strings together with a separator: \`"-".join(parts)\` gives back \`'2026-12-17'\`.
+
+#### 6. f-strings
+
+So far you've built text with commas in \`print\` or with \`+\` and \`str()\`. Both get clumsy. An **f-string** is a string with an \`f\` before the opening quote. Inside it, anything in **curly brackets** \`{}\` is worked out and put into the text:
+
+\`\`\`python
+item = "Lunch"
+amount = 12.5
+print(f"{item} cost {amount}")
+print(f"Two of them cost {amount * 2}")
+\`\`\`
+
+\`\`\`text
+Lunch cost 12.5
+Two of them cost 25.0
+\`\`\`
+
+You can put any expression inside the brackets: a variable, a sum, a method call. f-strings convert values to text for you, so there's no need for \`str()\`.
+
+**Formatting numbers.** After the value, a colon and a **format specification** control how it looks. The one you'll use most is \`.2f\`: a float with exactly 2 decimal places, which is how money is shown.
+
+![The parts of an f-string. In f"{item:<12}{amount:>8.2f}", the f before the quote makes it an f-string. Each pair of curly brackets holds a value and, after a colon, a format specification. In item:<12, the less-than sign means align left and 12 is the width in characters. In amount:>8.2f, the greater-than sign means align right, 8 is the width, .2 means two decimal places and f means show it as a fixed-point decimal. The result is the word Lunch padded to 12 characters, followed by 12.50 right-aligned in 8 characters.](/lesson-images/python-1-beginner/fstring-format.svg)
+
+| Format | Meaning | Example | Result |
+|---|---|---|---|
+| \`:.2f\` | 2 decimal places | \`f"{55.7:.2f}"\` | \`'55.70'\` |
+| \`:.0f\` | Rounded to a whole number | \`f"{55.7:.0f}"\` | \`'56'\` |
+| \`:,\` | Commas between thousands | \`f"{1234567:,}"\` | \`'1,234,567'\` |
+| \`:,.2f\` | Both | \`f"{1234.5:,.2f}"\` | \`'1,234.50'\` |
+| \`:.1%\` | A percentage, 1 decimal place | \`f"{0.705:.1%}"\` | \`'70.5%'\` |
+| \`:>8\` | Right-aligned in 8 characters | \`f"{'bus':>8}"\` | \`'     bus'\` |
+| \`:<8\` | Left-aligned in 8 characters | \`f"{'bus':<8}"\` | \`'bus     '\` |
+| \`:^8\` | Centred in 8 characters | \`f"{'bus':^8}"\` | \`'  bus   '\` |
+
+The \`%\` format multiplies by 100 for you, so give it a fraction such as \`0.705\`, not \`70.5\`.
+
+**A debugging shortcut.** Put \`=\` after a name in the brackets, and the f-string shows the name as well as the value. It's a quick way to check values while you work:
+
+\`\`\`python
+total = 55.7
+print(f"{total=}")
+\`\`\`
+
+\`\`\`text
+total=55.7
+\`\`\`
+
+#### 7. pennywise prints a receipt
+
+Amara's version 4 uses f-strings with widths and \`.2f\`, so every amount lines up:
+
+\`\`\`python
+# pennywise version 4: a neat receipt
+lunch = 12.5
+bus = 3.2
+groceries = 40
+total = lunch + bus + groceries
+
+print(f"{'PENNYWISE':^20}")
+print("-" * 20)
+print(f"{'Lunch':<12}{lunch:>8.2f}")
+print(f"{'Bus':<12}{bus:>8.2f}")
+print(f"{'Groceries':<12}{groceries:>8.2f}")
+print("-" * 20)
+print(f"{'Total':<12}{total:>8.2f}")
+\`\`\`
+
+\`\`\`text
+     PENNYWISE      
+--------------------
+Lunch          12.50
+Bus             3.20
+Groceries      40.00
+--------------------
+Total          55.70
+\`\`\`
+
+Each line is 20 characters wide: the label in 12, left-aligned, and the amount in 8, right-aligned with 2 decimal places. Because \`.2f\` rounds for display, \`55.7\` shows as \`55.70\`, and long decimals like \`29.03333333333333\` would show as \`29.03\`.
+
+Notice the single quotes around \`'Lunch'\` inside the double-quoted f-string. Python 3.12 and later also allow the same kind of quote inside, but mixing them works in every version and is easier to read.
+
+**Try it.** Add a line for a 9.80 cinema ticket, and make the receipt 24 characters wide.
+
+#### Your turn
+
+1. Ask the user for their name, then print it in capitals, in title case, and with its length, using f-strings.
+2. Clean this messy input and print it: \`"   bUS fARE  "\` should become \`Bus fare\`.
+3. Count the vowels in a sentence of your choice, using \`.count\` for each vowel.
+4. Print a table of three items and prices, with the names left-aligned in 15 characters and the prices right-aligned in 10 with 2 decimal places.
+5. Ask for an amount that might use a comma for decimals (such as \`3,75\`) and print it doubled, to 2 decimal places.
+
+#### Key points
+
+- A method is called with a dot: \`text.upper()\`. String methods return a **new** string; assign the result to keep it.
+- Case: \`.upper()\`, \`.lower()\`, \`.title()\`, \`.capitalize()\`. Trim: \`.strip()\`, \`.lstrip()\`, \`.rstrip()\`. Clean input with \`.strip().lower()\`.
+- Search: \`.find()\` (index or \`-1\`), \`.count()\`, \`.startswith()\`, \`.endswith()\`, \`.replace(old, new)\`.
+- Checks: \`.isdigit()\`, \`.isalpha()\`, \`.isupper()\` and others return \`True\` or \`False\`.
+- \`.split()\` breaks text into a list; \`sep.join(list)\` glues it back.
+- f-strings: \`f"{value}"\` puts values into text. \`:.2f\` for 2 decimal places, \`:,\` for thousands, \`:.1%\` for percentages, \`:<\`, \`:>\` and \`:^\` with a width to align. \`{name=}\` shows a name and its value.`,
+            lecture_notes: `#### Key points
+- Methods: \`value.method()\`. String methods return a new string; strings never change.
+- \`.upper()\`, \`.lower()\`, \`.title()\`, \`.capitalize()\`; \`.strip()\`, \`.lstrip()\`, \`.rstrip()\`.
+- Chain: \`input().strip().lower()\`.
+- \`.replace(",", ".")\`, \`.find("x")\` (−1 if missing), \`.count("a")\`, \`.startswith()\`, \`.endswith()\`.
+- \`.isdigit()\` (only digits, so \`"12.50"\` is False), \`.isalpha()\`, \`.isupper()\`, \`.islower()\`.
+- \`"a b c".split()\` → \`['a', 'b', 'c']\`; \`"2026-12-17".split("-")\`; \`"-".join(parts)\`.
+- f-string: \`f"{item} cost {amount:.2f}"\`. Format after a colon: \`.2f\`, \`.0f\`, \`,\`, \`,.2f\`, \`.1%\`, \`<12\`, \`>8\`, \`^20\`, \`>8.2f\`.
+- \`f"{total=}"\` prints \`total=55.7\`, handy for checking values.
+
+#### Words to know
+- **Method:** a function that belongs to a value, called with a dot.
+- **Return value:** the result a function or method gives back.
+- **Method chaining:** calling one method on the result of another, as in \`s.strip().lower()\`.
+- **f-string:** a string with \`f\` before it, where values in \`{}\` are filled in.
+- **Format specification:** the part after the colon in \`{}\` that controls how a value is shown, such as \`.2f\`.
+- **List:** an ordered collection of values in square brackets (Module 7).`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_04_03',
+            section_id: 'sec_pyb_04',
+            title: '4.3 Practice lab: working with text',
+            type: 'article',
+            summary: 'Eleven exercises on indexing, slicing, string methods and f-strings: initials, tidying names, taking email addresses and dates apart, printing a receipt, checking a password, reading a CSV record, drawing a box around text and hiding a card number.',
+            implementation_tip: 'Put square brackets around text when you print it, as in f"[{name}]". Hidden spaces at either end become easy to see.',
+            content: `### Practice lab: working with text
+
+This lab practises everything from Module 4: indexing, slicing, string methods, \`split\` and f-strings. Text handling is something you'll do in almost every program you write, and in AI work most of the data is text, so it's worth getting fluent.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Predict the slice.** Given \`s = "Python course"\`, write down what each of these gives, then check at the prompt.
+
+\`\`\`python
+s[0]
+s[-1]
+s[7:]
+s[:6]
+s[2:5]
+s[::-1]
+len(s)
+s.find("course")
+\`\`\`
+
+*Hint:* count the space: it's a character too, at index 6.
+
+**Exercise 2: Initials.** Ask for a first name and a last name, and print the initials in capitals, each followed by a full stop.
+
+\`\`\`text
+First name: amara
+Last name: okafor
+Initials: A.O.
+\`\`\`
+
+*Hint:* the first character is at index 0. \`.upper()\` works on single characters too.
+
+**Exercise 3: Tidy a name.** A user typed their name as \`"   aMARA   OKAFOR "\`. Print it neatly as \`Amara Okafor\`, and print how many characters the tidy version has.
+
+*Hint:* \`.strip()\` removes the outer spaces but not the extra spaces in the middle. \`.split()\` with no separator splits on any run of spaces, and \`" ".join(...)\` puts one space back.
+
+#### Core
+
+**Exercise 4: Take an email address apart.** Ask for an email address and print the part before the \`@\` (the user name) and the part after it (the domain).
+
+\`\`\`text
+Email: amara.okafor@example.com
+User name: amara.okafor
+Domain: example.com
+\`\`\`
+
+*Hint:* \`.find("@")\` gives the index of the \`@\`. Slice up to it, and from just after it.
+
+**Exercise 5: Change a date's format.** pennywise stores dates as \`2026-12-17\`, but Amara wants to show them as \`17/12/2026\`. Ask for a date and print it the new way.
+
+\`\`\`text
+Date (YYYY-MM-DD): 2026-12-17
+17/12/2026
+\`\`\`
+
+*Hint:* slicing works, and so does \`.split("-")\`. Try both.
+
+**Exercise 6: A receipt.** Print this receipt using f-strings. Each line is 24 characters wide: names left-aligned in 16, amounts right-aligned in 8 with 2 decimal places. The total must be worked out by Python.
+
+\`\`\`text
+Coffee              3.80
+Sandwich            6.25
+Bus ticket          2.90
+------------------------
+Total              12.95
+\`\`\`
+
+*Hint:* \`f"{'Coffee':<16}{3.8:>8.2f}"\`.
+
+**Exercise 7: Checking a password.** Ask for a new password and print four facts about it, each \`True\` or \`False\`:
+
+\`\`\`text
+New password: sunshine2026
+At least 10 characters: True
+Only letters: False
+Only digits: False
+Contains "password": False
+\`\`\`
+
+*Hint:* you can print a comparison such as \`len(pw) >= 10\` directly; it gives \`True\` or \`False\`. Use \`.isalpha()\`, \`.isdigit()\` and \`in\`. Check for "password" in any capitals by lower-casing first.
+
+**Exercise 8: Clean up a category.** People type spending categories in all sorts of ways: \`" FOOD"\`, \`"Food "\`, \`"food"\`. Ask for a category, clean it into lower case with no spaces at the ends, and print it in square brackets, along with how many letters it has.
+
+\`\`\`text
+Category:    Groceries  
+[groceries] has 9 letters
+\`\`\`
+
+*Hint:* chain \`.strip()\` and \`.lower()\`.
+
+#### Challenge
+
+**Exercise 9: Read a spending record.** pennywise will store each purchase as one line of text, with the fields separated by commas: date, category, description, amount. Given this line:
+
+\`\`\`python
+record = "2026-12-17,food,Lunch with Sam,12.5"
+\`\`\`
+
+print it like this:
+
+\`\`\`text
+17/12  food      Lunch with Sam       12.50
+\`\`\`
+
+The day and month come first, then two spaces; the category is left-aligned in 10 characters; the description in 18; and the amount right-aligned in 8 with 2 decimal places.
+
+*Hint:* \`record.split(",")\` gives a list of four strings. The amount is a string, so convert it with \`float\` before formatting it with \`.2f\`.
+
+**Exercise 10: A box around any text.** Ask for a short message and print it inside a box that fits it exactly, with one space each side:
+
+\`\`\`text
+Message: pennywise
++-----------+
+| pennywise |
++-----------+
+\`\`\`
+
+It should work for a message of any length.
+
+*Hint:* the top line is a \`+\`, then one \`-\` for each character plus two for the spaces, then a \`+\`. Use \`len\` and string repetition.
+
+**Exercise 11: Hide a card number.** Ask for a 16-digit card number, typed with or without spaces. Print it with every digit hidden except the last four, in groups of four:
+
+\`\`\`text
+Card number: 4929 1234 5678 3456
+**** **** **** 3456
+\`\`\`
+
+*Hint:* remove the spaces with \`.replace(" ", "")\` first, so both ways of typing work. Then you only need the last four characters.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+>>> s = "Python course"
+>>> s[0]
+'P'
+>>> s[-1]
+'e'
+>>> s[7:]
+'course'
+>>> s[:6]
+'Python'
+>>> s[2:5]
+'tho'
+>>> s[::-1]
+'esruoc nohtyP'
+>>> len(s)
+13
+>>> s.find("course")
+7
+\`\`\`
+
+**Exercise 2**
+
+\`\`\`python
+first = input("First name: ")
+last = input("Last name: ")
+initials = first[0].upper() + "." + last[0].upper() + "."
+print("Initials:", initials)
+\`\`\`
+
+\`\`\`text
+First name: amara
+Last name: okafor
+Initials: A.O.
+\`\`\`
+
+Or with an f-string: \`f"{first[0]}.{last[0]}.".upper()\`. If the user just presses Enter, \`first[0]\` fails with an \`IndexError\`, because an empty string has no index 0. In Module 5 you'll check for that.
+
+**Exercise 3**
+
+\`\`\`python
+typed = "   aMARA   OKAFOR "
+tidy = " ".join(typed.split()).title()
+print(tidy)
+print(len(tidy), "characters")
+\`\`\`
+
+\`\`\`text
+Amara Okafor
+12 characters
+\`\`\`
+
+\`typed.split()\` gives \`['aMARA', 'OKAFOR']\`, ignoring every run of spaces. \`" ".join(...)\` puts them back with single spaces, and \`.title()\` fixes the capitals. Using \`.strip().title()\` alone would leave three spaces in the middle.
+
+**Exercise 4**
+
+\`\`\`python
+email = input("Email: ").strip()
+at = email.find("@")
+print("User name:", email[:at])
+print("Domain:", email[at + 1:])
+\`\`\`
+
+\`\`\`text
+Email: amara.okafor@example.com
+User name: amara.okafor
+Domain: example.com
+\`\`\`
+
+\`email[at + 1:]\` starts one place after the \`@\`, so the \`@\` itself isn't included. Another way: \`user, domain = email.split("@")\` splits it into two variables at once (Module 7 explains how that works).
+
+**Exercise 5**
+
+\`\`\`python
+date = input("Date (YYYY-MM-DD): ")
+print(f"{date[8:]}/{date[5:7]}/{date[:4]}")
+\`\`\`
+
+\`\`\`text
+Date (YYYY-MM-DD): 2026-12-17
+17/12/2026
+\`\`\`
+
+With \`split\`: \`parts = date.split("-")\`, then \`print(f"{parts[2]}/{parts[1]}/{parts[0]}")\`. The \`split\` version still works if someone types \`2026-1-5\` without the leading zeros, where fixed slices would go wrong.
+
+**Exercise 6**
+
+\`\`\`python
+coffee = 3.80
+sandwich = 6.25
+bus = 2.90
+total = coffee + sandwich + bus
+
+print(f"{'Coffee':<16}{coffee:>8.2f}")
+print(f"{'Sandwich':<16}{sandwich:>8.2f}")
+print(f"{'Bus ticket':<16}{bus:>8.2f}")
+print("-" * 24)
+print(f"{'Total':<16}{total:>8.2f}")
+\`\`\`
+
+\`\`\`text
+Coffee              3.80
+Sandwich            6.25
+Bus ticket          2.90
+------------------------
+Total              12.95
+\`\`\`
+
+**Exercise 7**
+
+\`\`\`python
+pw = input("New password: ")
+print("At least 10 characters:", len(pw) >= 10)
+print("Only letters:", pw.isalpha())
+print("Only digits:", pw.isdigit())
+print('Contains "password":', "password" in pw.lower())
+\`\`\`
+
+\`\`\`text
+New password: sunshine2026
+At least 10 characters: True
+Only letters: False
+Only digits: False
+Contains "password": False
+\`\`\`
+
+The last line's label contains double quotes, so the string uses single quotes around it. Lower-casing first means \`PassWord123\` is caught too. In Module 5 you'll use \`if\` to turn these facts into a decision, such as rejecting a weak password.
+
+**Exercise 8**
+
+\`\`\`python
+category = input("Category: ").strip().lower()
+print(f"[{category}] has {len(category)} letters")
+\`\`\`
+
+\`\`\`text
+Category:    Groceries  
+[groceries] has 9 letters
+\`\`\`
+
+The square brackets in the output make it easy to see that no spaces are left at either end. It's a handy trick when checking text.
+
+**Exercise 9**
+
+\`\`\`python
+record = "2026-12-17,food,Lunch with Sam,12.5"
+parts = record.split(",")
+date = parts[0]
+category = parts[1]
+description = parts[2]
+amount = float(parts[3])
+
+print(f"{date[8:]}/{date[5:7]}  {category:<10}{description:<18}{amount:>8.2f}")
+\`\`\`
+
+\`\`\`text
+17/12  food      Lunch with Sam       12.50
+\`\`\`
+
+This is exactly how pennywise will read its records in Module 10: one line per purchase, split on commas, with the amount converted from text to a number. Files of lines like this are called **CSV** files (comma-separated values).
+
+**Exercise 10**
+
+\`\`\`python
+message = input("Message: ")
+line = "+" + "-" * (len(message) + 2) + "+"
+print(line)
+print(f"| {message} |")
+print(line)
+\`\`\`
+
+\`\`\`text
+Message: pennywise
++-----------+
+| pennywise |
++-----------+
+\`\`\`
+
+The top and bottom are the same, so the program builds the line once and prints it twice. The \`+ 2\` makes room for the space on each side of the message.
+
+**Exercise 11**
+
+\`\`\`python
+card = input("Card number: ").replace(" ", "")
+print("**** **** **** " + card[-4:])
+\`\`\`
+
+\`\`\`text
+Card number: 4929 1234 5678 3456
+**** **** **** 3456
+\`\`\`
+
+\`card[-4:]\` takes the last four characters whatever the length. Removing the spaces first means \`4929123456783456\` gives the same result. Real systems never store full card numbers at all; showing only the last four digits is the standard way to let people recognise a card safely.`,
+            lecture_notes: `#### Key points
+- Spaces are characters with indexes too.
+- \`first[0]\` fails with IndexError on an empty string.
+- \`" ".join(text.split())\` turns any runs of spaces into single spaces.
+- \`.find("@")\` gives a position to slice around; \`[at + 1:]\` skips the character itself.
+- \`split\` copes with fields of varying length better than fixed slices.
+- Comparisons such as \`len(pw) >= 10\` give \`True\` or \`False\`, which \`print\` can show.
+- Lower-case text before checking for a word, so any capitals match.
+- A CSV line splits on commas into fields; convert number fields with \`float\` or \`int\`.
+- Build repeated lines once, using \`len\` and \`*\`, and print them twice.
+
+#### Words to know
+- **Field:** one piece of a record, such as the date or the amount.
+- **Record:** all the information about one item, such as one purchase.
+- **CSV:** comma-separated values, a text format with one record per line and commas between fields.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_04_04',
+            section_id: 'sec_pyb_04',
+            title: '4.4 Module 4 quiz',
+            type: 'quiz',
+            summary: 'Five questions on strings, slicing, methods and f-strings. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_16',
+                lesson_id: 'les_pyb_04_04',
+                question: 'What is "pennywise"[-4:]?',
+                options: [
+                  '"penn"',
+                  '"wis"',
+                  '"ywise"',
+                  '"wise"',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_17',
+                lesson_id: 'les_pyb_04_04',
+                question: 'After name = "amara" and name.upper(), what is name?',
+                options: [
+                  '"amara", because string methods return a new string',
+                  '"AMARA", because upper() changes the string',
+                  '"Amara", because only the first letter changes to a capital',
+                  'None, because upper() returns nothing',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_18',
+                lesson_id: 'les_pyb_04_04',
+                question: 'What does f"{55.7:.2f}" give?',
+                options: [
+                  '"55.7"',
+                  '"55.70"',
+                  '"56"',
+                  '"55.7.2"',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_19',
+                lesson_id: 'les_pyb_04_04',
+                question: 'What does "2026-12-17".split("-") give?',
+                options: [
+                  '"20261217"',
+                  '("2026", "12", "17")',
+                  '["2026", "12", "17"]',
+                  '[2026, 12, 17]',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_20',
+                lesson_id: 'les_pyb_04_04',
+                question: 'Which is the best way to clean a category the user typed, such as "  Food "?',
+                options: [
+                  'category.title()',
+                  'category.replace("Food", "food")',
+                  'category.find(" ")',
+                  'category.strip().lower()',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_05',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 5: Making decisions',
+        position: 6,
+        lessons: [
+          {
+            id: 'les_pyb_05_01',
+            section_id: 'sec_pyb_05',
+            title: '5.1 Booleans and comparisons',
+            type: 'article',
+            summary: 'Learn True and False, and produce them with comparisons. Compare numbers and strings, avoid the traps of = versus == and of comparing decimals, and combine conditions with and, or and not. See which values Python treats as true or false.',
+            implementation_tip: 'In Python, answer == "yes" or "y" is always true. Write the full comparison on both sides: answer == "yes" or answer == "y".',
+            content: `### Booleans and comparisons
+
+Programs become useful when they can make decisions: warn when spending passes the budget, reject a password that's too short, give a discount to members. Every decision starts with a question that has a yes-or-no answer. In this lesson you'll learn Python's yes-or-no values, **booleans**, and how to produce them with **comparisons**, then combine them with **and**, **or** and **not**. In lesson 5.2 you'll use them to make pennywise act on what it finds.
+
+#### 1. True and False
+
+A **boolean** (type \`bool\`) has only two possible values: \`True\` and \`False\`. They're written with capital letters and no quotes:
+
+\`\`\`python
+>>> over_budget = False
+>>> type(over_budget)
+<class 'bool'>
+\`\`\`
+
+\`True\` and \`False\` are keywords, not strings. \`"True"\` in quotes is just text.
+
+#### 2. Comparison operators
+
+A **comparison** compares two values and gives a boolean:
+
+| Operator | Means | Example | Result |
+|---|---|---|---|
+| \`==\` | Equal to | \`5 == 5\` | \`True\` |
+| \`!=\` | Not equal to | \`5 != 3\` | \`True\` |
+| \`<\` | Less than | \`3 < 5\` | \`True\` |
+| \`>\` | Greater than | \`3 > 5\` | \`False\` |
+| \`<=\` | Less than or equal to | \`5 <= 5\` | \`True\` |
+| \`>=\` | Greater than or equal to | \`4 >= 5\` | \`False\` |
+
+**Try it:**
+
+\`\`\`python
+>>> spent = 172.5
+>>> budget = 150
+>>> spent > budget
+True
+>>> spent == budget
+False
+>>> budget - spent < 0
+True
+\`\`\`
+
+In the last line, the arithmetic happens first, then the comparison: comparisons have lower priority than \`+\` and \`-\`.
+
+**\`=\` is not \`==\`.** One equals sign **assigns** a value; two equals signs **compare**. Mixing them up is very common. Writing \`if spent = 150:\` gives a \`SyntaxError\`, and Python helpfully asks: "Maybe you meant '==' or ':=' instead of '='?"
+
+**Chained comparisons.** Python lets you write a range check the way you would in maths:
+
+\`\`\`python
+>>> age = 25
+>>> 18 <= age < 65
+True
+\`\`\`
+
+This means \`18 <= age\` **and** \`age < 65\`.
+
+#### 3. Comparing strings
+
+\`==\` compares strings character by character, so case and spaces matter:
+
+\`\`\`python
+>>> "food" == "food"
+True
+>>> "Food" == "food"
+False
+>>> "food " == "food"
+False
+>>> "Food".lower() == "food"
+True
+\`\`\`
+
+That's why you clean input with \`.strip().lower()\` before comparing it.
+
+\`<\` and \`>\` compare strings in **alphabetical order**, more or less: \`"apple" < "banana"\` is \`True\`. But Python actually compares the characters' code numbers, in which all capital letters come before all small letters, so \`"Zebra" < "apple"\` is also \`True\`. To sort words the way people expect, compare them in the same case.
+
+**Strings and numbers are never equal.** \`"40" == 40\` is \`False\`, because one is text and one is a number. This catches people who forget to convert \`input\`:
+
+\`\`\`python
+>>> answer = "40"        # what input() would give
+>>> answer == 40
+False
+>>> int(answer) == 40
+True
+\`\`\`
+
+#### 4. Don't use == on floats
+
+Remember that floats aren't exact:
+
+\`\`\`python
+>>> 0.1 + 0.2 == 0.3
+False
+>>> round(0.1 + 0.2, 2) == 0.3
+True
+\`\`\`
+
+When comparing amounts of money, round both sides to 2 places first, or check whether the difference is tiny. Python's \`math\` module has a function for that: \`math.isclose(0.1 + 0.2, 0.3)\` is \`True\`. Comparisons such as \`<\` and \`>=\` are usually fine without rounding.
+
+#### 5. and, or and not
+
+**Logical operators** combine booleans:
+
+- \`a and b\` is \`True\` only when **both** are \`True\`.
+- \`a or b\` is \`True\` when **at least one** is \`True\`.
+- \`not a\` flips \`True\` to \`False\` and back.
+
+![Truth tables for and, or and not. With and, the result is True only when both sides are True: True and True is True, every other combination is False. With or, the result is True when at least one side is True: only False or False is False. not swaps the value: not True is False and not False is True.](/lesson-images/python-1-beginner/and-or-not.svg)
+
+**Try it.** Amara's gym gives a free month to anyone who is a student **or** over 60. A shop gives a discount if an item is in the sale **or** the customer has a voucher:
+
+\`\`\`python
+>>> age = 19
+>>> is_student = True
+>>> is_student or age > 60
+True
+>>> in_sale = False
+>>> has_voucher = False
+>>> in_sale or has_voucher
+False
+>>> not in_sale
+True
+>>> age >= 18 and not is_student
+False
+\`\`\`
+
+**Order.** \`not\` is worked out first, then \`and\`, then \`or\`. So \`a or b and c\` means \`a or (b and c)\`. When you combine \`and\` and \`or\`, add brackets to make your meaning clear.
+
+**A common mistake.** In English we say "if the answer is yes or y". In Python you must repeat the comparison:
+
+\`\`\`python
+>>> answer = "no"
+>>> answer == "yes" or answer == "y"
+False
+>>> answer == "yes" or "y"
+'y'
+\`\`\`
+
+The second line looks right but is wrong: Python reads it as \`(answer == "yes") or "y"\`, and a non-empty string like \`"y"\` counts as true, as the next section explains. So the condition passes for **any** answer. Always write the full comparison on both sides of \`or\`.
+
+#### 6. Truthy and falsy values
+
+Python can treat any value as true or false. Values that count as false are called **falsy**: \`False\`, \`0\`, \`0.0\`, the empty string \`""\`, and empty collections you'll meet in Modules 7 and 8, plus \`None\` (Module 9). **Everything else is truthy**, including \`"0"\`, \`"False"\` and \`-1\`.
+
+\`bool()\` shows how a value would be treated:
+
+\`\`\`python
+>>> bool(0)
+False
+>>> bool(42)
+True
+>>> bool("")
+False
+>>> bool("Amara")
+True
+>>> bool("False")
+True
+\`\`\`
+
+This lets you write short checks, such as "did the user type anything?". You'll use it in the next lesson.
+
+#### 7. pennywise asks questions
+
+Amara uses comparisons to check her week. At this stage pennywise just prints the answers; in the next lesson it will act on them:
+
+\`\`\`python
+WEEKLY_BUDGET = 150
+spent = 172.5
+eating_out = 64
+
+over_budget = spent > WEEKLY_BUDGET
+eating_out_high = eating_out > WEEKLY_BUDGET * 0.25
+needs_review = over_budget or eating_out_high
+
+print(f"Spent {spent:.2f} of {WEEKLY_BUDGET:.2f}")
+print("Over budget:", over_budget)
+print("Eating out above 25% of budget:", eating_out_high)
+print("Needs a review:", needs_review)
+\`\`\`
+
+\`\`\`text
+Spent 172.50 of 150.00
+Over budget: True
+Eating out above 25% of budget: True
+Needs a review: True
+\`\`\`
+
+Storing conditions in well-named variables, like \`over_budget\`, makes code read almost like English. It's a good habit when conditions get long.
+
+#### Your turn
+
+1. Predict, then check: \`7 >= 7\`, \`"cat" < "dog"\`, \`"Cat" == "cat"\`, \`10 != 10.0\`, \`3 < 5 < 4\`.
+2. Write a condition that's \`True\` when a number \`n\` is between 1 and 100 inclusive, in two ways: with \`and\`, and as a chained comparison.
+3. Ask the user whether they want a receipt, and print \`True\` if they typed \`yes\` or \`y\` in any capitals, with spaces around it or not.
+4. Predict \`bool()\` of: \`0.0\`, \`"0"\`, \`" "\`, \`-5\`, \`""\`.
+5. Write a condition that's \`True\` for a leap year: divisible by 4, but not by 100 unless also by 400. Test it with 2024, 1900 and 2000.
+
+#### Key points
+
+- A boolean is \`True\` or \`False\` (type \`bool\`), with capitals and no quotes.
+- Comparisons give booleans: \`==\`, \`!=\`, \`<\`, \`>\`, \`<=\`, \`>=\`. \`=\` assigns; \`==\` compares.
+- Chained comparisons such as \`18 <= age < 65\` work as in maths.
+- String comparisons are case-sensitive and spaces count. Clean input before comparing. A string never equals a number.
+- Don't use \`==\` on float results: round first, or use \`math.isclose\`.
+- \`and\` needs both, \`or\` needs at least one, \`not\` flips. \`not\`, then \`and\`, then \`or\`; add brackets when mixing.
+- Write \`x == "a" or x == "b"\`, never \`x == "a" or "b"\`.
+- Falsy values: \`False\`, \`0\`, \`0.0\`, \`""\`, empty collections and \`None\`. Everything else is truthy.`,
+            lecture_notes: `#### Key points
+- \`bool\` values: \`True\`, \`False\` (keywords, capitalised).
+- Comparisons: \`==\`, \`!=\`, \`<\`, \`>\`, \`<=\`, \`>=\`. Arithmetic is worked out before comparisons.
+- \`=\` assigns; \`==\` compares. \`if x = 5:\` is a SyntaxError.
+- Chained: \`18 <= age < 65\`.
+- Strings: case and spaces matter; \`"Zebra" < "apple"\` because capitals come first; \`"40" == 40\` is False.
+- Floats: \`0.1 + 0.2 == 0.3\` is False; use \`round(...)\` on both sides or \`math.isclose(a, b)\`.
+- \`and\`, \`or\`, \`not\`. Priority: \`not\`, \`and\`, \`or\`.
+- Trap: \`answer == "yes" or "y"\` is always truthy. Write \`answer == "yes" or answer == "y"\`.
+- Falsy: \`False\`, \`0\`, \`0.0\`, \`""\`, empty list/dict/set, \`None\`. Truthy: everything else, including \`"0"\` and \`"False"\`.
+
+#### Words to know
+- **Boolean:** a value that is either \`True\` or \`False\`.
+- **Comparison operator:** an operator that compares two values and gives a boolean, such as \`==\` or \`<\`.
+- **Condition:** an expression that is true or false, used to make a decision.
+- **Logical operator:** \`and\`, \`or\` or \`not\`, which combine or flip booleans.
+- **Truthy and falsy:** how a value counts when Python needs a boolean: falsy values act as \`False\`, all others as \`True\`.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_05_02',
+            section_id: 'sec_pyb_05',
+            title: '5.2 if, elif and else',
+            type: 'article',
+            summary: 'Make programs act on conditions with if, choose between two paths with else, and between many with elif. Learn why indentation matters in Python, why the order of elif branches matters, how to combine and nest conditions, and how to check input before using it.',
+            implementation_tip: 'Test every branch of a decision, and the values right at the edges, such as exactly 0 or exactly 20. That is where most decision bugs hide.',
+            content: `### if, elif and else
+
+Now your programs can act on the answers to their questions. In this lesson you'll learn the **\`if\` statement**, which runs code only when a condition is true, and its partners **\`else\`** and **\`elif\`**, which choose between two or more paths. You'll also learn Python's most distinctive rule: **indentation**. By the end, pennywise warns Amara when she's over budget and gives her a different message depending on how much she has left.
+
+#### 1. The if statement
+
+\`\`\`python
+spent = 172.5
+budget = 150
+
+if spent > budget:
+    print("Warning: you're over budget!")
+    print(f"Over by {spent - budget:.2f}")
+print("Done.")
+\`\`\`
+
+\`\`\`text
+Warning: you're over budget!
+Over by 22.50
+Done.
+\`\`\`
+
+The parts:
+
+- \`if\`, then a **condition**, then a **colon**.
+- An **indented block** of one or more lines underneath. These run only when the condition is true.
+- The first line that isn't indented, \`print("Done.")\`, is after the \`if\`. It runs either way.
+
+Change \`spent\` to \`120\` and run it again: only \`Done.\` appears.
+
+#### 2. Indentation is part of the code
+
+Most languages use brackets to show which lines belong together. Python uses **indentation**: the spaces at the start of a line. Every line in a block must be indented by the same amount. The standard is **4 spaces**. VS Code inserts them for you when you press Tab or press Enter after a colon.
+
+Indentation changes what a program does. Compare these two:
+
+\`\`\`python
+spent = 120
+if spent > 150:
+    print("Over budget")
+    print("Check your spending")
+\`\`\`
+
+\`\`\`python
+spent = 120
+if spent > 150:
+    print("Over budget")
+print("Check your spending")
+\`\`\`
+
+The first prints nothing. The second prints \`Check your spending\`, because that line isn't indented, so it isn't part of the \`if\`.
+
+Get the indentation wrong and Python tells you:
+
+\`\`\`python
+if spent > 150:
+print("Over budget")
+\`\`\`
+
+\`\`\`text
+  File "pennywise.py", line 2
+    print("Over budget")
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 1
+\`\`\`
+
+Two more rules. A colon is required at the end of the \`if\` line: forget it and you get \`SyntaxError: expected ':'\`. And never mix tabs and spaces; let your editor insert spaces.
+
+#### 3. else: one path or the other
+
+\`else\` gives a block to run when the condition is **false**. Exactly one of the two blocks runs:
+
+\`\`\`python
+spent = 120
+budget = 150
+
+if spent > budget:
+    print(f"Over budget by {spent - budget:.2f}")
+else:
+    print(f"Within budget: {budget - spent:.2f} left")
+\`\`\`
+
+\`\`\`text
+Within budget: 30.00 left
+\`\`\`
+
+\`else\` has no condition of its own, and it lines up with its \`if\`.
+
+#### 4. elif: choosing between several paths
+
+\`elif\` (short for "else if") adds more conditions. Python checks them **from the top down** and runs the block of the **first** one that's true, then skips the rest. \`else\` at the end catches everything left over.
+
+![How if, elif and else choose a path. Python checks the if condition first. If it's true, it runs that block and skips the rest. If not, it checks the first elif, then the next, stopping at the first true condition. If none is true, the else block runs. Exactly one block runs, and the program then carries on after the whole statement.](/lesson-images/python-1-beginner/if-elif-flow.svg)
+
+Amara wants a different message depending on how much of her budget is left:
+
+\`\`\`python
+budget = 150
+spent = 131
+
+left = budget - spent
+if left < 0:
+    print("Over budget! Time to stop spending.")
+elif left < 20:
+    print(f"Careful: only {left:.2f} left.")
+elif left < 75:
+    print(f"On track: {left:.2f} left.")
+else:
+    print(f"Plenty left: {left:.2f}.")
+\`\`\`
+
+\`\`\`text
+Careful: only 19.00 left.
+\`\`\`
+
+**Order matters.** \`left\` is 19, which is also less than 75, but the \`left < 75\` branch never runs, because Python stopped at the first true condition. If you put \`elif left < 75\` first, the "Careful" message could never appear. Put the narrowest conditions first, or make each condition complete, such as \`elif 20 <= left < 75:\`.
+
+You can have as many \`elif\` branches as you need, and the \`else\` is optional. Without it, possibly no block runs.
+
+**if, if, if is different.** A chain of separate \`if\` statements checks **every** condition, and several blocks can run. Use \`elif\` when the options are alternatives, and only one should happen.
+
+#### 5. Combining and nesting conditions
+
+Conditions can use \`and\`, \`or\` and \`not\` from lesson 5.1:
+
+\`\`\`python
+category = "food"
+amount = 45
+
+if category == "food" and amount > 40:
+    print("That's a big food shop.")
+\`\`\`
+
+\`\`\`text
+That's a big food shop.
+\`\`\`
+
+You can also put an \`if\` inside another \`if\`. This is called **nesting**, and the inner block is indented again:
+
+\`\`\`python
+amount = 45
+is_member = True
+
+if amount >= 40:
+    if is_member:
+        print("Free delivery and 10% off.")
+    else:
+        print("Free delivery.")
+else:
+    print("Delivery costs 3.99.")
+\`\`\`
+
+\`\`\`text
+Free delivery and 10% off.
+\`\`\`
+
+Nesting is fine for two levels. If you find yourself three or four levels deep, try combining conditions with \`and\`, or using \`elif\`, to flatten it.
+
+#### 6. Checking input before using it
+
+In Module 3, typing a word where a number was expected crashed pennywise. With \`if\`, you can check first:
+
+\`\`\`python
+typed = input("Amount: ").strip()
+
+if typed == "":
+    print("You didn't enter anything.")
+elif not typed.replace(".", "", 1).isdigit():
+    print(f"'{typed}' isn't a number.")
+else:
+    amount = float(typed)
+    print(f"Recorded {amount:.2f}")
+\`\`\`
+
+\`\`\`text
+Amount: 12.50
+Recorded 12.50
+\`\`\`
+
+\`typed.replace(".", "", 1)\` removes one decimal point (the \`1\` means at most one), so \`"12.50"\` becomes \`"1250"\`, which \`.isdigit()\` accepts. \`"12.5.0"\` and \`"ten"\` are rejected. In Module 10 you'll learn \`try\` and \`except\`, an easier way to handle every kind of bad input.
+
+The empty-string check can also be written \`if not typed:\`, because an empty string is falsy.
+
+#### 7. A one-line if-else
+
+For choosing between two values, Python has a short form called a **conditional expression**:
+
+\`\`\`python
+left = -12.5
+status = "over" if left < 0 else "under"
+print(f"You are {status} budget.")
+\`\`\`
+
+\`\`\`text
+You are over budget.
+\`\`\`
+
+Read it as: \`status\` is \`"over"\` if \`left < 0\`, else \`"under"\`. Use it only for simple choices; a full \`if\` statement is clearer for anything longer.
+
+#### 8. pennywise version 5
+
+Amara puts it together. pennywise now checks her input, warns her, and flags her largest category:
+
+\`\`\`python
+# pennywise version 5: decisions
+WEEKLY_BUDGET = 150
+
+food = float(input("Food: "))
+transport = float(input("Transport: "))
+fun = float(input("Fun: "))
+
+spent = food + transport + fun
+left = WEEKLY_BUDGET - spent
+print(f"Spent {spent:.2f} of {WEEKLY_BUDGET:.2f}")
+
+if left < 0:
+    print(f"Over budget by {-left:.2f}!")
+elif left < 20:
+    print(f"Careful: only {left:.2f} left.")
+else:
+    print(f"{left:.2f} left this week.")
+
+if food >= transport and food >= fun:
+    biggest = "food"
+elif transport >= fun:
+    biggest = "transport"
+else:
+    biggest = "fun"
+print(f"Biggest category: {biggest}")
+\`\`\`
+
+\`\`\`text
+Food: 72
+Transport: 18.40
+Fun: 45
+Spent 135.40 of 150.00
+Careful: only 14.60 left.
+Biggest category: food
+\`\`\`
+
+**Try it.** Run it with different amounts to reach every message. A good test plan tries each branch at least once, including the boundaries: what happens when \`left\` is exactly 20, or exactly 0?
+
+#### Your turn
+
+1. Ask for a number and print whether it's positive, negative or zero.
+2. Ask for a number and print whether it's even or odd, using \`%\`.
+3. Write a grade calculator: 70 and above is a distinction, 60 to 69 a merit, 50 to 59 a pass, below 50 not yet passed.
+4. Ask for an age and print the ticket price: under 5 free, 5 to 17 child (4.50), 60 and over senior (5.00), everyone else adult (8.00).
+5. Add a fourth category to pennywise version 5 and update the "biggest category" check.
+
+#### Key points
+
+- \`if condition:\` runs the indented block only when the condition is true. The colon is required.
+- Indentation (4 spaces) decides which lines belong to a block. Wrong indentation gives an \`IndentationError\`, or a program that does the wrong thing.
+- \`else:\` runs when the condition is false. Exactly one of the two blocks runs.
+- \`elif condition:\` adds more choices. Python runs the **first** true branch and skips the rest, so order matters.
+- Separate \`if\` statements are all checked; an \`if\`/\`elif\` chain picks one.
+- Combine conditions with \`and\`, \`or\` and \`not\`; nest \`if\` statements when needed, but keep it shallow.
+- Check input before converting it. \`if not text:\` catches an empty answer.
+- \`value_a if condition else value_b\` chooses between two values in one line.
+- Test every branch, including the boundary values.`,
+            lecture_notes: `#### Key points
+- \`if condition:\` + an indented block. The block runs only if the condition is true.
+- Indent with 4 spaces. Indentation defines blocks. \`IndentationError: expected an indented block\`; missing colon: \`SyntaxError: expected ':'\`.
+- \`else:\` runs when the \`if\` condition is false.
+- \`elif condition:\` checks further conditions in order; only the first true branch runs. Put narrow conditions first, or make ranges complete.
+- \`if\` / \`if\` / \`if\` checks every condition; \`if\` / \`elif\` / \`else\` picks exactly one (or none, without \`else\`).
+- Nested \`if\` statements are indented again. Prefer \`and\` or \`elif\` over deep nesting.
+- Validate input: \`if not typed:\` (empty), \`typed.replace(".", "", 1).isdigit()\` (a simple number check).
+- Conditional expression: \`status = "over" if left < 0 else "under"\`.
+- Test each branch and the boundaries (for example, exactly 0 and exactly 20).
+
+#### Words to know
+- **if statement:** code that runs a block only when a condition is true.
+- **Block:** a group of lines indented under a line ending in a colon.
+- **Indentation:** the spaces at the start of a line, which Python uses to group lines into blocks.
+- **Branch:** one of the possible paths through an \`if\`, \`elif\` and \`else\` statement.
+- **Nesting:** putting one statement, such as an \`if\`, inside another.
+- **Conditional expression:** a one-line choice between two values, \`a if condition else b\`.
+- **Boundary value:** a value at the edge of a condition, such as exactly 20 in \`left < 20\`, which is good to test.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_05_03',
+            section_id: 'sec_pyb_05',
+            title: '5.3 Practice lab: making decisions',
+            type: 'article',
+            summary: 'Eleven exercises on comparisons and if, elif and else: ticket prices, leap years, delivery costs, a grade bug to fix, password strength, triangles, validating a pennywise purchase, and a game of rock, paper, scissors.',
+            implementation_tip: 'When ranges overlap in an elif chain, the first true branch wins. Put the most specific or highest threshold first.',
+            content: `### Practice lab: making decisions
+
+This lab practises comparisons, \`and\`, \`or\` and \`not\`, and \`if\`, \`elif\` and \`else\`. Decisions are where bugs like to hide, so for every exercise, **test each branch**: run your program once for each possible message, and try the boundary values too.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: True or False?** Predict each result, then check at the prompt.
+
+\`\`\`python
+x = 7
+x > 5 and x < 10
+x < 5 or x > 10
+not x == 7
+x % 2 == 0
+"7" == x
+5 < x <= 7
+bool("")
+\`\`\`
+
+*Hint:* work out each comparison first, then combine them.
+
+**Exercise 2: Positive, negative or zero.** Ask for a number (it may have decimals) and print which it is.
+
+\`\`\`text
+Number: -3.5
+-3.5 is negative
+\`\`\`
+
+*Hint:* three possibilities: \`if\`, \`elif\`, \`else\`.
+
+**Exercise 3: Even or odd.** Ask for a whole number and print whether it's even or odd.
+
+\`\`\`text
+Whole number: 17
+17 is odd
+\`\`\`
+
+*Hint:* a number is even when the remainder after dividing by 2 is 0.
+
+#### Core
+
+**Exercise 4: Ticket prices.** A cinema charges: under 5, free; 5 to 17, 4.50; 60 and over, 5.00; everyone else, 8.00. Ask for an age and print the price with 2 decimal places.
+
+\`\`\`text
+Age: 17
+Ticket price: 4.50
+\`\`\`
+
+Test with 4, 5, 17, 18, 59 and 60.
+
+*Hint:* check the ranges in an order where the first true one is always the right one.
+
+**Exercise 5: Leap years.** A year is a leap year if it's divisible by 4, except that years divisible by 100 aren't, unless they're also divisible by 400. Ask for a year and say whether it's a leap year.
+
+\`\`\`text
+Year: 1900
+1900 is not a leap year
+\`\`\`
+
+Test with 2024 (leap), 2023 (not), 1900 (not) and 2000 (leap).
+
+*Hint:* the whole rule fits in one condition with \`and\`, \`or\` and brackets. Or use \`if\`/\`elif\` and check the 400 rule first.
+
+**Exercise 6: Delivery costs.** An online shop charges 3.99 for delivery, but delivery is free on orders of 40 or more. Members get free delivery on orders of 20 or more. Ask for the order total and whether the customer is a member (\`y\` or \`n\`), then print the delivery cost and the total to pay.
+
+\`\`\`text
+Order total: 25
+Member (y/n): y
+Delivery: 0.00
+To pay: 25.00
+\`\`\`
+
+*Hint:* store the member answer as a boolean first: \`is_member = answer == "y"\`.
+
+**Exercise 7: Find the bug.** This grade program gives \`Pass\` for every mark of 50 or more, even 85. Explain why, and fix it.
+
+\`\`\`python
+mark = 85
+if mark >= 50:
+    print("Pass")
+elif mark >= 60:
+    print("Merit")
+elif mark >= 70:
+    print("Distinction")
+else:
+    print("Not yet passed")
+\`\`\`
+
+*Hint:* which branch is checked first, and is it true for 85?
+
+**Exercise 8: Password strength.** Ask for a password and rate it:
+
+- \`weak\` if it's shorter than 8 characters, or only letters, or only digits;
+- \`strong\` if it's at least 12 characters long;
+- \`medium\` otherwise.
+
+\`\`\`text
+Password: blue-river-42
+Strength: strong
+\`\`\`
+
+Test with \`cat\`, \`abcdefghij\`, \`1234567890\`, \`blue42river\` and \`blue-river-42\`.
+
+*Hint:* check for weak first, then strong.
+
+#### Challenge
+
+**Exercise 9: Triangles.** Ask for the lengths of three sides. If they can't make a triangle (any side is as long as, or longer than, the other two added together), say so. Otherwise say whether the triangle is **equilateral** (all sides equal), **isosceles** (exactly two equal) or **scalene** (no sides equal).
+
+\`\`\`text
+Side a: 5
+Side b: 5
+Side c: 8
+Isosceles triangle
+\`\`\`
+
+Test with 3, 3, 3; 5, 5, 8; 3, 4, 5; and 1, 2, 10.
+
+*Hint:* check that it's a triangle first. For "exactly two equal", it's enough to know that it isn't equilateral and that at least one pair is equal.
+
+**Exercise 10: pennywise records a purchase.** Ask for a category and an amount. Accept only the categories \`food\`, \`transport\`, \`fun\` and \`bills\`, in any capitals and with spaces around them. Accept only amounts that are numbers above 0. Print an error message for each kind of problem, or \`Recorded: food 12.50\` if all is well.
+
+\`\`\`text
+Category:  Food
+Amount: 12.5
+Recorded: food 12.50
+\`\`\`
+
+Test with a bad category, an empty amount, a word as the amount, \`0\`, and a good record.
+
+*Hint:* clean the category first. Check the amount is a number before converting it, using the \`.replace(".", "", 1).isdigit()\` trick from lesson 5.2.
+
+**Exercise 11: Rock, paper, scissors.** The computer picks rock, paper or scissors at random. Ask the player for their choice, then say what the computer chose and who won.
+
+\`\`\`text
+rock, paper or scissors? rock
+Computer chose scissors
+You win!
+\`\`\`
+
+*Hint:* \`import random\` at the top, then \`random.randint(1, 3)\` gives 1, 2 or 3; turn that into a word with \`if\`/\`elif\`. For the winner: a draw if the choices are equal; you win if (rock and scissors) or (paper and rock) or (scissors and paper); otherwise the computer wins.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+>>> x = 7
+>>> x > 5 and x < 10
+True
+>>> x < 5 or x > 10
+False
+>>> not x == 7
+False
+>>> x % 2 == 0
+False
+>>> "7" == x
+False
+>>> 5 < x <= 7
+True
+>>> bool("")
+False
+\`\`\`
+
+\`not x == 7\` means \`not (x == 7)\`, because comparisons are worked out before \`not\`. \`"7" == x\` is \`False\` because text never equals a number.
+
+**Exercise 2**
+
+\`\`\`python
+number = float(input("Number: "))
+if number > 0:
+    print(number, "is positive")
+elif number < 0:
+    print(number, "is negative")
+else:
+    print(number, "is zero")
+\`\`\`
+
+\`\`\`text
+Number: -3.5
+-3.5 is negative
+\`\`\`
+
+**Exercise 3**
+
+\`\`\`python
+n = int(input("Whole number: "))
+if n % 2 == 0:
+    print(n, "is even")
+else:
+    print(n, "is odd")
+\`\`\`
+
+\`\`\`text
+Whole number: 17
+17 is odd
+\`\`\`
+
+**Exercise 4**
+
+\`\`\`python
+age = int(input("Age: "))
+if age < 5:
+    price = 0
+elif age <= 17:
+    price = 4.50
+elif age >= 60:
+    price = 5.00
+else:
+    price = 8.00
+print(f"Ticket price: {price:.2f}")
+\`\`\`
+
+\`\`\`text
+Age: 17
+Ticket price: 4.50
+\`\`\`
+
+The second branch can just say \`age <= 17\`, because anyone younger than 5 was already caught by the first. Setting \`price\` in each branch and printing once at the end avoids repeating the \`print\` four times.
+
+**Exercise 5**
+
+\`\`\`python
+year = int(input("Year: "))
+if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:
+    print(year, "is a leap year")
+else:
+    print(year, "is not a leap year")
+\`\`\`
+
+\`\`\`text
+Year: 1900
+1900 is not a leap year
+\`\`\`
+
+The brackets group "divisible by 4 but not by 100". Then \`or year % 400 == 0\` lets years like 2000 back in. Writing the boundary cases as tests (2024, 2023, 1900, 2000) is how you'd make sure every part of the rule works.
+
+**Exercise 6**
+
+\`\`\`python
+order = float(input("Order total: "))
+is_member = input("Member (y/n): ").strip().lower() == "y"
+
+if order >= 40 or (is_member and order >= 20):
+    delivery = 0
+else:
+    delivery = 3.99
+
+print(f"Delivery: {delivery:.2f}")
+print(f"To pay: {order + delivery:.2f}")
+\`\`\`
+
+\`\`\`text
+Order total: 25
+Member (y/n): y
+Delivery: 0.00
+To pay: 25.00
+\`\`\`
+
+\`is_member\` holds \`True\` or \`False\`, which keeps the main condition readable. The brackets aren't strictly needed, because \`and\` is worked out before \`or\`, but they make the meaning obvious.
+
+**Exercise 7**
+
+The first condition, \`mark >= 50\`, is true for 85, so Python prints \`Pass\` and skips every other branch. The \`Merit\` and \`Distinction\` branches can never run, because any mark that would reach them has already matched \`>= 50\`. Put the highest threshold first:
+
+\`\`\`python
+mark = 85
+if mark >= 70:
+    print("Distinction")
+elif mark >= 60:
+    print("Merit")
+elif mark >= 50:
+    print("Pass")
+else:
+    print("Not yet passed")
+\`\`\`
+
+\`\`\`text
+Distinction
+\`\`\`
+
+**Exercise 8**
+
+\`\`\`python
+pw = input("Password: ")
+if len(pw) < 8 or pw.isalpha() or pw.isdigit():
+    strength = "weak"
+elif len(pw) >= 12:
+    strength = "strong"
+else:
+    strength = "medium"
+print("Strength:", strength)
+\`\`\`
+
+\`\`\`text
+Password: blue-river-42
+Strength: strong
+\`\`\`
+
+\`cat\`, \`abcdefghij\` and \`1234567890\` are weak; \`blue42river\` is medium (11 characters, mixed); \`blue-river-42\` is strong. Checking weak first matters: \`abcdefghijklmnop\` is 16 letters, which would be "strong" if the length check came first. (Real password checkers also compare passwords against lists of leaked ones. Length matters most.)
+
+**Exercise 9**
+
+\`\`\`python
+a = float(input("Side a: "))
+b = float(input("Side b: "))
+c = float(input("Side c: "))
+
+if a >= b + c or b >= a + c or c >= a + b:
+    print("These sides can't make a triangle")
+elif a == b == c:
+    print("Equilateral triangle")
+elif a == b or b == c or a == c:
+    print("Isosceles triangle")
+else:
+    print("Scalene triangle")
+\`\`\`
+
+\`\`\`text
+Side a: 5
+Side b: 5
+Side c: 8
+Isosceles triangle
+\`\`\`
+
+\`a == b == c\` is a chained comparison, meaning \`a == b and b == c\`. Because equilateral triangles are caught first, the isosceles branch only sees triangles that aren't equilateral, so "at least one pair equal" means "exactly two". Using \`==\` with floats is fine here, because the values are typed in rather than calculated.
+
+**Exercise 10**
+
+\`\`\`python
+category = input("Category: ").strip().lower()
+typed = input("Amount: ").strip()
+
+if not (category == "food" or category == "transport" or category == "fun" or category == "bills"):
+    print(f"Unknown category: {category}")
+elif not typed:
+    print("Please enter an amount.")
+elif not typed.replace(".", "", 1).isdigit():
+    print(f"'{typed}' isn't a number.")
+elif float(typed) <= 0:
+    print("The amount must be more than 0.")
+else:
+    print(f"Recorded: {category} {float(typed):.2f}")
+\`\`\`
+
+\`\`\`text
+Category:  Food
+Amount: 12.5
+Recorded: food 12.50
+\`\`\`
+
+The checks are ordered so that each one is safe: by the time \`float(typed)\` runs, the earlier branches have made sure \`typed\` isn't empty and looks like a number. The long category condition is clumsy; in Module 7 you'll write \`category in categories\`, using a list.
+
+**Exercise 11**
+
+\`\`\`python
+import random
+
+player = input("rock, paper or scissors? ").strip().lower()
+
+number = random.randint(1, 3)
+if number == 1:
+    computer = "rock"
+elif number == 2:
+    computer = "paper"
+else:
+    computer = "scissors"
+print("Computer chose", computer)
+
+if player == computer:
+    print("A draw!")
+elif (player == "rock" and computer == "scissors") or (player == "paper" and computer == "rock") or (player == "scissors" and computer == "paper"):
+    print("You win!")
+else:
+    print("The computer wins.")
+\`\`\`
+
+\`\`\`text
+rock, paper or scissors? rock
+Computer chose scissors
+You win!
+\`\`\`
+
+Your result will vary, because the computer's choice is random. One weakness: if the player types \`rook\`, the program says the computer wins. Add a check, before the game, that the player's choice is one of the three words. In Module 6 you'll use a loop to keep asking until it is, and to play several rounds.`,
+            lecture_notes: `#### Key points
+- Test every branch of a decision, and the boundary values.
+- \`not x == 7\` means \`not (x == 7)\`.
+- When ranges overlap, the first true branch wins. Check the narrowest or highest threshold first.
+- Set a variable in each branch, then use it once after the \`if\` statement, instead of repeating code in every branch.
+- Store yes-or-no answers as booleans: \`is_member = answer == "y"\`.
+- Order validation checks so that later ones are safe, for example "not empty" before "is a number" before \`float()\`.
+- \`a == b == c\` checks that all three are equal.
+- \`random.randint(1, 3)\` gives a random whole number from 1 to 3, including both ends.
+
+#### Words to know
+- **Validation:** checking that input is acceptable before using it.
+- **Threshold:** the value at which a decision changes, such as 70 for a distinction.
+- **Test case:** a particular input chosen to check one behaviour of a program.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_05_04',
+            section_id: 'sec_pyb_05',
+            title: '5.4 Module 5 quiz',
+            type: 'quiz',
+            summary: 'Five questions on booleans, comparisons and if statements. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_21',
+                lesson_id: 'les_pyb_05_04',
+                question: 'What is the value of "40" == 40?',
+                options: [
+                  'False, because text never equals a number',
+                  'True, because both show the digits 4 and 0',
+                  'An error, because they are different types',
+                  'True, because Python converts text automatically',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_22',
+                lesson_id: 'les_pyb_05_04',
+                question: 'With left = 15, which message does this chain print: if left < 0: "Over" elif left < 20: "Careful" elif left < 75: "On track" else: "Plenty"?',
+                options: [
+                  'Over',
+                  'Careful',
+                  'On track',
+                  'Careful and On track',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_23',
+                lesson_id: 'les_pyb_05_04',
+                question: 'What does IndentationError: expected an indented block mean?',
+                options: [
+                  'The program has too many spaces inside one of its strings',
+                  'A comment is in the wrong place in the file',
+                  'A line after a colon, such as after if, isn’t indented',
+                  'A variable name contains a capital letter',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_24',
+                lesson_id: 'les_pyb_05_04',
+                question: 'Which value is falsy?',
+                options: [
+                  '"False"',
+                  '"0"',
+                  '-1',
+                  '""',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_25',
+                lesson_id: 'les_pyb_05_04',
+                question: 'What does status = "over" if left < 0 else "under" do when left is 30?',
+                options: [
+                  'Sets status to "over"',
+                  'Sets status to "under"',
+                  'Raises a SyntaxError',
+                  'Sets status to the value True',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_06',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 6: Loops',
+        position: 7,
+        lessons: [
+          {
+            id: 'les_pyb_06_01',
+            section_id: 'sec_pyb_06',
+            title: '6.1 while loops',
+            type: 'article',
+            summary: 'Repeat code with while loops, avoid and escape infinite loops, and use counters and accumulators. Leave a loop early with break, skip to the next round with continue, ask again until the input is valid, and let the user say when to stop with a sentinel value.',
+            implementation_tip: 'Before you run a while loop, ask two questions: what changes each time round, and when does it stop? If you can’t answer both, it may run forever.',
+            content: `### while loops
+
+Computers are brilliant at repetition. They never get bored and never lose count. A **loop** runs the same block of code again and again. In this lesson you'll learn the **\`while\` loop**, which repeats as long as a condition is true, and the tools that control it: \`break\`, \`continue\`, and the patterns for counting, totalling and asking again until the input is right. By the end, pennywise lets Amara type as many purchases as she likes, and adds them up as she goes.
+
+#### 1. The while loop
+
+\`\`\`python
+count = 1
+while count <= 5:
+    print("Round", count)
+    count += 1
+print("Finished")
+\`\`\`
+
+\`\`\`text
+Round 1
+Round 2
+Round 3
+Round 4
+Round 5
+Finished
+\`\`\`
+
+A \`while\` loop works like an \`if\` that keeps coming back:
+
+1. Check the condition. If it's false, skip the block and carry on after the loop.
+2. If it's true, run the indented block.
+3. Go back to step 1.
+
+![How a while loop runs. Python checks the condition. If it's true, it runs the loop's block, then goes back and checks the condition again. As soon as the condition is false, Python leaves the loop and carries on with the code after it. Inside the block, break leaves the loop at once, and continue jumps straight back to the condition check.](/lesson-images/python-1-beginner/while-loop.svg)
+
+Each pass through the block is called an **iteration**. In the example, \`count\` goes 1, 2, 3, 4, 5, and after the fifth round it becomes 6, the condition \`6 <= 5\` is false, and the loop ends.
+
+**Try it.** Change the loop to count down from 10 to 1, then print \`Lift off!\`.
+
+#### 2. Infinite loops
+
+If the condition never becomes false, the loop never ends. This is called an **infinite loop**:
+
+\`\`\`python
+count = 1
+while count <= 5:
+    print("Round", count)
+# forgot count += 1, so count is always 1
+\`\`\`
+
+This prints \`Round 1\` forever. In a terminal or VS Code, press **Ctrl+C** to stop it; Python shows a \`KeyboardInterrupt\` message. In the ReactJav sandbox, an infinite loop freezes the browser tab: close or reload the tab, then fix the loop. Your code is saved.
+
+Every \`while\` loop needs something inside it that eventually makes the condition false. Before running a loop, ask yourself: what changes each time, and when does it stop?
+
+#### 3. Counting and totalling
+
+Two patterns appear in loops everywhere. A **counter** starts at 0 and goes up by 1 each time something happens. An **accumulator** starts at 0 and has a value added each time. Here, the program doubles some savings each year until they reach a target, counting the years as it goes:
+
+\`\`\`python
+savings = 100
+years = 0
+while savings < 1000:
+    savings *= 2
+    years += 1
+print(f"After {years} years: {savings}")
+\`\`\`
+
+\`\`\`text
+After 4 years: 1600
+\`\`\`
+
+This is something only a \`while\` loop can do easily: you don't know in advance how many times it will run. You only know when to stop.
+
+#### 4. break: leaving a loop early
+
+\`break\` ends the loop at once, wherever it is in the block, and the program carries on after the loop. It's often used with \`while True\`, a loop whose condition is always true, so the only way out is a \`break\`:
+
+\`\`\`python
+while True:
+    answer = input("Type 'quit' to stop: ")
+    if answer == "quit":
+        break
+    print("You typed", answer)
+print("Bye!")
+\`\`\`
+
+\`\`\`text
+Type 'quit' to stop: hello
+You typed hello
+Type 'quit' to stop: quit
+Bye!
+\`\`\`
+
+\`while True\` with \`break\` is useful when the decision to stop happens in the middle of the block, after some input, rather than at the top.
+
+#### 5. Asking again until the input is right
+
+The most useful \`while True\` pattern of all is asking for input until it's valid. In Module 5, bad input meant an error message and the end of the program. Now pennywise can just ask again:
+
+\`\`\`python
+while True:
+    typed = input("Amount: ").strip()
+    if typed.replace(".", "", 1).isdigit():
+        break
+    print("Please enter a number, such as 12.50")
+
+amount = float(typed)
+print(f"Recorded {amount:.2f}")
+\`\`\`
+
+\`\`\`text
+Amount: twelve
+Please enter a number, such as 12.50
+Amount: 12.50
+Recorded 12.50
+\`\`\`
+
+The loop only ends when the input passes the check, so after the loop the program knows \`typed\` is safe to convert.
+
+#### 6. continue: skipping to the next round
+
+\`continue\` skips the rest of the block and goes straight back to the condition check, starting the next iteration. This prints the odd numbers from 1 to 9, skipping the even ones:
+
+\`\`\`python
+n = 0
+while n < 9:
+    n += 1
+    if n % 2 == 0:
+        continue
+    print(n, end=" ")
+print()
+\`\`\`
+
+\`\`\`text
+1 3 5 7 9 
+\`\`\`
+
+Notice that \`n += 1\` comes **before** the \`continue\`. If it came after, an even \`n\` would skip the increase and loop forever. Use \`continue\` sparingly: often an \`if\` around the rest of the block is clearer.
+
+#### 7. A sentinel: "stop when I say so"
+
+pennywise needs to accept any number of purchases. Amara can't know in advance how many she'll enter, so she types amounts until she enters a blank line to finish. A special value that means "stop" is called a **sentinel**:
+
+\`\`\`python
+# pennywise version 6: enter as many amounts as you like
+total = 0
+count = 0
+largest = 0
+
+print("Enter today's amounts. Press Enter on an empty line to finish.")
+while True:
+    typed = input("Amount: ").strip()
+    if typed == "":
+        break
+    if not typed.replace(".", "", 1).isdigit():
+        print("  Not a number, try again.")
+        continue
+    amount = float(typed)
+    total += amount
+    count += 1
+    if amount > largest:
+        largest = amount
+
+if count == 0:
+    print("No spending today.")
+else:
+    print(f"{count} purchases, total {total:.2f}")
+    print(f"Average {total / count:.2f}, largest {largest:.2f}")
+\`\`\`
+
+\`\`\`text
+Enter today's amounts. Press Enter on an empty line to finish.
+Amount: 12.50
+Amount: 3.20
+Amount: ten
+  Not a number, try again.
+Amount: 40
+Amount: 
+3 purchases, total 55.70
+Average 18.57, largest 40.00
+\`\`\`
+
+This uses everything in this lesson: \`while True\`, a \`break\` on the sentinel, a \`continue\` to skip bad input, a counter, an accumulator, and a variable that remembers the **largest** value so far. The final \`if count == 0\` avoids a \`ZeroDivisionError\` when Amara enters nothing.
+
+**Try it.** Add a variable that remembers the **smallest** amount too. What should it start at? (Hint: starting at 0 won't work. Think about the first amount.)
+
+#### Your turn
+
+1. Print the 7 times table from 7 × 1 to 7 × 12 using a \`while\` loop.
+2. Ask the user to guess a secret number between 1 and 10, and keep asking until they get it right. Then tell them how many guesses they took.
+3. Keep asking for an age until the user types a whole number between 0 and 120.
+4. Write a loop that halves 1,000 until the value is below 1, and counts how many halvings it took.
+5. Run pennywise version 6 and enter no amounts at all. Then remove the \`if count == 0\` check and try again: which error do you get?
+
+#### Key points
+
+- \`while condition:\` repeats its block as long as the condition is true. The condition is checked before each iteration.
+- Something in the loop must eventually make the condition false, or it's an infinite loop. Stop one with Ctrl+C; in the sandbox, reload the tab.
+- Counters (\`count += 1\`) and accumulators (\`total += amount\`) start before the loop and update inside it.
+- \`while\` suits loops where you don't know how many iterations there will be, only when to stop.
+- \`break\` leaves the loop immediately. \`while True:\` with a \`break\` is the standard way to ask until the input is valid.
+- \`continue\` skips to the next iteration. Make sure anything the condition depends on still changes.
+- A sentinel value, such as an empty line, lets the user say when to stop.`,
+            lecture_notes: `#### Key points
+- \`while condition:\` + indented block; the condition is checked before every iteration.
+- Infinite loop: the condition never becomes false. Ctrl+C stops it (\`KeyboardInterrupt\`); the sandbox tab freezes, so reload it.
+- Counter: \`count = 0\` before, \`count += 1\` inside. Accumulator: \`total = 0\` before, \`total += x\` inside.
+- Largest so far: \`if amount > largest: largest = amount\`.
+- \`break\` exits the loop at once. \`continue\` jumps to the next condition check.
+- Input validation: \`while True:\` → ask → \`if valid: break\` → message.
+- Sentinel: a special input (such as an empty line) meaning "stop".
+- Guard against dividing by a count of 0 after the loop.
+
+#### Words to know
+- **Loop:** code that runs a block repeatedly.
+- **Iteration:** one pass through a loop's block.
+- **Infinite loop:** a loop that never ends because its condition never becomes false.
+- **Counter:** a variable that counts how many times something happens.
+- **Accumulator:** a variable that builds up a result, such as a running total.
+- **break:** a statement that leaves a loop immediately.
+- **continue:** a statement that skips the rest of the block and starts the next iteration.
+- **Sentinel value:** a special value that signals the end of the input.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_06_02',
+            section_id: 'sec_pyb_06',
+            title: '6.2 for loops and range',
+            type: 'article',
+            summary: 'Loop over every character of a string, and over numbers with range in its three forms. Learn the classic loop patterns: sum, count, build up a result, find the largest and search with break. Put loops inside loops, and choose between for and while.',
+            implementation_tip: 'range stops before its stop value. To include the last number, add one: range(1, 11) gives 1 to 10.',
+            content: `### for loops and range
+
+A \`while\` loop repeats until a condition changes. Very often, though, you simply want to do something **for each** item: each character in a string, each number from 1 to 10, each day of the week. That's what the **\`for\` loop** is for. In this lesson you'll loop over strings and over **\`range\`**, learn the classic loop patterns, put loops inside loops, and see when to choose \`for\` and when \`while\`. By the end, pennywise collects a whole week of spending, day by day.
+
+#### 1. Looping over a string
+
+A \`for\` loop takes each item of a sequence in turn, gives it a name, and runs the block once for each:
+
+\`\`\`python
+for letter in "penny":
+    print(letter)
+\`\`\`
+
+\`\`\`text
+p
+e
+n
+n
+y
+\`\`\`
+
+Read it as: "for each \`letter\` in \`"penny"\`, print the letter". The name after \`for\`, here \`letter\`, is the **loop variable**. You choose it, and Python assigns the next item to it at the start of each iteration. There's no counter to update and no condition to get wrong, so a \`for\` loop can't accidentally run forever.
+
+**Try it.** Count the vowels in a sentence:
+
+\`\`\`python
+sentence = "Python makes loops easy"
+vowels = 0
+for ch in sentence.lower():
+    if ch in "aeiou":
+        vowels += 1
+print(vowels, "vowels")
+\`\`\`
+
+\`\`\`text
+7 vowels
+\`\`\`
+
+\`ch in "aeiou"\` is true when the character is one of the five vowels: \`in\` works for single characters as well as longer text.
+
+#### 2. range: looping a number of times
+
+\`range\` produces a sequence of whole numbers to loop over. It comes in three forms:
+
+![What range produces. range(5) gives 0, 1, 2, 3, 4: five numbers, starting at 0 and stopping before 5. range(1, 6) gives 1, 2, 3, 4, 5: starting at 1 and stopping before 6. range(0, 20, 5) gives 0, 5, 10, 15, going up in steps of 5. range(5, 0, -1) counts down: 5, 4, 3, 2, 1. The stop value itself is never included.](/lesson-images/python-1-beginner/range-forms.svg)
+
+| Form | Numbers | Use it for |
+|---|---|---|
+| \`range(stop)\` | \`0\` up to \`stop - 1\` | Doing something \`stop\` times |
+| \`range(start, stop)\` | \`start\` up to \`stop - 1\` | Counting from a number other than 0 |
+| \`range(start, stop, step)\` | \`start\`, \`start + step\`, ... stopping before \`stop\` | Counting in steps, or backwards with a negative step |
+
+Like slicing, \`range\` **stops before** the stop value. So \`range(1, 6)\` gives 1 to 5, and \`range(5)\` gives exactly five numbers.
+
+\`\`\`python
+for i in range(3):
+    print("Hello", i)
+
+for n in range(1, 6):
+    print(n, end=" ")
+print()
+
+for n in range(10, 0, -2):
+    print(n, end=" ")
+print()
+\`\`\`
+
+\`\`\`text
+Hello 0
+Hello 1
+Hello 2
+1 2 3 4 5 
+10 8 6 4 2 
+\`\`\`
+
+If you don't need the number at all, a common convention is to name the loop variable \`_\`, which says "I'm not using this": \`for _ in range(3): print("Hip hip hooray!")\`.
+
+**\`range\` with \`len\`.** To loop over the positions of a string, use \`range(len(text))\`:
+
+\`\`\`python
+word = "wise"
+for i in range(len(word)):
+    print(i, word[i])
+\`\`\`
+
+\`\`\`text
+0 w
+1 i
+2 s
+3 e
+\`\`\`
+
+When you only need the characters, loop over the string directly; it's simpler. Use positions only when you need them. In Module 7 you'll meet \`enumerate\`, which gives you both.
+
+#### 3. Loop patterns
+
+The same few patterns solve a huge range of problems. You've met some already; here they are with \`for\`.
+
+**Sum and count:**
+
+\`\`\`python
+total = 0
+for n in range(1, 101):
+    total += n
+print("1 + 2 + ... + 100 =", total)
+\`\`\`
+
+\`\`\`text
+1 + 2 + ... + 100 = 5050
+\`\`\`
+
+**Build up a string:**
+
+\`\`\`python
+word = "budget"
+reversed_word = ""
+for ch in word:
+    reversed_word = ch + reversed_word
+print(reversed_word)
+\`\`\`
+
+\`\`\`text
+tegdub
+\`\`\`
+
+Each character goes on the front of what's been built so far. (Slicing with \`[::-1]\` is quicker, but this pattern of building up a result is everywhere.)
+
+**Search and stop early.** \`break\` and \`continue\` work in \`for\` loops too. This finds the first digit in a string and stops looking:
+
+\`\`\`python
+code = "ref-A7-2026"
+for ch in code:
+    if ch.isdigit():
+        print("First digit:", ch)
+        break
+\`\`\`
+
+\`\`\`text
+First digit: 7
+\`\`\`
+
+#### 4. Loops inside loops
+
+A loop can contain another loop. For each iteration of the **outer** loop, the **inner** loop runs all the way through. A multiplication table is the classic example:
+
+\`\`\`python
+for row in range(1, 4):
+    for col in range(1, 6):
+        print(f"{row * col:4}", end="")
+    print()
+\`\`\`
+
+\`\`\`text
+   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15
+\`\`\`
+
+The outer loop runs 3 times and the inner loop 5 times for each, so the \`print\` with \`end=""\` runs 15 times. The \`print()\` after the inner loop ends each row. \`{row * col:4}\` right-aligns each number in 4 characters.
+
+Nested loops multiply: 100 outer iterations of 100 inner iterations is 10,000 runs of the inner block. That's fine for a computer, but it's worth knowing when your data gets large.
+
+#### 5. for or while?
+
+| Use \`for\` when | Use \`while\` when |
+|---|---|
+| You're going through each item of something | You repeat until something changes |
+| You know how many times, such as \`range(7)\` | You don't know how many times in advance |
+| Example: each day of a week | Example: ask until the input is valid |
+
+If you can write it with \`for\`, it's usually shorter and safer. Most loops in Python programs are \`for\` loops.
+
+#### 6. pennywise version 7: a week of spending
+
+Amara wants to enter her spending for each day of a week and see a summary. She knows there are exactly 7 days, so it's a \`for\` loop. Inside it, she uses the \`while\` pattern from lesson 6.1 to make sure each day's input is a number:
+
+\`\`\`python
+# pennywise version 7: a week of spending
+WEEKLY_BUDGET = 150
+total = 0
+busiest_day = 0
+busiest_amount = 0
+
+for day in range(1, 8):
+    while True:
+        typed = input(f"Day {day}: ").strip()
+        if typed.replace(".", "", 1).isdigit():
+            break
+        print("  Please enter a number (0 if nothing).")
+    amount = float(typed)
+    total += amount
+    if amount > busiest_amount:
+        busiest_amount = amount
+        busiest_day = day
+
+print("-" * 30)
+print(f"Week total:  {total:8.2f}")
+print(f"Daily average: {total / 7:6.2f}")
+print(f"Busiest day: day {busiest_day} ({busiest_amount:.2f})")
+if total > WEEKLY_BUDGET:
+    print(f"Over budget by {total - WEEKLY_BUDGET:.2f}")
+else:
+    print(f"Under budget by {WEEKLY_BUDGET - total:.2f}")
+\`\`\`
+
+\`\`\`text
+Day 1: 12.50
+Day 2: 0
+Day 3: 43.20
+Day 4: lots
+  Please enter a number (0 if nothing).
+Day 4: 8.75
+Day 5: 22
+Day 6: 61.40
+Day 7: 5
+------------------------------
+Week total:    152.85
+Daily average:  21.84
+Busiest day: day 6 (61.40)
+Over budget by 2.85
+\`\`\`
+
+The loop variable \`day\` does two jobs: it labels the prompt and records which day was busiest. The \`while\` loop inside the \`for\` loop only repeats for day 4, where the input was bad; every other day it runs once.
+
+**Try it.** Change the program to show day names instead of numbers. You'll find it awkward without a way to store the seven names together. That's exactly what lists, in Module 7, are for.
+
+#### Your turn
+
+1. Print the numbers from 1 to 20 that are divisible by 3, using \`range\` with a step, then again using \`%\` and an \`if\`.
+2. Ask for a word and print each letter on its own line with its position number.
+3. Add up all the even numbers from 2 to 100.
+4. Print a right-angled triangle of stars, 5 rows high: one star in the first row, two in the second, and so on.
+5. Change pennywise version 7 to ask for the number of days first, instead of always using 7.
+
+#### Key points
+
+- \`for item in sequence:\` runs the block once for each item, assigning it to the loop variable.
+- A \`for\` loop over a string gives each character in turn.
+- \`range(stop)\`, \`range(start, stop)\` and \`range(start, stop, step)\` give whole numbers, stopping **before** \`stop\`. A negative step counts down.
+- \`range(len(text))\` gives the positions of a string. Loop over the string itself when you only need the characters.
+- Patterns: sum, count, build up a string, find the largest, search with \`break\`.
+- In nested loops, the inner loop runs fully for each iteration of the outer loop.
+- Use \`for\` when you're going through items or know the number of iterations; \`while\` when you repeat until something changes.`,
+            lecture_notes: `#### Key points
+- \`for ch in "text":\` gives each character. \`for n in range(...):\` gives each number.
+- \`range(5)\` → 0–4; \`range(1, 6)\` → 1–5; \`range(0, 20, 5)\` → 0, 5, 10, 15; \`range(5, 0, -1)\` → 5–1. The stop value is never included.
+- \`for _ in range(3):\` repeats 3 times without using the number.
+- \`for i in range(len(word)):\` gives positions; \`word[i]\` gives the character.
+- Patterns: \`total += n\`; \`count += 1\`; \`result = ch + result\`; \`if x > best: best = x\`; search then \`break\`.
+- Nested loops: inner runs completely for each outer iteration; work multiplies.
+- \`print(x, end="")\` keeps printing on the same line; \`print()\` ends the line.
+- Choose \`for\` for "each item" or a known count; \`while\` for "until".
+
+#### Words to know
+- **for loop:** a loop that runs once for each item in a sequence.
+- **Loop variable:** the name that holds the current item in a \`for\` loop.
+- **range:** a sequence of whole numbers, used to loop a set number of times.
+- **Nested loop:** a loop inside another loop.
+- **Sequence:** an ordered collection of items, such as a string or a range.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_06_03',
+            section_id: 'sec_pyb_06',
+            title: '6.3 Practice lab: loops',
+            type: 'article',
+            summary: 'Eleven exercises on while and for loops: countdowns, times tables, digit sums, a menu that insists, FizzBuzz, a guessing game, star patterns, prime numbers, a savings plan and the Collatz sequence.',
+            implementation_tip: 'Trace a loop on paper before running it: write down every variable for the first two or three rounds. Most loop bugs show up straight away.',
+            content: `### Practice lab: loops
+
+Loops are where programs start to do real work, and where most beginners' bugs live: loops that run one time too many, one time too few, or forever. For each exercise, **trace it first**: before running, work through the first two or three iterations on paper and write down what each variable holds. Then run it and compare.
+
+Do the exercises in VS Code or the ReactJav sandbox. Remember that in the sandbox, an infinite loop freezes the tab: reload it and your code will still be there. Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Lift off.** Use a \`while\` loop to count down from 10 to 1, printing each number on its own line, then print \`Lift off!\`. Then do the same with a \`for\` loop and \`range\`.
+
+*Hint:* for \`range\`, counting down needs a negative step, and the stop value is never included.
+
+**Exercise 2: What does range give?** Write down the numbers each loop prints, then run them to check.
+
+\`\`\`python
+for n in range(4):
+    print(n, end=" ")
+print()
+for n in range(2, 9, 3):
+    print(n, end=" ")
+print()
+for n in range(10, 4, -2):
+    print(n, end=" ")
+print()
+for n in range(5, 5):
+    print(n, end=" ")
+print("(end)")
+\`\`\`
+
+*Hint:* the last one is a trick: how many numbers are there from 5 up to, but not including, 5?
+
+**Exercise 3: Times table.** Ask for a number and print its times table from 1 to 12:
+
+\`\`\`text
+Which table? 7
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+\`\`\`
+
+...and so on, up to \`7 x 12 = 84\`.
+
+*Hint:* \`for i in range(1, 13):\`
+
+#### Core
+
+**Exercise 4: Sum of digits.** Ask for a whole number and print the sum of its digits.
+
+\`\`\`text
+Number: 2026
+Sum of digits: 10
+\`\`\`
+
+*Hint:* loop over the string the user typed, before converting it. Convert each character with \`int\`.
+
+**Exercise 5: A menu that insists.** Show this menu and keep asking until the user types \`1\`, \`2\` or \`3\`. Then print which option they chose.
+
+\`\`\`text
+1. Add a purchase
+2. Show the total
+3. Quit
+Choose 1-3: 5
+Please type 1, 2 or 3.
+Choose 1-3: two
+Please type 1, 2 or 3.
+Choose 1-3: 2
+You chose option 2
+\`\`\`
+
+*Hint:* \`while True\`, and \`break\` when the answer is valid. You don't need to convert the answer to a number at all.
+
+**Exercise 6: FizzBuzz.** Print the numbers from 1 to 20, but print \`Fizz\` instead of numbers divisible by 3, \`Buzz\` instead of numbers divisible by 5, and \`FizzBuzz\` for numbers divisible by both. It's a famous interview question.
+
+\`\`\`text
+1
+2
+Fizz
+4
+Buzz
+Fizz
+\`\`\`
+
+...and so on, with \`FizzBuzz\` at 15.
+
+*Hint:* check "divisible by both" first. Why?
+
+**Exercise 7: Guess the number.** The computer picks a secret number from 1 to 100. The player guesses until they get it; after each wrong guess, say \`Higher\` or \`Lower\`. At the end, say how many guesses it took.
+
+\`\`\`text
+Guess: 50
+Lower
+Guess: 25
+Higher
+Guess: 37
+Got it in 3 guesses!
+\`\`\`
+
+*Hint:* \`import random\` and \`secret = random.randint(1, 100)\`. Count the guesses with a counter.
+
+**Exercise 8: Triangles of stars.** Ask for a height and print a right-angled triangle, then a centred pyramid:
+
+\`\`\`text
+Height: 4
+*
+**
+***
+****
+   *
+  ***
+ *****
+*******
+\`\`\`
+
+*Hint:* row \`r\` of the triangle has \`r\` stars: \`"*" * r\`. Row \`r\` of the pyramid has \`2 * r - 1\` stars, after \`height - r\` spaces.
+
+#### Challenge
+
+**Exercise 9: Is it prime?** A prime number is a whole number above 1 that can only be divided exactly by 1 and itself: 2, 3, 5, 7, 11 and so on. Ask for a number and say whether it's prime. Then extend it to print all the primes below 50.
+
+\`\`\`text
+Number: 91
+91 is not prime (7 x 13)
+\`\`\`
+
+*Hint:* try dividing by every number from 2 up to \`n - 1\`. As soon as one divides exactly (\`n % d == 0\`), it isn't prime, and you can \`break\`. Use a variable such as \`is_prime = True\` that you set to \`False\` when you find a divisor.
+
+**Exercise 10: Savings plan.** Amara wants to save for a new laptop. Ask for the price and how much she'll save each week, and print a table showing her savings each week until she can afford it.
+
+\`\`\`text
+Laptop price: 450
+Saved per week: 60
+Week  1:  60.00
+Week  2: 120.00
+Week  3: 180.00
+Week  4: 240.00
+Week  5: 300.00
+Week  6: 360.00
+Week  7: 420.00
+Week  8: 480.00
+Ready after 8 weeks, with 30.00 to spare.
+\`\`\`
+
+*Hint:* a \`while\` loop that keeps going while the savings are below the price. Format the week number with \`:2\` and the savings with \`:6.2f\`.
+
+**Exercise 11: The Collatz sequence.** Start with any positive whole number. If it's even, halve it; if it's odd, multiply by 3 and add 1. Repeat until you reach 1. Mathematicians believe every starting number reaches 1, but nobody has proved it. Ask for a starting number, print the sequence on one line, and say how many steps it took.
+
+\`\`\`text
+Start: 6
+6 3 10 5 16 8 4 2 1
+Reached 1 in 8 steps
+\`\`\`
+
+*Hint:* a \`while n != 1:\` loop. Use \`//\` for halving, so \`n\` stays a whole number.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+n = 10
+while n >= 1:
+    print(n)
+    n -= 1
+print("Lift off!")
+
+for n in range(10, 0, -1):
+    print(n)
+print("Lift off!")
+\`\`\`
+
+The \`range\` stops **before** 0, so it gives 10 down to 1. Writing \`range(10, 1, -1)\` would miss the 1: an off-by-one error, the most common loop bug of all.
+
+**Exercise 2**
+
+\`\`\`python
+for n in range(4):
+    print(n, end=" ")
+print()
+for n in range(2, 9, 3):
+    print(n, end=" ")
+print()
+for n in range(10, 4, -2):
+    print(n, end=" ")
+print()
+for n in range(5, 5):
+    print(n, end=" ")
+print("(end)")
+\`\`\`
+
+\`\`\`text
+0 1 2 3 
+2 5 8 
+10 8 6 
+(end)
+\`\`\`
+
+\`range(5, 5)\` is empty: there are no numbers from 5 up to but not including 5, so the loop body never runs. That's not an error; the loop just does nothing.
+
+**Exercise 3**
+
+\`\`\`python
+number = int(input("Which table? "))
+for i in range(1, 13):
+    print(f"{number} x {i} = {number * i}")
+\`\`\`
+
+**Exercise 4**
+
+\`\`\`python
+typed = input("Number: ").strip()
+total = 0
+for ch in typed:
+    total += int(ch)
+print("Sum of digits:", total)
+\`\`\`
+
+\`\`\`text
+Number: 2026
+Sum of digits: 10
+\`\`\`
+
+Working with the text keeps it simple: each character is one digit. (There's also a purely numeric way, using \`% 10\` to get the last digit and \`// 10\` to remove it, in a \`while\` loop. Try it.)
+
+**Exercise 5**
+
+\`\`\`python
+print("1. Add a purchase")
+print("2. Show the total")
+print("3. Quit")
+while True:
+    choice = input("Choose 1-3: ").strip()
+    if choice == "1" or choice == "2" or choice == "3":
+        break
+    print("Please type 1, 2 or 3.")
+print("You chose option", choice)
+\`\`\`
+
+\`\`\`text
+1. Add a purchase
+2. Show the total
+3. Quit
+Choose 1-3: 5
+Please type 1, 2 or 3.
+Choose 1-3: two
+Please type 1, 2 or 3.
+Choose 1-3: 2
+You chose option 2
+\`\`\`
+
+Comparing with the strings \`"1"\`, \`"2"\` and \`"3"\` means there's never a conversion to go wrong. A shorter check you could use: \`if choice in "123" and len(choice) == 1:\`. The length check stops \`"12"\` from passing.
+
+**Exercise 6**
+
+\`\`\`python
+for n in range(1, 21):
+    if n % 3 == 0 and n % 5 == 0:
+        print("FizzBuzz")
+    elif n % 3 == 0:
+        print("Fizz")
+    elif n % 5 == 0:
+        print("Buzz")
+    else:
+        print(n)
+\`\`\`
+
+The "both" check must come first. If \`n % 3 == 0\` came first, 15 would match it, print \`Fizz\`, and skip every other branch, so \`FizzBuzz\` would never appear. It's the same lesson as the grade bug in Lab 5: in an \`elif\` chain, put the most specific condition first.
+
+**Exercise 7**
+
+\`\`\`python
+import random
+
+secret = random.randint(1, 100)
+guesses = 0
+while True:
+    guess = int(input("Guess: "))
+    guesses += 1
+    if guess < secret:
+        print("Higher")
+    elif guess > secret:
+        print("Lower")
+    else:
+        break
+print(f"Got it in {guesses} guesses!")
+\`\`\`
+
+\`\`\`text
+Guess: 50
+Lower
+Guess: 25
+Higher
+Guess: 37
+Got it in 3 guesses!
+\`\`\`
+
+Your game will differ, because the secret number is random. Guessing the middle of the remaining range each time (50, then 25 or 75, and so on) always finds the number in 7 guesses or fewer. That strategy is called **binary search**, and it's one of the most important ideas in computing.
+
+**Exercise 8**
+
+\`\`\`python
+height = int(input("Height: "))
+for r in range(1, height + 1):
+    print("*" * r)
+for r in range(1, height + 1):
+    print(" " * (height - r) + "*" * (2 * r - 1))
+\`\`\`
+
+\`\`\`text
+Height: 4
+*
+**
+***
+****
+   *
+  ***
+ *****
+*******
+\`\`\`
+
+\`range(1, height + 1)\` gives 1 up to \`height\`. String repetition does the inner work, so you don't need a nested loop. With a nested loop, you'd print one star at a time with \`end=""\`.
+
+**Exercise 9**
+
+\`\`\`python
+n = int(input("Number: "))
+is_prime = n > 1
+for d in range(2, n):
+    if n % d == 0:
+        is_prime = False
+        print(f"{n} is not prime ({d} x {n // d})")
+        break
+if is_prime:
+    print(n, "is prime")
+elif n < 2:
+    print(n, "is not prime")
+\`\`\`
+
+\`\`\`text
+Number: 91
+91 is not prime (7 x 13)
+\`\`\`
+
+\`is_prime\` starts as \`n > 1\`, which is \`False\` for 0, 1 and negative numbers. The loop then looks for a divisor and stops at the first one. All the primes below 50, with a nested loop:
+
+\`\`\`python
+for n in range(2, 50):
+    is_prime = True
+    for d in range(2, n):
+        if n % d == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(n, end=" ")
+print()
+\`\`\`
+
+\`\`\`text
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 
+\`\`\`
+
+You only need to check divisors up to the square root of \`n\`: if \`n\` had a divisor bigger than that, it would also have one smaller. \`range(2, int(n ** 0.5) + 1)\` makes the search much faster for big numbers.
+
+**Exercise 10**
+
+\`\`\`python
+price = float(input("Laptop price: "))
+weekly = float(input("Saved per week: "))
+
+saved = 0
+week = 0
+while saved < price:
+    week += 1
+    saved += weekly
+    print(f"Week {week:2}: {saved:6.2f}")
+print(f"Ready after {week} weeks, with {saved - price:.2f} to spare.")
+\`\`\`
+
+\`\`\`text
+Laptop price: 450
+Saved per week: 60
+Week  1:  60.00
+Week  2: 120.00
+Week  3: 180.00
+Week  4: 240.00
+Week  5: 300.00
+Week  6: 360.00
+Week  7: 420.00
+Week  8: 480.00
+Ready after 8 weeks, with 30.00 to spare.
+\`\`\`
+
+A \`while\` loop fits because the number of weeks isn't known in advance. What happens if Amara types 0 for the weekly amount? The savings never grow, so the loop never ends. Add a check before the loop that \`weekly\` is more than 0.
+
+**Exercise 11**
+
+\`\`\`python
+n = int(input("Start: "))
+steps = 0
+print(n, end=" ")
+while n != 1:
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = 3 * n + 1
+    steps += 1
+    print(n, end=" ")
+print()
+print(f"Reached 1 in {steps} steps")
+\`\`\`
+
+\`\`\`text
+Start: 6
+6 3 10 5 16 8 4 2 1 
+Reached 1 in 8 steps
+\`\`\`
+
+Try 27: it climbs as high as 9,232 and takes 111 steps before it comes down to 1. The starting number is printed before the loop, because the loop prints each new value after working it out.`,
+            lecture_notes: `#### Key points
+- Trace a loop on paper for its first few iterations before running it.
+- Off-by-one errors are the commonest loop bug. \`range(10, 0, -1)\` includes 10 and 1.
+- An empty range, such as \`range(5, 5)\`, runs the loop zero times.
+- Validating against strings (\`"1"\`, \`"2"\`, \`"3"\`) avoids conversion errors.
+- FizzBuzz: check the most specific condition first.
+- A flag variable such as \`is_prime\` records whether something was found during a loop.
+- String repetition (\`"*" * r\`) can replace an inner loop.
+- A \`while\` loop whose variables never change runs forever: guard against inputs like 0 that cause this.
+- Binary search, always guessing the middle, finds a number from 1 to 100 in at most 7 guesses.
+
+#### Words to know
+- **Tracing:** working through code by hand, writing down each variable's value step by step.
+- **Off-by-one error:** a bug where a loop runs one time too many or too few.
+- **Flag:** a boolean variable that records whether something has happened.
+- **Binary search:** finding a value by repeatedly halving the range it could be in.
+- **Prime number:** a whole number above 1 whose only exact divisors are 1 and itself.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_06_04',
+            section_id: 'sec_pyb_06',
+            title: '6.4 Module 6 quiz',
+            type: 'quiz',
+            summary: 'Five questions on while loops, for loops and range. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_26',
+                lesson_id: 'les_pyb_06_04',
+                question: 'What does range(10, 0, -2) give?',
+                options: [
+                  '10, 8, 6, 4, 2, 0',
+                  '0, 2, 4, 6, 8, 10',
+                  '10, 8, 6, 4, 2',
+                  '8, 6, 4, 2, 0',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_27',
+                lesson_id: 'les_pyb_06_04',
+                question: 'What does break do inside a loop?',
+                options: [
+                  'Skips to the next iteration of the loop',
+                  'Restarts the loop from its first iteration',
+                  'Pauses the loop until the user presses Enter',
+                  'Leaves the loop at once',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_28',
+                lesson_id: 'les_pyb_06_04',
+                question: 'Which loop best asks for input until the user types a valid number?',
+                options: [
+                  'while True, with break when the input is valid',
+                  'for i in range(1), with a single try',
+                  'for ch in input(), checking each character in turn',
+                  'An if statement with an else branch',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_29',
+                lesson_id: 'les_pyb_06_04',
+                question: 'A while loop never ends, and it’s running in a terminal. How do you stop it?',
+                options: [
+                  'Type exit() and press Enter',
+                  'Press Ctrl+C',
+                  'Press Ctrl+S to save the file',
+                  'Close VS Code’s Explorer panel',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_30',
+                lesson_id: 'les_pyb_06_04',
+                question: 'total = 0, then for n in range(1, 4): total += n. What is total afterwards?',
+                options: [
+                  '3',
+                  '4',
+                  '6',
+                  '10',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_07',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 7: Lists and tuples',
+        position: 8,
+        lessons: [
+          {
+            id: 'les_pyb_07_01',
+            section_id: 'sec_pyb_07',
+            title: '7.1 Lists',
+            type: 'article',
+            summary: 'Store many values in a list, index and slice it, and change it: append, insert, extend, remove and pop. Find things with in, index, count, min, max and sum, sort with sorted and sort, loop with enumerate, and learn why two names can share one list.',
+            implementation_tip: 'List methods such as append and sort change the list and return None. Never write my_list = my_list.append(x): you will lose your list.',
+            content: `### Lists
+
+So far each variable has held one value. But real data comes in collections: all of Amara's purchases this month, the seven days of the week, every student in a class. A **list** holds many values, in order, under one name. In this lesson you'll create lists, read and change their items, add and remove items, sort them, and loop over them. By the end, pennywise remembers every amount Amara enters, so it can show them back to her, sorted.
+
+#### 1. Creating a list
+
+A list is written with **square brackets**, with commas between the items:
+
+\`\`\`python
+amounts = [12.5, 3.2, 40, 8.75]
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+empty = []
+mixed = ["Lunch", 12.5, True]
+print(amounts)
+print(len(days))
+\`\`\`
+
+\`\`\`text
+[12.5, 3.2, 40, 8.75]
+7
+\`\`\`
+
+A list can hold any types, even a mix, but in practice most lists hold one kind of thing. \`len\` gives the number of items. An empty list, \`[]\`, is falsy, like an empty string.
+
+#### 2. Indexing and slicing
+
+Lists use the same indexes and slices as strings: positions start at 0, negative indexes count from the end, and slices stop before the stop index.
+
+\`\`\`python
+>>> days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+>>> days[0]
+'Mon'
+>>> days[-1]
+'Sun'
+>>> days[5:]
+['Sat', 'Sun']
+>>> days[:5]
+['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+>>> "Wed" in days
+True
+\`\`\`
+
+A slice of a list is a new list. \`in\` checks whether an item is in the list, which makes the long \`or\` chains of Module 5 much shorter:
+
+\`\`\`python
+>>> categories = ["food", "transport", "fun", "bills"]
+>>> "fun" in categories
+True
+>>> "holiday" in categories
+False
+\`\`\`
+
+#### 3. Lists can be changed
+
+Unlike strings, lists are **mutable**: you can change them after creating them. Assign to an index to replace an item:
+
+\`\`\`python
+>>> amounts = [12.5, 3.2, 40]
+>>> amounts[1] = 3.4
+>>> amounts
+[12.5, 3.4, 40]
+\`\`\`
+
+#### 4. Adding and removing items
+
+These **list methods** change the list itself. Unlike string methods, they don't return a new list; most return nothing at all.
+
+| Method | What it does | Example (starting from \`a = [10, 20, 30]\`) | \`a\` afterwards |
+|---|---|---|---|
+| \`.append(x)\` | Adds \`x\` at the end | \`a.append(40)\` | \`[10, 20, 30, 40]\` |
+| \`.insert(i, x)\` | Inserts \`x\` at position \`i\` | \`a.insert(0, 5)\` | \`[5, 10, 20, 30]\` |
+| \`.extend(other)\` | Adds every item of another list | \`a.extend([40, 50])\` | \`[10, 20, 30, 40, 50]\` |
+| \`.remove(x)\` | Removes the first item equal to \`x\` | \`a.remove(20)\` | \`[10, 30]\` |
+| \`.pop()\` | Removes and **returns** the last item | \`last = a.pop()\` | \`[10, 20]\`, and \`last\` is \`30\` |
+| \`.pop(i)\` | Removes and returns the item at position \`i\` | \`first = a.pop(0)\` | \`[20, 30]\`, and \`first\` is \`10\` |
+| \`del a[i]\` | Deletes the item at position \`i\` (a statement, not a method) | \`del a[1]\` | \`[10, 30]\` |
+| \`.clear()\` | Removes everything | \`a.clear()\` | \`[]\` |
+
+\`.append\` is the one you'll use most. A very common pattern starts with an empty list and appends to it in a loop:
+
+\`\`\`python
+squares = []
+for n in range(1, 6):
+    squares.append(n * n)
+print(squares)
+\`\`\`
+
+\`\`\`text
+[1, 4, 9, 16, 25]
+\`\`\`
+
+\`.remove(x)\` raises a \`ValueError\` if \`x\` isn't in the list, so check with \`in\` first if you're not sure. \`.pop()\` on an empty list raises an \`IndexError\`.
+
+**A classic mistake:** \`amounts = amounts.append(5)\`. \`.append\` changes the list and returns \`None\` (Python's "nothing" value), so this replaces your list with \`None\`. Just write \`amounts.append(5)\`.
+
+#### 5. Finding things in a list
+
+\`\`\`python
+>>> amounts = [12.5, 3.2, 40, 8.75, 3.2]
+>>> amounts.index(40)
+2
+>>> amounts.count(3.2)
+2
+>>> min(amounts)
+3.2
+>>> max(amounts)
+40
+>>> sum(amounts)
+67.65
+\`\`\`
+
+\`.index(x)\` gives the position of the first \`x\` (a \`ValueError\` if it's missing). \`.count(x)\` counts how many there are. The built-in functions \`min\`, \`max\` and \`sum\` work on any list of numbers, and save you writing the loops from Module 6. (\`sum\` gives \`67.65\` here, but floats aren't exact, so you may sometimes see a value like \`67.65000000000001\`: format money with \`:.2f\` when printing.)
+
+#### 6. Sorting
+
+There are two ways to sort, and the difference matters:
+
+\`\`\`python
+>>> amounts = [12.5, 3.2, 40, 8.75]
+>>> sorted(amounts)
+[3.2, 8.75, 12.5, 40]
+>>> amounts
+[12.5, 3.2, 40, 8.75]
+>>> amounts.sort(reverse=True)
+>>> amounts
+[40, 12.5, 8.75, 3.2]
+\`\`\`
+
+- \`sorted(a)\` is a function that **returns a new sorted list** and leaves \`a\` alone.
+- \`a.sort()\` is a method that **sorts \`a\` itself** and returns \`None\`.
+
+Both take \`reverse=True\` for largest-first. Strings sort alphabetically, capitals before small letters, as you saw in Module 5. \`a.reverse()\` reverses a list in place, without sorting.
+
+#### 7. Looping over a list
+
+A \`for\` loop goes through a list's items in order:
+
+\`\`\`python
+categories = ["food", "transport", "fun"]
+for c in categories:
+    print(c.title())
+\`\`\`
+
+\`\`\`text
+Food
+Transport
+Fun
+\`\`\`
+
+When you need the position as well as the item, use **\`enumerate\`**. It gives a pair each time: the position, then the item. \`start=1\` counts from 1, which is friendlier for people:
+
+\`\`\`python
+days = ["Mon", "Tue", "Wed"]
+for number, day in enumerate(days, start=1):
+    print(number, day)
+\`\`\`
+
+\`\`\`text
+1 Mon
+2 Tue
+3 Wed
+\`\`\`
+
+**Don't change a list's length while looping over it.** Removing items inside a \`for\` loop over the same list makes Python skip items. Build a new list instead (lesson 7.2 shows a neat way).
+
+#### 8. Two names, one list
+
+This surprises almost everyone the first time:
+
+\`\`\`python
+week1 = [12.5, 3.2, 40]
+week2 = week1
+week2.append(99)
+print(week1)
+\`\`\`
+
+\`\`\`text
+[12.5, 3.2, 40, 99]
+\`\`\`
+
+\`week2 = week1\` doesn't copy the list. It attaches a second name to the **same** list, so a change through either name shows up in both.
+
+![Two names for one list, or two lists. After week2 = week1, both names point to the same list in memory, so appending 99 through week2 also changes what week1 shows. After week2 = week1.copy(), week2 points to a separate new list with the same items, so appending to week2 leaves week1 unchanged.](/lesson-images/python-1-beginner/list-aliasing.svg)
+
+To get a separate list, copy it with \`week1.copy()\` (or \`week1[:]\`, or \`list(week1)\`):
+
+\`\`\`python
+week1 = [12.5, 3.2, 40]
+week2 = week1.copy()
+week2.append(99)
+print(week1)
+print(week2)
+\`\`\`
+
+\`\`\`text
+[12.5, 3.2, 40]
+[12.5, 3.2, 40, 99]
+\`\`\`
+
+Strings and numbers never cause this problem, because they can't be changed in place.
+
+#### 9. pennywise version 8: remembering every amount
+
+With a list, pennywise can keep every amount Amara enters, and then do much more with them:
+
+\`\`\`python
+# pennywise version 8: keep every amount in a list
+amounts = []
+while True:
+    typed = input("Amount (blank to finish): ").strip()
+    if not typed:
+        break
+    if typed.replace(".", "", 1).isdigit():
+        amounts.append(float(typed))
+    else:
+        print("  Not a number, skipped.")
+
+if amounts:
+    print(f"{len(amounts)} purchases: {amounts}")
+    print(f"Total {sum(amounts):.2f}, average {sum(amounts) / len(amounts):.2f}")
+    print(f"Smallest {min(amounts):.2f}, largest {max(amounts):.2f}")
+    print("Largest first:")
+    for n, amount in enumerate(sorted(amounts, reverse=True), start=1):
+        print(f"  {n}. {amount:7.2f}")
+else:
+    print("Nothing entered.")
+\`\`\`
+
+\`\`\`text
+Amount (blank to finish): 12.50
+Amount (blank to finish): 3.20
+Amount (blank to finish): 40
+Amount (blank to finish): 8.75
+Amount (blank to finish): 
+4 purchases: [12.5, 3.2, 40.0, 8.75]
+Total 64.45, average 16.11
+Smallest 3.20, largest 40.00
+Largest first:
+  1.   40.00
+  2.   12.50
+  3.    8.75
+  4.    3.20
+\`\`\`
+
+Compare this with version 6, which had to track the total, count and largest in separate variables as it went. Keeping the data in a list means you can work out anything you like afterwards, in any order. \`if amounts:\` uses the fact that an empty list is falsy.
+
+#### Your turn
+
+1. Make a list of five foods you like. Print the first, the last, and the middle three with a slice.
+2. Start with an empty list and append the numbers 10, 20 and 30 in a loop. Then insert 5 at the start, remove 20, and pop the last item. Print the list after each step.
+3. Ask for five numbers, store them in a list, and print them sorted, then reversed, then their total.
+4. Use \`enumerate\` to print a numbered list of the days of the week, from 1.
+5. Predict, then check: after \`a = [1, 2]\`, \`b = a\`, \`c = a.copy()\`, \`b.append(3)\`, what are \`a\`, \`b\` and \`c\`?
+
+#### Key points
+
+- A list holds items in order: \`[1, 2, 3]\`. \`len\` counts them; \`[]\` is empty and falsy.
+- Index and slice lists as you do strings. \`x in a\` checks membership.
+- Lists are mutable: \`a[i] = x\` replaces an item.
+- \`.append\`, \`.insert\`, \`.extend\`, \`.remove\`, \`.pop\`, \`del\` and \`.clear\` change the list. They don't return a new list; don't assign their result.
+- \`.index(x)\`, \`.count(x)\`, \`min\`, \`max\` and \`sum\` find things out.
+- \`sorted(a)\` returns a new sorted list; \`a.sort()\` sorts in place. Both accept \`reverse=True\`.
+- \`for item in a:\` loops over items; \`for i, item in enumerate(a, start=1):\` gives positions too.
+- \`b = a\` makes a second name for the same list. Use \`a.copy()\` for a separate list.`,
+            lecture_notes: `#### Key points
+- \`amounts = [12.5, 3.2, 40]\`; \`len(amounts)\`; \`[]\` is empty (falsy).
+- Indexing and slicing as for strings: \`days[0]\`, \`days[-1]\`, \`days[5:]\`. \`"Wed" in days\`.
+- Mutable: \`amounts[1] = 3.4\`.
+- Change in place: \`.append(x)\`, \`.insert(i, x)\`, \`.extend(list)\`, \`.remove(x)\` (ValueError if missing), \`.pop()\` / \`.pop(i)\` (return the item), \`del a[i]\`, \`.clear()\`.
+- Don't write \`a = a.append(x)\`: \`.append\` returns \`None\`.
+- \`.index(x)\`, \`.count(x)\`, \`min(a)\`, \`max(a)\`, \`sum(a)\`.
+- \`sorted(a)\` → new list; \`a.sort()\` → sorts \`a\`, returns \`None\`. \`reverse=True\` for descending. \`a.reverse()\` flips order.
+- \`for x in a:\`; \`for i, x in enumerate(a, start=1):\`.
+- Don't add or remove items from a list while looping over it.
+- \`b = a\` shares one list; \`b = a.copy()\` (or \`a[:]\`, \`list(a)\`) makes a separate one.
+
+#### Words to know
+- **List:** an ordered, changeable collection of items in square brackets.
+- **Item (element):** one value in a list.
+- **Mutable:** able to be changed after it's created. Lists are mutable; strings aren't.
+- **In place:** changing the existing object rather than making a new one.
+- **None:** Python's value meaning "nothing", returned by methods such as \`.append\`.
+- **enumerate:** a function that gives each item of a sequence with its position.
+- **Alias:** a second name for the same object.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_07_02',
+            section_id: 'sec_pyb_07',
+            title: '7.2 Tuples and working with lists',
+            type: 'article',
+            summary: 'Use tuples for fixed records and unpack them into variables, including the one-line swap. Build tables as lists of tuples, walk through lists side by side with zip, write list comprehensions, use lists of lists, and total and rank purchase records by category.',
+            implementation_tip: 'Unpack records in the for line, as in for date, category, amount in purchases. Names like amount are far easier to read than row[2].',
+            content: `### Tuples and working with lists
+
+A list of amounts is useful, but a purchase is more than an amount: it has a date, a category and a description too. In this lesson you'll meet the **tuple**, a fixed group of values that belong together, and learn to **unpack** it into separate variables. Then you'll combine lists and tuples into tables of records, and learn three powerful tools for working with lists: **\`zip\`**, **list comprehensions** and **lists of lists**. By the end, pennywise stores full purchase records and can filter and total them by category.
+
+#### 1. Tuples
+
+A **tuple** is like a list, but written with round brackets, and **immutable**: once made, it can't be changed.
+
+\`\`\`python
+purchase = ("2026-12-17", "food", "Lunch", 12.5)
+print(purchase[1])
+print(purchase[-1])
+print(len(purchase))
+\`\`\`
+
+\`\`\`text
+food
+12.5
+4
+\`\`\`
+
+Indexing, slicing, \`len\`, \`in\` and \`for\` loops all work on tuples exactly as on lists. What you can't do is change one:
+
+\`\`\`python
+>>> purchase = ("2026-12-17", "food", "Lunch", 12.5)
+>>> purchase[3] = 15
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    purchase[3] = 15
+    ~~~~~~~~^^^
+TypeError: 'tuple' object does not support item assignment
+\`\`\`
+
+**Why use tuples?** Use a list for a collection of **similar things that may grow or change**, such as all the amounts this month. Use a tuple for **a fixed group of different things that belong together**, such as one purchase's date, category, description and amount, or a point's x and y. Being immutable protects the record from accidental changes, and lets tuples be used in places where lists can't, such as dictionary keys (Module 8).
+
+A tuple with one item needs a trailing comma: \`(5,)\`. Without it, \`(5)\` is just the number 5 in brackets.
+
+#### 2. Unpacking
+
+**Unpacking** assigns each item of a tuple (or list) to its own variable in one line:
+
+\`\`\`python
+purchase = ("2026-12-17", "food", "Lunch", 12.5)
+date, category, description, amount = purchase
+print(f"{description}: {amount:.2f} ({category})")
+\`\`\`
+
+\`\`\`text
+Lunch: 12.50 (food)
+\`\`\`
+
+The number of names on the left must match the number of items, or you get a \`ValueError: too many values to unpack\`.
+
+The brackets around a tuple are often optional: \`point = 3, 4\` makes the tuple \`(3, 4)\`. That's how the swap from Lab 3 works:
+
+\`\`\`python
+a = "tea"
+b = "coffee"
+a, b = b, a
+print(a, b)
+\`\`\`
+
+\`\`\`text
+coffee tea
+\`\`\`
+
+The right-hand side, \`b, a\`, builds a tuple \`("coffee", "tea")\` **first**, then it's unpacked into \`a\` and \`b\`. You've also been unpacking already: \`for number, day in enumerate(days)\` unpacks each pair that \`enumerate\` gives.
+
+#### 3. A list of tuples: a table of records
+
+Put tuples in a list and you have a **table**: each tuple is a row, and each position in the tuple is a column. This is how pennywise will hold its data:
+
+![A list of tuples as a table. The list purchases holds three tuples, one per row. Each tuple has four fields in fixed positions: index 0 is the date, 1 the category, 2 the description and 3 the amount. Row 1 of the list is the whole second row, the tuple for the bus fare, and item 3 of that row is its amount, 3.2. A for loop can unpack each row into four named variables.](/lesson-images/python-1-beginner/records-table.svg)
+
+\`\`\`python
+purchases = [
+    ("2026-12-15", "food", "Lunch", 12.5),
+    ("2026-12-15", "transport", "Bus", 3.2),
+    ("2026-12-16", "food", "Groceries", 40.0),
+    ("2026-12-17", "fun", "Cinema", 9.8),
+]
+
+print(purchases[1])
+print(purchases[1][3])
+for date, category, description, amount in purchases:
+    print(f"{date}  {category:<10}{description:<10}{amount:>7.2f}")
+\`\`\`
+
+\`\`\`text
+('2026-12-15', 'transport', 'Bus', 3.2)
+3.2
+2026-12-15  food      Lunch       12.50
+2026-12-15  transport Bus          3.20
+2026-12-16  food      Groceries   40.00
+2026-12-17  fun       Cinema       9.80
+\`\`\`
+
+\`purchases[1][3]\` reads as: row 1, then item 3 of that row. Unpacking in the \`for\` line gives every column a name, which is much clearer than \`row[3]\`.
+
+#### 4. zip: walking through lists side by side
+
+\`zip\` pairs up items from two or more lists, position by position. It's ideal when related data is in separate lists:
+
+\`\`\`python
+days = ["Mon", "Tue", "Wed"]
+spent = [12.5, 0, 43.2]
+for day, amount in zip(days, spent):
+    print(f"{day}: {amount:.2f}")
+\`\`\`
+
+\`\`\`text
+Mon: 12.50
+Tue: 0.00
+Wed: 43.20
+\`\`\`
+
+If the lists have different lengths, \`zip\` stops at the end of the shortest one.
+
+#### 5. List comprehensions
+
+Building a new list from an old one is so common that Python has a short way to write it. This loop:
+
+\`\`\`python
+amounts = [12.5, 3.2, 40.0, 9.8]
+doubled = []
+for a in amounts:
+    doubled.append(a * 2)
+\`\`\`
+
+can be written as one **list comprehension**:
+
+\`\`\`python
+amounts = [12.5, 3.2, 40.0, 9.8]
+doubled = [a * 2 for a in amounts]
+print(doubled)
+\`\`\`
+
+\`\`\`text
+[25.0, 6.4, 80.0, 19.6]
+\`\`\`
+
+Read it as: "a list of \`a * 2\`, for each \`a\` in \`amounts\`". Add an \`if\` at the end to keep only some items:
+
+\`\`\`python
+amounts = [12.5, 3.2, 40.0, 9.8]
+big = [a for a in amounts if a >= 10]
+print(big)
+words = ["Food", "  fun ", "BILLS"]
+print([w.strip().lower() for w in words])
+\`\`\`
+
+\`\`\`text
+[12.5, 40.0]
+['food', 'fun', 'bills']
+\`\`\`
+
+Comprehensions are great for short, simple transformations and filters. If you need several steps, or the line gets hard to read, use an ordinary loop: clear code beats clever code.
+
+#### 6. Lists of lists
+
+A list can contain other lists. This is useful for grids, such as a timetable or a game board:
+
+\`\`\`python
+grid = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+]
+print(grid[1])
+print(grid[1][2])
+for row in grid:
+    print(" ".join(str(n) for n in row))
+\`\`\`
+
+\`\`\`text
+[4, 5, 6]
+6
+1 2 3
+4 5 6
+7 8 9
+\`\`\`
+
+\`grid[1][2]\` means row 1, then position 2 of that row. \`" ".join(...)\` needs strings, so each number is converted with \`str\` first. (The \`str(n) for n in row\` inside \`join\` works just like a list comprehension without the square brackets.)
+
+#### 7. Text and lists: split and join
+
+You met \`.split()\` and \`.join()\` in Module 4. Now you know they produce and use lists:
+
+\`\`\`python
+line = "2026-12-17,food,Lunch with Sam,12.5"
+fields = line.split(",")
+print(fields)
+date, category, description, amount = fields
+print(float(amount) * 2)
+print(" | ".join(fields))
+\`\`\`
+
+\`\`\`text
+['2026-12-17', 'food', 'Lunch with Sam', '12.5']
+25.0
+2026-12-17 | food | Lunch with Sam | 12.5
+\`\`\`
+
+Splitting a line and unpacking the pieces is how pennywise will read its file in Module 10.
+
+#### 8. pennywise version 9: records and categories
+
+Amara's purchases are now records. She can filter and total them by category with a comprehension and \`sum\`:
+
+\`\`\`python
+# pennywise version 9: records
+purchases = [
+    ("2026-12-15", "food", "Lunch", 12.5),
+    ("2026-12-15", "transport", "Bus", 3.2),
+    ("2026-12-16", "food", "Groceries", 40.0),
+    ("2026-12-17", "fun", "Cinema", 9.8),
+    ("2026-12-17", "transport", "Train", 18.4),
+]
+categories = ["food", "transport", "fun"]
+
+print(f"{'Category':<12}{'Total':>8}{'Items':>7}")
+for cat in categories:
+    amounts = [amount for _, c, _, amount in purchases if c == cat]
+    print(f"{cat:<12}{sum(amounts):>8.2f}{len(amounts):>7}")
+
+total = sum(p[3] for p in purchases)
+print(f"{'All':<12}{total:>8.2f}{len(purchases):>7}")
+
+biggest = max(purchases, key=lambda p: p[3])
+print(f"Biggest purchase: {biggest[2]} on {biggest[0]}, {biggest[3]:.2f}")
+\`\`\`
+
+\`\`\`text
+Category       Total  Items
+food           52.50      2
+transport      21.60      2
+fun             9.80      1
+All            83.90      5
+Biggest purchase: Groceries on 2026-12-16, 40.00
+\`\`\`
+
+Three things to notice. In the comprehension, \`_\` is used for the fields it doesn't need. \`sum(p[3] for p in purchases)\` adds up column 3 of every row. And \`max(purchases, key=...)\` finds the row with the largest amount: the \`key\` tells \`max\` what to compare, here item 3 of each row. \`lambda p: p[3]\` is a tiny unnamed function that takes a row and returns its amount. You'll learn about functions properly in Module 9; for now, read it as "compare by amount". The same \`key=\` works with \`sorted\`, \`min\` and \`.sort()\`.
+
+#### Your turn
+
+1. Make a tuple for a book: title, author and year. Unpack it and print a sentence about the book.
+2. Use \`zip\` to print a list of three names next to a list of their three ages.
+3. Write a comprehension that gives the squares of the numbers from 1 to 10, and another that keeps only the even squares.
+4. Make a 3 × 3 grid of zeros as a list of lists. Set the middle square to 1 and print the grid.
+5. Add two more purchases to version 9, in a new category, \`bills\`, and update the report.
+
+#### Key points
+
+- A tuple, \`(a, b, c)\`, is an immutable sequence: use it for a fixed group of values that belong together. Use lists for collections that change.
+- Unpacking: \`date, category, description, amount = purchase\`. The counts must match. \`a, b = b, a\` swaps.
+- A list of tuples is a table of records. \`table[row][column]\` reads one value; unpack rows in the \`for\` line.
+- \`zip(a, b)\` pairs items position by position, stopping at the shortest list.
+- List comprehensions: \`[expr for x in items]\`, with an optional \`if condition\`. Keep them simple.
+- Lists can contain lists: \`grid[row][col]\`.
+- \`sum(...)\`, \`max(...)\` and \`sorted(...)\` work on generated values, and \`key=\` tells \`max\`, \`min\` and \`sorted\` what to compare.`,
+            lecture_notes: `#### Key points
+- Tuple: \`("2026-12-17", "food", "Lunch", 12.5)\`. Index, slice, \`len\`, \`in\`, \`for\` all work. Can't be changed: TypeError on assignment.
+- One-item tuple: \`(5,)\`. Brackets are often optional: \`point = 3, 4\`.
+- Lists for changing collections of similar things; tuples for fixed records of different things.
+- Unpack: \`a, b, c = (1, 2, 3)\`. Wrong count → \`ValueError\`. Swap: \`a, b = b, a\`.
+- List of tuples = table. \`purchases[1][3]\`; \`for date, cat, desc, amount in purchases:\`.
+- \`zip(days, spent)\` pairs items; stops at the shortest.
+- Comprehension: \`[a * 2 for a in amounts]\`, \`[a for a in amounts if a >= 10]\`.
+- Nested lists: \`grid[1][2]\` is row 1, column 2.
+- \`sum(p[3] for p in purchases)\`; \`max(purchases, key=lambda p: p[3])\`.
+
+#### Words to know
+- **Tuple:** an ordered, unchangeable collection, usually written in round brackets.
+- **Unpacking:** assigning the items of a sequence to several variables at once.
+- **Record:** a group of fields describing one thing, such as one purchase.
+- **zip:** a function that pairs up items from several sequences by position.
+- **List comprehension:** a one-line way to build a list from another sequence, optionally filtering it.
+- **Nested list:** a list that contains other lists.
+- **lambda:** a small unnamed function written in one line, such as \`lambda p: p[3]\`.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_07_03',
+            section_id: 'sec_pyb_07',
+            title: '7.3 Practice lab: lists and tuples',
+            type: 'article',
+            summary: 'Eleven exercises on lists and tuples: a shopping list, class statistics, removing duplicates, reversing words, comprehensions, a top scorer with zip, filtering and sorting purchases, checking a noughts and crosses board, and run-length encoding.',
+            implementation_tip: 'When grouping items in a loop, remember the last group. It is still waiting when the loop ends, so save it after the loop.',
+            content: `### Practice lab: lists and tuples
+
+Lists are the workhorse of Python: almost every program uses them. This lab practises creating and changing lists, sorting, looping with \`enumerate\` and \`zip\`, tuples and unpacking, comprehensions, and lists of lists.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Follow the list.** Predict what \`items\` holds after each line, then run it to check.
+
+\`\`\`python
+items = ["tea", "milk"]
+items.append("bread")
+items.insert(1, "eggs")
+items.remove("milk")
+last = items.pop()
+items.extend(["jam", "butter"])
+items.sort()
+print(items, last)
+\`\`\`
+
+*Hint:* go one line at a time, and write the whole list down after each.
+
+**Exercise 2: A shopping list.** Ask for items one at a time until the user enters a blank line. Then print the list, numbered from 1, and how many items there are.
+
+\`\`\`text
+Item: bread
+Item: milk
+Item: apples
+Item: 
+1. bread
+2. milk
+3. apples
+3 items
+\`\`\`
+
+*Hint:* \`.append\` in a \`while True\` loop, then \`enumerate(..., start=1)\`.
+
+**Exercise 3: Unpack the scores.** Given this list of tuples, print each person's name and score in a sentence, then print the name of the person in the first tuple.
+
+\`\`\`python
+results = [("Amara", 82), ("Sam", 74), ("Priya", 91)]
+\`\`\`
+
+\`\`\`text
+Amara scored 82
+Sam scored 74
+Priya scored 91
+First: Amara
+\`\`\`
+
+*Hint:* unpack in the \`for\` line. For the last line, \`results[0]\` is a tuple; index into it again.
+
+#### Core
+
+**Exercise 4: Class statistics.** Given a list of test scores, print the number of scores, the highest, the lowest, the average to 1 decimal place, and how many scores are above the average.
+
+\`\`\`python
+scores = [72, 85, 64, 91, 58, 77, 85]
+\`\`\`
+
+\`\`\`text
+Scores: 7
+Highest: 91
+Lowest: 58
+Average: 76.0
+Above average: 4
+\`\`\`
+
+*Hint:* \`len\`, \`max\`, \`min\` and \`sum\` do most of it. For the last line, loop (or use a comprehension) and count.
+
+**Exercise 5: Remove duplicates.** Write a program that removes repeated items from a list, keeping the first copy of each, in the original order.
+
+\`\`\`python
+tags = ["food", "fun", "food", "bills", "fun", "food"]
+\`\`\`
+
+\`\`\`text
+['food', 'fun', 'bills']
+\`\`\`
+
+*Hint:* start with an empty list. Add each tag only if it's \`not in\` the new list yet.
+
+**Exercise 6: Backwards sentence.** Ask for a sentence and print its words in reverse order.
+
+\`\`\`text
+Sentence: Python makes lists easy
+easy lists makes Python
+\`\`\`
+
+*Hint:* \`split\` into a list, reverse the list, \`join\` it back with spaces.
+
+**Exercise 7: Comprehensions.** Write one comprehension for each:
+
+1. From \`celsius = [0, 12.5, 21, 30]\`, a list of the temperatures in Fahrenheit (× 9 ÷ 5 + 32).
+2. From \`words = ["budget", "tea", "spending", "bus", "savings"]\`, only the words with more than 4 letters.
+3. From the same words, the first letter of each word, in capitals.
+
+\`\`\`text
+[32.0, 54.5, 69.8, 86.0]
+['budget', 'spending', 'savings']
+['B', 'T', 'S', 'B', 'S']
+\`\`\`
+
+*Hint:* \`[expression for item in list if condition]\`.
+
+**Exercise 8: Top scorer.** Use \`zip\` to print each name with its score, then print who scored highest.
+
+\`\`\`python
+names = ["Amara", "Sam", "Priya", "Tom"]
+scores = [82, 74, 91, 68]
+\`\`\`
+
+\`\`\`text
+Amara: 82
+Sam: 74
+Priya: 91
+Tom: 68
+Top scorer: Priya (91)
+\`\`\`
+
+*Hint:* \`max(scores)\` gives the top score and \`scores.index(...)\` its position; the same position in \`names\` gives the name.
+
+#### Challenge
+
+**Exercise 9: pennywise filter.** Using Amara's purchase records, ask for a category and print that category's purchases, **largest first**, then their total. If there are none, say so.
+
+\`\`\`python
+purchases = [
+    ("2026-12-15", "food", "Lunch", 12.5),
+    ("2026-12-15", "transport", "Bus", 3.2),
+    ("2026-12-16", "food", "Groceries", 40.0),
+    ("2026-12-17", "fun", "Cinema", 9.8),
+    ("2026-12-17", "transport", "Train", 18.4),
+    ("2026-12-18", "food", "Coffee", 3.6),
+]
+\`\`\`
+
+\`\`\`text
+Category: food
+Groceries    2026-12-16   40.00
+Lunch        2026-12-15   12.50
+Coffee       2026-12-18    3.60
+Total: 56.10
+\`\`\`
+
+*Hint:* filter with a comprehension, then \`sorted(..., key=lambda p: p[3], reverse=True)\`.
+
+**Exercise 10: Noughts and crosses.** A board is stored as a list of three rows:
+
+\`\`\`python
+board = [
+    ["X", "O", "X"],
+    ["O", "X", "O"],
+    ["O", "X", "X"],
+]
+\`\`\`
+
+Print the board neatly, then check whether \`X\` has won, by filling a whole row, a whole column, or either diagonal.
+
+\`\`\`text
+X | O | X
+O | X | O
+O | X | X
+X wins!
+\`\`\`
+
+*Hint:* a row is easy: \`board[r] == ["X", "X", "X"]\`. A column \`c\` is \`[board[0][c], board[1][c], board[2][c]]\`. The diagonals are \`board[0][0], board[1][1], board[2][2]\` and \`board[0][2], board[1][1], board[2][0]\`.
+
+**Exercise 11: Run-length encoding.** Compress a string by recording each run of repeated characters as a tuple of the character and how many times it repeats.
+
+\`\`\`text
+Text: aaabccdddd
+[('a', 3), ('b', 1), ('c', 2), ('d', 4)]
+a3b1c2d4
+\`\`\`
+
+*Hint:* keep track of the current character and its count. When the next character is different, append the tuple and start a new count. Don't forget the last run after the loop.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+items = ["tea", "milk"]
+items.append("bread")
+items.insert(1, "eggs")
+items.remove("milk")
+last = items.pop()
+items.extend(["jam", "butter"])
+items.sort()
+print(items, last)
+\`\`\`
+
+\`\`\`text
+['butter', 'eggs', 'jam', 'tea'] bread
+\`\`\`
+
+Step by step: \`['tea', 'milk', 'bread']\`, then \`['tea', 'eggs', 'milk', 'bread']\`, then \`['tea', 'eggs', 'bread']\`, then \`.pop()\` removes \`'bread'\` into \`last\`, leaving \`['tea', 'eggs']\`, then \`['tea', 'eggs', 'jam', 'butter']\`, and finally sorted alphabetically.
+
+**Exercise 2**
+
+\`\`\`python
+shopping = []
+while True:
+    item = input("Item: ").strip()
+    if not item:
+        break
+    shopping.append(item)
+
+for n, item in enumerate(shopping, start=1):
+    print(f"{n}. {item}")
+print(len(shopping), "items")
+\`\`\`
+
+\`\`\`text
+Item: bread
+Item: milk
+Item: apples
+Item: 
+1. bread
+2. milk
+3. apples
+3 items
+\`\`\`
+
+**Exercise 3**
+
+\`\`\`python
+results = [("Amara", 82), ("Sam", 74), ("Priya", 91)]
+for name, score in results:
+    print(name, "scored", score)
+print("First:", results[0][0])
+\`\`\`
+
+\`\`\`text
+Amara scored 82
+Sam scored 74
+Priya scored 91
+First: Amara
+\`\`\`
+
+**Exercise 4**
+
+\`\`\`python
+scores = [72, 85, 64, 91, 58, 77, 85]
+average = sum(scores) / len(scores)
+above = [s for s in scores if s > average]
+
+print("Scores:", len(scores))
+print("Highest:", max(scores))
+print("Lowest:", min(scores))
+print(f"Average: {average:.1f}")
+print("Above average:", len(above))
+\`\`\`
+
+\`\`\`text
+Scores: 7
+Highest: 91
+Lowest: 58
+Average: 76.0
+Above average: 4
+\`\`\`
+
+The average has to be worked out first, because the "above average" count depends on it. Storing it in a variable means it's only calculated once.
+
+**Exercise 5**
+
+\`\`\`python
+tags = ["food", "fun", "food", "bills", "fun", "food"]
+unique = []
+for tag in tags:
+    if tag not in unique:
+        unique.append(tag)
+print(unique)
+\`\`\`
+
+\`\`\`text
+['food', 'fun', 'bills']
+\`\`\`
+
+In Module 8 you'll meet **sets**, which remove duplicates in one step, but don't keep the order. This loop keeps it.
+
+**Exercise 6**
+
+\`\`\`python
+sentence = input("Sentence: ")
+words = sentence.split()
+words.reverse()
+print(" ".join(words))
+\`\`\`
+
+\`\`\`text
+Sentence: Python makes lists easy
+easy lists makes Python
+\`\`\`
+
+Or in one line: \`print(" ".join(sentence.split()[::-1]))\`. The slice \`[::-1]\` reverses a list just as it reverses a string.
+
+**Exercise 7**
+
+\`\`\`python
+celsius = [0, 12.5, 21, 30]
+print([c * 9 / 5 + 32 for c in celsius])
+
+words = ["budget", "tea", "spending", "bus", "savings"]
+print([w for w in words if len(w) > 4])
+print([w[0].upper() for w in words])
+\`\`\`
+
+\`\`\`text
+[32.0, 54.5, 69.8, 86.0]
+['budget', 'spending', 'savings']
+['B', 'T', 'S', 'B', 'S']
+\`\`\`
+
+**Exercise 8**
+
+\`\`\`python
+names = ["Amara", "Sam", "Priya", "Tom"]
+scores = [82, 74, 91, 68]
+
+for name, score in zip(names, scores):
+    print(f"{name}: {score}")
+
+top = max(scores)
+print(f"Top scorer: {names[scores.index(top)]} ({top})")
+\`\`\`
+
+\`\`\`text
+Amara: 82
+Sam: 74
+Priya: 91
+Tom: 68
+Top scorer: Priya (91)
+\`\`\`
+
+Another way: \`max(zip(names, scores), key=lambda pair: pair[1])\` finds the whole (name, score) pair with the highest score.
+
+**Exercise 9**
+
+\`\`\`python
+purchases = [
+    ("2026-12-15", "food", "Lunch", 12.5),
+    ("2026-12-15", "transport", "Bus", 3.2),
+    ("2026-12-16", "food", "Groceries", 40.0),
+    ("2026-12-17", "fun", "Cinema", 9.8),
+    ("2026-12-17", "transport", "Train", 18.4),
+    ("2026-12-18", "food", "Coffee", 3.6),
+]
+
+wanted = input("Category: ").strip().lower()
+matches = [p for p in purchases if p[1] == wanted]
+
+if not matches:
+    print("No purchases in", wanted)
+else:
+    for date, category, description, amount in sorted(matches, key=lambda p: p[3], reverse=True):
+        print(f"{description:<12} {date}  {amount:6.2f}")
+    print(f"Total: {sum(p[3] for p in matches):.2f}")
+\`\`\`
+
+\`\`\`text
+Category: food
+Groceries    2026-12-16   40.00
+Lunch        2026-12-15   12.50
+Coffee       2026-12-18    3.60
+Total: 56.10
+\`\`\`
+
+Filtering first and then sorting only the matches is simpler than doing both in one loop. \`if not matches:\` works because an empty list is falsy.
+
+**Exercise 10**
+
+\`\`\`python
+board = [
+    ["X", "O", "X"],
+    ["O", "X", "O"],
+    ["O", "X", "X"],
+]
+
+for row in board:
+    print(" | ".join(row))
+
+lines = []
+for r in range(3):
+    lines.append(board[r])
+for c in range(3):
+    lines.append([board[0][c], board[1][c], board[2][c]])
+lines.append([board[0][0], board[1][1], board[2][2]])
+lines.append([board[0][2], board[1][1], board[2][0]])
+
+if ["X", "X", "X"] in lines:
+    print("X wins!")
+else:
+    print("X hasn't won.")
+\`\`\`
+
+\`\`\`text
+X | O | X
+O | X | O
+O | X | X
+X wins!
+\`\`\`
+
+Collecting all eight possible lines (3 rows, 3 columns, 2 diagonals) into one list turns the win check into a single \`in\`. Here the diagonal from top left to bottom right is all \`X\`. Lists compare equal when they have the same items in the same order, so \`["X", "X", "X"] in lines\` checks each line in turn.
+
+**Exercise 11**
+
+\`\`\`python
+text = input("Text: ")
+runs = []
+current = text[0]
+count = 1
+for ch in text[1:]:
+    if ch == current:
+        count += 1
+    else:
+        runs.append((current, count))
+        current = ch
+        count = 1
+runs.append((current, count))
+
+print(runs)
+print("".join(f"{ch}{n}" for ch, n in runs))
+\`\`\`
+
+\`\`\`text
+Text: aaabccdddd
+[('a', 3), ('b', 1), ('c', 2), ('d', 4)]
+a3b1c2d4
+\`\`\`
+
+The loop starts from the **second** character, comparing each one with the run in progress. The final \`append\` after the loop saves the last run, which the loop never gets to save, because no different character comes after it. Forgetting that last step is a classic bug. (This program fails on an empty string, because \`text[0]\` doesn't exist: an \`if not text:\` check at the start would fix it.)`,
+            lecture_notes: `#### Key points
+- Trace list methods one line at a time, writing the whole list down after each.
+- \`while True\` + \`.append\` + a blank-line \`break\` collects any number of items.
+- Unpack tuples in the \`for\` line; \`results[0][0]\` reads into a nested item.
+- Work out values that others depend on, such as an average, first, and store them.
+- Remove duplicates in order: append only items \`not in\` the new list.
+- \`" ".join(text.split()[::-1])\` reverses the words of a sentence.
+- \`scores.index(max(scores))\` finds the position of the largest score, for looking up a matching name.
+- Filter first, then sort the matches with \`key=\` and \`reverse=True\`.
+- Gather all candidates (such as the 8 lines of a board) into one list, then check with \`in\`.
+- When grouping runs in a loop, save the last group after the loop ends.
+
+#### Words to know
+- **Run:** a sequence of the same value repeated, such as \`aaa\`.
+- **Run-length encoding:** a simple compression method that stores each run as a value and a count.
+- **Diagonal:** a line across a grid from corner to corner.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_07_04',
+            section_id: 'sec_pyb_07',
+            title: '7.4 Module 7 quiz',
+            type: 'quiz',
+            summary: 'Five questions on lists, tuples and comprehensions. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_31',
+                lesson_id: 'les_pyb_07_04',
+                question: 'After a = [1, 2], b = a and b.append(3), what is a?',
+                options: [
+                  '[1, 2]',
+                  '[3]',
+                  '[1, 2, 3, 3]',
+                  '[1, 2, 3]',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_32',
+                lesson_id: 'les_pyb_07_04',
+                question: 'What is the difference between sorted(a) and a.sort()?',
+                options: [
+                  'sorted(a) returns a new list; a.sort() sorts a itself',
+                  'sorted(a) sorts a itself; a.sort() returns a new list',
+                  'sorted(a) sorts numbers only; a.sort() sorts strings only',
+                  'There is no difference between them at all',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_33',
+                lesson_id: 'les_pyb_07_04',
+                question: 'What does [n * n for n in range(4)] give?',
+                options: [
+                  '[1, 4, 9, 16]',
+                  '[0, 1, 4, 9]',
+                  '[0, 2, 4, 6]',
+                  '[16]',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_34',
+                lesson_id: 'les_pyb_07_04',
+                question: 'Why is a tuple a good choice for one purchase’s date, category and amount?',
+                options: [
+                  'Tuples can hold many more items than lists can',
+                  'Tuples sort themselves as items are added',
+                  'It is a fixed record that shouldn’t change',
+                  'Tuples are the only way to store dates',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_35',
+                lesson_id: 'les_pyb_07_04',
+                question: 'What does a, b = b, a do?',
+                options: [
+                  'Raises an error, because a is used twice',
+                  'Makes both a and b equal to the old b',
+                  'Makes a tuple called a, b',
+                  'Swaps the values of a and b',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_08',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 8: Dictionaries and sets',
+        position: 9,
+        lessons: [
+          {
+            id: 'les_pyb_08_01',
+            section_id: 'sec_pyb_08',
+            title: '8.1 Dictionaries',
+            type: 'article',
+            summary: 'Store values under keys in a dictionary, and look them up safely with in and get. Add, change and remove entries, loop with keys, values and items, and use the counting and totalling pattern. Store records as dictionaries, and give pennywise a budget for each category.',
+            implementation_tip: 'Use d.get(key, 0) whenever a key might be missing, such as a category nobody has spent on yet. It saves you from KeyError.',
+            content: `### Dictionaries
+
+A list finds things by **position**: item 0, item 1, item 2. But often you want to find things by **name**: the budget **for food**, the phone number **for Sam**, the price **of tea**. A **dictionary** stores values under **keys**, so you can look them up directly. In this lesson you'll create dictionaries, read, add and remove entries, loop over them, and use them to count and total things. By the end, pennywise keeps a budget for each category and totals Amara's spending by category automatically.
+
+#### 1. Creating a dictionary
+
+A dictionary (type \`dict\`) is written with **curly brackets**. Each entry is a **key**, a colon, and a **value**, and entries are separated by commas:
+
+\`\`\`python
+budgets = {"food": 60, "transport": 25, "fun": 40}
+print(budgets)
+print(budgets["food"])
+print(len(budgets))
+\`\`\`
+
+\`\`\`text
+{'food': 60, 'transport': 25, 'fun': 40}
+60
+3
+\`\`\`
+
+\`budgets["food"]\` looks up the value stored under the key \`"food"\`. It's like a real dictionary, where you look up a word (the key) to find its meaning (the value). An empty dictionary is \`{}\`.
+
+![How a dictionary works. The dictionary budgets holds three key-value pairs: the key "food" with the value 60, "transport" with 25, and "fun" with 40. Looking up the key "transport" goes straight to it and returns its value, 25, without searching through the others. Looking up a key that isn't there, such as "rent", raises a KeyError, while budgets.get("rent", 0) returns the default value 0 instead.](/lesson-images/python-1-beginner/dict-lookup.svg)
+
+**Keys must be unique.** Each key appears once; if you write the same key twice, the later value wins. Keys are usually strings or numbers, and must be **immutable**, so a tuple can be a key but a list can't. **Values can be anything**: numbers, strings, lists, even other dictionaries.
+
+Dictionaries remember the order entries were added, so they print in that order.
+
+#### 2. Looking things up safely
+
+Looking up a key that doesn't exist is an error:
+
+\`\`\`python
+>>> budgets = {"food": 60, "transport": 25, "fun": 40}
+>>> budgets["rent"]
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    budgets["rent"]
+    ~~~~~~~^^^^^^^^
+KeyError: 'rent'
+\`\`\`
+
+There are two safe ways. Check first with \`in\`, which checks the **keys**:
+
+\`\`\`python
+>>> "rent" in budgets
+False
+>>> "food" in budgets
+True
+\`\`\`
+
+Or use **\`.get\`**, which returns \`None\` if the key is missing, or a **default** value you choose:
+
+\`\`\`python
+>>> print(budgets.get("rent"))
+None
+>>> budgets.get("rent", 0)
+0
+>>> budgets.get("food", 0)
+60
+\`\`\`
+
+#### 3. Adding, changing and removing
+
+Assigning to a key adds the entry if it's new, or replaces the value if it already exists:
+
+\`\`\`python
+budgets = {"food": 60, "transport": 25}
+budgets["fun"] = 40         # add a new key
+budgets["food"] = 70        # change an existing value
+budgets["food"] += 5        # update using the old value
+print(budgets)
+
+del budgets["fun"]          # remove a key and its value
+spent_on_bus = budgets.pop("transport")   # remove and return the value
+print(budgets, spent_on_bus)
+\`\`\`
+
+\`\`\`text
+{'food': 75, 'transport': 25, 'fun': 40}
+{'food': 75} 25
+\`\`\`
+
+\`del\` and \`.pop\` raise a \`KeyError\` if the key isn't there. \`.pop(key, default)\` returns the default instead.
+
+#### 4. Looping over a dictionary
+
+Looping over a dictionary gives its **keys**. Three methods give you other views of it:
+
+| Method | Gives | Example result |
+|---|---|---|
+| \`.keys()\` | The keys | \`food\`, \`transport\`, \`fun\` |
+| \`.values()\` | The values | \`60\`, \`25\`, \`40\` |
+| \`.items()\` | (key, value) pairs | \`("food", 60)\`, ... |
+
+\`.items()\` is the one you'll use most, with unpacking:
+
+\`\`\`python
+budgets = {"food": 60, "transport": 25, "fun": 40}
+for category, limit in budgets.items():
+    print(f"{category:<10}{limit:>6.2f}")
+print(f"{'Total':<10}{sum(budgets.values()):>6.2f}")
+\`\`\`
+
+\`\`\`text
+food       60.00
+transport  25.00
+fun        40.00
+Total     125.00
+\`\`\`
+
+To loop in sorted order, sort the keys: \`for category in sorted(budgets):\`. As with lists, don't add or remove keys while looping over the same dictionary.
+
+#### 5. Counting and totalling with a dictionary
+
+This is the single most useful dictionary pattern. To count how many times each thing appears, use the thing as the key and the count as the value:
+
+\`\`\`python
+words = "the cat sat on the mat the end".split()
+counts = {}
+for w in words:
+    counts[w] = counts.get(w, 0) + 1
+print(counts)
+\`\`\`
+
+\`\`\`text
+{'the': 3, 'cat': 1, 'sat': 1, 'on': 1, 'mat': 1, 'end': 1}
+\`\`\`
+
+\`counts.get(w, 0)\` gives the count so far, or 0 the first time a word appears; adding 1 and storing it back updates the count. The same pattern **totals** amounts by category, which is exactly what pennywise needs:
+
+\`\`\`python
+purchases = [("food", 12.5), ("transport", 3.2), ("food", 40.0), ("fun", 9.8), ("transport", 18.4)]
+totals = {}
+for category, amount in purchases:
+    totals[category] = totals.get(category, 0) + amount
+print(totals)
+\`\`\`
+
+\`\`\`text
+{'food': 52.5, 'transport': 21.599999999999998, 'fun': 9.8}
+\`\`\`
+
+(There's that float rounding again: \`3.2 + 18.4\` is stored as \`21.599999999999998\`. Format with \`:.2f\` when you print it, and it shows as \`21.60\`.)
+
+To find the key with the biggest value, give \`max\` the dictionary and tell it to compare by value: \`max(totals, key=totals.get)\` gives \`'food'\`.
+
+#### 6. Records as dictionaries
+
+In Module 7, each purchase was a tuple, and you had to remember that position 3 was the amount. A dictionary can name every field instead:
+
+\`\`\`python
+purchase = {
+    "date": "2026-12-17",
+    "category": "food",
+    "description": "Lunch",
+    "amount": 12.5,
+}
+print(purchase["description"], purchase["amount"])
+\`\`\`
+
+\`\`\`text
+Lunch 12.5
+\`\`\`
+
+\`purchase["amount"]\` is much easier to read than \`purchase[3]\`. A **list of dictionaries** is a very common way to hold a table of records. It's also the shape of **JSON**, the text format most web services and AI APIs use to send data, so you'll see it everywhere.
+
+Values can be lists too. A dictionary of lists groups items under each key:
+
+\`\`\`python
+by_category = {"food": [12.5, 40.0], "fun": [9.8]}
+by_category["food"].append(3.6)
+print(by_category["food"], sum(by_category["food"]))
+\`\`\`
+
+\`\`\`text
+[12.5, 40.0, 3.6] 56.1
+\`\`\`
+
+#### 7. pennywise version 10: budgets by category
+
+Amara sets a budget for each category, and pennywise totals her purchases and compares:
+
+\`\`\`python
+# pennywise version 10: budgets by category
+budgets = {"food": 60, "transport": 25, "fun": 40, "bills": 30}
+purchases = [
+    {"date": "2026-12-15", "category": "food", "description": "Lunch", "amount": 12.5},
+    {"date": "2026-12-15", "category": "transport", "description": "Bus", "amount": 3.2},
+    {"date": "2026-12-16", "category": "food", "description": "Groceries", "amount": 40.0},
+    {"date": "2026-12-17", "category": "fun", "description": "Concert", "amount": 45.0},
+    {"date": "2026-12-17", "category": "transport", "description": "Train", "amount": 18.4},
+    {"date": "2026-12-18", "category": "food", "description": "Coffee", "amount": 3.6},
+]
+
+spent = {}
+for p in purchases:
+    spent[p["category"]] = spent.get(p["category"], 0) + p["amount"]
+
+print(f"{'Category':<11}{'Budget':>8}{'Spent':>8}{'Left':>8}")
+for category, budget in budgets.items():
+    used = spent.get(category, 0)
+    left = budget - used
+    flag = "  OVER" if left < 0 else ""
+    print(f"{category:<11}{budget:>8.2f}{used:>8.2f}{left:>8.2f}{flag}")
+\`\`\`
+
+\`\`\`text
+Category     Budget   Spent    Left
+food          60.00   56.10    3.90
+transport     25.00   21.60    3.40
+fun           40.00   45.00   -5.00  OVER
+bills         30.00    0.00   30.00
+\`\`\`
+
+\`spent.get(category, 0)\` matters for \`bills\`: there were no bills purchases, so \`bills\` isn't a key in \`spent\` at all, and \`spent["bills"]\` would raise a \`KeyError\`.
+
+**Try it.** Add a purchase in a category that has no budget, such as \`"gifts"\`. It's counted in \`spent\` but doesn't appear in the report. How could you list categories that were spent on but have no budget? (Lesson 8.2 shows a neat way with sets.)
+
+#### Your turn
+
+1. Make a dictionary of three friends' names and their favourite colours. Print one friend's colour, add a fourth friend, change one colour, and print the whole dictionary.
+2. Ask the user for a word and look up its price in \`prices = {"tea": 1.8, "coffee": 2.6, "cake": 3.1}\`, printing \`Not on the menu\` if it isn't there. Use \`.get\`.
+3. Count the letters in a word of your choice with a dictionary, and print each letter with its count.
+4. Turn this list into a dictionary of each name's total score: \`[("Amara", 8), ("Sam", 5), ("Amara", 6), ("Sam", 9), ("Priya", 7)]\`.
+5. Add a \`bills\` purchase to version 10 and check the report updates.
+
+#### Key points
+
+- A dictionary maps **keys** to **values**: \`{"food": 60, "fun": 40}\`. Look up with \`d[key]\`.
+- Keys are unique and immutable (usually strings or numbers); values can be anything.
+- A missing key in \`d[key]\` is a \`KeyError\`. Check with \`key in d\`, or use \`d.get(key, default)\`.
+- \`d[key] = value\` adds or replaces. \`del d[key]\` and \`d.pop(key)\` remove.
+- Looping gives the keys. \`.values()\` gives values; \`.items()\` gives (key, value) pairs to unpack.
+- Count or total with \`d[k] = d.get(k, 0) + 1\` (or \`+ amount\`).
+- \`max(d, key=d.get)\` finds the key with the largest value.
+- Records as dictionaries name their fields; a list of dictionaries is a table, and the shape of JSON data.`,
+            lecture_notes: `#### Key points
+- \`budgets = {"food": 60, "transport": 25}\`; \`budgets["food"]\` → 60; \`{}\` is empty; \`len(d)\` counts entries.
+- Keys: unique, immutable (str, int, float, tuple). Values: anything. Insertion order is kept.
+- Missing key: \`KeyError\`. Safe: \`"rent" in budgets\`; \`budgets.get("rent", 0)\`.
+- Add or change: \`d["fun"] = 40\`; update: \`d["food"] += 5\`. Remove: \`del d["fun"]\`, \`d.pop("fun")\`, \`d.pop("x", default)\`.
+- Loop: \`for k in d:\` (keys); \`d.keys()\`, \`d.values()\`, \`d.items()\`; \`for k, v in d.items():\`; \`sorted(d)\` sorts keys.
+- Counting: \`counts[w] = counts.get(w, 0) + 1\`. Totalling: \`totals[c] = totals.get(c, 0) + amount\`.
+- \`max(totals, key=totals.get)\` → key with the largest value.
+- Records: \`{"date": ..., "category": ..., "amount": ...}\`; list of dicts = table = JSON shape.
+- Dictionary of lists: \`by_category["food"].append(3.6)\`.
+
+#### Words to know
+- **Dictionary (\`dict\`):** a collection that stores values under keys.
+- **Key:** the name used to look up a value in a dictionary.
+- **Value:** the data stored under a key.
+- **Key-value pair:** one entry in a dictionary.
+- **KeyError:** the error raised when you look up a key that isn't in a dictionary.
+- **Default value:** the value \`.get\` returns when the key is missing.
+- **JSON:** a text format for data, shaped like Python dictionaries and lists, used by most web services.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_08_02',
+            section_id: 'sec_pyb_08',
+            title: '8.2 Sets and choosing the right collection',
+            type: 'article',
+            summary: 'Use sets to remove duplicates, check membership quickly and compare groups with union, intersection and difference. Write dictionary and set comprehensions, and learn how to choose between lists, tuples, dictionaries and sets for any job.',
+            implementation_tip: 'Remember that {} is an empty dictionary. To make an empty set, write set().',
+            content: `### Sets and choosing the right collection
+
+You now know three kinds of collection: lists, tuples and dictionaries. This lesson adds the fourth, the **set**: a collection with no duplicates, which can check membership instantly and compare groups of things. Then you'll learn **dictionary comprehensions**, and how to choose the right collection for a job, which is one of the most important decisions in writing a program. By the end, pennywise can spot categories Amara spent on without a budget, and budgets she never touched.
+
+#### 1. Sets
+
+A **set** is an unordered collection of **unique** items, written with curly brackets:
+
+\`\`\`python
+categories = {"food", "transport", "fun", "food"}
+print(categories)
+print(len(categories))
+\`\`\`
+
+\`\`\`text
+{'food', 'transport', 'fun'}
+3
+\`\`\`
+
+The duplicate \`"food"\` disappeared: a set keeps only one of each item. Two other things to know:
+
+- **Sets have no order.** Python may print the items in any order, and the order can change between runs, so you can't index a set: \`categories[0]\` is a \`TypeError\`. If you need order, sort it: \`sorted(categories)\` gives a list.
+- **\`{}\` is an empty dictionary, not an empty set.** Make an empty set with \`set()\`.
+
+Set items must be immutable, like dictionary keys: strings, numbers and tuples are fine; lists aren't.
+
+**Removing duplicates.** Turning a list into a set is the quickest way to get its unique items:
+
+\`\`\`python
+tags = ["food", "fun", "food", "bills", "fun", "food"]
+unique = set(tags)
+print(len(unique), "different tags:", sorted(unique))
+\`\`\`
+
+\`\`\`text
+3 different tags: ['bills', 'food', 'fun']
+\`\`\`
+
+(Lab 7's loop kept the original order; a set doesn't, so \`sorted\` is used here for a predictable result.)
+
+#### 2. Adding, removing and checking
+
+\`\`\`python
+seen = set()
+seen.add("food")
+seen.add("fun")
+seen.add("food")           # already there: nothing happens
+print("food" in seen)
+seen.discard("bills")      # not there: no error
+seen.remove("fun")         # there: removed
+print(sorted(seen))
+\`\`\`
+
+\`\`\`text
+True
+['food']
+\`\`\`
+
+\`.remove(x)\` raises a \`KeyError\` if \`x\` isn't in the set; \`.discard(x)\` quietly does nothing.
+
+**Sets are fast.** Checking \`x in some_set\` takes about the same time whether the set has ten items or ten million, because sets (like dictionary keys) are stored in a way that lets Python jump straight to the right place. Checking \`x in some_list\` looks at the items one by one. For large collections that you search a lot, a set can be thousands of times faster.
+
+#### 3. Comparing sets
+
+Sets support the operations you may know from maths, with Venn diagrams. Here are two groups of students:
+
+![Set operations on two overlapping circles. Set a holds Amara, Sam and Priya, who study Python. Set b holds Priya, Tom and Ola, who study data. The union, a | b, is everyone in either circle. The intersection, a & b, is only Priya, who is in both. The difference, a - b, is Amara and Sam, who are in a but not b. The symmetric difference, a ^ b, is everyone in exactly one circle: Amara, Sam, Tom and Ola.](/lesson-images/python-1-beginner/set-operations.svg)
+
+\`\`\`python
+python = {"Amara", "Sam", "Priya"}
+data = {"Priya", "Tom", "Ola"}
+
+print(sorted(python | data))    # union: in either
+print(sorted(python & data))    # intersection: in both
+print(sorted(python - data))    # difference: in python but not data
+print(sorted(python ^ data))    # symmetric difference: in exactly one
+\`\`\`
+
+\`\`\`text
+['Amara', 'Ola', 'Priya', 'Sam', 'Tom']
+['Priya']
+['Amara', 'Sam']
+['Amara', 'Ola', 'Sam', 'Tom']
+\`\`\`
+
+| Operator | Method | Gives |
+|---|---|---|
+| \`a \\| b\` | \`a.union(b)\` | Everything in \`a\` or \`b\` (or both) |
+| \`a & b\` | \`a.intersection(b)\` | Only what's in both |
+| \`a - b\` | \`a.difference(b)\` | What's in \`a\` but not in \`b\` |
+| \`a ^ b\` | \`a.symmetric_difference(b)\` | What's in one but not both |
+
+\`a <= b\` checks whether every item of \`a\` is also in \`b\` (a **subset**).
+
+#### 4. Dictionary and set comprehensions
+
+You can build dictionaries and sets with comprehensions too, using curly brackets. A dictionary comprehension has \`key: value\` at the front:
+
+\`\`\`python
+prices = {"tea": 1.8, "coffee": 2.6, "cake": 3.1}
+with_rise = {item: round(price * 1.1, 2) for item, price in prices.items()}
+print(with_rise)
+
+words = ["Food", "fun", "FOOD", "bills"]
+print(sorted({w.lower() for w in words}))
+\`\`\`
+
+\`\`\`text
+{'tea': 1.98, 'coffee': 2.86, 'cake': 3.41}
+['bills', 'food', 'fun']
+\`\`\`
+
+The second is a **set comprehension**: curly brackets without a colon. It cleans every word and removes duplicates in one go.
+
+#### 5. Choosing the right collection
+
+Choosing well makes code shorter, clearer and faster. Ask what you need to do with the data:
+
+| Collection | Ordered? | Changeable? | Duplicates? | Find items by | Use it for |
+|---|---|---|---|---|---|
+| **List** \`[...]\` | Yes | Yes | Allowed | Position | A sequence of similar things that may grow: all purchases, a queue |
+| **Tuple** \`(...)\` | Yes | No | Allowed | Position | A fixed record of a few related values: a date and amount, a point |
+| **Dictionary** \`{k: v}\` | Keeps insertion order | Yes | Unique keys | Key | Looking things up by name, counting, totals per group |
+| **Set** \`{...}\` | No | Yes | No | Membership only | Unique items, fast "is it in there?" checks, comparing groups |
+
+Some quick rules of thumb:
+
+- "I need to look things up by name" → **dictionary**.
+- "I need to know whether I've seen this before" → **set**.
+- "I need things in order, and to add more" → **list**.
+- "These few values belong together and shouldn't change" → **tuple**.
+- "I need to count or total by group" → **dictionary** with \`.get(k, 0)\`.
+
+Collections combine freely: a list of tuples, a dictionary of lists, a list of dictionaries. pennywise uses several.
+
+#### 6. pennywise version 11: checking the categories
+
+Amara wants pennywise to tell her two things: categories she spent money on but has **no budget** for, and budgets she **didn't use** at all. Both are set differences:
+
+\`\`\`python
+# pennywise version 11: compare categories with sets
+budgets = {"food": 60, "transport": 25, "fun": 40, "bills": 30}
+purchases = [
+    ("food", 12.5), ("transport", 3.2), ("food", 40.0),
+    ("gifts", 25.0), ("transport", 18.4), ("books", 8.99),
+]
+
+spent = {}
+for category, amount in purchases:
+    spent[category] = spent.get(category, 0) + amount
+
+budgeted = set(budgets)
+used = set(spent)
+
+no_budget = used - budgeted
+unused = budgeted - used
+
+for category in sorted(no_budget):
+    print(f"No budget for {category}: spent {spent[category]:.2f}")
+for category in sorted(unused):
+    print(f"Nothing spent on {category} (budget {budgets[category]:.2f})")
+print(f"Categories in both: {', '.join(sorted(used & budgeted))}")
+\`\`\`
+
+\`\`\`text
+No budget for books: spent 8.99
+No budget for gifts: spent 25.00
+Nothing spent on bills (budget 30.00)
+Nothing spent on fun (budget 40.00)
+Categories in both: food, transport
+\`\`\`
+
+\`set(budgets)\` gives a set of the dictionary's keys. Then \`-\` and \`&\` answer the questions in one step each, instead of nested loops.
+
+#### Your turn
+
+1. Make a set of the letters in your name. How many different letters does it have?
+2. Given two lists of film titles that two friends like, print the films they both like, and the films only one of them likes.
+3. Read words from the user until a blank line, and say how many **different** words they typed, ignoring capitals.
+4. Use a dictionary comprehension to make a dictionary of the numbers 1 to 5 and their squares.
+5. For each task, say which collection you'd choose and why: a playlist; a phone book; the countries you've visited; a point on a map; the number of votes for each candidate.
+
+#### Key points
+
+- A set, \`{"a", "b"}\`, holds unique items in no particular order. \`set()\` is an empty set; \`{}\` is an empty dictionary.
+- \`set(a_list)\` removes duplicates. Sort it if you need order.
+- \`.add(x)\`, \`.remove(x)\` (KeyError if missing), \`.discard(x)\` (no error).
+- \`x in a_set\` is very fast, even for huge sets.
+- \`|\` union, \`&\` intersection, \`-\` difference, \`^\` symmetric difference; \`<=\` checks for a subset.
+- Comprehensions: \`{k: v for ...}\` for dictionaries, \`{x for ...}\` for sets.
+- Choose: list for an ordered, growing sequence; tuple for a fixed record; dictionary for lookup by key and totals by group; set for uniqueness, membership and comparing groups.`,
+            lecture_notes: `#### Key points
+- Set: \`{"food", "fun"}\`; unique items; unordered (can't index); \`set()\` for empty (\`{}\` is a dict).
+- Items must be immutable. \`set(tags)\` dedupes; \`sorted(s)\` gives an ordered list.
+- \`.add(x)\`; \`.remove(x)\` → KeyError if missing; \`.discard(x)\` → no error.
+- \`x in s\` is fast for any size; \`x in list\` checks items one by one.
+- \`a | b\` union; \`a & b\` intersection; \`a - b\` difference; \`a ^ b\` symmetric difference; \`a <= b\` subset.
+- \`{item: price * 1.1 for item, price in prices.items()}\`; \`{w.lower() for w in words}\`.
+- \`set(a_dict)\` gives the set of its keys.
+- Choosing: list (ordered, changeable, duplicates, by position); tuple (ordered, fixed); dict (lookup by key, counts, totals); set (unique, fast membership, group comparisons).
+
+#### Words to know
+- **Set:** an unordered collection of unique items.
+- **Union:** everything in either of two sets.
+- **Intersection:** only what's in both sets.
+- **Difference:** what's in the first set but not the second.
+- **Symmetric difference:** what's in exactly one of two sets.
+- **Subset:** a set whose items are all in another set.
+- **Dictionary comprehension:** a one-line way to build a dictionary, \`{key: value for ...}\`.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_08_03',
+            section_id: 'sec_pyb_08',
+            title: '8.3 Practice lab: dictionaries and sets',
+            type: 'article',
+            summary: 'Eleven exercises on dictionaries and sets: a phone book, a café bill, word frequencies, flipping a dictionary, a grade book, website visitors, anagrams, a monthly spending report, shared hobbies and a stock control system.',
+            implementation_tip: 'Before reading d[key], ask whether the key is certain to exist. If not, check with in or use get.',
+            content: `### Practice lab: dictionaries and sets
+
+This lab practises dictionaries (lookups, updates, counting and totalling, records) and sets (uniqueness and comparing groups), and choosing between collections. Several exercises are small versions of real programs: a word counter, a grade book, a stock system.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Phone book.** Predict what this prints, then run it.
+
+\`\`\`python
+phones = {"Amara": "0113 496 0001", "Sam": "0113 496 0002"}
+phones["Priya"] = "0113 496 0003"
+phones["Sam"] = "0113 496 0999"
+del phones["Amara"]
+print(phones)
+print(len(phones), "Amara" in phones, phones.get("Tom", "unknown"))
+\`\`\`
+
+*Hint:* assigning to an existing key replaces its value.
+
+**Exercise 2: The café bill.** A café's prices are stored in a dictionary. Ask for items until a blank line, adding up the bill. If an item isn't on the menu, say so and carry on. Accept any capitals.
+
+\`\`\`python
+menu = {"tea": 1.80, "coffee": 2.60, "cake": 3.10, "toast": 2.20}
+\`\`\`
+
+\`\`\`text
+Item: Tea
+Item: cake
+Item: soup
+  Sorry, no soup.
+Item: coffee
+Item: 
+Total: 7.50
+\`\`\`
+
+*Hint:* \`in\` checks whether the item is a key.
+
+**Exercise 3: Predict the sets.** Write down each result, then check.
+
+\`\`\`python
+a = {1, 2, 3, 4}
+b = {3, 4, 5}
+print(a | b)
+print(a & b)
+print(a - b)
+print(b - a)
+print(a ^ b)
+print({3, 4} <= a)
+print(len(set("mississippi")))
+\`\`\`
+
+*Hint:* the last one counts the different letters in "mississippi".
+
+#### Core
+
+**Exercise 4: Word frequencies.** Ask for some text and print the three most common words with their counts, ignoring capitals and full stops and commas.
+
+\`\`\`text
+Text: The cat sat. The dog sat, and the cat ran.
+the: 3
+cat: 2
+sat: 2
+\`\`\`
+
+*Hint:* clean the text with \`.lower()\` and \`.replace()\`, \`split\` it, count with a dictionary, then sort the \`.items()\` by count: \`sorted(counts.items(), key=lambda pair: pair[1], reverse=True)\`. Take the first three with a slice.
+
+**Exercise 5: Flip a dictionary.** Turn a dictionary of countries and capitals into one of capitals and countries, then look one up.
+
+\`\`\`python
+capitals = {"Nigeria": "Abuja", "Ghana": "Accra", "Kenya": "Nairobi", "France": "Paris"}
+\`\`\`
+
+\`\`\`text
+{'Abuja': 'Nigeria', 'Accra': 'Ghana', 'Nairobi': 'Kenya', 'Paris': 'France'}
+Accra is the capital of Ghana
+\`\`\`
+
+*Hint:* a dictionary comprehension over \`capitals.items()\`, with the key and value swapped.
+
+**Exercise 6: Grade book.** Each student has a list of marks. Print each student's average to 1 decimal place, and the name of the student with the highest average.
+
+\`\`\`python
+marks = {"Amara": [72, 85, 90], "Sam": [64, 70, 58], "Priya": [88, 92, 79]}
+\`\`\`
+
+\`\`\`text
+Amara: 82.3
+Sam: 64.0
+Priya: 86.3
+Best: Priya
+\`\`\`
+
+*Hint:* build a second dictionary of averages as you go, then use \`max(averages, key=averages.get)\`.
+
+**Exercise 7: Visitors.** A website logged the name of each visit. Print how many visits there were, how many different visitors, and the names of people who visited more than once, in alphabetical order.
+
+\`\`\`python
+visits = ["ola", "sam", "ola", "tom", "amara", "sam", "ola", "priya"]
+\`\`\`
+
+\`\`\`text
+Visits: 8
+Different visitors: 5
+Returning: ola, sam
+\`\`\`
+
+*Hint:* a set for the unique visitors; a counting dictionary for the returning ones.
+
+**Exercise 8: Anagrams.** Two words are anagrams if they use exactly the same letters the same number of times, like \`listen\` and \`silent\`. Ask for two words and say whether they're anagrams, ignoring capitals and spaces.
+
+\`\`\`text
+First: Dormitory
+Second: dirty room
+Anagrams!
+\`\`\`
+
+*Hint:* the simplest test compares \`sorted()\` of both cleaned words. Can you also do it by counting letters into two dictionaries and comparing them with \`==\`?
+
+#### Challenge
+
+**Exercise 9: pennywise monthly report.** Using this list of purchase records, print each category with its total and its percentage of all spending, **biggest category first**, then the grand total.
+
+\`\`\`python
+purchases = [
+    {"category": "food", "amount": 12.5},
+    {"category": "transport", "amount": 3.2},
+    {"category": "food", "amount": 40.0},
+    {"category": "fun", "amount": 45.0},
+    {"category": "transport", "amount": 18.4},
+    {"category": "bills", "amount": 30.0},
+    {"category": "food", "amount": 3.6},
+]
+\`\`\`
+
+\`\`\`text
+food         56.10   36.7%
+fun          45.00   29.5%
+bills        30.00   19.6%
+transport    21.60   14.1%
+Total       152.70
+\`\`\`
+
+*Hint:* total by category with \`.get\`, then sort the \`.items()\` by amount. The percentage of a category is its total ÷ the grand total; format it with \`:.1%\`.
+
+**Exercise 10: Shared hobbies.** Each person has a set of hobbies. For every **pair** of people, print the hobbies they share, if any.
+
+\`\`\`python
+hobbies = {
+    "Amara": {"running", "chess", "cooking"},
+    "Sam": {"chess", "gaming", "cooking"},
+    "Priya": {"running", "painting"},
+}
+\`\`\`
+
+\`\`\`text
+Amara and Sam: chess, cooking
+Amara and Priya: running
+\`\`\`
+
+*Hint:* make a list of the names, then use two loops where the inner loop starts one place after the outer one, so each pair appears once: \`for i in range(len(names)):\` and \`for j in range(i + 1, len(names)):\`. The shared hobbies are an intersection.
+
+**Exercise 11: Stock control.** A shop's stock is a dictionary of item and quantity. Process a list of orders: for each, reduce the stock if there's enough, or report that the order can't be filled. Finally, list items with fewer than 5 left, which need reordering.
+
+\`\`\`python
+stock = {"pens": 20, "notebooks": 8, "rulers": 3, "glue": 6}
+orders = [("pens", 5), ("notebooks", 4), ("rulers", 5), ("glue", 2), ("staplers", 1), ("pens", 12)]
+\`\`\`
+
+\`\`\`text
+Can't fill: rulers x5 (only 3 left)
+Can't fill: staplers x1 (not stocked)
+Stock: {'pens': 3, 'notebooks': 4, 'rulers': 3, 'glue': 4}
+Reorder: glue, notebooks, pens, rulers
+\`\`\`
+
+*Hint:* for each order, check first that the item is stocked, then that there's enough. \`stock.get(item, 0)\` helps.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+phones = {"Amara": "0113 496 0001", "Sam": "0113 496 0002"}
+phones["Priya"] = "0113 496 0003"
+phones["Sam"] = "0113 496 0999"
+del phones["Amara"]
+print(phones)
+print(len(phones), "Amara" in phones, phones.get("Tom", "unknown"))
+\`\`\`
+
+\`\`\`text
+{'Sam': '0113 496 0999', 'Priya': '0113 496 0003'}
+2 False unknown
+\`\`\`
+
+Sam keeps their original place in the order even though the number changed; only new keys go at the end.
+
+**Exercise 2**
+
+\`\`\`python
+menu = {"tea": 1.80, "coffee": 2.60, "cake": 3.10, "toast": 2.20}
+total = 0
+while True:
+    item = input("Item: ").strip().lower()
+    if not item:
+        break
+    if item in menu:
+        total += menu[item]
+    else:
+        print(f"  Sorry, no {item}.")
+print(f"Total: {total:.2f}")
+\`\`\`
+
+\`\`\`text
+Item: Tea
+Item: cake
+Item: soup
+  Sorry, no soup.
+Item: coffee
+Item: 
+Total: 7.50
+\`\`\`
+
+**Exercise 3**
+
+\`\`\`python
+a = {1, 2, 3, 4}
+b = {3, 4, 5}
+print(a | b)
+print(a & b)
+print(a - b)
+print(b - a)
+print(a ^ b)
+print({3, 4} <= a)
+print(len(set("mississippi")))
+\`\`\`
+
+\`\`\`text
+{1, 2, 3, 4, 5}
+{3, 4}
+{1, 2}
+{5}
+{1, 2, 5}
+True
+4
+\`\`\`
+
+"mississippi" has four different letters: m, i, s and p. (Small whole numbers usually print in order in a set, but don't rely on the order of any set.)
+
+**Exercise 4**
+
+\`\`\`python
+text = input("Text: ")
+clean = text.lower().replace(".", "").replace(",", "")
+
+counts = {}
+for word in clean.split():
+    counts[word] = counts.get(word, 0) + 1
+
+ranked = sorted(counts.items(), key=lambda pair: pair[1], reverse=True)
+for word, n in ranked[:3]:
+    print(f"{word}: {n}")
+\`\`\`
+
+\`\`\`text
+Text: The cat sat. The dog sat, and the cat ran.
+the: 3
+cat: 2
+sat: 2
+\`\`\`
+
+\`counts.items()\` gives (word, count) pairs, and the \`key\` sorts them by the count. When two words have the same count, \`sorted\` keeps them in their original order, which is why \`cat\` comes before \`sat\`. In Python 2 you'll meet \`collections.Counter\`, which does all of this with \`Counter(words).most_common(3)\`.
+
+**Exercise 5**
+
+\`\`\`python
+capitals = {"Nigeria": "Abuja", "Ghana": "Accra", "Kenya": "Nairobi", "France": "Paris"}
+countries = {capital: country for country, capital in capitals.items()}
+print(countries)
+print("Accra is the capital of", countries["Accra"])
+\`\`\`
+
+\`\`\`text
+{'Abuja': 'Nigeria', 'Accra': 'Ghana', 'Nairobi': 'Kenya', 'Paris': 'France'}
+Accra is the capital of Ghana
+\`\`\`
+
+This only works because every capital is different. If two keys had the same value, flipping them would lose one, since keys must be unique.
+
+**Exercise 6**
+
+\`\`\`python
+marks = {"Amara": [72, 85, 90], "Sam": [64, 70, 58], "Priya": [88, 92, 79]}
+averages = {}
+for name, scores in marks.items():
+    averages[name] = sum(scores) / len(scores)
+    print(f"{name}: {averages[name]:.1f}")
+print("Best:", max(averages, key=averages.get))
+\`\`\`
+
+\`\`\`text
+Amara: 82.3
+Sam: 64.0
+Priya: 86.3
+Best: Priya
+\`\`\`
+
+**Exercise 7**
+
+\`\`\`python
+visits = ["ola", "sam", "ola", "tom", "amara", "sam", "ola", "priya"]
+
+counts = {}
+for name in visits:
+    counts[name] = counts.get(name, 0) + 1
+returning = sorted(name for name, n in counts.items() if n > 1)
+
+print("Visits:", len(visits))
+print("Different visitors:", len(set(visits)))
+print("Returning:", ", ".join(returning))
+\`\`\`
+
+\`\`\`text
+Visits: 8
+Different visitors: 5
+Returning: ola, sam
+\`\`\`
+
+\`len(counts)\` would also give the number of different visitors, since each visitor is one key.
+
+**Exercise 8**
+
+\`\`\`python
+first = input("First: ").lower().replace(" ", "")
+second = input("Second: ").lower().replace(" ", "")
+if sorted(first) == sorted(second):
+    print("Anagrams!")
+else:
+    print("Not anagrams.")
+\`\`\`
+
+\`\`\`text
+First: Dormitory
+Second: dirty room
+Anagrams!
+\`\`\`
+
+\`sorted\` on a string gives a list of its characters in order, so two anagrams give identical lists. The counting version builds a dictionary of letter counts for each word; two dictionaries are equal (\`==\`) when they have the same keys with the same values, whatever their order.
+
+**Exercise 9**
+
+\`\`\`python
+purchases = [
+    {"category": "food", "amount": 12.5},
+    {"category": "transport", "amount": 3.2},
+    {"category": "food", "amount": 40.0},
+    {"category": "fun", "amount": 45.0},
+    {"category": "transport", "amount": 18.4},
+    {"category": "bills", "amount": 30.0},
+    {"category": "food", "amount": 3.6},
+]
+
+totals = {}
+for p in purchases:
+    totals[p["category"]] = totals.get(p["category"], 0) + p["amount"]
+grand = sum(totals.values())
+
+for category, amount in sorted(totals.items(), key=lambda pair: pair[1], reverse=True):
+    print(f"{category:<10}{amount:>8.2f}{amount / grand:>8.1%}")
+print(f"{'Total':<10}{grand:>8.2f}")
+\`\`\`
+
+\`\`\`text
+food         56.10   36.7%
+fun          45.00   29.5%
+bills        30.00   19.6%
+transport    21.60   14.1%
+Total       152.70
+\`\`\`
+
+The \`:.1%\` format multiplies by 100 and adds the \`%\` sign, so the program passes it the fraction \`amount / grand\`.
+
+**Exercise 10**
+
+\`\`\`python
+hobbies = {
+    "Amara": {"running", "chess", "cooking"},
+    "Sam": {"chess", "gaming", "cooking"},
+    "Priya": {"running", "painting"},
+}
+
+names = list(hobbies)
+for i in range(len(names)):
+    for j in range(i + 1, len(names)):
+        a, b = names[i], names[j]
+        shared = hobbies[a] & hobbies[b]
+        if shared:
+            print(f"{a} and {b}: {', '.join(sorted(shared))}")
+\`\`\`
+
+\`\`\`text
+Amara and Sam: chess, cooking
+Amara and Priya: running
+\`\`\`
+
+Starting the inner loop at \`i + 1\` gives each pair exactly once, and never pairs a person with themselves. Sam and Priya share nothing, and an empty set is falsy, so \`if shared:\` skips them.
+
+**Exercise 11**
+
+\`\`\`python
+stock = {"pens": 20, "notebooks": 8, "rulers": 3, "glue": 6}
+orders = [("pens", 5), ("notebooks", 4), ("rulers", 5), ("glue", 2), ("staplers", 1), ("pens", 12)]
+
+for item, qty in orders:
+    if item not in stock:
+        print(f"Can't fill: {item} x{qty} (not stocked)")
+    elif stock[item] < qty:
+        print(f"Can't fill: {item} x{qty} (only {stock[item]} left)")
+    else:
+        stock[item] -= qty
+
+print("Stock:", stock)
+low = sorted(item for item, qty in stock.items() if qty < 5)
+print("Reorder:", ", ".join(low))
+\`\`\`
+
+\`\`\`text
+Can't fill: rulers x5 (only 3 left)
+Can't fill: staplers x1 (not stocked)
+Stock: {'pens': 3, 'notebooks': 4, 'rulers': 3, 'glue': 4}
+Reorder: glue, notebooks, pens, rulers
+\`\`\`
+
+Checking "not stocked" before "not enough" means \`stock[item]\` is only read when the key definitely exists. The second pens order (12) succeeds, because 15 were left after the first; that's why pens end up needing a reorder too.`,
+            lecture_notes: `#### Key points
+- Assigning to an existing key replaces the value and keeps its position.
+- \`if item in menu:\` before \`menu[item]\` avoids a KeyError.
+- Count, then rank: \`sorted(counts.items(), key=lambda pair: pair[1], reverse=True)[:3]\`.
+- \`{v: k for k, v in d.items()}\` flips a dictionary; values must be unique.
+- Build a dictionary of results (such as averages), then \`max(d, key=d.get)\`.
+- \`len(set(items))\` counts different items; a counting dictionary finds repeats.
+- \`sorted(word)\` gives a word's letters in order: equal for anagrams. Dictionaries with the same keys and values are equal.
+- \`:.1%\` formats a fraction as a percentage.
+- Each pair once: \`for j in range(i + 1, len(names))\`.
+- Check that a key exists before reading it; empty sets are falsy.
+
+#### Words to know
+- **Frequency:** how often something occurs.
+- **Anagram:** a word or phrase made by rearranging the letters of another.
+- **Inventory (stock):** the quantities of items a shop holds.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_08_04',
+            section_id: 'sec_pyb_08',
+            title: '8.4 Module 8 quiz',
+            type: 'quiz',
+            summary: 'Five questions on dictionaries and sets. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_36',
+                lesson_id: 'les_pyb_08_04',
+                question: 'budgets = {"food": 60}. What does budgets.get("rent", 0) give?',
+                options: [
+                  '0',
+                  'None',
+                  'A KeyError',
+                  '60',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_37',
+                lesson_id: 'les_pyb_08_04',
+                question: 'Which line counts words correctly, inside a loop over the words?',
+                options: [
+                  'counts[w] = counts[w] + 1 if w else 1',
+                  'counts[w] = counts.get(w, 0) + 1',
+                  'counts.append(w)',
+                  'counts = counts + w',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_38',
+                lesson_id: 'les_pyb_08_04',
+                question: 'What does looping with for k, v in d.items() give you?',
+                options: [
+                  'Only the keys, one at a time',
+                  'Only the values, one at a time, in order',
+                  'Each key and its value as a pair',
+                  'The number of entries in d',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_39',
+                lesson_id: 'les_pyb_08_04',
+                question: 'What is len(set(["food", "fun", "food"]))?',
+                options: [
+                  '3',
+                  '1',
+                  '0',
+                  '2',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_40',
+                lesson_id: 'les_pyb_08_04',
+                question: 'Which collection is best for "have I already seen this name?" checks?',
+                options: [
+                  'A set',
+                  'A tuple',
+                  'A list of tuples',
+                  'A string',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_09',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 9: Functions',
+        position: 10,
+        lessons: [
+          {
+            id: 'les_pyb_09_01',
+            section_id: 'sec_pyb_09',
+            title: '9.1 Defining functions',
+            type: 'article',
+            summary: 'Write your own functions with def, pass them information through parameters, and send results back with return. Learn the difference between return and print, return early and return several values, write docstrings, and build bigger jobs from small functions.',
+            implementation_tip: 'Prefer functions that return values over functions that print. Returned values can be printed, saved, tested and reused; printed ones are gone.',
+            content: `### Defining functions
+
+You've been using functions since your first line of Python: \`print\`, \`input\`, \`len\`, \`round\`, \`sorted\`. Now you'll write your own. A **function** is a named block of code that does one job. You write it once and **call** it whenever you need that job done. Functions are how programmers keep large programs manageable: each piece has a name, does one thing, and can be tested on its own. In this lesson you'll define functions, give them **parameters**, and make them **return** results. By the end, pennywise's repeated code has become a handful of tidy, reusable functions.
+
+#### 1. Why functions?
+
+Look back at pennywise version 7. The input check, "keep asking until it's a number", appeared inside a loop, and in other versions it was copied again. Copied code causes problems: fix a bug in one copy and the others still have it. A function solves this. You give the code a name, and every part of the program uses that one copy.
+
+Functions also make code **readable**. A line like \`amount = ask_amount("Food: ")\` says what it does. The details are tucked away inside the function, and you only read them when you need to.
+
+#### 2. Defining and calling a function
+
+\`\`\`python
+def greet():
+    print("Welcome to pennywise!")
+    print("Let's look at your spending.")
+
+greet()
+greet()
+\`\`\`
+
+\`\`\`text
+Welcome to pennywise!
+Let's look at your spending.
+Welcome to pennywise!
+Let's look at your spending.
+\`\`\`
+
+- **\`def\`** starts a function definition, followed by the function's name, brackets and a colon.
+- The **body** is the indented block underneath.
+- Defining a function doesn't run it. The body only runs when you **call** the function, by writing its name with brackets: \`greet()\`.
+
+Function names follow the same rules as variable names: snake_case, and a name that says what it does. Good function names usually start with a verb: \`greet\`, \`ask_amount\`, \`print_report\`, \`total_by_category\`.
+
+A function must be defined **before** it's called, so definitions usually go at the top of a script.
+
+#### 3. Parameters: giving a function information
+
+A **parameter** is a variable in the function's brackets. It receives a value each time the function is called. The value you pass in is called an **argument**:
+
+\`\`\`python
+def print_line(label, amount):
+    print(f"{label:<12}{amount:>8.2f}")
+
+print_line("Lunch", 12.5)
+print_line("Bus", 3.2)
+\`\`\`
+
+\`\`\`text
+Lunch          12.50
+Bus             3.20
+\`\`\`
+
+When \`print_line("Lunch", 12.5)\` runs, \`label\` is set to \`"Lunch"\` and \`amount\` to \`12.5\`, and the body runs with those values. The arguments are matched to the parameters **by position**: first to first, second to second. Call it with the wrong number of arguments, and Python tells you:
+
+\`\`\`text
+TypeError: print_line() missing 1 required positional argument: 'amount'
+\`\`\`
+
+#### 4. Return values
+
+Most useful functions don't print: they **work something out and give it back**. \`return\` ends the function and sends a value back to the code that called it:
+
+![How a function call works. The caller passes arguments into the function: area(4, 2.5) sends 4 and 2.5, which become the parameters width and height. The function's body runs with those values and reaches return width * height, which sends the result, 10.0, back out. The call area(4, 2.5) is then replaced by 10.0, so room = area(4, 2.5) stores 10.0 in room.](/lesson-images/python-1-beginner/function-call.svg)
+
+\`\`\`python
+def area(width, height):
+    return width * height
+
+room = area(4, 2.5)
+print(room)
+print(area(3, 3) + area(2, 1))
+\`\`\`
+
+\`\`\`text
+10.0
+11
+\`\`\`
+
+A function call **becomes** its return value, so you can store it, print it, or use it in a sum, like any other value. That's how \`len("pennywise")\` turns into \`9\`.
+
+**\`return\` is not \`print\`.** This is the most important idea in this lesson. \`print\` shows a value on the screen, and then it's gone; the program can't use it. \`return\` hands the value back to the program. Compare:
+
+\`\`\`python
+def add_print(a, b):
+    print(a + b)
+
+def add_return(a, b):
+    return a + b
+
+x = add_print(2, 3)
+y = add_return(2, 3)
+print("x is", x)
+print("y is", y)
+\`\`\`
+
+\`\`\`text
+5
+x is None
+y is 5
+\`\`\`
+
+\`add_print\` showed 5 on the screen but returned nothing, so \`x\` is **\`None\`**, Python's "nothing" value. A function without a \`return\` (or with a bare \`return\`) always returns \`None\`. Prefer functions that return values and let the caller decide whether to print. They're far more useful, and much easier to test.
+
+**\`return\` ends the function at once.** Code after it in the same block never runs. This allows an **early return** for special cases:
+
+\`\`\`python
+def safe_average(numbers):
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+print(safe_average([12.5, 3.2, 40]))
+print(safe_average([]))
+\`\`\`
+
+\`\`\`text
+18.566666666666666
+0
+\`\`\`
+
+**Returning several values.** Return a tuple, and unpack it when you call:
+
+\`\`\`python
+def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([12.5, 3.2, 40, 8.75])
+print(low, high)
+\`\`\`
+
+\`\`\`text
+3.2 40
+\`\`\`
+
+#### 5. Docstrings
+
+A **docstring** is a string on the first line of a function's body that says what the function does. It's the standard way to document a function:
+
+\`\`\`python
+def to_money(amount):
+    """Return amount as text with 2 decimal places, such as '12.50'."""
+    return f"{amount:.2f}"
+
+print(to_money(12.5))
+help(to_money)
+\`\`\`
+
+\`\`\`text
+12.50
+Help on function to_money in module __main__:
+
+to_money(amount)
+    Return amount as text with 2 decimal places, such as '12.50'.
+
+\`\`\`
+
+\`help\` shows the docstring, and VS Code shows it when you hover over the function's name. Write one for any function whose purpose isn't obvious from its name.
+
+#### 6. Functions that use other functions
+
+Functions can call other functions, including ones you've written. Building big jobs out of small, well-named functions is the heart of good program design:
+
+\`\`\`python
+def ask_amount(prompt):
+    """Ask until the user types a number of 0 or more, and return it as a float."""
+    while True:
+        typed = input(prompt).strip()
+        if typed.replace(".", "", 1).isdigit():
+            return float(typed)
+        print("  Please enter a number, such as 12.50")
+
+def ask_day():
+    """Ask for one day's food, transport and fun spending, and return the total."""
+    food = ask_amount("  Food: ")
+    transport = ask_amount("  Transport: ")
+    fun = ask_amount("  Fun: ")
+    return food + transport + fun
+
+print("Monday")
+monday = ask_day()
+print(f"Monday's total: {monday:.2f}")
+\`\`\`
+
+\`\`\`text
+Monday
+  Food: 12.50
+  Transport: lots
+  Please enter a number, such as 12.50
+  Transport: 3.20
+  Fun: 0
+Monday's total: 15.70
+\`\`\`
+
+Notice \`return float(typed)\` inside the \`while True\` loop: returning ends the function, and so also ends the loop. \`ask_day\` doesn't know or care how \`ask_amount\` checks the input; it just trusts it to return a number.
+
+#### 7. pennywise version 12: functions
+
+Amara reorganises pennywise into functions. Each does one job, and the main part of the program reads like a summary of what pennywise does:
+
+\`\`\`python
+# pennywise version 12: functions
+def total(purchases):
+    """Return the sum of the amounts in a list of (category, amount) tuples."""
+    return sum(amount for _, amount in purchases)
+
+def totals_by_category(purchases):
+    """Return a dictionary of category -> total amount."""
+    totals = {}
+    for category, amount in purchases:
+        totals[category] = totals.get(category, 0) + amount
+    return totals
+
+def report_line(label, amount):
+    """Return one report line: the label on the left, the amount on the right."""
+    return f"{label:<12}{amount:>8.2f}"
+
+purchases = [("food", 12.5), ("transport", 3.2), ("food", 40.0), ("fun", 9.8)]
+
+for category, amount in totals_by_category(purchases).items():
+    print(report_line(category, amount))
+print("-" * 20)
+print(report_line("Total", total(purchases)))
+\`\`\`
+
+\`\`\`text
+food           52.50
+transport       3.20
+fun             9.80
+--------------------
+Total          65.50
+\`\`\`
+
+Each function can now be checked on its own: \`total([("food", 1), ("fun", 2)])\` should be \`3\`. And when Amara wants a different report layout, she changes \`report_line\` in one place.
+
+#### Your turn
+
+1. Write a function \`square(n)\` that returns \`n * n\`. Print \`square(7)\` and \`square(1.5)\`.
+2. Write \`is_even(n)\` that returns \`True\` or \`False\`. Use it in a loop to print the even numbers from 1 to 10.
+3. Write \`initials(first, last)\` that returns initials such as \`"A.O."\`.
+4. Write \`describe(numbers)\` that returns three values: the count, the total and the average of a list. Unpack and print them.
+5. Turn the leap year check from Lab 5 into a function \`is_leap(year)\`, with a docstring, and test it on 2024, 1900 and 2000.
+
+#### Key points
+
+- A function is a named, reusable block of code. \`def name(parameters):\` defines it; \`name(arguments)\` calls it.
+- Defining doesn't run the body; calling does. Define functions before calling them.
+- Parameters are the names in the definition; arguments are the values passed in a call, matched by position.
+- \`return value\` ends the function and gives the value back. The call becomes that value.
+- \`print\` shows a value; \`return\` hands it back. A function with no \`return\` returns \`None\`.
+- Return early for special cases. Return several values as a tuple and unpack them.
+- A docstring on the first line documents the function; \`help(name)\` shows it.
+- Build big jobs from small, well-named functions that each do one thing.`,
+            lecture_notes: `#### Key points
+- \`def name(params):\` + indented body. Call with \`name(args)\`. Define before calling.
+- Names: snake_case, usually starting with a verb (\`ask_amount\`, \`print_report\`).
+- Parameters (in the definition) receive arguments (in the call), by position. Wrong number → TypeError.
+- \`return value\` sends a result back and ends the function. The call expression becomes the value.
+- No \`return\` → returns \`None\`. \`x = add_print(2, 3)\` makes \`x\` None.
+- Early return: \`if not numbers: return 0\`.
+- Several values: \`return low, high\` → \`low, high = min_max(nums)\`.
+- Docstring: \`"""What it does."""\` as the first line; \`help(func)\` shows it.
+- Functions calling functions: small pieces, one job each; \`return\` inside a loop also ends the loop.
+
+#### Words to know
+- **Function:** a named block of code that does one job and can be called many times.
+- **Define:** write a function with \`def\`.
+- **Call:** run a function by writing its name with brackets.
+- **Parameter:** a name in a function's definition that receives a value.
+- **Argument:** a value passed to a function when it's called.
+- **Return value:** the value a function sends back with \`return\`.
+- **None:** Python's "nothing" value, returned by functions with no \`return\`.
+- **Docstring:** a string at the start of a function that documents it.`,
+            duration_seconds: 1800,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_09_02',
+            section_id: 'sec_pyb_09',
+            title: '9.2 Arguments, defaults and scope',
+            type: 'article',
+            summary: 'Make functions flexible with keyword arguments and default values, and avoid the mutable default trap. Learn local and global scope, what happens when you pass a list to a function, how to pass functions as values, what type hints are, and how to test functions with assert.',
+            implementation_tip: 'Give a function everything it needs through its parameters, and send results back with return. Functions that quietly change global variables are hard to test.',
+            content: `### Arguments, defaults and scope
+
+In lesson 9.1 you wrote functions whose arguments were matched by position. In this lesson you'll make functions more flexible with **keyword arguments** and **default values**, learn where a function's variables live, which is called **scope**, and see what happens when you pass a list into a function. You'll also learn to **test** functions with \`assert\`, pass functions to other functions, and add **type hints**. By the end, pennywise's functions are flexible, documented and tested.
+
+#### 1. Keyword arguments
+
+You can name the parameter when you pass an argument. This is called a **keyword argument**:
+
+\`\`\`python
+def report_line(label, amount, width):
+    return f"{label:<{width - 8}}{amount:>8.2f}"
+
+print(report_line("Lunch", 12.5, 20))
+print(report_line(amount=3.2, label="Bus", width=20))
+\`\`\`
+
+\`\`\`text
+Lunch          12.50
+Bus             3.20
+\`\`\`
+
+With keywords, the order doesn't matter, and the call explains itself: \`width=20\` is clearer than a bare \`20\`. You can mix the two kinds, but positional arguments must come first: \`report_line("Bus", 3.2, width=20)\` is fine; \`report_line(label="Bus", 3.2, 20)\` is a \`SyntaxError\`.
+
+(The \`{width - 8}\` inside the format specification shows that an f-string can even work out a width.)
+
+You've used keyword arguments already: \`print(..., sep="-", end="")\`, \`sorted(..., reverse=True)\` and \`enumerate(..., start=1)\`.
+
+#### 2. Default values
+
+A parameter can have a **default value**, used when the caller doesn't pass that argument. Defaults make the common case short and the unusual case possible:
+
+\`\`\`python
+def report_line(label, amount, width=20, places=2):
+    return f"{label:<{width - 10}}{amount:>10.{places}f}"
+
+print(report_line("Lunch", 12.5))
+print(report_line("Lunch", 12.5, width=26))
+print(report_line("Lunch", 12.5, places=0))
+\`\`\`
+
+\`\`\`text
+Lunch          12.50
+Lunch                12.50
+Lunch             12
+\`\`\`
+
+Parameters with defaults must come **after** those without. Many built-in functions work this way: \`round(x)\` rounds to a whole number, and \`round(x, 2)\` overrides the default number of places.
+
+**Never use a list or dictionary as a default.** The default is created once, when the function is defined, and shared by every call, so changes build up between calls. Use \`None\` and create a fresh list inside:
+
+\`\`\`python
+def add_purchase(amount, purchases=None):
+    if purchases is None:
+        purchases = []
+    purchases.append(amount)
+    return purchases
+
+print(add_purchase(5))
+print(add_purchase(7))
+\`\`\`
+
+\`\`\`text
+[5]
+[7]
+\`\`\`
+
+With \`purchases=[]\` as the default, the second call would print \`[5, 7]\`. \`is None\` is the standard way to check for \`None\`.
+
+#### 3. Scope: where variables live
+
+Variables created inside a function, including its parameters, are **local**: they exist only while the function runs, and only inside it. Code outside can't see them:
+
+\`\`\`python
+def work_out_tip(bill):
+    tip = bill * 0.1
+    return tip
+
+print(work_out_tip(50))
+print(tip)
+\`\`\`
+
+\`\`\`text
+5.0
+Traceback (most recent call last):
+  File "pennywise.py", line 6, in <module>
+    print(tip)
+          ^^^
+NameError: name 'tip' is not defined. Did you mean: 'zip'?
+\`\`\`
+
+\`tip\` only existed inside \`work_out_tip\`. (Python's suggestion, \`zip\`, is a built-in function with a similar name: a guess, and a wrong one here.)
+
+Variables created outside any function are **global**. A function can **read** a global variable, but if it assigns to that name, Python creates a new, separate local variable instead:
+
+![Global and local scope. The script's global scope holds budget = 150 and the function definitions. When check(120) runs, Python creates a local scope for that call, holding the parameter spent = 120 and the local variable left = 30. The function can read the global budget. When the call ends, its local scope disappears, so spent and left can't be used outside it. Assigning budget = 0 inside a function would create a new local budget, leaving the global one unchanged.](/lesson-images/python-1-beginner/scope.svg)
+
+\`\`\`python
+budget = 150
+
+def check(spent):
+    left = budget - spent      # reads the global budget
+    return left
+
+def reset():
+    budget = 0                 # a new local variable, not the global one
+
+print(check(120))
+reset()
+print(budget)
+\`\`\`
+
+\`\`\`text
+30
+150
+\`\`\`
+
+\`reset\` didn't change the global \`budget\`: it made its own local \`budget\` that vanished when it finished. (A \`global budget\` line inside the function would change the global one, but avoid it: functions that quietly change globals are hard to understand and test.)
+
+**The rule of thumb:** give a function everything it needs through its **parameters**, and send results back with **\`return\`**. Then each function is self-contained, like a small machine with inputs and an output. Constants, such as \`WEEKLY_BUDGET\`, are the usual exception: reading them as globals is fine.
+
+#### 4. Passing lists and dictionaries
+
+When you pass a list or dictionary to a function, the function gets the **same** object, not a copy, just like \`b = a\` in lesson 7.1. So a function can change a list you pass in:
+
+\`\`\`python
+def add_tip(amounts, tip):
+    amounts.append(tip)
+
+bills = [12.5, 40.0]
+add_tip(bills, 5)
+print(bills)
+\`\`\`
+
+\`\`\`text
+[12.5, 40.0, 5]
+\`\`\`
+
+Sometimes that's what you want, as here. Often it's a surprise. A good habit: if a function changes its argument, say so in its name or docstring; otherwise, build and **return a new** list instead, and leave the original alone.
+
+#### 5. Functions are values too
+
+A function's name, without brackets, refers to the function itself. You can pass it to another function. That's what \`key=\` does in \`sorted\`, \`max\` and \`min\`: you give it a function, and it calls that function on each item to decide the order:
+
+\`\`\`python
+def by_amount(purchase):
+    return purchase[1]
+
+purchases = [("food", 52.5), ("transport", 3.2), ("fun", 9.8)]
+print(sorted(purchases, key=by_amount, reverse=True))
+\`\`\`
+
+\`\`\`text
+[('food', 52.5), ('fun', 9.8), ('transport', 3.2)]
+\`\`\`
+
+Note \`key=by_amount\`, not \`key=by_amount()\`: you're handing over the function for \`sorted\` to call, not calling it yourself.
+
+The **\`lambda\`** you met in Module 7 is a shortcut for a small function like \`by_amount\` that you only need once: \`key=lambda purchase: purchase[1]\` does exactly the same. A lambda can only contain a single expression; for anything more, write a \`def\`.
+
+#### 6. Type hints
+
+You can add **type hints** to say what types a function expects and returns:
+
+\`\`\`python
+def to_money(amount: float, symbol: str = "") -> str:
+    """Return the amount with 2 decimal places, after an optional symbol."""
+    return f"{symbol}{amount:.2f}"
+
+print(to_money(12.5))
+print(to_money(3, symbol="$"))
+\`\`\`
+
+\`\`\`text
+12.50
+$3.00
+\`\`\`
+
+\`amount: float\` says \`amount\` should be a float; \`-> str\` says the function returns a string. Python itself **ignores** type hints when it runs your code, but VS Code's Pylance reads them, warns you about mistakes, and offers better suggestions. They're optional, and widely used in professional code and AI libraries, so it's good to recognise them.
+
+#### 7. Testing functions with assert
+
+\`assert\` checks that something is true, and stops with an \`AssertionError\` if it isn't. It's the simplest way to **test** a function: call it with inputs where you know the right answer.
+
+\`\`\`python
+def safe_average(numbers):
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+assert safe_average([2, 4]) == 3
+assert safe_average([]) == 0
+assert safe_average([5]) == 5
+print("All tests passed")
+\`\`\`
+
+\`\`\`text
+All tests passed
+\`\`\`
+
+If a test fails, you get an \`AssertionError\` pointing at the line, so you know exactly which case broke. Write tests for the normal case, an edge case (such as an empty list) and anything that has gone wrong before. In Python 2, you'll use **pytest**, a tool that runs whole files of tests like these.
+
+#### 8. pennywise version 13: flexible, tested functions
+
+\`\`\`python
+# pennywise version 13: flexible, tested functions
+def totals_by_category(purchases):
+    """Return a new dictionary of category -> total. Doesn't change purchases."""
+    totals = {}
+    for category, amount in purchases:
+        totals[category] = totals.get(category, 0) + amount
+    return totals
+
+def format_report(totals, title="Spending", width=24):
+    """Return a report as one string, largest category first."""
+    lines = [f"{title:^{width}}", "-" * width]
+    for category, amount in sorted(totals.items(), key=lambda pair: pair[1], reverse=True):
+        lines.append(f"{category:<{width - 10}}{amount:>10.2f}")
+    lines.append("-" * width)
+    lines.append(f"{'Total':<{width - 10}}{sum(totals.values()):>10.2f}")
+    return "\\n".join(lines)
+
+# tests
+assert totals_by_category([]) == {}
+assert totals_by_category([("fun", 2), ("fun", 3)]) == {"fun": 5}
+
+purchases = [("food", 12.5), ("transport", 3.2), ("food", 40.0), ("fun", 9.8)]
+print(format_report(totals_by_category(purchases), title="December"))
+\`\`\`
+
+\`\`\`text
+        December        
+------------------------
+food               52.50
+fun                 9.80
+transport           3.20
+------------------------
+Total              65.50
+\`\`\`
+
+\`format_report\` **returns** the report as one string instead of printing it, so the same function could later save the report to a file (Module 10) or send it in a message. Building a list of lines and joining them with \`"\\n"\` is a neat way to assemble text.
+
+#### Your turn
+
+1. Write \`greeting(name, greeting="Hello")\` that returns a greeting. Call it with one argument, with two, and with a keyword.
+2. Write \`count_vowels(text)\`, then three \`assert\` tests for it, including an empty string.
+3. Predict, then check: a global \`x = 5\`, a function that sets \`x = 10\` and returns \`x\`. What do the call and \`print(x)\` show afterwards?
+4. Write \`remove_small(amounts, limit=5)\` that returns a **new** list without the amounts under \`limit\`, leaving the original list unchanged. Prove it with \`print\`.
+5. Sort a list of words by their length, first with a named function as the \`key\`, then with a \`lambda\`.
+
+#### Key points
+
+- Keyword arguments name the parameter: \`f(width=20)\`. Positional arguments come first.
+- Default values make parameters optional: \`def f(a, width=20):\`. Defaults go after other parameters.
+- Never use a list or dictionary as a default; use \`None\` and create it inside.
+- Variables inside a function are **local**: they vanish when it returns. Assigning to a name inside a function makes a new local variable.
+- Pass what a function needs as parameters and send results back with \`return\`. Avoid changing globals.
+- A function gets the same list or dictionary you pass, not a copy, so it can change it. Prefer returning a new one.
+- Functions are values: \`key=by_amount\` passes a function; \`lambda\` writes a small one inline.
+- Type hints (\`amount: float -> str\`) document types; Python ignores them, but your editor uses them.
+- \`assert condition\` tests a function; a failure raises \`AssertionError\`.`,
+            lecture_notes: `#### Key points
+- Keyword arguments: \`report_line(amount=3.2, label="Bus")\`. Positional before keyword.
+- Defaults: \`def report_line(label, amount, width=20):\`; defaults after non-defaults.
+- Mutable default trap: use \`def f(items=None):\` then \`if items is None: items = []\`.
+- Local scope: parameters and variables inside a function exist only during the call. Outside, they're a NameError.
+- Global scope: top-level variables. Functions can read them; assignment inside creates a local. \`global\` exists but avoid it.
+- Lists and dictionaries are passed as the same object: changes inside are visible outside.
+- \`sorted(items, key=func)\` with \`func\` (no brackets); \`lambda x: x[1]\` is an inline one-expression function.
+- Type hints: \`def to_money(amount: float, symbol: str = "") -> str:\`. Ignored when running; used by editors.
+- \`assert expression\` raises AssertionError if false. Test normal cases, edge cases and past bugs.
+- Return strings (such as a whole report) rather than printing, so callers can reuse them.
+
+#### Words to know
+- **Positional argument:** an argument matched to a parameter by its position.
+- **Keyword argument:** an argument passed with the parameter's name, such as \`width=20\`.
+- **Default value:** the value a parameter takes when no argument is given.
+- **Scope:** the part of a program where a variable can be used.
+- **Local variable:** a variable that exists only inside a function call.
+- **Global variable:** a variable created at the top level of a script.
+- **Type hint:** a note in a function definition saying what types it expects and returns.
+- **assert:** a statement that checks a condition and raises an error if it's false.
+- **Test:** code that checks other code gives the right results.`,
+            duration_seconds: 1800,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_09_03',
+            section_id: 'sec_pyb_09',
+            title: '9.3 Practice lab: functions',
+            type: 'article',
+            summary: 'Eleven exercises on writing and testing functions: temperature conversion, return versus print, palindromes, word counts, asking for a number in a range, a receipt with defaults, a scope puzzle, a grade summary, coin change and a password checker.',
+            implementation_tip: 'Write two or three assert tests under every function, including an edge case such as an empty string, an empty list or zero.',
+            content: `### Practice lab: functions
+
+This lab practises writing functions: parameters and return values, defaults and keyword arguments, scope, and testing with \`assert\`. For every function you write, add at least two \`assert\` tests underneath it, including an edge case such as an empty string, an empty list or zero. It feels slow at first, and saves you a lot of time later.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Temperature function.** Write \`to_fahrenheit(celsius)\` that returns the temperature in Fahrenheit (× 9 ÷ 5 + 32). Test it: 0 should give 32, 100 should give 212, and -40 should give -40. Then use it in a loop to print a table from 0 to 30 in steps of 10.
+
+\`\`\`text
+0 C = 32.0 F
+10 C = 50.0 F
+20 C = 68.0 F
+30 C = 86.0 F
+\`\`\`
+
+*Hint:* \`assert to_fahrenheit(0) == 32\`.
+
+**Exercise 2: print or return?** Predict exactly what this prints, then run it.
+
+\`\`\`python
+def double_a(n):
+    print(n * 2)
+
+def double_b(n):
+    return n * 2
+
+a = double_a(4)
+b = double_b(4)
+print(a, b)
+print(double_b(double_b(3)))
+\`\`\`
+
+*Hint:* what does a function without \`return\` give back?
+
+**Exercise 3: Largest of three.** Write \`largest(a, b, c)\` that returns the largest of three numbers **without** using \`max\`. Test it with the largest number first, in the middle and last, and with two equal numbers.
+
+*Hint:* compare with \`if\`/\`elif\`, or keep a "best so far" variable.
+
+#### Core
+
+**Exercise 4: Palindromes.** A palindrome reads the same forwards and backwards, like \`level\` or \`Never odd or even\`. Write \`is_palindrome(text)\` that returns \`True\` or \`False\`, ignoring capitals and spaces. Test it with at least four cases, including an empty string.
+
+*Hint:* clean the text first, then compare it with its reverse, \`[::-1]\`.
+
+**Exercise 5: Word counts.** Write \`count_words(text)\` that returns a dictionary of each word (lower case) and how many times it appears. Then write \`most_common(counts)\` that returns the most common word. Use both on a sentence.
+
+\`\`\`text
+{'to': 2, 'be': 2, 'or': 1, 'not': 1}
+Most common: to
+\`\`\`
+
+*Hint:* the counting pattern from Module 8, inside a function, with \`return counts\` at the end.
+
+**Exercise 6: A number in a range.** Write \`ask_int(prompt, low, high)\` that keeps asking until the user types a whole number from \`low\` to \`high\`, then returns it as an \`int\`. Use it to ask for a menu choice from 1 to 3, and for a month from 1 to 12.
+
+\`\`\`text
+Choose 1-3: 7
+  Please enter a whole number from 1 to 3.
+Choose 1-3: 2
+Month (1-12): 12
+You chose 2, month 12
+\`\`\`
+
+*Hint:* check \`.isdigit()\` before converting, then check the range. \`return\` inside the \`while True\` loop ends both the loop and the function.
+
+**Exercise 7: A receipt function.** Write \`make_receipt(items, title="RECEIPT", width=24)\` that takes a list of (name, price) tuples and **returns** the receipt as one string: the title centred, a line, one line per item, a line, and the total. Print it twice: once with the defaults, and once with a different title and width.
+
+\`\`\`text
+        RECEIPT         
+------------------------
+Tea                 1.80
+Cake                3.10
+------------------------
+Total               4.90
+\`\`\`
+
+*Hint:* build a list of lines and return \`"\\n".join(lines)\`.
+
+**Exercise 8: Scope puzzle.** Predict what this prints. Then run it and explain each line of output.
+
+\`\`\`python
+count = 10
+
+def increase(count):
+    count = count + 1
+    return count
+
+def show():
+    print("Inside show:", count)
+
+result = increase(count)
+print(result, count)
+show()
+\`\`\`
+
+*Hint:* \`increase\` has a parameter called \`count\`. Is that the same variable as the global \`count\`?
+
+#### Challenge
+
+**Exercise 9: Grade summary.** Write \`grade(mark)\` that returns \`"Distinction"\` (70 and over), \`"Merit"\` (60 to 69), \`"Pass"\` (50 to 59) or \`"Not yet"\` (below 50). Then write \`summarise(marks)\` that returns a dictionary of how many marks got each grade. Test both, including the boundary marks 49, 50, 59, 60, 69 and 70.
+
+\`\`\`text
+{'Distinction': 2, 'Merit': 1, 'Pass': 2, 'Not yet': 1}
+\`\`\`
+
+(for the marks \`[72, 65, 50, 49, 91, 58]\`)
+
+*Hint:* \`summarise\` can call \`grade\` for each mark and count the results.
+
+**Exercise 10: Refactor the coin change.** In Lab 3 you worked out coin change with twelve nearly identical lines. Rewrite it as a function \`make_change(pence, coins=(50, 20, 10, 5, 2, 1))\` that **returns** a dictionary of coin and count, leaving out coins that aren't needed. Test it.
+
+\`\`\`text
+{50: 1, 20: 1, 10: 1, 5: 1, 2: 1, 1: 1}
+{50: 1, 10: 1, 5: 1, 2: 1}
+{}
+\`\`\`
+
+(for 88, 67 and 0 pence)
+
+*Hint:* loop over \`coins\`. For each coin, the count is \`pence // coin\`, and what's left is \`pence % coin\`.
+
+**Exercise 11: Password checker.** Write \`strength(pw)\` returning \`"weak"\`, \`"medium"\` or \`"strong"\` using the rules from Lab 5 (weak: under 8 characters, or only letters, or only digits; strong: 12 or more characters; otherwise medium). Then write \`report(passwords)\` that **returns** a dictionary of each password's strength. Add tests, then print the report for a few passwords.
+
+\`\`\`text
+cat: weak
+blue42river: medium
+blue-river-42: strong
+\`\`\`
+
+*Hint:* turning Lab 5's code into a function means replacing the \`input\` with a parameter and the \`print\` with a \`return\`.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+def to_fahrenheit(celsius):
+    """Return a Celsius temperature in Fahrenheit."""
+    return celsius * 9 / 5 + 32
+
+assert to_fahrenheit(0) == 32
+assert to_fahrenheit(100) == 212
+assert to_fahrenheit(-40) == -40
+
+for c in range(0, 31, 10):
+    print(c, "C =", to_fahrenheit(c), "F")
+\`\`\`
+
+\`\`\`text
+0 C = 32.0 F
+10 C = 50.0 F
+20 C = 68.0 F
+30 C = 86.0 F
+\`\`\`
+
+\`assert to_fahrenheit(0) == 32\` passes even though the result is \`32.0\`, because \`32.0 == 32\` is \`True\`.
+
+**Exercise 2**
+
+\`\`\`python
+def double_a(n):
+    print(n * 2)
+
+def double_b(n):
+    return n * 2
+
+a = double_a(4)
+b = double_b(4)
+print(a, b)
+print(double_b(double_b(3)))
+\`\`\`
+
+\`\`\`text
+8
+None 8
+12
+\`\`\`
+
+The \`8\` on the first line is printed **inside** \`double_a\`, when it's called. \`double_a\` has no \`return\`, so \`a\` is \`None\`. \`double_b(double_b(3))\` works from the inside out: \`double_b(3)\` is 6, and \`double_b(6)\` is 12. You can only chain functions like this when they return values.
+
+**Exercise 3**
+
+\`\`\`python
+def largest(a, b, c):
+    """Return the largest of three numbers."""
+    best = a
+    if b > best:
+        best = b
+    if c > best:
+        best = c
+    return best
+
+assert largest(9, 2, 5) == 9
+assert largest(2, 9, 5) == 9
+assert largest(2, 5, 9) == 9
+assert largest(7, 7, 3) == 7
+print("All tests passed")
+\`\`\`
+
+\`\`\`text
+All tests passed
+\`\`\`
+
+The "best so far" pattern from Module 6 works here and scales to any number of values, unlike a long \`if\`/\`elif\` chain comparing every pair.
+
+**Exercise 4**
+
+\`\`\`python
+def is_palindrome(text):
+    """Return True if text reads the same both ways, ignoring capitals and spaces."""
+    clean = text.lower().replace(" ", "")
+    return clean == clean[::-1]
+
+assert is_palindrome("level")
+assert is_palindrome("Never odd or even")
+assert not is_palindrome("pennywise")
+assert is_palindrome("")
+print("All tests passed")
+\`\`\`
+
+\`\`\`text
+All tests passed
+\`\`\`
+
+\`clean == clean[::-1]\` is already \`True\` or \`False\`, so the function returns it directly; there's no need for \`if ...: return True else: return False\`. An empty string counts as a palindrome, since it's the same backwards. Deciding what should happen in edge cases like this is part of designing a function.
+
+**Exercise 5**
+
+\`\`\`python
+def count_words(text):
+    """Return a dictionary of each lower-case word and its count."""
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+def most_common(counts):
+    """Return the word with the highest count."""
+    return max(counts, key=counts.get)
+
+counts = count_words("To be or not to be")
+print(counts)
+print("Most common:", most_common(counts))
+assert count_words("") == {}
+\`\`\`
+
+\`\`\`text
+{'to': 2, 'be': 2, 'or': 1, 'not': 1}
+Most common: to
+\`\`\`
+
+When two words tie, \`max\` returns the first one it met, which is why the answer is \`to\`, not \`be\`. (\`most_common({})\` would fail with a \`ValueError\`, because \`max\` of nothing is an error. A guard such as \`if not counts: return None\` handles that.)
+
+**Exercise 6**
+
+\`\`\`python
+def ask_int(prompt, low, high):
+    """Ask until the user types a whole number from low to high, and return it."""
+    while True:
+        typed = input(prompt).strip()
+        if typed.isdigit() and low <= int(typed) <= high:
+            return int(typed)
+        print(f"  Please enter a whole number from {low} to {high}.")
+
+choice = ask_int("Choose 1-3: ", 1, 3)
+month = ask_int("Month (1-12): ", 1, 12)
+print(f"You chose {choice}, month {month}")
+\`\`\`
+
+\`\`\`text
+Choose 1-3: 7
+  Please enter a whole number from 1 to 3.
+Choose 1-3: 2
+Month (1-12): 12
+You chose 2, month 12
+\`\`\`
+
+\`and\` stops as soon as the left side is \`False\`, so \`int(typed)\` only runs when \`typed\` is all digits. That's called **short-circuiting**, and it keeps the conversion safe. The parameters make one function serve every range in your program.
+
+**Exercise 7**
+
+\`\`\`python
+def make_receipt(items, title="RECEIPT", width=24):
+    """Return a receipt for a list of (name, price) tuples, as one string."""
+    lines = [f"{title:^{width}}", "-" * width]
+    total = 0
+    for name, price in items:
+        lines.append(f"{name:<{width - 8}}{price:>8.2f}")
+        total += price
+    lines.append("-" * width)
+    lines.append(f"{'Total':<{width - 8}}{total:>8.2f}")
+    return "\\n".join(lines)
+
+order = [("Tea", 1.8), ("Cake", 3.1)]
+print(make_receipt(order))
+print(make_receipt(order, title="Amara's Cafe", width=30))
+\`\`\`
+
+\`\`\`text
+        RECEIPT         
+------------------------
+Tea                 1.80
+Cake                3.10
+------------------------
+Total               4.90
+         Amara's Cafe         
+------------------------------
+Tea                       1.80
+Cake                      3.10
+------------------------------
+Total                     4.90
+\`\`\`
+
+Because \`make_receipt\` returns text instead of printing it, you could also save the receipt to a file or test it with \`assert\`.
+
+**Exercise 8**
+
+\`\`\`python
+count = 10
+
+def increase(count):
+    count = count + 1
+    return count
+
+def show():
+    print("Inside show:", count)
+
+result = increase(count)
+print(result, count)
+show()
+\`\`\`
+
+\`\`\`text
+11 10
+Inside show: 10
+\`\`\`
+
+Inside \`increase\`, \`count\` is the **parameter**, a local variable that starts with the value passed in (10). Adding 1 changes only the local \`count\`, and the function returns 11. The global \`count\` is untouched, so it's still 10. \`show\` has no local \`count\`, so it reads the global one. Giving parameters the same names as globals is legal, but confusing; a name like \`n\` would be clearer.
+
+**Exercise 9**
+
+\`\`\`python
+def grade(mark):
+    """Return the grade for a mark out of 100."""
+    if mark >= 70:
+        return "Distinction"
+    elif mark >= 60:
+        return "Merit"
+    elif mark >= 50:
+        return "Pass"
+    return "Not yet"
+
+def summarise(marks):
+    """Return a dictionary of how many marks got each grade."""
+    counts = {}
+    for mark in marks:
+        g = grade(mark)
+        counts[g] = counts.get(g, 0) + 1
+    return counts
+
+assert grade(49) == "Not yet"
+assert grade(50) == "Pass"
+assert grade(59) == "Pass"
+assert grade(60) == "Merit"
+assert grade(69) == "Merit"
+assert grade(70) == "Distinction"
+assert summarise([]) == {}
+
+print(summarise([72, 65, 50, 49, 91, 58]))
+\`\`\`
+
+\`\`\`text
+{'Distinction': 2, 'Merit': 1, 'Pass': 2, 'Not yet': 1}
+\`\`\`
+
+Each \`return\` ends the function, so the final \`return "Not yet"\` only runs when none of the conditions matched; an \`else\` isn't needed. Testing both sides of every boundary (49 and 50, 59 and 60, 69 and 70) is exactly how you'd catch the ordering bug from Lab 5.
+
+**Exercise 10**
+
+\`\`\`python
+def make_change(pence, coins=(50, 20, 10, 5, 2, 1)):
+    """Return a dictionary of coin -> count, using as few coins as possible."""
+    change = {}
+    for coin in coins:
+        count = pence // coin
+        if count:
+            change[coin] = count
+        pence = pence % coin
+    return change
+
+assert make_change(3) == {2: 1, 1: 1}
+assert make_change(100) == {50: 2}
+
+print(make_change(88))
+print(make_change(67))
+print(make_change(0))
+\`\`\`
+
+\`\`\`text
+{50: 1, 20: 1, 10: 1, 5: 1, 2: 1, 1: 1}
+{50: 1, 10: 1, 5: 1, 2: 1}
+{}
+\`\`\`
+
+Twelve lines became a loop over a tuple of coins. Because the coins are a parameter with a default, the same function works for other currencies: \`make_change(70, coins=(25, 10, 5, 1))\` gives change in quarters, dimes, nickels and cents. A tuple is a safe default, because it can't be changed.
+
+**Exercise 11**
+
+\`\`\`python
+def strength(pw):
+    """Return 'weak', 'medium' or 'strong' for a password."""
+    if len(pw) < 8 or pw.isalpha() or pw.isdigit():
+        return "weak"
+    if len(pw) >= 12:
+        return "strong"
+    return "medium"
+
+def report(passwords):
+    """Return a dictionary of each password and its strength."""
+    return {pw: strength(pw) for pw in passwords}
+
+assert strength("cat") == "weak"
+assert strength("abcdefghijklmnop") == "weak"
+assert strength("1234567890") == "weak"
+assert strength("blue42river") == "medium"
+assert strength("blue-river-42") == "strong"
+
+for pw, s in report(["cat", "blue42river", "blue-river-42"]).items():
+    print(f"{pw}: {s}")
+\`\`\`
+
+\`\`\`text
+cat: weak
+blue42river: medium
+blue-river-42: strong
+\`\`\`
+
+The rules didn't change from Lab 5; only the packaging did. Now the rules can be tested in one line each, and reused by any part of a program, whether the password comes from \`input\`, a file or a web form.`,
+            lecture_notes: `#### Key points
+- Test every function with \`assert\`: normal cases, edge cases (empty, zero) and both sides of each boundary.
+- A function without \`return\` gives \`None\`. Only functions that return values can be chained, as in \`f(f(3))\`.
+- The "best so far" pattern finds the largest of any number of values.
+- Return a boolean expression directly: \`return clean == clean[::-1]\`.
+- \`and\` short-circuits: \`typed.isdigit() and int(typed) <= high\` only converts when it's safe.
+- Build text as a list of lines and \`return "\\n".join(lines)\`.
+- A parameter with the same name as a global is a separate, local variable.
+- A function that returns early from each branch doesn't need a final \`else\`.
+- Parameters with defaults (such as \`coins=(50, 20, ...)\`) make a function reusable for other cases. Tuples make safe defaults.
+- Turning code into a function: inputs become parameters, outputs become return values.
+
+#### Words to know
+- **Edge case:** an unusual input at the limits of what a function handles, such as an empty list.
+- **Refactoring:** restructuring code to make it clearer or more reusable without changing what it does.
+- **Short-circuiting:** \`and\` and \`or\` stopping as soon as the result is known.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_09_04',
+            section_id: 'sec_pyb_09',
+            title: '9.4 Module 9 quiz',
+            type: 'quiz',
+            summary: 'Five questions on defining functions, arguments and scope. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_41',
+                lesson_id: 'les_pyb_09_04',
+                question: 'def f(n): print(n * 2). What is x after x = f(4)?',
+                options: [
+                  '8',
+                  'None',
+                  'True',
+                  '"8"',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_42',
+                lesson_id: 'les_pyb_09_04',
+                question: 'In def area(width, height):, what are width and height?',
+                options: [
+                  'Arguments',
+                  'Return values',
+                  'Parameters',
+                  'Global variables',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_43',
+                lesson_id: 'les_pyb_09_04',
+                question: 'Which definition has a default value used correctly?',
+                options: [
+                  'def f(width=20, label):',
+                  'def f(label, width):',
+                  'def f(label = width):',
+                  'def f(label, width=20):',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_44',
+                lesson_id: 'les_pyb_09_04',
+                question: 'A function sets tip = bill * 0.1. What happens if code outside it uses tip?',
+                options: [
+                  'NameError, because tip is local to the function',
+                  'It gets the last value the function worked out',
+                  'It gets 0, because tip has been reset',
+                  'It gets None, because the function has finished',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_45',
+                lesson_id: 'les_pyb_09_04',
+                question: 'What does assert total([1, 2]) == 3 do if total returns 4?',
+                options: [
+                  'Prints False and carries on running',
+                  'Raises an AssertionError',
+                  'Changes the result to 3',
+                  'Nothing, because assert only works with strings',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyb_10',
+        course_id: 'crs_python_beginner_16',
+        title: 'Module 10: Files, errors and modules',
+        position: 11,
+        lessons: [
+          {
+            id: 'les_pyb_10_01',
+            section_id: 'sec_pyb_10',
+            title: '10.1 Files and handling errors',
+            type: 'article',
+            summary: 'Write, append and read text files with with open, handle paths with pathlib, and read and write CSV files with the csv module. Then catch errors with try and except, handle bad input and missing files, raise your own exceptions, and make pennywise save and load its data.',
+            implementation_tip: 'Mode "w" empties a file before writing. To add to the end of a file, use "a". It is worth checking twice when the file matters.',
+            content: `### Files and handling errors
+
+Every version of pennywise so far has forgotten everything the moment it finished. Real programs **save their data** in files, so it's there next time. In this lesson you'll write and read text files, work with file paths using **pathlib**, read and write **CSV** files, the format spreadsheets use, and handle errors properly with **\`try\` and \`except\`**, so a bad input or a missing file no longer crashes your program. By the end, pennywise saves Amara's purchases to a file and loads them back.
+
+#### 1. Writing a text file
+
+\`\`\`python
+with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("pennywise notes\\n")
+    f.write("Remember to check the bus pass price.\\n")
+print("Saved")
+\`\`\`
+
+\`\`\`text
+Saved
+\`\`\`
+
+Run this, and a file called \`notes.txt\` appears in the folder you ran the program from. Open it in VS Code to see the two lines.
+
+- **\`open(name, mode)\`** opens a file and gives you a **file object**, here called \`f\`.
+- **Mode \`"w"\`** means write. It creates the file, or **empties it first** if it already exists. Be careful: \`"w"\` on the wrong file wipes it.
+- **\`f.write(text)\`** writes text. Unlike \`print\`, it doesn't add a new line, so you add \`\\n\` yourself.
+- **\`encoding="utf-8"\`** says how to store characters. Always include it; without it, accented letters and symbols can be garbled on some computers.
+- **\`with\`** closes the file automatically when the indented block ends, even if an error happens inside. Always open files with \`with\`.
+
+To **add** to the end of a file instead of replacing it, use mode **\`"a"\`** (append):
+
+\`\`\`python
+with open("notes.txt", "a", encoding="utf-8") as f:
+    f.write("Cancel the unused gym membership.\\n")
+\`\`\`
+
+#### 2. Reading a text file
+
+Mode **\`"r"\`** (read) is the default. The simplest way to read a file is to loop over it, which gives one line at a time:
+
+\`\`\`python
+with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("pennywise notes\\nCheck the bus pass price.\\nCancel the gym.\\n")
+
+with open("notes.txt", encoding="utf-8") as f:
+    for number, line in enumerate(f, start=1):
+        print(number, line.strip())
+\`\`\`
+
+\`\`\`text
+1 pennywise notes
+2 Check the bus pass price.
+3 Cancel the gym.
+\`\`\`
+
+Each line ends with its \`\\n\`, so \`.strip()\` removes it. Otherwise \`print\` would add a second new line, and you'd get blank lines in between. \`f.read()\` gives the whole file as one string, which is fine for small files.
+
+**Where are my files?** A plain name such as \`notes.txt\` is a **relative path**: it's found relative to the **current directory**, the folder the terminal was in when you ran the program. If you run the same script from a different folder, it looks in a different place. In VS Code, the ▷ button runs in the folder you have open, which is usually what you want. In the **ReactJav sandbox**, files work while your program runs, but they disappear when you reload the page.
+
+#### 3. Paths with pathlib
+
+The \`pathlib\` module handles file paths neatly on every operating system. A \`Path\` joins folder and file names with \`/\`, whichever system you're on:
+
+\`\`\`python
+from pathlib import Path
+
+data_dir = Path("data")
+data_dir.mkdir(exist_ok=True)          # create the folder if it isn't there
+notes = data_dir / "notes.txt"
+notes.write_text("Saved with pathlib\\n", encoding="utf-8")
+
+print(notes)
+print(notes.exists(), notes.name, notes.suffix)
+print(notes.read_text(encoding="utf-8").strip())
+\`\`\`
+
+\`\`\`text
+data/notes.txt
+True notes.txt .txt
+Saved with pathlib
+\`\`\`
+
+\`notes\` prints as \`data\\notes.txt\` on Windows. \`.write_text\` and \`.read_text\` open, write or read, and close the file in one step. \`path.open(...)\` works like \`open(path, ...)\`, for when you need a \`with\` block.
+
+#### 4. CSV files
+
+A **CSV** file (comma-separated values) stores a table as text: one row per line, with commas between the fields, and usually a **header row** naming the columns. Spreadsheets such as Excel and Google Sheets open and save CSV files, so it's a great format for pennywise. It looks like this:
+
+\`\`\`text
+date,category,description,amount
+2026-12-15,food,Lunch,12.5
+2026-12-15,transport,Bus,3.2
+\`\`\`
+
+You could split each line on commas yourself, but a description such as \`Lunch, with Sam\` would break that. The **\`csv\`** module handles commas inside fields, quotes and other details correctly. Its \`DictWriter\` and \`DictReader\` work with dictionaries, one per row, using the header for the keys:
+
+\`\`\`python
+import csv
+
+purchases = [
+    {"date": "2026-12-15", "category": "food", "description": "Lunch, with Sam", "amount": 12.5},
+    {"date": "2026-12-15", "category": "transport", "description": "Bus", "amount": 3.2},
+]
+fields = ["date", "category", "description", "amount"]
+
+with open("spending.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=fields)
+    writer.writeheader()
+    writer.writerows(purchases)
+
+with open("spending.csv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        amount = float(row["amount"])
+        print(f"{row['description']:<16}{amount:>7.2f}")
+\`\`\`
+
+\`\`\`text
+Lunch, with Sam   12.50
+Bus                3.20
+\`\`\`
+
+Two details matter. Open CSV files with **\`newline=""\`**, as the \`csv\` module's documentation asks, or you can get blank lines between rows on Windows. And everything read from a CSV file is a **string**, just like \`input\`, so convert numbers with \`float\` or \`int\`.
+
+#### 5. When things go wrong: exceptions
+
+Files bring new ways to fail. The file might not exist, or a row might hold \`twelve\` instead of a number. When an error happens while a program runs, Python **raises an exception**. Until now, an exception has always stopped your program. **\`try\` and \`except\`** let you **catch** it and decide what to do instead:
+
+![How try and except work. Python runs the code in the try block. If no exception happens, the except block is skipped and the program carries on after it. If an exception happens, Python stops the try block at that line and looks for a matching except. A matching except block runs, and the program carries on after it. If no except matches the exception's type, the program stops with a traceback, as before.](/lesson-images/python-1-beginner/try-except.svg)
+
+\`\`\`python
+typed = "twelve"
+try:
+    amount = float(typed)
+    print("Got", amount)
+except ValueError:
+    print(f"'{typed}' isn't a number")
+print("The program carries on")
+\`\`\`
+
+\`\`\`text
+'twelve' isn't a number
+The program carries on
+\`\`\`
+
+\`float(typed)\` raised a \`ValueError\`, so Python skipped the rest of the \`try\` block, ran the matching \`except\` block, and carried on. If the conversion had worked, the \`except\` block would have been skipped.
+
+This makes input checking much simpler than the \`.replace(".", "", 1).isdigit()\` trick, and it catches every kind of bad number, including negative numbers and spaces in the wrong place:
+
+\`\`\`python
+def ask_amount(prompt):
+    """Ask until the user types a number above 0, and return it."""
+    while True:
+        try:
+            amount = float(input(prompt))
+        except ValueError:
+            print("  Please enter a number, such as 12.50")
+            continue
+        if amount > 0:
+            return amount
+        print("  The amount must be more than 0")
+
+print(ask_amount("Amount: "))
+\`\`\`
+
+\`\`\`text
+Amount: ten
+  Please enter a number, such as 12.50
+Amount: -5
+  The amount must be more than 0
+Amount: 12.5
+12.5
+\`\`\`
+
+**Catch specific exceptions.** Name the exception you expect: \`except ValueError:\`, \`except FileNotFoundError:\`. You can catch several with a tuple: \`except (ValueError, KeyError):\`. Avoid a bare \`except:\` with no type, which catches **everything**, including typing mistakes in your own code and even Ctrl+C, so real bugs get hidden.
+
+**Reading a file that might not exist:**
+
+\`\`\`python
+try:
+    with open("missing.csv", encoding="utf-8") as f:
+        text = f.read()
+except FileNotFoundError:
+    print("No saved data yet: starting fresh.")
+    text = ""
+print(len(text), "characters loaded")
+\`\`\`
+
+\`\`\`text
+No saved data yet: starting fresh.
+0 characters loaded
+\`\`\`
+
+**Getting the message.** \`except ValueError as e:\` puts the exception in \`e\`, and \`print(e)\` shows its message, such as \`could not convert string to float: 'twelve'\`.
+
+**else and finally.** A \`try\` statement can also have an \`else\` block, which runs only if no exception happened, and a \`finally\` block, which always runs, error or not. You'll need them less often; \`with\` already does the most common \`finally\` job, closing files.
+
+**Raising your own.** Your functions can raise exceptions too, to refuse bad arguments clearly:
+
+\`\`\`python
+def percent_of(part, whole):
+    if whole == 0:
+        raise ValueError("whole must not be 0")
+    return part / whole * 100
+
+try:
+    print(percent_of(30, 0))
+except ValueError as e:
+    print("Error:", e)
+\`\`\`
+
+\`\`\`text
+Error: whole must not be 0
+\`\`\`
+
+#### 6. pennywise version 14: saving and loading
+
+Amara's purchases now live in \`spending.csv\`. Each new purchase is **appended**, and the program loads everything at the start. Bad rows are skipped with a warning instead of crashing the whole program:
+
+\`\`\`python
+# pennywise version 14: save and load purchases
+import csv
+from pathlib import Path
+
+DATA_FILE = Path("spending.csv")
+FIELDS = ["date", "category", "description", "amount"]
+
+def add_purchase(purchase):
+    """Append one purchase to the data file, writing the header if the file is new."""
+    is_new = not DATA_FILE.exists()
+    with DATA_FILE.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        if is_new:
+            writer.writeheader()
+        writer.writerow(purchase)
+
+def load_purchases():
+    """Return all purchases from the data file, skipping rows with bad amounts."""
+    purchases = []
+    try:
+        with DATA_FILE.open(newline="", encoding="utf-8") as f:
+            for line_number, row in enumerate(csv.DictReader(f), start=2):
+                try:
+                    row["amount"] = float(row["amount"])
+                except ValueError:
+                    print(f"Skipping line {line_number}: bad amount {row['amount']!r}")
+                    continue
+                purchases.append(row)
+    except FileNotFoundError:
+        pass   # no file yet: no purchases
+    return purchases
+
+DATA_FILE.unlink(missing_ok=True)   # start this demo with no file
+add_purchase({"date": "2026-12-15", "category": "food", "description": "Lunch", "amount": 12.5})
+add_purchase({"date": "2026-12-16", "category": "transport", "description": "Bus", "amount": "three"})
+add_purchase({"date": "2026-12-17", "category": "fun", "description": "Cinema", "amount": 9.8})
+
+purchases = load_purchases()
+print(len(purchases), "purchases loaded")
+print("Total:", f"{sum(p['amount'] for p in purchases):.2f}")
+\`\`\`
+
+\`\`\`text
+Skipping line 3: bad amount 'three'
+2 purchases loaded
+Total: 22.30
+\`\`\`
+
+\`DATA_FILE.unlink(missing_ok=True)\` deletes the file if it exists, so the demo starts fresh each time you run it; in the finished pennywise you won't delete Amara's data. Line numbers start at 2 because line 1 is the header. \`{row['amount']!r}\` shows the value with quotes, so you can see exactly what was in the file. Run the program, then open \`spending.csv\` in VS Code, or in a spreadsheet.
+
+#### Your turn
+
+1. Write a program that asks for three things you're grateful for and appends them to \`gratitude.txt\`, one per line. Run it twice, then read the file back and print each line numbered.
+2. Use \`pathlib\` to create a \`data\` folder and a file in it, then print whether the file exists and its suffix.
+3. Write a CSV file of three books with title, author and year, then read it back and print the books published after 2000.
+4. Use \`try\`/\`except\` to ask for a whole number until the user types one. Then catch a \`ZeroDivisionError\` when dividing 100 by it.
+5. Edit \`spending.csv\` by hand to add a row with a bad amount, then check that \`load_purchases\` skips it.
+
+#### Key points
+
+- \`with open(path, mode, encoding="utf-8") as f:\` opens a file and closes it automatically. Modes: \`"r"\` read (default), \`"w"\` write (empties the file first), \`"a"\` append.
+- \`f.write(text)\` doesn't add \`\\n\`; looping over \`f\` gives lines with \`\\n\`, so \`.strip()\` them.
+- Relative paths are found from the current directory. In the sandbox, files disappear on reload.
+- \`pathlib.Path\`: join with \`/\`; \`.exists()\`, \`.mkdir(exist_ok=True)\`, \`.read_text()\`, \`.write_text()\`, \`.open()\`, \`.unlink(missing_ok=True)\`.
+- The \`csv\` module reads and writes CSV correctly. Open with \`newline=""\`. \`DictWriter\` and \`DictReader\` use the header row as keys. Values read are strings.
+- \`try:\` ... \`except SomeError:\` catches an exception and carries on. Catch specific exceptions, never everything.
+- \`except ValueError as e:\` gives the message. \`raise ValueError("message")\` signals a problem from your own function.`,
+            lecture_notes: `#### Key points
+- Write: \`with open("notes.txt", "w", encoding="utf-8") as f: f.write("text\\n")\`. \`"w"\` replaces the file; \`"a"\` appends.
+- Read: \`with open("notes.txt", encoding="utf-8") as f:\` then \`for line in f: line.strip()\`; or \`f.read()\`.
+- \`with\` closes the file even if an error happens.
+- Relative paths depend on the current directory (the ▷ button uses the open folder). Sandbox files vanish on reload.
+- \`from pathlib import Path\`; \`Path("data") / "notes.txt"\`; \`.exists()\`, \`.mkdir(exist_ok=True)\`, \`.write_text(s, encoding="utf-8")\`, \`.read_text(encoding="utf-8")\`, \`.name\`, \`.suffix\`, \`.unlink(missing_ok=True)\`.
+- CSV: \`import csv\`; open with \`newline=""\`; \`csv.DictWriter(f, fieldnames=...)\`, \`.writeheader()\`, \`.writerow(d)\`, \`.writerows(list)\`; \`csv.DictReader(f)\` yields dictionaries of strings.
+- \`try:\` / \`except ValueError:\` / \`except FileNotFoundError:\` / \`except (A, B):\` / \`except X as e:\`. Optional \`else\` (no error) and \`finally\` (always).
+- Never use a bare \`except:\`.
+- \`raise ValueError("message")\` in your own functions.
+
+#### Words to know
+- **File object:** what \`open\` returns; you read from it or write to it.
+- **Mode:** how a file is opened: read, write or append.
+- **Encoding:** the rule for storing characters as bytes. UTF-8 is the standard.
+- **Path:** the location of a file or folder. Relative paths start from the current directory; absolute paths start from the top of the drive.
+- **CSV:** comma-separated values, a text format for tables.
+- **Header row:** the first row of a CSV file, naming the columns.
+- **Exception:** an error that happens while a program runs.
+- **Raise:** to signal an exception.
+- **Catch (handle):** to deal with an exception using \`try\` and \`except\`.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_10_02',
+            section_id: 'sec_pyb_10',
+            title: '10.2 Modules, the standard library and finishing pennywise',
+            type: 'article',
+            summary: 'Import modules in different ways, tour the most useful parts of the standard library (math, random, datetime, statistics and json), and write your own modules with if __name__ == "__main__". Then build the finished pennywise, a three-file program with a menu, saved data and a budget report, and see where to go next.',
+            implementation_tip: 'Never name your own file after a module you import, such as random.py or csv.py. Python will import your file instead, and nothing will work.',
+            content: `### Modules, the standard library and finishing pennywise
+
+You've reached the last lesson. In it you'll learn how Python code is organised into **modules**: how to import them in different ways, how to write your own, and what the \`if __name__ == "__main__":\` line you'll see in many programs means. You'll take a tour of the most useful parts of the **standard library**. Then you'll put everything from the course together into the finished **pennywise**: a three-file program with a menu, saved data, input checking and a monthly budget report. Finally, you'll see where to go next.
+
+#### 1. Importing modules
+
+A **module** is a file of Python code, and \`import\` makes its functions available to your program. You've used \`import random\`, \`import csv\` and \`from pathlib import Path\`. There are four common forms:
+
+| Form | Then you write | When to use it |
+|---|---|---|
+| \`import math\` | \`math.sqrt(81)\` | The usual choice: it's always clear where a name comes from |
+| \`from math import sqrt, pi\` | \`sqrt(81)\` | You use a few names a lot |
+| \`import statistics as st\` | \`st.mean(data)\` | The module has a long name, or a standard short one |
+| \`from math import *\` | \`sqrt(81)\` | **Avoid**: it dumps every name in, and you can't tell where they came from |
+
+Imports go at the **top** of a file: standard library modules first, then installed packages, then your own modules, with a blank line between each group. That's the order pennywise uses below.
+
+One trap: don't name your own file after a module you import. If you save a script as \`random.py\`, then \`import random\` imports **your** file instead of Python's, and nothing works.
+
+#### 2. A tour of the standard library
+
+Python's motto is "batteries included". Before writing something yourself, check whether the standard library already does it. Here are some favourites.
+
+**math** for maths beyond the basic operators:
+
+\`\`\`python
+import math
+
+print(math.ceil(4.1), math.floor(4.9))
+print(round(math.pi, 4))
+print(math.sqrt(2))
+\`\`\`
+
+\`\`\`text
+5 4
+3.1416
+1.4142135623730951
+\`\`\`
+
+\`math.ceil\` rounds up and \`math.floor\` rounds down, which is useful for questions like "how many 12-seat minibuses for 50 people?": \`math.ceil(50 / 12)\` is 5.
+
+**random** for chance, games and simulations:
+
+\`\`\`python
+import random
+
+random.seed(42)
+print(random.randint(1, 6))
+print(random.choice(["food", "transport", "fun"]))
+cards = ["A", "K", "Q", "J"]
+random.shuffle(cards)
+print(cards)
+\`\`\`
+
+\`\`\`text
+6
+food
+['J', 'K', 'Q', 'A']
+\`\`\`
+
+\`random.seed(42)\` makes the "random" numbers the same every run, which is useful for testing. Remove it, and you get different results each time. (Random numbers from \`random\` are fine for games, but not for passwords or security: use the \`secrets\` module for those.)
+
+**datetime** for dates and times:
+
+\`\`\`python
+from datetime import date, timedelta
+
+d = date(2026, 12, 17)
+print(d.strftime("%A %d %B %Y"))
+print(d + timedelta(days=30))
+print((date(2026, 12, 25) - d).days, "days until the 25th")
+print(date.fromisoformat("2026-12-03").isoformat()[:7])
+\`\`\`
+
+\`\`\`text
+Thursday 17 December 2026
+2027-01-16
+8 days until the 25th
+2026-12
+\`\`\`
+
+\`date.today()\` gives today's date. \`strftime\` formats a date with codes such as \`%A\` (weekday name), \`%d\` (day), \`%B\` (month name) and \`%Y\` (year). Subtracting two dates gives a \`timedelta\`, whose \`.days\` is the gap in days. \`.isoformat()\` gives the \`YYYY-MM-DD\` text that pennywise stores.
+
+**statistics** for averages:
+
+\`\`\`python
+import statistics
+
+amounts = [12.5, 3.2, 40, 8.75]
+print(statistics.mean(amounts))
+print(statistics.median(amounts))
+\`\`\`
+
+\`\`\`text
+16.1125
+10.625
+\`\`\`
+
+The **median** is the middle value when the data is sorted (here, halfway between 8.75 and 12.5). It's less affected by one huge purchase than the mean is.
+
+**json** for saving and loading dictionaries and lists. JSON is the text format web services and AI APIs use:
+
+\`\`\`python
+import json
+
+budgets = {"food": 250, "transport": 100, "fun": 120}
+text = json.dumps(budgets, indent=2)
+print(text)
+loaded = json.loads(text)
+print(loaded["fun"])
+\`\`\`
+
+\`\`\`text
+{
+  "food": 250,
+  "transport": 100,
+  "fun": 120
+}
+120
+\`\`\`
+
+\`json.dumps\` turns Python data into JSON text, and \`json.loads\` turns it back. To work with files, \`json.dump(data, f)\` writes to an open file, and \`json.load(f)\` reads from one.
+
+Other modules worth knowing: \`pathlib\` and \`csv\` (lesson 10.1), \`os\` and \`shutil\` for files and folders, \`collections\` for extra collection types such as \`Counter\`, \`time\` for pauses and timing, \`secrets\` for secure random values, \`urllib\` for the web, \`sqlite3\` for databases, and \`unittest\` for tests. The full list is at **docs.python.org/3/library**. The Python documentation is excellent: get used to reading it.
+
+#### 3. Writing your own modules
+
+Any \`.py\` file is a module. If two files are in the same folder, one can import the other by its name, without the \`.py\`. That's how pennywise is split into three files, each with one job:
+
+![The structure of the finished pennywise. pennywise.py is the main program: it shows the menu, asks for input and calls the other modules. It imports load_purchases and save_purchase from storage.py, which reads and writes the spending.csv file using the csv module. It imports in_month and format_report from report.py, which works out totals and builds the report text. Each file has one job, and only storage.py touches the data file.](/lesson-images/python-1-beginner/pennywise-structure.svg)
+
+Splitting a program into modules keeps each file short and focused. If Amara later wants to store her data in a database instead of a CSV file, she only changes \`storage.py\`; the menu and the report don't need to know.
+
+**\`if __name__ == "__main__":\`** When Python runs a file directly, it sets a special variable, \`__name__\`, to \`"__main__"\`. When a file is **imported**, \`__name__\` is set to the module's name instead. So code under this line runs when you run the file, but **not** when another file imports it:
+
+\`\`\`python
+def main():
+    print("Running pennywise")
+
+if __name__ == "__main__":
+    main()
+\`\`\`
+
+\`\`\`text
+Running pennywise
+\`\`\`
+
+This lets a file be both a program you can run and a module whose functions others can import, or test, without the program starting. Putting the program's top level in a \`main()\` function is a common, tidy habit.
+
+When a module is imported, Python may create a \`__pycache__\` folder beside it, holding a compiled copy to speed up the next import. It's safe to ignore, and it's already in your \`.gitignore\`.
+
+#### 4. The finished pennywise
+
+Create a folder called \`pennywise-final\` and put these three files in it. Since it uses several files, run it on your own computer, not in the sandbox.
+
+**storage.py** reads and writes the data file:
+
+\`\`\`python
+"""Load and save pennywise purchases in a CSV file."""
+import csv
+from pathlib import Path
+
+FIELDS = ["date", "category", "description", "amount"]
+
+
+def load_purchases(path):
+    """Return a list of purchase dictionaries from a CSV file, or [] if there's no file."""
+    path = Path(path)
+    if not path.exists():
+        return []
+    purchases = []
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            try:
+                row["amount"] = float(row["amount"])
+            except ValueError:
+                continue  # skip a damaged row
+            purchases.append(row)
+    return purchases
+
+
+def save_purchase(path, purchase):
+    """Append one purchase to the CSV file, writing the header if the file is new."""
+    path = Path(path)
+    is_new = not path.exists()
+    with path.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        if is_new:
+            writer.writeheader()
+        writer.writerow(purchase)
+\`\`\`
+
+**report.py** works out the totals and builds the report:
+
+\`\`\`python
+"""Totals and reports for pennywise."""
+
+
+def in_month(purchases, month):
+    """Return the purchases whose date starts with month, such as '2026-12'."""
+    return [p for p in purchases if p["date"].startswith(month)]
+
+
+def totals_by_category(purchases):
+    """Return a dictionary of category -> total amount."""
+    totals = {}
+    for p in purchases:
+        totals[p["category"]] = totals.get(p["category"], 0) + p["amount"]
+    return totals
+
+
+def format_report(purchases, budgets, title):
+    """Return a report comparing spending with each budget, as one string."""
+    spent = totals_by_category(purchases)
+    lines = [title, f"{'Category':<12}{'Budget':>9}{'Spent':>9}{'Left':>9}"]
+    for category, budget in budgets.items():
+        used = spent.get(category, 0)
+        flag = "  over!" if used > budget else ""
+        lines.append(f"{category:<12}{budget:>9.2f}{used:>9.2f}{budget - used:>9.2f}{flag}")
+    total_spent = sum(spent.values())
+    total_budget = sum(budgets.values())
+    lines.append(f"{'Total':<12}{total_budget:>9.2f}{total_spent:>9.2f}{total_budget - total_spent:>9.2f}")
+    if purchases:
+        biggest = max(purchases, key=lambda p: p["amount"])
+        lines.append(f"Biggest purchase: {biggest['description']} ({biggest['amount']:.2f}) on {biggest['date']}")
+    return "\\n".join(lines)
+\`\`\`
+
+**pennywise.py** is the main program, with the menu:
+
+\`\`\`python
+"""pennywise: a command-line budget tracker."""
+from datetime import date
+
+from report import format_report, in_month
+from storage import load_purchases, save_purchase
+
+DATA_FILE = "spending.csv"
+BUDGETS = {"food": 250, "transport": 100, "fun": 120, "bills": 300}
+
+
+def ask_amount(prompt):
+    """Ask until the user types a number above 0, and return it."""
+    while True:
+        try:
+            amount = float(input(prompt).replace(",", "."))
+        except ValueError:
+            print("  Please enter a number, such as 12.50")
+            continue
+        if amount > 0:
+            return round(amount, 2)
+        print("  The amount must be more than 0")
+
+
+def ask_category():
+    """Ask until the user types one of the budget categories, and return it."""
+    names = ", ".join(BUDGETS)
+    while True:
+        category = input(f"Category ({names}): ").strip().lower()
+        if category in BUDGETS:
+            return category
+        print("  Unknown category")
+
+
+def add_purchase():
+    """Ask for a purchase and save it."""
+    today = date.today().isoformat()
+    typed = input(f"Date (Enter for {today}): ").strip()
+    purchase = {
+        "date": typed or today,
+        "category": ask_category(),
+        "description": input("Description: ").strip() or "(none)",
+        "amount": ask_amount("Amount: "),
+    }
+    save_purchase(DATA_FILE, purchase)
+    print("Saved.")
+
+
+def show_report():
+    """Print the report for a month the user chooses."""
+    this_month = date.today().isoformat()[:7]
+    month = input(f"Month (YYYY-MM, Enter for {this_month}): ").strip() or this_month
+    purchases = in_month(load_purchases(DATA_FILE), month)
+    print()
+    print(format_report(purchases, BUDGETS, f"pennywise report for {month}"))
+    print()
+
+
+def main():
+    print("pennywise: your budget tracker")
+    while True:
+        print("1. Add a purchase   2. Monthly report   3. Quit")
+        choice = input("Choose: ").strip()
+        if choice == "1":
+            add_purchase()
+        elif choice == "2":
+            show_report()
+        elif choice == "3":
+            print("Goodbye!")
+            break
+        else:
+            print("  Please type 1, 2 or 3.")
+
+
+if __name__ == "__main__":
+    main()
+\`\`\`
+
+Run it with \`python pennywise.py\` (or the ▷ button with \`pennywise.py\` open). Here's Amara using it:
+
+\`\`\`text
+pennywise: your budget tracker
+1. Add a purchase   2. Monthly report   3. Quit
+Choose: 1
+Date (Enter for 2026-12-17): 2026-12-12
+Category (food, transport, fun, bills): fun
+Description: Concert tickets
+Amount: lots
+  Please enter a number, such as 12.50
+Amount: 135
+Saved.
+1. Add a purchase   2. Monthly report   3. Quit
+Choose: 2
+Month (YYYY-MM, Enter for 2026-12): 
+
+pennywise report for 2026-12
+Category       Budget    Spent     Left
+food           250.00    48.60   201.40
+transport      100.00    65.00    35.00
+fun            120.00   135.00   -15.00  over!
+bills          300.00    18.00   282.00
+Total          770.00   266.60   503.40
+Biggest purchase: Concert tickets (135.00) on 2026-12-12
+
+1. Add a purchase   2. Monthly report   3. Quit
+Choose: 3
+Goodbye!
+\`\`\`
+
+(The report includes purchases Amara added earlier in the month.) Look how much of the course is in these three files:
+
+| Where | What it uses | Module |
+|---|---|---|
+| The menu loop in \`main\` | \`while True\`, \`if\`/\`elif\`/\`else\`, \`break\` | 5, 6 |
+| \`ask_amount\` and \`ask_category\` | \`input\`, \`try\`/\`except\`, string methods, \`in\` | 3, 4, 10 |
+| \`BUDGETS\` and the totals | Dictionaries, \`.get\`, \`.items()\` | 8 |
+| \`in_month\` | A list comprehension, \`.startswith\` | 4, 7 |
+| \`format_report\` | f-strings, \`max\` with \`key=\`, building lines and joining them | 4, 7, 9 |
+| \`storage.py\` | Files, \`pathlib\`, \`csv\`, exceptions | 10 |
+| Every file | Functions with docstrings, modules and imports | 9, 10 |
+
+**Try it.** Add a fourth menu option that lists every purchase in a month, sorted by date. Write the function in \`report.py\`, and test it with \`assert\` before adding it to the menu.
+
+#### 5. Where to go from here
+
+You can now write complete programs that take input, make decisions, repeat work, organise data, save it to files and handle errors. That's a real foundation. To keep improving:
+
+- **Build things you care about.** Some ideas: a reading log, a quiz game, a recipe scaler, a timetable, a workout tracker, a word game. Small, finished projects teach more than big, abandoned ones.
+- **Read other people's code.** The standard library's own source, and small projects on GitHub, show how experienced programmers organise their work.
+- **Practise little and often.** Twenty minutes a day beats three hours once a week. Keep using the sandbox for quick experiments.
+- **Keep using your tools.** Commit to Git, use the debugger, read error messages, write tests.
+
+**Python 2: Intermediate**, the next course in this series, builds on everything here: **object-oriented programming** with classes, more powerful functions and data structures (\`collections\`, generators, decorators), proper testing with **pytest**, working with **APIs and JSON** over the web, and data analysis with **pandas**. **Python 3: Advanced** then covers professional topics such as concurrency, packaging and performance, and leads into the AI courses.
+
+Congratulations on finishing the lessons. Take the final quiz, then the final test, and good luck!
+
+#### Your turn
+
+1. Use \`datetime\` to print how many days old you are, and the weekday you were born on.
+2. Save a dictionary of your own budgets to \`budgets.json\` with \`json.dump\`, then load it back with \`json.load\` in another program.
+3. Create the three pennywise files, run the program, and add at least five purchases across two months. Check the report for each month, and open \`spending.csv\` in a spreadsheet.
+4. Change pennywise to load its budgets from \`budgets.json\` instead of the \`BUDGETS\` dictionary in the code.
+5. Commit the finished project to Git and publish it to GitHub, with a short \`README.md\` file explaining what it does and how to run it.
+
+#### Key points
+
+- \`import module\` then \`module.name\`; \`from module import name\`; \`import module as short\`. Avoid \`from module import *\`. Imports go at the top.
+- Never name your file after a module you import, such as \`random.py\`.
+- Standard library highlights: \`math\`, \`random\` (\`seed\`, \`choice\`, \`shuffle\`), \`datetime\` (\`date\`, \`timedelta\`, \`strftime\`, \`isoformat\`), \`statistics\` (\`mean\`, \`median\`), \`json\` (\`dumps\`, \`loads\`, \`dump\`, \`load\`), \`csv\`, \`pathlib\`. Read the documentation at docs.python.org.
+- Any \`.py\` file is a module; import it by its name from the same folder. Give each module one job.
+- Code under \`if __name__ == "__main__":\` runs only when the file is run directly, not when it's imported.
+- The finished pennywise combines input checking, loops, decisions, dictionaries, functions, files, CSV, exceptions and modules.
+- Keep building small projects, reading code and practising little and often. Python 2 covers classes, testing, APIs and data analysis.`,
+            lecture_notes: `#### Key points
+- Import forms: \`import math\`; \`from math import sqrt\`; \`import statistics as st\`. Avoid \`import *\`. Order: standard library, installed packages, your modules.
+- A file named like a module (such as \`random.py\`) hides the real module.
+- \`math.ceil\`, \`math.floor\`, \`math.sqrt\`, \`math.pi\`. \`random.seed\`, \`randint\`, \`choice\`, \`shuffle\` (use \`secrets\` for security).
+- \`datetime\`: \`date(2026, 12, 17)\`, \`date.today()\`, \`date.fromisoformat("...")\`, \`.isoformat()\`, \`.strftime("%A %d %B %Y")\`, \`timedelta(days=30)\`, date differences have \`.days\`.
+- \`statistics.mean\`, \`statistics.median\`. \`json.dumps\` / \`json.loads\` (text), \`json.dump\` / \`json.load\` (files).
+- Your own modules: \`from storage import load_purchases\`. One job per module.
+- \`if __name__ == "__main__": main()\` runs only when the file is run directly.
+- \`__pycache__\` holds compiled modules; ignore it (it's in \`.gitignore\`).
+- pennywise final: \`storage.py\` (CSV), \`report.py\` (totals and report text), \`pennywise.py\` (menu and input).
+
+#### Words to know
+- **Module:** a file of Python code that can be imported.
+- **Standard library:** the modules that come with Python.
+- **Import:** to make a module's code available in your program.
+- **\`__name__\`:** a special variable that is \`"__main__"\` when a file is run directly.
+- **JSON:** a text format for data, shaped like dictionaries and lists.
+- **Median:** the middle value of sorted data.
+- **README:** a file that explains what a project does and how to use it.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_10_03',
+            section_id: 'sec_pyb_10',
+            title: '10.3 Practice lab: files, errors and modules',
+            type: 'article',
+            summary: 'Eleven exercises on files, CSV, JSON, exceptions and modules: a goals file, safe division, dates, file statistics, grades in a CSV file, raising your own errors, a settings file, your own module, reading a log, listing a month’s purchases and merging two files.',
+            implementation_tip: 'Catch specific exceptions such as ValueError and FileNotFoundError. A bare except catches your own typing mistakes too, and hides real bugs.',
+            content: `### Practice lab: files, errors and modules
+
+This final lab practises reading and writing files, CSV and JSON, handling exceptions, the standard library, and organising code into modules. Most exercises create the files they need first, so you can run them anywhere. Exercise 8 uses two files, so do it on your own computer; the rest also work in the ReactJav sandbox, where files last until you reload the page.
+
+Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Goals file.** Write three goals to \`goals.txt\`, one per line. Then read the file back and print each goal numbered from 1. Finally, append a fourth goal and print how many lines the file has now.
+
+\`\`\`text
+1. Finish Python 1
+2. Build a quiz game
+3. Read about pandas
+The file now has 4 lines
+\`\`\`
+
+*Hint:* mode \`"w"\` to write, \`"a"\` to append. \`len(f.readlines())\` counts lines.
+
+**Exercise 2: Divide safely.** Ask for two whole numbers and print the first divided by the second. Use \`try\`/\`except\` to handle both kinds of problem: something that isn't a whole number (\`ValueError\`), and dividing by zero (\`ZeroDivisionError\`), with a different message for each.
+
+\`\`\`text
+First number: 10
+Second number: 0
+You can't divide by zero.
+\`\`\`
+
+*Hint:* one \`try\` block, two \`except\` blocks.
+
+**Exercise 3: Days until.** Use \`datetime\` to print the weekday of a date the user types (as \`YYYY-MM-DD\`), and how many days that is from 2026-12-17. If the date isn't valid, such as \`2026-02-30\`, say so.
+
+\`\`\`text
+Date: 2027-01-01
+That's a Friday, 15 days after 2026-12-17.
+\`\`\`
+
+*Hint:* \`date.fromisoformat(text)\` raises a \`ValueError\` for a bad date. \`strftime("%A")\` gives the weekday.
+
+#### Core
+
+**Exercise 4: Count a file.** Write a function \`file_stats(path)\` that returns the number of lines, words and characters in a text file, as a tuple. Create a small file to test it on, and test what happens if the file doesn't exist: the function should return \`None\`.
+
+\`\`\`text
+Lines: 3, words: 12, characters: 71
+None
+\`\`\`
+
+*Hint:* read the whole file with \`.read_text()\`; \`.splitlines()\` gives the lines and \`.split()\` the words.
+
+**Exercise 5: Grades in a CSV file.** Write this dictionary of students and marks to \`grades.csv\` with a header row \`name,mark\`. Then read the file back with \`csv.DictReader\` and print the class average to 1 decimal place and the top student.
+
+\`\`\`python
+marks = {"Amara": 82, "Sam": 64, "Priya": 91, "Tom": 58}
+\`\`\`
+
+\`\`\`text
+Average: 73.8
+Top: Priya (91)
+\`\`\`
+
+*Hint:* \`csv.writer\` and \`.writerow([...])\` write lists; \`DictReader\` gives strings, so convert the marks with \`int\`.
+
+**Exercise 6: Raise your own error.** Write \`parse_amount(text)\` that returns the text as a float, but raises a \`ValueError\` with a clear message if it's not a number, or if it's below zero. Then call it on several inputs inside \`try\`/\`except\`, printing either the amount or the message.
+
+\`\`\`text
+12.50 -> 12.5
+-3 -> amount can't be negative: -3
+ten -> not a number: 'ten'
+\`\`\`
+
+*Hint:* catch the \`ValueError\` from \`float()\` inside the function, then \`raise ValueError(f"not a number: {text!r}")\`.
+
+**Exercise 7: Settings in JSON.** Write \`load_settings(path)\` that returns the settings saved in a JSON file, or a dictionary of defaults if the file doesn't exist. Write \`save_settings(path, settings)\` too. Show that the defaults are used the first time, then change a setting, save it and load it again.
+
+\`\`\`text
+{'currency': '', 'weekly_budget': 150}
+{'currency': '', 'weekly_budget': 175}
+\`\`\`
+
+*Hint:* \`json.dump(settings, f, indent=2)\` and \`json.load(f)\`; catch \`FileNotFoundError\`.
+
+**Exercise 8: Your own module.** Make a folder with two files. In \`helpers.py\`, put two functions, \`to_money(amount)\` (returns text with 2 decimal places) and \`is_leap(year)\`, plus some \`assert\` tests under \`if __name__ == "__main__":\`. In \`main.py\`, import both functions and use them. Check that running \`main.py\` doesn't run the tests, and that running \`helpers.py\` does.
+
+*Hint:* \`from helpers import to_money, is_leap\`.
+
+#### Challenge
+
+**Exercise 9: Read a log.** Programs often write **log files**, one event per line, starting with a level such as \`INFO\`, \`WARNING\` or \`ERROR\`. Create this log, then count the lines of each level and list the error messages.
+
+\`\`\`text
+INFO Started pennywise
+INFO Loaded 42 purchases
+WARNING Skipped line 7: bad amount
+ERROR Could not open budgets.json
+INFO Report printed
+ERROR Disk full while saving
+\`\`\`
+
+\`\`\`text
+INFO: 3
+WARNING: 1
+ERROR: 2
+Errors:
+  Could not open budgets.json
+  Disk full while saving
+\`\`\`
+
+*Hint:* \`line.split(" ", 1)\` splits only at the first space, giving the level and the rest of the message.
+
+**Exercise 10: List a month's purchases.** Add a function to pennywise's \`report.py\`: \`list_purchases(purchases, month)\` returns the month's purchases as lines of text, **sorted by date**, each showing the date, category, description and amount. Test it with \`assert\` on a small list before printing.
+
+\`\`\`text
+2026-12-03  food       Groceries        48.60
+2026-12-05  transport  Bus pass         65.00
+2026-12-12  fun        Concert         135.00
+\`\`\`
+
+*Hint:* filter with \`startswith(month)\`, sort with \`key=lambda p: p["date"]\`, build a list of f-string lines.
+
+**Exercise 11: Merge two files.** Amara kept purchases on two devices, so she has two CSV files with some purchases in both. Merge them into \`merged.csv\` with no duplicates, sorted by date, and say how many duplicates were removed.
+
+*Hint:* turn each row into a tuple, \`(row["date"], row["category"], row["description"], row["amount"])\`, and add it to a **set**, which drops exact duplicates. Then sort the set and write it out.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+goals = ["Finish Python 1", "Build a quiz game", "Read about pandas"]
+with open("goals.txt", "w", encoding="utf-8") as f:
+    for goal in goals:
+        f.write(goal + "\\n")
+
+with open("goals.txt", encoding="utf-8") as f:
+    for n, line in enumerate(f, start=1):
+        print(f"{n}. {line.strip()}")
+
+with open("goals.txt", "a", encoding="utf-8") as f:
+    f.write("Learn to use the debugger\\n")
+
+with open("goals.txt", encoding="utf-8") as f:
+    print("The file now has", len(f.readlines()), "lines")
+\`\`\`
+
+\`\`\`text
+1. Finish Python 1
+2. Build a quiz game
+3. Read about pandas
+The file now has 4 lines
+\`\`\`
+
+\`f.writelines(...)\` can write a list in one go, but it doesn't add new lines either, so you'd still need to add \`"\\n"\` to each item.
+
+**Exercise 2**
+
+\`\`\`python
+try:
+    a = int(input("First number: "))
+    b = int(input("Second number: "))
+    print(f"{a} / {b} = {a / b}")
+except ValueError:
+    print("Please type whole numbers only.")
+except ZeroDivisionError:
+    print("You can't divide by zero.")
+\`\`\`
+
+\`\`\`text
+First number: 10
+Second number: 0
+You can't divide by zero.
+\`\`\`
+
+Python checks the \`except\` blocks in order and runs the first one that matches the exception. Here, \`a / b\` raised \`ZeroDivisionError\`, so the second block ran.
+
+**Exercise 3**
+
+\`\`\`python
+from datetime import date
+
+today = date(2026, 12, 17)
+typed = input("Date: ").strip()
+try:
+    d = date.fromisoformat(typed)
+except ValueError:
+    print(f"'{typed}' isn't a valid date.")
+else:
+    gap = (d - today).days
+    print(f"That's a {d.strftime('%A')}, {gap} days after {today}.")
+\`\`\`
+
+\`\`\`text
+Date: 2027-01-01
+That's a Friday, 15 days after 2026-12-17.
+\`\`\`
+
+The \`else\` block runs only when the \`try\` block raised no exception, so \`d\` is certain to exist there. A date before 2026-12-17 gives a negative gap; how could you word the message for that case? In a real program, use \`date.today()\` instead of a fixed date.
+
+**Exercise 4**
+
+\`\`\`python
+from pathlib import Path
+
+def file_stats(path):
+    """Return (lines, words, characters) for a text file, or None if it doesn't exist."""
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+    return len(text.splitlines()), len(text.split()), len(text)
+
+Path("sample.txt").write_text("Python reads files\\nline by line\\nand counts words, lines and characters\\n", encoding="utf-8")
+lines, words, chars = file_stats("sample.txt")
+print(f"Lines: {lines}, words: {words}, characters: {chars}")
+print(file_stats("no-such-file.txt"))
+\`\`\`
+
+\`\`\`text
+Lines: 3, words: 12, characters: 71
+None
+\`\`\`
+
+The character count includes the new-line characters at the ends of the lines. Returning \`None\` for a missing file lets the caller decide what to do; raising the exception would also be reasonable. Either way, say which in the docstring.
+
+**Exercise 5**
+
+\`\`\`python
+import csv
+
+marks = {"Amara": 82, "Sam": 64, "Priya": 91, "Tom": 58}
+with open("grades.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["name", "mark"])
+    for name, mark in marks.items():
+        writer.writerow([name, mark])
+
+loaded = {}
+with open("grades.csv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        loaded[row["name"]] = int(row["mark"])
+
+top = max(loaded, key=loaded.get)
+print(f"Average: {sum(loaded.values()) / len(loaded):.1f}")
+print(f"Top: {top} ({loaded[top]})")
+\`\`\`
+
+\`\`\`text
+Average: 73.8
+Top: Priya (91)
+\`\`\`
+
+\`csv.writer\` writes lists; \`csv.DictWriter\` writes dictionaries. Either produces the same file. Reading the marks back as strings and forgetting \`int\` would make \`max\` compare them as text, which works by luck here but would rank \`"9"\` above \`"85"\`.
+
+**Exercise 6**
+
+\`\`\`python
+def parse_amount(text):
+    """Return text as a float of 0 or more. Raise ValueError otherwise."""
+    try:
+        amount = float(text)
+    except ValueError:
+        raise ValueError(f"not a number: {text!r}")
+    if amount < 0:
+        raise ValueError(f"amount can't be negative: {text}")
+    return amount
+
+for text in ["12.50", "-3", "ten"]:
+    try:
+        print(text, "->", parse_amount(text))
+    except ValueError as e:
+        print(text, "->", e)
+\`\`\`
+
+\`\`\`text
+12.50 -> 12.5
+-3 -> amount can't be negative: -3
+ten -> not a number: 'ten'
+\`\`\`
+
+The function's job is to decide what counts as a valid amount; the caller's job is to decide what to do about an invalid one, whether to print, ask again or skip a row. Raising exceptions with clear messages keeps those jobs apart.
+
+**Exercise 7**
+
+\`\`\`python
+import json
+from pathlib import Path
+
+DEFAULTS = {"currency": "", "weekly_budget": 150}
+
+def load_settings(path):
+    """Return the settings in a JSON file, or a copy of the defaults if there's no file."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return DEFAULTS.copy()
+
+def save_settings(path, settings):
+    """Save settings to a JSON file."""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(settings, f, indent=2)
+
+Path("settings.json").unlink(missing_ok=True)
+settings = load_settings("settings.json")
+print(settings)
+settings["weekly_budget"] = 175
+save_settings("settings.json", settings)
+print(load_settings("settings.json"))
+\`\`\`
+
+\`\`\`text
+{'currency': '', 'weekly_budget': 150}
+{'currency': '', 'weekly_budget': 175}
+\`\`\`
+
+\`DEFAULTS.copy()\` matters: returning \`DEFAULTS\` itself would let the caller change the defaults by accident, the shared-object problem from Module 7. Open \`settings.json\` to see the JSON text; it's easy for people to read and edit too.
+
+**Exercise 8**
+
+\`helpers.py\`:
+
+\`\`\`python
+"""Small helper functions."""
+
+
+def to_money(amount):
+    """Return amount as text with 2 decimal places."""
+    return f"{amount:.2f}"
+
+
+def is_leap(year):
+    """Return True if year is a leap year."""
+    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0
+
+
+if __name__ == "__main__":
+    assert to_money(3) == "3.00"
+    assert is_leap(2024) and not is_leap(1900) and is_leap(2000)
+    print("helpers: all tests passed")
+\`\`\`
+
+\`main.py\`:
+
+\`\`\`python
+from helpers import is_leap, to_money
+
+print("Total:", to_money(55.7))
+print("2028 is a leap year:", is_leap(2028))
+\`\`\`
+
+Running \`python main.py\` prints \`Total: 55.70\` and \`2028 is a leap year: True\`, but not the test message, because inside \`helpers\`, \`__name__\` is \`"helpers"\`. Running \`python helpers.py\` prints \`helpers: all tests passed\`. Keeping quick tests in the module itself like this is a handy habit until you learn pytest in Python 2.
+
+**Exercise 9**
+
+\`\`\`python
+from pathlib import Path
+
+log = """INFO Started pennywise
+INFO Loaded 42 purchases
+WARNING Skipped line 7: bad amount
+ERROR Could not open budgets.json
+INFO Report printed
+ERROR Disk full while saving
+"""
+Path("app.log").write_text(log, encoding="utf-8")
+
+counts = {}
+errors = []
+with open("app.log", encoding="utf-8") as f:
+    for line in f:
+        level, message = line.strip().split(" ", 1)
+        counts[level] = counts.get(level, 0) + 1
+        if level == "ERROR":
+            errors.append(message)
+
+for level, n in counts.items():
+    print(f"{level}: {n}")
+print("Errors:")
+for message in errors:
+    print(" ", message)
+\`\`\`
+
+\`\`\`text
+INFO: 3
+WARNING: 1
+ERROR: 2
+Errors:
+  Could not open budgets.json
+  Disk full while saving
+\`\`\`
+
+\`split(" ", 1)\` splits at the first space only, so the message keeps its own spaces. A blank line in the file would make the unpacking fail; \`if not line.strip(): continue\` at the top of the loop would skip it. Reading logs like this is real, everyday work for developers.
+
+**Exercise 10**
+
+\`\`\`python
+def list_purchases(purchases, month):
+    """Return the month's purchases as lines of text, sorted by date."""
+    chosen = [p for p in purchases if p["date"].startswith(month)]
+    lines = []
+    for p in sorted(chosen, key=lambda p: p["date"]):
+        lines.append(f"{p['date']}  {p['category']:<11}{p['description']:<15}{p['amount']:>7.2f}")
+    return lines
+
+purchases = [
+    {"date": "2026-12-12", "category": "fun", "description": "Concert", "amount": 135.0},
+    {"date": "2026-12-03", "category": "food", "description": "Groceries", "amount": 48.6},
+    {"date": "2026-11-30", "category": "food", "description": "Old one", "amount": 10.0},
+    {"date": "2026-12-05", "category": "transport", "description": "Bus pass", "amount": 65.0},
+]
+
+assert list_purchases([], "2026-12") == []
+assert len(list_purchases(purchases, "2026-12")) == 3
+assert list_purchases(purchases, "2026-12")[0].startswith("2026-12-03")
+
+for line in list_purchases(purchases, "2026-12"):
+    print(line)
+\`\`\`
+
+\`\`\`text
+2026-12-03  food       Groceries        48.60
+2026-12-05  transport  Bus pass         65.00
+2026-12-12  fun        Concert         135.00
+\`\`\`
+
+Dates stored as \`YYYY-MM-DD\` text sort correctly as plain strings, which is one more reason to use that format. To add it to pennywise, put the function in \`report.py\`, import it in \`pennywise.py\`, and add a menu option that prints the lines.
+
+**Exercise 11**
+
+\`\`\`python
+import csv
+
+FIELDS = ["date", "category", "description", "amount"]
+
+def write_rows(path, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(FIELDS)
+        writer.writerows(rows)
+
+# two sample files, with two purchases in both
+write_rows("phone.csv", [("2026-12-03", "food", "Groceries", "48.6"), ("2026-12-05", "transport", "Bus pass", "65.0"), ("2026-12-12", "fun", "Concert", "135.0")])
+write_rows("laptop.csv", [("2026-12-05", "transport", "Bus pass", "65.0"), ("2026-12-01", "bills", "Phone", "18.0"), ("2026-12-12", "fun", "Concert", "135.0")])
+
+merged = set()
+total_rows = 0
+for path in ["phone.csv", "laptop.csv"]:
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            merged.add(tuple(row[field] for field in FIELDS))
+            total_rows += 1
+
+write_rows("merged.csv", sorted(merged))
+print(f"Read {total_rows} rows, wrote {len(merged)}, removed {total_rows - len(merged)} duplicates")
+with open("merged.csv", encoding="utf-8") as f:
+    print(f.read().strip())
+\`\`\`
+
+\`\`\`text
+Read 6 rows, wrote 4, removed 2 duplicates
+date,category,description,amount
+2026-12-01,bills,Phone,18.0
+2026-12-03,food,Groceries,48.6
+2026-12-05,transport,Bus pass,65.0
+2026-12-12,fun,Concert,135.0
+\`\`\`
+
+Tuples can go in a set because they're immutable; dictionaries can't. \`sorted\` on tuples compares the first item (the date) first, so the merged file comes out in date order. Note that this only removes **exact** duplicates: \`65.0\` and \`65\` would count as different. Converting the amounts to numbers before comparing would catch that.`,
+            lecture_notes: `#### Key points
+- \`"w"\` replaces a file, \`"a"\` appends; neither adds new lines for you.
+- One \`try\` can have several \`except\` blocks; the first matching one runs.
+- \`try\` / \`except\` / \`else\`: the \`else\` block runs only if no exception happened.
+- \`date.fromisoformat\` raises \`ValueError\` for invalid dates such as 30 February.
+- Returning \`None\`, or raising, for a missing file are both fine; document which.
+- CSV values are strings: convert before comparing or adding.
+- Functions should raise \`ValueError\` with clear messages; callers decide how to handle them.
+- Return a copy of default settings, not the shared dictionary.
+- Code under \`if __name__ == "__main__":\` runs only when the module is run directly, which is a handy place for quick tests.
+- \`line.split(" ", 1)\` splits once. \`YYYY-MM-DD\` strings sort in date order.
+- Sets of tuples remove exact duplicate rows; sorting tuples compares their first items first.
+
+#### Words to know
+- **Log file:** a file where a program records events as it runs, one per line.
+- **Settings file:** a file that stores a program's options between runs, often in JSON.
+- **Merge:** combine two collections of data into one.`,
+            duration_seconds: 2400,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyb_10_04',
+            section_id: 'sec_pyb_10',
+            title: '10.4 Module 10 quiz',
+            type: 'quiz',
+            summary: 'Five questions on files, exceptions and modules. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyb_46',
+                lesson_id: 'les_pyb_10_04',
+                question: 'Why open files with with open(...) as f:?',
+                options: [
+                  'It makes the file load faster',
+                  'It lets two programs share the file',
+                  'It closes the file automatically, even after an error',
+                  'It creates a backup copy of the file before any changes',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyb_47',
+                lesson_id: 'les_pyb_10_04',
+                question: 'What type are the values csv.DictReader gives you?',
+                options: [
+                  'Numbers wherever they look like numbers',
+                  'Tuples of numbers and strings',
+                  'Whatever type was written to the file',
+                  'Strings, which you convert as needed',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyb_48',
+                lesson_id: 'les_pyb_10_04',
+                question: 'Which except catches the error from float("ten")?',
+                options: [
+                  'except ValueError:',
+                  'except TypeError:',
+                  'except FileNotFoundError:',
+                  'except ZeroDivisionError:',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyb_49',
+                lesson_id: 'les_pyb_10_04',
+                question: 'When does code under if __name__ == "__main__": run?',
+                options: [
+                  'Every time the file is imported by any other Python file',
+                  'When the file is run directly, but not when imported',
+                  'Only when the code is run inside the sandbox',
+                  'Only when the file is named main.py',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyb_50',
+                lesson_id: 'les_pyb_10_04',
+                question: 'What does from datetime import date let you write?',
+                options: [
+                  'datetime.date.today()',
+                  'import date.today()',
+                  'date.today()',
+                  'datetime.today.date()',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];

@@ -12,6 +12,246 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_pyb_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "Installing Python means installing the interpreter. Covered in Module 1."
+  },
+  "q_pyb_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "Each project gets its own packages, so projects can’t clash. Covered in Module 2."
+  },
+  "q_pyb_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "Convert it with int() or float() before doing sums. Covered in Module 3."
+  },
+  "q_pyb_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Positions start at 0, so index 0 is the first character. Covered in Module 4."
+  },
+  "q_pyb_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "Mixing them up is one of the commonest beginner mistakes. Covered in Module 5."
+  },
+  "q_pyb_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "range stops before the stop value. Covered in Module 6."
+  },
+  "q_pyb_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Dictionaries map keys to values. Covered in Module 8."
+  },
+  "q_pyb_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "return hands a value back; print only shows it. Covered in Module 9."
+  },
+  "q_pyb_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "For example, ask again when the user types a word instead of a number. Covered in Module 10."
+  },
+  "q_pyb_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Each commit is a snapshot you can return to. Covered in Module 2."
+  },
+  "q_pyb_01": {
+    "correct_option_index": 0,
+    "explanation": "You can also turn off the Store shortcut in Manage app execution aliases."
+  },
+  "q_pyb_02": {
+    "correct_option_index": 1,
+    "explanation": "cd .. moves to the parent folder; pwd shows where you are."
+  },
+  "q_pyb_03": {
+    "correct_option_index": 2,
+    "explanation": "A script only shows what you print. The prompt shows every value."
+  },
+  "q_pyb_04": {
+    "correct_option_index": 3,
+    "explanation": "Output appears in the Terminal / Console panel."
+  },
+  "q_pyb_05": {
+    "correct_option_index": 0,
+    "explanation": "Your code draft is saved, but files your program writes are not."
+  },
+  "q_pyb_06": {
+    "correct_option_index": 1,
+    "explanation": "Add .venv/ to .gitignore."
+  },
+  "q_pyb_07": {
+    "correct_option_index": 2,
+    "explanation": "pip install -r requirements.txt recreates them."
+  },
+  "q_pyb_08": {
+    "correct_option_index": 3,
+    "explanation": "A notebook remembers what ran, in the order it ran."
+  },
+  "q_pyb_09": {
+    "correct_option_index": 0,
+    "explanation": "Watch the Variables panel change as you step."
+  },
+  "q_pyb_10": {
+    "correct_option_index": 1,
+    "explanation": "Check what it says by running the code, and never share secrets."
+  },
+  "q_pyb_11": {
+    "correct_option_index": 2,
+    "explanation": "// divides and rounds down. 17 % 5 would give the remainder, 2."
+  },
+  "q_pyb_12": {
+    "correct_option_index": 3,
+    "explanation": "Names can’t start with a digit, contain hyphens or be keywords."
+  },
+  "q_pyb_13": {
+    "correct_option_index": 0,
+    "explanation": "Convert first: float(input(\"Amount: \"))."
+  },
+  "q_pyb_14": {
+    "correct_option_index": 1,
+    "explanation": "sep changes what goes between the values."
+  },
+  "q_pyb_15": {
+    "correct_option_index": 2,
+    "explanation": "The right type (text), but a value float() can’t use."
+  },
+  "q_pyb_16": {
+    "correct_option_index": 3,
+    "explanation": "Negative indexes count from the end; the slice runs to the end."
+  },
+  "q_pyb_17": {
+    "correct_option_index": 0,
+    "explanation": "Assign the result: name = name.upper()."
+  },
+  "q_pyb_18": {
+    "correct_option_index": 1,
+    "explanation": ".2f shows exactly two decimal places."
+  },
+  "q_pyb_19": {
+    "correct_option_index": 2,
+    "explanation": "split gives a list of strings."
+  },
+  "q_pyb_20": {
+    "correct_option_index": 3,
+    "explanation": "strip removes the outer spaces; lower makes the case consistent."
+  },
+  "q_pyb_21": {
+    "correct_option_index": 0,
+    "explanation": "Convert the text first: int(\"40\") == 40 is True."
+  },
+  "q_pyb_22": {
+    "correct_option_index": 1,
+    "explanation": "Python runs only the first true branch."
+  },
+  "q_pyb_23": {
+    "correct_option_index": 2,
+    "explanation": "The block under if must be indented, usually by 4 spaces."
+  },
+  "q_pyb_24": {
+    "correct_option_index": 3,
+    "explanation": "The empty string is falsy; any non-empty string is truthy."
+  },
+  "q_pyb_25": {
+    "correct_option_index": 1,
+    "explanation": "A conditional expression chooses between two values."
+  },
+  "q_pyb_26": {
+    "correct_option_index": 2,
+    "explanation": "A negative step counts down, stopping before 0."
+  },
+  "q_pyb_27": {
+    "correct_option_index": 3,
+    "explanation": "continue is the one that skips to the next iteration."
+  },
+  "q_pyb_28": {
+    "correct_option_index": 0,
+    "explanation": "You don’t know how many tries it will take, only when to stop."
+  },
+  "q_pyb_29": {
+    "correct_option_index": 1,
+    "explanation": "In the sandbox, reload the tab instead; your code is kept."
+  },
+  "q_pyb_30": {
+    "correct_option_index": 2,
+    "explanation": "1 + 2 + 3: range(1, 4) stops before 4."
+  },
+  "q_pyb_31": {
+    "correct_option_index": 3,
+    "explanation": "b = a makes a second name for the same list. Use a.copy() for a separate one."
+  },
+  "q_pyb_32": {
+    "correct_option_index": 0,
+    "explanation": "a.sort() returns None."
+  },
+  "q_pyb_33": {
+    "correct_option_index": 1,
+    "explanation": "range(4) is 0 to 3, and each is squared."
+  },
+  "q_pyb_34": {
+    "correct_option_index": 2,
+    "explanation": "Use lists for collections that grow or change."
+  },
+  "q_pyb_35": {
+    "correct_option_index": 3,
+    "explanation": "The right side is built first, then unpacked."
+  },
+  "q_pyb_36": {
+    "correct_option_index": 0,
+    "explanation": "get returns the default when the key is missing."
+  },
+  "q_pyb_37": {
+    "correct_option_index": 1,
+    "explanation": "The first time a word appears, get gives 0."
+  },
+  "q_pyb_38": {
+    "correct_option_index": 2,
+    "explanation": "items() gives (key, value) pairs to unpack."
+  },
+  "q_pyb_39": {
+    "correct_option_index": 3,
+    "explanation": "A set keeps only one of each item."
+  },
+  "q_pyb_40": {
+    "correct_option_index": 0,
+    "explanation": "Membership checks in a set are fast, even for huge sets."
+  },
+  "q_pyb_41": {
+    "correct_option_index": 1,
+    "explanation": "f prints 8 but returns nothing, so it returns None."
+  },
+  "q_pyb_42": {
+    "correct_option_index": 2,
+    "explanation": "Parameters receive the arguments passed in a call."
+  },
+  "q_pyb_43": {
+    "correct_option_index": 3,
+    "explanation": "Parameters with defaults must come after those without."
+  },
+  "q_pyb_44": {
+    "correct_option_index": 0,
+    "explanation": "Return the value instead."
+  },
+  "q_pyb_45": {
+    "correct_option_index": 1,
+    "explanation": "assert stops the program when the check fails."
+  },
+  "q_pyb_46": {
+    "correct_option_index": 2,
+    "explanation": "Always open files with with."
+  },
+  "q_pyb_47": {
+    "correct_option_index": 3,
+    "explanation": "Convert amounts with float() or int()."
+  },
+  "q_pyb_48": {
+    "correct_option_index": 0,
+    "explanation": "float() of bad text raises ValueError."
+  },
+  "q_pyb_49": {
+    "correct_option_index": 1,
+    "explanation": "It lets a file be both a program and a module."
+  },
+  "q_pyb_50": {
+    "correct_option_index": 2,
+    "explanation": "from ... import brings the name itself into your program."
+  },
   "q_aga_pre_1": {
     "correct_option_index": 0,
     "explanation": "The model decides what to do next, and your code carries it out. Covered in Module 1."
@@ -3523,6 +3763,206 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "pyb_q_01": {
+    "correct_option_index": 2,
+    "explanation": "pwd prints the current directory."
+  },
+  "pyb_q_02": {
+    "correct_option_index": 3,
+    "explanation": "It is the Python prompt (the REPL). Leave it with exit()."
+  },
+  "pyb_q_03": {
+    "correct_option_index": 0,
+    "explanation": "On Windows, py or python; on macOS and Linux, python3."
+  },
+  "pyb_q_04": {
+    "correct_option_index": 1,
+    "explanation": "Change it with Python: Select Interpreter."
+  },
+  "pyb_q_05": {
+    "correct_option_index": 2,
+    "explanation": "Save first if you want to keep your own code."
+  },
+  "pyb_q_06": {
+    "correct_option_index": 3,
+    "explanation": "Activate the environment, or select its interpreter in VS Code."
+  },
+  "pyb_q_07": {
+    "correct_option_index": 0,
+    "explanation": "Then activate it, so the prompt shows (.venv)."
+  },
+  "pyb_q_08": {
+    "correct_option_index": 1,
+    "explanation": "uv creates the environment if needed; no activating required."
+  },
+  "pyb_q_09": {
+    "correct_option_index": 2,
+    "explanation": "Then git commit -m \"message\" saves the snapshot."
+  },
+  "pyb_q_10": {
+    "correct_option_index": 3,
+    "explanation": "The ! runs a terminal command in the notebook."
+  },
+  "pyb_q_11": {
+    "correct_option_index": 0,
+    "explanation": "/ always gives a float: 5.0."
+  },
+  "pyb_q_12": {
+    "correct_option_index": 1,
+    "explanation": "Multiplication happens before addition."
+  },
+  "pyb_q_13": {
+    "correct_option_index": 2,
+    "explanation": "+= adds to the current value."
+  },
+  "pyb_q_14": {
+    "correct_option_index": 3,
+    "explanation": "int() won’t take text with a decimal point; use float()."
+  },
+  "pyb_q_15": {
+    "correct_option_index": 0,
+    "explanation": "Python often suggests the name you meant."
+  },
+  "pyb_q_16": {
+    "correct_option_index": 1,
+    "explanation": "The space counts as a character."
+  },
+  "pyb_q_17": {
+    "correct_option_index": 2,
+    "explanation": "From index 1 up to, but not including, index 4."
+  },
+  "pyb_q_18": {
+    "correct_option_index": 3,
+    "explanation": "replace returns a new string with every match replaced."
+  },
+  "pyb_q_19": {
+    "correct_option_index": 0,
+    "explanation": "> right-aligns in the given width."
+  },
+  "pyb_q_20": {
+    "correct_option_index": 1,
+    "explanation": "Build a new string: word = \"P\" + word[1:]."
+  },
+  "pyb_q_21": {
+    "correct_option_index": 2,
+    "explanation": "A chained comparison: both parts are true."
+  },
+  "pyb_q_22": {
+    "correct_option_index": 3,
+    "explanation": "or needs only one of them to be true."
+  },
+  "pyb_q_23": {
+    "correct_option_index": 0,
+    "explanation": "Round both sides, or use math.isclose."
+  },
+  "pyb_q_24": {
+    "correct_option_index": 1,
+    "explanation": "The first true branch runs, or else runs if none are true."
+  },
+  "pyb_q_25": {
+    "correct_option_index": 2,
+    "explanation": "Check the highest threshold first."
+  },
+  "pyb_q_26": {
+    "correct_option_index": 3,
+    "explanation": "range(5) gives 0, 1, 2, 3, 4."
+  },
+  "pyb_q_27": {
+    "correct_option_index": 0,
+    "explanation": "Make sure anything the condition depends on still changes."
+  },
+  "pyb_q_28": {
+    "correct_option_index": 1,
+    "explanation": "1, 2, 4, 8, 16, 32: the loop stops when n is no longer below 20."
+  },
+  "pyb_q_29": {
+    "correct_option_index": 2,
+    "explanation": "for suits each item, or a known number of times."
+  },
+  "pyb_q_30": {
+    "correct_option_index": 3,
+    "explanation": "The inner loop runs fully for each outer iteration."
+  },
+  "pyb_q_31": {
+    "correct_option_index": 0,
+    "explanation": "append adds one item at the end."
+  },
+  "pyb_q_32": {
+    "correct_option_index": 1,
+    "explanation": "pop(0) removes the first item instead."
+  },
+  "pyb_q_33": {
+    "correct_option_index": 2,
+    "explanation": "The if keeps only matching items."
+  },
+  "pyb_q_34": {
+    "correct_option_index": 3,
+    "explanation": "zip pairs items by position."
+  },
+  "pyb_q_35": {
+    "correct_option_index": 0,
+    "explanation": "Tuples are immutable."
+  },
+  "pyb_q_36": {
+    "correct_option_index": 1,
+    "explanation": "Use \"rent\" in d, or d.get(\"rent\", 0)."
+  },
+  "pyb_q_37": {
+    "correct_option_index": 2,
+    "explanation": "Assigning to an existing key replaces its value."
+  },
+  "pyb_q_38": {
+    "correct_option_index": 3,
+    "explanation": "Keys must be immutable."
+  },
+  "pyb_q_39": {
+    "correct_option_index": 0,
+    "explanation": "& is the intersection: items in both."
+  },
+  "pyb_q_40": {
+    "correct_option_index": 1,
+    "explanation": "Make an empty set with set()."
+  },
+  "pyb_q_41": {
+    "correct_option_index": 2,
+    "explanation": "Every function returns something; without return it is None."
+  },
+  "pyb_q_42": {
+    "correct_option_index": 3,
+    "explanation": "The default is used when no greeting is passed."
+  },
+  "pyb_q_43": {
+    "correct_option_index": 0,
+    "explanation": "Use items=None and create a new list inside."
+  },
+  "pyb_q_44": {
+    "correct_option_index": 1,
+    "explanation": "key is a function used to compare items."
+  },
+  "pyb_q_45": {
+    "correct_option_index": 2,
+    "explanation": "Lists and dictionaries are passed as the same object."
+  },
+  "pyb_q_46": {
+    "correct_option_index": 3,
+    "explanation": "Use \"a\" to append instead."
+  },
+  "pyb_q_47": {
+    "correct_option_index": 0,
+    "explanation": "The csv module’s documentation asks for it."
+  },
+  "pyb_q_48": {
+    "correct_option_index": 1,
+    "explanation": "Path(path).exists() is another way to check first."
+  },
+  "pyb_q_49": {
+    "correct_option_index": 2,
+    "explanation": "Raise clear errors; let callers decide how to handle them."
+  },
+  "pyb_q_50": {
+    "correct_option_index": 3,
+    "explanation": "json.loads turns the text back into Python data."
+  },
   "aga_q_01": {
     "correct_option_index": 0,
     "explanation": "The model proposes; your code acts and returns the result."
