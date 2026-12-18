@@ -178,21 +178,6 @@ export default function CookiePolicyPage() {
             <Cookie size={13} />
             Cookie Governance
           </span>
-          <span style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.35rem',
-            padding: '0.3rem 0.75rem',
-            borderRadius: '9999px',
-            background: 'color-mix(in srgb, var(--success) 12%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
-            color: 'var(--success)',
-            fontSize: '0.8125rem',
-            fontWeight: 600,
-          }}>
-            <CheckCircle2 size={12} />
-            GDPR & ePrivacy Compliant
-          </span>
         </div>
 
         <h1 style={{

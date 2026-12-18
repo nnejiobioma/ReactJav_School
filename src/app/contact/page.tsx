@@ -3,8 +3,9 @@
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Check, Copy, ExternalLink, Mail, MessageSquare, Send } from 'lucide-react';
-import { getTutoringWhatsAppUrl, getWhatsAppUrl, TUTORING_WHATSAPP_DISPLAY } from '@/data/academyTracks';
+import { Check, Copy, ExternalLink, Mail, Send } from 'lucide-react';
+import { getTutoringWhatsAppUrl, getWhatsAppUrl } from '@/data/academyTracks';
+import WhatsAppIcon from '@/components/common/WhatsAppIcon';
 
 const EMAIL = 'reactjav@gmail.com';
 
@@ -68,7 +69,7 @@ export default function ContactPage() {
   const topicLabel = TOPICS.find((t) => t.value === form.topic)?.label || 'General question';
   const whatsappUrl = form.topic === 'tutoring'
     ? getTutoringWhatsAppUrl()
-    : getWhatsAppUrl('Hello ReactJav 👋 I have a question.');
+    : getWhatsAppUrl();
 
   const copyEmail = async () => {
     try {
@@ -120,11 +121,11 @@ export default function ContactPage() {
           </div>
         </div>
         <div style={card}>
-          <MessageSquare size={22} color="var(--success)" aria-hidden="true" />
+          <WhatsAppIcon size={22} color="#25D366" />
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.75rem 0 0.25rem' }}>WhatsApp</h2>
           <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '0 0 1rem' }}>Quick questions, and help choosing a course or tutoring track.</p>
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{ gap: '0.4rem' }}>
-            Chat on WhatsApp ({TUTORING_WHATSAPP_DISPLAY}) <ExternalLink size={14} aria-hidden="true" />
+            <WhatsAppIcon size={16} /> Chat on WhatsApp <ExternalLink size={14} aria-hidden="true" />
           </a>
         </div>
       </section>

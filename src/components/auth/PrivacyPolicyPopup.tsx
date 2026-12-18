@@ -8,6 +8,7 @@ import { LocalDataService } from '@/lib/supabase/client';
 /** Sign-out code (and the auth SDKs it uses) loads only when someone signs out. */
 const signOutUser = async () => (await import('@/lib/firebase/auth')).signOutFirebase();
 import { setCookie } from '@/lib/cookies';
+import { needsPrivacyAcceptance } from '@/lib/privacyPolicy';
 
 /** The short version of the Privacy Policy, as on the /privacy page. */
 const POLICY_POINTS = [
@@ -27,8 +28,9 @@ export default function PrivacyPolicyPopup() {
     const user = LocalDataService.getCurrentUser();
     setCurrentUser(user);
 
-    // If user is authenticated and has NOT accepted privacy policy yet, open modal
-    if (user && user.id !== 'guest' && user.privacy_accepted !== true) {
+    // Ask signed-in users who have not accepted the current policy yet,
+    // including those who accepted an older version.
+    if (user && user.id !== 'guest' && needsPrivacyAcceptance(user)) {
       setIsOpen(true);
     } else {
       setIsOpen(false);

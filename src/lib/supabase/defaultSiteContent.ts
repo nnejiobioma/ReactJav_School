@@ -95,19 +95,18 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     ],
   },
   direct_tutoring: {
-    badge: '1-on-1 Direct AI Tutoring',
-    eyebrow: 'ReactJav AI Academy Tracks & Learning Pathways',
-    title: 'Prefer Dedicated 1-on-1 AI Mentorship?',
-    description: 'Explore our personalized 1-on-1 tutoring tracks modeled for learners of all backgrounds. From AI Basics and Prompt Engineering to RLHF Data Annotation and Large Language Models, every session is a live screen-pairing experience with an expert AI mentor.',
-    zone_1_title: 'Zone 01: AI Foundations & Literacy',
-    zone_1_desc: 'AI Basics, Generative AI Workflows, Prompt Engineering Fundamentals & Responsible AI.',
-    zone_2_title: 'Zone 02: Data Annotation & LLMs',
-    zone_2_desc: 'RLHF Data Annotation, SFT Golden Datasets, Transformer Architecture & Intro to LLMs.',
-    zone_3_title: 'Bespoke AI Career Roadmaps',
-    zone_3_desc: 'Customized 1-on-1 coaching tailored for remote AI annotation exams, LLM projects, or workplace AI adoption.',
-    cta_primary_text: 'Explore AI Academy Tracks',
-    cta_whatsapp_text: 'Contact for Direct Tutoring',
-    whatsapp_number: '+358 0465695068',
+    badge: '1-on-1 tutoring',
+    eyebrow: 'Live lessons with your own tutor',
+    title: 'Prefer learning with a personal tutor?',
+    description: 'One-hour live online lessons, one learner at a time, for ages 5 and up. Choose a track, send a request, and we will contact you to arrange lesson times.',
+    zone_1_title: 'Starting out',
+    zone_1_desc: 'Junior Dev Track (ages 5–10), Logic & Problem Solving, and Python Programming.',
+    zone_2_title: 'Building real projects',
+    zone_2_desc: 'Web Development, App Development, Digital Design, and Working as a Developer.',
+    zone_3_title: 'Build your own track',
+    zone_3_desc: 'Tell us what the learner wants to learn, such as schoolwork or a project, and we plan the lessons around it.',
+    cta_primary_text: 'See the tutoring tracks',
+    cta_whatsapp_text: 'Chat on WhatsApp',
   },
   testimonials: {
     eyebrow: 'Transformation in Action',
@@ -190,7 +189,6 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     cta_primary_text: 'Book 1-on-1 Discovery Chat',
     cta_secondary_text: 'Explore AI Learning Zones',
     cta_whatsapp_text: 'Contact for Tutoring',
-    whatsapp_number: '+358 0465695068',
   },
   tutoring_zones: {
     zone_1_badge: 'Zone 01',
@@ -232,7 +230,6 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     subtitle: 'Every journey begins with a complimentary 20-minute discovery chat. We evaluate your current experience and design a customized 1-on-1 AI skill development plan.',
     cta_primary_text: 'Book Discovery Chat',
     cta_whatsapp_text: 'Contact for Tutoring',
-    whatsapp_number: '+358 0465695068',
   },
 };
 
@@ -256,11 +253,17 @@ function fixBrandSpelling(value: any): any {
 export function withSiteContentDefaults(saved: any): SiteContentConfig {
   if (!saved || typeof saved !== 'object') return DEFAULT_SITE_CONTENT;
   const parsed = fixBrandSpelling(saved);
+  // The WhatsApp number is kept on the server (src/app/whatsapp/route.ts),
+  // so a saved copy must never reach the page.
   for (const key of ['direct_tutoring', 'tutoring_hero', 'tutoring_bottom_cta'] as const) {
-    if (parsed[key]?.whatsapp_number?.includes('35465695068')) {
+    if (parsed[key] && 'whatsapp_number' in parsed[key]) {
       parsed[key] = { ...parsed[key] };
       delete parsed[key].whatsapp_number;
     }
+  }
+  // The home tutoring section once listed the old AI tracks ("Zone 01: ...").
+  if (/^Zone 0\d/i.test(parsed.direct_tutoring?.zone_1_title || '')) {
+    parsed.direct_tutoring = { ...DEFAULT_SITE_CONTENT.direct_tutoring };
   }
   if (parsed.hero?.metric_3_value === '54+') {
     parsed.hero = { ...parsed.hero };
