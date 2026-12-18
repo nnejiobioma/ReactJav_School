@@ -21,6 +21,7 @@ import { formatCurrency } from '@/lib/utils';
 import { PASS_PLANS, PASS_PLAN_LIST, PassPlanId, isPassPlanId } from '@/lib/passes';
 import AccessGuard from '@/components/auth/AccessGuard';
 import BankTransferDetails from '@/components/checkout/BankTransferDetails';
+import styles from './subscribe.module.css';
 
 function SubscribeContent() {
   const router = useRouter();
@@ -38,6 +39,7 @@ function SubscribeContent() {
   const [selectedPlan, setSelectedPlan] = useState<PassPlanId>(isPassPlanId(planParam) ? planParam : 'monthly');
   const plan = PASS_PLANS[selectedPlan];
   const [activePass, setActivePass] = useState<{ name: string; expires_at: string } | null>(null);
+  const [pendingPass, setPendingPass] = useState<{ plan_name: string; payment_date: string } | null>(null);
 
   // Card Form State
   const [transferRef, setTransferRef] = useState('');
@@ -59,6 +61,10 @@ function SubscribeContent() {
     }
     setCurrentUser(user);
     setActivePass(LocalDataService.getActivePass(user));
+    const pending = LocalDataService.getIntranetRequests().find(
+      (r) => r.kind === 'subscription' && r.status === 'pending_approval' && r.user_email?.toLowerCase() === user.email.toLowerCase()
+    );
+    setPendingPass(pending ? { plan_name: pending.plan_name, payment_date: pending.payment_date } : null);
 
     const applyCourses = (allCourses: Course[]) => {
       const availableCourses = allCourses.filter((c) => c.is_published !== false);
@@ -102,10 +108,10 @@ function SubscribeContent() {
         <div className="glass-card" style={{ padding: '3.5rem 2rem' }}>
           <RefreshCw className="animate-spin" size={36} style={{ color: 'var(--primary)', margin: '0 auto 1.5rem' }} />
           <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.65rem' }}>
-            Account Required for Enrolment
+            Please sign in first
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
-            Redirecting to student authentication. Please create an account or sign in to continue with enrolment...
+            Taking you to the sign-in page…
           </p>
         </div>
       </div>
@@ -152,9 +158,17 @@ function SubscribeContent() {
           margin: '0 auto',
           lineHeight: 1.6,
         }}>
-          {`One payment unlocks all ${courseCount || ''} courses${selectedCourse ? `, including ${selectedCourse.title},` : ''} with their final tests and verified certificates, plus Campus Intranet access, for as long as your pass runs. Choose how long you want: 1 month, 3 months or a year. Pay by bank transfer: your pass starts when the registrar confirms it, and it does not renew automatically.`}
+          {`A pass opens all ${courseCount ? `${courseCount} ` : ''}courses${selectedCourse ? `, including ${selectedCourse.title},` : ''} with their final tests and certificates, and the Campus Intranet. You pay once by bank transfer, and it does not renew automatically.`}
         </p>
       </div>
+
+      {!isSuccess && (
+        <ol className={styles.steps} aria-label="How it works">
+          <li><span className={styles.stepNumber}>1</span><span>Choose a pass</span></li>
+          <li><span className={styles.stepNumber}>2</span><span>Make the bank transfer</span></li>
+          <li><span className={styles.stepNumber}>3</span><span>We confirm it, usually within one working day</span></li>
+        </ol>
+      )}
 
       {/* PAYMENT SUBMITTED: waiting for the registrar */}
       {isSuccess && (
@@ -208,18 +222,19 @@ function SubscribeContent() {
             fontSize: '1.05rem',
             fontWeight: 700,
           }}>
-            REF: {generatedRef}
+            <span style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.25rem' }}>Your reference</span>
+            {generatedRef}
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <Link href="/dashboard" className="btn btn-primary btn-lg">
               <GraduationCap size={18} />
-              <span>My Dashboard</span>
+              <span>Go to my dashboard</span>
               <ArrowRight size={18} />
             </Link>
             <Link href="/courses" className="btn btn-outline btn-lg">
               <BookOpen size={18} />
-              <span>Browse Programmes</span>
+              <span>Browse courses</span>
             </Link>
           </div>
         </div>
@@ -228,6 +243,16 @@ function SubscribeContent() {
       {/* COURSE PASS CHOICE */}
       {!isSuccess && (
         <div style={{ maxWidth: '780px', margin: '0 auto 2.5rem' }}>
+          {pendingPass && (
+            <p role="status" className="glass-card" style={{ padding: '0.9rem 1.1rem', marginBottom: '1.25rem', fontSize: '0.9rem', color: 'var(--text-secondary)', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <Clock size={18} color="var(--accent-amber)" aria-hidden="true" style={{ flexShrink: 0 }} />
+              <span>
+                We are checking your payment for the <strong style={{ color: 'var(--text-primary)' }}>{pendingPass.plan_name.toLowerCase()}</strong>
+                {pendingPass.payment_date ? ` (sent ${new Date(pendingPass.payment_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })})` : ''}.
+                {' '}There is nothing more to do. Only send a new one if you made a different transfer.
+              </span>
+            </p>
+          )}
           {activePass && (
             <p role="status" className="glass-card" style={{ padding: '0.9rem 1.1rem', marginBottom: '1.25rem', fontSize: '0.9rem', color: 'var(--text-secondary)', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
               <CheckCircle2 size={18} color="var(--accent-emerald)" aria-hidden="true" style={{ flexShrink: 0 }} />
@@ -294,7 +319,7 @@ function SubscribeContent() {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Award size={16} color="var(--accent-amber)" aria-hidden="true" />
-              <span>Final tests and verified certificates</span>
+              <span>Final tests and certificates</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ShieldCheck size={16} color="var(--accent-emerald)" aria-hidden="true" />
@@ -383,14 +408,14 @@ export default function SubscribePage() {
   return (
     <Suspense fallback={
       <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-        <p style={{ color: 'var(--text-secondary)' }}>Loading Payment Page...</p>
+        <p style={{ color: 'var(--text-secondary)' }}>Loading…</p>
       </div>
     }>
       <TutoringRedirect />
       <AccessGuard
         level="authenticated"
-        pageTitle="Programme Payment Portal"
-        customDescription="Programme tuition checkout and bursar payment processing are restricted to authenticated students and registered applicants. Please sign in to complete your payment."
+        pageTitle="Course passes"
+        customDescription="Please sign in or create an account to buy a course pass."
       >
         <SubscribeContent />
       </AccessGuard>

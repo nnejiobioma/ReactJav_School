@@ -889,11 +889,11 @@ h1, h2, h3, h4, h5, h6 {
    callouts need theme-specific help.
    ========================================================================== */
 
-[data-theme="light"] a:not(.btn):not(.badge):not(.header-logo-link):not(.mobile-nav-link) {
+[data-theme="light"] a:not(.btn):not(.badge):not(.header-logo-link):not(.mobile-nav-link):not(.footer-link) {
   color: var(--primary);
 }
 
-[data-theme="light"] a:not(.btn):not(.badge):not(.header-logo-link):not(.mobile-nav-link):hover {
+[data-theme="light"] a:not(.btn):not(.badge):not(.header-logo-link):not(.mobile-nav-link):not(.footer-link):hover {
   color: var(--primary-hover);
 }
 

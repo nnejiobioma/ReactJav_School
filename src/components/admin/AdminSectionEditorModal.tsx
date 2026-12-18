@@ -1084,22 +1084,12 @@ export default function AdminSectionEditorModal({
           {sectionKey === 'footer' && (
             <>
               <div>
-                <label className="form-label">Brand Tagline / Mission Statement</label>
+                <label className="form-label">Short description (under the logo)</label>
                 <textarea
                   className="form-input"
                   rows={3}
                   value={formData.brand_tagline || ''}
                   onChange={(e) => handleChange('brand_tagline', e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label className="form-label">Mission Badge Tag</label>
-                <input
-                  type="text"
-                  className="form-input"
-                  value={formData.mission_badge || ''}
-                  onChange={(e) => handleChange('mission_badge', e.target.value)}
                 />
               </div>
 
@@ -1115,11 +1105,11 @@ export default function AdminSectionEditorModal({
 
               <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '1rem' }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', display: 'block', marginBottom: '0.75rem' }}>
-                  Alliances & Network Points
+                  Ticked lines under the logo
                 </span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   <div>
-                    <label className="form-label">Alliance 1</label>
+                    <label className="form-label">Point 1 (ticked line)</label>
                     <input
                       type="text"
                       className="form-input"
@@ -1128,7 +1118,7 @@ export default function AdminSectionEditorModal({
                     />
                   </div>
                   <div>
-                    <label className="form-label">Alliance 2</label>
+                    <label className="form-label">Point 2 (ticked line)</label>
                     <input
                       type="text"
                       className="form-input"
@@ -1137,7 +1127,7 @@ export default function AdminSectionEditorModal({
                     />
                   </div>
                   <div>
-                    <label className="form-label">Alliance 3</label>
+                    <label className="form-label">Point 3 (ticked line)</label>
                     <input
                       type="text"
                       className="form-input"

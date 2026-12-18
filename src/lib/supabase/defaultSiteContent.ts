@@ -174,12 +174,12 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     cta_secondary_text: 'View Tuition & Sponsorships',
   },
   footer: {
-    brand_tagline: 'World-class AI skill development academy powered by ReactJav. Built to empower learners worldwide with practical mastery in AI Prompting, Data Annotation, AI Basics, and Large Language Models.',
-    mission_badge: 'MASTER AI SKILLS',
-    copyright_text: '© 2026 ReactJav AI Academy. All rights reserved. • Global Quality, Accessible AI Education.',
-    alliance_1: 'Global AI Education Partner',
-    alliance_2: 'Learn online, from anywhere',
-    alliance_3: 'Enterprise Verified AI Credentials',
+    brand_tagline: 'Practical online courses in AI and Python, with final tests, certificates and 1-on-1 tutoring when you want it.',
+    mission_badge: 'Learn AI skills',
+    copyright_text: '© 2026 ReactJav AI Academy. All rights reserved.',
+    alliance_1: 'Learn online, at your own pace',
+    alliance_2: 'Certificates anyone can check',
+    alliance_3: '1-on-1 tutoring for all ages',
   },
   tutoring_hero: {
     badge: 'ReactJav AI Academy • Direct 1-on-1 Tutoring',
@@ -273,6 +273,22 @@ export function withSiteContentDefaults(saved: any): SiteContentConfig {
   if (/54 City Hubs/i.test(parsed.footer?.alliance_2 || '')) {
     parsed.footer = { ...parsed.footer };
     delete parsed.footer.alliance_2;
+  }
+  // Older footer wording (December 2026): use the new defaults unless an admin wrote their own text
+  if (parsed.footer) {
+    const OLD_FOOTER: Record<string, string[]> = {
+      brand_tagline: ['World-class AI skill development academy powered by ReactJav. Built to empower learners worldwide with practical mastery in AI Prompting, Data Annotation, AI Basics, and Large Language Models.'],
+      mission_badge: ['MASTER AI SKILLS'],
+      copyright_text: ['© 2026 ReactJav AI Academy. All rights reserved. • Global Quality, Accessible AI Education.'],
+      alliance_1: ['Global AI Education Partner'],
+      alliance_2: ['Learn online, from anywhere'],
+      alliance_3: ['Enterprise Verified AI Credentials'],
+    };
+    const footer: Record<string, unknown> = { ...parsed.footer };
+    for (const [key, oldValues] of Object.entries(OLD_FOOTER)) {
+      if (typeof footer[key] === 'string' && oldValues.includes((footer[key] as string).trim())) delete footer[key];
+    }
+    parsed.footer = footer;
   }
   const d = DEFAULT_SITE_CONTENT;
   return {

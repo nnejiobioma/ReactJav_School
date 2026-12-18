@@ -2,13 +2,23 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Database, ShieldCheck, Video, Code2, GraduationCap, Globe, HeartHandshake, Sparkles } from 'lucide-react';
+import { Check, GraduationCap } from 'lucide-react';
 import { LocalDataService } from '@/lib/supabase/client';
 import { useSiteData } from '@/components/common/SiteDataProvider';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { SiteFooterContent } from '@/types';
 import AdminEditableSection from '@/components/admin/AdminEditableSection';
 import AdminSectionEditorModal from '@/components/admin/AdminSectionEditorModal';
+import styles from './Footer.module.css';
+
+// The course topics in the catalog. Each link opens the catalog filtered to that topic.
+const COURSE_TOPICS = [
+  { label: 'AI Foundations', value: 'AI Foundations' },
+  { label: 'Large Language Models', value: 'Large Language Models' },
+  { label: 'Prompting & Data Annotation', value: 'Prompt Engineering & RLHF' },
+  { label: 'Applied AI & Automation', value: 'Applied AI & Automation' },
+  { label: 'Python Programming', value: 'Python Programming' },
+];
 
 export default function Footer() {
   const { siteContent: serverSiteContent } = useSiteData();
@@ -40,226 +50,74 @@ export default function Footer() {
     <>
       <AdminEditableSection
         sectionKey="footer"
-        sectionTitle="Platform Footer & Alliances"
+        sectionTitle="Footer"
         onEdit={() => setIsModalOpen(true)}
       >
-        <footer style={{
-          borderTop: '1px solid var(--border-subtle)',
-          background: 'var(--bg-surface)',
-          padding: '4.5rem 0 2.5rem',
-          marginTop: '6rem',
-          transition: 'background-color 0.25s ease',
-        }}>
+        <footer className={styles.footer}>
           <div className="container">
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '2.5rem',
-              marginBottom: '3.5rem',
-            }}>
-              {/* Col 1: Brand & Ethos */}
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-                  <div style={{
-                    width: '2.2rem',
-                    height: '2.2rem',
-                    borderRadius: '0.6rem',
-                    background: 'var(--grad-primary)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: 'var(--shadow-sm)',
-                  }}>
+            <div className={styles.grid}>
+              {/* Brand */}
+              <div className={styles.brand}>
+                <Link href="/" className={`footer-link ${styles.logo}`} aria-label="ReactJav home">
+                  <span className={styles.logoIcon} aria-hidden="true">
                     <GraduationCap size={18} color="#ffffff" />
-                  </div>
-                  <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)' }}>React<span className="text-gradient">Jav</span></span>
-                </div>
-                <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1rem' }}>
-                  {footerContent.brand_tagline}
-                </p>
-                <div style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontSize: '0.8125rem',
-                  fontWeight: 700,
-                  color: 'var(--danger)',
-                  background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
-                  padding: '0.25rem 0.65rem',
-                  borderRadius: '9999px',
-                  border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
-                }}>
-                  <Sparkles size={12} />
-                  <span>{footerContent.mission_badge}</span>
-                </div>
-              </div>
-
-              {/* Col 2: Career Tracks */}
-              <div>
-                <h4 style={{ fontSize: '0.875rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '1.1rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Career Tracks
-                </h4>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  <li>
-                    <Link href="/courses" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      AI & Data Analytics
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/courses" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Software Engineering & Cloud
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/courses" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Creative & UI/UX Design
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/courses" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Founder & Freelancer Academy
-                    </Link>
-                  </li>
+                  </span>
+                  <span>React<span className="text-gradient">Jav</span></span>
+                </Link>
+                <p className={styles.tagline}>{footerContent.brand_tagline}</p>
+                <ul className={styles.points}>
+                  {[footerContent.alliance_1, footerContent.alliance_2, footerContent.alliance_3]
+                    .filter(Boolean)
+                    .map((point) => (
+                      <li key={point}>
+                        <Check size={15} aria-hidden="true" className={styles.pointIcon} />
+                        <span>{point}</span>
+                      </li>
+                    ))}
                 </ul>
               </div>
 
-              {/* Col 3: Campus & Facilities */}
-              <div>
-                <h4 style={{ fontSize: '0.875rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '1.1rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Campus Facilities
-                </h4>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  <li>
-                    <Link href="/intranet" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Campus Intranet Hub
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/cbt" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Timed CBT Exam Center
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/live" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Live sessions
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Blog
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/about" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      About ReactJav
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/contact" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Contact Admissions
-                    </Link>
-                  </li>
+              <nav aria-label="Courses">
+                <h2 className={styles.heading}>Courses</h2>
+                <ul className={styles.links}>
+                  {COURSE_TOPICS.map((topic) => (
+                    <li key={topic.value}>
+                      {/* A full page load, so the catalog picks up the topic even when it is already open */}
+                      <a href={`/courses?topic=${encodeURIComponent(topic.value)}`} className="footer-link">{topic.label}</a>
+                    </li>
+                  ))}
+                  <li><Link href="/courses" className="footer-link">All courses</Link></li>
                 </ul>
-              </div>
+              </nav>
 
-              {/* Col 4: Global Hubs & Alliance */}
-              <div>
-                <h4 style={{ fontSize: '0.875rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '1.1rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Alliances & Hubs
-                </h4>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <HeartHandshake size={15} color="var(--success)" />
-                    <span>{footerContent.alliance_1}</span>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Globe size={15} color="var(--primary)" />
-                    <span>{footerContent.alliance_2}</span>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <ShieldCheck size={15} color="var(--primary)" />
-                    <span>{footerContent.alliance_3}</span>
-                  </li>
+              <nav aria-label="Learning">
+                <h2 className={styles.heading}>Learning</h2>
+                <ul className={styles.links}>
+                  <li><Link href="/subscribe" className="footer-link">Course passes</Link></li>
+                  <li><Link href="/academy" className="footer-link">1-on-1 tutoring</Link></li>
+                  <li><Link href="/live" className="footer-link">Live sessions</Link></li>
+                  <li><Link href="/cbt" className="footer-link">Final tests</Link></li>
+                  <li><Link href="/intranet" className="footer-link">Campus Intranet</Link></li>
                 </ul>
-              </div>
+              </nav>
+
+              <nav aria-label="ReactJav">
+                <h2 className={styles.heading}>ReactJav</h2>
+                <ul className={styles.links}>
+                  <li><Link href="/about" className="footer-link">About us</Link></li>
+                  <li><Link href="/blog" className="footer-link">Blog</Link></li>
+                  <li><Link href="/contact" className="footer-link">Contact us</Link></li>
+                </ul>
+              </nav>
             </div>
 
-            <div style={{
-              borderTop: '1px solid var(--border-subtle)',
-              paddingTop: '2rem',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '1rem',
-              fontSize: '0.8rem',
-              color: 'var(--text-muted)',
-            }}>
-              <div>
-                {footerContent.copyright_text}
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem 1.5rem' }}>
-                <Link
-                  href="/blog"
-                  style={{
-                    color: 'var(--primary)',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                  }}
-                >
-                  Blog
-                </Link>
-                <Link
-                  href="/about"
-                  style={{
-                    color: 'var(--primary)',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                  }}
-                >
-                  About
-                </Link>
-                <Link
-                  href="/contact"
-                  style={{
-                    color: 'var(--primary)',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                  }}
-                >
-                  Contact
-                </Link>
-                <Link
-                  href="/privacy"
-                  style={{
-                    color: 'var(--primary)',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                  }}
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms"
-                  style={{
-                    color: 'var(--primary)',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                  }}
-                >
-                  Terms of Service
-                </Link>
-                <Link
-                  href="/cookies"
-                  style={{
-                    color: 'var(--primary)',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                  }}
-                >
-                  Cookie Policy
-                </Link>
-              </div>
+            <div className={styles.bottom}>
+              <p>{footerContent.copyright_text}</p>
+              <ul className={styles.legal}>
+                <li><Link href="/privacy" className="footer-link">Privacy Policy</Link></li>
+                <li><Link href="/terms" className="footer-link">Terms of Service</Link></li>
+                <li><Link href="/cookies" className="footer-link">Cookie Policy</Link></li>
+              </ul>
             </div>
           </div>
         </footer>
@@ -267,7 +125,7 @@ export default function Footer() {
 
       <AdminSectionEditorModal
         sectionKey="footer"
-        sectionTitle="Platform Footer & Alliances"
+        sectionTitle="Footer"
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSaved={() => {

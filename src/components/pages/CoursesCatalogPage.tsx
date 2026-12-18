@@ -8,6 +8,15 @@ import { Course, Profile } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import { Filter, Search } from 'lucide-react';
 
+const tracks = [
+  'All Programmes',
+  'Prompt Engineering & RLHF',
+  'AI Foundations',
+  'Large Language Models',
+  'Applied AI & Automation',
+  'Python Programming',
+];
+
 export default function CoursesCatalogPage({ initialCourses }: { initialCourses: Course[] }) {
   const [courses, setCourses] = useState<Course[]>(initialCourses);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
@@ -20,6 +29,10 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
     setCourses(LocalDataService.getCourses());
     setCurrentUser(LocalDataService.getCurrentUser());
 
+    // Links such as /courses?topic=Python%20Programming open the catalog on that topic
+    const topic = new URLSearchParams(window.location.search).get('topic');
+    if (topic && tracks.includes(topic)) setSelectedTrack(topic);
+
     const handleStorageChange = () => {
       setCourses(LocalDataService.getCourses());
       setCurrentUser(LocalDataService.getCurrentUser());
@@ -28,15 +41,6 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
     window.addEventListener('storage', handleStorageChange);
     return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
-
-  const tracks = [
-    'All Programmes',
-    'Prompt Engineering & RLHF',
-    'AI Foundations',
-    'Large Language Models',
-    'Applied AI & Automation',
-    'Python Programming',
-  ];
 
   const levels = ['All Levels', 'Beginner', 'Intermediate', 'Advanced'];
 
