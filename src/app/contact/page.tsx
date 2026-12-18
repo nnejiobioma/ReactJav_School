@@ -1,931 +1,194 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import {
-  Mail,
-  MessageSquare,
-  Phone,
-  MapPin,
-  Clock,
-  Send,
-  CheckCircle2,
-  Sparkles,
-  GraduationCap,
-  Building,
-  ShieldCheck,
-  HeartHandshake,
-  ArrowRight,
-  ExternalLink,
-  Copy,
-  Check,
-  AlertCircle,
-  HelpCircle,
-  ChevronDown,
-  Globe,
-  Headphones,
-} from 'lucide-react';
+import { Check, Copy, ExternalLink, Mail, MessageSquare, Send } from 'lucide-react';
 import { getTutoringWhatsAppUrl, TUTORING_WHATSAPP_DISPLAY } from '@/data/academyTracks';
 
-/**
- * Reads ?department= and ?track= in its own Suspense boundary, so the rest of
- * the page can be pre-rendered as HTML instead of a loading placeholder.
- */
-function ContactQueryReader({ onChange }: { onChange: (dept: string, track: string) => void }) {
-  const searchParams = useSearchParams();
-  const dept = searchParams.get('department') || 'admissions';
-  const track = searchParams.get('track') || '';
-  useEffect(() => {
-    onChange(dept, track);
-  }, [dept, track, onChange]);
+const EMAIL = 'reactjav@gmail.com';
+
+const TOPICS = [
+  { value: 'general', label: 'General question' },
+  { value: 'courses', label: 'Courses and passes' },
+  { value: 'tutoring', label: '1-on-1 tutoring' },
+  { value: 'certificates', label: 'Certificates' },
+  { value: 'technical', label: 'Problem with the site' },
+  { value: 'privacy', label: 'Privacy request' },
+];
+
+const faqs = [
+  {
+    q: 'Which course should I start with?',
+    a: 'If you are new to AI, start with AI Foundations, which needs no coding. If you want to learn to program, start with Python 1: Beginner. Not sure? Send us a message.',
+  },
+  {
+    q: 'I paid for a pass but can’t open my courses. What should I do?',
+    a: 'Passes paid by bank transfer are switched on once we’ve confirmed the payment. If it’s taking longer than expected, email us with your name and the payment reference.',
+  },
+  {
+    q: 'How can an employer check a certificate?',
+    a: 'Every certificate has a code and a verification link. Opening the link shows the name, course, date and score.',
+  },
+];
+
+/** Reads ?department= and ?track= (used by the tutoring pages) in its own Suspense boundary. */
+function QueryReader({ onChange }: { onChange: (dept: string, track: string) => void }) {
+  const params = useSearchParams();
+  const dept = params.get('department') || '';
+  const track = params.get('track') || '';
+  useEffect(() => onChange(dept, track), [dept, track, onChange]);
   return null;
 }
 
-function ContactPageContent() {
-  const [{ queryDept, queryTrack }, setQuery] = useState({ queryDept: 'admissions', queryTrack: '' });
+const card: React.CSSProperties = {
+  background: 'var(--bg-surface)',
+  border: '1px solid var(--border-subtle)',
+  borderRadius: '1rem',
+  padding: '1.5rem',
+};
+const label: React.CSSProperties = { display: 'block', fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' };
+
+export default function ContactPage() {
+  const [form, setForm] = useState({ name: '', email: '', topic: 'general', message: '' });
+  const [opened, setOpened] = useState(false);
+  const [copied, setCopied] = useState(false);
+
   const handleQuery = useCallback((dept: string, track: string) => {
-    setQuery({ queryDept: dept, queryTrack: track });
+    if (dept !== 'tutoring') return;
+    setForm((f) => ({
+      ...f,
+      topic: 'tutoring',
+      message: f.message || (track
+        ? `Hello, I would like to know more about 1-on-1 tutoring (${track}).`
+        : 'Hello, I would like to know more about 1-on-1 tutoring.'),
+    }));
   }, []);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    department: queryDept === 'tutoring' ? 'tutoring' : queryDept,
-    subject: queryTrack
-      ? `1-on-1 Direct Tutoring Inquiry: ${queryTrack}`
-      : (queryDept === 'tutoring' ? '1-on-1 Direct Tutoring Consultation' : ''),
-    message: queryTrack
-      ? `Hello, I would like to inquire about enrolling in the 1-on-1 Direct Tutoring track for ${queryTrack}. Please share details regarding curriculum pacing, mentor assignment, and scheduling.`
-      : (queryDept === 'tutoring'
-        ? 'Hello, I am interested in 1-on-1 Direct Tutoring. Please share details on scheduling, mentor match, and customized roadmap configuration.'
-        : ''),
-  });
+  const topicLabel = TOPICS.find((t) => t.value === form.topic)?.label || 'General question';
+  const whatsappUrl = getTutoringWhatsAppUrl(form.topic === 'tutoring' ? '1-on-1 tutoring' : 'General question');
 
-  useEffect(() => {
-    if (queryDept || queryTrack) {
-      setFormData((prev) => ({
-        ...prev,
-        department: queryDept === 'tutoring' ? 'tutoring' : (queryDept || prev.department),
-        subject: queryTrack
-          ? `1-on-1 Direct Tutoring Inquiry: ${queryTrack}`
-          : (queryDept === 'tutoring' && !prev.subject ? '1-on-1 Direct Tutoring Consultation' : prev.subject),
-        message: queryTrack
-          ? `Hello, I would like to inquire about enrolling in the 1-on-1 Direct Tutoring track for ${queryTrack}. Please share details regarding curriculum pacing, mentor assignment, and scheduling.`
-          : (queryDept === 'tutoring' && !prev.message
-            ? 'Hello, I am interested in 1-on-1 Direct Tutoring. Please share details on scheduling, mentor match, and customized roadmap configuration.'
-            : prev.message),
-      }));
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard not available: the address is still shown on the page.
     }
-  }, [queryDept, queryTrack]);
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const primaryEmail = 'reactjav@gmail.com';
-  const whatsappUrl = getTutoringWhatsAppUrl('General Admissions Inquiry');
-
-  const channels = [
-    {
-      title: 'Admissions & Curricula',
-      email: 'reactjav@gmail.com',
-      desc: 'Questions about tracks, course syllabi, prerequisites, and enrolment start dates.',
-      icon: GraduationCap,
-      color: 'var(--primary)',
-      actionText: 'reactjav@gmail.com',
-      actionHref: 'mailto:reactjav@gmail.com?subject=Admissions%20Inquiry',
-    },
-    {
-      title: 'WhatsApp Live Hotline',
-      email: TUTORING_WHATSAPP_DISPLAY,
-      desc: 'Chat directly with our academic mentors and student advisors for rapid guidance.',
-      icon: MessageSquare,
-      color: 'var(--success)',
-      actionText: 'Chat on WhatsApp',
-      actionHref: whatsappUrl,
-      isExternal: true,
-    },
-    {
-      title: 'Scholarships & Grants',
-      email: 'reactjav@gmail.com',
-      desc: 'Apply for foundation sponsorships, corporate subsidized tuition, and fee waivers.',
-      icon: HeartHandshake,
-      color: 'var(--warning)',
-      actionText: 'reactjav@gmail.com',
-      actionHref: 'mailto:reactjav@gmail.com?subject=Scholarship%20Grant%20Inquiry',
-    },
-    {
-      title: 'Registrar & Certifications',
-      email: 'reactjav@gmail.com',
-      desc: 'CBT examination scores, employer credential verification, and transcript records.',
-      icon: ShieldCheck,
-      color: 'var(--primary)',
-      actionText: 'reactjav@gmail.com',
-      actionHref: 'mailto:reactjav@gmail.com?subject=Credential%20Verification%20Request',
-    },
-  ];
-
-  const faqs = [
-    {
-      q: 'How quickly will the admissions team respond to my inquiry?',
-      a: 'Our admissions desk operates across European and African time zones (UTC+0 to UTC+3). We reply to all email inquiries within 24 business hours. If you need immediate assistance or course guidance, our WhatsApp hotline connects directly with an academic mentor during active hours.',
-    },
-    {
-      q: 'Can I schedule a live 1-on-1 video consultation with an instructor?',
-      a: 'Yes. If you are exploring our Direct Tutoring programmes or need curriculum recommendations based on your current technical experience, select "1-on-1 Direct Tutoring" in the contact form or chat on WhatsApp to schedule a 20-minute Zoom/Google Meet consultation.',
-    },
-    {
-      q: 'How can employers verify a student’s ReactJav CBT certification?',
-      a: 'Employers can email reactjav@gmail.com with the student’s full name and certificate verification ID, or scan the cryptographic verification QR code present on all official ReactJav certificates for instant verification.',
-    },
-    {
-      q: 'Do you offer corporate cohort training for engineering teams?',
-      a: 'Yes! We design bespoke technical workshops on PostgreSQL architecture, Next.js full-stack development, and cloud security for corporate engineering departments. Select "Enterprise & Hiring Partnerships" in the form above.',
-    },
-  ];
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(primaryEmail);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 3000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const openEmail = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      alert('Please fill in your name, email, and message before sending.');
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    // Simulate reliable dispatch & log to local records
-    setTimeout(() => {
-      try {
-        const inquiries = JSON.parse(localStorage.getItem('reactjav_inquiries') || '[]');
-        inquiries.push({
-          ...formData,
-          recipient: primaryEmail,
-          id: 'inq_' + Date.now(),
-          timestamp: new Date().toISOString(),
-        });
-        localStorage.setItem('reactjav_inquiries', JSON.stringify(inquiries));
-      } catch {}
-
-      const subject = encodeURIComponent(`[${formData.department}] Inquiry from ${formData.name}`);
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\nDepartment: ${formData.department}\n\n${formData.message}`
-      );
-      window.location.href = `mailto:${primaryEmail}?subject=${subject}&body=${body}`;
-
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 750);
+    const subject = encodeURIComponent(`${topicLabel}: message from ${form.name.trim()}`);
+    const body = encodeURIComponent(`${form.message.trim()}\n\nName: ${form.name.trim()}\nEmail: ${form.email.trim()}`);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setOpened(true);
   };
 
   return (
-    <div className="container" style={{ padding: '3rem 1.25rem 7rem', maxWidth: '1180px' }}>
+    <div className="container" style={{ padding: '3.5rem 1.25rem 5rem', maxWidth: '960px' }}>
       <Suspense fallback={null}>
-        <ContactQueryReader onChange={handleQuery} />
+        <QueryReader onChange={handleQuery} />
       </Suspense>
-      
-      {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
-        <Link
-          href="/"
-          className="btn btn-secondary btn-sm"
-          style={{ fontSize: '0.8rem', gap: '0.4rem', borderRadius: '0.5rem' }}
-          id="contact-breadcrumb-home"
-        >
-          <span>Home</span>
-        </Link>
-        <span style={{ color: 'var(--text-muted)' }}>/</span>
-        <span style={{ fontSize: '0.82rem', color: 'var(--primary)', fontWeight: 700 }}>
-          Contact Us
-        </span>
-      </nav>
 
-      {/* ========================================================================= */}
-      {/* 1. HERO HEADER */}
-      {/* ========================================================================= */}
-      <header style={{ textAlign: 'center', marginBottom: '4.5rem' }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.4rem 1.1rem',
-          borderRadius: '9999px',
-          background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
-          border: '1px solid color-mix(in srgb, var(--primary) 28%, transparent)',
-          color: 'var(--primary)',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          letterSpacing: '0.06em',
-          marginBottom: '1.25rem',
-        }}>
-          <Headphones size={14} />
-          <span>Admissions, Advisory & Student Support</span>
-        </div>
-
-        <h1 style={{
-          fontSize: 'clamp(2.2rem, 4.8vw, 3.5rem)',
-          fontWeight: 800,
-          lineHeight: 1.15,
-          color: 'var(--text-primary)',
-          maxWidth: '840px',
-          margin: '0 auto 1.25rem',
-          letterSpacing: '-0.03em',
-        }}>
-          We’re Here to Help You <br />
-          <span className="text-gradient">Launch Your Tech Career.</span>
-        </h1>
-
-        <p style={{
-          fontSize: 'clamp(0.98rem, 1.8vw, 1.15rem)',
-          color: 'var(--text-secondary)',
-          lineHeight: 1.7,
-          maxWidth: '720px',
-          margin: '0 auto 2rem',
-        }}>
-          Have questions about our syllabus, 1-on-1 mentorship, foundation sponsorship grants, or platform access? Our admissions and academic faculty are ready to assist.
+      <header style={{ marginBottom: '2.5rem' }}>
+        <p style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 0.75rem' }}>
+          Contact us
         </p>
-
-        {/* Quick Email Copy Chip */}
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          background: 'var(--bg-surface)',
-          padding: '0.55rem 1.15rem',
-          borderRadius: '9999px',
-          border: '1px solid var(--border-subtle)',
-          boxShadow: 'var(--shadow-sm)',
-        }}>
-          <Mail size={16} color="var(--primary)" />
-          <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-            {primaryEmail}
-          </span>
-          <button
-            onClick={handleCopyEmail}
-            className="btn btn-sm"
-            style={{
-              padding: '0.25rem 0.65rem',
-              fontSize: '0.8125rem',
-              borderRadius: '9999px',
-              background: copiedEmail ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'var(--bg-surface-elevated)',
-              color: copiedEmail ? 'var(--success)' : 'var(--text-secondary)',
-              border: '1px solid var(--border-subtle)',
-              cursor: 'pointer',
-              gap: '0.35rem',
-            }}
-            title="Copy Admissions Email"
-            id="contact-copy-email-button"
-          >
-            {copiedEmail ? <Check size={12} /> : <Copy size={12} />}
-            <span>{copiedEmail ? 'Copied!' : 'Copy'}</span>
-          </button>
-        </div>
+        <h1 style={{ fontSize: 'clamp(2.1rem, 5vw, 3rem)', fontWeight: 800, lineHeight: 1.15, color: 'var(--text-primary)', margin: '0 0 1rem', letterSpacing: '-0.03em' }}>
+          How can we help?
+        </h1>
+        <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: '640px', margin: 0 }}>
+          Questions about courses, passes, tutoring or your account? Email us or send a WhatsApp message, and we’ll get back to you.
+        </p>
       </header>
 
-      {/* ========================================================================= */}
-      {/* 2. CHANNELS DIRECTORY GRID */}
-      {/* ========================================================================= */}
-      <section aria-label="Official Communication Channels" style={{ marginBottom: '5.5rem' }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-          gap: '1.25rem',
-        }}>
-          {channels.map((ch, idx) => {
-            const Icon = ch.icon;
-            return (
-              <div
-                key={idx}
-                className="glass-card"
-                style={{
-                  padding: '2rem 1.6rem',
-                  borderRadius: '1.25rem',
-                  background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  boxShadow: 'var(--shadow-sm)',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                }}
-              >
-                <div>
-                  <div style={{
-                    width: '3.2rem',
-                    height: '3.2rem',
-                    borderRadius: '0.85rem',
-                    background: `color-mix(in srgb, ${ch.color} 8%, transparent)`,
-                    border: `1px solid color-mix(in srgb, ${ch.color} 21%, transparent)`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: '1.25rem',
-                  }}>
-                    <Icon size={22} color={ch.color} />
-                  </div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.45rem' }}>
-                    {ch.title}
-                  </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                    {ch.desc}
-                  </p>
-                </div>
-
-                <a
-                  href={ch.actionHref}
-                  target={ch.isExternal ? '_blank' : undefined}
-                  rel={ch.isExternal ? 'noopener noreferrer' : undefined}
-                  className="btn btn-secondary btn-sm"
-                  style={{
-                    width: '100%',
-                    justifyContent: 'center',
-                    fontSize: '0.84rem',
-                    fontWeight: 700,
-                    borderRadius: '0.75rem',
-                    gap: '0.45rem',
-                    color: ch.color,
-                  }}
-                  id={`contact-channel-${idx}`}
-                >
-                  <span>{ch.actionText}</span>
-                  {ch.isExternal ? <ExternalLink size={13} /> : <ArrowRight size={14} />}
-                </a>
-              </div>
-            );
-          })}
+      <section aria-label="Ways to reach us" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1rem', marginBottom: '3rem' }}>
+        <div style={card}>
+          <Mail size={22} color="var(--primary)" aria-hidden="true" />
+          <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.75rem 0 0.25rem' }}>Email</h2>
+          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '0 0 1rem' }}>For anything, including privacy requests.</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <a href={`mailto:${EMAIL}`} style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '1rem' }}>{EMAIL}</a>
+            <button type="button" onClick={copyEmail} className="btn btn-secondary btn-sm" style={{ gap: '0.35rem' }} aria-label="Copy the email address">
+              {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+          </div>
+        </div>
+        <div style={card}>
+          <MessageSquare size={22} color="var(--success)" aria-hidden="true" />
+          <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.75rem 0 0.25rem' }}>WhatsApp</h2>
+          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '0 0 1rem' }}>Quick questions, and help choosing a course or tutoring track.</p>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{ gap: '0.4rem' }}>
+            Chat on WhatsApp ({TUTORING_WHATSAPP_DISPLAY}) <ExternalLink size={14} aria-hidden="true" />
+          </a>
         </div>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 3. MAIN FORM & ADMISSION DESK SPLIT */}
-      {/* ========================================================================= */}
-      <section style={{ marginBottom: '6.5rem' }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '3rem',
-          alignItems: 'flex-start',
-        }}>
-          
-          {/* Left Column: Interactive Contact Form */}
-          <div className="glass-card" style={{
-            padding: '2.5rem',
-            borderRadius: '1.5rem',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            boxShadow: 'var(--shadow-md)',
-          }}>
-            <div style={{ marginBottom: '2rem' }}>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                color: 'var(--primary)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
-                marginBottom: '0.4rem',
-              }}>
-                <Send size={13} />
-                <span>Online Dispatch Desk</span>
-              </div>
-              <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                Send Us an Inquiry
-              </h2>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                Fill in the details below and an admissions officer will respond to your inbox.
-              </p>
-            </div>
+      <section style={{ ...card, padding: 'clamp(1.5rem, 4vw, 2.25rem)', marginBottom: '3rem' }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.35rem' }}>Write to us</h2>
+        <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '0 0 1.5rem' }}>
+          Fill this in and we’ll open your email app with the message ready to send.
+        </p>
 
-            {submitted ? (
-              <div style={{
-                padding: '2.5rem 1.5rem',
-                textAlign: 'center',
-                borderRadius: '1.25rem',
-                background: 'color-mix(in srgb, var(--success) 8%, transparent)',
-                border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
-              }}>
-                <div style={{
-                  width: '3.75rem',
-                  height: '3.75rem',
-                  borderRadius: '50%',
-                  background: 'color-mix(in srgb, var(--success) 15%, transparent)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '1.25rem',
-                }}>
-                  <CheckCircle2 size={36} color="var(--success)" />
-                </div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
-                  Inquiry Dispatched Successfully!
-                </h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: '420px', margin: '0 auto 1.5rem' }}>
-                  Thank you, <strong>{formData.name}</strong>. Your inquiry has been routed to our <strong>{formData.department.replace('_', ' ').toUpperCase()}</strong> office. We will reach back to <strong>{formData.email}</strong> within 24 hours.
-                </p>
-
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <button
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({
-                        name: '',
-                        email: '',
-                        phone: '',
-                        department: 'admissions',
-                        subject: '',
-                        message: '',
-                      });
-                    }}
-                    className="btn btn-secondary btn-sm"
-                    id="contact-send-another"
-                  >
-                    Send Another Message
-                  </button>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary btn-sm"
-                    style={{ background: 'var(--primary-strong)', borderColor: 'var(--success)', gap: '0.45rem' }}
-                    id="contact-instant-whatsapp"
-                  >
-                    <MessageSquare size={14} />
-                    <span>Open Instant WhatsApp</span>
-                  </a>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                {formData.department === 'tutoring' && (
-                  <div style={{
-                    padding: '0.85rem 1.15rem',
-                    borderRadius: '0.85rem',
-                    background: 'color-mix(in srgb, var(--success) 10%, transparent)',
-                    border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                    fontSize: '0.86rem',
-                    color: 'var(--text-primary)',
-                  }}>
-                    <GraduationCap size={18} color="var(--accent-emerald)" style={{ flexShrink: 0 }} />
-                    <span>
-                      You are requesting a personalized roadmap for <strong>1-on-1 Direct Tutoring</strong>. Our faculty team will review your learning goals and reach out promptly.
-                    </span>
-                  </div>
-                )}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem' }}>
-                  <div>
-                    <label htmlFor="contact-name" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                      Full Name <span style={{ color: 'var(--danger)' }}>*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="contact-name"
-                      required
-                      placeholder="e.g. Alex Henderson"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem 1rem',
-                        borderRadius: '0.75rem',
-                        border: '1px solid var(--border-subtle)',
-                        background: 'var(--bg-main)',
-                        color: 'var(--text-primary)',
-                        fontSize: '0.9rem',
-                        outline: 'none',
-                      }}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-email" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                      Email Address <span style={{ color: 'var(--danger)' }}>*</span>
-                    </label>
-                    <input
-                      type="email"
-                      id="contact-email"
-                      required
-                      placeholder="alex@domain.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem 1rem',
-                        borderRadius: '0.75rem',
-                        border: '1px solid var(--border-subtle)',
-                        background: 'var(--bg-main)',
-                        color: 'var(--text-primary)',
-                        fontSize: '0.9rem',
-                        outline: 'none',
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem' }}>
-                  <div>
-                    <label htmlFor="contact-phone" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                      Phone / WhatsApp (Optional)
-                    </label>
-                    <input
-                      type="tel"
-                      id="contact-phone"
-                      placeholder="+358 ... or local number"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem 1rem',
-                        borderRadius: '0.75rem',
-                        border: '1px solid var(--border-subtle)',
-                        background: 'var(--bg-main)',
-                        color: 'var(--text-primary)',
-                        fontSize: '0.9rem',
-                        outline: 'none',
-                      }}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-department" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                      Inquiry Department <span style={{ color: 'var(--danger)' }}>*</span>
-                    </label>
-                    <select
-                      id="contact-department"
-                      value={formData.department}
-                      onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem 1rem',
-                        borderRadius: '0.75rem',
-                        border: '1px solid var(--border-subtle)',
-                        background: 'var(--bg-main)',
-                        color: 'var(--text-primary)',
-                        fontSize: '0.9rem',
-                        outline: 'none',
-                      }}
-                    >
-                      <option value="admissions">Admissions & Course Inquiries</option>
-                      <option value="tutoring">1-on-1 Direct Tutoring Track</option>
-                      <option value="scholarships">Foundation Scholarship Grants</option>
-                      <option value="enterprise">Enterprise & Hiring Partnerships</option>
-                      <option value="registrar">CBT Verification & Certificates</option>
-                      <option value="technical">Technical Support & Campus Access</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-subject" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-subject"
-                    placeholder="e.g. Inquiring about PostgreSQL Cloud track starting date"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      borderRadius: '0.75rem',
-                      border: '1px solid var(--border-subtle)',
-                      background: 'var(--bg-main)',
-                      color: 'var(--text-primary)',
-                      fontSize: '0.9rem',
-                      outline: 'none',
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-                    Your Message <span style={{ color: 'var(--danger)' }}>*</span>
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    required
-                    rows={5}
-                    placeholder="Tell us about your background, desired learning pathway, and any questions you have for our admissions faculty..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      borderRadius: '0.75rem',
-                      border: '1px solid var(--border-subtle)',
-                      background: 'var(--bg-main)',
-                      color: 'var(--text-primary)',
-                      fontSize: '0.9rem',
-                      outline: 'none',
-                      resize: 'vertical',
-                    }}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="btn btn-primary"
-                  style={{
-                    padding: '0.85rem 1.5rem',
-                    fontSize: '0.95rem',
-                    borderRadius: '0.75rem',
-                    justifyContent: 'center',
-                    gap: '0.5rem',
-                    opacity: isSubmitting ? 0.7 : 1,
-                    cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                  }}
-                  id="contact-submit-button"
-                >
-                  <Send size={16} />
-                  <span>{isSubmitting ? 'Dispatching Inquiry...' : 'Submit Academic Inquiry'}</span>
-                </button>
-              </form>
-            )}
+        {opened ? (
+          <div role="status" style={{ padding: '1.25rem', borderRadius: '0.75rem', background: 'color-mix(in srgb, var(--success) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)' }}>
+            <p style={{ margin: '0 0 0.5rem', fontWeight: 700, color: 'var(--text-primary)' }}>Your email app should have opened.</p>
+            <p style={{ margin: '0 0 1rem', fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              Press <strong>Send</strong> there to send your message. If nothing opened, email us directly at{' '}
+              <a href={`mailto:${EMAIL}`} style={{ color: 'var(--primary)', fontWeight: 600 }}>{EMAIL}</a>, or use WhatsApp.
+            </p>
+            <button type="button" onClick={() => setOpened(false)} className="btn btn-secondary btn-sm">Back to the form</button>
           </div>
-
-          {/* Right Column: Office Location & Quick Contact Guide */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            
-            {/* Global Campus Office Card */}
-            <div className="glass-card" style={{
-              padding: '2rem',
-              borderRadius: '1.25rem',
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-subtle)',
-              boxShadow: 'var(--shadow-sm)',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.25rem' }}>
-                <div style={{
-                  width: '2.5rem',
-                  height: '2.5rem',
-                  borderRadius: '0.65rem',
-                  background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}>
-                  <Globe size={18} color="var(--primary)" />
-                </div>
-                <div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                    ReactJav Global Academic Hubs
-                  </h3>
-                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                    Helsinki, Finland & Worldwide Remote Pods
-                  </span>
-                </div>
+        ) : (
+          <form onSubmit={openEmail} style={{ display: 'grid', gap: '1.1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1.1rem' }}>
+              <div>
+                <label htmlFor="contact-name" style={label}>Your name</label>
+                <input id="contact-name" type="text" className="form-input" required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                  <MapPin size={17} color="var(--primary)" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
-                  <div>
-                    <strong style={{ color: 'var(--text-primary)' }}>Executive Campus Operations:</strong>
-                    <div>Helsinki Innovation Quarter, Uusimaa, Finland</div>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                  <Clock size={17} color="var(--accent-emerald)" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
-                  <div>
-                    <strong style={{ color: 'var(--text-primary)' }}>Admissions Desk Hours:</strong>
-                    <div>Monday – Friday: 08:00 – 19:00 (UTC+2)</div>
-                    <div>Saturday: 09:00 – 15:00 (UTC+2)</div>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                  <ShieldCheck size={17} color="var(--primary)" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
-                  <div>
-                    <strong style={{ color: 'var(--text-primary)' }}>24-Hour SLA Commitment:</strong>
-                    <div>Every technical ticket and inquiry receives a verified human response within 24 hours.</div>
-                  </div>
-                </div>
+              <div>
+                <label htmlFor="contact-email" style={label}>Your email</label>
+                <input id="contact-email" type="email" className="form-input" required autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </div>
             </div>
-
-            {/* Direct WhatsApp Callout Banner */}
-            <div className="glass-card" style={{
-              padding: '2rem',
-              borderRadius: '1.25rem',
-              background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 12%, transparent) 0%, color-mix(in srgb, var(--success) 5%, transparent) 100%)',
-              border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
-              boxShadow: 'var(--shadow-sm)',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-                <MessageSquare size={20} color="var(--success)" />
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  Prefer Live WhatsApp Chat?
-                </h3>
-              </div>
-              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                Get real-time feedback on curriculum tracks, tuition plans, or technical requirements directly from our faculty team on WhatsApp.
-              </p>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm"
-                style={{
-                  background: 'var(--primary-strong)',
-                  color: '#ffffff',
-                  fontWeight: 700,
-                  fontSize: '0.86rem',
-                  padding: '0.65rem 1.25rem',
-                  borderRadius: '0.75rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  textDecoration: 'none',
-                }}
-                id="contact-whatsapp-direct-link"
-              >
-                <MessageSquare size={16} />
-                <span>Chat via WhatsApp ({TUTORING_WHATSAPP_DISPLAY})</span>
-                <ExternalLink size={14} />
-              </a>
+            <div>
+              <label htmlFor="contact-topic" style={label}>Topic</label>
+              <select id="contact-topic" className="form-input" value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}>
+                {TOPICS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+              </select>
             </div>
-
-            {/* Student Intranet Direct Help */}
-            <div style={{
-              padding: '1.5rem',
-              borderRadius: '1.25rem',
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-subtle)',
-              fontSize: '0.85rem',
-              color: 'var(--text-secondary)',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-primary)', fontWeight: 700, marginBottom: '0.35rem' }}>
-                <Sparkles size={16} color="var(--primary)" />
-                <span>Already an Enrolled Fellow?</span>
-              </div>
-              <p style={{ margin: '0 0 0.85rem 0', lineHeight: 1.5 }}>
-                For technical issues inside the Campus Intranet, CBT exam reviews, or live breakout pairing access, sign into your student dashboard for priority ticket escalation.
-              </p>
-              <Link
-                href="/dashboard"
-                style={{ color: 'var(--primary)', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
-                id="contact-student-portal-link"
-              >
-                <span>Go to Student Dashboard</span>
-                <ArrowRight size={13} />
-              </Link>
+            <div>
+              <label htmlFor="contact-message" style={label}>Message</label>
+              <textarea id="contact-message" className="form-input" required rows={5} style={{ resize: 'vertical' }} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
             </div>
+            <div>
+              <button type="submit" className="btn btn-primary" style={{ gap: '0.5rem' }}>
+                <Send size={16} aria-hidden="true" /> Open in your email app
+              </button>
+            </div>
+          </form>
+        )}
+      </section>
 
-          </div>
+      <section style={{ marginBottom: '3rem' }}>
+        <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 1.75rem)', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 1rem' }}>Common questions</h2>
+        <div style={{ display: 'grid', gap: '0.75rem' }}>
+          {faqs.map((f) => (
+            <details key={f.q} style={{ ...card, padding: '1rem 1.25rem' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--text-primary)' }}>{f.q}</summary>
+              <p style={{ margin: '0.75rem 0 0', fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 4. FREQUENTLY ASKED QUESTIONS */}
-      {/* ========================================================================= */}
-      <section style={{ marginBottom: '6rem' }}>
-        <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 2.5rem' }}>
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            color: 'var(--accent-amber)',
-            fontSize: '0.78rem',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            marginBottom: '0.5rem',
-          }}>
-            <HelpCircle size={14} />
-            <span>Admissions Clarifications</span>
-          </div>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.3rem)', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
-            Frequently Asked Questions
-          </h2>
-          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
-            Quick answers to common questions about admissions, response times, and mentorship.
-          </p>
-        </div>
-
-        <div style={{ maxWidth: '820px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-          {faqs.map((faq, i) => {
-            const isOpen = openFaq === i;
-            return (
-              <div
-                key={i}
-                className="glass-card"
-                style={{
-                  borderRadius: '1rem',
-                  border: '1px solid var(--border-subtle)',
-                  background: 'var(--bg-surface)',
-                  overflow: 'hidden',
-                  transition: 'border-color 0.2s ease',
-                }}
-              >
-                <button
-                  onClick={() => setOpenFaq(isOpen ? null : i)}
-                  style={{
-                    width: '100%',
-                    padding: '1.25rem 1.5rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '1rem',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                  }}
-                  aria-expanded={isOpen}
-                  id={`contact-faq-toggle-${i}`}
-                >
-                  <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    {faq.q}
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    color="var(--text-muted)"
-                    style={{
-                      transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.2s ease',
-                      flexShrink: 0,
-                    }}
-                  />
-                </button>
-                {isOpen && (
-                  <div style={{
-                    padding: '0 1.5rem 1.35rem',
-                    fontSize: '0.92rem',
-                    color: 'var(--text-secondary)',
-                    lineHeight: 1.7,
-                    borderTop: '1px solid var(--border-subtle)',
-                    paddingTop: '1rem',
-                  }}>
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 5. BOTTOM NAVIGATION CTA */}
-      {/* ========================================================================= */}
-      <section style={{ textAlign: 'center' }}>
-        <div style={{
-          padding: '3.5rem 2rem',
-          borderRadius: '1.75rem',
-          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, transparent) 0%, color-mix(in srgb, var(--success) 8%, transparent) 100%)',
-          border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
-          boxShadow: 'var(--shadow-md)',
-        }}>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
-            Ready to Begin Your Technical Journey?
-          </h2>
-          <p style={{ fontSize: '0.96rem', color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
-            Browse our open engineering specializations, or connect with our academic team for immediate track recommendations.
-          </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <Link
-              href="/courses"
-              className="btn btn-primary"
-              style={{ padding: '0.85rem 1.75rem', borderRadius: '0.85rem', gap: '0.5rem' }}
-              id="contact-bottom-browse-programmes"
-            >
-              <span>Browse All Programmes</span>
-              <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/academy"
-              className="btn btn-secondary"
-              style={{ padding: '0.85rem 1.75rem', borderRadius: '0.85rem', gap: '0.5rem' }}
-              id="contact-bottom-direct-tutoring"
-            >
-              <GraduationCap size={18} color="var(--accent-emerald)" />
-              <span>1-on-1 Direct Tutoring</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
+      <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', margin: 0 }}>
+        Already a student? Your <Link href="/dashboard" style={{ color: 'var(--primary)', fontWeight: 600 }}>dashboard</Link> shows your courses, progress and certificates.
+        Read how we handle your information in the <Link href="/privacy" style={{ color: 'var(--primary)', fontWeight: 600 }}>Privacy Policy</Link>.
+      </p>
     </div>
   );
-}
-
-export default function ContactPage() {
-  return <ContactPageContent />;
 }

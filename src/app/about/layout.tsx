@@ -1,27 +1,21 @@
 import type { Metadata } from 'next';
 
+const description = 'ReactJav AI Academy teaches people how AI works, how to use it well and how to build with it, from no-code beginnings to Python and AI-powered apps.';
+
 export const metadata: Metadata = {
-  title: 'About ReactJav • Engineering Academy, Ethos & Global Mission',
-  description: 'Discover the ReactJav story. Learn how we eliminate tutorial hell through production-grade engineering curricula, peer-to-peer accountability, timed CBT certifications, and 1-on-1 faculty mentorship.',
+  title: 'About ReactJav • ReactJav AI Academy',
+  description,
   openGraph: {
-    title: 'About ReactJav • Engineering Academy & Global Mission',
-    description: 'Master high-paying tech skills with verified outcomes, collaborative coding pods, and foundation-backed sponsorship grants.',
+    title: 'About ReactJav AI Academy',
+    description,
     url: 'https://www.reactjav.com/about',
-    siteName: 'ReactJav School',
-    locale: 'en_US',
+    siteName: 'ReactJav AI Academy',
+    locale: 'en_GB',
     type: 'website',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About ReactJav • Engineering Academy & Global Mission',
-    description: 'Learn hard things first. Production-ready software engineering, AI, and cloud architectures.',
-  },
+  twitter: { card: 'summary_large_image', title: 'About ReactJav AI Academy', description },
 };
 
-export default function AboutLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AboutLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
