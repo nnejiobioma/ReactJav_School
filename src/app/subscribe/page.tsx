@@ -24,7 +24,6 @@ import BankTransferDetails from '@/components/checkout/BankTransferDetails';
 import styles from './subscribe.module.css';
 
 function SubscribeContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const courseId = searchParams.get('courseId') || searchParams.get('course');
   const planParam = searchParams.get('plan');
@@ -50,21 +49,16 @@ function SubscribeContent() {
 
   useEffect(() => {
     if (tutoringTrackId) return;
+    // Anyone can see the passes and prices; paying needs an account
     const user = LocalDataService.getCurrentUser();
-    if (!user || user.id === 'guest') {
-      let returnUrl = `/subscribe${planParam ? `?plan=${encodeURIComponent(planParam)}` : ''}`;
-      if (courseId) {
-        returnUrl = `/subscribe?courseId=${encodeURIComponent(courseId)}`;
-      }
-      router.push(`/auth?mode=signup${courseId ? `&courseId=${courseId}` : ''}&redirect=${encodeURIComponent(returnUrl)}`);
-      return;
+    if (user && user.id !== 'guest') {
+      setCurrentUser(user);
+      setActivePass(LocalDataService.getActivePass(user));
+      const pending = LocalDataService.getIntranetRequests().find(
+        (r) => r.kind === 'subscription' && r.status === 'pending_approval' && r.user_email?.toLowerCase() === user.email.toLowerCase()
+      );
+      setPendingPass(pending ? { plan_name: pending.plan_name, payment_date: pending.payment_date } : null);
     }
-    setCurrentUser(user);
-    setActivePass(LocalDataService.getActivePass(user));
-    const pending = LocalDataService.getIntranetRequests().find(
-      (r) => r.kind === 'subscription' && r.status === 'pending_approval' && r.user_email?.toLowerCase() === user.email.toLowerCase()
-    );
-    setPendingPass(pending ? { plan_name: pending.plan_name, payment_date: pending.payment_date } : null);
 
     const applyCourses = (allCourses: Course[]) => {
       const availableCourses = allCourses.filter((c) => c.is_published !== false);
@@ -77,7 +71,7 @@ function SubscribeContent() {
     applyCourses(LocalDataService.getCourses());
     LocalDataService.loadCourseCatalog().then(applyCourses);
 
-  }, [courseId, tutoringTrackId, planParam, router]);
+  }, [courseId, tutoringTrackId]);
 
   const payableAmount = plan.price;
   const courseCount = courses.length;
@@ -102,21 +96,10 @@ function SubscribeContent() {
     setIsSuccess(true);
   };
 
-  if (!currentUser || currentUser.id === 'guest') {
-    return (
-      <div className="container" style={{ padding: '6rem 1.5rem', textAlign: 'center', maxWidth: '520px' }}>
-        <div className="glass-card" style={{ padding: '3.5rem 2rem' }}>
-          <RefreshCw className="animate-spin" size={36} style={{ color: 'var(--primary)', margin: '0 auto 1.5rem' }} />
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.65rem' }}>
-            Please sign in first
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
-            Taking you to the sign-in page…
-          </p>
-        </div>
-      </div>
-    );
-  }
+  // Where to come back to after signing in or creating an account, with the chosen pass
+  const returnUrl = `/subscribe?plan=${selectedPlan}${courseId ? `&courseId=${encodeURIComponent(courseId)}` : ''}`;
+  const signUpHref = `/auth?mode=signup&redirect=${encodeURIComponent(returnUrl)}`;
+  const signInHref = `/auth?mode=signin&redirect=${encodeURIComponent(returnUrl)}`;
 
   return (
     <div className="container" style={{ padding: '3.5rem 1rem 6rem' }}>
@@ -333,8 +316,36 @@ function SubscribeContent() {
         </div>
       )}
 
+      {/* NOT SIGNED IN: ask for an account before paying */}
+      {!isSuccess && !currentUser && (
+        <div className="glass-card" data-testid="pass-signin-cta" style={{
+          maxWidth: '720px',
+          margin: '0 auto',
+          padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+          borderRadius: '1.5rem',
+          border: '1px solid var(--border-accent)',
+          textAlign: 'center',
+        }}>
+          <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.5rem' }}>
+            {plan.name}: {formatCurrency(payableAmount)}
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, margin: '0 auto 1.5rem', maxWidth: '480px' }}>
+            To buy a pass, create a free account or sign in. Your pass is linked to your account, and you will see the bank details next.
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href={signUpHref} className="btn btn-primary">
+              <span>Create an account to buy</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href={signInHref} className="btn btn-secondary">
+              I already have an account
+            </Link>
+          </div>
+        </div>
+      )}
+
       {/* CHECKOUT PAYMENT DRAWER */}
-      {!isSuccess && (
+      {!isSuccess && currentUser && (
         <div className="glass-card" style={{
           maxWidth: '720px',
           margin: '0 auto',
@@ -412,14 +423,39 @@ export default function SubscribePage() {
       </div>
     }>
       <TutoringRedirect />
-      <AccessGuard
-        level="authenticated"
-        pageTitle="Course passes"
-        customDescription="Please sign in or create an account to buy a course pass."
-      >
-        <SubscribeContent />
-      </AccessGuard>
+      <SubscribeGate />
     </Suspense>
+  );
+}
+
+/**
+ * Visitors who are not signed in see the passes and prices straight away.
+ * Signed-in students go through the usual checks first (terms accepted, registration filled in).
+ */
+function SubscribeGate() {
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  useEffect(() => {
+    const check = () => {
+      const user = LocalDataService.getCurrentUser();
+      setSignedIn(!!user && user.id !== 'guest');
+    };
+    check();
+    window.addEventListener('storage', check);
+    return () => window.removeEventListener('storage', check);
+  }, []);
+
+  if (signedIn === null) {
+    return (
+      <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
+        <p style={{ color: 'var(--text-secondary)' }}>Loading…</p>
+      </div>
+    );
+  }
+  if (!signedIn) return <SubscribeContent key="guest" />;
+  return (
+    <AccessGuard level="authenticated" pageTitle="Course passes" customDescription="Please sign in or create an account to buy a course pass.">
+      <SubscribeContent key="member" />
+    </AccessGuard>
   );
 }
 
