@@ -38,6 +38,8 @@ export default function AccessGuard({
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  // Where to come back to after filling in the registration form
+  const [returnTo, setReturnTo] = useState('');
 
   const evaluateState = () => {
     const user = LocalDataService.getCurrentUser();
@@ -47,6 +49,7 @@ export default function AccessGuard({
 
   useEffect(() => {
     evaluateState();
+    setReturnTo(window.location.pathname + window.location.search);
 
     const handleStorage = () => {
       evaluateState();
@@ -276,7 +279,7 @@ export default function AccessGuard({
             Before accessing academic programmes or campus intranet resources, please fill your student registration profile.
           </p>
 
-          <Link href="/onboarding" className="btn btn-primary">
+          <Link href={returnTo ? `/onboarding?redirect=${encodeURIComponent(returnTo)}` : '/onboarding'} className="btn btn-primary">
             <span>Fill Registration Details</span>
             <ArrowRight size={16} />
           </Link>

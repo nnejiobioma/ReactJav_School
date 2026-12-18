@@ -35,7 +35,9 @@ const FIELD_IDS: Record<keyof Errors, string> = {
 function OnboardingContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectUrl = searchParams.get('redirect') || searchParams.get('callbackUrl');
+  // Only pages on this site, never another website
+  const rawRedirect = searchParams.get('redirect') || searchParams.get('callbackUrl');
+  const redirectUrl = rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') && !rawRedirect.includes('\\') ? rawRedirect : null;
 
   const isTutoringInitial = searchParams.get('mode') === 'tutoring' || (redirectUrl?.includes('tutoring') ?? false);
   const [enrollmentType, setEnrollmentType] = useState<'programme' | 'tutoring'>(

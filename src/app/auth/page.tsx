@@ -181,7 +181,7 @@ function AuthContent() {
 
         setTimeout(() => {
           // If destination is specifically tutoring enrollment or checkout, proceed directly there
-          if (redirectUrl && (redirectUrl.includes('/tutoring') || redirectUrl.includes('enroll') || redirectUrl.includes('subscribe'))) {
+          if (redirectUrl && (redirectUrl.includes('/tutoring') || redirectUrl.includes('enroll'))) {
             router.push(redirectUrl);
           } else if (redirectUrl) {
             router.push(`/onboarding?redirect=${encodeURIComponent(redirectUrl)}`);
@@ -451,10 +451,10 @@ function AuthContent() {
           {selectedCourse?.thumbnail_url && <img src={selectedCourse.thumbnail_url} alt="" />}
           <div style={{ minWidth: 0 }}>
             <span className={s.hint} style={{ display: 'block' }}>
-              {activeTab === 'signup' ? 'Create an account to start' : 'Sign in to start'}
+              {activeTab === 'signup' ? 'Create an account to continue with' : 'Sign in to continue with'}
             </span>
             <strong style={{ color: 'var(--text-primary)', fontSize: '0.95rem' }}>
-              {selectedCourse?.title || 'your course'}
+              {selectedCourse?.title || (redirectUrl?.includes('subscribe') ? 'your course pass' : 'your course')}
             </strong>
           </div>
         </div>
