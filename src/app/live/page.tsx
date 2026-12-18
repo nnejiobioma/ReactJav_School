@@ -1,479 +1,345 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { 
-  Video, 
-  Users, 
-  Calendar, 
-  Sparkles, 
-  Plus, 
-  Radio, 
-  Clock, 
-  ArrowRight, 
-  ShieldCheck, 
-  MessageSquare,
-  PenTool,
-  Code2,
-  X
-} from 'lucide-react';
-import { LiveRoom, Profile } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
-import AccessGuard from '@/components/auth/AccessGuard';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { CalendarClock, Clock, ExternalLink, Pencil, Plus, RefreshCw, Trash2, User, Video, X } from 'lucide-react';
+import type { Course, LiveSession } from '@/types';
+import { LocalDataService, authedFetch } from '@/lib/supabase/client';
 
-export default function VirtualRoomsHubPage() {
-  const router = useRouter();
-  const [currentUser, setCurrentUser] = useState<Profile | null>(null);
-  const [rooms, setRooms] = useState<LiveRoom[]>([]);
-  const [showCreateModal, setShowCreateModal] = useState(false);
+/** A session counts as live from 10 minutes before it starts until it ends. */
+const EARLY_JOIN_MS = 10 * 60 * 1000;
 
-  // New room form
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [courseTitle, setCourseTitle] = useState('Full-Stack Modern Web Engineering with Next.js 15 & Supabase');
+interface FormState {
+  id?: string;
+  title: string;
+  course_title: string;
+  host_name: string;
+  starts_at_local: string;
+  duration_minutes: number;
+  meeting_url: string;
+  description: string;
+}
 
-  useEffect(() => {
-    const user = LocalDataService.getCurrentUser();
-    setCurrentUser(user);
-    setRooms(LocalDataService.getLiveRooms());
+const EMPTY_FORM: FormState = {
+  title: '',
+  course_title: '',
+  host_name: '',
+  starts_at_local: '',
+  duration_minutes: 60,
+  meeting_url: '',
+  description: '',
+};
+
+/** ISO time -> value for <input type="datetime-local"> in the viewer's time zone. */
+function toLocalInput(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function formatWhen(iso: string): string {
+  return new Date(iso).toLocaleString(undefined, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  });
+}
+
+const card: React.CSSProperties = {
+  background: 'var(--bg-surface)',
+  border: '1px solid var(--border-subtle)',
+  borderRadius: '1rem',
+  padding: '1.5rem',
+};
+
+const label: React.CSSProperties = { display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.35rem' };
+
+export default function LiveSessionsPage() {
+  const [sessions, setSessions] = useState<LiveSession[] | null>(null);
+  const [canManage, setCanManage] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const [now, setNow] = useState(() => Date.now());
+  const [form, setForm] = useState<FormState | null>(null);
+  const [formError, setFormError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [courseTitles, setCourseTitles] = useState<string[]>([]);
+
+  const load = useCallback(async () => {
+    setLoadError('');
+    try {
+      const res = await authedFetch('/api/live-sessions');
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || 'Could not load live sessions.');
+      setSessions(body.sessions || []);
+      setCanManage(!!body.canManage);
+    } catch (err: any) {
+      setLoadError(err?.message || 'Could not load live sessions.');
+      setSessions((prev) => prev ?? []);
+    }
   }, []);
 
-  const handleCreateRoom = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title.trim() || !currentUser) return;
+  useEffect(() => {
+    load();
+    LocalDataService.loadCourseCatalog()
+      .catch(() => [] as Course[])
+      .then((courses) => setCourseTitles(courses.map((c) => c.title)));
+    // Keep "Live now" up to date while the page is open
+    const timer = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, [load]);
 
-    const newRoom: LiveRoom = {
-      id: `room_${Date.now()}`,
-      title: title.trim(),
-      description: description.trim() || 'Interactive virtual classroom and real-time collaboration space.',
-      instructor_id: currentUser.id,
-      instructor_name: currentUser.full_name || 'Instructor',
-      instructor_avatar: currentUser.avatar_url || 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-      course_title: courseTitle,
-      is_active: true,
-      scheduled_time: 'Live Right Now',
-      participant_count: 1,
-      tags: ['Live Room', 'Q&A', 'Whiteboard'],
-      created_at: new Date().toISOString(),
+  const { upcoming, past } = useMemo(() => {
+    const list = sessions || [];
+    const ends = (s: LiveSession) => new Date(s.starts_at).getTime() + s.duration_minutes * 60000;
+    return {
+      upcoming: list.filter((s) => ends(s) > now),
+      past: list.filter((s) => ends(s) <= now).reverse().slice(0, 10),
     };
+  }, [sessions, now]);
 
-    LocalDataService.createLiveRoom(newRoom);
-    setRooms(LocalDataService.getLiveRooms());
-    setShowCreateModal(false);
-    router.push(`/live/${newRoom.id}`);
+  const isLive = (s: LiveSession) => {
+    const start = new Date(s.starts_at).getTime();
+    return now >= start - EARLY_JOIN_MS && now < start + s.duration_minutes * 60000;
   };
 
-  const activeRooms = rooms.filter((r) => r.is_active);
-  const upcomingRooms = rooms.filter((r) => !r.is_active);
+  const startEdit = (s?: LiveSession) => {
+    setFormError('');
+    setForm(
+      s
+        ? {
+            id: s.id,
+            title: s.title,
+            course_title: s.course_title || '',
+            host_name: s.host_name || '',
+            starts_at_local: toLocalInput(s.starts_at),
+            duration_minutes: s.duration_minutes,
+            meeting_url: s.meeting_url,
+            description: s.description || '',
+          }
+        : { ...EMPTY_FORM }
+    );
+  };
+
+  const send = async (payload: unknown) => {
+    const res = await authedFetch('/api/live-sessions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || 'Could not save. Try again.');
+    setSessions(body.sessions || []);
+  };
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form) return;
+    const start = new Date(form.starts_at_local);
+    if (!form.starts_at_local || Number.isNaN(start.getTime())) {
+      setFormError('Choose a date and time.');
+      return;
+    }
+    setSaving(true);
+    setFormError('');
+    try {
+      await send({
+        action: 'save',
+        session: {
+          id: form.id,
+          title: form.title,
+          course_title: form.course_title,
+          host_name: form.host_name,
+          starts_at: start.toISOString(),
+          duration_minutes: form.duration_minutes,
+          meeting_url: form.meeting_url,
+          description: form.description,
+        },
+      });
+      setForm(null);
+    } catch (err: any) {
+      setFormError(err?.message || 'Could not save. Try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = async (s: LiveSession) => {
+    if (!window.confirm(`Delete "${s.title}"?`)) return;
+    try {
+      await send({ action: 'delete', id: s.id });
+    } catch (err: any) {
+      window.alert(err?.message || 'Could not delete. Try again.');
+    }
+  };
+
+  const renderSession = (s: LiveSession, isPast: boolean) => {
+    const live = !isPast && isLive(s);
+    return (
+      <article key={s.id} style={{ ...card, display: 'flex', flexDirection: 'column', gap: '0.75rem', opacity: isPast ? 0.75 : 1 }} data-testid="live-session">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+          {live ? (
+            <span className="badge badge-red" style={{ fontSize: '0.8rem' }}>● Live now</span>
+          ) : isPast ? (
+            <span className="badge" style={{ fontSize: '0.8rem', background: 'var(--bg-surface-elevated)', color: 'var(--text-muted)' }}>Finished</span>
+          ) : (
+            <span className="badge badge-primary" style={{ fontSize: '0.8rem' }}>Upcoming</span>
+          )}
+          {s.course_title && <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{s.course_title}</span>}
+        </div>
+        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0, lineHeight: 1.3 }}>{s.title}</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <CalendarClock size={15} aria-hidden="true" /> {formatWhen(s.starts_at)}
+          </span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <Clock size={15} aria-hidden="true" /> {s.duration_minutes} minutes
+          </span>
+          {s.host_name && (
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <User size={15} aria-hidden="true" /> {s.host_name}
+            </span>
+          )}
+        </div>
+        {s.description && <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>{s.description}</p>}
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: 'auto' }}>
+          {!isPast && (
+            <a href={s.meeting_url} target="_blank" rel="noopener noreferrer" className={`btn ${live ? 'btn-primary' : 'btn-secondary'} btn-sm`} style={{ gap: '0.4rem' }}>
+              <Video size={15} aria-hidden="true" /> Join the session <ExternalLink size={13} aria-hidden="true" />
+            </a>
+          )}
+          {canManage && (
+            <>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => startEdit(s)} style={{ gap: '0.35rem' }}>
+                <Pencil size={14} aria-hidden="true" /> Edit
+              </button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => remove(s)} style={{ gap: '0.35rem' }}>
+                <Trash2 size={14} aria-hidden="true" /> Delete
+              </button>
+            </>
+          )}
+        </div>
+      </article>
+    );
+  };
 
   return (
-    <AccessGuard level="intranet" pageTitle="Live Virtual Classrooms">
-      <div className="container" style={{ padding: '3rem 1.5rem 6rem' }}>
-      {/* Top Banner */}
-      <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.35rem 1rem',
-          borderRadius: '9999px',
-          background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
-          border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
-          marginBottom: '1rem',
-          fontSize: '0.85rem',
-          color: 'var(--primary)',
-          fontWeight: 600,
-        }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--primary-strong)', boxShadow: 'var(--shadow-md)' }} />
-          <span>Interactive Virtual Classroom & Office Hours Space</span>
+    <div className="container" style={{ padding: '3rem 1.25rem 5rem', maxWidth: '1100px' }}>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
+        <div style={{ maxWidth: '680px' }}>
+          <p style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 0.5rem' }}>
+            Campus Intranet
+          </p>
+          <h1 style={{ fontSize: 'clamp(1.9rem, 4vw, 2.6rem)', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.75rem', letterSpacing: '-0.02em' }}>
+            Live sessions
+          </h1>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+            Live online classes with a tutor. Times are shown in your own time zone. Press “Join the session” to open the
+            meeting in a new tab. You can join up to 10 minutes early.
+          </p>
         </div>
+        {canManage && !form && (
+          <button type="button" className="btn btn-primary" onClick={() => startEdit()} style={{ gap: '0.4rem' }}>
+            <Plus size={16} aria-hidden="true" /> Add a session
+          </button>
+        )}
+      </header>
 
-        <h1 style={{
-          fontSize: 'clamp(2rem, 4vw, 3rem)',
-          fontWeight: 800,
-          color: 'var(--text-primary)',
-          marginBottom: '0.75rem',
-          letterSpacing: '-0.02em',
-        }}>
-          Meet, Collaborate & Learn <span className="text-gradient">In Real Time</span>
-        </h1>
-
-        <p style={{
-          color: 'var(--text-secondary)',
-          maxWidth: '680px',
-          margin: '0 auto',
-          fontSize: '1rem',
-          lineHeight: 1.6,
-        }}>
-          Direct virtual meeting rooms connecting students and instructors simultaneously. Features multi-participant video grids, collaborative drawing whiteboards, shared code playgrounds, and live Q&A queues.
-        </p>
-      </div>
-
-      {/* 1-on-1 Direct Mentoring Pod Spotlight for Tutoring Scholars */}
-      {currentUser?.tutoring_enrolled && (
-        <div style={{
-          padding: '1.75rem 2rem',
-          borderRadius: '1.25rem',
-          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--success) 10%, transparent) 100%)',
-          border: '1px solid color-mix(in srgb, var(--primary) 35%, transparent)',
-          marginBottom: '2.5rem',
-          boxShadow: 'var(--shadow-md)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '1.5rem',
-        }}>
-          <div style={{ maxWidth: '640px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
-                1-on-1 Mentorship Clearance Active
-              </span>
-              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-                Track: {currentUser.tutoring_track_name}
-              </span>
-            </div>
-            <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.35rem 0' }}>
-              Your Private 1-on-1 Live Pairing Pod
-            </h2>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
-              Connect directly with your assigned Faculty Lead and Senior Mentors. Use full-screen 1080p desktop sharing, diagram architectural workflows on the interactive whiteboard, or code alongside instructors in real time.
-            </p>
+      {form && (
+        <form onSubmit={save} style={{ ...card, marginBottom: '2rem', display: 'grid', gap: '1rem' }} aria-label={form.id ? 'Edit session' : 'Add a session'}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>{form.id ? 'Edit session' : 'Add a session'}</h2>
+            <button type="button" aria-label="Close" onClick={() => setForm(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
+              <X size={20} />
+            </button>
           </div>
-
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem' }}>
+            <div>
+              <label htmlFor="ls-title" style={label}>Title *</label>
+              <input id="ls-title" className="form-input" required maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Python 1: weekly Q&A" />
+            </div>
+            <div>
+              <label htmlFor="ls-course" style={label}>Course (optional)</label>
+              <input id="ls-course" className="form-input" list="ls-course-list" maxLength={120} value={form.course_title} onChange={(e) => setForm({ ...form, course_title: e.target.value })} />
+              <datalist id="ls-course-list">
+                {courseTitles.map((t) => <option key={t} value={t} />)}
+              </datalist>
+            </div>
+            <div>
+              <label htmlFor="ls-start" style={label}>Date and time (your time zone) *</label>
+              <input id="ls-start" type="datetime-local" className="form-input" required value={form.starts_at_local} onChange={(e) => setForm({ ...form, starts_at_local: e.target.value })} />
+            </div>
+            <div>
+              <label htmlFor="ls-duration" style={label}>Length</label>
+              <select id="ls-duration" className="form-input" value={form.duration_minutes} onChange={(e) => setForm({ ...form, duration_minutes: Number(e.target.value) })}>
+                {[30, 45, 60, 90, 120, 180].map((m) => <option key={m} value={m}>{m} minutes</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="ls-host" style={label}>Tutor (optional)</label>
+              <input id="ls-host" className="form-input" maxLength={80} value={form.host_name} onChange={(e) => setForm({ ...form, host_name: e.target.value })} />
+            </div>
+            <div>
+              <label htmlFor="ls-url" style={label}>Meeting link *</label>
+              <input id="ls-url" type="url" className="form-input" required maxLength={500} value={form.meeting_url} onChange={(e) => setForm({ ...form, meeting_url: e.target.value })} placeholder="https://meet.google.com/..." />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="ls-notes" style={label}>Notes for students (optional)</label>
+            <textarea id="ls-notes" className="form-input" rows={3} maxLength={600} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="What the session covers, or what to prepare." />
+          </div>
+          <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>
+            Only signed-in students with a course pass or tutoring can see the meeting link.
+          </p>
+          {formError && <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.88rem', margin: 0 }}>{formError}</p>}
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <Link
-              href={`/live/${rooms.find(r => r.id.startsWith('room_tutoring_'))?.id || activeRooms[0]?.id || 'room_arch_office_hours_01'}`}
-              className="btn btn-primary"
-              style={{
-                background: 'var(--primary-strong)',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-                padding: '0.75rem 1.4rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                boxShadow: 'var(--shadow-md)',
-              }}
-            >
-              <Video size={18} />
-              <span>Launch 1-on-1 Mentoring Pod</span>
-            </Link>
+            <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Saving…' : 'Save session'}</button>
+            <button type="button" className="btn btn-secondary" onClick={() => setForm(null)}>Cancel</button>
           </div>
+        </form>
+      )}
+
+      {loadError && (
+        <div role="alert" style={{ ...card, marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <span style={{ color: 'var(--text-secondary)' }}>{loadError}</span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={load} style={{ gap: '0.35rem' }}>
+            <RefreshCw size={14} aria-hidden="true" /> Try again
+          </button>
         </div>
       )}
 
-      {/* Action Header */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: '1rem',
-        marginBottom: '2rem',
-        borderBottom: '1px solid var(--border-subtle)',
-        paddingBottom: '1rem',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            padding: '0.3rem 0.75rem',
-            background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-            borderRadius: '9999px',
-            color: 'var(--primary)',
-            fontSize: '0.8rem',
-            fontWeight: 700,
-          }}>
-            <Radio size={14} className="animate-pulse" />
-            <span>{activeRooms.length} Rooms Live Now</span>
-          </div>
-        </div>
-
-        <button
-          onClick={() => setShowCreateModal(true)}
-          className="btn btn-primary"
-          style={{ background: 'var(--primary-strong)', boxShadow: 'var(--shadow-md)' }}
-        >
-          <Plus size={16} />
-          <span>Create Virtual Room</span>
-        </button>
-      </div>
-
-      {/* Active Live Rooms Grid */}
-      <div style={{ marginBottom: '4rem' }}>
-        <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--success-strong)', display: 'inline-block', boxShadow: 'var(--shadow-md)' }} />
-          <span>Active Sessions In Progress</span>
-        </h2>
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-          gap: 'clamp(1rem, 2.5vw, 2rem)',
-        }}>
-          {activeRooms.map((room) => (
-            <div
-              key={room.id}
-              className="glass-card"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                padding: '1.75rem',
-                border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
-                boxShadow: 'var(--shadow-md)',
-                position: 'relative',
-              }}
-            >
-              <div>
-                {/* Live Pill & Participants */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                  <span className="badge" style={{ background: 'color-mix(in srgb, var(--danger) 20%, transparent)', color: 'var(--danger)', border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--danger-strong)' }} />
-                    LIVE NOW
-                  </span>
-
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <Users size={14} color="var(--primary)" />
-                    <strong>{room.participant_count}</strong> participants inside
-                  </span>
-                </div>
-
-                <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '0.5rem', lineHeight: 1.3 }}>
-                  {room.title}
-                </h3>
-
-                {room.course_title && (
-                  <span style={{ fontSize: '0.8125rem', color: 'var(--accent-purple)', fontWeight: 600, display: 'block', marginBottom: '0.75rem' }}>
-                    {room.course_title}
-                  </span>
-                )}
-
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                  {room.description}
+      {sessions === null ? (
+        <p style={{ color: 'var(--text-muted)' }}>Loading live sessions…</p>
+      ) : (
+        <>
+          <section aria-label="Upcoming sessions" style={{ marginBottom: '2.5rem' }}>
+            {upcoming.length === 0 ? (
+              <div style={{ ...card, textAlign: 'center', padding: '2.5rem 1.5rem' }}>
+                <Video size={28} color="var(--text-muted)" aria-hidden="true" />
+                <p style={{ color: 'var(--text-primary)', fontWeight: 600, margin: '0.75rem 0 0.25rem' }}>No live sessions are scheduled right now.</p>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>
+                  {canManage ? 'Press “Add a session” to schedule one.' : 'Check back soon. New sessions appear here.'}
                 </p>
-
-                {/* Host Details */}
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  padding: '0.75rem',
-                  background: 'var(--bg-surface-elevated)',
-                  borderRadius: '0.65rem',
-                  marginBottom: '1.5rem',
-                }}>
-                  <img
-                    src={room.instructor_avatar}
-                    alt={room.instructor_name}
-                    style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--primary)' }}
-                  />
-                  <div>
-                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>Meeting Host</span>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)' }}>{room.instructor_name}</span>
-                  </div>
-                </div>
-
-                {/* Feature Tags */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.5rem' }}>
-                  {room.tags.map((tag, tIdx) => (
-                    <span key={tIdx} style={{
-                      fontSize: '0.8125rem',
-                      background: 'var(--bg-surface)',
-                      border: '1px solid var(--border-subtle)',
-                      padding: '0.2rem 0.5rem',
-                      borderRadius: '0.35rem',
-                      color: 'var(--text-muted)',
-                    }}>
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
               </div>
-
-              <Link
-                href={`/live/${room.id}`}
-                className="btn btn-primary"
-                style={{
-                  width: '100%',
-                  background: 'var(--primary-strong)',
-                }}
-              >
-                <Video size={16} />
-                <span>Join Virtual Room Now</span>
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Upcoming Scheduled Sessions */}
-      {upcomingRooms.length > 0 && (
-        <div>
-          <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Calendar size={18} color="var(--accent-amber)" />
-            <span>Upcoming Scheduled Office Hours</span>
-          </h2>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {upcomingRooms.map((room) => (
-              <div
-                key={room.id}
-                className="glass-card"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '1.5rem',
-                  padding: '1.25rem 1.75rem',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-                  <img
-                    src={room.instructor_avatar}
-                    alt={room.instructor_name}
-                    style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover' }}
-                  />
-                  <div>
-                    <h3 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-                      {room.title}
-                    </h3>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                      Hosted by {room.instructor_name} • {room.scheduled_time}
-                    </span>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span className="badge badge-amber">
-                    <Clock size={12} />
-                    {room.scheduled_time}
-                  </span>
-
-                  <Link
-                    href={`/live/${room.id}`}
-                    className="btn btn-secondary btn-sm"
-                  >
-                    <span>Enter Waiting Room</span>
-                  </Link>
-                </div>
+            ) : (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '1.25rem' }}>
+                {upcoming.map((s) => renderSession(s, false))}
               </div>
-            ))}
-          </div>
-        </div>
+            )}
+          </section>
+
+          {past.length > 0 && (
+            <section aria-label="Past sessions">
+              <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1rem' }}>Recent sessions</h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '1.25rem' }}>
+                {past.map((s) => renderSession(s, true))}
+              </div>
+            </section>
+          )}
+        </>
       )}
-
-      {/* Create Virtual Room Modal */}
-      {showCreateModal && (
-        <div className="modal-overlay" style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0,0,0,0.65)',
-          backdropFilter: 'blur(10px)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 600,
-          padding: '1.5rem',
-        }}>
-          <div className="glass-card animate-fade-in" style={{
-            width: '100%',
-            maxWidth: '560px',
-            background: 'var(--bg-surface-elevated)',
-            border: '2px solid color-mix(in srgb, var(--primary) 40%, transparent)',
-            padding: '2rem',
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Video size={20} color="var(--primary)" />
-                <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>Create Virtual Meeting Room</h3>
-              </div>
-              <button aria-label="Close" onClick={() => setShowCreateModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
-                <X size={20} />
-              </button>
-            </div>
-
-            <form onSubmit={handleCreateRoom} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div>
-                <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                  Room Title / Topic
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Next.js 15 App Architecture & Database Q&A"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="form-input"
-                  required
-                />
-              </div>
-
-              <div>
-                <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                  Associated Curriculum
-                </label>
-                <input
-                  type="text"
-                  value={courseTitle}
-                  onChange={(e) => setCourseTitle(e.target.value)}
-                  className="form-input"
-                />
-              </div>
-
-              <div>
-                <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                  Session Agenda & Overview
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Explain what topics students can bring to this session..."
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  className="form-input"
-                />
-              </div>
-
-              <div style={{
-                background: 'var(--bg-surface)',
-                padding: '0.75rem 1rem',
-                borderRadius: '0.5rem',
-                fontSize: '0.8rem',
-                color: 'var(--text-muted)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-              }}>
-                <Sparkles size={16} color="var(--primary)" />
-                <span>Room includes live video stage, drawing whiteboard, code playground & chat!</span>
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
-                <button
-                  type="button"
-                  onClick={() => setShowCreateModal(false)}
-                  className="btn btn-secondary btn-sm"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={!title.trim()}
-                  className="btn btn-primary btn-sm"
-                  style={{ background: 'var(--primary-strong)' }}
-                >
-                  <span>Launch Room Immediately</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-      </div>
-    </AccessGuard>
+    </div>
   );
 }

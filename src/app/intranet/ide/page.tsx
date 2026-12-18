@@ -131,7 +131,7 @@ export default function CampusIDEPage() {
       } else if (selectedLanguage === 'javascript') {
         result = await executeJavaScriptCode(currentCode);
       } else if (selectedLanguage === 'sql') {
-        result = executeSQLCode(currentCode);
+        result = await executeSQLCode(currentCode);
       } else {
         result = buildHtmlPreview(currentCode);
       }

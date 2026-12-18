@@ -1,4 +1,4 @@
-import { Course, Profile, CBTExam, CBTAttempt, LiveRoom, LiveParticipant, LiveChatMessage, SubscriptionPlan, IntranetAccessRequest, IntranetBulletin, TutoringAttendanceSession } from '@/types';
+import { Course, Profile, CBTExam, CBTAttempt, SubscriptionPlan, IntranetAccessRequest, TutoringAttendanceSession } from '@/types';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9267,132 +9267,6 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   },
 ];
 
-export const SAMPLE_LIVE_ROOMS: LiveRoom[] = [
-  {
-    id: 'room_arch_office_hours_01',
-    title: 'AI Prompting & RLHF Data Annotation Live Lab',
-    description: 'Weekly interactive workshop with Dr. Elena Chen. Practice side-by-side LLM response evaluation, SFT golden rewrites, and structured prompt engineering.',
-    instructor_id: 'usr_instructor_001',
-    instructor_name: 'Dr. Elena Chen',
-    instructor_avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-    course_id: 'crs_ai_prompting_annotation_01',
-    course_title: 'AI Prompting and Data Annotation',
-    is_active: true,
-    scheduled_time: 'Live Right Now',
-    participant_count: 12,
-    tags: ['Prompt Engineering', 'Data Annotation', 'RLHF', 'Live Lab'],
-    created_at: '2026-03-10T14:00:00Z',
-  },
-  {
-    id: 'room_dsa_clinic_02',
-    title: 'Large Language Models (LLM) & RAG Architecture Clinic',
-    description: 'Interactive diagramming and whiteboard session covering tokenization, vector embeddings, self-attention, and grounding LLMs with RAG.',
-    instructor_id: 'usr_instructor_001',
-    instructor_name: 'Dr. Elena Chen',
-    instructor_avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-    course_id: 'crs_intro_to_llms_03',
-    course_title: 'Intro to Large Language Models - LLM',
-    is_active: true,
-    scheduled_time: 'Live Right Now',
-    participant_count: 16,
-    tags: ['LLMs', 'Transformers', 'Embeddings & RAG'],
-    created_at: '2026-03-11T16:00:00Z',
-  },
-  {
-    id: 'room_project_review_03',
-    title: 'AI Basics - Getting Started with AI Q&A & Mentorship Lounge',
-    description: 'Drop-in mentorship session for beginners exploring everyday AI workflows, prompt design, and responsible AI best practices.',
-    instructor_id: 'usr_instructor_001',
-    instructor_name: 'Dr. Elena Chen',
-    instructor_avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-    course_id: 'crs_ai_basics_02',
-    course_title: 'AI Basics - Getting Started with AI',
-    is_active: false,
-    scheduled_time: 'Today at 5:30 PM UTC',
-    participant_count: 6,
-    tags: ['AI Basics', 'Mentorship', 'Beginner Friendly'],
-    created_at: '2026-03-12T10:00:00Z',
-  },
-];
-
-export const INITIAL_ROOM_PARTICIPANTS: Record<string, LiveParticipant[]> = {
-  room_arch_office_hours_01: [
-    {
-      id: 'usr_instructor_001',
-      name: 'Dr. Elena Chen (Host)',
-      avatar_url: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-      role: 'instructor',
-      is_speaking: true,
-      is_muted: false,
-      is_camera_on: true,
-    },
-    {
-      id: 'usr_student_010',
-      name: 'Jordan Taylor',
-      avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-      role: 'student',
-      is_speaking: false,
-      is_muted: true,
-      is_camera_on: true,
-      has_hand_raised: false,
-    },
-    {
-      id: 'usr_student_002',
-      name: 'Sophia Zhang',
-      avatar_url: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
-      role: 'student',
-      is_speaking: false,
-      is_muted: true,
-      is_camera_on: true,
-    },
-    {
-      id: 'usr_student_003',
-      name: 'Liam Patel',
-      avatar_url: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80',
-      role: 'student',
-      is_speaking: false,
-      is_muted: true,
-      is_camera_on: false,
-    },
-  ],
-};
-
-export const INITIAL_ROOM_MESSAGES: Record<string, LiveChatMessage[]> = {
-  room_arch_office_hours_01: [
-    {
-      id: 'msg_01',
-      room_id: 'room_arch_office_hours_01',
-      sender_id: 'usr_instructor_001',
-      sender_name: 'Dr. Elena Chen',
-      sender_avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-      sender_role: 'instructor',
-      message: 'Welcome everyone! Today we are practicing RLHF pairwise preference ranking and Chain-of-Thought prompt templates. Feel free to use the Whiteboard or raise your hand to speak.',
-      timestamp: '14:02',
-      is_announcement: true,
-    },
-    {
-      id: 'msg_02',
-      room_id: 'room_arch_office_hours_01',
-      sender_id: 'usr_student_002',
-      sender_name: 'Sophia Zhang',
-      sender_avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
-      sender_role: 'student',
-      message: 'Hi Dr. Chen! When two LLM completions both follow formatting constraints, how do we weigh subtle factual grounding differences in our annotation rubric?',
-      timestamp: '14:04',
-    },
-    {
-      id: 'msg_03',
-      room_id: 'room_arch_office_hours_01',
-      sender_id: 'usr_instructor_001',
-      sender_name: 'Dr. Elena Chen',
-      sender_avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-      sender_role: 'instructor',
-      message: 'Great question Sophia! Factuality and truthfulness always take precedence over stylistic polish. Let’s walk through a side-by-side annotation example now.',
-      timestamp: '14:05',
-    },
-  ],
-};
-
 // ==========================================
 // Subscription Plans (Catalog & Pricing)
 // ==========================================
@@ -9531,43 +9405,6 @@ export const SAMPLE_INTRANET_REQUESTS: IntranetAccessRequest[] = [
     reviewed_at: '2026-09-12T15:00:00Z',
     reviewed_by: 'System Administrator (usr_admin_001)',
     rejection_reason: 'Voucher code expired on 2026-09-01. Please submit fresh payment receipt.',
-  },
-];
-
-// ==========================================
-// Campus Bulletins & Intranet Announcements
-// ==========================================
-
-export const CAMPUS_BULLETINS: IntranetBulletin[] = [
-  {
-    id: 'blt_01',
-    title: 'AI Prompting & RLHF Data Annotation Certification CBT Window Open',
-    category: 'Exam',
-    priority: 'high',
-    author: 'Examination Board',
-    author_role: 'Academic Registrar',
-    content: 'The official timed CBT certification session for AI Prompting and Data Annotation is now active in the CBT Center. Cleared scholars are eligible for up to 3 attempts with automated credential generation.',
-    created_at: '2026-09-15T08:00:00Z',
-  },
-  {
-    id: 'blt_02',
-    title: 'Dr. Elena Chen Live LLM & RAG Architecture Workshop',
-    category: 'Lecture',
-    priority: 'normal',
-    author: 'Dr. Elena Chen',
-    author_role: 'Faculty Lead',
-    content: 'Room #01 will host a collaborative session on Large Language Model tokenization, embeddings, and RLHF annotation rubrics today at 14:00 GMT. Students can join via the Virtual Rooms hub.',
-    created_at: '2026-09-15T09:30:00Z',
-  },
-  {
-    id: 'blt_03',
-    title: 'AI Evaluation Sandbox & Prompt Playground Updated',
-    category: 'Maintenance',
-    priority: 'low',
-    author: 'Campus AI Operations',
-    author_role: 'System Administrator',
-    content: 'New RLHF evaluation datasets and LLM tokenization exercises have been added to the Campus Intranet with zero downtime.',
-    created_at: '2026-09-14T22:00:00Z',
   },
 ];
 

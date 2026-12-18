@@ -196,6 +196,13 @@ export async function executeJavaScriptCode(code: string): Promise<ExecutionResu
   const originalError = console.error;
   const originalWarn = console.warn;
   const originalInfo = console.info;
+  // Errors from promises the code did not await
+  const onRejection = (event: PromiseRejectionEvent) => {
+    event.preventDefault();
+    const reason: any = event.reason;
+    errors.push(reason?.stack || reason?.message || String(reason));
+  };
+  if (typeof window !== 'undefined') window.addEventListener('unhandledrejection', onRejection);
 
   try {
     console.log = (...args) => {
@@ -219,6 +226,16 @@ export async function executeJavaScriptCode(code: string): Promise<ExecutionResu
     } else {
       const fn = new Function(code);
       fn();
+    }
+
+    // Code often starts timers or promises without awaiting them (for example
+    // calling an async main() without await). Keep collecting their output until
+    // it has been quiet for a moment, for at most a few seconds.
+    const settleStart = performance.now();
+    let seen = -1;
+    while (logs.length + errors.length !== seen && performance.now() - settleStart < 5000) {
+      seen = logs.length + errors.length;
+      await new Promise((resolve) => setTimeout(resolve, 300));
     }
 
     const executionTimeMs = Math.round(performance.now() - startTime);
@@ -246,136 +263,142 @@ export async function executeJavaScriptCode(code: string): Promise<ExecutionResu
     console.error = originalError;
     console.warn = originalWarn;
     console.info = originalInfo;
+    if (typeof window !== 'undefined') window.removeEventListener('unhandledrejection', onRejection);
   }
 }
 
+// SQL: a real SQLite database (Python's sqlite3 module, run by Pyodide).
+// Each run starts from a fresh copy of the sample tables, so students can
+// also CREATE, INSERT, UPDATE and DELETE freely.
 // ----------------------------------------------------
-// SQL In-Memory Relational Engine
-// ----------------------------------------------------
-export function executeSQLCode(query: string): ExecutionResult {
+const SQL_RUNNER = `
+import sqlite3, json
+
+def _reactjav_sql(seed_json, query):
+    data = json.loads(seed_json)
+    con = sqlite3.connect(':memory:')
+    try:
+        for table, rows in data.items():
+            if not rows:
+                continue
+            cols = list(rows[0].keys())
+            con.execute('CREATE TABLE "%s" (%s)' % (table, ', '.join('"%s"' % c for c in cols)))
+            con.executemany(
+                'INSERT INTO "%s" VALUES (%s)' % (table, ', '.join('?' for _ in cols)),
+                [tuple(r.get(c) for c in cols) for r in rows],
+            )
+        con.commit()
+        cur = con.cursor()
+        result = {'columns': None, 'rows': [], 'truncated': False, 'changed': 0, 'statements': 0}
+        def has_sql(text):
+            # True when the text holds more than whitespace, semicolons and -- comments
+            return bool('\\n'.join(l.split('--', 1)[0] for l in text.splitlines()).replace(';', '').strip())
+
+        def run(stmt):
+            cur.execute(stmt)
+            result['statements'] += 1
+            if cur.description:
+                result['columns'] = [d[0] for d in cur.description]
+                rows = cur.fetchmany(501)
+                result['truncated'] = len(rows) > 500
+                result['rows'] = [list(r) for r in rows[:500]]
+            elif cur.rowcount and cur.rowcount > 0:
+                result['changed'] += cur.rowcount
+
+        parts = query.split(';')
+        buf = ''
+        for i, part in enumerate(parts):
+            last = i == len(parts) - 1
+            # The text after the final semicolon gets a newline first, so a trailing -- comment ends
+            buf += part + ('\\n;' if last else ';')
+            if not sqlite3.complete_statement(buf):
+                continue
+            stmt, buf = buf, ''
+            if has_sql(stmt):
+                run(stmt)
+        if has_sql(buf):
+            raise sqlite3.OperationalError('incomplete input (is a closing quote or bracket missing?)')
+        return json.dumps({'ok': True, **result}, default=str)
+    except sqlite3.Error as e:
+        return json.dumps({'ok': False, 'error': str(e)})
+    finally:
+        con.close()
+`;
+
+let sqlRunnerReady = false;
+const MAX_SQL_ROWS = 500;
+
+export async function executeSQLCode(query: string): Promise<ExecutionResult> {
   const startTime = performance.now();
   const timestamp = new Date().toLocaleTimeString();
+  const fail = (message: string): ExecutionResult => ({
+    stdout: '',
+    stderr: message,
+    outputType: 'text',
+    executionTimeMs: Math.round(performance.now() - startTime),
+    hasError: true,
+    timestamp,
+  });
 
-  const cleanQuery = query
-    .split('\n')
-    .filter(line => !line.trim().startsWith('--'))
-    .join(' ')
-    .trim();
+  if (!query.trim()) return fail('The query is empty. Type a SQL statement, for example: SELECT * FROM students;');
 
-  if (!cleanQuery) {
-    return {
-      stdout: '',
-      stderr: 'Query is empty. Please enter a valid SQL statement.',
-      outputType: 'text',
-      executionTimeMs: 0,
-      hasError: true,
-      timestamp
-    };
+  let pyodide: any;
+  try {
+    pyodide = await initPyodide();
+    if (!pyodide) throw new Error('SQL can only run in the browser.');
+    if (!sqlRunnerReady) {
+      await pyodide.loadPackage('sqlite3');
+      await pyodide.runPythonAsync(SQL_RUNNER);
+      sqlRunnerReady = true;
+    }
+  } catch (err: any) {
+    pyodideLoadPromise = null; // let the next run try again
+    return fail(`The SQL engine could not start. Check your internet connection and try again.\n${err?.message || ''}`.trim());
   }
 
+  const run = pyodide.globals.get('_reactjav_sql');
+  let parsed: any;
   try {
-    const upperQuery = cleanQuery.toUpperCase();
+    parsed = JSON.parse(run(JSON.stringify(MOCK_DB), query));
+  } finally {
+    run.destroy?.();
+  }
+  if (!parsed.ok) return fail(`SQL error: ${parsed.error}`);
 
-    // Determine target table
-    let tableKey: keyof typeof MOCK_DB | null = null;
-    if (upperQuery.includes('FROM STUDENTS')) tableKey = 'students';
-    else if (upperQuery.includes('FROM COURSES')) tableKey = 'courses';
-    else if (upperQuery.includes('FROM CBT_RESULTS')) tableKey = 'cbt_results';
-
-    if (!tableKey) {
-      return {
-        stdout: '',
-        stderr: `Table not recognized. Available tables in Campus DB:\n  - students\n  - courses\n  - cbt_results`,
-        outputType: 'text',
-        executionTimeMs: Math.round(performance.now() - startTime),
-        hasError: true,
-        timestamp
-      };
-    }
-
-    let records: any[] = JSON.parse(JSON.stringify(MOCK_DB[tableKey]));
-
-    // WHERE filtering
-    if (upperQuery.includes('WHERE')) {
-      if (upperQuery.includes('GPA >=')) {
-        const match = cleanQuery.match(/gpa\s*>=\s*([0-9.]+)/i);
-        if (match) {
-          const threshold = parseFloat(match[1]);
-          records = records.filter(r => (r.gpa || 0) >= threshold);
-        }
-      } else if (upperQuery.includes("TRACK =") || upperQuery.includes("TRACK LIKE")) {
-        const match = cleanQuery.match(/track\s*=\s*['"]([^'"]+)['"]/i);
-        if (match) {
-          const trackVal = match[1].toLowerCase();
-          records = records.filter(r => (r.track || '').toLowerCase() === trackVal);
-        }
-      } else if (upperQuery.includes("STATUS =")) {
-        const match = cleanQuery.match(/status\s*=\s*['"]([^'"]+)['"]/i);
-        if (match) {
-          const statusVal = match[1].toUpperCase();
-          records = records.filter(r => (r.status || '').toUpperCase() === statusVal);
-        }
-      }
-    }
-
-    // ORDER BY
-    if (upperQuery.includes('ORDER BY')) {
-      const isDesc = upperQuery.includes('DESC');
-      if (upperQuery.includes('GPA')) {
-        records.sort((a, b) => isDesc ? b.gpa - a.gpa : a.gpa - b.gpa);
-      } else if (upperQuery.includes('ENROLLED_COUNT') || upperQuery.includes('FILL_RATE')) {
-        records.sort((a, b) => isDesc ? (b.enrolled_count || 0) - (a.enrolled_count || 0) : (a.enrolled_count || 0) - (b.enrolled_count || 0));
-      } else if (upperQuery.includes('SCORE')) {
-        records.sort((a, b) => isDesc ? b.score - a.score : a.score - b.score);
-      }
-    }
-
-    // LIMIT
-    if (upperQuery.includes('LIMIT')) {
-      const match = cleanQuery.match(/LIMIT\s+([0-9]+)/i);
-      if (match) {
-        const limit = parseInt(match[1], 10);
-        records = records.slice(0, limit);
-      }
-    }
-
-    // Add calculated fields if requested
-    if (upperQuery.includes('FILL_RATE') || upperQuery.includes('ROUND(')) {
-      records = records.map(r => ({
-        ...r,
-        fill_rate_percent: r.capacity ? `${((r.enrolled_count / r.capacity) * 100).toFixed(1)}%` : 'N/A'
-      }));
-    }
-
-    const columns = records.length > 0 ? Object.keys(records[0]) : ['result'];
-    const tableData: SQLTableResult = {
-      columns,
-      rows: records,
-      rowCount: records.length
-    };
-
-    const executionTimeMs = Math.round(performance.now() - startTime);
-
+  const executionTimeMs = Math.round(performance.now() - startTime);
+  if (!parsed.columns) {
+    const statements = parsed.statements as number;
     return {
-      stdout: `Query OK: ${records.length} row(s) returned from '${tableKey}'`,
+      stdout: statements === 0
+        ? 'Nothing to run: the query only has comments.'
+        : `OK: ${statements} statement(s) ran, ${parsed.changed} row(s) changed.\nAdd a SELECT to see the data.`,
       stderr: '',
-      outputType: 'table',
+      outputType: 'text',
       executionTimeMs,
       hasError: false,
-      tableData,
-      timestamp
-    };
-  } catch (err: any) {
-    const executionTimeMs = Math.round(performance.now() - startTime);
-    return {
-      stdout: '',
-      stderr: `SQL Parse Error: ${err.message}`,
-      outputType: 'text',
-      executionTimeMs,
-      hasError: true,
-      timestamp
+      timestamp,
     };
   }
+
+  // Columns with the same name (for example two "id" columns from a JOIN) get a number added
+  const seen = new Map<string, number>();
+  const columns: string[] = (parsed.columns as string[]).map((c) => {
+    const n = (seen.get(c) || 0) + 1;
+    seen.set(c, n);
+    return n === 1 ? c : `${c}_${n}`;
+  });
+  const rows = (parsed.rows as any[][]).map((r) => Object.fromEntries(columns.map((c, i) => [c, r[i]])));
+  const tableData: SQLTableResult = { columns, rows, rowCount: rows.length };
+
+  return {
+    stdout: `Query OK: ${rows.length} row(s)${parsed.truncated ? ` (only the first ${MAX_SQL_ROWS} are shown)` : ''}.`,
+    stderr: '',
+    outputType: 'table',
+    executionTimeMs,
+    hasError: false,
+    tableData,
+    timestamp,
+  };
 }
 
 // ----------------------------------------------------

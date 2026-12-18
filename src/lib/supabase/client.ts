@@ -7,11 +7,7 @@ import {
   UserRole, 
   CBTExam, 
   CBTAttempt, 
-  LiveRoom, 
-  LiveParticipant, 
-  LiveChatMessage,
   IntranetAccessRequest,
-  IntranetBulletin,
   SubscriptionPlan,
   SubscriptionStatus,
   TutoringAttendanceSession,
@@ -24,11 +20,7 @@ import {
   DEMO_PROFILES, 
   SAMPLE_CBT_EXAMS, 
   SAMPLE_CBT_ATTEMPTS,
-  SAMPLE_LIVE_ROOMS, 
-  INITIAL_ROOM_PARTICIPANTS, 
-  INITIAL_ROOM_MESSAGES,
   SUBSCRIPTION_PLANS,
-  CAMPUS_BULLETINS,
   INITIAL_TUTORING_ATTENDANCE,
   DEFAULT_ACTIVE_TUTORING_STUDENTS
 } from './mockData';
@@ -152,10 +144,7 @@ const STORAGE_KEYS = {
   // v3: exams without answers (grading happens on the server)
   CBT_EXAMS: 'reactjav_cbt_exams_ai_v19',
   CBT_ATTEMPTS: 'reactjav_cbt_attempts_ai_v3',
-  LIVE_ROOMS: 'reactjav_live_rooms_ai_v2',
-  LIVE_MESSAGES: 'reactjav_live_messages_ai_v2',
   INTRANET_REQUESTS: 'reactjav_intranet_requests_v3',
-  CAMPUS_BULLETINS: 'reactjav_campus_bulletins_ai_v2',
   TUTORING_ATTENDANCE: 'reactjav_tutoring_attendance',
   SITE_CONTENT: 'reactjav_site_content_ai_v2',
   ADMIN_EDIT_MODE: 'reactjav_admin_edit_mode',
@@ -1457,87 +1446,6 @@ export class LocalDataService {
   }
 
   // ==========================================
-  // Live Virtual Rooms & Office Hours
-  // ==========================================
-
-  static getLiveRooms(): LiveRoom[] {
-    if (typeof window === 'undefined') return SAMPLE_LIVE_ROOMS;
-    const stored = localStorage.getItem(STORAGE_KEYS.LIVE_ROOMS);
-    if (stored) {
-      try {
-        return JSON.parse(stored);
-      } catch {
-        // fallback
-      }
-    }
-    localStorage.setItem(STORAGE_KEYS.LIVE_ROOMS, JSON.stringify(SAMPLE_LIVE_ROOMS));
-    return SAMPLE_LIVE_ROOMS;
-  }
-
-  static getLiveRoomById(id: string): LiveRoom | undefined {
-    const rooms = this.getLiveRooms();
-    return rooms.find((r) => r.id === id);
-  }
-
-  static createLiveRoom(room: LiveRoom): void {
-    if (typeof window === 'undefined') return;
-    const rooms = this.getLiveRooms();
-    rooms.unshift(room);
-    localStorage.setItem(STORAGE_KEYS.LIVE_ROOMS, JSON.stringify(rooms));
-  }
-
-  static getRoomParticipants(roomId: string): LiveParticipant[] {
-    if (INITIAL_ROOM_PARTICIPANTS[roomId]) {
-      return INITIAL_ROOM_PARTICIPANTS[roomId];
-    }
-    const current = this.getCurrentUser();
-    return [
-      {
-        id: 'host_instructor',
-        name: 'Faculty Lead (Host)',
-        avatar_url: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-        role: 'instructor',
-        is_speaking: true,
-        is_muted: false,
-        is_camera_on: true,
-      },
-      ...(current ? [{
-        id: current.id,
-        name: `${current.full_name || 'Scholar'} (You)`,
-        avatar_url: current.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-        role: current.role,
-        is_speaking: false,
-        is_muted: true,
-        is_camera_on: true,
-      }] : []),
-    ];
-  }
-
-  static getRoomMessages(roomId: string): LiveChatMessage[] {
-    if (typeof window === 'undefined') return INITIAL_ROOM_MESSAGES[roomId] || [];
-    const stored = localStorage.getItem(`${STORAGE_KEYS.LIVE_MESSAGES}_${roomId}`);
-    if (stored) {
-      try {
-        return JSON.parse(stored);
-      } catch {
-        // fallback
-      }
-    }
-    const initial = INITIAL_ROOM_MESSAGES[roomId] || [];
-    localStorage.setItem(`${STORAGE_KEYS.LIVE_MESSAGES}_${roomId}`, JSON.stringify(initial));
-    return initial;
-  }
-
-  static sendRoomMessage(roomId: string, message: LiveChatMessage): LiveChatMessage[] {
-    const messages = this.getRoomMessages(roomId);
-    messages.push(message);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(`${STORAGE_KEYS.LIVE_MESSAGES}_${roomId}`, JSON.stringify(messages));
-    }
-    return messages;
-  }
-
-  // ==========================================
   // Intranet & Subscription Clearance Services
   // ==========================================
 
@@ -1665,20 +1573,6 @@ export class LocalDataService {
       this.setCurrentUser(updated);
       window.dispatchEvent(new Event('storage'));
     }
-  }
-
-  static getCampusBulletins(): IntranetBulletin[] {
-    if (typeof window === 'undefined') return CAMPUS_BULLETINS;
-    const stored = localStorage.getItem(STORAGE_KEYS.CAMPUS_BULLETINS);
-    if (stored) {
-      try {
-        return JSON.parse(stored);
-      } catch {
-        // fallback
-      }
-    }
-    localStorage.setItem(STORAGE_KEYS.CAMPUS_BULLETINS, JSON.stringify(CAMPUS_BULLETINS));
-    return CAMPUS_BULLETINS;
   }
 
   /**

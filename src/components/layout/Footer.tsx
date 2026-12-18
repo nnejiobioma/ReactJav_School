@@ -141,7 +141,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link href="/live" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      Live Virtual Rooms & Breakouts
+                      Live sessions
                     </Link>
                   </li>
                   <li>

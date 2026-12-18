@@ -13,8 +13,6 @@ import {
   Sparkles,
   Layers,
   ArrowRight,
-  Calendar,
-  ShieldCheck,
   Search,
   Filter,
   GraduationCap,
@@ -31,7 +29,6 @@ import { AcademyTrack, ACADEMY_TRACKS } from '@/data/academyTracks';
 import { LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatCurrency } from '@/lib/utils';
-import TutoringAttendanceTracker from '@/components/attendance/TutoringAttendanceTracker';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';
 import AccessGuard from '@/components/auth/AccessGuard';
 import RichContentEditor, { compressImageFileToDataUrl } from '@/components/common/RichContentEditor';
@@ -44,7 +41,7 @@ export default function InstructorDashboardPage() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showCreateTrackModal, setShowCreateTrackModal] = useState(false);
   const [editingTrack, setEditingTrack] = useState<AcademyTrack | null>(null);
-  const [activeTab, setActiveTab] = useState<'courses' | 'tracks' | 'attendance' | 'students'>('courses');
+  const [activeTab, setActiveTab] = useState<'courses' | 'tracks' | 'students'>('courses');
 
   // Search & filter for read-only student roster
   const [studentSearch, setStudentSearch] = useState('');
@@ -298,30 +295,6 @@ export default function InstructorDashboardPage() {
             <span>1-on-1 Direct Learning Tracks ({tracks.length})</span>
           </button>
 
-          {/* Tab 3: Attendance Desk */}
-          <button
-            onClick={() => setActiveTab('attendance')}
-            style={{
-              padding: '0.6rem 1.25rem',
-              borderRadius: '0.65rem',
-              border: 'none',
-              background: activeTab === 'attendance' ? 'var(--primary-strong)' : 'transparent',
-              color: activeTab === 'attendance' ? '#ffffff' : 'var(--text-secondary)',
-              fontWeight: 700,
-              fontSize: '0.85rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              transition: 'all 0.15s ease',
-            }}
-          >
-            <Calendar size={16} />
-            <span>1-on-1 Tutoring Attendance Desk</span>
-            <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.1rem 0.4rem' }}>
-              Dual Sign-off
-            </span>
-          </button>
 
           {/* Tab 4: Read-Only Student Roster */}
           <button
@@ -667,13 +640,6 @@ export default function InstructorDashboardPage() {
               ))}
             </div>
           </div>
-        )}
-
-        {/* ======================================================== */}
-        {/* TAB 3: TUTORING ATTENDANCE DESK                         */}
-        {/* ======================================================== */}
-        {activeTab === 'attendance' && (
-          <TutoringAttendanceTracker initialRole="instructor" />
         )}
 
         {/* ======================================================== */}
