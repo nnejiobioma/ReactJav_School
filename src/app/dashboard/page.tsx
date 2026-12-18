@@ -4,25 +4,18 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import qrcode from 'qrcode-generator';
 import Link from 'next/link';
-import { 
-  BookOpen, 
-  Award, 
-  Clock, 
-  Flame, 
-  CheckCircle2, 
-  ArrowRight, 
-  Download, 
-  X, 
+import {
+  BookOpen,
+  Award,
+  CheckCircle2,
+  ArrowRight,
+  Download,
+  X,
   GraduationCap,
-  Sparkles,
   ShieldCheck,
-  Printer,
-  Mail,
   FileText,
   Video,
-  Terminal,
   Timer,
-  Building,
   Check,
   PlayCircle,
   User,
@@ -32,10 +25,11 @@ import {
 import { Course, Profile, LearningCheckpoint } from '@/types';
 import { ENROLLMENTS_EVENT, PROGRESS_EVENT, LocalDataService, authedFetch } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
-import { formatDuration, formatTimeMMSS } from '@/lib/utils';
+import { formatTimeMMSS } from '@/lib/utils';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import StudentRecordModal from '@/components/student/StudentRecordModal';
 import AccessGuard from '@/components/auth/AccessGuard';
+import styles from './dashboard.module.css';
 
 export default function StudentDashboardPage() {
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
@@ -124,837 +118,235 @@ export default function StudentDashboardPage() {
 
   const totalCompletedLessons = enrolledCourses.reduce((acc, curr) => acc + curr.stats.completedLessons, 0);
   const userIdForCerts = currentUser?.id || '';
-  const totalCertificates = enrolledCourses.filter(
-    (c) => LocalDataService.getCertificateStatus(c.course, userIdForCerts, c.stats).earned
-  ).length;
+  const certStatuses = enrolledCourses.map((c) => ({
+    course: c.course,
+    cert: LocalDataService.getCertificateStatus(c.course, userIdForCerts, c.stats),
+  }));
+  const totalCertificates = certStatuses.filter((c) => c.cert.earned).length;
+  const finalTestsPassed = certStatuses.filter((c) => c.course.final_exam_id && c.cert.finalTestPassed).length;
+  const isStaff = currentUser?.role === 'instructor' || currentUser?.role === 'admin' || currentUser?.role === 'super_admin';
+  const roleLabel =
+    currentUser?.role === 'instructor' ? 'Instructor'
+      : currentUser?.role === 'admin' ? 'Admin'
+        : currentUser?.role === 'super_admin' ? 'Super admin'
+          : null;
+  const openRecord = (print: boolean) => {
+    setAutoPrintRecord(print);
+    setIsRecordModalOpen(true);
+  };
+
+  const stats = [
+    { icon: <BookOpen size={20} color="var(--primary)" aria-hidden="true" />, value: enrolledCourses.length, label: enrolledCourses.length === 1 ? 'Course' : 'Courses' },
+    { icon: <CheckCircle2 size={20} color="var(--accent-emerald)" aria-hidden="true" />, value: totalCompletedLessons, label: 'Lessons completed' },
+    { icon: <Timer size={20} color="var(--accent-amber)" aria-hidden="true" />, value: finalTestsPassed, label: 'Final tests passed' },
+    { icon: <Award size={20} color="var(--accent-purple)" aria-hidden="true" />, value: totalCertificates, label: totalCertificates === 1 ? 'Certificate' : 'Certificates' },
+  ];
 
   return (
-    <AccessGuard level="authenticated" pageTitle="Student Learning Dashboard">
-      <div className="container" style={{ padding: 'clamp(1.5rem, 4vw, 3rem) clamp(0.75rem, 2.5vw, 1.5rem) 6rem' }}>
-        {/* Welcome Header */}
-        <div className="glass-card" style={{
-          padding: 'clamp(1.2rem, 3vw, 2rem)',
-          marginBottom: '2.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '1.5rem',
-          background: 'linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%)',
-          border: '1px solid var(--border-accent)',
-        }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-          <img
-            src={currentUser?.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
-            alt="Profile"
-            style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              objectFit: 'cover',
-              border: '2px solid var(--primary)',
-            }}
-          />
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-              <h1 style={{ fontSize: '1.75rem', color: 'var(--text-primary)' }}>
-                Welcome back, {currentUser?.full_name?.split(' ')[0] || 'Scholar'}!
+    <AccessGuard level="authenticated" pageTitle="Your dashboard">
+      <div className={`container ${styles.page}`}>
+        {/* Welcome */}
+        <section className={styles.welcome}>
+          <div className={styles.welcomeTop}>
+            <img
+              src={currentUser?.avatar_url || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(currentUser?.full_name || currentUser?.email || 'Student')}`}
+              alt=""
+              className={styles.avatar}
+            />
+            <div className={styles.welcomeText}>
+              <h1 className={styles.title}>
+                Welcome back{currentUser?.full_name ? `, ${currentUser.full_name.split(' ')[0]}` : ''}!
+                {roleLabel && <span className="badge badge-primary" style={{ marginLeft: '0.6rem', verticalAlign: 'middle' }}>{roleLabel}</span>}
               </h1>
-              <span className={`badge ${
-                currentUser?.role === 'instructor'
-                  ? 'badge-emerald'
-                  : currentUser?.role === 'admin'
-                    ? 'badge-amber'
-                    : currentUser?.role === 'super_admin'
-                      ? 'badge-purple'
-                      : 'badge-primary'
-              }`}>
-                {currentUser?.role === 'instructor'
-                  ? 'Faculty Instructor'
-                  : currentUser?.role === 'admin'
-                    ? 'Academic Administrator'
-                    : currentUser?.role === 'super_admin'
-                      ? 'Super Administrator'
-                      : 'Student Portal'}
-              </span>
-            </div>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
-              {currentUser?.role === 'instructor'
-                ? 'Faculty Clearance Active: Manage courses, author curricula in builder, and audit tutoring attendances.'
-                : 'Keep advancing your curriculum milestones. Your progress is synced securely.'}
-            </p>
-            {currentUser?.role === 'student' && <PassStatusLine user={currentUser} />}
-            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-              {(currentUser?.role === 'instructor' || currentUser?.role === 'admin' || currentUser?.role === 'super_admin') && (
-                <Link
-                  href="/instructor"
-                  className="btn btn-primary btn-sm"
-                  style={{ background: 'var(--primary-strong)', gap: '0.45rem', fontWeight: 700 }}
-                >
-                  <GraduationCap size={15} />
-                  <span>Open Instructor Studio</span>
-                </Link>
-              )}
-              <Link
-                href="/profile"
-                className="btn btn-secondary btn-sm"
-                style={{ gap: '0.45rem' }}
-              >
-                <User size={15} />
-                <span>Edit Profile & Avatar</span>
-              </Link>
-              <button
-                onClick={() => {
-                  setAutoPrintRecord(false);
-                  setIsRecordModalOpen(true);
-                }}
-                className="btn btn-primary btn-sm"
-              >
-                <GraduationCap size={15} />
-                <span>Official Academic Record</span>
-              </button>
-              <button
-                onClick={() => {
-                  setAutoPrintRecord(true);
-                  setIsRecordModalOpen(true);
-                }}
-                className="btn btn-secondary btn-sm"
-              >
-                <Printer size={15} />
-                <span>Print Record</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Quick Stats Grid */}
-        <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-          <div style={{
-            padding: '0.75rem 1.25rem',
-            background: 'var(--bg-surface-elevated)',
-            borderRadius: '0.75rem',
-            border: '1px solid var(--border-subtle)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-          }}>
-            <Flame size={22} color="var(--accent-amber)" />
-            <div>
-              <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>5 Days</span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Learning Streak</span>
-            </div>
-          </div>
-
-          <div style={{
-            padding: '0.75rem 1.25rem',
-            background: 'var(--bg-surface-elevated)',
-            borderRadius: '0.75rem',
-            border: '1px solid var(--border-subtle)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-          }}>
-            <CheckCircle2 size={22} color="var(--accent-emerald)" />
-            <div>
-              <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
-                {totalCompletedLessons}
-              </span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Lessons Mastered</span>
-            </div>
-          </div>
-
-          <div style={{
-            padding: '0.75rem 1.25rem',
-            background: 'var(--bg-surface-elevated)',
-            borderRadius: '0.75rem',
-            border: '1px solid var(--border-subtle)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-          }}>
-            <Award size={22} color="var(--accent-purple)" />
-            <div>
-              <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
-                {totalCertificates}
-              </span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Certificates</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Resume Where You Stopped Hero Banner */}
-      {lastCheckpoint && (
-        <div style={{
-          marginBottom: '2.5rem',
-          padding: '1.5rem 1.75rem',
-          borderRadius: '1rem',
-          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, color-mix(in srgb, var(--success) 8%, transparent) 100%)',
-          border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '1.25rem',
-          boxShadow: 'var(--shadow-sm)',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <div style={{
-              width: '46px',
-              height: '46px',
-              borderRadius: '50%',
-              background: 'color-mix(in srgb, var(--primary) 20%, transparent)',
-              border: '1px solid var(--primary)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--primary)',
-              flexShrink: 0,
-            }}>
-              <PlayCircle size={24} />
-            </div>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem', flexWrap: 'wrap' }}>
-                <span className="badge badge-primary" style={{ fontSize: '0.8125rem' }}>
-                  Pick Up Where You Left Off
-                </span>
-                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                  {lastCheckpoint.course_title}
-                </span>
-              </div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                {lastCheckpoint.lesson_title}
-              </h3>
-              {lastCheckpoint.last_position_seconds > 0 && !lastCheckpoint.is_completed && (
-                <span style={{ fontSize: '0.8rem', color: 'var(--primary)', marginTop: '0.25rem', display: 'inline-block' }}>
-                  Stopped at playback position: <span style={{ fontFamily: 'monospace', fontWeight: 700 }}>{formatTimeMMSS(lastCheckpoint.last_position_seconds)}</span>
-                </span>
+              {currentUser?.role === 'student' ? (
+                <PassStatusLine user={currentUser} />
+              ) : (
+                <p className={styles.lead}>Your own courses and progress are below. Course tools are in the Instructor studio.</p>
               )}
             </div>
           </div>
 
-          <Link
-            href={`/learn/${lastCheckpoint.course_id}/${lastCheckpoint.lesson_id}`}
-            className="btn btn-primary btn-md"
-            style={{
-              padding: '0.7rem 1.4rem',
-              fontWeight: 700,
-              gap: '0.5rem',
-              borderRadius: '0.75rem',
-              background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%)',
-              boxShadow: 'var(--shadow-md)',
-            }}
-          >
-            <PlayCircle size={18} />
-            <span>Resume Learning Session</span>
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-      )}
+          <div className={styles.actions}>
+            {isStaff && (
+              <Link href="/instructor" className="btn btn-primary btn-sm" style={{ gap: '0.45rem' }}>
+                <GraduationCap size={15} aria-hidden="true" />
+                <span>Instructor studio</span>
+              </Link>
+            )}
+            <button type="button" onClick={() => openRecord(false)} className={`btn btn-sm ${isStaff ? 'btn-secondary' : 'btn-primary'}`} style={{ gap: '0.45rem' }}>
+              <FileText size={15} aria-hidden="true" />
+              <span>My learning record</span>
+            </button>
+            <Link href="/profile" className="btn btn-secondary btn-sm" style={{ gap: '0.45rem' }}>
+              <User size={15} aria-hidden="true" />
+              <span>Edit profile</span>
+            </Link>
+          </div>
 
-      {/* 1-on-1 Direct Tutoring Fellow Track & Intranet Study Tracking */}
-      {currentUser?.tutoring_enrolled && (() => {
-        const tutoringTrack = ACADEMY_TRACKS.find(t => t.id === currentUser?.tutoring_track_id) || ACADEMY_TRACKS[0];
-        return (
-          <div style={{
-            marginBottom: '3.5rem',
-            background: 'linear-gradient(135deg, color-mix(in srgb, var(--success) 8%, transparent) 0%, color-mix(in srgb, var(--primary) 5%, transparent) 100%)',
-            border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
-            borderRadius: '1.25rem',
-            padding: '2rem',
-            boxShadow: 'var(--shadow-md)',
-          }}>
-            {/* Header & Badges */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1rem',
-              marginBottom: '1.5rem',
-              paddingBottom: '1.25rem',
-              borderBottom: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
-            }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-                  <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.2rem 0.6rem' }}>
-                    1-on-1 tutoring
-                  </span>
-                  {currentUser.tutoring_learner_name && currentUser.tutoring_learner_name !== currentUser.full_name && (
-                    <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-                      Learner: {currentUser.tutoring_learner_name}
-                    </span>
-                  )}
-                  {currentUser.tutoring_frequency && (
-                    <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-                      Lessons: {currentUser.tutoring_frequency}
-                    </span>
-                  )}
-                  <span style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.3rem',
-                    color: 'var(--success)',
-                    fontSize: '0.8125rem',
-                    fontWeight: 700,
-                  }}>
-                    <ShieldCheck size={14} />
-                    <span>Campus Intranet access</span>
-                  </span>
+          <ul className={styles.stats} aria-label="Your progress">
+            {stats.map((s) => (
+              <li key={s.label} className={styles.stat}>
+                {s.icon}
+                <div>
+                  <span className={styles.statValue}>{s.value}</span>
+                  <span className={styles.statLabel}>{s.label}</span>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-                <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                  Your track: {tutoringTrack.name}
-                </h2>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: '0.35rem 0 0', maxWidth: '720px', lineHeight: 1.5 }}>
-                  {tutoringTrack.description}
-                </p>
-              </div>
-
-              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <Link
-                  href="/live"
-                  className="btn btn-primary btn-sm"
-                  style={{
-                    background: 'var(--primary-strong)',
-                    fontWeight: 700,
-                    fontSize: '0.85rem',
-                    padding: '0.55rem 1.15rem',
-                    gap: '0.4rem',
-                  }}
-                >
-                  <Video size={16} />
-                  <span>Live sessions</span>
-                </Link>
-
-                <button
-                  onClick={() => {
-                    setAutoPrintRecord(false);
-                    setIsRecordModalOpen(true);
-                  }}
-                  className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.85rem', padding: '0.55rem 1.1rem', gap: '0.4rem' }}
-                >
-                  <GraduationCap size={16} color="var(--primary)" />
-                  <span>Transcript & Studies Record</span>
-                </button>
-              </div>
+        {/* Continue where you left off */}
+        {lastCheckpoint && (
+          <section className={styles.resume} aria-label="Continue where you left off">
+            <div className={styles.resumeText}>
+              <span className={styles.eyebrow}>Continue where you left off</span>
+              <h2 className={styles.resumeTitle}>{lastCheckpoint.lesson_title}</h2>
+              <span className={styles.muted}>
+                {lastCheckpoint.course_title}
+                {lastCheckpoint.last_position_seconds > 0 && !lastCheckpoint.is_completed && (
+                  <> · stopped at {formatTimeMMSS(lastCheckpoint.last_position_seconds)}</>
+                )}
+              </span>
             </div>
+            <Link href={`/learn/${lastCheckpoint.course_id}/${lastCheckpoint.lesson_id}`} className="btn btn-primary" style={{ gap: '0.5rem' }}>
+              <PlayCircle size={18} aria-hidden="true" />
+              <span>Continue</span>
+            </Link>
+          </section>
+        )}
 
-            {/* Campus Intranet Facilities Fast-Lane Access Grid */}
-            <h3 style={{
-              fontSize: '1rem',
-              fontWeight: 700,
-              color: 'var(--text-primary)',
-              marginBottom: '1rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-            }}>
-              <Building size={16} color="var(--primary)" />
-              <span>Campus Intranet Resources & Study Facilities (Fully Cleared)</span>
-            </h3>
-
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '1rem',
-              marginBottom: '2rem',
-            }}>
-              {/* Card 1: Intranet Hub */}
-              <Link href="/intranet" style={{ textDecoration: 'none' }}>
-                <div style={{
-                  background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '0.875rem',
-                  padding: '1.25rem',
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  transition: 'transform 0.2s, border-color 0.2s',
-                }}>
-                  <div>
-                    <div style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '0.5rem',
-                      background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '0.75rem',
-                    }}>
-                      <Building size={18} color="var(--primary)" />
-                    </div>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
-                      Campus Intranet Hub
-                    </h4>
-                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
-                      Private bulletins, internal academic records, and university announcements.
-                    </p>
+        {/* 1-on-1 tutoring */}
+        {currentUser?.tutoring_enrolled && (() => {
+          const tutoringTrack = ACADEMY_TRACKS.find((t) => t.id === currentUser?.tutoring_track_id) || ACADEMY_TRACKS[0];
+          return (
+            <section className={styles.tutoring} aria-label="1-on-1 tutoring">
+              <div className={styles.tutoringHead}>
+                <div>
+                  <div className={styles.tags}>
+                    <span className="badge badge-emerald">1-on-1 tutoring</span>
+                    {currentUser.tutoring_learner_name && currentUser.tutoring_learner_name !== currentUser.full_name && (
+                      <span className={styles.muted}>Learner: {currentUser.tutoring_learner_name}</span>
+                    )}
+                    {currentUser.tutoring_frequency && (
+                      <span className={styles.muted}>Lessons: {currentUser.tutoring_frequency}</span>
+                    )}
                   </div>
-                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--primary)', fontSize: '0.8125rem', fontWeight: 600 }}>
-                    <span>Enter Intranet Hub</span>
-                    <ArrowRight size={13} />
-                  </div>
+                  <h2 className={styles.sectionTitle}>Your track: {tutoringTrack.name}</h2>
+                  <p className={styles.lead}>{tutoringTrack.description}</p>
                 </div>
-              </Link>
-
-              {/* Card 2: 1-on-1 Live Room */}
-              <Link href="/live" style={{ textDecoration: 'none' }}>
-                <div style={{
-                  background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '0.875rem',
-                  padding: '1.25rem',
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  transition: 'transform 0.2s, border-color 0.2s',
-                }}>
-                  <div>
-                    <div style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '0.5rem',
-                      background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '0.75rem',
-                    }}>
-                      <Video size={18} color="var(--accent-pink)" />
-                    </div>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
-                      1-on-1 Live Mentoring
-                    </h4>
-                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
-                      Hardware 1080p screen share, shared code whiteboard, and direct faculty pairing.
-                    </p>
-                  </div>
-                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-pink)', fontSize: '0.8125rem', fontWeight: 600 }}>
-                    <span>Open Live Room</span>
-                    <ArrowRight size={13} />
-                  </div>
+                <div className={styles.actions} style={{ marginTop: 0 }}>
+                  <Link href="/live" className="btn btn-primary btn-sm" style={{ gap: '0.4rem' }}>
+                    <Video size={15} aria-hidden="true" />
+                    <span>Live sessions</span>
+                  </Link>
+                  <Link href="/intranet" className="btn btn-secondary btn-sm">Campus Intranet</Link>
                 </div>
-              </Link>
-
-              {/* Card 3: CBT Examination */}
-              <Link href="/cbt" style={{ textDecoration: 'none' }}>
-                <div style={{
-                  background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '0.875rem',
-                  padding: '1.25rem',
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  transition: 'transform 0.2s, border-color 0.2s',
-                }}>
-                  <div>
-                    <div style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '0.5rem',
-                      background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '0.75rem',
-                    }}>
-                      <Timer size={18} color="var(--accent-amber)" />
-                    </div>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
-                      CBT Examination Center
-                    </h4>
-                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
-                      Timed standardized assessments, objective evaluations, and digital test slips.
-                    </p>
-                  </div>
-                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-amber)', fontSize: '0.8125rem', fontWeight: 600 }}>
-                    <span>Take CBT Assessment</span>
-                    <ArrowRight size={13} />
-                  </div>
-                </div>
-              </Link>
-
-              {/* Card 4: IDE Sandbox */}
-              <Link href="/intranet/ide" style={{ textDecoration: 'none' }}>
-                <div style={{
-                  background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '0.875rem',
-                  padding: '1.25rem',
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  transition: 'transform 0.2s, border-color 0.2s',
-                }}>
-                  <div>
-                    <div style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '0.5rem',
-                      background: 'color-mix(in srgb, var(--success) 15%, transparent)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '0.75rem',
-                    }}>
-                      <Terminal size={18} color="var(--accent-emerald)" />
-                    </div>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
-                      Engineering IDE Sandbox
-                    </h4>
-                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
-                      Multi-file compiler, real-time preview, and playground for coursework code.
-                    </p>
-                  </div>
-                  <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-emerald)', fontSize: '0.8125rem', fontWeight: 600 }}>
-                    <span>Open Code Sandbox</span>
-                    <ArrowRight size={13} />
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            {/* Track Syllabus Milestones Checklist */}
-            <div style={{
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: '1rem',
-              padding: '1.5rem',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                  Curriculum Modules & Study Milestones for {tutoringTrack.name}
-                </h4>
-                <span className="badge badge-emerald" style={{ fontSize: '0.8125rem' }}>
-                  Award: {tutoringTrack.certification}
-                </span>
               </div>
-
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                gap: '0.75rem',
-              }}>
-                {tutoringTrack.syllabus.map((mod: any, idx: number) => (
-                  <div key={idx} style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem',
-                    padding: '0.75rem 1rem',
-                    background: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '0.65rem',
-                  }}>
-                    <div style={{
-                      width: '24px',
-                      height: '24px',
-                      borderRadius: '50%',
-                      background: 'var(--bg-surface)',
-                      border: '1px solid var(--border-subtle)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'var(--text-muted)',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
-                      flexShrink: 0,
-                    }}>
-                      {idx + 1}
-                    </div>
-                    <span style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.4 }}>
-                      {mod}
-                    </span>
-                  </div>
+              <h3 className={styles.smallTitle}>Topics in your track</h3>
+              <ol className={styles.topics}>
+                {tutoringTrack.syllabus.map((topic: string, idx: number) => (
+                  <li key={idx}>
+                    <span className={styles.topicNumber}>{idx + 1}</span>
+                    <span>{topic}</span>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ol>
+            </section>
+          );
+        })()}
 
+        {/* My courses */}
+        <section aria-labelledby="my-courses">
+          <div className={styles.sectionHead}>
+            <h2 id="my-courses" className={styles.sectionTitle}>My courses</h2>
+            <Link href="/courses" className="btn btn-secondary btn-sm">Browse courses</Link>
           </div>
-        );
-      })()}
 
-      {/* Enrolled Courses Section */}
-      <div style={{ marginBottom: '4rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
-          <h2 style={{ fontSize: '1.4rem', color: 'var(--text-primary)' }}>Your Enrolled Curricula</h2>
-          <Link href="/" className="btn btn-secondary btn-sm">
-            Browse More Courses
-          </Link>
-        </div>
+          {enrolledCourses.length > 0 ? (
+            <div className={styles.courseGrid}>
+              {enrolledCourses.map(({ course, stats }) => {
+                const targetLessonId = LocalDataService.getNextOrLastLessonId(course.id, currentUser?.id || '');
+                const cert = LocalDataService.getCertificateStatus(course, currentUser?.id || '', stats);
+                const isCompleted = cert.earned;
+                const awaitingFinalTest = cert.lessonsComplete && !cert.finalTestPassed;
+                // A course locks when the student's pass ends (earned certificates stay)
+                const locked = !LocalDataService.hasCourseAccess(currentUser, course);
+                const passEnded = locked && !!LocalDataService.getExpiredPass(currentUser);
 
-        {enrolledCourses.length > 0 ? (
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
-            gap: 'clamp(1rem, 2.5vw, 2rem)',
-          }}>
-            {enrolledCourses.map(({ course, stats }) => {
-              const targetLessonId = LocalDataService.getNextOrLastLessonId(course.id, currentUser?.id || '');
-              const cert = LocalDataService.getCertificateStatus(course, currentUser?.id || '', stats);
-              const isCompleted = cert.earned;
-              const awaitingFinalTest = cert.lessonsComplete && !cert.finalTestPassed;
-              // A course locks when the student's pass ends (earned certificates stay)
-              const locked = !LocalDataService.hasCourseAccess(currentUser, course);
-              const passEnded = locked && !!LocalDataService.getExpiredPass(currentUser);
-
-              return (
-                <div key={course.id} className="glass-card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ position: 'relative', height: '160px' }}>
-                    <img
-                      src={course.thumbnail_url}
-                      alt={course.title}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    />
-                    <div style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, transparent 0%, var(--bg-surface) 100%)',
-                    }} />
-                    <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
-                      {isCompleted ? (
-                        <span className="badge badge-emerald">Course Completed</span>
-                      ) : locked ? (
-                        <span className="badge badge-amber">{passEnded ? 'Pass Ended' : 'Pass Needed'}</span>
-                      ) : awaitingFinalTest ? (
-                        <span className="badge badge-primary">Final Test Pending</span>
-                      ) : (
-                        <span className="badge badge-primary">In Progress</span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <h3 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: '1rem' }}>
-                        {course.title}
-                      </h3>
+                return (
+                  <article key={course.id} className={`glass-card ${styles.courseCard}`} data-testid="dashboard-course">
+                    <div className={styles.courseImage}>
+                      <img src={course.thumbnail_url} alt="" />
+                      <span className={styles.courseBadge}>
+                        {isCompleted ? (
+                          <span className="badge badge-emerald">Completed</span>
+                        ) : locked ? (
+                          <span className="badge badge-amber">{passEnded ? 'Pass ended' : 'Pass needed'}</span>
+                        ) : awaitingFinalTest ? (
+                          <span className="badge badge-primary">Final test next</span>
+                        ) : stats.completedLessons > 0 ? (
+                          <span className="badge badge-primary">In progress</span>
+                        ) : (
+                          <span className="badge badge-primary">Not started</span>
+                        )}
+                      </span>
                     </div>
 
-                    <div>
-                      {/* Progress Bar */}
-                      <div style={{ marginBottom: '1rem' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', marginBottom: '0.35rem' }}>
-                          <span style={{ color: 'var(--text-secondary)' }}>
-                            {stats.completedLessons} of {stats.totalLessons} lessons
-                          </span>
-                          <span style={{ fontWeight: 700, color: 'var(--primary)' }}>{stats.percentage}%</span>
+                    <div className={styles.courseBody}>
+                      <h3 className={styles.courseTitle}>{course.title}</h3>
+                      <div>
+                        <div className={styles.progressLabel}>
+                          <span>{stats.completedLessons} of {stats.totalLessons} lessons</span>
+                          <strong>{stats.percentage}%</strong>
                         </div>
-                        <div className="progress-track">
+                        <div className="progress-track" role="progressbar" aria-label={`${course.title} progress`} aria-valuenow={stats.percentage} aria-valuemin={0} aria-valuemax={100}>
                           <div className="progress-fill" style={{ width: `${stats.percentage}%` }} />
                         </div>
                       </div>
 
-                      <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <div className={styles.courseButtons}>
                         {locked ? (
-                          <Link href={`/subscribe?courseId=${course.id}`} className="btn btn-sm btn-primary" style={{ flexGrow: 1 }}>
-                            <span>{passEnded ? 'Renew Pass to Continue' : 'Get a Pass to Continue'}</span>
-                            <ArrowRight size={14} />
+                          <Link href={`/subscribe?courseId=${course.id}`} className="btn btn-sm btn-primary">
+                            <span>{passEnded ? 'Renew your pass' : 'Get a pass'}</span>
+                            <ArrowRight size={14} aria-hidden="true" />
                           </Link>
+                        ) : awaitingFinalTest && course.final_exam_id ? (
+                          <>
+                            <Link href={`/cbt/${course.final_exam_id}`} className="btn btn-primary btn-sm">
+                              <Award size={15} aria-hidden="true" />
+                              <span>Take the final test</span>
+                            </Link>
+                            <Link href={`/learn/${course.id}/${targetLessonId}`} className="btn btn-secondary btn-sm">Review</Link>
+                          </>
+                        ) : isCompleted ? (
+                          <>
+                            <button type="button" onClick={() => setSelectedCertificateCourse(course)} className="btn btn-success btn-sm">
+                              <Award size={15} aria-hidden="true" />
+                              <span>View certificate</span>
+                            </button>
+                            <Link href={`/learn/${course.id}/${targetLessonId}`} className="btn btn-secondary btn-sm">Review</Link>
+                          </>
                         ) : (
-                          <Link
-                            href={`/learn/${course.id}/${targetLessonId}`}
-                            className={`btn btn-sm ${isCompleted || awaitingFinalTest ? 'btn-secondary' : 'btn-primary'}`}
-                            style={{ flexGrow: 1 }}
-                          >
-                            <span>{isCompleted || awaitingFinalTest ? 'Review Material' : 'Resume Where You Stopped'}</span>
-                            <ArrowRight size={14} />
+                          <Link href={`/learn/${course.id}/${targetLessonId}`} className="btn btn-sm btn-primary">
+                            <span>{stats.completedLessons > 0 ? 'Continue' : 'Start the course'}</span>
+                            <ArrowRight size={14} aria-hidden="true" />
                           </Link>
-                        )}
-
-                        {awaitingFinalTest && !locked && course.final_exam_id && (
-                          <Link
-                            href={`/cbt/${course.final_exam_id}`}
-                            className="btn btn-primary btn-sm"
-                            title="Pass the final test to earn your certificate"
-                          >
-                            <Award size={15} />
-                            <span>Take Final Test</span>
-                          </Link>
-                        )}
-
-                        {isCompleted && (
-                          <button aria-label="View Certificate"
-                            onClick={() => setSelectedCertificateCourse(course)}
-                            className="btn btn-success btn-sm"
-                            title="View Certificate"
-                          >
-                            <Award size={15} />
-                          </button>
                         )}
                       </div>
                     </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="glass-card" style={{ textAlign: 'center', padding: '3rem' }}>
-            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
-              You have not enrolled in any courses yet.
-            </p>
-            <Link href="/" className="btn btn-primary">
-              Explore Course Catalog
-            </Link>
-          </div>
-        )}
-      </div>
-
-      {/* Official Academic Records & Official Transcript Section */}
-      <div style={{ marginBottom: '4rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-          <div>
-            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-              Official Academic Records & Transcripts
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-              Comprehensive log of candidate matriculation, coursework progress, and Computer-Based Testing (CDT) evaluations.
-            </p>
-          </div>
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={() => {
-                setAutoPrintRecord(true);
-                setIsRecordModalOpen(true);
-              }}
-              className="btn btn-secondary btn-sm"
-            >
-              <Printer size={15} />
-              <span>Print Official Transcript</span>
-            </button>
-            <button
-              onClick={() => {
-                setAutoPrintRecord(false);
-                setIsRecordModalOpen(true);
-              }}
-              className="btn btn-primary btn-sm"
-            >
-              <FileText size={15} />
-              <span>Manage & View Full Record</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Academic Record Summary Showcase Card */}
-        <div className="glass-card" style={{
-          padding: '2rem',
-          background: 'linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%)',
-          border: '1px solid var(--border-accent)',
-          borderRadius: '1rem',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '1.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-              <div style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '14px',
-                background: 'var(--primary-strong)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-                boxShadow: 'var(--shadow-md)',
-              }}>
-                <GraduationCap size={30} />
-              </div>
-              <div>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--primary)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  Matriculation Dossier
-                </span>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.1rem' }}>
-                  {currentUser?.full_name || 'Scholar'}
-                </h3>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>
-                  Matric No: RJ-2026-ENG-{(currentUser?.id || 'usr_001').slice(-5).toUpperCase()} • Track: Full-Stack Software Engineering
-                </span>
-              </div>
+                  </article>
+                );
+              })}
             </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span className="badge badge-emerald" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', padding: '0.4rem 0.75rem' }}>
-                <ShieldCheck size={14} />
-                <span>Verified Academic Standing</span>
-              </span>
-              <button
-                onClick={() => {
-                  setAutoPrintRecord(false);
-                  setIsRecordModalOpen(true);
-                }}
-                className="btn btn-secondary btn-sm"
-                title="Send record to sponsor, employer, or registered email"
-              >
-                <Mail size={15} />
-                <span>Send via Email</span>
-              </button>
+          ) : (
+            <div className={`glass-card ${styles.empty}`}>
+              <h3 className={styles.smallTitle}>You haven&apos;t started a course yet</h3>
+              <p className={styles.muted} style={{ margin: '0 0 1.25rem' }}>Pick a course to begin. Your progress will show here.</p>
+              <Link href="/courses" className="btn btn-primary">Browse courses</Link>
             </div>
-          </div>
-
-          {/* Quick Metrics Breakdown */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: '1rem',
-            paddingTop: '1.5rem',
-            borderTop: '1px solid var(--border-subtle)',
-          }}>
-            <div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
-                Cumulative Standing
-              </span>
-              <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--primary)' }}>
-                3.92 GPA
-              </span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--accent-emerald)', display: 'block', fontWeight: 600 }}>
-                First Class Honours
-              </span>
-            </div>
-
-            <div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
-                Course Modules Completed
-              </span>
-              <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                {totalCompletedLessons} Lessons
-              </span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
-                Across {enrolledCourses.length} Curricula
-              </span>
-            </div>
-
-            <div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
-                CDT / CBT Exam Assessment
-              </span>
-              <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--accent-emerald)' }}>
-                3 Passed (90% Avg)
-              </span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
-                Proctor Verified
-              </span>
-            </div>
-
-            <div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
-                Engineering Sandbox
-              </span>
-              <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--accent-amber)' }}>
-                48 Labs Logged
-              </span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
-                Python & WebAssembly Active
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+          )}
+        </section>
 
       {/* Completion Certificate Modal */}
       {selectedCertificateCourse && createPortal(
@@ -1058,7 +450,7 @@ export default function StudentDashboardPage() {
             </span>
 
             <h2 style={{ fontSize: '2rem', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
-              ReactJav Engineering Academy
+              ReactJav AI Academy
             </h2>
 
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
@@ -1078,39 +470,39 @@ export default function StudentDashboardPage() {
             </h3>
 
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '540px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
-              Has successfully mastered all modules, assessments, and technical checkpoints in{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>{selectedCertificateCourse.title}</strong>.
+              has completed every lesson of{' '}
+              <strong style={{ color: 'var(--text-primary)' }}>{selectedCertificateCourse.title}</strong>
+              {selectedCertificateCourse.final_exam_id ? ' and passed its final test' : ''}.
             </p>
 
-            {/* Certificate Meta */}
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-around',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '1rem',
-              borderTop: '1px solid var(--border-subtle)',
-              paddingTop: '1.5rem',
-              marginBottom: '2rem',
-              fontSize: '0.8rem',
-              color: 'var(--text-muted)',
-            }}>
-              <div>
-                <span style={{ display: 'block', color: 'var(--text-primary)', fontWeight: 600 }}>
-                  {new Date(verification.status === 'ready' ? verification.passedAt : Date.now()).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-                </span>
-                <span>Date Issued</span>
+            {/* Date and ID come from the server record of the final test pass; nothing is shown without one */}
+            {verification.status === 'ready' && (
+              <div style={{
+                display: 'flex',
+                justifyContent: 'space-around',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '1rem',
+                borderTop: '1px solid var(--border-subtle)',
+                paddingTop: '1.5rem',
+                marginBottom: '2rem',
+                fontSize: '0.8rem',
+                color: 'var(--text-muted)',
+              }}>
+                <div>
+                  <span style={{ display: 'block', color: 'var(--text-primary)', fontWeight: 600 }}>
+                    {new Date(verification.passedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+                  </span>
+                  <span>Date issued</span>
+                </div>
+                <div>
+                  <span style={{ display: 'block', color: 'var(--text-primary)', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
+                    {verification.code.split('.').pop()}
+                  </span>
+                  <span>Certificate ID</span>
+                </div>
               </div>
-
-              <div>
-                <span style={{ display: 'block', color: 'var(--text-primary)', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
-                  {verification.status === 'ready'
-                    ? verification.code.split('.').pop()
-                    : `EDF-${selectedCertificateCourse.id.substring(4, 12).toUpperCase()}`}
-                </span>
-                <span>Credential Verification ID</span>
-              </div>
-            </div>
+            )}
 
             {/* Printed verification link with QR code (print only) */}
             {verification.status === 'ready' && (
@@ -1169,8 +561,8 @@ export default function StudentDashboardPage() {
               )}
               {verification.status === 'missing' && (
                 <p style={{ margin: 0 }}>
-                  We have no server record of your final test pass yet, so this certificate has no verification link.
-                  Make sure you&apos;re signed in, then take the final test again: your pass will be recorded and the link will appear here.
+                  We can&apos;t find your final test pass in our records yet, so there is no check link.
+                  Make sure you&apos;re signed in, then take the final test again; the link will appear here.
                 </p>
               )}
               {verification.status === 'ready' && (
@@ -1238,7 +630,7 @@ function PassStatusLine({ user }: { user: Profile }) {
   const active = LocalDataService.getActivePass(user);
   const pending = LocalDataService.getPendingPass(user);
   const ended = LocalDataService.getExpiredPass(user);
-  const style: React.CSSProperties = { fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '-0.25rem 0 0.9rem' };
+  const style: React.CSSProperties = { fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.55 };
   if (active) {
     return (
       <p data-testid="pass-status" style={style}>
@@ -1248,7 +640,7 @@ function PassStatusLine({ user }: { user: Profile }) {
     );
   }
   if (pending) {
-    return <p data-testid="pass-status" style={style}>Your {pending.plan_name.toLowerCase()} is waiting for the registrar to confirm your transfer.</p>;
+    return <p data-testid="pass-status" style={style}>Your {pending.plan_name.toLowerCase()} is waiting for us to confirm your bank transfer, usually within one working day.</p>;
   }
   if (ended) {
     return (
