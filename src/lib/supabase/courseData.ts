@@ -56391,7 +56391,7 @@ Tuples can go in a set because they're immutable; dictionaries can't. \`sorted\`
     average_rating: 0,
     reviews_count: 0,
     final_exam_id: 'cbt_python_intermediate_17',
-    content_version: 1,
+    content_version: 2,
     instructor: DEFAULT_INSTRUCTOR_PROFILE,
     sections: [
       {
@@ -59507,7 +59507,7 @@ Traceback (most recent call last):
   File "main.py", line 23, in <module>
     print(late_fee(-3, 0.2))
           ~~~~~~~~^^^^^^^^^
-  File "main.py", line 10, in wrapper
+  File "main.py", line 11, in wrapper
     raise ValueError(f"{func.__name__}: argument {arg} must not be negative")
 ValueError: late_fee: argument -3 must not be negative
 \`\`\`
@@ -60238,10 +60238,10 @@ book.copies = -5
 2
 3
 Traceback (most recent call last):
-  File "main.py", line 23, in <module>
+  File "main.py", line 22, in <module>
     book.copies = -5
     ^^^^^^^^^^^
-  File "main.py", line 15, in copies
+  File "main.py", line 14, in copies
     raise ValueError(f"copies must not be negative, not {value}")
 ValueError: copies must not be negative, not -5
 \`\`\`
@@ -60290,7 +60290,7 @@ book.available = 10
 \`\`\`text
 1 1
 Traceback (most recent call last):
-  File "main.py", line 23, in <module>
+  File "main.py", line 24, in <module>
     book.available = 10
     ^^^^^^^^^^^^^^
 AttributeError: property 'available' of 'Book' object has no setter
@@ -61897,7 +61897,7 @@ Book("9781400033416", "Beloved", copies=-1)
 \`\`\`text
 Book(isbn='9781400033416', title='Beloved', copies=1)
 Traceback (most recent call last):
-  File "main.py", line 13, in <module>
+  File "main.py", line 14, in <module>
     Book("9781400033416", "Beloved", copies=-1)
     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<string>", line 6, in __init__
@@ -61929,7 +61929,7 @@ first.year = 1900
 \`\`\`text
 [Edition(year=1937, title='The Hobbit'), Edition(year=1987, title='Beloved')]
 Traceback (most recent call last):
-  File "main.py", line 9, in <module>
+  File "main.py", line 10, in <module>
     first.year = 1900
     ^^^^^^^^^^
   File "<string>", line 32, in __setattr__
@@ -61995,8 +61995,15 @@ Traceback (most recent call last):
   File "main.py", line 12, in <module>
     Genre("poetry")
     ~~~~~^^^^^^^^^^
+  File ".../enum.py", line 709, in __call__
+    return cls.__new__(cls, value)
+           ~~~~~~~~~~~^^^^^^^^^^^^
+  File ".../enum.py", line 1194, in __new__
+    raise ve_exc
 ValueError: 'poetry' is not a valid Genre
 \`\`\`
+
+The two parts from \`enum.py\` are inside Python's own \`enum\` module. Their line numbers depend on your Python version.
 
 \`Genre("history")\` turns a string from a file or a form into an enum member, and refuses any value that isn't allowed. That's a free validation check.
 
@@ -71911,6 +71918,15303 @@ Import failed (CHECK constraint failed: copies > 0); the table still has 3 books
                   'Closes the database file when the block finishes',
                   'Makes each change in the block permanent on the disk straight away',
                   'Locks the database so it can never be changed again',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'crs_python_advanced_18',
+    instructor_id: 'usr_instructor_001',
+    title: 'Python 3: Advanced',
+    slug: 'python-3-advanced',
+    description: 'Go underneath and beyond everyday Python, and learn the skills behind every AI library and service. See how Python really works: names, objects, copies and memory, bytecode, and the data model that makes your own classes behave like built-in ones. Master decorators that take arguments, context managers, descriptors, class decorators and metaclasses, and write generic, protocol-based types checked strictly by Pyright, with pydantic validating outside data. Run work concurrently with threads and processes without race conditions, and write asynchronous programs with asyncio and httpx. Measure code with timeit, cProfile and tracemalloc, and make it many times faster without changing its answers. Analyse data with NumPy and pandas, draw clear charts with matplotlib, and train and fairly evaluate machine-learning models with scikit-learn. Then build a tested web API with FastAPI, and ship it as a package, with GitHub Actions and in a Docker container, with good security habits. Every module has two lessons full of examples with real outputs, a practice lab with Warm-up, Core and Challenge exercises and full solutions, and a quiz. A running example follows Adaeze, a data engineer, as she builds airwatch for her city\'s air-quality sensors, from tools for checking readings to a forecasting model and a web service, finished in a capstone lab. Starts with a quick check of what you already know and ends with a timed final test. The third course in a three-part Python series.',
+    category: 'Python Programming',
+    track: 'Python Programming',
+    level: 'Advanced',
+    outcome_hook: 'Understand how Python really works, write fast concurrent code, analyse data and train models, and ship a tested web API in Docker.',
+    duration_weeks: 12,
+    weekly_hours: '5-6 hrs/week',
+    skills: [
+      'The Python Object Model & Data Model',
+      'Advanced Decorators, Context Managers & Descriptors',
+      'Metaprogramming & Introspection',
+      'Generics, Protocols & Advanced Type Hints',
+      'Threads, Processes & asyncio',
+      'Profiling & Performance',
+      'NumPy, pandas, matplotlib & scikit-learn',
+      'FastAPI, Docker, CI & Publishing Packages',
+    ],
+    is_now_open: true,
+    is_popular: false,
+    cohort_date: 'Rolling Admissions',
+    price: 49.99,
+    thumbnail_url: 'https://images.unsplash.com/photo-1649180556628-9ba704115795?auto=format&fit=crop&w=800&q=80',
+    is_published: true,
+    created_at: '2026-12-18T15:00:00Z',
+    enrollments_count: 0,
+    average_rating: 0,
+    reviews_count: 0,
+    final_exam_id: 'cbt_python_advanced_18',
+    content_version: 1,
+    instructor: DEFAULT_INSTRUCTOR_PROFILE,
+    sections: [
+      {
+        id: 'sec_pya_00',
+        course_id: 'crs_python_advanced_18',
+        title: 'Getting started',
+        position: 1,
+        lessons: [
+          {
+            id: 'les_pya_00_00',
+            section_id: 'sec_pya_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each module, how the lessons, practice labs, capstone and quizzes fit together, the running airwatch project, where to run your code, a suggested twelve-week study plan, what you need before you start, and exactly what you need to do to pass.',
+            implementation_tip: 'Keep one folder for the whole course, make it a Git repository, and commit each time something works. By the end you will have a record of everything you built.',
+            content: `### Welcome to Python 3: Advanced
+
+Welcome to the third and last of the Python courses at ReactJav AI Academy. In Python 1 you learned to write programs, and in Python 2 you learned to write code that professionals would be happy to work on: Pythonic, organised in classes, tested and packaged. This course goes underneath and beyond all of that.
+
+First you'll see how Python really works: objects and memory, the interpreter and bytecode, and the data model that makes your own classes behave like built-in ones. You'll master decorators, context managers, descriptors and metaclasses, the tools that libraries such as pydantic and FastAPI are built with, and write types precise enough for strict checking. Then you'll make programs do several things at once with threads, processes and asyncio, measure and speed up slow code, analyse data with NumPy and pandas, draw charts with matplotlib, and train machine-learning models with scikit-learn. Finally you'll build a web API with FastAPI, and ship it with a package, continuous integration and a Docker container. These are the skills behind every AI library and service you'll use next.
+
+Please read this guide before you start. It explains how the course works, what's in each module and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Explain what names, objects, references and copies really are, how Python manages memory, and how source code becomes bytecode.
+- Make your own classes work with Python's operators and built-in functions through the data model.
+- Write decorators that take arguments, context managers, descriptors, class decorators and metaclasses, and know when a simpler tool is better.
+- Write generic, protocol-based and precise type hints, check them strictly with Pyright, and validate outside data with pydantic.
+- Run work concurrently with threads and processes, avoid race conditions, and write asynchronous programs with asyncio.
+- Measure code with \`timeit\`, cProfile and \`tracemalloc\`, and make it faster without changing its answers.
+- Analyse data with NumPy and pandas, draw clear charts with matplotlib, and train and fairly evaluate models with scikit-learn.
+- Build and test a web API with FastAPI, and ship it as a package, with GitHub Actions and in a Docker container, with good security habits.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Advanced. You should be comfortable with everything in Python 2: Intermediate |
+| **Length** | About 12 weeks at 5 to 6 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | Getting started, then 10 modules |
+| **Lessons** | This guide, a starting quiz, 20 teaching lessons, 9 practice labs, a capstone lab and 10 module quizzes |
+| **Reading and practice time** | About 23 hours including labs and quizzes, plus your own practice |
+| **Final test** | 50 questions, 75 minutes, 70% to pass |
+| **Python version** | Python 3.12 or later; the outputs shown come from Python 3.14 |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. Every module has the same shape:
+
+1. **Two teaching lessons.** Each explains one topic in numbered sections, with examples you can run, real outputs and diagrams. Each ends with a **Your turn** section of small tasks, key points and a practical tip.
+2. **A practice lab.** About ten exercises in three levels: **Warm-up**, **Core** and **Challenge**. Full solutions with explanations are at the end of the lab. Try each exercise properly before you look. The last lab, in Module 10, is a **capstone**: eight steps that bring the whole course together in one service.
+3. **A quiz** of five questions.
+
+**A running example.** Throughout the course you'll follow Adaeze, a data engineer in her city's environmental office. The office runs a network of air-quality sensors on lamp posts and school roofs, each measuring PM2.5, the fine dust that harms people's lungs, in micrograms per cubic metre (µg/m³). Module by module, Adaeze builds **airwatch**: tools to check, process and analyse the readings, a model that forecasts bad hours, and finally a tested web service that the sensors send their readings to. Many examples compare readings with the World Health Organization's guideline of 15 µg/m³ as a daily mean. You can build airwatch alongside her, or apply each idea to data you care about.
+
+**Where you run your code.** Work in **VS Code** on your own computer, with uv for projects and packages, as in Python 2. The **ReactJav sandbox** (Campus Intranet → IDE Sandbox → Python 3) runs Python 3.12 in your browser, with NumPy, pandas, matplotlib and scikit-learn, so it's good for experiments with the language in Modules 1 to 4, and for most of Modules 8 and 9. It can't run threads, processes or web servers, and it doesn't include httpx, so Modules 5 and 10 and lesson 6.2 need your own computer. Each lesson tells you where to do it. Timings in the lessons come from Adaeze's laptop: yours will differ, but the comparisons should hold.
+
+Below each lesson you'll find tabs for **Notes** (key points and "Words to know"), **your own study notes**, and **Q&A**. When you finish a teaching lesson or lab, click **Mark complete**. Quizzes are marked complete automatically when you pass.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Time |
+|---|---|---|
+| **Getting started** | This guide and a starting quiz | About 20 minutes |
+| **1. How Python works** | Objects, names, copies and memory; bytecode and the data model | About 2.5 hours |
+| **2. Advanced functions and classes** | Decorators in depth; context managers and descriptors | About 2.5 hours |
+| **3. Metaprogramming** | Introspection and dynamic attributes; class decorators, \`__init_subclass__\` and metaclasses | About 2.5 hours |
+| **4. Typing in depth** | Generics, protocols and typed decorators; precise types, strict checking and pydantic | About 2.5 hours |
+| **5. Concurrency with threads and processes** | Threads, locks and the GIL; processes and parallel computing | About 2.5 hours |
+| **6. Asynchronous programming with asyncio** | Coroutines, tasks and the event loop; asyncio in practice with httpx | About 2.5 hours |
+| **7. Performance** | Big-O, timing and profiling; making Python faster | About 2.5 hours |
+| **8. NumPy and pandas** | Fast arrays and broadcasting; tables of data with pandas | About 2.5 hours |
+| **9. Charts and machine learning** | Charts with matplotlib; machine learning with scikit-learn | About 2.5 hours |
+| **10. Web APIs and shipping** | FastAPI; packages, CI, Docker and security; the capstone | About 2.5 hours |
+
+#### 5. A suggested study plan
+
+| Week | Study and practice | About |
+|---|---|---|
+| **Week 1** | This guide, the starting quiz and Module 1: how Python works | 5 hours |
+| **Week 2** | Module 2: decorators, context managers and descriptors | 5 hours |
+| **Week 3** | Module 3: metaprogramming | 5 hours |
+| **Week 4** | Module 4: typing in depth | 5 hours |
+| **Week 5** | Module 5: threads and processes | 6 hours |
+| **Week 6** | Module 6: asyncio | 6 hours |
+| **Week 7** | Module 7: performance | 5 hours |
+| **Week 8** | Module 8: NumPy and pandas | 6 hours |
+| **Week 9** | Module 9: charts and machine learning | 6 hours |
+| **Week 10** | Module 10, lessons 10.1 and 10.2: FastAPI and shipping | 6 hours |
+| **Week 11** | The capstone lab | 6 hours |
+| **Week 12** | Revision, then the final test | 5 hours |
+
+There are no deadlines, so take longer if you need to. Advanced topics take time to sink in: if a lesson feels hard, run its examples, change them, and come back to it a few days later.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz** is not graded. It shows you what you already know, and whether you're ready for this course. Choose "I'm not sure" whenever you don't know an answer, rather than guessing. The first questions are about Python 2 topics: if most of them are new to you, take Python 2: Intermediate first.
+
+**Module quizzes** come at the end of Modules 1 to 10:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 10:
+
+- **50 questions** covering all ten modules. Many show a few lines of code and ask what they do.
+- **75 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 35 out of 50**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass Python 3: Advanced, you need to:
+
+1. **Complete every lesson and lab**, marking each one complete.
+2. **Pass all ten module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+#### 8. What you'll need
+
+- **Python 2: Intermediate, or the same knowledge.** You should be able to write classes and decorators, test with pytest, use generators, set up a project with uv, and call a web API. The starting quiz helps you check.
+- **A computer** running Windows, macOS or Linux, with **Python 3.12 or later** (3.14 is best), **VS Code** with the Python extension, **uv** and **Git**. Python 1 shows you how to install them. A computer with at least four processor cores makes the parallel examples in Module 5 more interesting, but any computer works.
+- **An internet connection** for installing packages and, in Modules 6 and 10, for web requests.
+- **A free GitHub account**, for continuous integration in Module 10. **Docker Desktop** is optional: lesson 10.2 uses it to build a container.
+
+Everything in the course is free to use. You'll install packages from PyPI, such as NumPy, pandas, matplotlib, scikit-learn, httpx, pydantic and FastAPI, and the lessons show you how.
+
+**A note on safety and privacy:** never paste passwords, API keys or other people's personal data into a lesson's Q&A, an AI assistant, your code or a public repository. The airwatch data in the course is made up; use made-up or public data when you share your own work. Lesson 10.2 shows you how to keep secrets out of your code.
+
+#### 9. Tips for success
+
+- **Run every example, then change it.** Advanced ideas become clear when you see what breaks. Predict the output before you run the code.
+- **Measure, don't guess.** Modules 5 to 7 show again and again that the obvious answer about speed is often wrong. Time it.
+- **Prefer the simple tool.** This course teaches powerful features such as metaclasses and threads. The lessons also show when a plain function or a simple loop is better. Use power only when it earns its place.
+- **Read the source.** When you wonder how a library does something, open its code. After Modules 1 to 4, you'll understand most of what you find.
+- **Try before you look.** Give each lab exercise a real try, even if your answer is wrong. Then compare with the solution.
+- **Revise before the final test.** Go through each lesson's Notes tab and redo any lab exercise you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson or lab:** use the **Q&A** tab under the lesson. Include your code, the full error message, and your Python version (\`python --version\`).
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz**. Enjoy the course!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: Getting started plus 10 modules, each with two teaching lessons, a practice lab and a quiz, over about 12 weeks at 5 to 6 hours a week. Module 10 ends with a capstone lab.
+- Advanced level: you need the Python 2 skills. The course uses Python 3.12 or later; outputs come from Python 3.14.
+- You'll work mostly in VS Code with uv. The ReactJav sandbox runs Python 3.12 with NumPy, pandas, matplotlib and scikit-learn, but not threads, processes or servers.
+- A running example follows Adaeze as she builds airwatch, from tools for air-quality readings to a forecasting model and a tested web service.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 50 questions, a 75-minute timer and a 70% pass mark (at least 35 correct).
+- To pass: complete every lesson and lab, pass every module quiz and pass the final test.
+
+#### Your checklist
+- Read this guide and take the starting quiz.
+- Check you have Python 3.12 or later, VS Code, uv and Git installed.
+- Work through Modules 1 to 10, running every example and doing every lab.
+- Pass each module quiz (70%).
+- Finish the capstone, then pass the final test (70%).`,
+            duration_seconds: 600,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_00_01',
+            section_id: 'sec_pya_00',
+            title: 'Starting quiz: what do you already know?',
+            type: 'quiz',
+            summary: 'This quick check is not graded. It shows what you already know before you start, and whether you are ready for this course. The first four questions are about Python 2 topics; the rest preview this course. Choose "I’m not sure" whenever you are unsure, and read each explanation to see where that topic is covered.',
+            duration_seconds: 600,
+            position: 2,
+            is_free_preview: true,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_pre_1',
+                lesson_id: 'les_pya_00_01',
+                question: 'What does a decorator such as @timed do to the function below it?',
+                options: [
+                  'It replaces the function with a new one that usually wraps it',
+                  'It makes the function run in a separate thread',
+                  'It adds a comment that tools show as documentation',
+                  'It checks the types of the function’s arguments when it is called',
+                  'I’m not sure',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_pre_2',
+                lesson_id: 'les_pya_00_01',
+                question: 'What does yield do in a function?',
+                options: [
+                  'It returns a value and ends the function for good',
+                  'It makes the function a generator that pauses after each value',
+                  'It waits for another thread to finish its work before going on',
+                  'It gives control back to the operating system',
+                  'I’m not sure',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_pre_3',
+                lesson_id: 'les_pya_00_01',
+                question: 'What is a pytest fixture for?',
+                options: [
+                  'Fixing failing tests automatically',
+                  'Running tests in a fixed, alphabetical order',
+                  'Providing data or objects that tests need',
+                  'Measuring how much of the code the tests run',
+                  'I’m not sure',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_pre_4',
+                lesson_id: 'les_pya_00_01',
+                question: 'What does with open("data.csv") as f: guarantee?',
+                options: [
+                  'The file is read into memory all at once',
+                  'The file can only be opened by one program',
+                  'The file is checked for errors before any of it is read',
+                  'The file is closed at the end, even after an error',
+                  'I’m not sure',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_pre_5',
+                lesson_id: 'les_pya_00_01',
+                question: 'a = [1, 2]; b = a; b.append(3). What is a now?',
+                options: [
+                  '[1, 2, 3]',
+                  '[1, 2]',
+                  '[3]',
+                  'An error, because a and b are the same list',
+                  'I’m not sure',
+                ],
+                position: 5,
+              },
+              {
+                id: 'q_pya_pre_6',
+                lesson_id: 'les_pya_00_01',
+                question: 'What is a metaclass?',
+                options: [
+                  'A class that has no methods',
+                  'The class of a class, which creates classes',
+                  'A class that can’t be instantiated',
+                  'A class that inherits from two or more other classes',
+                  'I’m not sure',
+                ],
+                position: 6,
+              },
+              {
+                id: 'q_pya_pre_7',
+                lesson_id: 'les_pya_00_01',
+                question: 'In standard CPython, why don’t threads speed up CPU-heavy pure Python code?',
+                options: [
+                  'Threads can only be used for reading files',
+                  'Python starts a new process for every thread',
+                  'The GIL lets only one thread run Python bytecode at a time',
+                  'Threads always run one after another, never at the same time',
+                  'I’m not sure',
+                ],
+                position: 7,
+              },
+              {
+                id: 'q_pya_pre_8',
+                lesson_id: 'les_pya_00_01',
+                question: 'Inside an async def function, what does await do?',
+                options: [
+                  'It blocks the whole program until the result is ready',
+                  'It starts a new thread for the call',
+                  'It repeats the call until it succeeds',
+                  'It pauses this coroutine, letting others run',
+                  'I’m not sure',
+                ],
+                position: 8,
+              },
+              {
+                id: 'q_pya_pre_9',
+                lesson_id: 'les_pya_00_01',
+                question: 'How long does x in some_list take, for a list of n items?',
+                options: [
+                  'The same time whatever the size of the list',
+                  'Time that grows in proportion to n',
+                  'Time that grows with the square of n',
+                  'Time that depends only on the size of x',
+                  'I’m not sure',
+                ],
+                position: 9,
+              },
+              {
+                id: 'q_pya_pre_10',
+                lesson_id: 'les_pya_00_01',
+                question: 'With NumPy, what is np.array([1, 2, 3]) * 2?',
+                options: [
+                  '[1, 2, 3, 1, 2, 3]',
+                  'An error: arrays can’t be multiplied by numbers',
+                  'array([2, 4, 6])',
+                  '12, the sum of the doubled numbers',
+                  'I’m not sure',
+                ],
+                position: 10,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_01',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 1: How Python works',
+        position: 2,
+        lessons: [
+          {
+            id: 'les_pya_01_01',
+            section_id: 'sec_pya_01',
+            title: '1.1 Objects, names and memory',
+            type: 'article',
+            summary: 'Build an accurate picture of what Python does with your data. Every value is an object with an identity, a type and a value; names are labels tied to objects, never boxes. See how aliasing, mutability and argument passing work, use is and == correctly, make shallow and deep copies, and watch reference counting and the garbage collector free memory. Then meet Adaeze and fix her shared-readings bug.',
+            implementation_tip: 'When code changes data "by itself", draw it: names on the left, objects on the right, and an arrow for every reference. The bug is almost always two arrows pointing at one mutable object.',
+            content: `### Objects, names and memory
+
+You've been writing Python for two courses now. You can write classes, tests, generators and command-line tools. This course goes underneath all of that. Before you can write fast, concurrent or clever code with confidence, you need an accurate picture of what Python is actually doing. Most confusing bugs come from a wrong picture: a list that changes "by itself", a copy that isn't really a copy, or memory that never seems to be freed. In this lesson you'll build the right picture: what an **object** is, what a **name** really is, how **copying** works, and how Python **manages memory** for you.
+
+You'll also meet Adaeze, who works as a data engineer in her city's environmental office. The office runs a network of air-quality sensors on lamp posts and school roofs, and Adaeze is building **airwatch**, a Python tool that collects, checks and analyses their readings. You'll follow her through the whole course.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Everything is an object
+
+In Python, every value is an **object**: numbers, strings, lists, functions, classes, modules, even \`None\`. Every object has three things:
+
+- an **identity**, which never changes while the object exists. \`id(obj)\` gives it as a number.
+- a **type**, which decides what the object can do. \`type(obj)\` gives it.
+- a **value**, its contents.
+
+\`\`\`python
+reading = 41.5
+print(type(reading))
+print(type(len))
+print(type(int))
+print(type(None))
+\`\`\`
+
+\`\`\`text
+<class 'float'>
+<class 'builtin_function_or_method'>
+<class 'type'>
+<class 'NoneType'>
+\`\`\`
+
+Even \`int\` itself is an object, whose type is \`type\`. Because functions and classes are objects, you can store them in variables, put them in lists and pass them to other functions, as you did in Python 2. Functions even have attributes:
+
+\`\`\`python
+def to_fahrenheit(celsius):
+    """Convert a temperature from Celsius to Fahrenheit."""
+    return celsius * 9 / 5 + 32
+
+
+print(to_fahrenheit.__name__)
+print(to_fahrenheit.__doc__)
+convert = to_fahrenheit
+print(convert(20))
+\`\`\`
+
+\`\`\`text
+to_fahrenheit
+Convert a temperature from Celsius to Fahrenheit.
+68.0
+\`\`\`
+
+\`id()\` returns a different number on every run and every computer, so you'll rarely print it. What matters is that **two names with the same \`id\` refer to the same object**.
+
+#### 2. Names are labels, not boxes
+
+A common picture of variables is a box with a value inside. For Python that picture is wrong, and it causes bugs. A better picture: **objects live in memory, and names are labels tied to them**. Assignment never copies anything. \`name = value\` ties the label \`name\` to the object.
+
+\`\`\`python
+morning = [38, 41, 45]
+readings = morning
+readings.append(52)
+print(morning)
+print(readings is morning)
+\`\`\`
+
+\`\`\`text
+[38, 41, 45, 52]
+True
+\`\`\`
+
+\`readings = morning\` doesn't make a second list. It ties a second label to the **same** list, so a change made through one name is visible through the other. Two names for one object are called **aliases**.
+
+![Names are labels tied to objects. On the left are two names, morning and readings. Arrows from both point to the same single list object on the right, which holds 38, 41, 45 and 52. Below, the name total points to a separate int object 176. A caption explains that assignment ties a name to an object and never copies the object.](/lesson-images/python-3-advanced/names-objects.svg)
+
+Assigning a **new** object to a name moves that label. It doesn't affect the object or the other labels:
+
+\`\`\`python
+readings = [10, 12]
+print(morning)
+print(readings)
+\`\`\`
+
+\`\`\`text
+[38, 41, 45, 52]
+[10, 12]
+\`\`\`
+
+**Try it:** create a dictionary, give it a second name, add a key through the second name, and print the first one. Then check both names with \`is\`.
+
+#### 3. Mutable and immutable objects
+
+Whether aliases can surprise you depends on whether the object can change:
+
+- **Immutable** objects can never change: \`int\`, \`float\`, \`str\`, \`tuple\`, \`frozenset\`, \`bytes\`, \`None\`.
+- **Mutable** objects can change in place: \`list\`, \`dict\`, \`set\`, and most objects of your own classes.
+
+With immutable objects, aliasing is never a problem, because nothing can change the shared object. Operations that look like changes actually make **new** objects:
+
+\`\`\`python
+code = "s01"
+alias = code
+code = code.upper()
+print(code, alias)
+print(code is alias)
+\`\`\`
+
+\`\`\`text
+S01 s01
+False
+\`\`\`
+
+\`code.upper()\` made a new string and moved the label \`code\` to it. \`alias\` still points to the old one.
+
+Watch out for \`+=\`. On a mutable object, it changes the object **in place**. On an immutable one, it makes a new object and rebinds the name:
+
+\`\`\`python
+a = [1, 2]
+b = a
+a += [3]
+print(b)
+
+x = (1, 2)
+y = x
+x += (3,)
+print(y)
+\`\`\`
+
+\`\`\`text
+[1, 2, 3]
+(1, 2)
+\`\`\`
+
+#### 4. How arguments are passed
+
+When you call a function, each parameter becomes a new name for the object you passed. Nothing is copied. This is sometimes called **call by sharing**. So a function can change a mutable argument, and the caller will see the change. But rebinding the parameter inside the function only moves the function's own label:
+
+\`\`\`python
+def add_reading(values, new):
+    values.append(new)   # changes the caller's list
+
+
+def reset(values):
+    values = []          # only moves the local label
+
+
+day = [40, 42]
+add_reading(day, 47)
+reset(day)
+print(day)
+\`\`\`
+
+\`\`\`text
+[40, 42, 47]
+\`\`\`
+
+This is also why a mutable **default value** is a trap, as you saw in Python 2. The default object is created **once**, when the \`def\` runs, and every call that uses the default shares it:
+
+\`\`\`python
+def collect(value, bucket=[]):
+    bucket.append(value)
+    return bucket
+
+
+print(collect(1))
+print(collect(2))
+\`\`\`
+
+\`\`\`text
+[1]
+[1, 2]
+\`\`\`
+
+The fix is \`bucket=None\`, then \`if bucket is None: bucket = []\` inside the function.
+
+#### 5. Identity and equality: \`is\` and \`==\`
+
+- \`a == b\` asks: **do they have equal values?** It calls the type's \`__eq__\` method, which you'll write yourself in lesson 1.2.
+- \`a is b\` asks: **are they the same object?** It compares identities, and can't be changed by any class.
+
+\`\`\`python
+first = [1, 2, 3]
+second = [1, 2, 3]
+print(first == second)
+print(first is second)
+\`\`\`
+
+\`\`\`text
+True
+False
+\`\`\`
+
+Use \`is\` for **singletons**, objects of which only one ever exists: \`None\`, \`True\`, \`False\`, and sentinel objects of your own. Use \`==\` for everything else.
+
+Don't use \`is\` to compare numbers or strings. To save memory, CPython reuses some immutable objects, such as small integers from -5 to 256 and many short strings, so \`is\` sometimes seems to work. That's an implementation detail that can change between versions and situations:
+
+\`\`\`python
+a = int("100")
+b = int("100")
+c = int("1000")
+d = int("1000")
+print(a is b, c is d)
+print(a == b, c == d)
+\`\`\`
+
+\`\`\`text
+True False
+True True
+\`\`\`
+
+\`100\` is cached, so both calls return the same object. \`1000\` isn't, so you get two equal but separate objects. \`==\` gives the right answer every time.
+
+#### 6. Copies: shallow and deep
+
+Since assignment never copies, you have to ask for a copy when you want one. There are two kinds:
+
+- A **shallow copy** makes a new outer object, but fills it with the **same** inner objects. \`list(x)\`, \`x.copy()\`, \`x[:]\`, \`dict(d)\` and \`copy.copy(x)\` all make shallow copies.
+- A **deep copy**, made with \`copy.deepcopy(x)\`, copies the inner objects too, all the way down.
+
+For a flat list of numbers the difference doesn't matter. For nested data, it matters a lot:
+
+\`\`\`python
+import copy
+
+sensor = {"code": "S01", "readings": [38, 41]}
+shallow = copy.copy(sensor)
+deep = copy.deepcopy(sensor)
+
+sensor["readings"].append(99)
+print(shallow["readings"])
+print(deep["readings"])
+print(shallow["readings"] is sensor["readings"])
+\`\`\`
+
+\`\`\`text
+[38, 41, 99]
+[38, 41]
+True
+\`\`\`
+
+The shallow copy is a new dictionary, but its \`"readings"\` value is the very same list as the original's.
+
+![A shallow copy and a deep copy of a dictionary. The original dictionary sensor has keys code and readings; readings points to a list holding 38 and 41. The shallow copy is a new dictionary whose readings arrow points to that same list. The deep copy is a new dictionary whose readings arrow points to its own new list holding 38 and 41. A caption says that a shallow copy shares the inner objects and a deep copy copies them too.](/lesson-images/python-3-advanced/shallow-deep.svg)
+
+The classic trap is building a grid with \`*\`, which repeats **references** to one inner list:
+
+\`\`\`python
+grid = [[0] * 3] * 2
+grid[0][0] = 5
+print(grid)
+
+grid = [[0] * 3 for _ in range(2)]
+grid[0][0] = 5
+print(grid)
+\`\`\`
+
+\`\`\`text
+[[5, 0, 0], [5, 0, 0]]
+[[5, 0, 0], [0, 0, 0]]
+\`\`\`
+
+The comprehension runs \`[0] * 3\` once per row, so each row is a separate list.
+
+**Try it:** make a list of two dictionaries, take a shallow copy with \`list()\`, and change a value inside one of the dictionaries. Does the copy change? Then try again with \`copy.deepcopy\`.
+
+#### 7. How Python frees memory
+
+You never free memory yourself in Python. CPython, the standard Python, does it with **reference counting**: every object keeps a count of how many references point to it. Names, list items, dictionary values and attributes all count. When the count drops to zero, the object is freed **immediately**.
+
+You can watch an object being freed with \`weakref.finalize\`, which runs a function when an object is about to be destroyed. A **weak reference** points to an object without adding to its count, so it doesn't keep the object alive:
+
+\`\`\`python
+import weakref
+
+
+class Batch:
+    pass
+
+
+batch = Batch()
+weakref.finalize(batch, print, "batch freed")
+other = batch
+del batch
+print("deleted one name")
+del other
+print("deleted the other")
+\`\`\`
+
+\`\`\`text
+deleted one name
+batch freed
+deleted the other
+\`\`\`
+
+\`del batch\` deletes a **name**, not an object. The object survives until its last reference, \`other\`, goes too.
+
+Reference counting can't free a **reference cycle**: objects that refer to each other, so that their counts never reach zero even when nothing else can reach them. For those, CPython has a second system, the **garbage collector** in the \`gc\` module, which runs from time to time and looks for groups of objects that are unreachable:
+
+\`\`\`python
+import gc
+import weakref
+
+
+class Node:
+    pass
+
+
+a = Node()
+b = Node()
+a.partner = b
+b.partner = a
+weakref.finalize(a, print, "cycle freed")
+del a, b
+print("names deleted")
+gc.collect()
+print("after collect")
+\`\`\`
+
+\`\`\`text
+names deleted
+cycle freed
+after collect
+\`\`\`
+
+Normally you never call \`gc.collect()\` yourself: the collector runs automatically. Calling it here just makes the moment easy to see.
+
+Two consequences matter in practice:
+
+- Memory is freed as soon as you drop the last reference, so a huge list that's no longer needed can be released with \`del\` or by letting the function that made it return.
+- A long-lived list or dictionary that keeps growing, such as a cache that's never emptied, keeps everything in it alive. That's the usual cause of a Python program's memory slowly growing.
+
+#### 8. How big are objects?
+
+\`sys.getsizeof(obj)\` gives the size in bytes of one object, **not** counting the objects it refers to:
+
+\`\`\`python
+import sys
+
+print(sys.getsizeof(41))
+print(sys.getsizeof(41.5))
+print(sys.getsizeof([]))
+print(sys.getsizeof([1, 2, 3]))
+print(sys.getsizeof((1, 2, 3)))
+\`\`\`
+
+\`\`\`text
+28
+24
+56
+88
+72
+\`\`\`
+
+These numbers are from 64-bit Python 3.14, and differ between versions and computers. The sandbox runs a 32-bit Python 3.12 inside your browser, where a reference takes 4 bytes instead of 8, so it prints 16, 16, 28, 44 and 32. Wherever you run it, two lessons stand out. Python objects are much bigger than the raw numbers they hold: a float is 24 bytes on a 64-bit Python, where the number itself needs 8. And a list only stores **references** (8 bytes each on a 64-bit Python) to objects that live elsewhere. That overhead is why NumPy, in Module 8, stores numbers in compact arrays instead.
+
+#### 9. Adaeze's shared-readings bug
+
+Adaeze's first version of airwatch sets up each sensor from a template dictionary:
+
+\`\`\`python
+TEMPLATE = {"units": "µg/m³", "readings": []}
+
+sensors = {}
+for code in ["S01", "S02", "S03"]:
+    sensor = dict(TEMPLATE)
+    sensor["code"] = code
+    sensors[code] = sensor
+
+sensors["S01"]["readings"].append(38)
+print(sensors["S02"]["readings"])
+print(TEMPLATE["readings"])
+\`\`\`
+
+\`\`\`text
+[38]
+[38]
+\`\`\`
+
+A reading for S01 has appeared in S02, and even in the template. \`dict(TEMPLATE)\` is a shallow copy: each sensor gets its own dictionary, but every one of them shares the template's single \`readings\` list. Adaeze fixes it by making a fresh list for each sensor:
+
+\`\`\`python
+TEMPLATE = {"units": "µg/m³"}
+
+sensors = {}
+for code in ["S01", "S02", "S03"]:
+    sensors[code] = {**TEMPLATE, "code": code, "readings": []}
+
+sensors["S01"]["readings"].append(38)
+print(sensors["S01"]["readings"], sensors["S02"]["readings"])
+\`\`\`
+
+\`\`\`text
+[38] []
+\`\`\`
+
+\`copy.deepcopy(TEMPLATE)\` would also work. But building the mutable parts fresh, in plain sight, makes the intention clearer. In lesson 1.2 she'll replace the dictionaries with a proper class.
+
+#### Your turn
+
+1. Show that \`type(type)\` is \`type\`. What is \`type(print)\`?
+2. Write a function \`double_all(values)\` that changes a list in place, and another, \`doubled(values)\`, that returns a new list without changing its argument. Show the difference.
+3. Predict, then check: \`t = ([1], [2])\`, then \`t[0].append(9)\`. Does it work, even though tuples are immutable? Why?
+4. Use \`weakref.finalize\` to show that an object is freed when the function that created it returns, as long as the function doesn't return the object.
+5. Build a 3 × 3 grid of \`"."\` with \`*\` and with a comprehension, and show which one goes wrong when you change one square.
+
+#### Key points
+
+- Every value is an object, with an identity (\`id\`), a type (\`type\`) and a value. Functions and classes are objects too.
+- Names are labels tied to objects. Assignment and argument passing never copy; they add another name for the same object.
+- Immutable objects (\`int\`, \`float\`, \`str\`, \`tuple\`) can't change, so sharing them is safe. Changing a mutable object through any name is visible through all of them.
+- \`+=\` changes a list in place, but makes a new tuple or string and rebinds the name.
+- \`is\` checks identity; \`==\` checks equality. Use \`is\` only for singletons such as \`None\`.
+- Shallow copies (\`list(x)\`, \`dict(d)\`, \`copy.copy\`) share inner objects; \`copy.deepcopy\` copies them too. \`[[0] * 3] * 2\` repeats one inner list.
+- CPython frees an object when its reference count reaches zero; the garbage collector frees unreachable cycles. \`del\` deletes a name, not an object.
+- \`sys.getsizeof\` shows that Python objects carry a lot of overhead, and lists store references to objects that live elsewhere.`,
+            lecture_notes: `#### Key points
+- Object = identity (\`id\`) + type (\`type\`) + value. \`type(int)\` is \`type\`.
+- Names are labels: \`b = a\` ties a second name to the same object. Aliases share changes.
+- Immutable: \`int\`, \`float\`, \`str\`, \`tuple\`, \`frozenset\`, \`bytes\`. Mutable: \`list\`, \`dict\`, \`set\`, most objects.
+- \`a += [3]\` changes the list in place; \`x += (3,)\` makes a new tuple.
+- Call by sharing: parameters are new names for the caller's objects. Mutating is visible to the caller; rebinding isn't.
+- Mutable default values are created once, when \`def\` runs. Use \`None\` and create inside.
+- \`is\`: same object. \`==\`: equal values (\`__eq__\`). \`is\` only for \`None\`, \`True\`, \`False\` and sentinels. Small ints (-5 to 256) are cached: never rely on it.
+- Shallow copy: \`list(x)\`, \`x.copy()\`, \`x[:]\`, \`dict(d)\`, \`copy.copy\`. Deep: \`copy.deepcopy\`.
+- Grids: \`[[0] * 3 for _ in range(n)]\`, never \`[[0] * 3] * n\`.
+- Reference counting frees objects at count zero; \`gc\` frees unreachable cycles. \`weakref.finalize(obj, f, *args)\` runs \`f\` when \`obj\` is freed.
+- \`sys.getsizeof\` (64-bit Python): float 24 bytes, empty list 56, plus 8 per item; the items themselves are separate objects.
+
+#### Words to know
+- **Object:** a value in memory, with an identity, a type and a value.
+- **Identity:** what makes an object itself; \`id()\` gives it as a number, and \`is\` compares it.
+- **Reference:** a link from a name, a container or an attribute to an object.
+- **Alias:** a second name for the same object.
+- **Mutable / immutable:** whether an object's value can change after it's created.
+- **Call by sharing:** how Python passes arguments: each parameter becomes a new name for the object passed in.
+- **Singleton:** a type with only one object, such as \`None\`.
+- **Shallow copy:** a new outer object that shares its inner objects with the original.
+- **Deep copy:** a copy of an object and of every object inside it, all the way down.
+- **Reference counting:** freeing each object as soon as nothing refers to it.
+- **Reference cycle:** objects that refer to each other, so their counts never reach zero.
+- **Garbage collector:** the part of CPython that finds and frees unreachable reference cycles.
+- **Weak reference:** a reference that doesn't keep its object alive.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_01_02',
+            section_id: 'sec_pya_01',
+            title: '1.2 Inside the interpreter, and the data model',
+            type: 'article',
+            summary: 'Follow your code from source text to bytecode and the virtual machine, and read bytecode with dis. Then learn the data model: the special methods behind len, indexing, slicing, for, in, operators, truthiness, calls and hashing. Return NotImplemented, use total_ordering, keep __eq__ and __hash__ consistent, and give Adaeze’s Series class the feel of a built-in type.',
+            implementation_tip: 'Before writing a method called get_item or size, ask which built-in operation it really is. If it is one, implement the special method instead, and your class works with the whole language.',
+            content: `### Inside the interpreter, and the data model
+
+When you run \`python airwatch.py\`, what actually happens? And how does \`len()\` know how long *your* object is, or \`+\` know how to add two of your objects together? This lesson answers both questions. First you'll follow your code from source text to **bytecode**, the simple instructions that Python's virtual machine runs, and see them with the \`dis\` module. Then you'll learn the **data model**: the set of special methods, such as \`__len__\`, \`__getitem__\` and \`__add__\`, that every operator and built-in function uses behind the scenes. Implement the right ones, and your own classes work with \`len\`, \`for\`, \`in\`, \`+\`, \`sorted\` and dictionaries, just like built-in types. Adaeze uses them to build a reading series that feels like a native Python type.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. From source code to bytecode
+
+Python is often called an interpreted language, but it doesn't run your source text directly. **CPython**, the standard Python that you download from python.org, works in two stages:
+
+1. The **compiler** reads your source code, checks its syntax, and turns it into **bytecode**: a list of simple instructions such as "load this name", "call a function" and "add the top two values".
+2. The **virtual machine** (VM), a loop written in C, runs the bytecode one instruction at a time.
+
+![How CPython runs a program. Source code in a .py file goes into the compiler, which parses it and produces bytecode, a list of simple instructions. The bytecode is saved in a .pyc file in the __pycache__ folder for imported modules, so it can be reused next time. The bytecode then goes to the virtual machine, a loop in C that runs one instruction at a time and works with objects in memory.](/lesson-images/python-3-advanced/source-to-bytecode.svg)
+
+A syntax error is found by the compiler, before **any** of your program runs. Other errors, such as a \`NameError\` or a \`ZeroDivisionError\`, happen in the VM, at the moment the instruction runs. That's why a typo in a name deep inside an \`if\` branch can go unnoticed until that branch finally runs, and why linters and type checkers are so useful.
+
+When you import a module, CPython saves its bytecode in a \`.pyc\` file inside a \`__pycache__\` folder next to the module, such as \`__pycache__/models.cpython-314.pyc\`. Next time, if the source hasn't changed, it skips the compiler. That's all \`__pycache__\` is: a cache that's safe to delete, and that belongs in \`.gitignore\`.
+
+#### 2. Looking at bytecode with \`dis\`
+
+Every function has a **code object** holding its bytecode, in \`function.__code__\`. The \`dis\` module ("disassembler") shows the instructions in readable form:
+
+\`\`\`python
+import dis
+
+
+def average(values):
+    total = sum(values)
+    return total / len(values)
+
+
+dis.dis(average)
+\`\`\`
+
+\`\`\`text
+  4           RESUME                   0
+
+  5           LOAD_GLOBAL              1 (sum + NULL)
+              LOAD_FAST_BORROW         0 (values)
+              CALL                     1
+              STORE_FAST               1 (total)
+
+  6           LOAD_FAST_BORROW         1 (total)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST_BORROW         0 (values)
+              CALL                     1
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+\`\`\`
+
+The numbers on the left are line numbers. You can read it like a recipe: load the global \`sum\`, load the local \`values\`, call with one argument, store the result in the local \`total\`, and so on. The VM keeps a small **stack** of values: loads push onto it, and \`CALL\` and \`BINARY_OP\` take their inputs off it and push the result.
+
+The exact instructions change in almost every Python version, so the sandbox's Python 3.12 shows slightly different ones, such as \`LOAD_FAST\` instead of \`LOAD_FAST_BORROW\`. You don't need to learn them. But \`dis\` answers real questions. For example, notice \`LOAD_FAST\` for local names and \`LOAD_GLOBAL\` for global ones. Local names are stored in a fixed slot in the function, while global names are looked up in dictionaries, which is a little slower. You'll use that in Module 7.
+
+**Try it:** disassemble \`def f(x): return x * 2 + 1\` and find the two \`BINARY_OP\` instructions.
+
+#### 3. Other Pythons
+
+CPython is the **reference implementation**, but not the only one. **PyPy** compiles hot code to machine code while it runs, and is often several times faster for pure-Python loops. **MicroPython** runs on tiny microcontrollers. And the ReactJav sandbox runs **Pyodide**, which is CPython itself compiled to WebAssembly so that it runs inside your browser. You can ask which one you're on:
+
+\`\`\`python
+import sys
+
+print(sys.implementation.name)
+\`\`\`
+
+\`\`\`text
+cpython
+\`\`\`
+
+Everything in this course is about CPython, unless it says otherwise.
+
+#### 4. The data model: how operators really work
+
+Here's the key idea of this lesson. When you write \`len(x)\`, Python calls \`x.__len__()\`. When you write \`a + b\`, it calls \`a.__add__(b)\`. Almost every piece of syntax and every built-in function is a call to a **special method** (also called a **dunder method**, from "double underscore") on the object's type. The full list is called the **data model**, and it's described in the Python reference manual.
+
+| You write | Python calls |
+|---|---|
+| \`len(x)\` | \`x.__len__()\` |
+| \`x[i]\`, \`x[1:3]\` | \`x.__getitem__(i)\`, \`x.__getitem__(slice(1, 3))\` |
+| \`for v in x\` | \`x.__iter__()\` |
+| \`v in x\` | \`x.__contains__(v)\` |
+| \`a + b\` | \`a.__add__(b)\`, then \`b.__radd__(a)\` if that returns \`NotImplemented\` |
+| \`a == b\`, \`a < b\` | \`a.__eq__(b)\`, \`a.__lt__(b)\` |
+| \`if x:\` | \`x.__bool__()\`, or \`x.__len__() != 0\` if there is no \`__bool__\` |
+| \`x(5)\` | \`x.__call__(5)\` |
+| \`hash(x)\`, \`{x: 1}\` | \`x.__hash__()\` |
+| \`str(x)\`, \`repr(x)\` | \`x.__str__()\`, \`x.__repr__()\` |
+
+![How Python turns syntax into special method calls. On the left are pieces of code a programmer writes: len(series), indexing with square brackets, for v in series, 40 in series, a + b and if series. Arrows lead to the right, where each becomes a method call on the object's type: __len__, __getitem__, __iter__, __contains__, __add__ and __bool__. A caption says that implementing these methods makes your own class work with Python's syntax and built-in functions.](/lesson-images/python-3-advanced/data-model.svg)
+
+You already met \`__init__\`, \`__repr__\`, \`__str__\` and \`__eq__\` in Python 2. Now you'll use the rest.
+
+#### 5. A class that behaves like a sequence
+
+Adaeze wants a \`Series\` class for one sensor's readings. It should feel like a built-in type: you can ask its length, index it, slice it, loop over it and test membership. Each of those takes one small method:
+
+\`\`\`python
+class Series:
+    """The readings from one sensor, in time order."""
+
+    def __init__(self, code, values):
+        self.code = code
+        self._values = list(values)   # our own copy
+
+    def __repr__(self):
+        return f"Series({self.code!r}, {self._values!r})"
+
+    def __len__(self):
+        return len(self._values)
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            return Series(self.code, self._values[index])
+        return self._values[index]
+
+
+s01 = Series("S01", [38, 41, 45, 52, 47])
+print(len(s01))
+print(s01[0], s01[-1])
+print(s01[1:3])
+print(40 in s01, 41 in s01)
+print(list(s01))
+print(max(s01), sorted(s01, reverse=True)[:2])
+\`\`\`
+
+\`\`\`text
+5
+38 47
+Series('S01', [41, 45])
+False True
+[38, 41, 45, 52, 47]
+52 [52, 47]
+\`\`\`
+
+\`Series\` has no \`__iter__\` and no \`__contains__\`, yet \`for\`, \`in\`, \`list\`, \`max\` and \`sorted\` all work. If there's no \`__iter__\`, Python falls back to calling \`__getitem__\` with 0, 1, 2 and so on until it gets an \`IndexError\`, and \`in\` falls back to looping. Writing \`__iter__\` and \`__contains__\` yourself is still worthwhile, because it's clearer and faster:
+
+\`\`\`python
+class Series:
+    # ... __init__, __repr__, __len__ and __getitem__ as before ...
+
+    def __iter__(self):
+        return iter(self._values)
+
+    def __contains__(self, value):
+        return value in self._values
+\`\`\`
+
+Notice how \`__getitem__\` handles slices: \`s01[1:3]\` passes a \`slice\` object, and returning a new \`Series\` (instead of a plain list) keeps the result the same type, just as slicing a string gives a string.
+
+#### 6. Truthiness, arithmetic and \`NotImplemented\`
+
+Without \`__bool__\` or \`__len__\`, every object is truthy. Because \`Series\` has \`__len__\`, an empty series is falsy, just like an empty list:
+
+\`\`\`python
+print(bool(Series("S02", [])), bool(s01))
+\`\`\`
+
+\`\`\`text
+False True
+\`\`\`
+
+Arithmetic operators work the same way. Adaeze wants \`+\` to join two series from the same sensor:
+
+\`\`\`python
+class Series:
+    def __init__(self, code, values):
+        self.code = code
+        self._values = list(values)
+
+    def __repr__(self):
+        return f"Series({self.code!r}, {self._values!r})"
+
+    def __add__(self, other):
+        if not isinstance(other, Series):
+            return NotImplemented
+        if other.code != self.code:
+            raise ValueError(f"can't join {self.code} and {other.code}")
+        return Series(self.code, self._values + other._values)
+
+
+monday = Series("S01", [38, 41])
+tuesday = Series("S01", [45])
+print(monday + tuesday)
+print(monday + 5)
+\`\`\`
+
+\`\`\`text
+Series('S01', [38, 41, 45])
+Traceback (most recent call last):
+  File "main.py", line 20, in <module>
+    print(monday + 5)
+          ~~~~~~~^~~
+TypeError: unsupported operand type(s) for +: 'Series' and 'int'
+\`\`\`
+
+Returning the special value **\`NotImplemented\`** (not raising \`NotImplementedError\`) tells Python "I don't know how to do this". Python then tries the other object's **reflected** method, here \`int.__radd__\`. Only when both give up does it raise the familiar \`TypeError\`. Returning \`NotImplemented\` for types you don't handle is what makes operators play nicely with other people's classes.
+
+**Try it:** add \`__mul__\` so that \`series * 2\` doubles every reading, and \`__rmul__ = __mul__\` so that \`2 * series\` works too.
+
+#### 7. Callable objects
+
+An object with a \`__call__\` method can be called like a function. That's useful for a function that needs settings, or that keeps state between calls:
+
+\`\`\`python
+class Threshold:
+    """Check readings against a limit, counting the breaches."""
+
+    def __init__(self, limit):
+        self.limit = limit
+        self.breaches = 0
+
+    def __call__(self, value):
+        if value > self.limit:
+            self.breaches += 1
+            return True
+        return False
+
+
+too_high = Threshold(45)
+flags = [too_high(v) for v in [38, 41, 45, 52, 47]]
+print(flags)
+print(too_high.breaches)
+print(callable(too_high))
+\`\`\`
+
+\`\`\`text
+[False, False, False, True, True]
+2
+True
+\`\`\`
+
+A closure could do the same job, as in Python 2, but a callable class makes its settings and state easy to see and test.
+
+#### 8. Equality, ordering and hashing
+
+Comparisons use \`__eq__\`, \`__lt__\`, \`__le__\`, \`__gt__\` and \`__ge__\`. Writing all of them is tedious, so \`functools.total_ordering\` fills in the rest from \`__eq__\` and one ordering method:
+
+\`\`\`python
+from functools import total_ordering
+
+
+@total_ordering
+class Level:
+    NAMES = ["good", "moderate", "unhealthy", "hazardous"]
+
+    def __init__(self, name):
+        self.rank = self.NAMES.index(name)
+
+    def __repr__(self):
+        return f"Level({self.NAMES[self.rank]!r})"
+
+    def __eq__(self, other):
+        if not isinstance(other, Level):
+            return NotImplemented
+        return self.rank == other.rank
+
+    def __lt__(self, other):
+        if not isinstance(other, Level):
+            return NotImplemented
+        return self.rank < other.rank
+
+
+print(Level("unhealthy") > Level("moderate"))
+print(max(Level("good"), Level("hazardous"), Level("moderate")))
+print(hash(Level("good")))
+\`\`\`
+
+\`\`\`text
+True
+Level('hazardous')
+Traceback (most recent call last):
+  File "main.py", line 27, in <module>
+    print(hash(Level("good")))
+          ~~~~^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'Level'
+\`\`\`
+
+The last line fails, and the reason is important. Dictionaries and sets find keys by their **hash**, a number computed from the value, and then check with \`==\`. That only works if **objects that are equal have equal hashes**. When you define \`__eq__\`, Python can't know whether the old identity-based hash still agrees with your new idea of equality, so it sets \`__hash__\` to \`None\`, and the objects can't be used as dictionary keys or set members.
+
+If your objects never change, add a \`__hash__\` that hashes the same things \`__eq__\` compares:
+
+\`\`\`python
+class Level:
+    # ... everything as before, plus:
+
+    def __hash__(self):
+        return hash(self.rank)
+\`\`\`
+
+If they can change, leave them unhashable: an object whose hash changed after it was put in a dictionary would be lost inside it. A frozen dataclass, \`@dataclass(frozen=True)\`, writes \`__eq__\` and a matching \`__hash__\` for you, which is often the simplest choice.
+
+#### 9. airwatch: a series that feels native
+
+Here's Adaeze's \`Series\` so far, with everything from this lesson. She can now treat a sensor's readings like any other sequence:
+
+\`\`\`python
+class Series:
+    """The readings from one sensor, in time order."""
+
+    def __init__(self, code, values=()):
+        self.code = code
+        self._values = list(values)
+
+    def __repr__(self):
+        return f"Series({self.code!r}, {self._values!r})"
+
+    def __len__(self):
+        return len(self._values)
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            return Series(self.code, self._values[index])
+        return self._values[index]
+
+    def __iter__(self):
+        return iter(self._values)
+
+    def __contains__(self, value):
+        return value in self._values
+
+    def __add__(self, other):
+        if not isinstance(other, Series):
+            return NotImplemented
+        if other.code != self.code:
+            raise ValueError(f"can't join {self.code} and {other.code}")
+        return Series(self.code, self._values + other._values)
+
+    def __eq__(self, other):
+        if not isinstance(other, Series):
+            return NotImplemented
+        return (self.code, self._values) == (other.code, other._values)
+
+    def mean(self):
+        return sum(self) / len(self) if self else None
+
+
+week = Series("S01", [38, 41]) + Series("S01", [45, 52, 47])
+print(week, len(week))
+print(week.mean())
+print(week[-3:] == Series("S01", [45, 52, 47]))
+print(Series("S02").mean())
+\`\`\`
+
+\`\`\`text
+Series('S01', [38, 41, 45, 52, 47]) 5
+44.6
+True
+None
+\`\`\`
+
+Look at \`mean\`: \`sum(self)\` works because of \`__iter__\`, \`len(self)\` because of \`__len__\`, and \`if self\` because of \`__len__\` again. Once a class speaks the data model, even its own methods get simpler.
+
+#### Your turn
+
+1. Add \`__reversed__\` to \`Series\` so that \`reversed(week)\` works, and check it with \`list()\`.
+2. Write a \`Money\` class with an amount and a currency. Make \`+\` work for two amounts in the same currency, return \`NotImplemented\` for anything that isn't \`Money\`, and raise \`ValueError\` for different currencies.
+3. Make \`Money\` hashable, and use two equal amounts as keys of one dictionary. How many keys does it end up with?
+4. Write a callable class \`RateLimiter(max_calls)\` whose objects return \`True\` for the first \`max_calls\` calls and \`False\` after that.
+5. Use \`dis\` to compare \`def f(): return [n for n in range(3)]\` in the sandbox and on your own computer, if you have a different Python version installed.
+
+#### Key points
+
+- CPython compiles source code to bytecode, then runs it in a virtual machine. Imported modules' bytecode is cached in \`__pycache__\`.
+- Syntax errors are found before anything runs; other errors happen when their instruction runs.
+- \`dis.dis(function)\` shows the bytecode. Local names use fast fixed slots; global names are looked up in dictionaries.
+- Special (dunder) methods make up the data model: \`len\`, indexing, \`for\`, \`in\`, operators, \`bool\`, calls and hashing all call them.
+- \`__getitem__\` receives a \`slice\` object for \`x[a:b]\`. With \`__len__\` and \`__getitem__\`, a class already works with \`for\`, \`in\` and most built-ins.
+- Operator methods return \`NotImplemented\` for types they don't handle, so Python can try the other object's reflected method.
+- \`__call__\` makes objects callable. \`functools.total_ordering\` fills in comparisons from \`__eq__\` and one ordering method.
+- Equal objects must have equal hashes. Defining \`__eq__\` sets \`__hash__\` to \`None\`; add \`__hash__\` only for objects that never change.`,
+            lecture_notes: `#### Key points
+- Source → compiler → bytecode → virtual machine. \`.pyc\` in \`__pycache__\` caches imported modules' bytecode.
+- \`dis.dis(f)\` shows instructions; \`f.__code__\` is the code object. Instructions change between versions.
+- \`LOAD_FAST\` (local, fixed slot) vs \`LOAD_GLOBAL\` (dictionary lookup).
+- Implementations: CPython (standard), PyPy (JIT), MicroPython, Pyodide (CPython in WebAssembly).
+- \`len\` → \`__len__\`; \`x[i]\`, \`x[a:b]\` → \`__getitem__(i)\`, \`__getitem__(slice(a, b))\`; \`for\` → \`__iter__\`; \`in\` → \`__contains__\`; \`+\` → \`__add__\`/\`__radd__\`; \`if x\` → \`__bool__\` or \`__len__\`; \`x()\` → \`__call__\`; \`hash\` → \`__hash__\`.
+- Fallbacks: no \`__iter__\` → \`__getitem__(0, 1, …)\` until \`IndexError\`; no \`__contains__\` → loop.
+- Return \`NotImplemented\` (a value) for unsupported types; never raise \`NotImplementedError\` from an operator.
+- \`@functools.total_ordering\`: write \`__eq__\` + \`__lt__\`, get the other four.
+- Define \`__eq__\` → \`__hash__ = None\`. Immutable objects: \`__hash__\` must hash what \`__eq__\` compares. Or \`@dataclass(frozen=True)\`.
+
+#### Words to know
+- **CPython:** the standard Python implementation, written in C.
+- **Bytecode:** the simple instructions that CPython compiles your code into.
+- **Virtual machine:** the loop that runs bytecode one instruction at a time.
+- **Code object:** the compiled bytecode of a function or module.
+- **Data model:** the special methods that define how objects work with Python's syntax and built-ins.
+- **Special (dunder) method:** a method such as \`__len__\` that Python calls for you.
+- **NotImplemented:** a value an operator method returns to say it can't handle the other object.
+- **Reflected method:** the version of an operator method, such as \`__radd__\`, that Python tries on the right-hand object.
+- **Callable:** anything that can be called with \`()\`: functions, classes, and objects with \`__call__\`.
+- **Hash:** a number computed from a value, used by dictionaries and sets to find it quickly.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_01_03',
+            section_id: 'sec_pya_01',
+            title: '1.3 Practice lab: how Python works',
+            type: 'article',
+            summary: 'Ten exercises on Python’s inner workings: predict aliasing and copies, fix a mutable default, make hashable read-only readings, build a sliding window and a 2D grid with special methods, make sum() work on your own class, count calls with a callable object, find a cache leak and read bytecode. Hints and full solutions are at the end.',
+            implementation_tip: 'Write your prediction down before running any “predict” exercise. Comparing it with the real output is where the learning happens.',
+            content: `### Practice lab: how Python works
+
+This lab practises the skills from Module 1: names and references, mutable and immutable objects, copies, memory, bytecode and the data model. Many of the exercises ask you to **predict** what code does before you run it. Take that seriously: write your prediction down. The exercises you get wrong are the ones that fix your mental picture.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Predict the output.** Work out what each line prints, then run it.
+
+\`\`\`python
+a = [1, 2]
+b = a
+c = a[:]
+a.append(3)
+b += [4]
+c = c + [5]
+print(a, b, c)
+print(a is b, a is c, a == b)
+
+s = "air"
+t = s
+s += "watch"
+print(s, t)
+\`\`\`
+
+*Hint:* track which names point to which object after each line. Only one line makes a new list for \`a\`'s group.
+
+**Exercise 2: Copies of nested data.** Predict the three printed lines, then check.
+
+\`\`\`python
+import copy
+
+stations = [{"code": "S01", "tags": ["roof"]}, {"code": "S02", "tags": []}]
+one = list(stations)
+two = copy.deepcopy(stations)
+
+stations[0]["tags"].append("school")
+stations.append({"code": "S03", "tags": []})
+one[1]["code"] = "S2"
+
+print(len(one), one[0]["tags"])
+print(stations[1]["code"])
+print(two[0]["tags"], two[1]["code"])
+\`\`\`
+
+*Hint:* a shallow copy of a list is a new list containing the same dictionaries.
+
+**Exercise 3: Fix the default.** This function is meant to start a new list of alerts for each sensor, unless one is given. Explain the output, then fix it.
+
+\`\`\`python
+def alerts_for(code, alerts=[]):
+    alerts.append(f"{code}: check battery")
+    return alerts
+
+
+print(alerts_for("S01"))
+print(alerts_for("S02"))
+\`\`\`
+
+\`\`\`text
+['S01: check battery']
+['S01: check battery', 'S02: check battery']
+\`\`\`
+
+#### Core
+
+**Exercise 4: Remove duplicate readings.** Some sensors send the same reading twice. Write a class \`Reading\` with a sensor code, a time (a string such as \`"08:00"\`) and a value. Make two readings equal when all three match, and make \`Reading\` hashable, so that \`set(readings)\` removes duplicates. Readings should be read-only: setting an attribute after creation should raise \`AttributeError\`. Give it a clear \`repr\`.
+
+\`\`\`python
+readings = [
+    Reading("S01", "08:00", 38),
+    Reading("S01", "08:00", 38),
+    Reading("S01", "09:00", 41),
+]
+print(len(set(readings)))
+print(sorted(set(readings), key=lambda r: r.time))
+\`\`\`
+
+\`\`\`text
+2
+[Reading('S01', '08:00', 38), Reading('S01', '09:00', 41)]
+\`\`\`
+
+*Hint:* the shortest solution is a frozen dataclass. Try writing \`__eq__\`, \`__hash__\` and read-only attributes by hand first, using \`__slots__\` or properties, then compare.
+
+**Exercise 5: A sliding window.** Write a class \`Window(values, size)\` that represents every run of \`size\` neighbouring values. \`len(w)\` is the number of windows, \`w[i]\` is the i-th window as a tuple, negative indexes work, and \`for\` loops work.
+
+\`\`\`python
+w = Window([38, 41, 45, 52, 47], 3)
+print(len(w))
+print(w[0], w[-1])
+print([round(sum(t) / len(t), 1) for t in w])
+print(w[3])
+\`\`\`
+
+\`\`\`text
+3
+(38, 41, 45) (45, 52, 47)
+[41.3, 46.0, 48.0]
+Traceback (most recent call last):
+  ...
+IndexError: window index out of range
+\`\`\`
+
+*Hint:* \`__getitem__\` alone is enough for \`for\` to work, as long as it raises \`IndexError\` at the end. Turn a negative index into a positive one by adding \`len(self)\`.
+
+**Exercise 6: Add measurements together.** Write a class \`Amount(value, unit)\` where \`+\` adds two amounts with the same unit, returns \`NotImplemented\` for other types, and raises \`ValueError\` for different units. Then make \`sum()\` work on a list of amounts.
+
+\`\`\`python
+rain = [Amount(2.5, "mm"), Amount(4.0, "mm"), Amount(1.5, "mm")]
+print(sum(rain))
+print(Amount(1, "mm") + Amount(1, "cm"))
+\`\`\`
+
+\`\`\`text
+Amount(8.0, 'mm')
+Traceback (most recent call last):
+  ...
+ValueError: can't add mm and cm
+\`\`\`
+
+*Hint:* \`sum\` starts from \`0\` and works out \`0 + rain[0]\` first. \`int\` doesn't know about \`Amount\`, so Python tries \`rain[0].__radd__(0)\`.
+
+**Exercise 7: A function that counts its calls.** Write a callable class \`CountCalls\` that wraps a function: calling the object calls the function and returns its result, and the object's \`calls\` attribute counts how many times it was called. Then use it to count how many times a recursive Fibonacci function calls itself for \`fib(15)\`.
+
+*Hint:* inside \`fib\`, the recursive calls must go through the wrapped object. If you write \`fib = CountCalls(fib)\` after defining \`fib\`, they do, because \`fib\` is looked up as a global name each time.
+
+#### Challenge
+
+**Exercise 8: Find the leak.** Adaeze's lookup function keeps a cache of every sensor's configuration, but memory grows all day. Run this code, and explain why the "freed" lines only appear after the last line, when the program ends. Then change \`cache\` so that at most 100 configurations are kept, dropping the oldest first, and show that the old ones are freed.
+
+\`\`\`python
+import weakref
+
+
+class Config:
+    def __init__(self, code):
+        self.code = code
+
+
+cache = {}
+
+
+def config_for(code):
+    if code not in cache:
+        cache[code] = Config(code)
+    return cache[code]
+
+
+for n in range(1000):
+    c = config_for(f"T{n:04}")
+    if n < 3:
+        weakref.finalize(c, print, "freed", c.code)
+c = None
+print(len(cache), "configs still alive")
+\`\`\`
+
+*Hint:* the dictionary holds a reference to every configuration. A dictionary remembers insertion order, so \`next(iter(cache))\` is the oldest key.
+
+**Exercise 9: Read the bytecode.** Use \`dis.get_instructions(function)\` to write a function \`loads(function)\` that returns the names of every \`LOAD_GLOBAL\` instruction in a function, in order. Use it to show which names in this function are global, then explain why \`limit\` isn't in the list.
+
+\`\`\`python
+LIMIT = 45
+
+
+def count_high(values):
+    limit = LIMIT
+    return len([v for v in values if v > limit])
+\`\`\`
+
+*Hint:* each instruction has \`.opname\` and \`.argval\` attributes. In Python 3.12 and later, the comprehension runs inside the function itself.
+
+**Exercise 10: A grid of sensors.** The sensors sit on a map grid. Write a class \`Grid(rows, cols)\` that stores one value per square, starting as \`None\`. Support \`grid[r, c]\` to read and \`grid[r, c] = value\` to write, \`len(grid)\` (the number of squares), \`for row in grid\` (each row as a tuple), \`in\` (is a value anywhere in the grid?) and a \`repr\` that shows the size. Raise \`IndexError\` for squares outside the grid.
+
+\`\`\`python
+g = Grid(2, 3)
+g[0, 1] = "S01"
+g[1, 2] = "S02"
+print(g, len(g))
+for row in g:
+    print(row)
+print("S02" in g, "S09" in g)
+g[2, 0] = "S03"
+\`\`\`
+
+\`\`\`text
+Grid(2, 3) 6
+(None, 'S01', None)
+(None, None, 'S02')
+True False
+Traceback (most recent call last):
+  ...
+IndexError: square (2, 0) is outside the 2 x 3 grid
+\`\`\`
+
+*Hint:* \`g[0, 1]\` passes the tuple \`(0, 1)\` to \`__getitem__\`. Writing needs \`__setitem__(self, key, value)\`. Keep the squares in one flat list, at position \`r * cols + c\`.
+
+#### Solutions
+
+Try every exercise before you read its solution. When your answer is different, check whether it still works: there's usually more than one good solution.
+
+**Exercise 1.**
+
+\`\`\`python
+a = [1, 2]
+b = a
+c = a[:]
+a.append(3)
+b += [4]
+c = c + [5]
+print(a, b, c)
+print(a is b, a is c, a == b)
+
+s = "air"
+t = s
+s += "watch"
+print(s, t)
+\`\`\`
+
+\`\`\`text
+[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 5]
+True False True
+airwatch air
+\`\`\`
+
+\`a\` and \`b\` are aliases for one list, so \`append\` and \`b += [4]\`, which changes a list in place, both change it. \`c\` is a copy made before either change, and \`c = c + [5]\` makes a third list. Strings are immutable, so \`s += "watch"\` makes a new string and moves only the label \`s\`.
+
+**Exercise 2.**
+
+\`\`\`python
+import copy
+
+stations = [{"code": "S01", "tags": ["roof"]}, {"code": "S02", "tags": []}]
+one = list(stations)
+two = copy.deepcopy(stations)
+
+stations[0]["tags"].append("school")
+stations.append({"code": "S03", "tags": []})
+one[1]["code"] = "S2"
+
+print(len(one), one[0]["tags"])
+print(stations[1]["code"])
+print(two[0]["tags"], two[1]["code"])
+\`\`\`
+
+\`\`\`text
+2 ['roof', 'school']
+S2
+['roof'] S02
+\`\`\`
+
+\`one\` is a new list, so adding S03 to \`stations\` doesn't change its length. But it holds the same two dictionaries, so changes **inside** them show through both lists, in both directions. The deep copy shares nothing, so it still shows the original data.
+
+**Exercise 3.** The default list is created once, when \`def\` runs, and every call that uses the default appends to that same list. Use \`None\` as the default and create the list inside:
+
+\`\`\`python
+def alerts_for(code, alerts=None):
+    if alerts is None:
+        alerts = []
+    alerts.append(f"{code}: check battery")
+    return alerts
+
+
+print(alerts_for("S01"))
+print(alerts_for("S02"))
+\`\`\`
+
+\`\`\`text
+['S01: check battery']
+['S02: check battery']
+\`\`\`
+
+**Exercise 4.** A frozen dataclass writes \`__init__\`, \`__repr__\`, \`__eq__\` and a matching \`__hash__\`, and makes attributes read-only. The default \`repr\` includes the field names, so a custom one gives the shorter form asked for:
+
+\`\`\`python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Reading:
+    code: str
+    time: str
+    value: float
+
+    def __repr__(self):
+        return f"Reading({self.code!r}, {self.time!r}, {self.value!r})"
+
+
+readings = [
+    Reading("S01", "08:00", 38),
+    Reading("S01", "08:00", 38),
+    Reading("S01", "09:00", 41),
+]
+print(len(set(readings)))
+print(sorted(set(readings), key=lambda r: r.time))
+r = readings[0]
+r.value = 99
+\`\`\`
+
+\`\`\`text
+2
+[Reading('S01', '08:00', 38), Reading('S01', '09:00', 41)]
+Traceback (most recent call last):
+  File "main.py", line 22, in <module>
+    r.value = 99
+    ^^^^^^^
+  File "<string>", line 17, in __setattr__
+dataclasses.FrozenInstanceError: cannot assign to field 'value'
+\`\`\`
+
+By hand, the important parts are that \`__eq__\` and \`__hash__\` use the same three values, and that nothing can change them afterwards:
+
+\`\`\`python
+class Reading:
+    __slots__ = ("_key",)
+
+    def __init__(self, code, time, value):
+        object.__setattr__(self, "_key", (code, time, value))
+
+    def __setattr__(self, name, value):
+        raise AttributeError("readings are read-only")
+
+    code = property(lambda self: self._key[0])
+    time = property(lambda self: self._key[1])
+    value = property(lambda self: self._key[2])
+
+    def __repr__(self):
+        return "Reading({!r}, {!r}, {!r})".format(*self._key)
+
+    def __eq__(self, other):
+        if not isinstance(other, Reading):
+            return NotImplemented
+        return self._key == other._key
+
+    def __hash__(self):
+        return hash(self._key)
+
+
+a = Reading("S01", "08:00", 38)
+print(a == Reading("S01", "08:00", 38), len({a, Reading("S01", "08:00", 38)}))
+a.value = 1
+\`\`\`
+
+\`\`\`text
+True 1
+Traceback (most recent call last):
+  File "main.py", line 28, in <module>
+    a.value = 1
+    ^^^^^^^
+  File "main.py", line 8, in __setattr__
+    raise AttributeError("readings are read-only")
+AttributeError: readings are read-only
+\`\`\`
+
+You'll meet \`__slots__\` and \`__setattr__\` properly in Module 3. The comparison makes the point: the dataclass is shorter and harder to get wrong.
+
+**Exercise 5.**
+
+\`\`\`python
+class Window:
+    def __init__(self, values, size):
+        self.values = list(values)
+        self.size = size
+
+    def __len__(self):
+        return max(0, len(self.values) - self.size + 1)
+
+    def __getitem__(self, i):
+        if i < 0:
+            i += len(self)
+        if not 0 <= i < len(self):
+            raise IndexError("window index out of range")
+        return tuple(self.values[i:i + self.size])
+
+
+w = Window([38, 41, 45, 52, 47], 3)
+print(len(w))
+print(w[0], w[-1])
+print([round(sum(t) / len(t), 1) for t in w])
+print(w[3])
+\`\`\`
+
+\`\`\`text
+3
+(38, 41, 45) (45, 52, 47)
+[41.3, 46.0, 48.0]
+Traceback (most recent call last):
+  File "main.py", line 21, in <module>
+    print(w[3])
+          ~^^^
+  File "main.py", line 13, in __getitem__
+    raise IndexError("window index out of range")
+IndexError: window index out of range
+\`\`\`
+
+The \`for\` in the comprehension calls \`w[0]\`, \`w[1]\`, \`w[2]\` and stops at the \`IndexError\` from \`w[3]\`. The \`max(0, ...)\` in \`__len__\` handles a list shorter than one window.
+
+**Exercise 6.**
+
+\`\`\`python
+class Amount:
+    def __init__(self, value, unit):
+        self.value = value
+        self.unit = unit
+
+    def __repr__(self):
+        return f"Amount({self.value!r}, {self.unit!r})"
+
+    def __add__(self, other):
+        if not isinstance(other, Amount):
+            return NotImplemented
+        if other.unit != self.unit:
+            raise ValueError(f"can't add {self.unit} and {other.unit}")
+        return Amount(self.value + other.value, self.unit)
+
+    def __radd__(self, other):
+        if other == 0:          # so that sum() can start from 0
+            return self
+        return NotImplemented
+
+
+rain = [Amount(2.5, "mm"), Amount(4.0, "mm"), Amount(1.5, "mm")]
+print(sum(rain))
+print(Amount(1, "mm") + Amount(1, "cm"))
+\`\`\`
+
+\`\`\`text
+Amount(8.0, 'mm')
+Traceback (most recent call last):
+  File "main.py", line 24, in <module>
+    print(Amount(1, "mm") + Amount(1, "cm"))
+          ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+  File "main.py", line 13, in __add__
+    raise ValueError(f"can't add {self.unit} and {other.unit}")
+ValueError: can't add mm and cm
+\`\`\`
+
+Without \`__radd__\`, \`sum(rain)\` fails with \`unsupported operand type(s) for +: 'int' and 'Amount'\`. Another way is to give \`sum\` a start value: \`sum(rain[1:], rain[0])\`.
+
+**Exercise 7.**
+
+\`\`\`python
+class CountCalls:
+    def __init__(self, func):
+        self.func = func
+        self.calls = 0
+
+    def __call__(self, *args, **kwargs):
+        self.calls += 1
+        return self.func(*args, **kwargs)
+
+
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+
+fib = CountCalls(fib)
+print(fib(15), fib.calls)
+\`\`\`
+
+\`\`\`text
+610 1973
+\`\`\`
+
+Nearly two thousand calls for one small answer: the same values are worked out again and again. You'll make it fast in Module 7. \`CountCalls\` is a class-based **decorator**, and you could write \`@CountCalls\` above \`def fib\` instead. Module 2 covers decorators like this in depth.
+
+**Exercise 8.** When you run the code as a file, it prints:
+
+\`\`\`text
+1000 configs still alive
+freed T0002
+freed T0001
+freed T0000
+\`\`\`
+
+No configuration is freed while the program runs: the dictionary holds a reference to all 1,000 of them, and it lives as long as the program. The "freed" lines only appear when the program ends and Python cleans up everything that's left, which \`weakref.finalize\` reports too. That's a leak in practice, even though Python is working correctly. Limiting the cache fixes it:
+
+\`\`\`python
+import weakref
+
+
+class Config:
+    def __init__(self, code):
+        self.code = code
+
+
+cache = {}
+MAX_CACHED = 100
+
+
+def config_for(code):
+    if code not in cache:
+        if len(cache) >= MAX_CACHED:
+            del cache[next(iter(cache))]    # drop the oldest
+        cache[code] = Config(code)
+    return cache[code]
+
+
+for n in range(1000):
+    c = config_for(f"T{n:04}")
+    if n < 3:
+        weakref.finalize(c, print, "freed", c.code)
+c = None
+print(len(cache), "configs still alive")
+\`\`\`
+
+\`\`\`text
+freed T0000
+freed T0001
+freed T0002
+100 configs still alive
+\`\`\`
+
+Each old configuration is freed the moment its last reference, the dictionary entry, is deleted. In Module 7 you'll use \`functools.lru_cache(maxsize=100)\`, which does this for you and drops the *least recently used* entry instead of the oldest.
+
+**Exercise 9.**
+
+\`\`\`python
+import dis
+
+LIMIT = 45
+
+
+def count_high(values):
+    limit = LIMIT
+    return len([v for v in values if v > limit])
+
+
+def loads(function):
+    return [i.argval for i in dis.get_instructions(function) if i.opname == "LOAD_GLOBAL"]
+
+
+print(loads(count_high))
+\`\`\`
+
+\`\`\`text
+['LIMIT', 'len']
+\`\`\`
+
+\`LIMIT\` and \`len\` are looked up as globals (\`len\` is found in the built-ins after the module's globals). \`limit\`, \`values\` and \`v\` are local variables, loaded with the fast \`LOAD_FAST\` family of instructions. Copying a global into a local, as \`limit = LIMIT\` does, is an old speed trick for tight loops. You'll measure whether it's worth it in Module 7.
+
+**Exercise 10.**
+
+\`\`\`python
+class Grid:
+    def __init__(self, rows, cols):
+        self.rows, self.cols = rows, cols
+        self._squares = [None] * (rows * cols)
+
+    def _position(self, key):
+        r, c = key
+        if not (0 <= r < self.rows and 0 <= c < self.cols):
+            raise IndexError(f"square {key} is outside the {self.rows} x {self.cols} grid")
+        return r * self.cols + c
+
+    def __getitem__(self, key):
+        return self._squares[self._position(key)]
+
+    def __setitem__(self, key, value):
+        self._squares[self._position(key)] = value
+
+    def __len__(self):
+        return len(self._squares)
+
+    def __iter__(self):
+        for r in range(self.rows):
+            yield tuple(self._squares[r * self.cols:(r + 1) * self.cols])
+
+    def __contains__(self, value):
+        return value in self._squares
+
+    def __repr__(self):
+        return f"Grid({self.rows}, {self.cols})"
+
+
+g = Grid(2, 3)
+g[0, 1] = "S01"
+g[1, 2] = "S02"
+print(g, len(g))
+for row in g:
+    print(row)
+print("S02" in g, "S09" in g)
+g[2, 0] = "S03"
+\`\`\`
+
+\`\`\`text
+Grid(2, 3) 6
+(None, 'S01', None)
+(None, None, 'S02')
+True False
+Traceback (most recent call last):
+  File "main.py", line 39, in <module>
+    g[2, 0] = "S03"
+    ~^^^^^^
+  File "main.py", line 16, in __setitem__
+    self._squares[self._position(key)] = value
+                  ~~~~~~~~~~~~~~^^^^^
+  File "main.py", line 9, in _position
+    raise IndexError(f"square {key} is outside the {self.rows} x {self.cols} grid")
+IndexError: square (2, 0) is outside the 2 x 3 grid
+\`\`\`
+
+\`[None] * (rows * cols)\` is safe here, even though it repeats one object, because \`None\` is immutable: setting a square replaces an item, rather than changing the shared object. Writing \`__iter__\` as a generator, with \`yield\`, is the easiest way to give a class its own iteration.
+
+#### Key points
+
+- Predict before you run. Wrong predictions show you where your picture of names and objects needs fixing.
+- Track which objects names point to: in-place changes (\`append\`, \`+=\` on a list) affect every alias; new objects (\`+\`, \`+=\` on a string) don't.
+- Shallow copies share their inner objects in both directions. Deep copies share nothing.
+- A frozen dataclass is the easiest way to get equal, hashable, read-only objects.
+- \`__getitem__\` with an \`IndexError\` at the end is enough for \`for\`; \`__iter__\` as a generator is often clearer.
+- Return \`NotImplemented\` for unknown types, and handle \`0\` in \`__radd__\` to make \`sum()\` work.
+- A long-lived dictionary keeps everything in it alive. Limit the size of caches.`,
+            lecture_notes: `#### Key points
+- Aliases: \`b = a\` (same object). Copies: \`a[:]\`, \`list(a)\` (shallow), \`copy.deepcopy(a)\` (deep).
+- In place: \`append\`, \`extend\`, \`list +=\`. New object: \`+\`, \`str +=\`, \`tuple +=\`.
+- Mutable defaults: use \`None\`, then create inside.
+- Hashable value objects: \`@dataclass(frozen=True)\`; \`__eq__\` and \`__hash__\` must use the same values.
+- \`for\` works with \`__getitem__\` + \`IndexError\`; \`__iter__\` can be a generator.
+- \`sum()\` needs \`__radd__\` handling \`0\`, or a start value.
+- \`g[r, c]\` passes a tuple key; writing uses \`__setitem__\`.
+- Caches keep objects alive: limit their size (drop \`next(iter(d))\`, or use \`lru_cache\` from Module 7).
+- \`dis.get_instructions(f)\`: each has \`.opname\`, \`.argval\`.
+
+#### Words to know
+- **Memory leak:** memory a program keeps using although it no longer needs it, often because a long-lived container still refers to old objects.
+- **Cache:** stored results kept so they don't have to be worked out again.
+- **Value object:** a small, immutable object that is equal to another when their values match, such as a reading or an amount of money.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_01_04',
+            section_id: 'sec_pya_01',
+            title: '1.4 Module 1 quiz',
+            type: 'quiz',
+            summary: 'Five questions on objects, memory, bytecode and the data model. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_01',
+                lesson_id: 'les_pya_01_04',
+                question: 'After a = [1, 2] and b = a, what does b.append(3) do to a?',
+                options: [
+                  'a becomes [1, 2, 3], because a and b are one list',
+                  'Nothing: b = a makes a new copy of the list for b',
+                  'a becomes [3], because append replaces items',
+                  'It raises an error, because a list has two names',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_02',
+                lesson_id: 'les_pya_01_04',
+                question: 'Which of these makes a deep copy of nested data?',
+                options: [
+                  'list(data)',
+                  'copy.deepcopy(data)',
+                  'data[:]',
+                  'copy.copy(list(data))',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_03',
+                lesson_id: 'les_pya_01_04',
+                question: 'When does CPython free an object that isn’t part of a reference cycle?',
+                options: [
+                  'When the program ends, and never before that',
+                  'When you call gc.collect() yourself',
+                  'As soon as nothing refers to it any more',
+                  'Every few seconds, when the garbage collector runs',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_04',
+                lesson_id: 'les_pya_01_04',
+                question: 'What should __add__ do when the other object is a type it can’t handle?',
+                options: [
+                  'Raise NotImplementedError',
+                  'Return None',
+                  'Return the object unchanged',
+                  'Return NotImplemented',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_05',
+                lesson_id: 'les_pya_01_04',
+                question: 'A class defines __eq__ but not __hash__. What happens?',
+                options: [
+                  'Its objects can’t be dict keys or set members',
+                  'Its objects are hashed by identity as before',
+                  'Python writes a matching __hash__ for it',
+                  'Two equal objects are given the same id() automatically',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_02',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 2: Advanced functions and classes',
+        position: 3,
+        lessons: [
+          {
+            id: 'les_pya_02_01',
+            section_id: 'sec_pya_02',
+            title: '2.1 Decorators in depth',
+            type: 'article',
+            summary: 'Write decorators properly: keep the original function’s name and docstring with functools.wraps, write decorators that take arguments such as @retry(times=3), make the brackets optional, keep state in a function attribute or a class, register functions in a plugin dictionary, and stack and order several decorators. Then Adaeze makes airwatch’s flaky sensor reads retry automatically.',
+            implementation_tip: 'Start every decorator from the same template: def decorator(func), @functools.wraps(func), def wrapper(*args, **kwargs), return the result. Most decorator bugs come from leaving one of those out.',
+            content: `### Decorators in depth
+
+In Python 2 you wrote simple decorators: functions that take a function and return a new one that adds something, such as logging. They're everywhere in real Python code. \`@property\`, \`@dataclass\`, \`@functools.cache\` and \`@pytest.fixture\` are all decorators, and in Module 10 every web route you write will start with one. In this lesson you'll learn to write them properly: keeping the original function's name and docstring with \`functools.wraps\`, writing decorators that **take arguments** such as \`@retry(times=3)\`, decorators that keep **state**, decorators that **register** functions instead of wrapping them, and how several decorators **stack**. Adaeze uses them to make airwatch's flaky sensor connections retry automatically.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. A quick reminder
+
+A **decorator** is a callable that takes a function and returns a replacement for it. The \`@\` line is just a shorter way of writing an assignment:
+
+\`\`\`python
+def shout(func):
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs).upper()
+    return wrapper
+
+
+@shout
+def status(code):
+    return f"sensor {code} online"
+
+
+# @shout above means exactly: status = shout(status)
+print(status("S01"))
+\`\`\`
+
+\`\`\`text
+SENSOR S01 ONLINE
+\`\`\`
+
+\`wrapper\` takes \`*args\` and \`**kwargs\` so it can pass any arguments straight through to the original function, whatever they are. That makes the decorator work on any function.
+
+#### 2. Keep the function's identity with \`functools.wraps\`
+
+There's a problem with \`shout\`. After decorating, the name \`status\` refers to \`wrapper\`, and it looks like it:
+
+\`\`\`python
+print(status.__name__)
+print(status.__doc__)
+\`\`\`
+
+\`\`\`text
+wrapper
+None
+\`\`\`
+
+That breaks error messages, logging, \`help()\`, debuggers and test reports, which all show \`wrapper\` instead of the real name. The fix is one line: decorate the wrapper with **\`functools.wraps(func)\`**, which copies the original function's name, docstring, module and other details onto it:
+
+\`\`\`python
+import functools
+
+
+def shout(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs).upper()
+    return wrapper
+
+
+@shout
+def status(code):
+    """Describe a sensor's state."""
+    return f"sensor {code} online"
+
+
+print(status.__name__, "-", status.__doc__)
+print(status.__wrapped__("S01"))
+\`\`\`
+
+\`\`\`text
+status - Describe a sensor's state.
+sensor S01 online
+\`\`\`
+
+\`wraps\` also stores the original function as \`__wrapped__\`, which is handy in tests when you need to call it without the decorator. **Use \`functools.wraps\` in every decorator you write.** From now on, this is the template:
+
+\`\`\`python
+import functools
+
+
+def decorator(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        # before the call
+        result = func(*args, **kwargs)
+        # after the call
+        return result
+    return wrapper
+\`\`\`
+
+#### 3. Decorators that take arguments
+
+Adaeze's sensors sit on lamp posts and talk over mobile data, and the connection sometimes drops. She wants to write:
+
+\`\`\`python
+@retry(times=3)
+def read_sensor(code):
+    ...
+\`\`\`
+
+Look carefully at what that means. \`@retry(times=3)\` first **calls** \`retry(times=3)\`, and whatever that returns is the decorator. So \`retry\` isn't a decorator itself: it's a function that **makes** a decorator. That needs three levels of functions:
+
+![The three levels of a decorator that takes arguments. The outer function retry(times) receives the settings and returns decorator. The middle function decorator(func) receives the function being decorated and returns wrapper. The inner function wrapper(*args, **kwargs) runs on every call: it calls func, catching errors and trying again up to times times. An arrow shows that @retry(times=3) above def read_sensor means read_sensor = retry(times=3)(read_sensor).](/lesson-images/python-3-advanced/decorator-factory.svg)
+
+\`\`\`python
+import functools
+
+
+def retry(times):
+    """Call the function up to \`times\` times, until it doesn't raise ConnectionError."""
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(1, times + 1):
+                try:
+                    return func(*args, **kwargs)
+                except ConnectionError as e:
+                    print(f"  attempt {attempt} failed: {e}")
+            raise ConnectionError(f"{func.__name__} failed {times} times")
+        return wrapper
+    return decorator
+
+
+failures = {"S01": 2, "S02": 5}   # how many times each sensor fails before it answers
+
+
+@retry(times=3)
+def read_sensor(code):
+    if failures[code] > 0:
+        failures[code] -= 1
+        raise ConnectionError(f"{code} not responding")
+    return 41.5
+
+
+print(read_sensor("S01"))
+print(read_sensor("S02"))
+\`\`\`
+
+\`\`\`text
+  attempt 1 failed: S01 not responding
+  attempt 2 failed: S01 not responding
+41.5
+  attempt 1 failed: S02 not responding
+  attempt 2 failed: S02 not responding
+  attempt 3 failed: S02 not responding
+Traceback (most recent call last):
+  File "main.py", line 31, in <module>
+    print(read_sensor("S02"))
+          ~~~~~~~~~~~^^^^^^^
+  File "main.py", line 14, in wrapper
+    raise ConnectionError(f"{func.__name__} failed {times} times")
+ConnectionError: read_sensor failed 3 times
+\`\`\`
+
+Each level is a closure over the one outside it: \`wrapper\` can use both \`func\` and \`times\`. The outer function's only job is to capture the settings.
+
+S01 recovered on its third try. S02 didn't, so after three attempts the decorator gives up and raises its own error. A real retry decorator would also **wait** between attempts, usually longer each time. You'll add that in the lab.
+
+**Try it:** change \`times=3\` to \`times=6\` and run it again. How many attempts does S02 need now?
+
+#### 4. Arguments that are optional
+
+A common wish is a decorator that works both bare, as \`@retry\`, and with settings, as \`@retry(times=5)\`. The trick is to make the settings **keyword-only** and check whether the first argument is a function:
+
+\`\`\`python
+import functools
+
+
+def retry(func=None, *, times=3):
+    if func is None:                      # used as @retry(times=...)
+        return functools.partial(retry, times=times)
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        for _ in range(times - 1):
+            try:
+                return func(*args, **kwargs)
+            except ConnectionError:
+                pass
+        return func(*args, **kwargs)      # last try: let the error out
+    return wrapper
+
+
+@retry
+def ping():
+    return "pong"
+
+
+@retry(times=5)
+def pong():
+    return "ping"
+
+
+print(ping(), pong())
+\`\`\`
+
+\`\`\`text
+pong ping
+\`\`\`
+
+With \`@retry\`, Python calls \`retry(ping)\`, so \`func\` is the function. With \`@retry(times=5)\`, Python first calls \`retry(times=5)\` with no function. \`functools.partial\` returns a version of \`retry\` with \`times\` already filled in, and Python then calls that with the function. It's neat, but it's harder to read. Many libraries simply always require the brackets, as in \`@retry()\`.
+
+#### 5. Decorators with state
+
+A decorator can keep information between calls. One way is an attribute on the wrapper function, which is an ordinary object:
+
+\`\`\`python
+import functools
+
+
+def count_calls(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        wrapper.calls += 1
+        return func(*args, **kwargs)
+    wrapper.calls = 0
+    return wrapper
+
+
+@count_calls
+def read_sensor(code):
+    return 41.5
+
+
+for code in ["S01", "S02", "S01"]:
+    read_sensor(code)
+print(read_sensor.calls)
+\`\`\`
+
+\`\`\`text
+3
+\`\`\`
+
+When the state is more complicated, a **class** is clearer. As you saw in Module 1, an object with \`__call__\` can stand in for a function. \`functools.update_wrapper\` does the same job as \`wraps\` for an object:
+
+\`\`\`python
+import functools
+
+
+class RateLimit:
+    """Allow at most \`limit\` calls; later calls return None instead."""
+
+    def __init__(self, func, limit=2):
+        functools.update_wrapper(self, func)
+        self.func = func
+        self.limit = limit
+        self.calls = 0
+
+    def __call__(self, *args, **kwargs):
+        if self.calls >= self.limit:
+            print(f"  {self.__name__}: limit of {self.limit} calls reached")
+            return None
+        self.calls += 1
+        return self.func(*args, **kwargs)
+
+
+@RateLimit
+def send_alert(message):
+    return f"sent: {message}"
+
+
+for m in ["S03 high", "S07 high", "S09 high"]:
+    print(send_alert(m))
+\`\`\`
+
+\`\`\`text
+sent: S03 high
+sent: S07 high
+  send_alert: limit of 2 calls reached
+None
+\`\`\`
+
+\`@RateLimit\` calls the class with the function, which creates a \`RateLimit\` object, and that object replaces \`send_alert\`.
+
+#### 6. Decorators that register functions
+
+A decorator doesn't have to wrap anything. It can record the function somewhere and return it **unchanged**. That's how many plugin systems and web frameworks work. Adaeze's sensors measure different pollutants, and each needs its own check:
+
+\`\`\`python
+CHECKS = {}
+
+
+def check(pollutant):
+    def decorator(func):
+        CHECKS[pollutant] = func
+        return func          # the function itself, unchanged
+    return decorator
+
+
+@check("pm25")
+def check_pm25(value):
+    return "high" if value > 15 else "ok"
+
+
+@check("no2")
+def check_no2(value):
+    return "high" if value > 25 else "ok"
+
+
+for pollutant, value in [("pm25", 41.5), ("no2", 12), ("pm25", 9)]:
+    print(pollutant, value, CHECKS[pollutant](value))
+print(sorted(CHECKS))
+\`\`\`
+
+\`\`\`text
+pm25 41.5 high
+no2 12 ok
+pm25 9 ok
+['no2', 'pm25']
+\`\`\`
+
+Adding a new pollutant is now just a matter of writing one more decorated function: nothing else needs to change. (The limits are the World Health Organization's 24-hour guideline values, in µg/m³.)
+
+#### 7. Stacking decorators
+
+You can put several decorators on one function. They're applied **from the bottom up**, the one nearest the \`def\` first, so the top one ends up on the outside:
+
+\`\`\`python
+import functools
+
+
+def tag(name):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            print(f"enter {name}")
+            result = func(*args, **kwargs)
+            print(f"leave {name}")
+            return result
+        return wrapper
+    return decorator
+
+
+@tag("outer")
+@tag("inner")
+def work():
+    print("working")
+
+
+# the same as: work = tag("outer")(tag("inner")(work))
+work()
+\`\`\`
+
+\`\`\`text
+enter outer
+enter inner
+working
+leave inner
+leave outer
+\`\`\`
+
+![Two decorators stacked on one function. The code shows @tag("outer") above @tag("inner") above def work. On the right, nested boxes: the outer wrapper contains the inner wrapper, which contains the original function work. A call goes in through outer, then inner, reaches work, and returns back out through inner and then outer. A caption says decorators are applied from the bottom up, so the top one runs first and finishes last.](/lesson-images/python-3-advanced/decorator-stacking.svg)
+
+Order matters. If you stack \`@retry\` and \`@count_calls\`, putting \`@count_calls\` on top counts each **call** you make, while putting it underneath counts every **attempt**.
+
+#### 8. Decorating methods
+
+Because a method is just a function defined in a class, the same decorators work on methods. \`self\` simply arrives as the first item of \`*args\`:
+
+\`\`\`python
+class Sensor:
+    def __init__(self, code):
+        self.code = code
+
+    @count_calls
+    def read(self):
+        return 41.5
+
+
+s = Sensor("S01")
+s.read()
+s.read()
+print(Sensor.read.calls)
+\`\`\`
+
+\`\`\`text
+2
+\`\`\`
+
+Note that the count belongs to the **function**, so it's shared by every \`Sensor\` object.
+
+#### 9. Timing a function
+
+One more classic: a decorator that reports how long each call takes. \`time.perf_counter()\` is the right clock for measuring short durations:
+
+\`\`\`python
+import functools
+import time
+
+
+def timed(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            elapsed = time.perf_counter() - start
+            print(f"{func.__name__} took {elapsed * 1000:.1f} ms")
+    return wrapper
+
+
+@timed
+def average(values):
+    return sum(values) / len(values)
+
+
+average(range(1_000_000))
+\`\`\`
+
+On Adaeze's laptop this printed:
+
+\`\`\`text
+average took 6.8 ms
+\`\`\`
+
+Your time will be different. The \`try\`/\`finally\` means the time is reported even if the function raises an error. You'll do much more measuring in Module 7.
+
+#### 10. Decorators you already know
+
+Now you can see what the decorators you've used really do:
+
+| Decorator | What it does |
+|---|---|
+| \`@property\` | Replaces the method with a \`property\` object that calls it on attribute access (lesson 2.2 shows how) |
+| \`@staticmethod\`, \`@classmethod\` | Change how the method receives its first argument |
+| \`@functools.cache\` | Wraps the function with a dictionary of earlier results |
+| \`@dataclass\` | A class decorator: writes methods into the class and returns it (Module 3) |
+| \`@pytest.fixture\` | Registers the function as a fixture, as in section 6 |
+| \`@app.get("/readings")\` | In FastAPI (Module 10), a decorator with arguments that registers a web route |
+
+In Module 4 you'll also learn to add type hints to decorators, so that type checkers know the decorated function still takes the same arguments.
+
+#### Your turn
+
+1. Write a decorator \`log_calls\` that prints each call's arguments and its result, like \`read_sensor('S01') -> 41.5\`, using \`functools.wraps\`.
+2. Write a decorator with an argument, \`@repeat(n)\`, that calls the function \`n\` times and returns a list of the results.
+3. Write \`@validate_positive\`, which raises \`ValueError\` if any positional argument is a negative number.
+4. Stack \`@log_calls\` and \`@retry(times=3)\` on \`read_sensor\` in both orders. How does the output differ?
+5. Use the registering pattern to build a small menu: \`@command("add")\`, \`@command("list")\`, then call the right function from a dictionary based on what the user types.
+
+#### Key points
+
+- A decorator is a callable that takes a function and returns a replacement; \`@d\` above \`def f\` means \`f = d(f)\`.
+- Use \`@functools.wraps(func)\` on every wrapper. It keeps the name and docstring, and stores the original as \`__wrapped__\`.
+- \`@retry(times=3)\` calls \`retry(times=3)\` first, so a decorator with arguments needs three levels: settings, function, wrapper.
+- Keyword-only settings and \`functools.partial\` let a decorator work both with and without brackets.
+- Keep state in an attribute of the wrapper, or use a class with \`__call__\` and \`functools.update_wrapper\`.
+- A registering decorator records the function and returns it unchanged; it's the basis of many plugin systems and web frameworks.
+- Stacked decorators are applied from the bottom up, so the top one is the outermost.
+- Decorators work on methods, because \`self\` arrives in \`*args\`.`,
+            lecture_notes: `#### Key points
+- \`@d\` + \`def f\` ≡ \`f = d(f)\`. Wrapper: \`def wrapper(*args, **kwargs): return func(*args, **kwargs)\`.
+- Always \`@functools.wraps(func)\`: copies \`__name__\`, \`__doc__\`, \`__module__\`; sets \`__wrapped__\`.
+- With arguments: \`def retry(times): def decorator(func): @wraps(func) def wrapper(...): ...; return wrapper; return decorator\`. \`@retry(times=3)\` ≡ \`f = retry(times=3)(f)\`.
+- Optional brackets: \`def retry(func=None, *, times=3): if func is None: return functools.partial(retry, times=times)\`.
+- State: \`wrapper.calls = 0\`, or a class with \`__call__\` + \`functools.update_wrapper(self, func)\`.
+- Registering: \`REGISTRY[key] = func; return func\`.
+- Stacking: bottom applied first; top is outermost, runs first and finishes last.
+- Methods: \`self\` is in \`*args\`. Function attributes are shared by all instances.
+- Timing: \`time.perf_counter()\`, report in \`finally\`.
+
+#### Words to know
+- **Decorator:** a callable that takes a function (or class) and returns a replacement for it.
+- **Wrapper:** the inner function a decorator returns, which calls the original.
+- **Decorator factory:** a function that takes settings and returns a decorator, such as \`retry(times=3)\`.
+- **functools.wraps:** a decorator for wrappers that copies the original function's name, docstring and other details.
+- **functools.partial:** makes a new callable with some arguments of another already filled in.
+- **Registry:** a dictionary or list where functions or classes are recorded so they can be found later.
+- **Stacking:** putting several decorators on one function.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_02_02',
+            section_id: 'sec_pya_02',
+            title: '2.2 Context managers and descriptors',
+            type: 'article',
+            summary: 'Learn the protocol behind with: __enter__ and __exit__, and when an exception is suppressed. Write context managers as classes and as generators with @contextmanager, and use suppress, redirect_stdout and ExitStack. Then learn how Python looks up attributes, write descriptors with __get__, __set__ and __set_name__, and see that property and methods are descriptors too.',
+            implementation_tip: 'In a @contextmanager function, always put the yield inside try/finally. Without it, an error in the with block skips your clean-up code completely.',
+            content: `### Context managers and descriptors
+
+This lesson covers two more pieces of Python's machinery that you've used many times without writing yourself. **Context managers** are what make \`with open(...)\` close the file, and \`with db:\` commit or roll back a transaction, whatever happens inside the block. You'll learn the protocol behind \`with\`, write context managers as classes and as generators, and use the helpers in \`contextlib\`. **Descriptors** are what make \`@property\`, methods and many library features work: objects that take control when an attribute is read or set. You'll write a reusable validated field, and see how Python looks up attributes. Adaeze uses both in airwatch: a context manager that puts a sensor into calibration mode and always takes it out again, and descriptors that reject impossible settings.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. What \`with\` really does
+
+You know that \`with open(path) as f:\` closes the file at the end of the block, even when an error happens inside it. Here's how. A **context manager** is any object with two special methods:
+
+- **\`__enter__(self)\`** runs at the start of the block. Whatever it returns is given to the name after \`as\`.
+- **\`__exit__(self, exc_type, exc, tb)\`** runs at the end of the block, **however** the block ends: normally, through \`return\` or \`break\`, or because of an exception. If an exception happened, its type, value and traceback are passed in; otherwise all three are \`None\`.
+
+![How a with statement runs. First Python calls __enter__ on the context manager, and its return value is bound to the name after as. Then the body of the with block runs. When the body ends, whether normally, through return or break, or with an exception, Python calls __exit__ with details of any exception. If __exit__ returns True, the exception is suppressed; otherwise it carries on up to the caller.](/lesson-images/python-3-advanced/with-protocol.svg)
+
+In other words, \`with\` is a tidy, reusable \`try\`/\`finally\`. Here's a context manager that puts one of Adaeze's sensors into calibration mode, and is guaranteed to take it out again:
+
+\`\`\`python
+class Calibration:
+    def __init__(self, sensor):
+        self.sensor = sensor
+
+    def __enter__(self):
+        print(f"{self.sensor}: calibration mode on")
+        return self.sensor
+
+    def __exit__(self, exc_type, exc, tb):
+        print(f"{self.sensor}: calibration mode off")
+        if exc_type is not None:
+            print(f"  (stopped by {exc_type.__name__}: {exc})")
+        return False       # don't suppress exceptions
+
+
+with Calibration("S04") as sensor:
+    print(f"adjusting {sensor}")
+
+with Calibration("S05"):
+    raise ValueError("reference gas empty")
+\`\`\`
+
+\`\`\`text
+S04: calibration mode on
+adjusting S04
+S04: calibration mode off
+S05: calibration mode on
+S05: calibration mode off
+  (stopped by ValueError: reference gas empty)
+Traceback (most recent call last):
+  File "main.py", line 20, in <module>
+    raise ValueError("reference gas empty")
+ValueError: reference gas empty
+\`\`\`
+
+Calibration mode was switched off in both cases, and the exception still reached the caller, because \`__exit__\` returned \`False\`.
+
+#### 2. Suppressing exceptions, carefully
+
+If \`__exit__\` returns \`True\`, the exception is **swallowed**, and the program carries on after the \`with\` block as if nothing had happened. Use that power sparingly, and only for exceptions you name. The standard library has a ready-made context manager for it, \`contextlib.suppress\`:
+
+\`\`\`python
+import contextlib
+from pathlib import Path
+
+with contextlib.suppress(FileNotFoundError):
+    Path("old_readings.tmp").unlink()
+print("cleaned up")
+\`\`\`
+
+\`\`\`text
+cleaned up
+\`\`\`
+
+That reads better than a \`try\` with an empty \`except FileNotFoundError: pass\`. (For this exact job, \`Path.unlink(missing_ok=True)\` is even simpler.)
+
+#### 3. Context managers from generators
+
+Writing a class with \`__enter__\` and \`__exit__\` is a lot of ceremony for a simple idea. **\`contextlib.contextmanager\`** turns a generator function into a context manager. Everything before the \`yield\` is the "enter" part, the yielded value goes to \`as\`, and everything after the \`yield\` is the "exit" part:
+
+\`\`\`python
+import contextlib
+
+
+@contextlib.contextmanager
+def calibration(sensor):
+    print(f"{sensor}: calibration mode on")
+    try:
+        yield sensor
+    finally:
+        print(f"{sensor}: calibration mode off")
+
+
+with calibration("S04") as s:
+    print(f"adjusting {s}")
+\`\`\`
+
+\`\`\`text
+S04: calibration mode on
+adjusting S04
+S04: calibration mode off
+\`\`\`
+
+If the body of the \`with\` raises an exception, it's raised again **at the \`yield\`**, inside your generator. That's why the \`try\`/\`finally\` is essential: without it, an error in the block would skip your clean-up code. Remember that rule: **always put \`yield\` inside \`try\`/\`finally\`** in a \`@contextmanager\` function.
+
+You can also catch the exception there, to handle it or translate it:
+
+\`\`\`python
+import contextlib
+
+
+class SensorError(Exception):
+    pass
+
+
+@contextlib.contextmanager
+def sensor_errors(code):
+    try:
+        yield
+    except (ConnectionError, TimeoutError) as e:
+        raise SensorError(f"{code}: {e}") from e
+
+
+with sensor_errors("S07"):
+    raise TimeoutError("no reply in 5 s")
+\`\`\`
+
+\`\`\`text
+Traceback (most recent call last):
+  File "main.py", line 11, in sensor_errors
+    yield
+  File "main.py", line 17, in <module>
+    raise TimeoutError("no reply in 5 s")
+TimeoutError: no reply in 5 s
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "main.py", line 16, in <module>
+    with sensor_errors("S07"):
+         ~~~~~~~~~~~~~^^^^^^^
+  File ".../contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "main.py", line 13, in sensor_errors
+    raise SensorError(f"{code}: {e}") from e
+SensorError: S07: no reply in 5 s
+\`\`\`
+
+The middle part of the second traceback comes from \`contextlib\` itself, which passed the exception into your generator. Its path and line number depend on your Python version.
+
+**Try it:** write a \`@contextmanager\` called \`timer(label)\` that prints how many milliseconds the block took, using \`time.perf_counter()\`.
+
+#### 4. More tools in \`contextlib\`
+
+The \`contextlib\` module has several other useful context managers:
+
+- **\`redirect_stdout(file)\`** sends everything printed inside the block to another file object, which is handy for capturing output from code you can't change.
+- **\`chdir(path)\`** changes the current folder for the length of the block, then changes back (Python 3.11 and later).
+- **\`nullcontext()\`** does nothing. It's useful when a context manager is optional: \`with lock if lock else nullcontext():\`.
+- **\`ExitStack\`** manages a number of context managers that you only know when the program runs.
+
+\`\`\`python
+import contextlib
+import io
+
+buffer = io.StringIO()
+with contextlib.redirect_stdout(buffer):
+    print("S01 41.5")
+    print("S02 12.0")
+print(buffer.getvalue().splitlines())
+\`\`\`
+
+\`\`\`text
+['S01 41.5', 'S02 12.0']
+\`\`\`
+
+\`ExitStack\` solves a real problem. Say Adaeze needs to open one file per sensor, and the number of sensors changes. You can't write a \`with\` for each one in advance. Instead, enter each into an \`ExitStack\`, and all of them are closed when the stack's block ends, even if opening a later one fails:
+
+\`\`\`python
+import contextlib
+from pathlib import Path
+
+codes = ["S01", "S02", "S03"]
+for code in codes:
+    Path(f"{code}.csv").write_text(f"{code},41.5\\n")
+
+with contextlib.ExitStack() as stack:
+    files = [stack.enter_context(open(f"{code}.csv")) for code in codes]
+    for f in files:
+        print(f.readline().strip())
+print(all(f.closed for f in files))
+\`\`\`
+
+\`\`\`text
+S01,41.5
+S02,41.5
+S03,41.5
+True
+\`\`\`
+
+#### 5. How Python looks up attributes
+
+Now the second topic. To understand descriptors, you need to know what happens when you write \`obj.name\`. Roughly, Python looks in three places:
+
+1. The **class** (and its parents) for a **data descriptor** called \`name\`: an object with \`__set__\` or \`__delete__\`, such as a \`property\`. If there is one, it's in charge.
+2. The **object's own dictionary**, \`obj.__dict__\`, where ordinary attributes set with \`self.name = ...\` are stored.
+3. The **class** again, for anything else: a plain class attribute, or a **non-data descriptor** (an object with only \`__get__\`, such as a function).
+
+![How Python finds obj.name. Step 1 looks in the class for a data descriptor, an object with __get__ and __set__ such as a property; if found, its __get__ is called. Step 2 looks in the object's own __dict__; if the name is there, that value is returned. Step 3 looks in the class again for anything else: a function, which becomes a bound method through its __get__, or a plain class attribute. If nothing is found, AttributeError is raised, unless the class defines __getattr__.](/lesson-images/python-3-advanced/attribute-lookup.svg)
+
+A **descriptor** is any object, stored as a **class** attribute, that has \`__get__\`, \`__set__\` or \`__delete__\`. When the attribute is used through an object, Python calls those methods instead of reading or writing the attribute directly.
+
+#### 6. Writing a descriptor
+
+Adaeze's sensor settings need checking: a latitude must be between -90 and 90, an alert limit can't be negative, and so on. She could write a property for each setting, but that means two methods per attribute, all nearly the same. A descriptor does the job once, for any number of attributes:
+
+\`\`\`python
+class Range:
+    """A number that must stay between low and high."""
+
+    def __init__(self, low, high):
+        self.low = low
+        self.high = high
+
+    def __set_name__(self, owner, name):
+        self.name = name                 # the attribute's name, such as "lat"
+
+    def __get__(self, obj, objtype=None):
+        if obj is None:                  # looked up on the class itself
+            return self
+        return obj.__dict__[self.name]
+
+    def __set__(self, obj, value):
+        if not self.low <= value <= self.high:
+            raise ValueError(f"{self.name} must be between {self.low} and {self.high}, not {value}")
+        obj.__dict__[self.name] = value
+
+
+class SensorConfig:
+    lat = Range(-90, 90)
+    lon = Range(-180, 180)
+    limit = Range(0, 500)
+
+    def __init__(self, code, lat, lon, limit):
+        self.code = code
+        self.lat = lat          # calls Range.__set__
+        self.lon = lon
+        self.limit = limit
+
+
+s01 = SensorConfig("S01", 6.45, 3.39, 15)
+print(s01.lat, s01.limit)
+s01.limit = 25
+print(s01.limit)
+s01.lat = 645
+\`\`\`
+
+\`\`\`text
+6.45 15
+25
+Traceback (most recent call last):
+  File "main.py", line 38, in <module>
+    s01.lat = 645
+    ^^^^^^^
+  File "main.py", line 18, in __set__
+    raise ValueError(f"{self.name} must be between {self.low} and {self.high}, not {value}")
+ValueError: lat must be between -90 and 90, not 645
+\`\`\`
+
+How it works, step by step:
+
+- \`lat = Range(-90, 90)\` creates **one** \`Range\` object, stored on the **class**. It's shared by every \`SensorConfig\`, so it mustn't store values on itself.
+- When the class is created, Python calls **\`__set_name__\`** on each descriptor with the attribute's name, so \`Range\` knows it's called \`lat\` without being told twice.
+- \`self.lat = lat\` inside \`__init__\` finds the data descriptor on the class (step 1 of the lookup), so Python calls \`Range.__set__(descriptor, s01, 6.45)\`. The descriptor checks the value, then stores it in the **object's** own \`__dict__\`, under the same name.
+- \`s01.lat\` calls \`Range.__get__(descriptor, s01, SensorConfig)\`, which reads it back from the object's dictionary.
+- \`SensorConfig.lat\`, looked up on the class, calls \`__get__\` with \`obj\` set to \`None\`. Returning the descriptor itself is the convention.
+
+Because the checking happens in \`__set__\`, the rule holds **everywhere**: in \`__init__\`, in later changes, and in any code that sets the attribute. A typo like \`s01.lat = 645\` can't slip through.
+
+#### 7. \`property\` is a descriptor
+
+Now you can see what \`@property\` really is: a ready-made data descriptor that calls your methods. These two classes behave the same:
+
+\`\`\`python
+class WithProperty:
+    def __init__(self, limit):
+        self.limit = limit
+
+    @property
+    def limit(self):
+        return self._limit
+
+    @limit.setter
+    def limit(self, value):
+        if value < 0:
+            raise ValueError("limit can't be negative")
+        self._limit = value
+
+
+print(type(WithProperty.__dict__["limit"]))
+print(hasattr(property, "__get__"), hasattr(property, "__set__"))
+\`\`\`
+
+\`\`\`text
+<class 'property'>
+True True
+\`\`\`
+
+Use a **property** for a rule that belongs to one attribute of one class. Write a **descriptor** when the same rule is needed for many attributes, or in many classes. Libraries such as Django and SQLAlchemy use descriptors for every field of a database model, and Python's own \`functools.cached_property\` is a descriptor too.
+
+#### 8. Methods are descriptors too
+
+Here's the most surprising use. A plain function stored in a class is a **non-data descriptor**: it has a \`__get__\` method. When you write \`s01.describe\`, the lookup reaches step 3, finds the function on the class, and calls its \`__get__\`, which returns a **bound method**: the function with \`s01\` fixed as its first argument. That's where \`self\` comes from:
+
+\`\`\`python
+class Sensor:
+    def __init__(self, code):
+        self.code = code
+
+    def describe(self):
+        return f"sensor {self.code}"
+
+
+s = Sensor("S01")
+print(Sensor.__dict__["describe"])
+bound = s.describe
+print(bound)
+print(bound.__self__ is s, bound())
+print(Sensor.describe(s))
+\`\`\`
+
+\`\`\`text
+<function Sensor.describe at 0x0000021C8E5A3E20>
+<bound method Sensor.describe of <__main__.Sensor object at 0x0000021C8E9F7380>>
+True sensor S01
+sensor S01
+\`\`\`
+
+\`Sensor.describe(s)\` does by hand what \`s.describe()\` does automatically. \`staticmethod\` and \`classmethod\` are descriptors that change what \`__get__\` returns: the plain function, or a method bound to the class.
+
+#### 9. airwatch: settings that can't go wrong
+
+Adaeze puts the two ideas together. Each sensor's settings use \`Range\` descriptors, and changes made during calibration are undone automatically unless she confirms them:
+
+\`\`\`python
+import contextlib
+
+
+class Range:
+    def __init__(self, low, high):
+        self.low, self.high = low, high
+
+    def __set_name__(self, owner, name):
+        self.name = name
+
+    def __get__(self, obj, objtype=None):
+        return self if obj is None else obj.__dict__[self.name]
+
+    def __set__(self, obj, value):
+        if not self.low <= value <= self.high:
+            raise ValueError(f"{self.name} must be between {self.low} and {self.high}")
+        obj.__dict__[self.name] = value
+
+
+class SensorConfig:
+    limit = Range(0, 500)
+    offset = Range(-20, 20)
+
+    def __init__(self, code, limit, offset=0):
+        self.code, self.limit, self.offset = code, limit, offset
+
+    def __repr__(self):
+        return f"SensorConfig({self.code!r}, limit={self.limit}, offset={self.offset})"
+
+
+@contextlib.contextmanager
+def calibrating(config):
+    saved = (config.limit, config.offset)
+    print(f"{config.code}: calibrating")
+    try:
+        yield config
+    except Exception:
+        config.limit, config.offset = saved
+        print(f"{config.code}: calibration failed, settings restored")
+        raise
+    finally:
+        print(f"{config.code}: calibration finished")
+
+
+s04 = SensorConfig("S04", limit=15)
+with calibrating(s04) as c:
+    c.offset = -2.5
+print(s04)
+
+with contextlib.suppress(ValueError):
+    with calibrating(s04) as c:
+        c.offset = 4
+        c.limit = -1
+print(s04)
+\`\`\`
+
+\`\`\`text
+S04: calibrating
+S04: calibration finished
+SensorConfig('S04', limit=15, offset=-2.5)
+S04: calibrating
+S04: calibration failed, settings restored
+S04: calibration finished
+SensorConfig('S04', limit=15, offset=-2.5)
+\`\`\`
+
+The second calibration set a good offset, then tried an impossible limit. The descriptor rejected it, the context manager restored **both** settings, and the error still went up to the caller, where \`suppress\` caught it for this demonstration. Settings are either all changed or not changed at all, just like a database transaction.
+
+#### Your turn
+
+1. Write a class-based context manager \`Indent\` that increases a global indent level by four spaces on entry and decreases it on exit, and a function \`say(text)\` that prints with the current indent. Nest two \`with Indent():\` blocks.
+2. Rewrite \`Indent\` with \`@contextmanager\`. Then raise an exception inside the inner block, and check that the indent level is still correct afterwards.
+3. Write a descriptor \`Typed(kind)\` that only accepts values of one type, and use it for a \`Station\` class with a \`str\` name and an \`int\` height.
+4. Write a descriptor \`Positive\` and use it for two attributes of one class. Prove that the two attributes don't share values, and that two objects don't either.
+5. Show that \`Sensor.describe.__get__(s, Sensor)()\` gives the same result as \`s.describe()\`.
+
+#### Key points
+
+- A context manager has \`__enter__\` (its return value goes to \`as\`) and \`__exit__(exc_type, exc, tb)\`, which runs however the block ends.
+- \`__exit__\` returning \`True\` suppresses the exception. Prefer \`contextlib.suppress(SpecificError)\`.
+- \`@contextlib.contextmanager\` turns a generator into a context manager: code before \`yield\` enters, after it exits. Always wrap \`yield\` in \`try\`/\`finally\`.
+- Exceptions from the \`with\` block are raised at the \`yield\`, where you can handle or translate them.
+- \`redirect_stdout\`, \`chdir\`, \`nullcontext\` and \`ExitStack\` (for a number of context managers known only at run time) are in \`contextlib\`.
+- Attribute lookup: data descriptors on the class, then the object's \`__dict__\`, then other class attributes.
+- A descriptor is a class attribute with \`__get__\`, \`__set__\` or \`__delete__\`; \`__set_name__\` tells it its own name. Store values on the object, never on the shared descriptor.
+- \`property\`, \`staticmethod\`, \`classmethod\` and plain functions are all descriptors. A function's \`__get__\` makes a bound method, which is where \`self\` comes from.`,
+            lecture_notes: `#### Key points
+- \`with cm as x:\` → \`x = cm.__enter__()\`; body; \`cm.__exit__(exc_type, exc, tb)\` always.
+- \`__exit__\` returns \`True\` → exception suppressed. Use \`contextlib.suppress(E)\`.
+- \`@contextmanager\`: \`setup; try: yield value; finally: cleanup\`. Exceptions appear at \`yield\`.
+- \`contextlib\`: \`suppress\`, \`redirect_stdout\`, \`chdir\` (3.11+), \`nullcontext\`, \`ExitStack().enter_context(cm)\`.
+- Lookup of \`obj.name\`: (1) data descriptor on class; (2) \`obj.__dict__\`; (3) non-data descriptor or class attribute; else \`__getattr__\` or \`AttributeError\`.
+- Descriptor: class attribute with \`__get__(self, obj, objtype)\`, \`__set__(self, obj, value)\`, \`__delete__\`. Data = has \`__set__\`/\`__delete__\`.
+- \`__set_name__(self, owner, name)\` is called when the class is created.
+- Store per-object values in \`obj.__dict__[self.name]\`, never on the descriptor (it's shared).
+- \`__get__\` with \`obj is None\` (class access): return \`self\`.
+- \`property\` = data descriptor. Functions = non-data descriptors → bound methods (\`__self__\`).
+
+#### Words to know
+- **Context manager:** an object with \`__enter__\` and \`__exit__\`, used with \`with\` to run set-up and clean-up code.
+- **contextlib:** the standard module of tools for making and using context managers.
+- **ExitStack:** a context manager that manages any number of other context managers.
+- **Descriptor:** a class attribute with \`__get__\`, \`__set__\` or \`__delete__\` that controls access to an attribute.
+- **Data descriptor:** a descriptor with \`__set__\` or \`__delete__\`; it takes priority over the object's own dictionary.
+- **Non-data descriptor:** a descriptor with only \`__get__\`, such as a function.
+- **\`__set_name__\`:** a method Python calls on a descriptor to tell it the name it was given in the class.
+- **Bound method:** a function with its first argument, the object, already filled in.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_02_03',
+            section_id: 'sec_pya_02',
+            title: '2.3 Practice lab: decorators, context managers and descriptors',
+            type: 'article',
+            summary: 'Ten exercises: fix a decorator that loses its name, predict stacking order, turn try/finally into a context manager, retry with exponential backoff, validate arguments with inspect.signature, build a testable timer, restrict values with a descriptor, open many files safely with ExitStack, track every change to an attribute, and make updates all-or-nothing. Hints and full solutions are at the end.',
+            implementation_tip: 'Make clocks, sleeps and other side effects settings of your tools. Then your tests can replace them with fakes and run instantly.',
+            content: `### Practice lab: decorators, context managers and descriptors
+
+This lab practises the skills from Module 2: decorators with and without arguments, decorators that keep state, stacking, context managers written as classes and with \`@contextmanager\`, \`ExitStack\`, and descriptors. Several exercises build tools that real projects use every day, such as retrying with backoff, timing blocks of code and validating arguments.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: The lost name.** Predict what this prints. Then fix the decorator so that it prints \`read_sensor\` and the docstring.
+
+\`\`\`python
+def log_calls(func):
+    def wrapper(*args, **kwargs):
+        print(f"calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+
+@log_calls
+def read_sensor(code):
+    """Read the latest value from a sensor."""
+    return 41.5
+
+
+print(read_sensor.__name__, read_sensor.__doc__)
+\`\`\`
+
+*Hint:* one decorator from \`functools\`, on one line.
+
+**Exercise 2: Which runs first?** Predict the output, then run it.
+
+\`\`\`python
+def label(text):
+    def decorator(func):
+        def wrapper():
+            return f"{text}({func()})"
+        return wrapper
+    return decorator
+
+
+@label("a")
+@label("b")
+@label("c")
+def value():
+    return "x"
+
+
+print(value())
+\`\`\`
+
+*Hint:* write it out as nested calls, \`value = label("a")(label("b")(...))\`.
+
+**Exercise 3: From \`try\`/\`finally\` to \`with\`.** Adaeze often switches a setting off for a block of code and back on afterwards. Turn this pattern into a context manager \`temporarily(obj, name, value)\` using \`@contextmanager\`, so that the attribute is always put back, even after an error.
+
+\`\`\`python
+class Settings:
+    alerts = True
+
+
+old = Settings.alerts
+Settings.alerts = False
+try:
+    print("bulk import, alerts:", Settings.alerts)
+finally:
+    Settings.alerts = old
+print("afterwards, alerts:", Settings.alerts)
+\`\`\`
+
+\`\`\`text
+bulk import, alerts: False
+afterwards, alerts: True
+\`\`\`
+
+*Hint:* use \`getattr\` and \`setattr\` to read and write an attribute whose name is in a variable.
+
+#### Core
+
+**Exercise 4: Retry with backoff.** Write \`@retry(times=3, delay=1.0, backoff=2.0, exceptions=(ConnectionError,))\`. After each failed attempt it waits, then tries again, doubling the wait each time (1 s, then 2 s, then 4 s...). Only the listed exceptions are retried; any other exception goes straight through. To keep tests fast, the waiting is done by a \`sleep\` function that's also a setting, \`sleep=time.sleep\`. Test it with a fake \`sleep\` that records the delays instead of waiting.
+
+\`\`\`python
+waits = []
+attempts = {"n": 0}
+
+
+@retry(times=4, delay=0.5, sleep=waits.append)
+def flaky():
+    attempts["n"] += 1
+    if attempts["n"] < 4:
+        raise ConnectionError("dropped")
+    return "ok"
+
+
+print(flaky(), waits)
+\`\`\`
+
+\`\`\`text
+ok [0.5, 1.0, 2.0]
+\`\`\`
+
+*Hint:* there's no wait after the last attempt. Pass \`except exceptions:\` a tuple of exception classes.
+
+**Exercise 5: Validate arguments.** Write a decorator \`@validate(**checks)\`, where each keyword names a parameter and gives a function that returns \`True\` for good values. Before calling the decorated function, it checks every named argument, however it was passed (by position or by keyword), and raises \`ValueError\` naming the first bad one.
+
+\`\`\`python
+@validate(value=lambda v: v >= 0, code=lambda c: c.startswith("S"))
+def record(code, value, unit="µg/m³"):
+    return f"{code}: {value} {unit}"
+
+
+print(record("S01", 41.5))
+print(record(value=12, code="S02"))
+print(record("X9", 3))
+\`\`\`
+
+\`\`\`text
+S01: 41.5 µg/m³
+S02: 12 µg/m³
+Traceback (most recent call last):
+  ...
+ValueError: record: bad value for code: 'X9'
+\`\`\`
+
+*Hint:* \`inspect.signature(func).bind(*args, **kwargs).arguments\` gives a dictionary of every argument by its parameter name. You'll learn more about \`inspect\` in Module 3.
+
+**Exercise 6: A timer you can test.** Write a class-based context manager \`Timer\` with an \`elapsed\` attribute in seconds, set when the block ends, even if it ends with an exception. The clock is a setting, \`Timer(clock=time.perf_counter)\`, so that a test can use a fake clock. Show it with a fake clock that returns 10.0 and then 10.25.
+
+\`\`\`text
+0.25
+\`\`\`
+
+*Hint:* \`iter([10.0, 10.25]).__next__\` is a function that returns 10.0, then 10.25.
+
+**Exercise 7: One of a fixed set.** Write a descriptor \`OneOf(*allowed)\` that only accepts values from a fixed set, and use it for a sensor's \`status\` ("active", "offline" or "calibrating") and \`kind\` ("pm25" or "no2"). The error message should list the allowed values in alphabetical order.
+
+\`\`\`python
+s = Sensor("S01", kind="pm25")
+print(s.status, s.kind)
+s.status = "offline"
+print(s.status)
+s.status = "broken"
+\`\`\`
+
+\`\`\`text
+active pm25
+offline
+Traceback (most recent call last):
+  ...
+ValueError: status must be one of: active, calibrating, offline (not 'broken')
+\`\`\`
+
+*Hint:* \`Sensor.__init__\` can set \`self.status = "active"\` as a default. Store values in \`obj.__dict__\` under the descriptor's own name.
+
+#### Challenge
+
+**Exercise 8: Open them all, or none.** Write a context manager \`open_all(paths)\` that opens every file and gives a list of file objects. If opening any of them fails, the files already opened must be closed before the error goes on. Test it by opening two files that exist and one that doesn't, and check that the first two are closed.
+
+*Hint:* \`ExitStack\` does exactly this, and \`stack.pop_all()\` lets you hand its contents to a longer-lived stack. But the simplest solution is a \`@contextmanager\` generator with \`with ExitStack() as stack:\` around the \`yield\`.
+
+**Exercise 9: Remember every change.** Write a descriptor \`Tracked\` that stores the value as usual, and also records every value the attribute has ever had, **per object**. Add a function \`history(obj, name)\` that returns the list. Use it for a sensor's \`limit\`, and show that two sensors have separate histories.
+
+\`\`\`python
+a = SensorConfig("S01", 15)
+b = SensorConfig("S02", 25)
+a.limit = 20
+a.limit = 18
+print(history(a, "limit"), history(b, "limit"))
+\`\`\`
+
+\`\`\`text
+[15, 20, 18] [25]
+\`\`\`
+
+*Hint:* keep the history in the object's \`__dict__\` too, under a key such as \`"_limit_history"\`. \`type(obj).__dict__[name]\` gives you the descriptor itself, if \`history\` needs it.
+
+**Exercise 10: All or nothing.** Generalise Adaeze's calibration manager from lesson 2.2 into \`atomic(obj)\`: a context manager that saves a copy of all of an object's attributes (\`vars(obj)\`), and restores them if the block raises an exception, then lets the exception carry on. Combine it with \`@retry\` from Exercise 4, so that a function that changes an object and then fails is retried from a clean state each time.
+
+*Hint:* restoring means \`obj.__dict__.clear()\` and then \`obj.__dict__.update(saved)\`. Use \`copy.deepcopy\` for the saved copy, in case an attribute is a list.
+
+#### Solutions
+
+Try every exercise before you read its solution. When your answer is different, check whether it still works: there's usually more than one good solution.
+
+**Exercise 1.** It prints \`wrapper None\`, because \`read_sensor\` now refers to the wrapper function. \`functools.wraps\` copies the details across:
+
+\`\`\`python
+import functools
+
+
+def log_calls(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+
+@log_calls
+def read_sensor(code):
+    """Read the latest value from a sensor."""
+    return 41.5
+
+
+print(read_sensor.__name__, read_sensor.__doc__)
+\`\`\`
+
+\`\`\`text
+read_sensor Read the latest value from a sensor.
+\`\`\`
+
+**Exercise 2.**
+
+\`\`\`python
+def label(text):
+    def decorator(func):
+        def wrapper():
+            return f"{text}({func()})"
+        return wrapper
+    return decorator
+
+
+@label("a")
+@label("b")
+@label("c")
+def value():
+    return "x"
+
+
+print(value())
+\`\`\`
+
+\`\`\`text
+a(b(c(x)))
+\`\`\`
+
+\`label("c")\` is applied first, so it's innermost: it wraps the result of the original function. \`label("a")\` is applied last, so it's on the outside and wraps everything else.
+
+**Exercise 3.**
+
+\`\`\`python
+import contextlib
+
+
+@contextlib.contextmanager
+def temporarily(obj, name, value):
+    old = getattr(obj, name)
+    setattr(obj, name, value)
+    try:
+        yield
+    finally:
+        setattr(obj, name, old)
+
+
+class Settings:
+    alerts = True
+
+
+with temporarily(Settings, "alerts", False):
+    print("bulk import, alerts:", Settings.alerts)
+print("afterwards, alerts:", Settings.alerts)
+
+with contextlib.suppress(KeyError):
+    with temporarily(Settings, "alerts", False):
+        raise KeyError("S99")
+print("after an error, alerts:", Settings.alerts)
+\`\`\`
+
+\`\`\`text
+bulk import, alerts: False
+afterwards, alerts: True
+after an error, alerts: True
+\`\`\`
+
+The standard library has a tool very like this for tests: \`unittest.mock.patch.object(Settings, "alerts", False)\`.
+
+**Exercise 4.**
+
+\`\`\`python
+import functools
+import time
+
+
+def retry(times=3, delay=1.0, backoff=2.0, exceptions=(ConnectionError,), sleep=time.sleep):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            wait = delay
+            for attempt in range(1, times + 1):
+                try:
+                    return func(*args, **kwargs)
+                except exceptions:
+                    if attempt == times:
+                        raise
+                    sleep(wait)
+                    wait *= backoff
+        return wrapper
+    return decorator
+
+
+waits = []
+attempts = {"n": 0}
+
+
+@retry(times=4, delay=0.5, sleep=waits.append)
+def flaky():
+    attempts["n"] += 1
+    if attempts["n"] < 4:
+        raise ConnectionError("dropped")
+    return "ok"
+
+
+print(flaky(), waits)
+
+
+@retry(sleep=waits.append)
+def broken():
+    raise KeyError("not a connection problem")
+
+
+waits.clear()
+try:
+    broken()
+except KeyError:
+    print("KeyError went straight through, waits:", waits)
+\`\`\`
+
+\`\`\`text
+ok [0.5, 1.0, 2.0]
+KeyError went straight through, waits: []
+\`\`\`
+
+On the last attempt, a bare \`raise\` lets the original exception out, with its traceback. Making \`sleep\` a setting is a small example of **dependency injection**: the code receives the things it depends on, so tests can swap in fakes. You did the same with httpx's \`MockTransport\` in Python 2. Real libraries, such as \`tenacity\`, also add random **jitter** to each wait, so that many clients don't all retry at the same moment.
+
+**Exercise 5.**
+
+\`\`\`python
+import functools
+import inspect
+
+
+def validate(**checks):
+    def decorator(func):
+        signature = inspect.signature(func)
+
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            arguments = signature.bind(*args, **kwargs).arguments
+            for name, check in checks.items():
+                if name in arguments and not check(arguments[name]):
+                    raise ValueError(f"{func.__name__}: bad value for {name}: {arguments[name]!r}")
+            return func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+
+@validate(value=lambda v: v >= 0, code=lambda c: c.startswith("S"))
+def record(code, value, unit="µg/m³"):
+    return f"{code}: {value} {unit}"
+
+
+print(record("S01", 41.5))
+print(record(value=12, code="S02"))
+print(record("X9", 3))
+\`\`\`
+
+\`\`\`text
+S01: 41.5 µg/m³
+S02: 12 µg/m³
+Traceback (most recent call last):
+  File "main.py", line 27, in <module>
+    print(record("X9", 3))
+          ~~~~~~^^^^^^^^^
+  File "main.py", line 14, in wrapper
+    raise ValueError(f"{func.__name__}: bad value for {name}: {arguments[name]!r}")
+ValueError: record: bad value for code: 'X9'
+\`\`\`
+
+\`signature.bind\` matches the arguments to the parameters exactly as a real call would, so positional and keyword arguments both end up under their parameter's name. It also raises a \`TypeError\` for a call that would fail anyway, such as a missing argument. The signature is worked out once, when the function is decorated, not on every call.
+
+**Exercise 6.**
+
+\`\`\`python
+import time
+
+
+class Timer:
+    def __init__(self, clock=time.perf_counter):
+        self.clock = clock
+        self.elapsed = None
+
+    def __enter__(self):
+        self._start = self.clock()
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.elapsed = self.clock() - self._start
+        return False
+
+
+fake_clock = iter([10.0, 10.25]).__next__
+with Timer(clock=fake_clock) as t:
+    pass
+print(t.elapsed)
+\`\`\`
+
+\`\`\`text
+0.25
+\`\`\`
+
+\`__enter__\` returns \`self\`, so \`as t\` gives the timer object, and \`t.elapsed\` can be read after the block. With the real clock, \`Timer()\` works the same way. Returning \`False\` from \`__exit__\` means an exception in the block is still raised, but only after \`elapsed\` has been set.
+
+**Exercise 7.**
+
+\`\`\`python
+class OneOf:
+    def __init__(self, *allowed):
+        self.allowed = set(allowed)
+
+    def __set_name__(self, owner, name):
+        self.name = name
+
+    def __get__(self, obj, objtype=None):
+        return self if obj is None else obj.__dict__[self.name]
+
+    def __set__(self, obj, value):
+        if value not in self.allowed:
+            options = ", ".join(sorted(self.allowed))
+            raise ValueError(f"{self.name} must be one of: {options} (not {value!r})")
+        obj.__dict__[self.name] = value
+
+
+class Sensor:
+    status = OneOf("active", "offline", "calibrating")
+    kind = OneOf("pm25", "no2")
+
+    def __init__(self, code, kind):
+        self.code = code
+        self.kind = kind
+        self.status = "active"
+
+
+s = Sensor("S01", kind="pm25")
+print(s.status, s.kind)
+s.status = "offline"
+print(s.status)
+s.status = "broken"
+\`\`\`
+
+\`\`\`text
+active pm25
+offline
+Traceback (most recent call last):
+  File "main.py", line 32, in <module>
+    s.status = "broken"
+    ^^^^^^^^
+  File "main.py", line 14, in __set__
+    raise ValueError(f"{self.name} must be one of: {options} (not {value!r})")
+ValueError: status must be one of: active, calibrating, offline (not 'broken')
+\`\`\`
+
+In Module 4 you'll meet another way to limit values: \`Literal["active", "offline", "calibrating"]\` type hints, which a type checker enforces before the code runs. An enum, from Python 2, is a third option. The descriptor is the one that checks values from files and users while the program runs.
+
+**Exercise 8.**
+
+\`\`\`python
+import contextlib
+from pathlib import Path
+
+
+@contextlib.contextmanager
+def open_all(paths):
+    with contextlib.ExitStack() as stack:
+        yield [stack.enter_context(open(p)) for p in paths]
+
+
+Path("a.csv").write_text("S01,41.5\\n")
+Path("b.csv").write_text("S02,12.0\\n")
+
+opened = []
+real_open = open
+
+
+def open(path, *args):          # a spy, so we can see what was opened
+    f = real_open(path, *args)
+    opened.append(f)
+    return f
+
+
+with open_all(["a.csv", "b.csv"]) as files:
+    print([f.readline().strip() for f in files])
+
+try:
+    with open_all(["a.csv", "b.csv", "missing.csv"]) as files:
+        print("never reached")
+except FileNotFoundError as e:
+    print("failed:", e.filename)
+print([f.closed for f in opened])
+\`\`\`
+
+\`\`\`text
+['S01,41.5', 'S02,12.0']
+failed: missing.csv
+[True, True, True, True]
+\`\`\`
+
+When \`open("missing.csv")\` fails, the error leaves the list comprehension, before the \`yield\` is reached. That error passes up through the \`with ExitStack()\` block, which closes the two files it had already entered. The four \`True\`s are the two files from the first \`with\` and the two from the failed one. Replacing \`open\` with a "spy" that records what it does is a handy trick for testing, and \`unittest.mock\` has tools that make it easier.
+
+**Exercise 9.**
+
+\`\`\`python
+class Tracked:
+    def __set_name__(self, owner, name):
+        self.name = name
+        self.history_key = f"_{name}_history"
+
+    def __get__(self, obj, objtype=None):
+        return self if obj is None else obj.__dict__[self.name]
+
+    def __set__(self, obj, value):
+        obj.__dict__[self.name] = value
+        obj.__dict__.setdefault(self.history_key, []).append(value)
+
+
+def history(obj, name):
+    descriptor = type(obj).__dict__[name]
+    return list(obj.__dict__.get(descriptor.history_key, []))
+
+
+class SensorConfig:
+    limit = Tracked()
+
+    def __init__(self, code, limit):
+        self.code = code
+        self.limit = limit
+
+
+a = SensorConfig("S01", 15)
+b = SensorConfig("S02", 25)
+a.limit = 20
+a.limit = 18
+print(history(a, "limit"), history(b, "limit"))
+\`\`\`
+
+\`\`\`text
+[15, 20, 18] [25]
+\`\`\`
+
+Each history lives in its own object's \`__dict__\`, so objects never share one. \`history\` returns a copy of the list, so that code using it can't change the record by accident.
+
+**Exercise 10.**
+
+\`\`\`python
+import contextlib
+import copy
+import functools
+
+
+def retry(times=3, exceptions=(ConnectionError,)):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(1, times + 1):
+                try:
+                    return func(*args, **kwargs)
+                except exceptions:
+                    if attempt == times:
+                        raise
+        return wrapper
+    return decorator
+
+
+@contextlib.contextmanager
+def atomic(obj):
+    saved = copy.deepcopy(vars(obj))
+    try:
+        yield obj
+    except BaseException:
+        obj.__dict__.clear()
+        obj.__dict__.update(saved)
+        raise
+
+
+class Batch:
+    def __init__(self):
+        self.readings = []
+
+
+batch = Batch()
+tries = {"n": 0}
+
+
+@retry(times=3)
+def upload(batch):
+    with atomic(batch):
+        tries["n"] += 1
+        batch.readings.append(f"attempt {tries['n']}")
+        if tries["n"] < 3:
+            raise ConnectionError("dropped")
+
+
+upload(batch)
+print(batch.readings)
+\`\`\`
+
+\`\`\`text
+['attempt 3']
+\`\`\`
+
+Without \`atomic\`, the list would contain all three attempts, because each failed attempt had already changed the batch. Notice the order: \`atomic\` sits **inside** the retried function, so every attempt starts from a clean copy. Catching \`BaseException\` means even \`KeyboardInterrupt\` restores the object, and the bare \`raise\` sends every exception on unchanged.
+
+#### Key points
+
+- Put \`@functools.wraps(func)\` on every wrapper. Stacked decorators wrap from the bottom up, so the top one is outermost.
+- A \`@contextmanager\` generator with \`try\`/\`finally\` around \`yield\` is the quickest way to guarantee clean-up.
+- Make waits, clocks and other side effects settings of your code, so that tests can pass in fakes.
+- \`inspect.signature(func).bind(*args, **kwargs)\` matches arguments to parameter names, however they were passed.
+- \`ExitStack\` closes everything it entered if a later step fails.
+- Descriptors store per-object data in \`obj.__dict__\`; \`type(obj).__dict__[name]\` gives you the descriptor itself.
+- Decorators and context managers combine well: retry the outside, keep each attempt atomic on the inside.`,
+            lecture_notes: `#### Key points
+- \`functools.wraps\` fixes \`__name__\` and \`__doc__\`.
+- Stacking \`@a @b @c def f\` → \`a(b(c(f)))\`.
+- \`@contextmanager\`: \`old = getattr(...); setattr(...); try: yield; finally: setattr(obj, name, old)\`.
+- Retry with backoff: \`wait = delay\`; on failure \`sleep(wait)\`, \`wait *= backoff\`; on the last attempt, bare \`raise\`. \`except exceptions:\` takes a tuple.
+- Dependency injection: pass \`sleep\`, \`clock\`, transports or openers in, so tests can replace them.
+- \`inspect.signature(func).bind(*args, **kwargs).arguments\` → \`{parameter: value}\`.
+- Timer: \`__enter__\` stores \`clock()\`, returns \`self\`; \`__exit__\` sets \`elapsed\`.
+- \`ExitStack\` in a \`@contextmanager\` → all or none of a list of files.
+- Descriptor with per-object history: \`obj.__dict__.setdefault(key, []).append(value)\`.
+- \`atomic(obj)\`: \`saved = copy.deepcopy(vars(obj))\`; on exception \`obj.__dict__.clear(); obj.__dict__.update(saved); raise\`.
+
+#### Words to know
+- **Backoff:** waiting longer after each failed attempt before trying again.
+- **Jitter:** a small random change added to each wait, so that many clients don't retry at the same moment.
+- **Dependency injection:** giving code the objects it depends on, such as a clock, instead of letting it create them.
+- **Spy:** a stand-in for a real function that records how it was used.
+- **Atomic:** done completely or not at all.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_02_04',
+            section_id: 'sec_pya_02',
+            title: '2.4 Module 2 quiz',
+            type: 'quiz',
+            summary: 'Five questions on decorators, context managers and descriptors. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_06',
+                lesson_id: 'les_pya_02_04',
+                question: 'What does @retry(times=3) above def f mean?',
+                options: [
+                  'f = retry(f, times=3)',
+                  'f = retry(times=3)(f)',
+                  'f = retry(times=3)',
+                  'f = f(retry, times=3)',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_07',
+                lesson_id: 'les_pya_02_04',
+                question: 'Why use functools.wraps in a decorator?',
+                options: [
+                  'It makes the wrapper run faster',
+                  'It stops the wrapper raising errors',
+                  'It keeps the original name and docstring',
+                  'It lets the decorator take arguments of its own',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_08',
+                lesson_id: 'les_pya_02_04',
+                question: 'In a @contextmanager function, why put yield inside try/finally?',
+                options: [
+                  'To make the context manager return a value',
+                  'To stop exceptions reaching the caller',
+                  'To make the with block run again after an error',
+                  'So clean-up runs even when the block raises',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_09',
+                lesson_id: 'les_pya_02_04',
+                question: 'What makes an object a descriptor?',
+                options: [
+                  '__get__, __set__ or __delete__, as a class attribute',
+                  'A docstring that describes the class',
+                  'Being created with the @property decorator, and nothing else',
+                  'An attribute whose name starts with an underscore',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_10',
+                lesson_id: 'les_pya_02_04',
+                question: 'Two decorators are stacked: @a above @b above def f. Which is applied first?',
+                options: [
+                  'a, because it is on the top line',
+                  'b, the one nearest the def',
+                  'Both at once, in parallel',
+                  'Whichever was defined first in the file',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_03',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 3: Metaprogramming',
+        position: 4,
+        lessons: [
+          {
+            id: 'les_pya_03_01',
+            section_id: 'sec_pya_03',
+            title: '3.1 Introspection and dynamic attributes',
+            type: 'article',
+            summary: 'Look inside objects while a program runs with vars, dir, getattr, setattr and the inspect module, and choose methods by name to build a safe dispatcher. Then take control of attribute access: __getattr__ for missing attributes and delegation, __getattribute__ and __setattr__ for every access, and __slots__ for fixed attributes and smaller objects. Adaeze builds read-only settings that suggest the right name.',
+            implementation_tip: 'Reach for __getattr__ before __getattribute__. It only runs when normal lookup fails, so it can’t slow down or break the attributes that already work.',
+            content: `### Introspection and dynamic attributes
+
+**Metaprogramming** means writing code that works with other code: code that inspects functions and classes, picks methods by name while it runs, or controls what happens when an attribute is read or written. It's how frameworks do their magic. pytest finds your tests by their names and reads their parameters to choose fixtures. FastAPI reads your function's type hints to check incoming data. Dataclasses write methods for you. In this lesson you'll learn the first half: **introspection**, looking inside objects while the program runs, and **dynamic attributes**, taking control of attribute access with \`__getattr__\`, \`__setattr__\` and \`__slots__\`. Adaeze uses them to build a message dispatcher for airwatch and a settings object that suggests the right name when you mistype one.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Looking inside objects
+
+Python lets a running program examine its own objects. You know some of the tools already:
+
+\`\`\`python
+class Sensor:
+    """An air-quality sensor."""
+
+    kind = "pm25"
+
+    def __init__(self, code):
+        self.code = code
+
+    def read(self):
+        return 41.5
+
+
+s = Sensor("S01")
+print(type(s).__name__, isinstance(s, Sensor))
+print(vars(s))
+print([name for name in dir(s) if not name.startswith("_")])
+print(callable(s.read), callable(s.code))
+\`\`\`
+
+\`\`\`text
+Sensor True
+{'code': 'S01'}
+['code', 'kind', 'read']
+True False
+\`\`\`
+
+- **\`vars(obj)\`** returns the object's own \`__dict__\`: only the attributes stored on that object.
+- **\`dir(obj)\`** lists every name you can reach through the object, including the class's attributes and methods and everything inherited. That's why it's filtered here: it also includes dozens of special methods.
+- **\`callable(x)\`** tells you whether \`x\` can be called.
+
+#### 2. Attributes by name: \`getattr\`, \`setattr\`, \`hasattr\`
+
+When the name of an attribute is in a **variable**, such as a column heading from a CSV file or a setting from a configuration file, you can't write \`obj.name\`. These four built-in functions take the name as a string:
+
+\`\`\`python
+s = Sensor("S01")
+field = "code"
+print(getattr(s, field))
+print(getattr(s, "location", "unknown"))
+setattr(s, "location", "Market Road")
+print(hasattr(s, "location"), s.location)
+delattr(s, "location")
+print(hasattr(s, "location"))
+\`\`\`
+
+\`\`\`text
+S01
+unknown
+True Market Road
+False
+\`\`\`
+
+\`getattr(obj, name, default)\` returns the default instead of raising \`AttributeError\` when the attribute doesn't exist. Without a default, it raises the error just as \`obj.name\` would.
+
+A common use is copying fields from a dictionary onto an object:
+
+\`\`\`python
+row = {"code": "S02", "lat": 6.45, "lon": 3.39}
+s2 = Sensor(row["code"])
+for key, value in row.items():
+    setattr(s2, key, value)
+print(vars(s2))
+\`\`\`
+
+\`\`\`text
+{'code': 'S02', 'lat': 6.45, 'lon': 3.39}
+\`\`\`
+
+Use this with care: data from outside your program could set **any** attribute, including ones you didn't expect. A check such as \`if key in ALLOWED:\` is wise.
+
+#### 3. Choosing a method by name
+
+\`getattr\` is also how you pick a **method** while the program runs. airwatch receives messages from its sensors, and each message has a type: a reading, a battery warning or a heartbeat. Instead of a long \`if\`/\`elif\` chain, Adaeze names her methods after the message types and looks them up:
+
+\`\`\`python
+class Dispatcher:
+    def handle(self, message):
+        kind = message["type"]
+        method = getattr(self, f"on_{kind}", None)
+        if method is None:
+            return self.on_unknown(message)
+        return method(message)
+
+    def on_reading(self, message):
+        return f"{message['code']}: stored {message['value']}"
+
+    def on_battery(self, message):
+        return f"{message['code']}: battery at {message['level']}%"
+
+    def on_unknown(self, message):
+        return f"ignored message of type {message['type']!r}"
+
+
+d = Dispatcher()
+for m in [
+    {"type": "reading", "code": "S01", "value": 41.5},
+    {"type": "battery", "code": "S07", "level": 12},
+    {"type": "firmware", "code": "S02"},
+]:
+    print(d.handle(m))
+\`\`\`
+
+\`\`\`text
+S01: stored 41.5
+S07: battery at 12%
+ignored message of type 'firmware'
+\`\`\`
+
+A new message type now needs only a new \`on_...\` method. The standard library uses this pattern too: \`http.server\` calls \`do_GET\` or \`do_POST\` depending on the request, and the \`cmd\` module calls \`do_\` followed by the command the user typed. The prefix matters for safety: the message can only reach methods whose names start with \`on_\`, never \`__init__\` or anything else.
+
+#### 4. The \`inspect\` module
+
+For deeper questions, the \`inspect\` module looks at functions, classes and modules in detail. The most useful tool is **\`inspect.signature\`**, which describes a function's parameters:
+
+\`\`\`python
+import inspect
+
+
+def record(code: str, value: float, unit: str = "µg/m³", *, verified: bool = False) -> str:
+    """Store one reading."""
+    return f"{code}: {value} {unit}"
+
+
+sig = inspect.signature(record)
+print(sig)
+for name, p in sig.parameters.items():
+    default = "required" if p.default is p.empty else repr(p.default)
+    print(f"{name:9} {p.kind.name:22} {p.annotation.__name__:6} {default}")
+print(sig.return_annotation)
+\`\`\`
+
+\`\`\`text
+(code: str, value: float, unit: str = 'µg/m³', *, verified: bool = False) -> str
+code      POSITIONAL_OR_KEYWORD  str    required
+value     POSITIONAL_OR_KEYWORD  float  required
+unit      POSITIONAL_OR_KEYWORD  str    'µg/m³'
+verified  KEYWORD_ONLY           bool   False
+<class 'str'>
+\`\`\`
+
+That's exactly what frameworks do. pytest reads a test function's parameter names and passes in the fixtures with the same names. FastAPI, in Module 10, reads the names and type hints to decide which parts of a web request to give your function, and how to convert and check them.
+
+A few other useful tools:
+
+\`\`\`python
+import inspect
+
+
+class Station:
+    """A group of sensors in one place."""
+
+    def __init__(self, name):
+        self.name = name
+
+    def label(self):
+        return f"Station {self.name}"
+
+
+print(inspect.getdoc(Station))
+print(inspect.isfunction(Station.label), inspect.isclass(Station))
+print([name for name, _ in inspect.getmembers(Station, inspect.isfunction)])
+print(inspect.getsource(Station.label))
+\`\`\`
+
+\`\`\`text
+A group of sensors in one place.
+True True
+['__init__', 'label']
+    def label(self):
+        return f"Station {self.name}"
+
+\`\`\`
+
+\`inspect.getsource\` returns the source code of a function or class, as long as Python can find the file it came from.
+
+**Try it:** write a function \`describe(func)\` that prints how many required parameters a function has, using \`inspect.signature\`. Try it on \`print\`, \`sorted\` and one of your own functions.
+
+#### 5. \`__getattr__\`: a fallback for missing attributes
+
+So far you've looked at objects from outside. Now you'll control attribute access from inside. If a class defines **\`__getattr__(self, name)\`**, Python calls it whenever normal attribute lookup **fails**, instead of raising \`AttributeError\` straight away. Attributes that exist are found as usual, without calling it.
+
+Adaeze's settings come from a configuration file as a dictionary. She wants to write \`settings.alert_limit\` rather than \`settings["alert_limit"]\`, and she wants a helpful error when she mistypes a name:
+
+\`\`\`python
+import difflib
+
+
+class Settings:
+    def __init__(self, values):
+        self._values = dict(values)
+
+    def __getattr__(self, name):
+        try:
+            return self._values[name]
+        except KeyError:
+            close = difflib.get_close_matches(name, self._values, n=1)
+            hint = f", did you mean {close[0]!r}?" if close else ""
+            raise AttributeError(f"no setting {name!r}{hint}") from None
+
+
+settings = Settings({"alert_limit": 15, "poll_seconds": 60, "units": "µg/m³"})
+print(settings.alert_limit, settings.poll_seconds)
+print(settings.alert_limt)
+\`\`\`
+
+\`\`\`text
+15 60
+Traceback (most recent call last):
+  File "main.py", line 19, in <module>
+    print(settings.alert_limt)
+          ^^^^^^^^^^^^^^^^^^^
+  File "main.py", line 14, in __getattr__
+    raise AttributeError(f"no setting {name!r}{hint}") from None
+AttributeError: no setting 'alert_limt', did you mean 'alert_limit'?
+\`\`\`
+
+Notice that \`self._values\` inside \`__getattr__\` doesn't call \`__getattr__\` again: \`_values\` is found normally in the object's dictionary. \`__getattr__\` must raise \`AttributeError\` (not \`KeyError\`) for unknown names, because \`hasattr\`, \`getattr\` with a default and many libraries rely on that.
+
+![When Python calls the attribute hooks. Reading obj.name always goes through __getattribute__, which does the normal lookup: data descriptors on the class, the object's own __dict__, then the class. If that finds the attribute, its value is returned. If it fails with AttributeError and the class defines __getattr__, Python calls __getattr__ as a fallback. Setting obj.name = value always calls __setattr__, and del obj.name calls __delattr__.](/lesson-images/python-3-advanced/attribute-hooks.svg)
+
+#### 6. Delegation with \`__getattr__\`
+
+The most common use of \`__getattr__\` is **delegation**: an object that wraps another, adds or changes a few things, and passes everything else through. Here Adaeze wraps a list of readings to count how often it's used, without writing a method for everything a list can do:
+
+\`\`\`python
+class Counted:
+    def __init__(self, target):
+        self._target = target
+        self.uses = 0
+
+    def __getattr__(self, name):
+        self.uses += 1
+        return getattr(self._target, name)
+
+
+readings = Counted([38, 41, 45])
+readings.append(52)
+print(readings.count(41), readings.index(45))
+print(readings.uses)
+print(len(readings))
+\`\`\`
+
+\`\`\`text
+1 2
+3
+Traceback (most recent call last):
+  File "main.py", line 15, in <module>
+    print(len(readings))
+          ~~~^^^^^^^^^^
+TypeError: object of type 'Counted' has no len()
+\`\`\`
+
+Ordinary method calls such as \`append\` and \`count\` are passed through. But \`len()\` fails. Special methods are looked up on the **class**, never on the object, and they skip \`__getattr__\`. A delegating class has to write any special methods it needs, such as \`__len__\` and \`__iter__\`, itself.
+
+#### 7. \`__getattribute__\`: every lookup
+
+There's a second, much more powerful hook. **\`__getattribute__(self, name)\`** is called for **every** attribute access on the object, including ones that exist. It's the method that does the normal lookup, so overriding it replaces that process completely. It's very easy to make an endless loop with it, because any \`self.something\` inside it calls it again. The safe pattern is to hand the real work back to \`object\` with \`super()\`:
+
+\`\`\`python
+class Audited:
+    def __init__(self, code):
+        self.code = code
+
+    def __getattribute__(self, name):
+        if not name.startswith("_"):
+            print(f"  read {name}")
+        return super().__getattribute__(name)
+
+
+a = Audited("S01")
+print(a.code)
+\`\`\`
+
+\`\`\`text
+  read code
+S01
+\`\`\`
+
+You'll almost never need \`__getattribute__\`. Prefer \`__getattr__\` for missing attributes, and properties or descriptors for particular ones.
+
+#### 8. \`__setattr__\`: controlling every assignment
+
+**\`__setattr__(self, name, value)\`** is called for **every** assignment to an attribute, including those inside \`__init__\`. To actually store the value, call \`super().__setattr__(name, value)\`. Writing \`self.name = value\` inside it would call \`__setattr__\` again, forever.
+
+Adaeze wants her reading objects to reject attributes that aren't on a fixed list, to catch typos like \`r.vaule = 3\`:
+
+\`\`\`python
+class Reading:
+    FIELDS = {"code", "time", "value"}
+
+    def __init__(self, code, time, value):
+        self.code, self.time, self.value = code, time, value
+
+    def __setattr__(self, name, value):
+        if name not in self.FIELDS:
+            raise AttributeError(f"Reading has no field {name!r}")
+        super().__setattr__(name, value)
+
+
+r = Reading("S01", "08:00", 38)
+r.value = 39
+print(vars(r))
+r.vaule = 40
+\`\`\`
+
+\`\`\`text
+{'code': 'S01', 'time': '08:00', 'value': 39}
+Traceback (most recent call last):
+  File "main.py", line 16, in <module>
+    r.vaule = 40
+    ^^^^^^^
+  File "main.py", line 9, in __setattr__
+    raise AttributeError(f"Reading has no field {name!r}")
+AttributeError: Reading has no field 'vaule'
+\`\`\`
+
+That works, but Python has a built-in feature that does the same job better.
+
+#### 9. \`__slots__\`: fixed attributes and less memory
+
+Normally every object has its own \`__dict__\`, a dictionary that can hold any attributes. Setting **\`__slots__\`** in a class replaces the dictionary with a fixed set of attribute slots:
+
+\`\`\`python
+class Reading:
+    __slots__ = ("code", "time", "value")
+
+    def __init__(self, code, time, value):
+        self.code, self.time, self.value = code, time, value
+
+
+r = Reading("S01", "08:00", 38)
+r.value = 39
+print(r.value, hasattr(r, "__dict__"))
+r.vaule = 40
+\`\`\`
+
+\`\`\`text
+39 False
+Traceback (most recent call last):
+  File "main.py", line 11, in <module>
+    r.vaule = 40
+    ^^^^^^^
+AttributeError: 'Reading' object has no attribute 'vaule' and no __dict__ for setting new attributes. Did you mean: 'value'?
+\`\`\`
+
+Python 3.14 explains more than older versions: in the sandbox, which runs Python 3.12, the last line is just \`AttributeError: 'Reading' object has no attribute 'vaule'\`.
+
+Slots have two benefits. Typos in attribute names are caught at once, as with \`__setattr__\` above, but with no extra code. And each object is **smaller and faster**, because it doesn't carry a dictionary. When airwatch holds millions of readings in memory, that matters. You can measure it with \`tracemalloc\`, which counts the memory that Python allocates:
+
+\`\`\`python
+import tracemalloc
+
+
+class WithDict:
+    def __init__(self, code, time, value):
+        self.code, self.time, self.value = code, time, value
+
+
+class WithSlots:
+    __slots__ = ("code", "time", "value")
+
+    def __init__(self, code, time, value):
+        self.code, self.time, self.value = code, time, value
+
+
+for cls in (WithDict, WithSlots):
+    tracemalloc.start()
+    items = [cls("S01", "08:00", n) for n in range(100_000)]
+    size, _ = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    print(f"{cls.__name__}: {size / 100_000:.0f} bytes per object")
+\`\`\`
+
+On Adaeze's laptop this printed:
+
+\`\`\`text
+WithDict: 136 bytes per object
+WithSlots: 96 bytes per object
+\`\`\`
+
+Both figures include the list and the integer values, which are the same for both classes. The difference, 40 bytes or about 30%, is the saving per object. Exact numbers vary between Python versions: dictionaries for objects have become much more compact in recent versions, so the saving used to be even bigger.
+
+Slots have costs, too. Objects can't get new attributes, which is the point, but also gets in the way of some libraries and of \`weakref\` unless you add \`"__weakref__"\` to the slots. A subclass gets a \`__dict__\` again unless it declares \`__slots__\` too. Use slots for small classes with many objects. For dataclasses, \`@dataclass(slots=True)\` adds them for you.
+
+#### 10. airwatch: settings with a safety net
+
+Adaeze combines the ideas into a read-only settings object for airwatch, built from a configuration dictionary. Reading uses \`__getattr__\` with suggestions, and \`__setattr__\` stops anyone changing settings while the program runs:
+
+\`\`\`python
+import difflib
+
+
+class Settings:
+    __slots__ = ("_values",)
+
+    def __init__(self, values):
+        object.__setattr__(self, "_values", dict(values))
+
+    def __getattr__(self, name):
+        try:
+            return self._values[name]
+        except KeyError:
+            close = difflib.get_close_matches(name, self._values, n=1)
+            hint = f", did you mean {close[0]!r}?" if close else ""
+            raise AttributeError(f"no setting {name!r}{hint}") from None
+
+    def __setattr__(self, name, value):
+        raise AttributeError("settings are read-only; change the configuration file")
+
+    def __dir__(self):
+        return sorted(self._values)
+
+
+settings = Settings({"alert_limit": 15, "poll_seconds": 60, "units": "µg/m³"})
+print(dir(settings))
+print(getattr(settings, "units"), hasattr(settings, "colour"))
+settings.alert_limit = 99
+\`\`\`
+
+\`\`\`text
+['alert_limit', 'poll_seconds', 'units']
+µg/m³ False
+Traceback (most recent call last):
+  File "main.py", line 28, in <module>
+    settings.alert_limit = 99
+    ^^^^^^^^^^^^^^^^^^^^
+  File "main.py", line 19, in __setattr__
+    raise AttributeError("settings are read-only; change the configuration file")
+AttributeError: settings are read-only; change the configuration file
+\`\`\`
+
+Two details are worth a look. \`__init__\` uses \`object.__setattr__\` to store \`_values\`, because its own \`__setattr__\` refuses everything. And \`__dir__\` makes \`dir(settings)\`, and the autocompletion in a Python shell or notebook, show the real settings. \`hasattr\` works correctly because \`__getattr__\` raises \`AttributeError\`.
+
+#### Your turn
+
+1. Use \`vars()\` and \`setattr()\` to write \`update(obj, **changes)\`, which sets several attributes at once but raises \`AttributeError\` for any name the object doesn't already have.
+2. Add an \`on_heartbeat\` method to the \`Dispatcher\` and send it a heartbeat message. Then check what happens if a message has the type \`"__init__"\`, and explain why the prefix keeps the dispatcher safe.
+3. Use \`inspect.signature\` to write \`required(func)\`, which returns the names of a function's parameters that have no default.
+4. Write a class \`LoggedList\` that delegates to a list with \`__getattr__\`, prints the name of each method used, and also supports \`len()\` and \`for\` loops.
+5. Measure \`WithDict\` and \`WithSlots\` on your own computer, then try a dataclass with and without \`slots=True\`.
+
+#### Key points
+
+- Introspection means examining objects while the program runs: \`type\`, \`isinstance\`, \`vars\`, \`dir\`, \`callable\` and the \`inspect\` module.
+- \`getattr(obj, name, default)\`, \`setattr\`, \`hasattr\` and \`delattr\` work with attribute names held in strings.
+- \`getattr(self, f"on_{kind}", None)\` picks a method by name. A prefix keeps outside data from reaching other methods.
+- \`inspect.signature\` describes parameters, defaults and type hints; frameworks such as pytest and FastAPI rely on it.
+- \`__getattr__\` is called only when normal lookup fails; it must raise \`AttributeError\` for unknown names. It's ideal for delegation.
+- Special methods such as \`__len__\` are looked up on the class and skip \`__getattr__\`.
+- \`__getattribute__\` runs on every lookup and \`__setattr__\` on every assignment; call \`super()\` inside them to avoid endless recursion.
+- \`__slots__\` fixes an object's attributes, catches typos and saves memory; \`@dataclass(slots=True)\` adds them for you.`,
+            lecture_notes: `#### Key points
+- \`vars(obj)\` = \`obj.__dict__\`; \`dir(obj)\` = every reachable name; \`callable(x)\`.
+- \`getattr(obj, "name", default)\`, \`setattr(obj, "name", v)\`, \`hasattr\`, \`delattr\`.
+- Dispatch: \`method = getattr(self, f"on_{kind}", None)\`; a prefix limits what outside data can call.
+- \`inspect.signature(f)\`: \`.parameters[name].default\` / \`.kind\` / \`.annotation\`; \`p.empty\` means no default. Also \`getdoc\`, \`getmembers\`, \`getsource\`, \`isfunction\`, \`isclass\`.
+- \`__getattr__(self, name)\`: only when lookup fails; raise \`AttributeError\`; good for delegation and computed attributes.
+- Special methods bypass \`__getattr__\`: write \`__len__\`, \`__iter__\` and so on yourself.
+- \`__getattribute__\`: every lookup; use \`super().__getattribute__(name)\`.
+- \`__setattr__\`: every assignment; store with \`super().__setattr__(name, value)\` or \`object.__setattr__(self, ...)\`.
+- \`__dir__\` customises \`dir()\` and autocompletion.
+- \`__slots__ = ("a", "b")\`: no \`__dict__\`, fixed attributes, less memory; subclasses need their own \`__slots__\`; \`@dataclass(slots=True)\`.
+- \`tracemalloc.start()\`, \`get_traced_memory()\` → (current, peak) bytes.
+
+#### Words to know
+- **Metaprogramming:** writing code that inspects, changes or creates other code.
+- **Introspection:** examining objects, functions and classes while the program runs.
+- **Dynamic dispatch:** choosing which method to call while the program runs, for example by name.
+- **Signature:** a function's parameters, with their kinds, defaults and type hints.
+- **Delegation:** an object passing work on to another object that it wraps.
+- **\`__getattr__\`:** a method Python calls when an attribute can't be found normally.
+- **\`__slots__\`:** a class attribute listing the only attributes its objects can have, replacing the per-object dictionary.
+- **tracemalloc:** a standard module that measures the memory Python allocates.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_03_02',
+            section_id: 'sec_pya_03',
+            title: '3.2 Class decorators, __init_subclass__ and metaclasses',
+            type: 'article',
+            summary: 'See that classes are objects made by type, and follow every step of class creation. Customise classes with class decorators, register every subclass automatically with __init_subclass__, enforce interfaces with abstract base classes, and learn what metaclasses do and when not to use them. Then Adaeze builds a plugin system for her sensor drivers.',
+            implementation_tip: 'Choose the simplest tool that works: a class decorator for one class, __init_subclass__ for every subclass, and a metaclass only when nothing else can do the job.',
+            content: `### Class decorators, \`__init_subclass__\` and metaclasses
+
+In lesson 3.1 you inspected and controlled objects. This lesson goes one level up: code that **creates and changes classes**. You'll see that a class is an object like any other, made by calling \`type\`. Then you'll learn the three tools Python gives you to customise classes, from the simplest to the most powerful: **class decorators**, which change a class after it's made; **\`__init_subclass__\`**, which runs whenever someone subclasses your class; and **metaclasses**, which control how a class is created in the first place. You'll also meet **abstract base classes**, the everyday tool built on a metaclass. Adaeze uses these ideas to build a plugin system for airwatch's different sensor models, so that adding a new model means writing one class and nothing else.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Classes are objects
+
+A class is an object too. You can pass it to functions, store it in a dictionary, and add attributes to it. Its type is **\`type\`**:
+
+\`\`\`python
+class Sensor:
+    kind = "pm25"
+
+
+print(type(Sensor))
+print(Sensor.__name__, Sensor.__bases__)
+Sensor.maker = "AirSense"
+print(Sensor.maker)
+\`\`\`
+
+\`\`\`text
+<class 'type'>
+Sensor (<class 'object'>,)
+AirSense
+\`\`\`
+
+Calling \`type\` with **three** arguments creates a class directly, without a \`class\` statement: the name, a tuple of base classes, and a dictionary of attributes. These two definitions make the same class:
+
+\`\`\`python
+class Reading:
+    unit = "µg/m³"
+
+    def describe(self):
+        return f"{self.value} {self.unit}"
+
+
+def describe(self):
+    return f"{self.value} {self.unit}"
+
+
+Reading2 = type("Reading2", (object,), {"unit": "µg/m³", "describe": describe})
+
+r = Reading2()
+r.value = 41.5
+print(r.describe(), type(r).__name__)
+\`\`\`
+
+\`\`\`text
+41.5 µg/m³ Reading2
+\`\`\`
+
+You'll rarely call \`type\` like this yourself, but it shows what a \`class\` statement really does.
+
+#### 2. What happens when a class is created
+
+When Python runs a \`class\` statement, it goes through these steps:
+
+1. It runs the **class body** like a function, collecting every name defined in it (methods, class attributes) into a dictionary called the **namespace**.
+2. It calls the **metaclass**, which is \`type\` unless you choose another, as \`type(name, bases, namespace)\`. That creates the class object.
+3. It calls **\`__set_name__\`** on every descriptor in the namespace (lesson 2.2), and **\`__init_subclass__\`** on the parent class.
+4. It applies any **class decorators**, from the bottom up.
+5. It binds the class's name to the result.
+
+![The steps Python takes to create a class. First the class body runs and its names are collected into a namespace dictionary. Second, the metaclass, normally type, is called with the name, the base classes and the namespace, and creates the class object. Third, __set_name__ is called on each descriptor and __init_subclass__ on the parent class. Fourth, class decorators are applied from the bottom up. Finally the class name is bound to the result. Each step is labelled with the tool that can customise it: metaclass, __init_subclass__ and class decorator.](/lesson-images/python-3-advanced/class-creation.svg)
+
+Each of the three tools in this lesson hooks into a different step.
+
+#### 3. Class decorators
+
+A **class decorator** works just like a function decorator: it receives the class after it's created, and returns a class, usually the same one, changed. \`@dataclass\` is the famous example. Here's a small one that adds a \`__repr__\` built from the class's type hints:
+
+\`\`\`python
+def auto_repr(cls):
+    fields = list(cls.__annotations__)
+
+    def __repr__(self):
+        values = ", ".join(f"{f}={getattr(self, f)!r}" for f in fields)
+        return f"{type(self).__name__}({values})"
+
+    cls.__repr__ = __repr__
+    return cls
+
+
+@auto_repr
+class Station:
+    name: str
+    sensors: int
+
+    def __init__(self, name, sensors):
+        self.name = name
+        self.sensors = sensors
+
+
+print(Station("Market Road", 3))
+\`\`\`
+
+\`\`\`text
+Station(name='Market Road', sensors=3)
+\`\`\`
+
+A class decorator can also **register** a class, just as the decorators in lesson 2.1 registered functions:
+
+\`\`\`python
+EXPORTERS = {}
+
+
+def exporter(fmt):
+    def decorator(cls):
+        EXPORTERS[fmt] = cls
+        return cls
+    return decorator
+
+
+@exporter("csv")
+class CsvExporter:
+    def export(self, rows):
+        return "\\n".join(",".join(map(str, row)) for row in rows)
+
+
+@exporter("tsv")
+class TsvExporter:
+    def export(self, rows):
+        return "\\n".join("\\t".join(map(str, row)) for row in rows)
+
+
+print(sorted(EXPORTERS))
+print(EXPORTERS["csv"]().export([("S01", 41.5), ("S02", 12)]))
+\`\`\`
+
+\`\`\`text
+['csv', 'tsv']
+S01,41.5
+S02,12
+\`\`\`
+
+Class decorators are the simplest way to customise a class, and they're easy to read: the decorator is right there above the class. Their limit is that they only affect the class they're written on. Subclasses don't inherit the decoration.
+
+**Try it:** write a class decorator \`count_instances\` that adds a class attribute \`created\` and changes \`__init__\` so that it counts how many objects have been made.
+
+#### 4. \`__init_subclass__\`: a hook for subclasses
+
+Adaeze's network has sensors from several makers, and each model needs its own code to read and convert its data. She wants every new model class to be registered **automatically**, just by subclassing a base class. Since Python 3.6, a class can define **\`__init_subclass__\`**, which Python calls each time a **subclass** of it is created:
+
+\`\`\`python
+class Driver:
+    """Base class for sensor drivers. Subclasses register themselves."""
+
+    registry = {}
+
+    def __init_subclass__(cls, *, model, **kwargs):
+        super().__init_subclass__(**kwargs)
+        if model in Driver.registry:
+            raise TypeError(f"two drivers for model {model!r}")
+        cls.model = model
+        Driver.registry[model] = cls
+
+    def read(self, raw):
+        raise NotImplementedError
+
+
+class AirSense200(Driver, model="AS-200"):
+    def read(self, raw):
+        return float(raw)                    # sends micrograms per cubic metre
+
+
+class PolluTrack(Driver, model="PT-9"):
+    def read(self, raw):
+        return int(raw, 16) / 10             # sends tenths, in hexadecimal
+
+
+for model, raw in [("AS-200", "41.5"), ("PT-9", "1a2")]:
+    driver = Driver.registry[model]()
+    print(model, type(driver).__name__, driver.read(raw))
+\`\`\`
+
+\`\`\`text
+AS-200 AirSense200 41.5
+PT-9 PolluTrack 41.8
+\`\`\`
+
+A few things to notice:
+
+- \`__init_subclass__\` is automatically a class method: \`cls\` is the **new subclass**, not \`Driver\`.
+- Keyword arguments in the class line, such as \`model="AS-200"\`, are passed to \`__init_subclass__\`. Making \`model\` keyword-only and required means a driver without one is an error.
+- Calling \`super().__init_subclass__(**kwargs)\` keeps it working when several base classes each have one.
+
+Unlike a class decorator, the hook is inherited: **every** subclass, at any depth, is registered. And a newcomer to the code doesn't need to know about the registry at all. Writing \`class NewModel(Driver, model="X1"):\` is enough.
+
+#### 5. Abstract base classes
+
+\`Driver.read\` raises \`NotImplementedError\`, so a driver that forgets to write \`read\` only fails when \`read\` is called, perhaps weeks later, on a lamp post. **Abstract base classes**, from the \`abc\` module, catch the mistake earlier: a class with an unimplemented **abstract method** can't be instantiated at all.
+
+\`\`\`python
+from abc import ABC, abstractmethod
+
+
+class Driver(ABC):
+    @abstractmethod
+    def read(self, raw):
+        """Convert raw data from the sensor into µg/m³."""
+
+    def describe(self):
+        return f"{type(self).__name__} driver"
+
+
+class Forgetful(Driver):
+    pass
+
+
+class Working(Driver):
+    def read(self, raw):
+        return float(raw)
+
+
+print(Working().describe(), Working().read("12"))
+Forgetful()
+\`\`\`
+
+\`\`\`text
+Working driver 12.0
+Traceback (most recent call last):
+  File "main.py", line 23, in <module>
+    Forgetful()
+    ~~~~~~~~~^^
+TypeError: Can't instantiate abstract class Forgetful without an implementation for abstract method 'read'
+\`\`\`
+
+The error happens as soon as anyone tries to make a \`Forgetful\` object, with a message that says exactly what's missing. Abstract classes also document the **interface**: a reader can see at a glance which methods a driver must provide. \`collections.abc\` has ready-made ones, such as \`Sequence\` and \`Mapping\`, which also fill in extra methods for you when you implement the abstract ones.
+
+In Module 4 you'll meet **protocols**, which describe an interface for the type checker without needing inheritance at all.
+
+#### 6. Metaclasses
+
+So how does \`ABC\` stop a class from being instantiated? Through its **metaclass**. Just as an object is an instance of its class, a class is an instance of its **metaclass**. The default metaclass is \`type\`. A custom metaclass is a subclass of \`type\`, and it can change how classes are created, and how they behave.
+
+\`\`\`python
+class Strict(type):
+    """A metaclass that insists every public method has a docstring."""
+
+    def __new__(mcls, name, bases, namespace):
+        for attr, value in namespace.items():
+            if callable(value) and not attr.startswith("_") and not value.__doc__:
+                raise TypeError(f"{name}.{attr} needs a docstring")
+        return super().__new__(mcls, name, bases, namespace)
+
+
+class Exporter(metaclass=Strict):
+    def export(self, rows):
+        """Turn rows into text."""
+        return str(rows)
+
+
+print(type(Exporter).__name__)
+
+
+class Lazy(Exporter):
+    def export(self, rows):
+        return ""
+\`\`\`
+
+\`\`\`text
+Strict
+Traceback (most recent call last):
+  File "main.py", line 21, in <module>
+    class Lazy(Exporter):
+    ...<2 lines>...
+            return ""
+  File "main.py", line 7, in __new__
+    raise TypeError(f"{name}.{attr} needs a docstring")
+TypeError: Lazy.export needs a docstring
+\`\`\`
+
+\`Strict.__new__\` runs at step 2 of class creation, with the class's name, bases and namespace, **before** the class exists. It can check, add or change anything in the namespace. And because a class's metaclass is inherited, \`Lazy\` is checked too, even though it doesn't mention \`Strict\`.
+
+Metaclasses are used inside several important parts of Python and its libraries: \`abc.ABCMeta\` (the metaclass of \`ABC\`), \`enum.EnumType\` (which makes \`Color.RED\` work and stops new members being added), and the model classes of Django and SQLAlchemy.
+
+#### 7. Which tool should you use?
+
+Metaclasses are powerful, but they're the hardest of the three tools to read, and a class can only have one metaclass, so two libraries' metaclasses often can't be combined. The Python community's advice, from the core developer Tim Peters, is: *"Metaclasses are deeper magic than 99% of users should ever worry about."* Choose the simplest tool that does the job:
+
+| You want to... | Use |
+|---|---|
+| Change or register **one** class | A class decorator |
+| Change or register **every subclass** of a base class | \`__init_subclass__\` |
+| Insist that subclasses implement certain methods | \`abc.ABC\` and \`@abstractmethod\` |
+| Check one attribute's values | A property or a descriptor (lesson 2.2) |
+| Change how the class statement itself works, or how the class behaves as an object | A metaclass, rarely |
+
+And before any of these, ask whether you need metaprogramming at all. Code that writes code is harder to read, to debug and to check with a type checker. A plain dictionary of classes, written out by hand, is sometimes the best plugin system.
+
+#### 8. airwatch: a plugin system for drivers
+
+Adaeze builds the final version of her driver system. Each driver is an abstract class with a registry, and the registry is filled in by \`__init_subclass__\`. She also uses a class decorator to wrap every driver's \`read\` method so that impossible values are rejected, whichever driver produced them:
+
+\`\`\`python
+from abc import ABC, abstractmethod
+import functools
+
+
+class Driver(ABC):
+    registry = {}
+
+    def __init_subclass__(cls, *, model, **kwargs):
+        super().__init_subclass__(**kwargs)
+        cls.model = model
+        Driver.registry[model] = cls
+
+    @abstractmethod
+    def read(self, raw):
+        """Convert raw data from the sensor into µg/m³."""
+
+    @classmethod
+    def for_model(cls, model):
+        try:
+            return cls.registry[model]()
+        except KeyError:
+            known = ", ".join(sorted(cls.registry))
+            raise LookupError(f"no driver for {model!r} (known: {known})") from None
+
+
+def checked(cls):
+    """Wrap read() so that a result outside 0 to 1000 raises ValueError."""
+    original = cls.read
+
+    @functools.wraps(original)
+    def read(self, raw):
+        value = original(self, raw)
+        if not 0 <= value <= 1000:
+            raise ValueError(f"{cls.model} gave an impossible value: {value}")
+        return value
+
+    cls.read = read
+    return cls
+
+
+@checked
+class AirSense200(Driver, model="AS-200"):
+    def read(self, raw):
+        return float(raw)
+
+
+@checked
+class PolluTrack(Driver, model="PT-9"):
+    def read(self, raw):
+        return int(raw, 16) / 10
+
+
+print(Driver.for_model("PT-9").read("1a2"))
+print(Driver.for_model("AS-200").read("41.5"))
+for model, raw in [("AS-200", "-3"), ("XQ-1", "10")]:
+    try:
+        Driver.for_model(model).read(raw)
+    except (ValueError, LookupError) as e:
+        print(f"{type(e).__name__}: {e}")
+\`\`\`
+
+\`\`\`text
+41.8
+41.5
+ValueError: AS-200 gave an impossible value: -3.0
+LookupError: no driver for 'XQ-1' (known: AS-200, PT-9)
+\`\`\`
+
+Notice which tool does which job. \`__init_subclass__\` registers every driver, because that should happen to all of them, always. \`ABC\` makes sure each one has a \`read\` method. And the \`@checked\` decorator is written above each class, because it's a visible choice that a reader should be able to see.
+
+#### Your turn
+
+1. Use \`type()\` with three arguments to create a class \`Point\` with a class attribute \`dims = 2\` and a method \`origin(self)\` that returns \`(0, 0)\`.
+2. Write a class decorator \`frozen_after_init\` that makes setting attributes after \`__init__\` raise \`AttributeError\`.
+3. Add a driver for a new model to Adaeze's system, \`class Breathe(Driver, model="BR-1")\`, whose sensor sends values in milligrams per cubic metre (multiply by 1000). Check it's registered without changing any other code.
+4. What happens if you define a driver subclass without \`model=...\`? Read the error message and explain it.
+5. Write a metaclass that makes every class created with it record its own creation order in a class attribute \`order\` (1, 2, 3, ...). Then write the same thing with \`__init_subclass__\`. Which is clearer?
+
+#### Key points
+
+- Classes are objects whose type is \`type\`; \`type(name, bases, namespace)\` creates a class directly.
+- A \`class\` statement runs the body into a namespace, calls the metaclass, calls \`__set_name__\` and \`__init_subclass__\`, then applies class decorators.
+- A class decorator receives the finished class and returns it, changed or registered. It affects only the class it's written on.
+- \`__init_subclass__(cls, **kwargs)\` runs for every subclass, at any depth; keywords in the class line are passed to it. Call \`super().__init_subclass__(**kwargs)\`.
+- \`abc.ABC\` and \`@abstractmethod\` stop incomplete subclasses from being instantiated, and document the interface.
+- A metaclass is the class of a class; its \`__new__\` can inspect and change the namespace before the class exists. \`ABC\` and \`Enum\` use them.
+- Choose the simplest tool: decorator, then \`__init_subclass__\` or \`ABC\`, and a metaclass only when nothing else will do.`,
+            lecture_notes: `#### Key points
+- \`type(Cls)\` is \`type\`; \`type("Name", (Base,), {"attr": value, "method": func})\` makes a class.
+- Class creation: body → namespace; \`metaclass(name, bases, namespace)\`; \`__set_name__\`; parent's \`__init_subclass__\`; class decorators (bottom up); bind name.
+- Class decorator: \`def deco(cls): ...; return cls\`. Not inherited.
+- \`def __init_subclass__(cls, *, model, **kwargs): super().__init_subclass__(**kwargs); registry[model] = cls\`. Used as \`class X(Base, model="M"):\`.
+- \`class Base(ABC)\` + \`@abstractmethod\` → \`TypeError: Can't instantiate abstract class ...\` for incomplete subclasses.
+- Metaclass: \`class Meta(type): def __new__(mcls, name, bases, namespace): ...; return super().__new__(mcls, name, bases, namespace)\`; \`class X(metaclass=Meta)\`. Inherited by subclasses. One metaclass per class.
+- Uses: \`ABCMeta\`, \`EnumType\`, ORMs.
+- Order of preference: decorator → \`__init_subclass__\` / \`ABC\` → metaclass. Or no metaprogramming at all.
+
+#### Words to know
+- **Namespace:** the dictionary of names collected from a class body.
+- **Class decorator:** a callable that takes a class and returns a class.
+- **\`__init_subclass__\`:** a class method Python calls on a base class each time a subclass of it is created.
+- **Plugin:** a piece of code that adds a feature to a program without the program being changed.
+- **Abstract base class (ABC):** a class that defines methods subclasses must implement, and can't be instantiated itself.
+- **Abstract method:** a method marked with \`@abstractmethod\` that subclasses must override.
+- **Interface:** the set of methods and attributes that code relies on an object having.
+- **Metaclass:** the class of a class; \`type\` by default.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_03_03',
+            section_id: 'sec_pya_03',
+            title: '3.3 Practice lab: metaprogramming',
+            type: 'article',
+            summary: 'Ten exercises: predict attribute lookups, follow dotted attribute paths, replace an if chain with dispatch by name, build objects from dictionaries with inspect, write a read-only view, generate equality with a class decorator, register units with __init_subclass__, use the template method pattern, write your own cached_property, and build a tiny validation library. Hints and full solutions are at the end.',
+            implementation_tip: 'After each metaprogramming exercise, ask whether plain code would have been clearer. Knowing when not to use these tools is part of mastering them.',
+            content: `### Practice lab: metaprogramming
+
+This lab practises the skills from Module 3: introspection with \`vars\`, \`dir\`, \`getattr\` and \`inspect\`; dynamic attributes with \`__getattr__\`, \`__setattr__\` and \`__slots__\`; and creating and customising classes with class decorators, \`__init_subclass__\`, abstract base classes and metaclasses. The last exercise puts them together into a tiny version of the data-validation libraries you'll use in Module 10.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Predict the output.** Work out each line, then run it.
+
+\`\`\`python
+class Sensor:
+    kind = "pm25"
+
+    def __init__(self, code):
+        self.code = code
+
+
+s = Sensor("S01")
+print(vars(s))
+print("kind" in dir(s), "kind" in vars(s))
+print(getattr(s, "kind"), getattr(s, "colour", "grey"))
+s.kind = "no2"
+print(vars(s), Sensor.kind)
+\`\`\`
+
+*Hint:* \`vars\` shows only the object's own dictionary. Assigning to \`s.kind\` creates a new attribute on the object.
+
+**Exercise 2: Follow a path of attributes.** Write \`get_path(obj, path)\` that follows a dotted path such as \`"station.location.city"\`, and returns a default if any step is missing.
+
+\`\`\`python
+from types import SimpleNamespace
+
+sensor = SimpleNamespace(code="S01", station=SimpleNamespace(location=SimpleNamespace(city="Lagos")))
+print(get_path(sensor, "station.location.city"))
+print(get_path(sensor, "station.owner.name", default="?"))
+\`\`\`
+
+\`\`\`text
+Lagos
+?
+\`\`\`
+
+*Hint:* split the path on \`"."\` and call \`getattr\` for each part. \`SimpleNamespace\` is a handy class for quick objects with attributes.
+
+**Exercise 3: Replace an \`if\` chain.** Rewrite this function as a class \`Converter\` whose \`convert(value, how)\` method picks a method named \`how\` with \`getattr\`, and raises \`ValueError\` listing the conversions available for an unknown one.
+
+\`\`\`python
+def convert(value, how):
+    if how == "c_to_f":
+        return value * 9 / 5 + 32
+    elif how == "f_to_c":
+        return (value - 32) * 5 / 9
+    elif how == "mg_to_ug":
+        return value * 1000
+    raise ValueError(how)
+\`\`\`
+
+*Hint:* to list the conversions, look for methods whose names contain \`"_to_"\`, using \`dir(self)\`.
+
+#### Core
+
+**Exercise 4: Objects from dictionaries.** Write \`from_dict(cls, data)\`, which creates an object of any class from a dictionary. It uses \`inspect.signature(cls)\` to pass only the keys that \`__init__\` accepts, ignores the others, and raises \`TypeError\` listing every required parameter that's missing.
+
+\`\`\`python
+class Station:
+    def __init__(self, name, lat, lon, height=0):
+        self.name, self.lat, self.lon, self.height = name, lat, lon, height
+
+
+row = {"name": "Market Road", "lat": 6.45, "lon": 3.39, "notes": "on a roof"}
+print(vars(from_dict(Station, row)))
+from_dict(Station, {"name": "Harbour"})
+\`\`\`
+
+\`\`\`text
+{'name': 'Market Road', 'lat': 6.45, 'lon': 3.39, 'height': 0}
+Traceback (most recent call last):
+  ...
+TypeError: Station is missing: lat, lon
+\`\`\`
+
+*Hint:* \`inspect.signature(cls)\` describes \`__init__\` without \`self\`. A parameter is required when \`p.default is p.empty\`.
+
+**Exercise 5: A read-only view.** Write \`ReadOnly(obj)\`, a wrapper that lets code read any attribute of \`obj\` and call its methods, but raises \`AttributeError\` on any attempt to set an attribute. It should also support \`len()\` when the wrapped object does.
+
+\`\`\`python
+readings = ReadOnly(Series([38, 41, 45]))
+print(readings.values, readings.mean(), len(readings))
+readings.values = []
+\`\`\`
+
+\`\`\`text
+[38, 41, 45] 41.333333333333336 3
+Traceback (most recent call last):
+  ...
+AttributeError: read-only view: can't set 'values'
+\`\`\`
+
+*Hint:* store the wrapped object with \`object.__setattr__\`, because your own \`__setattr__\` refuses everything. Write a \`Series\` class with \`values\`, \`mean()\` and \`__len__\` to test it.
+
+**Exercise 6: Equality from \`__init__\`.** Write a class decorator \`value_object\` that reads the parameter names of a class's \`__init__\`, and adds \`__eq__\`, \`__hash__\` and \`__repr__\` that use the attributes with those names.
+
+\`\`\`python
+@value_object
+class Reading:
+    def __init__(self, code, time, value):
+        self.code, self.time, self.value = code, time, value
+
+
+a = Reading("S01", "08:00", 38)
+print(a, a == Reading("S01", "08:00", 38), len({a, Reading("S01", "08:00", 38)}))
+\`\`\`
+
+\`\`\`text
+Reading(code='S01', time='08:00', value=38) True 1
+\`\`\`
+
+*Hint:* \`list(inspect.signature(cls.__init__).parameters)[1:]\` gives the names after \`self\`.
+
+**Exercise 7: Units that register themselves.** Write a base class \`Unit\` whose subclasses register themselves with \`__init_subclass__\`, giving a symbol and a factor to convert to a base unit: \`class Microgram(Unit, symbol="µg", factor=1)\`, \`class Milligram(Unit, symbol="mg", factor=1000)\` and \`class Nanogram(Unit, symbol="ng", factor=0.001)\`. Then write \`convert(value, from_symbol, to_symbol)\`.
+
+\`\`\`python
+print(convert(0.0415, "mg", "µg"))
+print(convert(41.5, "µg", "ng"))
+print(convert(1, "kg", "µg"))
+\`\`\`
+
+\`\`\`text
+41.5
+41500.0
+Traceback (most recent call last):
+  ...
+KeyError: "unknown unit 'kg' (known: mg, ng, µg)"
+\`\`\`
+
+*Hint:* convert to the base unit first (multiply by the factor), then from it (divide). Round to avoid floating-point noise.
+
+#### Challenge
+
+**Exercise 8: The template method.** Write an abstract base class \`Exporter\` with an abstract method \`format_row(row)\` and a concrete method \`export(rows, header)\`, which formats the header and every row and joins them with newlines. Add two subclasses: \`CsvExporter\` and \`MarkdownExporter\`, which makes a Markdown table with a \`| --- |\` line after the header. Show that a subclass without \`format_row\` can't be created.
+
+\`\`\`python
+rows = [("S01", 41.5), ("S02", 12.0)]
+print(MarkdownExporter().export(rows, header=("code", "pm25")))
+\`\`\`
+
+\`\`\`text
+| code | pm25 |
+| --- | --- |
+| S01 | 41.5 |
+| S02 | 12.0 |
+\`\`\`
+
+*Hint:* \`export\` can call a second, overridable method, \`after_header(header)\`, which returns \`None\` by default. Only \`MarkdownExporter\` needs to override it.
+
+**Exercise 9: Your own \`cached_property\`.** Write a descriptor \`cached\`, used as a decorator on a method. The first time the attribute is read, it calls the method and stores the result **in the object's \`__dict__\`** under the same name. Every later read must find the value there, without calling the descriptor at all. Prove it by counting calls.
+
+\`\`\`python
+class Report:
+    def __init__(self, values):
+        self.values = values
+
+    @cached
+    def total(self):
+        print("  adding up...")
+        return sum(self.values)
+
+
+r = Report([38, 41, 45])
+print(r.total)
+print(r.total)
+print("total" in vars(r))
+\`\`\`
+
+\`\`\`text
+  adding up...
+124
+124
+True
+\`\`\`
+
+*Hint:* think about the lookup order from lesson 2.2. If your descriptor has only \`__get__\`, it's a non-data descriptor, so a value in the object's \`__dict__\` with the same name wins.
+
+**Exercise 10: A tiny validation library.** Write a base class \`Model\`. Its subclasses declare fields with type hints, and \`__init_subclass__\` gives each subclass an \`__init__\` that only accepts keyword arguments with those names, checks each value's type with \`isinstance\`, and converts \`int\` to \`float\` where a \`float\` is expected. Unknown or missing fields are errors.
+
+\`\`\`python
+class Reading(Model):
+    code: str
+    value: float
+
+
+print(vars(Reading(code="S01", value=41)))
+Reading(code="S01", value="high")
+\`\`\`
+
+\`\`\`text
+{'code': 'S01', 'value': 41.0}
+Traceback (most recent call last):
+  ...
+TypeError: Reading.value must be float, not str
+\`\`\`
+
+*Hint:* \`cls.__annotations__\` maps each field name to its type. Write one \`__init__\` function inside \`__init_subclass__\`, and assign it with \`cls.__init__ = __init__\`. This is a tiny version of what pydantic does, which FastAPI uses in Module 10.
+
+#### Solutions
+
+Try every exercise before you read its solution. When your answer is different, check whether it still works: there's usually more than one good solution.
+
+**Exercise 1.**
+
+\`\`\`python
+class Sensor:
+    kind = "pm25"
+
+    def __init__(self, code):
+        self.code = code
+
+
+s = Sensor("S01")
+print(vars(s))
+print("kind" in dir(s), "kind" in vars(s))
+print(getattr(s, "kind"), getattr(s, "colour", "grey"))
+s.kind = "no2"
+print(vars(s), Sensor.kind)
+\`\`\`
+
+\`\`\`text
+{'code': 'S01'}
+True False
+pm25 grey
+{'code': 'S01', 'kind': 'no2'} pm25
+\`\`\`
+
+\`kind\` lives on the class, so \`dir\` finds it but \`vars\` doesn't. Setting \`s.kind\` doesn't change the class attribute: it creates a new attribute on \`s\` that **hides** the class one, for this object only.
+
+**Exercise 2.**
+
+\`\`\`python
+from types import SimpleNamespace
+
+_MISSING = object()
+
+
+def get_path(obj, path, default=None):
+    for part in path.split("."):
+        obj = getattr(obj, part, _MISSING)
+        if obj is _MISSING:
+            return default
+    return obj
+
+
+sensor = SimpleNamespace(code="S01", station=SimpleNamespace(location=SimpleNamespace(city="Lagos")))
+print(get_path(sensor, "station.location.city"))
+print(get_path(sensor, "station.owner.name", default="?"))
+\`\`\`
+
+\`\`\`text
+Lagos
+?
+\`\`\`
+
+\`_MISSING\` is a **sentinel**: a unique object that can't be confused with a real value. Using \`None\` as the marker would go wrong for an attribute whose real value is \`None\`. Compare it with \`is\`, as with every singleton.
+
+**Exercise 3.**
+
+\`\`\`python
+class Converter:
+    def convert(self, value, how):
+        method = getattr(self, how, None) if "_to_" in how else None
+        if method is None:
+            raise ValueError(f"unknown conversion {how!r}; choose from: {', '.join(self.available())}")
+        return method(value)
+
+    def available(self):
+        return [name for name in dir(self) if "_to_" in name and not name.startswith("_")]
+
+    def c_to_f(self, value):
+        return value * 9 / 5 + 32
+
+    def f_to_c(self, value):
+        return (value - 32) * 5 / 9
+
+    def mg_to_ug(self, value):
+        return value * 1000
+
+
+c = Converter()
+print(c.convert(20, "c_to_f"), c.convert(0.0415, "mg_to_ug"))
+print(c.convert(1, "c_to_k"))
+\`\`\`
+
+\`\`\`text
+68.0 41.5
+Traceback (most recent call last):
+  File "main.py", line 23, in <module>
+    print(c.convert(1, "c_to_k"))
+          ~~~~~~~~~^^^^^^^^^^^^^
+  File "main.py", line 5, in convert
+    raise ValueError(f"unknown conversion {how!r}; choose from: {', '.join(self.available())}")
+ValueError: unknown conversion 'c_to_k'; choose from: c_to_f, f_to_c, mg_to_ug
+\`\`\`
+
+Requiring \`"_to_"\` in the name works like the \`on_\` prefix in the lesson: \`convert(1, "available")\` or \`convert(1, "__init__")\` can't reach other methods. Adding a conversion now means adding one method, and the error message updates itself.
+
+**Exercise 4.**
+
+\`\`\`python
+import inspect
+
+
+def from_dict(cls, data):
+    params = inspect.signature(cls).parameters
+    missing = [n for n, p in params.items() if p.default is p.empty and n not in data]
+    if missing:
+        raise TypeError(f"{cls.__name__} is missing: {', '.join(missing)}")
+    return cls(**{k: v for k, v in data.items() if k in params})
+
+
+class Station:
+    def __init__(self, name, lat, lon, height=0):
+        self.name, self.lat, self.lon, self.height = name, lat, lon, height
+
+
+row = {"name": "Market Road", "lat": 6.45, "lon": 3.39, "notes": "on a roof"}
+print(vars(from_dict(Station, row)))
+from_dict(Station, {"name": "Harbour"})
+\`\`\`
+
+\`\`\`text
+{'name': 'Market Road', 'lat': 6.45, 'lon': 3.39, 'height': 0}
+Traceback (most recent call last):
+  File "main.py", line 19, in <module>
+    from_dict(Station, {"name": "Harbour"})
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "main.py", line 8, in from_dict
+    raise TypeError(f"{cls.__name__} is missing: {', '.join(missing)}")
+TypeError: Station is missing: lat, lon
+\`\`\`
+
+Calling \`Station(name="Harbour")\` directly would also fail, but only with the first missing argument. Collecting all of them first gives a more useful message for someone fixing a data file.
+
+**Exercise 5.**
+
+\`\`\`python
+class ReadOnly:
+    def __init__(self, target):
+        object.__setattr__(self, "_target", target)
+
+    def __getattr__(self, name):
+        return getattr(self._target, name)
+
+    def __setattr__(self, name, value):
+        raise AttributeError(f"read-only view: can't set {name!r}")
+
+    def __len__(self):
+        return len(self._target)
+
+
+class Series:
+    def __init__(self, values):
+        self.values = values
+
+    def mean(self):
+        return sum(self.values) / len(self.values)
+
+    def __len__(self):
+        return len(self.values)
+
+
+readings = ReadOnly(Series([38, 41, 45]))
+print(readings.values, readings.mean(), len(readings))
+readings.values = []
+\`\`\`
+
+\`\`\`text
+[38, 41, 45] 41.333333333333336 3
+Traceback (most recent call last):
+  File "main.py", line 28, in <module>
+    readings.values = []
+    ^^^^^^^^^^^^^^^
+  File "main.py", line 9, in __setattr__
+    raise AttributeError(f"read-only view: can't set {name!r}")
+AttributeError: read-only view: can't set 'values'
+\`\`\`
+
+The view protects the **attributes** of the object, but not their contents: \`readings.values.append(99)\` still changes the list, because \`readings.values\` returns the real list. A complete read-only view would have to wrap the values it returns too. That's why immutable data, such as tuples and frozen dataclasses, is the more reliable way to stop changes.
+
+**Exercise 6.**
+
+\`\`\`python
+import inspect
+
+
+def value_object(cls):
+    fields = list(inspect.signature(cls.__init__).parameters)[1:]
+
+    def key(self):
+        return tuple(getattr(self, f) for f in fields)
+
+    def __eq__(self, other):
+        if type(other) is not type(self):
+            return NotImplemented
+        return key(self) == key(other)
+
+    def __hash__(self):
+        return hash(key(self))
+
+    def __repr__(self):
+        args = ", ".join(f"{f}={getattr(self, f)!r}" for f in fields)
+        return f"{cls.__name__}({args})"
+
+    cls.__eq__, cls.__hash__, cls.__repr__ = __eq__, __hash__, __repr__
+    return cls
+
+
+@value_object
+class Reading:
+    def __init__(self, code, time, value):
+        self.code, self.time, self.value = code, time, value
+
+
+a = Reading("S01", "08:00", 38)
+print(a, a == Reading("S01", "08:00", 38), len({a, Reading("S01", "08:00", 38)}))
+\`\`\`
+
+\`\`\`text
+Reading(code='S01', time='08:00', value=38) True 1
+\`\`\`
+
+This is the heart of what \`@dataclass\` does. The real one reads type hints instead of \`__init__\`, writes \`__init__\` too, and builds the methods' source code as text and compiles it, which makes them a little faster.
+
+**Exercise 7.**
+
+\`\`\`python
+class Unit:
+    units = {}
+
+    def __init_subclass__(cls, *, symbol, factor, **kwargs):
+        super().__init_subclass__(**kwargs)
+        cls.symbol, cls.factor = symbol, factor
+        Unit.units[symbol] = cls
+
+
+class Microgram(Unit, symbol="µg", factor=1):
+    pass
+
+
+class Milligram(Unit, symbol="mg", factor=1000):
+    pass
+
+
+class Nanogram(Unit, symbol="ng", factor=0.001):
+    pass
+
+
+def convert(value, from_symbol, to_symbol):
+    try:
+        source, target = Unit.units[from_symbol], Unit.units[to_symbol]
+    except KeyError as e:
+        raise KeyError(f"unknown unit {e.args[0]!r} (known: {', '.join(sorted(Unit.units))})") from None
+    return round(value * source.factor / target.factor, 9)
+
+
+print(convert(0.0415, "mg", "µg"))
+print(convert(41.5, "µg", "ng"))
+print(convert(1, "kg", "µg"))
+\`\`\`
+
+\`\`\`text
+41.5
+41500.0
+Traceback (most recent call last):
+  File "main.py", line 32, in <module>
+    print(convert(1, "kg", "µg"))
+          ~~~~~~~^^^^^^^^^^^^^^^
+  File "main.py", line 26, in convert
+    raise KeyError(f"unknown unit {e.args[0]!r} (known: {', '.join(sorted(Unit.units))})") from None
+KeyError: "unknown unit 'kg' (known: mg, ng, µg)"
+\`\`\`
+
+Without \`round\`, \`0.0415 * 1000\` gives \`41.49999999999999\`. Rounding to 9 decimal places hides the floating-point noise without losing any real precision for these units. Notice that \`"µg"\` sorts after the plain letters: \`sorted\` orders strings by their Unicode code points, and \`µ\` comes after \`z\`.
+
+**Exercise 8.**
+
+\`\`\`python
+from abc import ABC, abstractmethod
+
+
+class Exporter(ABC):
+    def export(self, rows, header):
+        lines = [self.format_row(header)]
+        extra = self.after_header(header)
+        if extra is not None:
+            lines.append(extra)
+        lines += [self.format_row(row) for row in rows]
+        return "\\n".join(lines)
+
+    @abstractmethod
+    def format_row(self, row): ...
+
+    def after_header(self, header):
+        return None
+
+
+class CsvExporter(Exporter):
+    def format_row(self, row):
+        return ",".join(map(str, row))
+
+
+class MarkdownExporter(Exporter):
+    def format_row(self, row):
+        return "| " + " | ".join(map(str, row)) + " |"
+
+    def after_header(self, header):
+        return "| " + " | ".join("---" for _ in header) + " |"
+
+
+class Broken(Exporter):
+    pass
+
+
+rows = [("S01", 41.5), ("S02", 12.0)]
+print(MarkdownExporter().export(rows, header=("code", "pm25")))
+print(CsvExporter().export(rows, header=("code", "pm25")))
+Broken()
+\`\`\`
+
+\`\`\`text
+| code | pm25 |
+| --- | --- |
+| S01 | 41.5 |
+| S02 | 12.0 |
+code,pm25
+S01,41.5
+S02,12.0
+Traceback (most recent call last):
+  File "main.py", line 40, in <module>
+    Broken()
+    ~~~~~~^^
+TypeError: Can't instantiate abstract class Broken without an implementation for abstract method 'format_row'
+\`\`\`
+
+This shape has a name: the **template method** pattern. The base class's \`export\` fixes the overall steps, and subclasses fill in the details. \`after_header\` is a **hook**: an optional step with a default that does nothing.
+
+**Exercise 9.**
+
+\`\`\`python
+class cached:
+    def __init__(self, func):
+        self.func = func
+
+    def __set_name__(self, owner, name):
+        self.name = name
+
+    def __get__(self, obj, objtype=None):
+        if obj is None:
+            return self
+        value = self.func(obj)
+        obj.__dict__[self.name] = value
+        return value
+
+
+class Report:
+    def __init__(self, values):
+        self.values = values
+
+    @cached
+    def total(self):
+        print("  adding up...")
+        return sum(self.values)
+
+
+r = Report([38, 41, 45])
+print(r.total)
+print(r.total)
+print("total" in vars(r))
+\`\`\`
+
+\`\`\`text
+  adding up...
+124
+124
+True
+\`\`\`
+
+\`cached\` has no \`__set__\`, so it's a non-data descriptor. On the first read, nothing called \`total\` is in the object's dictionary, so the lookup reaches the class and calls \`__get__\`, which stores the result in the object's dictionary. On every later read, step 2 of the lookup finds it there first, and the descriptor isn't involved at all, so it costs no more than a normal attribute. That's exactly how \`functools.cached_property\` works. To recalculate, \`del r.total\` removes the stored value.
+
+**Exercise 10.**
+
+\`\`\`python
+class Model:
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        fields = dict(cls.__annotations__)
+
+        def __init__(self, **values):
+            unknown = values.keys() - fields.keys()
+            missing = fields.keys() - values.keys()
+            if unknown or missing:
+                raise TypeError(f"{cls.__name__}: unknown {sorted(unknown)}, missing {sorted(missing)}")
+            for name, kind in fields.items():
+                value = values[name]
+                if kind is float and type(value) is int:
+                    value = float(value)
+                if not isinstance(value, kind):
+                    raise TypeError(f"{cls.__name__}.{name} must be {kind.__name__}, not {type(value).__name__}")
+                setattr(self, name, value)
+
+        cls.__init__ = __init__
+
+
+class Reading(Model):
+    code: str
+    value: float
+
+
+print(vars(Reading(code="S01", value=41)))
+Reading(code="S01", value="high")
+\`\`\`
+
+\`\`\`text
+{'code': 'S01', 'value': 41.0}
+Traceback (most recent call last):
+  File "main.py", line 28, in <module>
+    Reading(code="S01", value="high")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "main.py", line 16, in __init__
+    raise TypeError(f"{cls.__name__}.{name} must be {kind.__name__}, not {type(value).__name__}")
+TypeError: Reading.value must be float, not str
+\`\`\`
+
+\`fields\` and \`cls\` are captured by the closure, so each subclass gets its own \`__init__\` with its own fields. \`type(value) is int\` rather than \`isinstance(value, int)\` stops \`True\` being turned into \`1.0\`, because \`bool\` is a subclass of \`int\`. Real libraries do far more: nested models, lists of models, optional fields, defaults and clear messages for every error at once. In Module 4 you'll use pydantic, which does all of that, and in Module 10 FastAPI uses it to check every web request.
+
+#### Key points
+
+- \`vars\` shows an object's own attributes; \`dir\` everything reachable. Setting an attribute on an object hides a class attribute of the same name.
+- Use a sentinel object, compared with \`is\`, when \`None\` could be a real value.
+- \`getattr\` with a name prefix or pattern turns an \`if\` chain into a safe, extensible dispatcher.
+- \`inspect.signature\` lets generic code call any class or function correctly.
+- \`__getattr__\` delegation passes reads through; a read-only view protects attributes, not the objects they hold.
+- Class decorators and \`__init_subclass__\` can add methods built as closures, such as \`__eq__\`, \`__hash__\` and \`__init__\`.
+- Abstract base classes suit the template method pattern: the base fixes the steps, subclasses fill them in.
+- A non-data descriptor that stores its result in the object's \`__dict__\` runs only once: that's \`cached_property\`.`,
+            lecture_notes: `#### Key points
+- Object attribute hides class attribute of the same name; \`vars\` vs \`dir\`.
+- Sentinel: \`_MISSING = object()\`, \`getattr(obj, name, _MISSING) is _MISSING\`.
+- Safe dispatch: only names with a prefix or pattern (\`on_\`, \`_to_\`).
+- \`inspect.signature(cls).parameters\`: required if \`p.default is p.empty\`. Pass only known keys: \`{k: v for k, v in data.items() if k in params}\`.
+- Read-only proxy: \`object.__setattr__(self, "_target", t)\` in \`__init__\`; \`__getattr__\` delegates; \`__setattr__\` raises.
+- Value-object decorator: build \`__eq__\`/\`__hash__\`/\`__repr__\` from field names, assign onto the class.
+- Registry with arguments: \`__init_subclass__(cls, *, symbol, factor, **kwargs)\`.
+- Template method: abstract \`format_row\`, concrete \`export\`; hooks with default \`None\`.
+- \`cached\`: non-data descriptor storing in \`obj.__dict__[self.name]\`; \`functools.cached_property\`.
+- Mini-model: fields from \`cls.__annotations__\`; generated \`__init__\` checks names and types.
+
+#### Words to know
+- **Sentinel:** a unique object used as a marker, such as "no value found", that can't be confused with real data.
+- **SimpleNamespace:** a class from \`types\` that makes simple objects with whatever attributes you pass it.
+- **Template method:** a pattern where a base class method fixes the steps of a job and subclasses fill in some of them.
+- **Hook:** an optional step a subclass can override, with a default that does nothing.
+- **cached_property:** a descriptor that computes a value on first access and stores it on the object.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_03_04',
+            section_id: 'sec_pya_03',
+            title: '3.4 Module 3 quiz',
+            type: 'quiz',
+            summary: 'Five questions on introspection, dynamic attributes and creating classes. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_11',
+                lesson_id: 'les_pya_03_04',
+                question: 'When does Python call a class’s __getattr__ method?',
+                options: [
+                  'On every attribute access, before anything else',
+                  'Only when the normal attribute lookup fails',
+                  'Only when an attribute is being set',
+                  'Only when the object is printed',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_12',
+                lesson_id: 'les_pya_03_04',
+                question: 'What does __slots__ = ("code", "value") do?',
+                options: [
+                  'Makes the two attributes read-only once __init__ has finished',
+                  'Sorts the attributes alphabetically',
+                  'Fixes the attributes and removes the per-object __dict__',
+                  'Creates two class attributes set to None',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_13',
+                lesson_id: 'les_pya_03_04',
+                question: 'class AirSense(Driver, model="AS-200"): where does model="AS-200" go?',
+                options: [
+                  'To AirSense.__init__ when objects are made',
+                  'To the metaclass’s __call__ method',
+                  'It becomes a global variable called model',
+                  'To Driver.__init_subclass__',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_14',
+                lesson_id: 'les_pya_03_04',
+                question: 'What does inheriting from abc.ABC with an @abstractmethod give you?',
+                options: [
+                  'Subclasses missing the method can’t be instantiated',
+                  'The method runs faster in every subclass',
+                  'The class is frozen, so no attributes can be added later',
+                  'The method is hidden from dir()',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_15',
+                lesson_id: 'les_pya_03_04',
+                question: 'What is a metaclass?',
+                options: [
+                  'A class with no methods at all',
+                  'The class of a class, type by default',
+                  'A class that can only have one object',
+                  'A class defined inside another class',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_04',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 4: Typing in depth',
+        position: 5,
+        lessons: [
+          {
+            id: 'les_pya_04_01',
+            section_id: 'sec_pya_04',
+            title: '4.1 Generics, protocols and typed decorators',
+            type: 'article',
+            summary: 'Go beyond simple hints. Write generic functions and classes with Python 3.12’s type parameter syntax, name types with the type statement, and limit type variables with bounds and constraints. Learn why list[int] isn’t a list[float] (variance), describe functions with Callable, match objects by behaviour with protocols, and keep a decorated function’s signature with ParamSpec.',
+            implementation_tip: 'For parameters, ask for the least you need: Sequence, Iterable or Mapping instead of list or dict. Your functions accept more, and the checker stops complaining about variance.',
+            content: `### Generics, protocols and typed decorators
+
+In Python 2 you added type hints such as \`code: str\` and \`-> float\` to your functions, and let Pyright, the type checker built into VS Code, check them. Simple hints catch many mistakes. But they quickly run out of words: how do you say "this function returns the same type as the items in the list it's given", or "this accepts any object with a \`read\` method", or "this decorator keeps the function's parameters"? This lesson teaches the tools for exactly those situations: **generics**, written with Python 3.12's new type parameter syntax; **variance**, which explains a confusing error about \`list[int]\` and \`list[float]\`; **callable types**; **protocols**, which describe what an object can do rather than what class it is; and **\`ParamSpec\`**, which lets decorators keep their function's signature. Adaeze uses them to make airwatch's sensor code checkable from end to end.
+
+Do this lesson in VS Code, so you can see the type checker's messages. The code itself also runs in the ReactJav sandbox, but the sandbox doesn't check types.
+
+#### 1. Why type hints, again?
+
+Type hints don't change what code does: Python ignores them while running it. Their value comes from **tools** that read them. A type checker such as **Pyright** (built into VS Code's Python extension as Pylance) or **mypy** reads the whole program and reports mistakes before you run anything. Here's a bug that only shows up when this line finally runs:
+
+\`\`\`python
+def mean(values: list[float]) -> float:
+    return sum(values) / len(values)
+
+
+readings = ["41.5", "38.0"]     # strings straight from a CSV file
+print(mean(readings))
+\`\`\`
+
+Running it crashes deep inside \`mean\`, with \`TypeError: unsupported operand type(s) for +: 'int' and 'str'\`. Pyright reports the real problem, on the line where it happens, without running anything:
+
+\`\`\`text
+main.py:6:12 - error: Argument of type "list[str]" cannot be assigned to parameter "values" of type "list[float]" in function "mean"
+    "list[str]" is not assignable to "list[float]"
+\`\`\`
+
+You can run Pyright from the terminal too, which is how you'd check a whole project in continuous integration (Module 10): \`uv add --dev pyright\`, then \`uv run pyright\`. The messages in this lesson come from Pyright 1.1.414. The wording changes a little between versions.
+
+#### 2. Generic functions
+
+Here's a small function that returns the first item of a sequence. What should its return type be?
+
+\`\`\`python
+from collections.abc import Sequence
+from typing import Any
+
+
+def first(items: Sequence[Any]) -> Any:
+    return items[0]
+\`\`\`
+
+\`Any\` switches type checking off: the checker allows anything with an \`Any\` value, so \`first(["S01"]) + 1\` would pass, and crash later. What we mean is "whatever type the items are, the result is that type". That's a **type variable**. Since Python 3.12, you declare one in square brackets after the function's name:
+
+\`\`\`python
+from collections.abc import Sequence
+from typing import reveal_type
+
+
+def first[T](items: Sequence[T]) -> T:
+    return items[0]
+
+
+code = first(["S01", "S02"])
+value = first([41.5, 38.0])
+reveal_type(code)
+reveal_type(value)
+print(code.upper(), value + 1)
+\`\`\`
+
+\`\`\`text
+Runtime type is 'str'
+Runtime type is 'float'
+S01 42.5
+\`\`\`
+
+\`[T]\` says that \`first\` is **generic** in a type \`T\`. For each call, the checker works out what \`T\` is from the argument, and the result has that type. \`reveal_type\` is a debugging tool: the type checker reports the type it has worked out, and at run time it prints the actual type. Pyright reports:
+
+\`\`\`text
+main.py:11:13 - information: Type of "code" is "str"
+main.py:12:13 - information: Type of "value" is "float"
+\`\`\`
+
+So the checker knows that \`code\` is a \`str\` and \`value\` a \`float\`, and would catch \`code + 1\`. Delete the \`reveal_type\` lines when you're done with them.
+
+Before Python 3.12, you created type variables separately, and you'll still see this style in older code:
+
+\`\`\`python
+from collections.abc import Sequence
+from typing import TypeVar
+
+T = TypeVar("T")
+
+
+def first(items: Sequence[T]) -> T:
+    return items[0]
+\`\`\`
+
+#### 3. Generic classes and type aliases
+
+Classes can be generic too. Adaeze's airwatch keeps a window of the most recent readings, and the same class could hold numbers, \`Reading\` objects or anything else:
+
+\`\`\`python
+class Window[T]:
+    """The most recent \`size\` items."""
+
+    def __init__(self, size: int) -> None:
+        self.size = size
+        self.items: list[T] = []
+
+    def add(self, item: T) -> None:
+        self.items.append(item)
+        if len(self.items) > self.size:
+            self.items.pop(0)
+
+    def latest(self) -> T | None:
+        return self.items[-1] if self.items else None
+
+
+pm25 = Window[float](3)
+for v in [38.0, 41.5, 45.0, 52.0]:
+    pm25.add(v)
+print(pm25.items, pm25.latest())
+\`\`\`
+
+\`\`\`text
+[41.5, 45.0, 52.0] 52.0
+\`\`\`
+
+\`Window[float](3)\` creates a window whose \`T\` is \`float\`. Every method then knows it: \`pm25.latest()\` is a \`float | None\`, and \`pm25.add("high")\` is reported:
+
+\`\`\`text
+main.py:21:10 - error: Argument of type "Literal['high']" cannot be assigned to parameter "item" of type "float" in function "add"
+\`\`\`
+
+Built-in collections work the same way: \`list[float]\` is the generic class \`list\` with its type parameter set to \`float\`.
+
+When a type is long, or used in many places, give it a name with a **\`type\` statement** (also new in Python 3.12). Aliases can be generic too:
+
+\`\`\`python
+type Reading = tuple[str, float]
+type Pair[T] = tuple[T, T]
+
+
+def strongest(readings: list[Reading]) -> Reading:
+    return max(readings, key=lambda r: r[1])
+
+
+def swap[T](pair: Pair[T]) -> Pair[T]:
+    return pair[1], pair[0]
+
+
+print(strongest([("S01", 41.5), ("S02", 52.0)]), swap((1, 2)))
+\`\`\`
+
+\`\`\`text
+('S02', 52.0) (2, 1)
+\`\`\`
+
+#### 4. Bounds and constraints
+
+Sometimes \`T\` can't be just anything. A function that returns the larger of two values needs values that can be compared with \`>\`. You can put a **bound** on a type variable, after a colon: \`T\` must then be that type, or a subtype of it. Or you can give **constraints**, a tuple of the only types allowed:
+
+\`\`\`python
+def total[N: (int, float)](values: list[N]) -> N:
+    result = values[0]
+    for v in values[1:]:
+        result += v
+    return result
+
+
+print(total([1, 2, 3]), total([1.5, 2.5]))
+\`\`\`
+
+\`\`\`text
+6 4.0
+\`\`\`
+
+With the constraints \`(int, float)\`, a list of integers gives an \`int\` and a list of floats a \`float\`, and a list of strings is an error. In the next section you'll see a bound that uses a protocol.
+
+#### 5. Variance: why \`list[int]\` isn't a \`list[float]\`
+
+This error surprises nearly everyone the first time:
+
+\`\`\`python
+def average(values: list[float]) -> float:
+    return sum(values) / len(values)
+
+
+counts: list[int] = [3, 4, 5]
+print(average(counts))
+\`\`\`
+
+The code runs perfectly, and the type checker already accepts an \`int\` wherever a \`float\` is expected. Yet Pyright reports:
+
+\`\`\`text
+main.py:6:15 - error: Argument of type "list[int]" cannot be assigned to parameter "values" of type "list[float]" in function "average"
+    "list[int]" is not assignable to "list[float]"
+      Type parameter "_T@list" is invariant, but "int" is not the same as "float"
+      Consider switching from "list" to "Sequence" which is covariant (reportArgumentType)
+\`\`\`
+
+The reason: a list can be **changed**. If \`average\` were allowed to receive a \`list[int]\` as a \`list[float]\`, it could legally \`values.append(0.5)\`, and the caller's list of integers would suddenly contain a float. So \`list\` is **invariant**: \`list[int]\` and \`list[float]\` aren't compatible in either direction.
+
+A **read-only** view has no such problem. \`Sequence\` (from \`collections.abc\`) has no \`append\`, so a \`Sequence[int]\` can safely be used as a \`Sequence[float]\`. It's **covariant**. The fix is the one the message suggests, and it's good advice in general: **ask for the least you need**. A function that only reads a collection should accept \`Sequence\` (indexable, such as lists and tuples), \`Iterable\` (anything you can loop over) or \`Mapping\` (read-only dictionaries):
+
+\`\`\`python
+from collections.abc import Sequence
+
+
+def average(values: Sequence[float]) -> float:
+    return sum(values) / len(values)
+
+
+counts: list[int] = [3, 4, 5]
+print(average(counts), average((1.5, 2.5)))
+\`\`\`
+
+\`\`\`text
+4.0 2.0
+\`\`\`
+
+It now accepts a list of ints, and tuples too. Return types are the opposite: **promise the most you can**, such as \`list[float]\` rather than \`Sequence[float]\`, so that callers can use all of a list's methods.
+
+![Invariance and covariance. On the left, a list of ints and a list of floats are joined by a crossed-out arrow labelled invariant, because a function given a list of floats could append 0.5 to what is really a list of ints. On the right, a Sequence of ints has an arrow to a Sequence of floats labelled covariant, because a Sequence is read-only. A rule at the bottom says: accept the least you need, such as Sequence, Iterable or Mapping, and return the most you can, such as list.](/lesson-images/python-3-advanced/variance.svg)
+
+#### 6. Callable types
+
+To say that a parameter is a function, use **\`Callable[[argument types], return type]\`** from \`collections.abc\`:
+
+\`\`\`python
+from collections.abc import Callable, Sequence
+
+
+def flag(values: Sequence[float], check: Callable[[float], bool]) -> list[bool]:
+    return [check(v) for v in values]
+
+
+def too_high(value: float) -> bool:
+    return value > 15
+
+
+print(flag([12.0, 41.5], too_high))
+print(flag([12.0, 41.5], lambda v: v > 40))
+\`\`\`
+
+\`\`\`text
+[False, True]
+[False, True]
+\`\`\`
+
+Any function, lambda or callable object with the right signature fits. Passing \`str.isdigit\`, which needs a string, is reported:
+
+\`\`\`text
+main.py:14:26 - error: Argument of type "(self: str) -> bool" cannot be assigned to parameter "check" of type "(float) -> bool" in function "flag"
+    Type "(self: str) -> bool" is not assignable to type "(float) -> bool"
+      Parameter 1: type "float" is incompatible with type "str"
+\`\`\`
+
+**Try it:** write \`apply_all(value: float, steps: Sequence[Callable[[float], float]]) -> float\`, which passes a value through each function in turn, and call it with two lambdas.
+
+#### 7. Protocols: types by behaviour
+
+airwatch polls sensors from several makers. Their classes have nothing in common except a \`code\` attribute and a \`read()\` method. Should they all inherit from one base class? Often they can't: some come from other people's libraries. Python's usual answer is **duck typing**: "if it walks like a duck and quacks like a duck, it's a duck". Code just calls \`read()\` and doesn't care about the class.
+
+A **protocol** brings duck typing to the type checker. It describes the attributes and methods an object must have, and **any** class that has them matches, without inheriting from anything. This is called **structural typing**:
+
+\`\`\`python
+from typing import Protocol, runtime_checkable
+
+
+@runtime_checkable
+class Readable(Protocol):
+    code: str
+
+    def read(self) -> float: ...
+
+
+class AirSense:
+    def __init__(self, code: str) -> None:
+        self.code = code
+
+    def read(self) -> float:
+        return 41.5
+
+
+class WeatherStation:
+    def __init__(self, code: str) -> None:
+        self.code = code
+
+    def temperature(self) -> float:
+        return 27.0
+
+
+def poll(sensors: list[Readable]) -> dict[str, float]:
+    return {s.code: s.read() for s in sensors}
+
+
+print(poll([AirSense("S01"), AirSense("S02")]))
+print(isinstance(AirSense("S01"), Readable), isinstance(WeatherStation("W1"), Readable))
+\`\`\`
+
+\`\`\`text
+{'S01': 41.5, 'S02': 41.5}
+True False
+\`\`\`
+
+\`AirSense\` never mentions \`Readable\`, but it matches, so \`poll\` accepts it. \`WeatherStation\` has no \`read\` method, and the checker says exactly that when you pass one to \`poll\`:
+
+\`\`\`text
+main.py:33:7 - error: Argument of type "list[WeatherStation]" cannot be assigned to parameter "sensors" of type "list[Readable]" in function "poll"
+    "WeatherStation" is incompatible with protocol "Readable"
+      "read" is not present (reportArgumentType)
+\`\`\`
+
+The \`...\` body of \`read\` is normal in a protocol: it only describes the method. \`@runtime_checkable\` lets you use \`isinstance\` with the protocol too, but at run time it only checks that the methods **exist**, not their types.
+
+The standard library has many ready-made protocols, such as \`collections.abc.Iterable\`, \`Sized\` and \`Hashable\`, and \`typing.SupportsFloat\`. Protocols also make good **bounds**: \`def largest[T: SupportsLessThan](items: list[T]) -> T\` for your own protocol with a \`__lt__\` method.
+
+Protocols or abstract base classes (lesson 3.2)? Use an ABC when you own the classes and want them to inherit shared code, and want an error when an incomplete subclass is created. Use a protocol to describe what **your** code needs from objects that might come from anywhere.
+
+#### 8. Typing decorators with \`ParamSpec\`
+
+Decorators are hard to type. Here's the obvious attempt, using \`Callable[..., Any]\`, which means "any callable at all":
+
+\`\`\`python
+import functools
+from collections.abc import Callable
+from typing import Any
+
+
+def logged_loose(func: Callable[..., Any]) -> Callable[..., Any]:
+    @functools.wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        print(f"calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+
+@logged_loose
+def read_loose(code: str, retries: int = 3) -> float:
+    return 41.5
+\`\`\`
+
+It runs, but the type checker has lost everything it knew about \`read_loose\`: its type is now \`(...) -> Any\`, so \`read_loose(42)\` passes the check, and its result is \`Any\`. A **parameter specification**, written \`**P\` in the type parameters, captures **all** of a function's parameters at once, and \`R\` captures its return type:
+
+\`\`\`python
+import functools
+from collections.abc import Callable
+
+
+def logged[**P, R](func: Callable[P, R]) -> Callable[P, R]:
+    @functools.wraps(func)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+        print(f"calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+
+@logged
+def read_sensor(code: str, retries: int = 3) -> float:
+    return 41.5
+
+
+print(read_sensor("S01"))
+\`\`\`
+
+\`\`\`text
+calling read_sensor
+41.5
+\`\`\`
+
+The signature reads: "\`logged\` takes a function with parameters \`P\` that returns \`R\`, and returns a function with the **same** parameters and return type". Now the checker still knows \`read_sensor\`'s full signature:
+
+\`\`\`text
+information: Type of "read_loose" is "(...) -> Any"
+information: Type of "read_sensor" is "(code: str, retries: int = 3) -> float"
+error: Argument of type "Literal[42]" cannot be assigned to parameter "code" of type "str"
+\`\`\`
+
+For a decorator with arguments, such as \`retry(times=3)\`, only the innermost function needs the type parameters: \`def retry(times: int) -> Callable[[Callable[P, R]], Callable[P, R]]\` with \`[**P, R]\` declared on \`retry\` itself.
+
+#### 9. airwatch: typed polling
+
+Adaeze puts the pieces together: a protocol for sensors, a generic window for results, and a typed decorator that she can trust not to hide mistakes:
+
+\`\`\`python
+import functools
+from collections.abc import Callable, Iterable
+from typing import Protocol
+
+
+class Readable(Protocol):
+    code: str
+
+    def read(self) -> float: ...
+
+
+class Window[T]:
+    def __init__(self, size: int) -> None:
+        self.size = size
+        self.items: list[T] = []
+
+    def add(self, item: T) -> None:
+        self.items = (self.items + [item])[-self.size:]
+
+
+def counted[**P, R](func: Callable[P, R]) -> Callable[P, R]:
+    calls = 0
+
+    @functools.wraps(func)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+        nonlocal calls
+        calls += 1
+        print(f"  poll #{calls}")
+        return func(*args, **kwargs)
+    return wrapper
+
+
+class AirSense:
+    def __init__(self, code: str, values: Iterable[float]) -> None:
+        self.code = code
+        self._values = iter(values)
+
+    def read(self) -> float:
+        return next(self._values)
+
+
+@counted
+def poll(sensors: Iterable[Readable], into: dict[str, Window[float]]) -> None:
+    for s in sensors:
+        into.setdefault(s.code, Window[float](2)).add(s.read())
+
+
+windows: dict[str, Window[float]] = {}
+sensors = [AirSense("S01", [38, 41, 45]), AirSense("S02", [12, 9, 14])]
+for _ in range(3):
+    poll(sensors, windows)
+print({code: w.items for code, w in windows.items()})
+\`\`\`
+
+\`\`\`text
+  poll #1
+  poll #2
+  poll #3
+{'S01': [41, 45], 'S02': [9, 14]}
+\`\`\`
+
+Pyright checks this whole program without a single error. If Adaeze later passes a weather station to \`poll\`, or adds a string to a window of floats, it will say so before the code ever reaches a lamp post.
+
+#### Your turn
+
+1. Write a generic function \`last[T](items: Sequence[T]) -> T | None\` that returns \`None\` for an empty sequence, and use \`reveal_type\` on two calls with different types.
+2. Make \`Window\` generic in Python's older style with \`TypeVar\` and \`Generic[T]\`, and check that it behaves the same.
+3. Change a function of yours that takes \`list[float]\` but only reads it so that it takes \`Sequence[float]\`. Show that the checker now accepts a tuple.
+4. Write a protocol \`Closeable\` with a \`close() -> None\` method, and a function \`close_all(things: Iterable[Closeable])\`. Pass it an open file and an object of your own class.
+5. Type the \`retry(times)\` decorator from lesson 2.1 with \`ParamSpec\`, and check with \`reveal_type\` that the decorated function keeps its signature.
+
+#### Key points
+
+- Type checkers such as Pyright read hints and report mistakes before the code runs; Python itself ignores hints.
+- \`def f[T](items: Sequence[T]) -> T\` declares a type variable; the checker works out \`T\` at each call. \`reveal_type\` shows what it has worked out.
+- Classes can be generic (\`class Window[T]:\`), and \`type Name = ...\` creates type aliases, also generic ones.
+- Bounds (\`[T: Base]\`) and constraints (\`[N: (int, float)]\`) limit what a type variable can be.
+- \`list\` is invariant because it can be changed; read-only \`Sequence\`, \`Iterable\` and \`Mapping\` are covariant. Accept the least you need; return the most you can.
+- \`Callable[[float], bool]\` describes a function's signature.
+- A \`Protocol\` describes the methods and attributes an object needs; any class that has them matches, without inheritance.
+- \`[**P, R]\` with \`Callable[P, R]\`, \`P.args\` and \`P.kwargs\` lets a decorator keep the decorated function's signature.`,
+            lecture_notes: `#### Key points
+- Hints are ignored at run time; Pyright/Pylance and mypy check them. \`uv run pyright\` in the terminal.
+- \`Any\` turns checking off. Prefer type variables.
+- 3.12+: \`def first[T](items: Sequence[T]) -> T\`, \`class Window[T]:\`, \`type Reading = tuple[str, float]\`, \`type Pair[T] = tuple[T, T]\`. Older: \`T = TypeVar("T")\`, \`Generic[T]\`.
+- \`from typing import reveal_type\` (3.11+): checker reports the inferred type; at run time prints it.
+- Bound \`[T: Base]\`; constraints \`[N: (int, float)]\`.
+- Invariant: \`list\`, \`dict\`, \`set\` (mutable). Covariant: \`Sequence\`, \`Iterable\`, \`Mapping\`, \`tuple\`. Parameters: least you need. Returns: most you can.
+- \`Callable[[float], bool]\` from \`collections.abc\`.
+- \`class Readable(Protocol): code: str; def read(self) -> float: ...\` — structural typing. \`@runtime_checkable\` → \`isinstance\` checks only that members exist.
+- Protocol vs ABC: protocol for what your code needs from any object; ABC for a family of classes you own.
+- Decorators: \`def deco[**P, R](func: Callable[P, R]) -> Callable[P, R]\`; wrapper \`(*args: P.args, **kwargs: P.kwargs) -> R\`.
+
+#### Words to know
+- **Type checker:** a tool that reads type hints and reports mistakes without running the code.
+- **Generic:** a function or class that works with many types, described by a type variable.
+- **Type variable:** a placeholder for a type, such as \`T\`, worked out separately for each use.
+- **Type alias:** a name for a type, created with the \`type\` statement.
+- **Bound:** a limit saying a type variable must be a particular type or one of its subtypes.
+- **Invariant / covariant:** whether \`C[Sub]\` can be used as \`C[Base]\`: never for invariant types, always for covariant ones.
+- **Duck typing:** using an object according to what it can do, not what class it is.
+- **Protocol:** a class describing the attributes and methods an object needs, matched by structure rather than inheritance.
+- **ParamSpec:** a type parameter, written \`**P\`, that stands for all of a function's parameters.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_04_02',
+            section_id: 'sec_pya_04',
+            title: '4.2 Precise types, strict checking and runtime validation',
+            type: 'article',
+            summary: 'Say exactly what you mean with Literal, TypedDict, NewType and Final. See how the checker narrows types through if and match, make it report unhandled cases with assert_never, and describe functions with several signatures with @overload. Turn on strict mode and use escape hatches carefully. Then validate outside data at run time with pydantic models, constraints and clear error reports.',
+            implementation_tip: 'Type hints can’t see data from outside your program. Validate it with pydantic the moment it arrives, and the type checker can trust everything after that point.',
+            content: `### Precise types, strict checking and runtime validation
+
+Lesson 4.1 gave you ways to describe **families** of types. This lesson is about being **precise**: saying a value can only be one of three strings, that a dictionary from JSON has exactly these keys, that a function returns a different type depending on what you pass it, or that every case of a status has been handled. You'll learn how type checkers **narrow** types through \`if\` and \`match\`, how to turn on **strict** checking for a whole project, and when to escape from the checker on purpose. Finally, you'll tackle the gap that type hints can't close: data arriving from outside your program, which no type checker can see. For that you'll use **pydantic**, which checks real data against your types while the program runs. Adaeze uses all of these to make sure airwatch's incoming sensor messages are what they claim to be.
+
+Do this lesson in VS Code, so you can see the type checker's messages. The code runs in the ReactJav sandbox too, including pydantic.
+
+#### 1. \`Literal\`: exact values
+
+A sensor's status is a string, but not just **any** string: only \`"active"\`, \`"offline"\` or \`"calibrating"\`. **\`Literal\`** says exactly that:
+
+\`\`\`python
+from typing import Literal
+
+type Status = Literal["active", "offline", "calibrating"]
+
+
+def set_status(code: str, status: Status) -> str:
+    return f"{code} is now {status}"
+
+
+print(set_status("S01", "offline"))
+\`\`\`
+
+\`\`\`text
+S01 is now offline
+\`\`\`
+
+A typo such as \`set_status("S01", "broken")\` on line 11 is caught at once:
+
+\`\`\`text
+main.py:11:19 - error: Argument of type "Literal['broken']" cannot be assigned to parameter "status" of type "Status" in function "set_status"
+    Type "Literal['broken']" is not assignable to type "Status"
+      "Literal['broken']" is not assignable to type "Literal['active']"
+      "Literal['broken']" is not assignable to type "Literal['offline']"
+      "Literal['broken']" is not assignable to type "Literal['calibrating']" (reportArgumentType)
+\`\`\`
+
+\`Literal\` is ideal for a small set of fixed options, especially where the values come straight from JSON or a command line. An \`Enum\` (Python 2) is better when the options need behaviour or methods of their own.
+
+#### 2. \`TypedDict\`: dictionaries with known keys
+
+Adaeze's sensors send their readings as JSON. \`json.loads\` returns plain dictionaries, and a hint of \`dict[str, Any]\` tells the checker almost nothing. A **\`TypedDict\`** describes a dictionary with fixed keys, each with its own type:
+
+\`\`\`python
+import json
+from typing import NotRequired, TypedDict
+
+
+class ReadingMessage(TypedDict):
+    code: str
+    value: float
+    battery: NotRequired[int]
+
+
+def parse(text: str) -> ReadingMessage:
+    data: ReadingMessage = json.loads(text)
+    return data
+
+
+msg = parse('{"code": "S01", "value": 41.5}')
+print(msg["code"], msg["value"], msg.get("battery", "unknown"))
+\`\`\`
+
+\`\`\`text
+S01 41.5 unknown
+\`\`\`
+
+At run time, \`msg\` is an ordinary dictionary. But the checker now knows its keys: \`msg["value"]\` is a \`float\`, and a misspelled key on line 18, \`msg["vaule"]\`, is reported before it can cause a \`KeyError\`:
+
+\`\`\`text
+main.py:18:7 - error: Could not access item in TypedDict
+    "vaule" is not a defined key in "ReadingMessage" (reportGeneralTypeIssues)
+\`\`\`
+
+\`NotRequired\` marks a key that may be missing, so the checker makes you use \`.get()\` or check \`"battery" in msg\` first.
+
+There's a catch, and it's important. \`data: ReadingMessage = json.loads(text)\` is a **promise** you make to the checker, not a check. \`json.loads\` returns \`Any\`, which the checker accepts as anything. If a sensor sends \`{"code": 7}\`, nothing complains until the bad value causes trouble somewhere else. You'll fix that properly with pydantic in section 8.
+
+#### 3. Narrowing
+
+When a value can be one of several types, the checker **narrows** it as your code tests it. After \`if value is None: return\`, it knows \`value\` isn't \`None\`; inside \`if isinstance(value, str):\`, it knows \`value\` is a \`str\`:
+
+\`\`\`python
+from typing import reveal_type
+
+
+def describe(value: float | str | None) -> str:
+    if value is None:
+        return "no reading"
+    reveal_type(value)
+    if isinstance(value, str):
+        return f"error code {value.upper()}"
+    reveal_type(value)
+    return f"{value:.1f} µg/m³"
+
+
+print(describe(None), describe("e4"), describe(41.52), sep=" | ")
+\`\`\`
+
+\`\`\`text
+Runtime type is 'str'
+Runtime type is 'float'
+Runtime type is 'float'
+no reading | error code E4 | 41.5 µg/m³
+\`\`\`
+
+The type checker reports what it knows at each \`reveal_type\`:
+
+\`\`\`text
+main.py:7:17 - information: Type of "value" is "float | str"
+main.py:10:17 - information: Type of "value" is "float | int"
+\`\`\`
+
+So \`value.upper()\` is allowed only where \`value\` must be a string. (The second line says \`float | int\` because a \`float\` hint also accepts \`int\`s, as you saw in lesson 4.1.) Narrowing works with \`is None\`, \`isinstance\`, \`==\` against literals, \`in\`, \`callable\`, and \`match\` statements.
+
+#### 4. Exhaustive checks with \`assert_never\`
+
+When you handle every option of a \`Literal\` or an \`Enum\` in turn, you want the checker to tell you if someone adds a new option later and forgets to handle it. **\`assert_never\`** does that. If the code can reach it, there's a case you haven't handled:
+
+\`\`\`python
+from typing import Literal, assert_never
+
+type Status = Literal["active", "offline", "calibrating", "retired"]
+
+
+def light(status: Status) -> str:
+    match status:
+        case "active":
+            return "green"
+        case "offline":
+            return "red"
+        case "calibrating":
+            return "amber"
+        case _:
+            assert_never(status)
+
+
+print(light("active"))
+\`\`\`
+
+\`\`\`text
+green
+\`\`\`
+
+Someone has added \`"retired"\` to \`Status\`, but not to \`light\`. The checker notices that \`status\` could still be \`"retired"\` when it reaches the last case:
+
+\`\`\`text
+main.py:15:26 - error: Argument of type "Literal['retired']" cannot be assigned to parameter "arg" of type "Never" in function "assert_never"
+    Type "Literal['retired']" is not assignable to type "Never" (reportArgumentType)
+\`\`\`
+
+**\`Never\`** is the type with no values at all. Once every option is handled, \`status\` has been narrowed to \`Never\`, and the error disappears. At run time, \`assert_never\` raises an \`AssertionError\` if it's ever reached.
+
+**Try it:** add \`case "retired": return "grey"\` and check that the error goes away.
+
+#### 5. Overloads
+
+Some functions return a different type depending on their arguments. Adaeze's \`parse\` takes a single raw value or a list of them:
+
+\`\`\`python
+from typing import overload, reveal_type
+
+
+@overload
+def parse(raw: str) -> float: ...
+@overload
+def parse(raw: list[str]) -> list[float]: ...
+def parse(raw: str | list[str]) -> float | list[float]:
+    if isinstance(raw, str):
+        return float(raw)
+    return [float(r) for r in raw]
+
+
+one = parse("41.5")
+many = parse(["41.5", "38"])
+reveal_type(one)
+reveal_type(many)
+print(one, many)
+\`\`\`
+
+\`\`\`text
+Runtime type is 'float'
+Runtime type is 'list'
+41.5 [41.5, 38.0]
+\`\`\`
+
+Without the overloads, both results would have the type \`float | list[float]\`, and the caller would have to check which it got. The \`@overload\` signatures, with \`...\` bodies, are only for the checker. They describe each way of calling the function. The last definition, without \`@overload\`, is the real one that runs:
+
+\`\`\`text
+main.py:16:13 - information: Type of "one" is "float"
+main.py:17:13 - information: Type of "many" is "list[float]"
+\`\`\`
+
+Often a simpler design is better: two functions, \`parse_one\` and \`parse_many\`, need no overloads at all.
+
+#### 6. \`NewType\` and \`Final\`
+
+Two more small tools. **\`NewType\`** creates a distinct type for the checker from an existing one. A sensor code is a \`str\`, but not every string is a sensor code:
+
+\`\`\`python
+from typing import Final, NewType
+
+SensorCode = NewType("SensorCode", str)
+WHO_PM25_LIMIT: Final = 15
+
+
+def location(code: SensorCode) -> str:
+    return {"S01": "Market Road"}.get(code, "unknown")
+
+
+s01 = SensorCode("S01")
+print(location(s01), type(s01).__name__)
+\`\`\`
+
+\`\`\`text
+Market Road str
+\`\`\`
+
+At run time, \`SensorCode("S01")\` is just the string \`"S01"\`, with no cost at all. But the checker now insists that only values deliberately made into sensor codes are passed. **\`Final\`** marks a name that must never be reassigned. Adding these two lines at the end gives two errors:
+
+\`\`\`python
+location("S01")
+WHO_PM25_LIMIT = 25
+\`\`\`
+
+Pyright reports:
+
+\`\`\`text
+main.py:13:10 - error: Argument of type "Literal['S01']" cannot be assigned to parameter "code" of type "SensorCode" in function "location"
+main.py:14:1 - error: "WHO_PM25_LIMIT" is declared as Final and cannot be reassigned (reportGeneralTypeIssues)
+\`\`\`
+
+#### 7. Strict mode, and escaping the checker
+
+By default, Pyright doesn't complain about code **without** hints: it just knows less about it. For a project you want fully checked, turn on **strict mode**, in \`pyproject.toml\`:
+
+\`\`\`toml
+[tool.pyright]
+typeCheckingMode = "strict"
+\`\`\`
+
+Strict mode reports every function parameter without a hint, and every place where a type is **unknown**. This untyped function:
+
+\`\`\`python
+def scale(values, factor=2):
+    return [v * factor for v in values]
+\`\`\`
+
+gets six errors in strict mode, starting with:
+
+\`\`\`text
+main.py:1:11 - error: Type annotation is missing for parameter "values" (reportMissingParameterType)
+main.py:1:19 - error: Type annotation is missing for parameter "factor" (reportMissingParameterType)
+\`\`\`
+
+A good way to work is strict mode for new code, and \`"standard"\` (the default) for older code that you're adding hints to gradually. You can also turn strict mode on for single files with a \`# pyright: strict\` comment at the top.
+
+Sometimes you know more than the checker, or a library has no type hints. There are three escape hatches, from best to worst:
+
+- **\`typing.cast(SensorCode, value)\`** tells the checker "trust me, this is a \`SensorCode\`". It does nothing at run time.
+- **\`# type: ignore[code]\`** at the end of a line silences one error, named by its code, such as \`# pyright: ignore[reportArgumentType]\`. Always give the code, so other errors on that line are still reported.
+- **\`Any\`** switches checking off for a value altogether. Use it as little as possible: \`Any\` spreads, because everything computed from an \`Any\` is \`Any\` too.
+
+Each one is a place where a bug can hide. Leave a comment explaining why.
+
+#### 8. Runtime validation with pydantic
+
+Type hints only describe what the code **expects**. Data from outside, such as JSON from a sensor, rows from a CSV file, or a request to a web API, can be anything at all, and the type checker can't see it. The answer is to **validate it at the boundary**: check the data the moment it enters the program, and turn it into objects you can trust from then on.
+
+**pydantic** is the most widely used library for this. It's what FastAPI uses, in Module 10. Install it with \`uv add pydantic\`. You describe the data as a class with type hints, and pydantic checks and converts real data against it:
+
+\`\`\`python
+from datetime import datetime
+
+from pydantic import BaseModel, Field, ValidationError
+
+
+class Reading(BaseModel):
+    code: str = Field(pattern=r"^S\\d{2}$")
+    time: datetime
+    value: float = Field(ge=0, le=1000)
+    battery: int | None = None
+
+
+r = Reading.model_validate({"code": "S01", "time": "2026-03-12T08:00:00", "value": "41.5"})
+print(r)
+print(r.value + 1, r.time.hour)
+print(r.model_dump_json())
+\`\`\`
+
+\`\`\`text
+code='S01' time=datetime.datetime(2026, 3, 12, 8, 0) value=41.5 battery=None
+42.5 8
+{"code":"S01","time":"2026-03-12T08:00:00","value":41.5,"battery":null}
+\`\`\`
+
+A lot happened here:
+
+- \`"41.5"\` was **converted** to the float \`41.5\`, and the time string to a real \`datetime\`. pydantic converts values when the conversion is safe and obvious, which is what you want for data from JSON or a form.
+- \`Field(ge=0, le=1000)\` adds **constraints**: the value must be greater than or equal to 0, and at most 1000. \`pattern\` checks a string with a regular expression.
+- \`battery\` has a default, so it's optional.
+- \`model_dump_json()\` turns the object back into JSON.
+
+When the data is wrong, pydantic reports **every** problem at once, with the field, the reason and the value it got:
+
+\`\`\`python
+try:
+    Reading.model_validate({"code": "X1", "time": "yesterday", "value": -3})
+except ValidationError as e:
+    print(e)
+\`\`\`
+
+\`\`\`text
+3 validation errors for Reading
+code
+  String should match pattern '^S\\d{2}$' [type=string_pattern_mismatch, input_value='X1', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_mismatch
+time
+  Input should be a valid datetime or date, input is too short [type=datetime_from_date_parsing, input_value='yesterday', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/datetime_from_date_parsing
+value
+  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-3, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal
+\`\`\`
+
+The web addresses include pydantic's version number, so yours may show a different version. Best of all, the type checker understands pydantic models too: \`r.value\` is a \`float\` to Pyright, and \`Reading(code="S01")\` without a time is reported as a missing argument.
+
+![Where type checking and validation happen. Outside the program, on the left, are sensors, files and web requests, sending data of unknown shape. At the boundary, pydantic validates and converts the data into typed objects, rejecting bad data with clear errors. Inside the program, on the right, the type checker guarantees that the typed objects are used correctly. A caption says: validate at the edges, trust the types inside.](/lesson-images/python-3-advanced/validate-boundary.svg)
+
+#### 9. airwatch: from raw message to trusted reading
+
+Adaeze's message handler now has a clear shape. Raw JSON comes in; pydantic turns it into a \`Reading\`, or reports exactly what's wrong; and everything after that point works with typed, checked objects:
+
+\`\`\`python
+from typing import Literal
+
+from pydantic import BaseModel, Field, ValidationError
+
+type Level = Literal["good", "moderate", "unhealthy", "hazardous"]
+
+
+class Reading(BaseModel):
+    code: str = Field(pattern=r"^S\\d{2}$")
+    value: float = Field(ge=0, le=1000)
+
+
+def level(value: float) -> Level:
+    if value <= 15:
+        return "good"
+    if value <= 35:
+        return "moderate"
+    if value <= 75:
+        return "unhealthy"
+    return "hazardous"
+
+
+def handle(raw: str) -> str:
+    try:
+        reading = Reading.model_validate_json(raw)
+    except ValidationError as e:
+        problems = "; ".join(f"{err['loc'][0]}: {err['msg']}" for err in e.errors())
+        return f"rejected ({problems})"
+    return f"{reading.code}: {reading.value} µg/m³, {level(reading.value)}"
+
+
+for raw in ['{"code": "S01", "value": 41.5}', '{"code": "S02", "value": 9}', '{"code": "S3", "value": "lots"}']:
+    print(handle(raw))
+\`\`\`
+
+\`\`\`text
+S01: 41.5 µg/m³, unhealthy
+S02: 9.0 µg/m³, good
+rejected (code: String should match pattern '^S\\d{2}$'; value: Input should be a valid number, unable to parse string as a number)
+\`\`\`
+
+\`model_validate_json\` parses and validates in one step. \`e.errors()\` gives each problem as a dictionary, so the message can be shaped however you like. And the \`level\` function's return type is checked: if Adaeze adds a fifth level, she'll have to add it to \`Level\` too, and any code that handles levels with \`assert_never\` will tell her what else needs updating. (The cut-off values here are examples, not an official air-quality index.)
+
+#### Your turn
+
+1. Give \`set_status\` a third parameter, \`reason: Literal["maintenance", "fault"] | None = None\`, and check that the checker rejects other reasons.
+2. Write a \`TypedDict\` for a station message with a name, a list of sensor codes and an optional height. Write a function that returns the number of sensors.
+3. Rewrite \`light\` with an \`Enum\` instead of a \`Literal\`, keeping \`assert_never\`. Add a member and watch the checker's error.
+4. Turn on strict mode in a project of your own, and fix or explain the first five errors it reports.
+5. Add a \`time: datetime\` field to Adaeze's pydantic \`Reading\`, and a validator check that it isn't in the future. Look up \`field_validator\` in pydantic's documentation to do it.
+
+#### Key points
+
+- \`Literal["a", "b"]\` allows only those exact values; \`type Status = ...\` gives it a name.
+- \`TypedDict\` describes dictionaries with fixed keys; \`NotRequired\` marks optional ones. Annotating \`json.loads(...)\` is a promise, not a check.
+- The checker narrows unions through \`is None\`, \`isinstance\`, \`==\`, \`in\` and \`match\`.
+- \`assert_never\` in the last case makes the checker report any unhandled option; \`Never\` has no values.
+- \`@overload\` describes several signatures of one function; only the last, undecorated definition runs.
+- \`NewType\` makes a distinct type at no run-time cost; \`Final\` forbids reassignment.
+- Strict mode (\`typeCheckingMode = "strict"\`) reports missing hints and unknown types. Escape hatches, best first: \`cast\`, \`# type: ignore[code]\`, \`Any\`.
+- Validate outside data at the boundary with pydantic: \`BaseModel\`, \`Field\` constraints, \`model_validate\`, \`model_validate_json\` and \`ValidationError\`. Inside, trust the types.`,
+            lecture_notes: `#### Key points
+- \`type Status = Literal["active", "offline"]\`: exact values only.
+- \`class Msg(TypedDict): code: str; battery: NotRequired[int]\`. \`json.loads\` returns \`Any\`: annotation ≠ validation.
+- Narrowing: \`is None\`, \`isinstance\`, \`== "x"\`, \`in\`, \`callable\`, \`match\`. A \`float\` hint means \`float | int\`.
+- Exhaustiveness: \`case _: assert_never(x)\` → error listing the unhandled value.
+- \`@overload def f(x: str) -> float: ...\` (×N) then the real \`def f(x: str | list[str]) -> float | list[float]\`.
+- \`SensorCode = NewType("SensorCode", str)\`; \`LIMIT: Final = 15\`.
+- \`[tool.pyright] typeCheckingMode = "strict"\` or \`# pyright: strict\`.
+- Escapes: \`cast(T, x)\`, \`# pyright: ignore[rule]\` / \`# type: ignore[code]\`, \`Any\` (spreads).
+- pydantic: \`class M(BaseModel)\`, \`Field(ge=0, le=1000, pattern=...)\`, defaults = optional; \`M.model_validate(dict)\`, \`M.model_validate_json(text)\`, \`m.model_dump()\`, \`m.model_dump_json()\`; \`ValidationError.errors()\` → list of dicts with \`loc\`, \`msg\`, \`type\`.
+- Validate at the boundary; trust types inside.
+
+#### Words to know
+- **Literal type:** a type that allows only particular values, such as \`Literal["good", "bad"]\`.
+- **TypedDict:** a type for dictionaries with a fixed set of keys, each with its own type.
+- **Narrowing:** the type checker working out a more precise type after a test such as \`isinstance\`.
+- **Exhaustiveness check:** making sure every possible case has been handled.
+- **Never:** the type with no values, used to mark code that should be impossible to reach.
+- **Overload:** one of several signatures declared for a single function.
+- **NewType:** a distinct type for the checker that's the same as an existing type at run time.
+- **Strict mode:** a type-checker setting that reports missing hints and unknown types.
+- **Validation:** checking that data has the right shape and values while the program runs.
+- **pydantic:** a library that validates and converts data using classes with type hints.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_04_03',
+            section_id: 'sec_pya_04',
+            title: '4.3 Practice lab: typing in depth',
+            type: 'article',
+            summary: 'Ten exercises: predict the checker’s errors, pass strict mode, write a generic splitter and a generic registry, bound a type variable with a protocol, check every sensor kind with assert_never, type a decorator with arguments, write a generic overload, validate a nested configuration with pydantic, and return errors as typed values. Hints and full solutions are at the end.',
+            implementation_tip: 'Keep the VS Code Problems panel open while you work. Fixing type errors as they appear is much easier than fixing fifty at the end.',
+            content: `### Practice lab: typing in depth
+
+This lab practises the skills from Module 4: generic functions and classes, variance, callable types, protocols, typed decorators, \`Literal\`, \`TypedDict\`, narrowing, exhaustive checks, overloads, strict mode and validation with pydantic. For most exercises, success means two things: the code runs correctly, **and** Pyright reports no errors in strict mode, except where an exercise asks you to provoke one.
+
+Do this lab in VS Code, with a \`pyproject.toml\` that turns on strict mode, as in lesson 4.2. Exercise 9 needs pydantic (\`uv add pydantic\`). Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Which calls are rejected?** Predict which of the four calls at the end the type checker rejects, and why. Then check in VS Code.
+
+\`\`\`python
+from collections.abc import Sequence
+from typing import Literal
+
+
+def total(values: list[float]) -> float:
+    return sum(values)
+
+
+def mean(values: Sequence[float]) -> float:
+    return sum(values) / len(values)
+
+
+def mark(level: Literal["low", "high"]) -> str:
+    return level.upper()
+
+
+ints: list[int] = [1, 2, 3]
+total(ints)
+mean(ints)
+mark("low")
+mark("medium")
+\`\`\`
+
+*Hint:* two of them are errors. One is about variance; one about exact values.
+
+**Exercise 2: Pass strict mode.** Add type hints to this function so that it passes Pyright in strict mode. Each reading is a \`(code, value)\` tuple.
+
+\`\`\`python
+def group_by_code(readings):
+    groups = {}
+    for code, value in readings:
+        groups.setdefault(code, []).append(value)
+    return groups
+\`\`\`
+
+*Hint:* the parameter only needs to be iterable. Annotate the empty dictionary too, or strict mode will say its type is partially unknown.
+
+**Exercise 3: A generic splitter.** Write \`chunks[T](items: Sequence[T], size: int) -> list[list[T]]\`, which splits a sequence into lists of \`size\` items, with a shorter last list if needed. Use \`reveal_type\` to check the result's type for a list of strings.
+
+\`\`\`text
+[['S01', 'S02'], ['S03']]
+[[1, 2, 3], [4, 5]]
+\`\`\`
+
+#### Core
+
+**Exercise 4: A generic registry.** Write a generic class \`Registry[K, V]\` with \`register(key: K, value: V) -> None\`, \`get(key: K) -> V | None\` and \`__len__\`. Registering a key twice should raise \`KeyError\`. Create a \`Registry[str, float]\` of alert limits, and show that the checker rejects \`limits.register("S03", "high")\`.
+
+**Exercise 5: The largest of anything comparable.** Write a protocol \`SupportsLessThan\` with a \`__lt__(self, other: Any, /) -> bool\` method. Then write \`largest[T: SupportsLessThan](items: Iterable[T]) -> T\`, which raises \`ValueError\` for an empty iterable. Show it working on integers, strings and a class of your own that defines \`__lt__\`.
+
+\`\`\`text
+52
+S07
+Level('hazardous')
+\`\`\`
+
+*Hint:* the \`/\` makes \`other\` positional-only, which matches how built-in types define \`__lt__\`.
+
+**Exercise 6: Handle every kind of sensor.** Write a \`TypedDict\` called \`SensorConfig\` with a \`code\`, a \`kind\` of type \`Literal["pm25", "no2", "o3"]\` and an optional \`offset: float\`. Then write \`limit(config) -> float\` that returns 15 for pm25, 25 for no2 and 100 for o3, using \`match\` with \`assert_never\` in the last case. Show the checker's error when \`"so2"\` is added to \`kind\`, before \`limit\` handles it.
+
+\`\`\`text
+15 25 100
+\`\`\`
+
+*Hint:* match on \`config["kind"]\`.
+
+**Exercise 7: A typed retry decorator.** Type the \`retry(times)\` decorator from lesson 2.1 with \`ParamSpec\`, so that the decorated function keeps its exact signature. Check with \`reveal_type\` that \`read_sensor\` still has the type \`(code: str) -> float\` after decoration.
+
+*Hint:* the type parameters go on \`retry\` itself, which returns a decorator: \`def retry[**P, R](times: int) -> Callable[[Callable[P, R]], Callable[P, R]]\`.
+
+#### Challenge
+
+**Exercise 8: An overload with a converter.** Write \`setting(name)\` that reads a setting from a dictionary of strings. Given only a name, it returns the string. Given a converter function too, as \`setting(name, convert)\`, it returns whatever type the converter returns. Use \`@overload\` so that the checker knows \`setting("poll_seconds", int)\` is an \`int\`, and \`setting("units")\` is a \`str\`.
+
+\`\`\`python
+SETTINGS = {"poll_seconds": "60", "units": "µg/m³", "alerts": "yes"}
+\`\`\`
+
+\`\`\`text
+60 µg/m³ True
+\`\`\`
+
+*Hint:* the second overload is generic: \`def setting[T](name: str, convert: Callable[[str], T]) -> T: ...\`.
+
+**Exercise 9: Validate a whole configuration file.** Write pydantic models for airwatch's configuration: a \`Station\` has a \`name\` (at least 3 characters) and a list of \`Sensor\`s; each \`Sensor\` has a \`code\` matching \`S\` and two digits, a \`kind\` (\`"pm25"\` or \`"no2"\`) and a \`limit\` between 1 and 500, with a default of 15. Validate the good and the bad JSON below. For the bad one, print one line per problem, with the full location of each, such as \`sensors.1.limit\`.
+
+\`\`\`python
+good = '{"name": "Market Road", "sensors": [{"code": "S01", "kind": "pm25"}, {"code": "S02", "kind": "no2", "limit": 25}]}'
+bad = '{"name": "MR", "sensors": [{"code": "S01", "kind": "pm10"}, {"code": "S2", "kind": "no2", "limit": 900}]}'
+\`\`\`
+
+*Hint:* each error's \`loc\` is a tuple such as \`("sensors", 1, "limit")\`. Join it with dots.
+
+**Exercise 10: Errors as values.** Some code prefers to **return** errors instead of raising them, so that the type checker makes the caller deal with both cases. Write two frozen dataclasses, \`Ok[T]\` with a \`value: T\` and \`Err\` with a \`message: str\`, and an alias \`type Result[T] = Ok[T] | Err\`. Write \`parse_value(raw: str) -> Result[float]\`, which returns \`Err\` for anything that isn't a number from 0 to 1000. Then write a loop that uses \`match\` to print good values and count errors.
+
+\`\`\`python
+raws = ["41.5", "lots", "-3", "12"]
+\`\`\`
+
+\`\`\`text
+41.5
+12.0
+2 errors
+\`\`\`
+
+*Hint:* in \`match result:\`, the pattern \`case Ok(value=v):\` narrows \`result\` to \`Ok[float]\` and binds \`v\`.
+
+#### Solutions
+
+Try every exercise before you read its solution. When your answer is different, check whether it still works: there's usually more than one good solution.
+
+**Exercise 1.** \`total(ints)\` and \`mark("medium")\` are rejected. \`list\` is invariant, so a \`list[int]\` isn't a \`list[float]\`, even though an \`int\` is accepted as a \`float\`. \`Sequence\` is read-only and covariant, so \`mean(ints)\` is fine. And \`"medium"\` isn't one of the allowed literals. Pyright reports:
+
+\`\`\`text
+main.py:18:7 - error: Argument of type "list[int]" cannot be assigned to parameter "values" of type "list[float]" in function "total"
+    "list[int]" is not assignable to "list[float]"
+      Type parameter "_T@list" is invariant, but "int" is not the same as "float"
+      Consider switching from "list" to "Sequence" which is covariant (reportArgumentType)
+main.py:21:6 - error: Argument of type "Literal['medium']" cannot be assigned to parameter "level" of type "Literal['low', 'high']" in function "mark"
+    Type "Literal['medium']" is not assignable to type "Literal['low', 'high']"
+      "Literal['medium']" is not assignable to type "Literal['low']"
+      "Literal['medium']" is not assignable to type "Literal['high']" (reportArgumentType)
+\`\`\`
+
+The code still **runs** without any error. Type errors are warnings about possible bugs, and Python itself ignores the hints.
+
+**Exercise 2.**
+
+\`\`\`python
+from collections.abc import Iterable
+
+
+def group_by_code(readings: Iterable[tuple[str, float]]) -> dict[str, list[float]]:
+    groups: dict[str, list[float]] = {}
+    for code, value in readings:
+        groups.setdefault(code, []).append(value)
+    return groups
+
+
+print(group_by_code([("S01", 38), ("S02", 12), ("S01", 41.5)]))
+\`\`\`
+
+\`\`\`text
+{'S01': [38, 41.5], 'S02': [12]}
+\`\`\`
+
+\`Iterable\` accepts lists, tuples, generators and files of tuples alike. Without the annotation on \`groups\`, strict mode reports that the type of \`{}\` is partially unknown, because an empty dictionary gives the checker no clue about its contents.
+
+**Exercise 3.**
+
+\`\`\`python
+from collections.abc import Sequence
+from typing import reveal_type
+
+
+def chunks[T](items: Sequence[T], size: int) -> list[list[T]]:
+    return [list(items[i:i + size]) for i in range(0, len(items), size)]
+
+
+codes = chunks(["S01", "S02", "S03"], 2)
+reveal_type(codes)
+print(codes)
+print(chunks(range(1, 6), 3))
+\`\`\`
+
+\`\`\`text
+Runtime type is 'list'
+[['S01', 'S02'], ['S03']]
+[[1, 2, 3], [4, 5]]
+\`\`\`
+
+Pyright reports \`Type of "codes" is "list[list[str]]"\`. A \`range\` is a \`Sequence[int]\` too, so the second call works and gives \`list[list[int]]\`.
+
+**Exercise 4.**
+
+\`\`\`python
+class Registry[K, V]:
+    def __init__(self) -> None:
+        self._items: dict[K, V] = {}
+
+    def register(self, key: K, value: V) -> None:
+        if key in self._items:
+            raise KeyError(f"{key!r} is already registered")
+        self._items[key] = value
+
+    def get(self, key: K) -> V | None:
+        return self._items.get(key)
+
+    def __len__(self) -> int:
+        return len(self._items)
+
+
+limits = Registry[str, float]()
+limits.register("S01", 15)
+limits.register("S02", 25.5)
+print(limits.get("S02"), limits.get("S99"), len(limits))
+\`\`\`
+
+\`\`\`text
+25.5 None 2
+\`\`\`
+
+Adding \`limits.register("S03", "high")\` as line 21 gives:
+
+\`\`\`text
+main.py:21:24 - error: Argument of type "Literal['high']" cannot be assigned to parameter "value" of type "float" in function "register"
+    "Literal['high']" is not assignable to "float" (reportArgumentType)
+\`\`\`
+
+**Exercise 5.**
+
+\`\`\`python
+from collections.abc import Iterable
+from typing import Any, Protocol
+
+
+class SupportsLessThan(Protocol):
+    def __lt__(self, other: Any, /) -> bool: ...
+
+
+def largest[T: SupportsLessThan](items: Iterable[T]) -> T:
+    iterator = iter(items)
+    try:
+        best = next(iterator)
+    except StopIteration:
+        raise ValueError("largest() of an empty iterable") from None
+    for item in iterator:
+        if best < item:
+            best = item
+    return best
+
+
+class Level:
+    NAMES = ["good", "moderate", "unhealthy", "hazardous"]
+
+    def __init__(self, name: str) -> None:
+        self.rank = self.NAMES.index(name)
+
+    def __lt__(self, other: "Level") -> bool:
+        return self.rank < other.rank
+
+    def __repr__(self) -> str:
+        return f"Level({self.NAMES[self.rank]!r})"
+
+
+print(largest([38, 52, 41]))
+print(largest(["S01", "S07", "S03"]))
+print(largest(Level(n) for n in ["moderate", "hazardous", "good"]))
+\`\`\`
+
+\`\`\`text
+52
+S07
+Level('hazardous')
+\`\`\`
+
+The bound means \`T\` can be any type with a \`__lt__\` method, and the result has the **same** type as the items, not just "something comparable". So \`largest(["S01", "S07"]).lower()\` is allowed. Passing objects that can't be compared, such as a list of dictionaries, is rejected by the checker. The standard library's type stubs define a protocol just like this one, used for the hints of \`max\` and \`sorted\`.
+
+**Exercise 6.**
+
+\`\`\`python
+from typing import Literal, NotRequired, TypedDict, assert_never
+
+
+class SensorConfig(TypedDict):
+    code: str
+    kind: Literal["pm25", "no2", "o3"]
+    offset: NotRequired[float]
+
+
+def limit(config: SensorConfig) -> float:
+    match config["kind"]:
+        case "pm25":
+            return 15
+        case "no2":
+            return 25
+        case "o3":
+            return 100
+        case _ as unhandled:
+            assert_never(unhandled)
+
+
+configs: list[SensorConfig] = [
+    {"code": "S01", "kind": "pm25"},
+    {"code": "S02", "kind": "no2", "offset": -1.5},
+    {"code": "S03", "kind": "o3"},
+]
+print(*(limit(c) for c in configs))
+\`\`\`
+
+\`\`\`text
+15 25 100
+\`\`\`
+
+After adding \`"so2"\` to \`kind\`, Pyright reports:
+
+\`\`\`text
+main.py:19:26 - error: Argument of type "Literal['so2']" cannot be assigned to parameter "arg" of type "Never" in function "assert_never"
+    Type "Literal['so2']" is not assignable to type "Never" (reportArgumentType)
+\`\`\`
+
+The list of dictionaries is checked too: a misspelled key, or a kind such as \`"pm10"\`, would be reported. \`case _ as unhandled:\` gives the narrowed value a name to pass to \`assert_never\`.
+
+**Exercise 7.**
+
+\`\`\`python
+import functools
+from collections.abc import Callable
+from typing import reveal_type
+
+
+def retry[**P, R](times: int) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    def decorator(func: Callable[P, R]) -> Callable[P, R]:
+        @functools.wraps(func)
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+            for attempt in range(1, times + 1):
+                try:
+                    return func(*args, **kwargs)
+                except ConnectionError:
+                    if attempt == times:
+                        raise
+            raise AssertionError("unreachable")
+        return wrapper
+    return decorator
+
+
+@retry(times=3)
+def read_sensor(code: str) -> float:
+    return 41.5
+
+
+reveal_type(read_sensor)
+print(read_sensor("S01"))
+\`\`\`
+
+\`\`\`text
+Runtime type is 'function'
+41.5
+\`\`\`
+
+Pyright reports \`Type of "read_sensor" is "(code: str) -> float"\`. The final \`raise AssertionError\` is never reached, because the loop either returns or re-raises on its last attempt. It's there because otherwise the checker sees a path where the function ends without returning an \`R\`. (If \`times\` were 0, the loop wouldn't run at all, and that error would be the honest result.)
+
+**Exercise 8.**
+
+\`\`\`python
+from collections.abc import Callable
+from typing import overload, reveal_type
+
+SETTINGS = {"poll_seconds": "60", "units": "µg/m³", "alerts": "yes"}
+
+
+@overload
+def setting(name: str) -> str: ...
+@overload
+def setting[T](name: str, convert: Callable[[str], T]) -> T: ...
+def setting[T](name: str, convert: Callable[[str], T] | None = None) -> str | T:
+    raw = SETTINGS[name]
+    return raw if convert is None else convert(raw)
+
+
+poll = setting("poll_seconds", int)
+units = setting("units")
+alerts = setting("alerts", lambda s: s == "yes")
+reveal_type(poll)
+reveal_type(alerts)
+print(poll, units, alerts)
+\`\`\`
+
+\`\`\`text
+Runtime type is 'int'
+Runtime type is 'bool'
+60 µg/m³ True
+\`\`\`
+
+Pyright reports \`int\` for \`poll\` and \`bool\` for \`alerts\`, worked out from the converter in each call. Any function from \`str\` works as a converter: \`int\`, \`float\`, \`datetime.fromisoformat\` or a lambda.
+
+**Exercise 9.**
+
+\`\`\`python
+from typing import Literal
+
+from pydantic import BaseModel, Field, ValidationError
+
+
+class Sensor(BaseModel):
+    code: str = Field(pattern=r"^S\\d{2}$")
+    kind: Literal["pm25", "no2"]
+    limit: float = Field(default=15.0, ge=1, le=500)
+
+
+class Station(BaseModel):
+    name: str = Field(min_length=3)
+    sensors: list[Sensor]
+
+
+good = '{"name": "Market Road", "sensors": [{"code": "S01", "kind": "pm25"}, {"code": "S02", "kind": "no2", "limit": 25}]}'
+bad = '{"name": "MR", "sensors": [{"code": "S01", "kind": "pm10"}, {"code": "S2", "kind": "no2", "limit": 900}]}'
+
+station = Station.model_validate_json(good)
+print(station.name, [(s.code, s.limit) for s in station.sensors])
+
+try:
+    Station.model_validate_json(bad)
+except ValidationError as e:
+    for err in e.errors():
+        where = ".".join(str(part) for part in err["loc"])
+        print(f"{where}: {err['msg']}")
+\`\`\`
+
+\`\`\`text
+Market Road [('S01', 15.0), ('S02', 25.0)]
+name: String should have at least 3 characters
+sensors.0.kind: Input should be 'pm25' or 'no2'
+sensors.1.code: String should match pattern '^S\\d{2}$'
+sensors.1.limit: Input should be less than or equal to 500
+\`\`\`
+
+pydantic validates nested models and lists all the way down, and reports every problem in one go. That's exactly what you want for a configuration file: one run shows everything that needs fixing. \`Literal\` works in pydantic just as in type hints, and so do most other types from this module.
+
+**Exercise 10.**
+
+\`\`\`python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Ok[T]:
+    value: T
+
+
+@dataclass(frozen=True)
+class Err:
+    message: str
+
+
+type Result[T] = Ok[T] | Err
+
+
+def parse_value(raw: str) -> Result[float]:
+    try:
+        value = float(raw)
+    except ValueError:
+        return Err(f"not a number: {raw!r}")
+    if not 0 <= value <= 1000:
+        return Err(f"out of range: {value}")
+    return Ok(value)
+
+
+raws = ["41.5", "lots", "-3", "12"]
+errors = 0
+for raw in raws:
+    match parse_value(raw):
+        case Ok(value=v):
+            print(v)
+        case Err():
+            errors += 1
+print(errors, "errors")
+\`\`\`
+
+\`\`\`text
+41.5
+12.0
+2 errors
+\`\`\`
+
+Because the function's return type is \`Ok[float] | Err\`, the checker won't let the caller use \`.value\` until it has checked which one it got. Forgetting the error case is impossible to miss. Python mostly uses exceptions instead, and they're usually the better choice. But results as values are handy when you're processing many items and want to collect every failure rather than stop at the first, as here. Languages such as Rust use this style everywhere.
+
+#### Key points
+
+- Type errors don't stop code running; they point to likely bugs before you run it.
+- In strict mode, annotate empty collections, and accept the least you need: \`Iterable\`, \`Sequence\`, \`Mapping\`.
+- Generic functions and classes keep the precise type of their contents: \`list[list[str]]\`, not \`list[Any]\`.
+- A protocol with \`__lt__\` is the right bound for "anything comparable".
+- \`match\` with \`assert_never\` makes the checker report every unhandled literal or enum member.
+- Type decorators with arguments by declaring \`[**P, R]\` on the outer function.
+- Overloads with a generic converter let one function return different types precisely.
+- pydantic validates nested data in one go; join each error's \`loc\` to show where it is.
+- Results as values (\`Ok[T] | Err\`) make callers handle failure, and suit collecting many errors.`,
+            lecture_notes: `#### Key points
+- \`list\` invariant → \`total(list[int])\` rejected; \`Sequence\` covariant → accepted.
+- Strict mode: annotate parameters, returns, and empty \`{}\`/\`[]\`.
+- \`def chunks[T](items: Sequence[T], size: int) -> list[list[T]]\`.
+- \`class Registry[K, V]\` with \`dict[K, V]\` inside.
+- \`class SupportsLessThan(Protocol): def __lt__(self, other: Any, /) -> bool: ...\`; \`def largest[T: SupportsLessThan](...)\`.
+- \`match config["kind"]: ... case _ as x: assert_never(x)\`.
+- \`def retry[**P, R](times: int) -> Callable[[Callable[P, R]], Callable[P, R]]\`.
+- Overload with converter: \`def setting[T](name: str, convert: Callable[[str], T]) -> T: ...\`.
+- pydantic nested models, \`Field(min_length=3)\`, \`Literal\` fields; \`".".join(map(str, err["loc"]))\`.
+- \`type Result[T] = Ok[T] | Err\`; \`case Ok(value=v):\` narrows and binds.
+
+#### Words to know
+- **Positional-only parameter:** a parameter before \`/\` in a signature, which can't be passed by keyword.
+- **Type stubs:** files that describe the types of a library's functions, used by type checkers.
+- **Result type:** a value that holds either a successful result or an error, so the caller must check which.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_04_04',
+            section_id: 'sec_pya_04',
+            title: '4.4 Module 4 quiz',
+            type: 'quiz',
+            summary: 'Five questions on generics, protocols, precise types and validation. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_16',
+                lesson_id: 'les_pya_04_04',
+                question: 'What does def first[T](items: Sequence[T]) -> T tell the type checker?',
+                options: [
+                  'The result has the same type as the items',
+                  'T must always be a string',
+                  'The function accepts only lists of type T',
+                  'The function can return any type at all',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_17',
+                lesson_id: 'les_pya_04_04',
+                question: 'Why does the checker reject passing a list[int] to a parameter of type list[float]?',
+                options: [
+                  'int and float can’t be compared',
+                  'list is invariant: the function could add a float to it',
+                  'list[float] can only hold numbers written with a decimal point',
+                  'The list must be converted with float() first',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_18',
+                lesson_id: 'les_pya_04_04',
+                question: 'What does a Protocol class describe?',
+                options: [
+                  'A network format for sending objects',
+                  'The base class that every implementing class must inherit from first',
+                  'The methods and attributes an object needs, whatever its class',
+                  'The order in which methods are called',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_19',
+                lesson_id: 'les_pya_04_04',
+                question: 'What is assert_never used for?',
+                options: [
+                  'Stopping a program in production',
+                  'Skipping a test that always fails',
+                  'Marking a function that never returns to its caller',
+                  'Making the checker report unhandled cases',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_20',
+                lesson_id: 'les_pya_04_04',
+                question: 'What does pydantic do that type hints alone don’t?',
+                options: [
+                  'It checks and converts real data while the program runs',
+                  'It makes Python check every type hint in the program at run time',
+                  'It speeds up functions that have type hints',
+                  'It writes type hints for untyped code',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_05',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 5: Concurrency with threads and processes',
+        position: 6,
+        lessons: [
+          {
+            id: 'les_pya_05_01',
+            section_id: 'sec_pya_05',
+            title: '5.1 Concurrency and threads',
+            type: 'article',
+            summary: 'Learn the difference between concurrency and parallelism, and between I/O-bound and CPU-bound work. Run many waits at once with threads and thread pools, collect results and errors from futures, watch a race condition lose data and fix it with a lock, pass work between threads with a queue, and understand what the GIL does and doesn’t limit. Then Adaeze polls 40 sensors in one second.',
+            implementation_tip: 'Share as little as possible between threads. Let each job return its result, and you will rarely need a lock at all.',
+            content: `### Concurrency and threads
+
+airwatch now has 40 sensors. Every five minutes, Adaeze's program asks each one for its latest reading over the mobile network, and each answer takes about half a second to arrive. One after another, that's 20 seconds of almost pure **waiting**, while the computer does nothing. This module is about doing several things **at once**. In this lesson you'll learn the difference between **I/O-bound** and **CPU-bound** work, the two words that decide which tool to use, and then use **threads** to wait for many things at the same time. You'll use \`concurrent.futures\`, see a **race condition** lose data, fix it with a **lock**, pass work between threads safely with a **queue**, and learn what the famous **GIL** does, and doesn't, limit. Lesson 5.2 covers CPU-bound work with processes, and Module 6 covers \`asyncio\`.
+
+**Do this lesson in VS Code.** The ReactJav sandbox runs Python inside your browser, which can't start threads, so the examples that use threads stop with a \`RuntimeError\` there.
+
+#### 1. Concurrency, parallelism and the two kinds of work
+
+Two words are often confused:
+
+- **Concurrency** means dealing with several tasks over the same period of time: starting one, switching to another while the first is waiting, and coming back. One cook can make three dishes concurrently, stirring one pot while another simmers.
+- **Parallelism** means doing several things at **literally** the same moment, on several processor cores. That needs three cooks.
+
+Which one helps depends on what your program spends its time on:
+
+- **I/O-bound** work spends most of its time **waiting**: for a network reply, a disk, a database, a web API. The processor is idle. Concurrency helps enormously: while one task waits, others can start their own waiting.
+- **CPU-bound** work spends its time **computing**: crunching numbers, parsing, compressing, resizing images. The processor is busy. Only parallelism helps, by giving the work to more cores.
+
+![I/O-bound tasks run one after another and concurrently. In the top timeline, three sensor reads run one after another; each is a short bar of computing followed by a long bar of waiting for the network, so the whole job takes three times as long as one read. In the bottom timeline, the three reads start almost together on three threads, and their waits overlap, so the whole job takes about as long as one read. A caption says that concurrency helps when most of the time is spent waiting.](/lesson-images/python-3-advanced/io-concurrency.svg)
+
+Reading 40 sensors is I/O-bound, so it's the perfect job for threads.
+
+#### 2. Threads
+
+A **thread** is a separate line of execution inside your program. All the threads of a program share the same memory: the same global variables and the same objects. The operating system switches between them, so that each one makes progress. When a thread waits for I/O, others run.
+
+The \`threading\` module creates threads directly. You give each one a function to run, \`start()\` it, and \`join()\` it to wait until it's finished:
+
+\`\`\`python
+import threading
+import time
+
+
+def read_sensor(code):
+    print(f"{code}: asking")
+    time.sleep(0.5)            # stands in for waiting for the network
+    print(f"{code}: 41.5")
+
+
+start = time.perf_counter()
+threads = [threading.Thread(target=read_sensor, args=(code,)) for code in ["S01", "S02", "S03"]]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(f"took {time.perf_counter() - start:.1f} s")
+\`\`\`
+
+One run printed:
+
+\`\`\`text
+S01: asking
+S02: asking
+S03: asking
+S01: 41.5
+S02: 41.5
+S03: 41.5
+took 0.5 s
+\`\`\`
+
+Three half-second waits took half a second in total, because they overlapped. On your computer, the order of the \`41.5\` lines can differ from run to run: once threads are running, the operating system decides which one goes next. That unpredictability is the main thing that makes threaded code hard, as you'll see in section 4.
+
+#### 3. \`concurrent.futures\`: thread pools
+
+Creating, starting and joining threads by hand gets tedious, and collecting each thread's **result** is awkward. The \`concurrent.futures\` module gives you a **pool** of worker threads instead. You hand it jobs, and it runs them on its threads and gives you the results:
+
+\`\`\`python
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+
+def read_sensor(code: str) -> float:
+    time.sleep(0.5)            # waiting for the network
+    return 41.5
+
+
+codes = [f"S{n:02}" for n in range(1, 11)]
+
+start = time.perf_counter()
+results = [read_sensor(c) for c in codes]
+print(f"one by one: {time.perf_counter() - start:.1f} s")
+
+start = time.perf_counter()
+with ThreadPoolExecutor(max_workers=10) as pool:
+    results = list(pool.map(read_sensor, codes))
+print(f"10 threads: {time.perf_counter() - start:.1f} s")
+\`\`\`
+
+\`\`\`text
+one by one: 5.0 s
+10 threads: 0.5 s
+\`\`\`
+
+\`pool.map(func, items)\` works like the built-in \`map\`, but runs the calls on the pool's threads. It returns the results **in the order of the inputs**, whatever order they finish in. The \`with\` block waits for every job to finish, then shuts the pool down. \`max_workers\` sets the number of threads. Without it, Python chooses a number based on your processor, which is too few for a lot of slow network calls.
+
+For more control, **\`submit\`** starts one job and returns a **future**: an object that will hold the result when the job is done. **\`as_completed\`** gives you futures in the order they **finish**, so you can deal with each result as soon as it's ready:
+
+\`\`\`python
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+DELAYS = {"S01": 0.3, "S02": 0.1, "S03": 0.2}
+
+
+def read_sensor(code: str) -> tuple[str, float]:
+    time.sleep(DELAYS[code])
+    if code == "S03":
+        raise ConnectionError(f"{code} not responding")
+    return code, 41.5
+
+
+with ThreadPoolExecutor() as pool:
+    futures = {pool.submit(read_sensor, code): code for code in DELAYS}
+    for future in as_completed(futures):
+        code = futures[future]
+        try:
+            print("got", future.result())
+        except ConnectionError as e:
+            print(f"failed: {e}")
+\`\`\`
+
+\`\`\`text
+got ('S02', 41.5)
+failed: S03 not responding
+got ('S01', 41.5)
+\`\`\`
+
+S02 answered first, so it's handled first. Note how errors work: an exception raised inside a job is stored in its future, and raised again when you call **\`future.result()\`**. If you never call \`result()\`, the error is silently lost, which is a classic bug in threaded code.
+
+**Try it:** change the delays so that S01 is fastest, and check that the output order changes. Then use \`pool.map\` instead, and check that the order doesn't.
+
+#### 4. Race conditions
+
+Threads share memory, and that's both their strength and their danger. Here, four threads each count 1,000 incoming batches in a shared global variable. The answer should obviously be 4,000:
+
+\`\`\`python
+import threading
+import time
+
+received = 0
+
+
+def receive(batches: int) -> None:
+    global received
+    for _ in range(batches):
+        current = received
+        time.sleep(0)          # give other threads a chance to run here
+        received = current + 1
+
+
+threads = [threading.Thread(target=receive, args=(1000,)) for _ in range(4)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(received)
+\`\`\`
+
+Running it three times on Adaeze's laptop printed:
+
+\`\`\`text
+3128
+1390
+1634
+\`\`\`
+
+Wrong, and different every time. Here's what happens. Thread A reads \`received\`, say 500. Before it writes back 501, the system switches to thread B, which also reads 500 and writes 501. Thread A then continues and writes its own 501. Two batches arrived, but the count went up by one: an update was **lost**. This is a **race condition**: the result depends on the exact timing of the threads.
+
+\`time.sleep(0)\` makes the switch at the worst moment very likely, so that you can see the problem every time. Without it, the code is **still wrong**, but it might give the right answer thousands of times before failing once, in production. Even \`received += 1\` on its own line isn't safe: it's several bytecode instructions (read, add, write), and a thread can be interrupted between them.
+
+![A race condition. Two threads, A and B, both increment a shared counter that holds 500. Thread A reads 500. The system switches to thread B, which also reads 500, adds one and writes 501. Thread A resumes, adds one to the 500 it read earlier, and writes 501. Two increments happened, but the counter only went up by one. A caption says the fix is a lock, so that only one thread at a time can run the read, add and write steps.](/lesson-images/python-3-advanced/race-condition.svg)
+
+#### 5. Locks
+
+The fix is to make the read-and-write steps happen as one unit that no other thread can interrupt halfway. A **lock** (\`threading.Lock\`) allows only one thread at a time into a block of code. Other threads that reach it wait their turn. A lock is a context manager, so \`with lock:\` takes it and always gives it back:
+
+\`\`\`python
+import threading
+import time
+
+received = 0
+lock = threading.Lock()
+
+
+def receive(batches: int) -> None:
+    global received
+    for _ in range(batches):
+        with lock:
+            current = received
+            time.sleep(0)
+            received = current + 1
+
+
+threads = [threading.Thread(target=receive, args=(1000,)) for _ in range(4)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(received)
+\`\`\`
+
+\`\`\`text
+4000
+\`\`\`
+
+Correct, every time. Locks have costs, though. Only one thread can be inside a locked block, so lock as **little** code as possible. And if two threads each hold one lock and wait for the other's, both wait forever: a **deadlock**. The safest design is to share as little as possible between threads in the first place. Let each job **return** its result, as with \`pool.map\`, rather than change shared variables.
+
+#### 6. Queues: passing work between threads
+
+When threads do need to pass data to each other, use a **\`queue.Queue\`**. It's a first-in, first-out list with locking built in, so any number of threads can put items in and take them out safely. A common design is **producer and consumer**: some threads produce work, others consume it.
+
+Adaeze uses one thread to save readings to the database, which shouldn't be written by several threads at once, while several threads read sensors:
+
+\`\`\`python
+import queue
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+readings: queue.Queue[tuple[str, float] | None] = queue.Queue()
+
+
+def read_sensor(code: str) -> None:
+    time.sleep(0.2)
+    readings.put((code, 41.5))
+
+
+def saver() -> None:
+    saved = 0
+    while True:
+        item = readings.get()          # waits until an item is available
+        if item is None:               # the signal to stop
+            break
+        saved += 1
+    print(f"saved {saved} readings")
+
+
+saver_thread = threading.Thread(target=saver)
+saver_thread.start()
+with ThreadPoolExecutor(max_workers=8) as pool:
+    pool.map(read_sensor, [f"S{n:02}" for n in range(1, 41)])
+readings.put(None)
+saver_thread.join()
+\`\`\`
+
+\`\`\`text
+saved 40 readings
+\`\`\`
+
+\`readings.get()\` **blocks**: it waits until something is in the queue. Putting \`None\` in at the end is a simple way to tell the consumer that no more work is coming. A value used like this is called a **sentinel**.
+
+#### 7. The GIL
+
+So far, threads have only helped with waiting. What about CPU-bound work? Here's an experiment: the same CPU-heavy job, eight times, one after another and then on a thread pool.
+
+\`\`\`python
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+
+def busy(n: int) -> int:
+    """A CPU-bound job: count the primes below n, the slow way."""
+    count = 0
+    for k in range(2, n):
+        if all(k % d for d in range(2, int(k ** 0.5) + 1)):
+            count += 1
+    return count
+
+
+jobs = [200_000] * 8
+start = time.perf_counter()
+results = [busy(n) for n in jobs]
+print(f"one by one {time.perf_counter() - start:.1f} s")
+
+start = time.perf_counter()
+with ThreadPoolExecutor() as pool:
+    results = list(pool.map(busy, jobs))
+print(f"threads    {time.perf_counter() - start:.1f} s")
+\`\`\`
+
+On Adaeze's laptop, which has 12 processor cores, it printed:
+
+\`\`\`text
+one by one 2.4 s
+threads    2.4 s
+\`\`\`
+
+No faster at all. The reason is the **Global Interpreter Lock**, or **GIL**. In standard CPython, only one thread at a time can run Python bytecode. It's a single lock around the whole interpreter, which keeps CPython's internals, such as reference counts, simple and safe. Threads take turns holding it.
+
+This explains everything you've seen in this lesson:
+
+- **I/O-bound work speeds up**, because a thread **releases** the GIL while it waits for the network, a file or \`time.sleep\`. Many threads can wait at once.
+- **CPU-bound pure-Python work doesn't speed up**, because only one thread can compute at a time.
+- Many libraries written in C, such as NumPy, also release the GIL during long calculations, so threads can help with them.
+- The GIL does **not** prevent race conditions in your code. It protects Python's internals, not your variables, as section 4 showed.
+
+**Free-threaded Python.** Since Python 3.13, there's a separate build of CPython without the GIL, usually installed as \`python3.14t\` (the "t" stands for threads). In Python 3.14 it became officially supported. In it, threads can run Python code truly in parallel, on several cores, and the CPU-bound experiment above does speed up. It's still new: a single thread runs somewhat slower, and some libraries don't support it yet. You can check which build you're running with \`sys._is_gil_enabled()\`. For now, the standard tool for CPU-bound work in Python is **processes**, the subject of lesson 5.2.
+
+#### 8. airwatch: polling every sensor at once
+
+Here's Adaeze's polling loop with everything from this lesson. Each sensor read runs on a thread pool, failures are collected rather than lost, and the results are gathered in the order the sensors answer:
+
+\`\`\`python
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+FLAKY = {"S07", "S23"}
+
+
+def read_sensor(code: str) -> float:
+    time.sleep(0.5)
+    if code in FLAKY:
+        raise TimeoutError(f"{code}: no reply")
+    return 41.5
+
+
+def poll(codes: list[str], workers: int = 20) -> tuple[dict[str, float], list[str]]:
+    values: dict[str, float] = {}
+    errors: list[str] = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(read_sensor, code): code for code in codes}
+        for future in as_completed(futures):
+            try:
+                values[futures[future]] = future.result()
+            except (TimeoutError, ConnectionError) as e:
+                errors.append(str(e))
+    return values, sorted(errors)
+
+
+start = time.perf_counter()
+values, errors = poll([f"S{n:02}" for n in range(1, 41)])
+print(f"{len(values)} readings, {len(errors)} errors in {time.perf_counter() - start:.1f} s")
+print(errors)
+\`\`\`
+
+\`\`\`text
+38 readings, 2 errors in 1.0 s
+['S07: no reply', 'S23: no reply']
+\`\`\`
+
+Forty sensors with 20 threads take two rounds of half a second: one second instead of twenty. \`values\` is a dictionary written only by the main thread, in the \`for\` loop, so it needs no lock.
+
+#### Your turn
+
+1. Start five threads with \`threading.Thread\`, each printing its name and sleeping for a random time, then print "all done" after joining them all.
+2. Use \`pool.map\` to "download" ten files, each taking 0.3 seconds with \`time.sleep\`. Time it with 1, 2, 5 and 10 workers. What pattern do you see?
+3. In the race-condition example, replace the global counter with a \`collections.Counter\` updated by \`counts["batches"] += 1\`. Is it safe without a lock? Test it with \`time.sleep(0)\` in the middle of a read-and-write version.
+4. Rewrite the race-condition example so that each thread **returns** how many batches it received, and the main thread adds them up. Why does this need no lock?
+5. Add a second consumer thread to the queue example. How many \`None\` sentinels do you now need?
+
+#### Key points
+
+- I/O-bound work waits (network, disk, databases) and benefits from concurrency; CPU-bound work computes and needs parallelism.
+- Threads share memory; the operating system switches between them, so their order is unpredictable.
+- \`ThreadPoolExecutor\` runs jobs on a pool of threads. \`map\` returns results in input order; \`submit\` returns futures, and \`as_completed\` yields them as they finish.
+- An exception in a job is raised again by \`future.result()\`; if you never call it, the error is lost.
+- A race condition happens when threads read and write shared data without coordination. A \`threading.Lock\` used with \`with\` makes a block run in one thread at a time.
+- Prefer returning results to sharing variables. Use \`queue.Queue\` to pass work between threads; a sentinel such as \`None\` says "no more".
+- The GIL lets only one thread run Python code at a time: threads help I/O-bound work, but not CPU-bound pure-Python work. Free-threaded Python 3.14 removes the GIL in a separate build.`,
+            lecture_notes: `#### Key points
+- Concurrency: dealing with many tasks over time. Parallelism: running them at the same instant on several cores.
+- I/O-bound → threads or asyncio. CPU-bound → processes (5.2), NumPy, or free-threaded Python.
+- \`threading.Thread(target=f, args=(x,))\`, \`.start()\`, \`.join()\`.
+- \`with ThreadPoolExecutor(max_workers=n) as pool:\` \`pool.map(f, items)\` (input order); \`pool.submit(f, x)\` → future; \`as_completed(futures)\` (finish order); \`future.result()\` returns or raises.
+- Race condition: read-modify-write on shared data interrupted between steps. \`x += 1\` isn't atomic.
+- \`lock = threading.Lock()\`; \`with lock:\` around the smallest possible block. Deadlock: threads waiting for each other's locks.
+- \`queue.Queue()\`: \`put\`, \`get\` (blocks); sentinel \`None\` per consumer to stop.
+- GIL: one thread runs bytecode at a time; released while waiting for I/O and by many C libraries. Doesn't protect your data.
+- Free-threaded build: \`python3.14t\`; \`sys._is_gil_enabled()\`.
+- The ReactJav sandbox can't start threads.
+
+#### Words to know
+- **Concurrency:** making progress on several tasks over the same period, switching between them.
+- **Parallelism:** running several tasks at exactly the same time, on several processor cores.
+- **I/O-bound:** limited by waiting for input and output, such as the network or a disk.
+- **CPU-bound:** limited by the speed of the processor.
+- **Thread:** a separate line of execution inside a program, sharing its memory.
+- **Thread pool:** a fixed group of threads that run jobs handed to them.
+- **Future:** an object that will hold the result, or the exception, of a job that may not have finished yet.
+- **Race condition:** a bug where the result depends on the exact timing of threads.
+- **Lock:** an object that lets only one thread at a time run a block of code.
+- **Deadlock:** threads waiting for each other forever, each holding something the other needs.
+- **Queue:** a thread-safe, first-in first-out collection for passing work between threads.
+- **GIL (Global Interpreter Lock):** the lock in standard CPython that lets only one thread run Python bytecode at a time.
+- **Free-threaded Python:** a build of CPython without the GIL.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_05_02',
+            section_id: 'sec_pya_05',
+            title: '5.2 Processes and parallel computing',
+            type: 'article',
+            summary: 'Run CPU-bound Python on several cores at once with ProcessPoolExecutor. Learn why the __main__ guard is required, what can be pickled and sent to another process, why many tiny jobs are slower in parallel and how chunksize fixes it, and how processes can share data. Then Adaeze computes a year of statistics for 40 sensors in parallel, and you choose between threads, processes and asyncio.',
+            implementation_tip: 'Send processes instructions, not data. A short code that lets the worker load its own data is far cheaper to copy than a list of 100,000 numbers.',
+            content: `### Processes and parallel computing
+
+In lesson 5.1, threads made airwatch's sensor polling twenty times faster, because the work was waiting. But threads didn't help at all with CPU-bound work, because of the GIL. Adaeze now has a CPU-bound job: every night, airwatch works out a year of statistics for every sensor, and it's getting slow. This lesson uses **processes** to run Python code truly in parallel, on several processor cores. You'll learn how \`ProcessPoolExecutor\` works and why it needs the \`if __name__ == "__main__":\` guard, what can and can't be sent to another process, why many tiny jobs can be **slower** in parallel, and how to share data between processes. Finally, you'll put everything from this module into one decision table: threads, processes or \`asyncio\`?
+
+**Do this lesson in VS Code**, and run each example as a file in the terminal, with \`uv run python file.py\` or \`python file.py\`. Processes can't be started in the ReactJav sandbox, and they don't work properly when code is run line by line in an interactive window either.
+
+#### 1. Processes versus threads
+
+A **process** is a running program, with its **own** memory and its **own** Python interpreter. Your operating system runs hundreds of them at once. A program can start more processes of its own and hand them work. Compared with threads:
+
+| | Threads | Processes |
+|---|---|---|
+| Memory | Shared by all threads | Separate: each process has its own |
+| GIL | One for all threads, so one runs Python at a time | One per process, so they run in parallel |
+| Starting one | Very fast | Slower: a new interpreter has to start |
+| Passing data | Free: everything is shared | Copied: arguments and results are converted to bytes and back |
+| Race conditions | A real risk | Rare, because nothing is shared by default |
+| Best for | I/O-bound work | CPU-bound work |
+
+![Threads and processes compared. On the left, one process contains three threads; they share one block of memory and one interpreter with one GIL, so only one thread runs Python at a time. On the right, three separate processes each have their own memory, their own interpreter and their own GIL, so all three can run Python on three processor cores at the same moment. Arrows show that data sent between processes is pickled into bytes and copied.](/lesson-images/python-3-advanced/threads-processes.svg)
+
+#### 2. \`ProcessPoolExecutor\`
+
+The good news: \`concurrent.futures\` has a process pool with **exactly** the same interface as the thread pool. Here's the experiment from lesson 5.1 again, with processes added. Save it as \`cpu.py\` and run it:
+
+\`\`\`python
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+
+
+def busy(n: int) -> int:
+    """A CPU-bound job: count the primes below n, the slow way."""
+    count = 0
+    for k in range(2, n):
+        if all(k % d for d in range(2, int(k ** 0.5) + 1)):
+            count += 1
+    return count
+
+
+def run(label, executor_class=None):
+    jobs = [200_000] * 8
+    start = time.perf_counter()
+    if executor_class is None:
+        results = [busy(n) for n in jobs]
+    else:
+        with executor_class() as ex:
+            results = list(ex.map(busy, jobs))
+    print(f"{label:9} {time.perf_counter() - start:.1f} s  {results[0]}")
+
+
+if __name__ == "__main__":
+    run("one by one")
+    run("threads", ThreadPoolExecutor)
+    run("processes", ProcessPoolExecutor)
+\`\`\`
+
+On Adaeze's laptop, with 12 processor cores, it printed:
+
+\`\`\`text
+one by one 2.4 s  17984
+threads   2.4 s  17984
+processes 0.8 s  17984
+\`\`\`
+
+Three times faster with processes. Not twelve or even eight times, because starting the worker processes and passing data to and from them takes time too. The bigger each job, the less that overhead matters. By default, \`ProcessPoolExecutor\` starts one process per core, which is the right number for CPU-bound work: more processes than cores just take turns.
+
+#### 3. The \`__main__\` guard
+
+Notice the \`if __name__ == "__main__":\` at the end. With processes, it's **required**. To start a worker, Python launches a new interpreter, which **imports your main file** to find the function it should run. That's how the \`spawn\` method works, the default on Windows and macOS. (On Linux, Python 3.14 switched its default to a similar method called \`forkserver\`.) Without the guard, each new process would import the file, reach the code that creates a pool, and try to start processes of its own. Python stops that with an error:
+
+\`\`\`python
+from concurrent.futures import ProcessPoolExecutor
+
+
+def square(n: int) -> int:
+    return n * n
+
+
+with ProcessPoolExecutor() as pool:            # no guard: wrong!
+    print(list(pool.map(square, [1, 2, 3])))
+\`\`\`
+
+Running this on Windows prints a long traceback, which includes:
+
+\`\`\`text
+RuntimeError:
+        An attempt has been made to start a new process before the
+        current process has finished its bootstrapping phase.
+
+        This probably means that you are not using fork to start your
+        child processes and you have forgotten to use the proper idiom
+        in the main module:
+
+            if __name__ == '__main__':
+                freeze_support()
+                ...
+\`\`\`
+
+The fix is to put everything that **starts work** inside a \`main()\` function, called only under the guard, as in \`cpu.py\`. Function and class definitions can stay at the top level, because importing them is harmless. That's good practice for every script anyway, as you learned in Python 2.
+
+#### 4. What can be sent to another process
+
+Processes don't share memory, so everything you send them (the function and its arguments) and everything they send back (the result) is copied. Python converts objects to bytes with the **\`pickle\`** module, sends the bytes, and rebuilds the objects on the other side. Most data can be pickled: numbers, strings, lists, dictionaries, dataclasses, NumPy arrays. But some things can't:
+
+- **Functions are sent by name**, not by code. The worker imports your module and looks the name up. So only functions defined at the **top level** of a module work: not lambdas, and not functions defined inside other functions.
+- **Open files, locks, network connections and database connections** can't be pickled. Open them inside the worker instead.
+
+\`\`\`python
+from concurrent.futures import ProcessPoolExecutor
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor() as pool:
+        print(list(pool.map(lambda n: n * n, [1, 2, 3])))
+\`\`\`
+
+The error ends with:
+
+\`\`\`text
+_pickle.PicklingError: Can't pickle <function <lambda> at 0x000002C911C4FA00>: it's not found as __main__.<lambda>
+\`\`\`
+
+The worker would look for a function called \`<lambda>\` in your main module, and there's no such name. Give the function a proper name at the top level and it works.
+
+Copying also means that changes a worker makes to its arguments are **not** seen by the main process. Workers should **return** their results.
+
+#### 5. Overhead and \`chunksize\`
+
+Every job sent to a process pool costs time: pickling the function and arguments, sending them, unpickling them, and the same again for the result. For a big job, that's nothing. For a tiny job, it's everything:
+
+\`\`\`python
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+
+def to_ugm3(raw: int) -> float:
+    return raw / 10
+
+
+if __name__ == "__main__":
+    raws = list(range(20_000))
+    start = time.perf_counter()
+    [to_ugm3(r) for r in raws]
+    print(f"one by one:          {time.perf_counter() - start:.2f} s")
+    with ProcessPoolExecutor() as pool:
+        for size in (1, 1000):
+            start = time.perf_counter()
+            list(pool.map(to_ugm3, raws, chunksize=size))
+            print(f"processes, chunks of {size:>4}: {time.perf_counter() - start:.2f} s")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+one by one:          0.00 s
+processes, chunks of    1: 3.06 s
+processes, chunks of 1000: 0.01 s
+\`\`\`
+
+Sending 20,000 tiny jobs one at a time took **three seconds**, for work that takes a millisecond in a plain loop. **\`chunksize\`** sends the jobs in batches, so the overhead is paid once per batch instead of once per item. For a process pool's \`map\`, a large \`chunksize\` is almost always right. (The thread pool ignores it, because threads don't need to copy anything.)
+
+The general lesson: **parallelise big pieces of work, not small ones**. Split the job into as many pieces as you have cores, or a few times more, and no smaller.
+
+#### 6. Sharing data between processes
+
+Because processes don't share memory, the cleanest design is the one you've already seen: send each worker what it needs, and let it **return** its result. When workers really do need to communicate while they run, the \`multiprocessing\` module has tools for it:
+
+- **\`multiprocessing.Queue\`** works like \`queue.Queue\` from lesson 5.1, but between processes.
+- **\`multiprocessing.Manager()\`** creates lists and dictionaries that several processes can share, at the cost of speed.
+- **Shared memory** (\`multiprocessing.shared_memory\`) lets processes share one block of raw bytes, such as a large NumPy array, without copying it.
+
+Two more settings of \`ProcessPoolExecutor\` are often useful. **\`initializer\`** is a function each worker runs once when it starts, which is the right place to open a database connection or load a large file. **\`max_workers\`** limits the number of processes, for example to leave some cores free for other programs.
+
+#### 7. airwatch: a year of statistics in parallel
+
+Adaeze's nightly job works out, for each of 40 sensors, the year's mean, its 95th percentile (the value that 95% of readings are below), and the number of days with a mean above the WHO's daily guideline of 15 µg/m³. Each sensor is independent of the others, which makes it a perfect fit for a process pool. Here she makes a year of readings for each sensor with a seeded random generator, standing in for loading them from the database:
+
+\`\`\`python
+"""Work out a year of statistics for every sensor, in parallel."""
+import random
+import statistics
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+
+def year_of_readings(code: str) -> list[float]:
+    """Make a year of readings, one every 5 minutes (a stand-in for loading them)."""
+    rng = random.Random(code)
+    values: list[float] = []
+    for _ in range(365):
+        level = rng.uniform(5, 35)              # some days are cleaner than others
+        values += [max(0.0, rng.gauss(level, 6)) for _ in range(24 * 12)]
+    return values
+
+
+def summarise(code: str) -> tuple[str, float, float, int]:
+    values = year_of_readings(code)
+    p95 = statistics.quantiles(values, n=20)[-1]
+    bad_days = sum(
+        1 for day in range(365)
+        if statistics.fmean(values[day * 288:(day + 1) * 288]) > 15
+    )
+    return code, round(statistics.fmean(values), 1), round(p95, 1), bad_days
+
+
+def main() -> None:
+    codes = [f"S{n:02}" for n in range(1, 41)]
+
+    start = time.perf_counter()
+    one_by_one = [summarise(c) for c in codes]
+    print(f"one by one: {time.perf_counter() - start:.1f} s")
+
+    start = time.perf_counter()
+    with ProcessPoolExecutor() as pool:
+        parallel = list(pool.map(summarise, codes))
+    print(f"processes:  {time.perf_counter() - start:.1f} s")
+
+    assert parallel == one_by_one
+    for row in parallel[:3]:
+        print(row)
+
+
+if __name__ == "__main__":
+    main()
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+one by one: 1.7 s
+processes:  0.6 s
+('S01', 20.3, 37.0, 251)
+('S02', 20.3, 37.2, 252)
+('S03', 20.4, 37.4, 250)
+\`\`\`
+
+Each worker receives only a short code, and creates its large list of readings itself. That keeps the data that has to be copied between processes tiny: only the code goes in and four values come out. If the main process loaded all the readings and sent them to the workers, copying 100,000 floats per sensor would eat much of the gain. The \`assert\` checks that the parallel results are exactly the same as the one-by-one ones, a good habit whenever you make code concurrent.
+
+\`random.Random(code)\` seeds each sensor's generator with its code, so every run, and every process, produces the same numbers for the same sensor. In Module 8 you'll do this kind of calculation with NumPy, which is far faster still.
+
+#### 8. Choosing the right tool
+
+Here's the whole module in one table, including \`asyncio\`, which you'll learn in Module 6:
+
+| Your program spends its time... | Use | Why |
+|---|---|---|
+| Waiting for a few dozen network calls, files or database queries | A **thread pool** | Simple, and works with ordinary libraries |
+| Waiting for thousands of network connections at once | **asyncio** (Module 6) | One thread can wait for many connections, with little memory each |
+| Computing in pure Python | A **process pool** | Each process has its own GIL, so they run in parallel |
+| Computing with NumPy, pandas or similar | **Vectorised** library calls (Modules 7 and 8), then threads or processes | The library does the loop in fast C code |
+| Computing, on free-threaded Python | A **thread pool** | Without the GIL, threads run in parallel too |
+
+And before any of these: **measure** (Module 7). Concurrency adds complexity and new kinds of bugs. It's only worth it for code that's really slow, and only for the slow part.
+
+#### Your turn
+
+1. Run \`cpu.py\` on your own computer. How many cores does it have (\`os.cpu_count()\`), and how much faster are processes?
+2. Move the definition of \`busy\` inside \`run\`, so that it's a nested function. What error do you get with the process pool, and why?
+3. Time \`pool.map(to_ugm3, raws, chunksize=...)\` with chunk sizes of 10, 100 and 10,000. Where does it stop getting faster?
+4. Give \`ProcessPoolExecutor\` an \`initializer\` function that prints the worker's process ID (\`os.getpid()\`), and check how many workers start.
+5. Change Adaeze's \`main\` so that it loads all the readings first, in the main process, and passes the list of values to each worker instead of the code. Time it. What happens to the speed-up?
+
+#### Key points
+
+- A process has its own memory, interpreter and GIL, so processes run Python code in parallel on several cores.
+- \`ProcessPoolExecutor\` has the same interface as \`ThreadPoolExecutor\`: \`map\`, \`submit\` and \`as_completed\`.
+- Code that starts processes must be inside \`if __name__ == "__main__":\`, because each worker imports your main file.
+- Arguments and results are pickled and copied. Functions must be defined at the top level of a module; lambdas, open files and connections can't be sent.
+- Each job has overhead: give \`map\` a large \`chunksize\`, and parallelise big pieces of work, not tiny ones.
+- Keep data passed between processes small: send instructions, let workers load or create their data, and return small results.
+- \`multiprocessing.Queue\`, \`Manager\` and \`shared_memory\` exist for real sharing, at a cost; \`initializer\` sets each worker up once.
+- Threads for waiting, asyncio for very many connections, processes for pure-Python computing, and measure first.`,
+            lecture_notes: `#### Key points
+- Process: own memory, interpreter and GIL. Slower to start; data is copied (pickled).
+- \`with ProcessPoolExecutor() as pool: pool.map(f, items, chunksize=n)\`; default workers = number of cores.
+- \`if __name__ == "__main__": main()\` is required (spawn on Windows/macOS; forkserver default on Linux in 3.14).
+- Only top-level functions can be sent; no lambdas, nested functions, open files, locks or connections.
+- Workers can't change the caller's objects: return results.
+- Tiny jobs: overhead dominates. Large \`chunksize\`; split work into about as many pieces as cores, or a few times more.
+- Sharing: \`multiprocessing.Queue\`, \`Manager()\`, \`shared_memory\`. \`initializer=\` runs once per worker.
+- Seeded \`random.Random(code)\` gives the same numbers in every process.
+- Check parallel results against sequential ones (\`assert\`).
+- Threads: I/O. asyncio: very many connections. Processes: pure-Python CPU. NumPy: vectorise first.
+
+#### Words to know
+- **Process:** a running program with its own memory; a program can start more processes to share out work.
+- **Process pool:** a group of worker processes that run jobs handed to them.
+- **Pickle:** Python's module for turning objects into bytes and back, used to send data between processes.
+- **Spawn:** starting a worker process as a fresh interpreter that imports the main module.
+- **Overhead:** time spent on organising work rather than doing it, such as starting processes and copying data.
+- **Chunk size:** how many jobs are sent to a worker process at once.
+- **Percentile:** the value below which a given percentage of the data falls; the 95th percentile is above 95% of values.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_05_03',
+            section_id: 'sec_pya_05',
+            title: '5.3 Practice lab: threads and processes',
+            type: 'article',
+            summary: 'Ten exercises: classify work as I/O-bound or CPU-bound, download in parallel, find a silently lost exception, build a thread-safe counter, run two queue consumers, stop waiting after a timeout, split a big calculation across processes, limit concurrency with a semaphore, give each thread its own connection, and combine thread and process pools. Hints and full solutions are at the end.',
+            implementation_tip: 'Whenever you make code concurrent, keep the simple one-by-one version and check that both give exactly the same results.',
+            content: `### Practice lab: threads and processes
+
+This lab practises the skills from Module 5: telling I/O-bound from CPU-bound work, thread pools and futures, race conditions and locks, queues, timeouts, limiting concurrency, and process pools. The sensor reads and downloads in these exercises are simulated with \`time.sleep\`, which behaves just like waiting for a real network.
+
+**Do this lab in VS Code**, because the ReactJav sandbox can't start threads or processes. Run the exercises that use processes (7 and 10) as files in the terminal, with the \`if __name__ == "__main__":\` guard. Timings on your computer will differ a little from the ones shown. Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Which kind of work?** For each task, decide whether it's I/O-bound or CPU-bound, and which tool from this module would speed it up.
+
+1. Downloading 200 web pages.
+2. Resizing 5,000 photos with a pure-Python image library.
+3. Reading 50 small files from a local disk and counting their lines.
+4. Working out a 10-million-step simulation in pure Python, for 8 different starting values.
+5. Sending 30 emails through a mail server.
+6. Querying a remote database 100 times, once for each sensor.
+
+**Exercise 2: Download in parallel.** This code "downloads" six reports one after another. Change it to use a \`ThreadPoolExecutor\`, keeping the results in the same order, and print how long it takes.
+
+\`\`\`python
+import time
+
+
+def download(name: str) -> str:
+    time.sleep(0.4)
+    return f"{name}: 12 KB"
+
+
+start = time.perf_counter()
+results = [download(f"report{n}.pdf") for n in range(1, 7)]
+print(results[0], results[-1])
+print(f"took {time.perf_counter() - start:.1f} s")
+\`\`\`
+
+\`\`\`text
+report1.pdf: 12 KB report6.pdf: 12 KB
+took 2.4 s
+\`\`\`
+
+*Hint:* \`pool.map\` keeps the input order.
+
+**Exercise 3: The silent failure.** This code is meant to check four sensors, and one of them is broken. Run it: why is there no error message at all? Fix it so that the program reports which sensor failed, and still checks the others.
+
+\`\`\`python
+from concurrent.futures import ThreadPoolExecutor
+
+
+def check(code: str) -> None:
+    if code == "S03":
+        raise ConnectionError(f"{code} not responding")
+    print(f"{code} ok")
+
+
+with ThreadPoolExecutor() as pool:
+    for code in ["S01", "S02", "S03", "S04"]:
+        pool.submit(check, code)
+print("all checked")
+\`\`\`
+
+*Hint:* keep the futures, and call \`result()\` on each one.
+
+#### Core
+
+**Exercise 4: A thread-safe counter.** Write a class \`SafeCounter\` with an \`increment()\` method and a \`value\` property, which works correctly when many threads use it at once. Prove it with eight threads, each incrementing 1,000 times, with \`time.sleep(0)\` between reading and writing the count.
+
+\`\`\`text
+8000
+\`\`\`
+
+**Exercise 5: Two savers.** Change the queue example from lesson 5.1 so that **two** saver threads take readings from the queue. Each saver counts how many readings it saved. Print each count, and check that they add up to 40.
+
+*Hint:* each saver stops when it gets a \`None\`, so you need one \`None\` for each saver.
+
+**Exercise 6: Don't wait forever.** Three sensors answer after 0.1, 0.2 and 3 seconds. Write code that waits **at most half a second** in total, prints the readings that arrived, and lists the sensors that were too slow, without waiting for them to finish.
+
+\`\`\`text
+S01 41.5
+S02 41.5
+too slow: S03
+took 0.5 s
+\`\`\`
+
+*Hint:* \`concurrent.futures.wait(futures, timeout=0.5)\` returns two sets, \`done\` and \`not_done\`. \`pool.shutdown(wait=False, cancel_futures=True)\` stops the pool without waiting. A thread that's already running can't be stopped, though: think about what happens to S03.
+
+**Exercise 7: Split a big job.** Count the prime numbers below 2,000,000 with the slow \`is_prime\` function below, first in one process, then by splitting the range into 16 chunks and counting each chunk in a \`ProcessPoolExecutor\`. Check that both give the same answer, and compare the times. Run it as a file.
+
+\`\`\`python
+def is_prime(k: int) -> bool:
+    return k > 1 and all(k % d for d in range(2, int(k ** 0.5) + 1))
+\`\`\`
+
+*Hint:* write \`count_primes(start, stop)\` for one chunk, and use \`pool.map(count_primes, starts, stops)\`: \`map\` accepts several iterables, like the built-in \`map\`.
+
+#### Challenge
+
+**Exercise 8: No more than three at once.** airwatch's mobile network provider allows at most three connections at the same time. Use a thread pool with ten workers to read 12 sensors, but use a **\`threading.Semaphore(3)\`** so that no more than three reads happen at any moment. Prove it by recording the largest number of reads that were running at the same time.
+
+\`\`\`text
+12 readings, at most 3 at once
+\`\`\`
+
+*Hint:* a semaphore is a lock that lets in up to *n* threads. Use it with \`with\`. Track the number running in a variable protected by its own lock.
+
+**Exercise 9: One connection per thread.** Opening a database connection is slow, and connections can't be shared between threads. Use **\`threading.local()\`** to give each worker thread its own connection, opened the first time that thread needs one and reused after that. Run 20 jobs on a pool of four threads, and show that only four connections were opened.
+
+\`\`\`text
+20 jobs, 4 connections opened
+\`\`\`
+
+*Hint:* a \`threading.local()\` object has separate attributes in each thread. \`getattr(local, "conn", None)\` is \`None\` the first time each thread looks.
+
+**Exercise 10: Download, then analyse.** Combine the two kinds of pool. First "download" 12 sensor files with a **thread pool** (each takes 0.3 seconds of waiting, and returns a year of readings made with \`random.Random(code)\`). Then work out each file's 95th percentile with a **process pool**. Print the three sensors with the highest 95th percentiles. Run it as a file.
+
+*Hint:* sending a list of 100,000 floats to a process costs time. Measure it, and compare with letting each process re-create its own data from the code.
+
+#### Solutions
+
+Try every exercise before you read its solution. When your answer is different, check whether it still works: there's usually more than one good solution.
+
+**Exercise 1.**
+
+1. I/O-bound (waiting for web servers): a thread pool, or asyncio for very many pages.
+2. CPU-bound: a process pool. (A library written in C, such as Pillow, may release the GIL, and then threads help too.)
+3. I/O-bound, but local disks are fast: it may not be worth speeding up at all. Measure first.
+4. CPU-bound: a process pool, with one job per starting value.
+5. I/O-bound: a thread pool. Mail servers often limit connections, so use a few workers, not 30.
+6. I/O-bound: a thread pool. Even better, one query that fetches all 100 sensors at once: the fastest concurrency is often doing less work.
+
+**Exercise 2.**
+
+\`\`\`python
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+
+def download(name: str) -> str:
+    time.sleep(0.4)
+    return f"{name}: 12 KB"
+
+
+start = time.perf_counter()
+with ThreadPoolExecutor(max_workers=6) as pool:
+    results = list(pool.map(download, [f"report{n}.pdf" for n in range(1, 7)]))
+print(results[0], results[-1])
+print(f"took {time.perf_counter() - start:.1f} s")
+\`\`\`
+
+\`\`\`text
+report1.pdf: 12 KB report6.pdf: 12 KB
+took 0.4 s
+\`\`\`
+
+With six workers, all six waits overlap.
+
+**Exercise 3.** The exception is stored in the future returned by \`submit\`, and the code throws the futures away, so nobody ever sees it. Keep them, and ask each for its result:
+
+\`\`\`python
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+
+def check(code: str) -> None:
+    if code == "S03":
+        raise ConnectionError(f"{code} not responding")
+
+
+with ThreadPoolExecutor() as pool:
+    futures = {pool.submit(check, code): code for code in ["S01", "S02", "S03", "S04"]}
+    for future in as_completed(futures):
+        try:
+            future.result()
+        except ConnectionError as e:
+            print(f"failed: {e}")
+print("all checked")
+\`\`\`
+
+\`\`\`text
+failed: S03 not responding
+all checked
+\`\`\`
+
+The \`print\` in \`check\` is gone in this version too. Printing from several threads at once can mix their lines up, so it's better for jobs to return values and let the main thread do the printing.
+
+**Exercise 4.**
+
+\`\`\`python
+import threading
+import time
+
+
+class SafeCounter:
+    def __init__(self) -> None:
+        self._value = 0
+        self._lock = threading.Lock()
+
+    def increment(self) -> None:
+        with self._lock:
+            current = self._value
+            time.sleep(0)
+            self._value = current + 1
+
+    @property
+    def value(self) -> int:
+        with self._lock:
+            return self._value
+
+
+counter = SafeCounter()
+
+
+def work() -> None:
+    for _ in range(1000):
+        counter.increment()
+
+
+threads = [threading.Thread(target=work) for _ in range(8)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(counter.value)
+\`\`\`
+
+\`\`\`text
+8000
+\`\`\`
+
+Keeping the lock **inside** the class means that code using the counter can't forget it. That's called **encapsulating** the locking. Reading \`value\` takes the lock too, so a reader never sees a half-finished change. For a single integer that's not strictly needed, but it's a safe habit for anything bigger.
+
+**Exercise 5.**
+
+\`\`\`python
+import queue
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+readings: queue.Queue[tuple[str, float] | None] = queue.Queue()
+counts: dict[str, int] = {}
+
+
+def read_sensor(code: str) -> None:
+    time.sleep(0.05)
+    readings.put((code, 41.5))
+
+
+def saver(name: str) -> None:
+    saved = 0
+    while readings.get() is not None:
+        saved += 1
+    counts[name] = saved
+
+
+savers = [threading.Thread(target=saver, args=(f"saver{n}",)) for n in (1, 2)]
+for t in savers:
+    t.start()
+with ThreadPoolExecutor(max_workers=8) as pool:
+    pool.map(read_sensor, [f"S{n:02}" for n in range(1, 41)])
+for _ in savers:
+    readings.put(None)
+for t in savers:
+    t.join()
+print(sorted(counts), sum(counts.values()))
+\`\`\`
+
+\`\`\`text
+['saver1', 'saver2'] 40
+\`\`\`
+
+How the 40 readings are split between the two savers changes from run to run, so this prints only the total. Each saver writes only its own key in \`counts\`, so they never update the same thing at once.
+
+**Exercise 6.**
+
+\`\`\`python
+import time
+from concurrent.futures import ThreadPoolExecutor, wait
+
+DELAYS = {"S01": 0.1, "S02": 0.2, "S03": 3.0}
+
+
+def read_sensor(code: str) -> float:
+    time.sleep(DELAYS[code])
+    return 41.5
+
+
+start = time.perf_counter()
+pool = ThreadPoolExecutor()
+futures = {pool.submit(read_sensor, code): code for code in DELAYS}
+done, not_done = wait(futures, timeout=0.5)
+for future in sorted(done, key=futures.get):
+    print(futures[future], future.result())
+print("too slow:", ", ".join(sorted(futures[f] for f in not_done)))
+pool.shutdown(wait=False, cancel_futures=True)
+print(f"took {time.perf_counter() - start:.1f} s")
+\`\`\`
+
+\`\`\`text
+S01 41.5
+S02 41.5
+too slow: S03
+took 0.5 s
+\`\`\`
+
+The pool isn't used as a \`with\` block here, because leaving the block would wait for S03. \`cancel_futures=True\` cancels jobs that haven't **started**, but Python has no way to stop a thread that's already running: S03's thread carries on sleeping in the background until it finishes, and the program can't exit until then. For real network calls, the better fix is a timeout on the call itself, such as \`httpx.get(url, timeout=0.5)\`, so the thread stops waiting on its own. You'll see a cleaner way to cancel work in Module 6.
+
+**Exercise 7.**
+
+\`\`\`python
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+LIMIT = 2_000_000
+CHUNKS = 16
+
+
+def is_prime(k: int) -> bool:
+    return k > 1 and all(k % d for d in range(2, int(k ** 0.5) + 1))
+
+
+def count_primes(start: int, stop: int) -> int:
+    return sum(1 for k in range(start, stop) if is_prime(k))
+
+
+def main() -> None:
+    t = time.perf_counter()
+    single = count_primes(0, LIMIT)
+    print(f"one process: {single} in {time.perf_counter() - t:.1f} s")
+
+    size = LIMIT // CHUNKS
+    starts = range(0, LIMIT, size)
+    stops = [s + size for s in starts]
+    t = time.perf_counter()
+    with ProcessPoolExecutor() as pool:
+        parallel = sum(pool.map(count_primes, starts, stops))
+    print(f"{CHUNKS} chunks:   {parallel} in {time.perf_counter() - t:.1f} s")
+    assert parallel == single
+
+
+if __name__ == "__main__":
+    main()
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+one process: 148933 in 7.4 s
+16 chunks:   148933 in 2.1 s
+\`\`\`
+
+About three and a half times faster. The chunks aren't equally hard: checking big numbers takes longer than checking small ones, so the last chunks finish last. Having more chunks than cores evens that out, because a worker that finishes early just picks up the next chunk.
+
+**Exercise 8.**
+
+\`\`\`python
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+limit = threading.Semaphore(3)
+lock = threading.Lock()
+running = 0
+most = 0
+
+
+def read_sensor(code: str) -> float:
+    global running, most
+    with limit:
+        with lock:
+            running += 1
+            most = max(most, running)
+        time.sleep(0.1)
+        with lock:
+            running -= 1
+    return 41.5
+
+
+with ThreadPoolExecutor(max_workers=10) as pool:
+    results = list(pool.map(read_sensor, [f"S{n:02}" for n in range(1, 13)]))
+print(f"{len(results)} readings, at most {most} at once")
+\`\`\`
+
+\`\`\`text
+12 readings, at most 3 at once
+\`\`\`
+
+Ten threads start, but only three get past the semaphore at a time; the others wait at \`with limit:\`. Why not just use three workers? Here that would work equally well. But a semaphore can limit **one part** of a job, the network call, while the rest of each job runs freely, and one semaphore can be shared by several pools. You'll use the \`asyncio\` version of the same idea in Module 6.
+
+**Exercise 9.**
+
+\`\`\`python
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+local = threading.local()
+opened = 0
+opened_lock = threading.Lock()
+
+
+class Connection:
+    def __init__(self) -> None:
+        global opened
+        time.sleep(0.05)             # connecting is slow
+        with opened_lock:
+            opened += 1
+
+    def query(self, code: str) -> float:
+        time.sleep(0.02)
+        return 41.5
+
+
+def connection() -> Connection:
+    conn = getattr(local, "conn", None)
+    if conn is None:
+        conn = local.conn = Connection()
+    return conn
+
+
+def job(code: str) -> float:
+    return connection().query(code)
+
+
+with ThreadPoolExecutor(max_workers=4) as pool:
+    results = list(pool.map(job, [f"S{n:02}" for n in range(1, 21)]))
+print(f"{len(results)} jobs, {opened} connections opened")
+\`\`\`
+
+\`\`\`text
+20 jobs, 4 connections opened
+\`\`\`
+
+Each of the four threads sees its own \`local.conn\`. The first job on each thread opens a connection, and later jobs on the same thread reuse it. That's how many database libraries manage connections in threaded programs. Another common way is to give \`ThreadPoolExecutor\` an \`initializer\` that opens the connection when each thread starts.
+
+**Exercise 10.**
+
+\`\`\`python
+import random
+import statistics
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+
+
+def download(code: str) -> tuple[str, list[float]]:
+    time.sleep(0.3)                      # waiting for the network
+    rng = random.Random(code)
+    return code, [max(0.0, rng.gauss(rng.uniform(10, 30), 8)) for _ in range(100_000)]
+
+
+def p95(item: tuple[str, list[float]]) -> tuple[str, float]:
+    code, values = item
+    return code, round(statistics.quantiles(values, n=20)[-1], 1)
+
+
+def main() -> None:
+    codes = [f"S{n:02}" for n in range(1, 13)]
+    t = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=12) as threads:
+        files = list(threads.map(download, codes))
+    print(f"downloaded in {time.perf_counter() - t:.1f} s")
+
+    t = time.perf_counter()
+    with ProcessPoolExecutor() as processes:
+        results = list(processes.map(p95, files))
+    print(f"analysed in {time.perf_counter() - t:.1f} s")
+
+    for code, value in sorted(results, key=lambda r: r[1], reverse=True)[:3]:
+        print(code, value)
+
+
+if __name__ == "__main__":
+    main()
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+downloaded in 0.7 s
+analysed in 0.4 s
+S04 36.3
+S08 36.3
+S01 36.2
+\`\`\`
+
+Each tool is used for the work it's good at: threads for the waiting, processes for the computing. The analysis step sends twelve lists of 100,000 floats to the workers, and copying them is a large part of the 0.4 seconds. Try \`p95\` on its own in one process: for this little work per value, it may be no slower. That's the lesson of section 5 in lesson 5.2 again: processes pay off when the work per piece of data is large. In Module 8, NumPy will do the same calculation in a few milliseconds.
+
+#### Key points
+
+- Classify the work first: waiting (threads, asyncio) or computing (processes, NumPy).
+- \`pool.map\` keeps the input order; always collect futures' results, or their exceptions are lost.
+- Put the lock inside the class that owns the shared data, so callers can't forget it.
+- Use one sentinel per consumer thread to shut a queue down.
+- \`wait(futures, timeout=...)\` lets you stop waiting, but running threads can't be stopped: put timeouts on the I/O calls themselves.
+- Split CPU-bound work into more chunks than cores, and check the parallel result against a simple one.
+- A semaphore limits how many threads do something at once; \`threading.local()\` gives each thread its own copy of something.
+- Combine pools: threads for downloading, processes for heavy computing, and keep the data sent to processes small.`,
+            lecture_notes: `#### Key points
+- Classify: I/O-bound → threads/asyncio; CPU-bound → processes/NumPy; sometimes the fix is fewer calls.
+- \`pool.submit\` + \`as_completed\` + \`future.result()\` to see errors.
+- Encapsulate locking in the class: \`with self._lock:\` in each method.
+- N consumers → N sentinels.
+- \`done, not_done = wait(futures, timeout=t)\`; \`pool.shutdown(wait=False, cancel_futures=True)\` cancels only jobs not yet started.
+- \`pool.map(f, starts, stops)\` takes several iterables.
+- \`threading.Semaphore(n)\`: at most n threads inside \`with sem:\`.
+- \`threading.local()\`: per-thread attributes, e.g. one connection per thread.
+- Threads for downloading + processes for analysing; avoid sending big data to processes.
+
+#### Words to know
+- **Encapsulation:** keeping data and the rules for using it, such as a lock, together inside a class.
+- **Semaphore:** a lock that lets up to a fixed number of threads in at once.
+- **Thread-local data:** values that each thread sees its own separate copy of.
+- **Timeout:** a limit on how long to wait for something.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_05_04',
+            section_id: 'sec_pya_05',
+            title: '5.4 Module 5 quiz',
+            type: 'quiz',
+            summary: 'Five questions on threads, processes and the GIL. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_21',
+                lesson_id: 'les_pya_05_04',
+                question: 'Reading 40 sensors over the network takes 20 seconds, mostly waiting. What helps most?',
+                options: [
+                  'A process pool with one process per core',
+                  'A thread pool, so that the waits overlap',
+                  'Rewriting the code with NumPy',
+                  'Increasing the recursion limit',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_22',
+                lesson_id: 'les_pya_05_04',
+                question: 'Why does a ThreadPoolExecutor not speed up a pure-Python calculation in standard CPython?',
+                options: [
+                  'Threads can only run one function each',
+                  'The thread pool always runs its jobs one after another, in order',
+                  'The GIL lets only one thread run Python code at a time',
+                  'Threads can’t return results',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_23',
+                lesson_id: 'les_pya_05_04',
+                question: 'What is a race condition?',
+                options: [
+                  'A thread that runs faster than the others and finishes first',
+                  'Two programs using the same port',
+                  'A loop that never ends',
+                  'A result that depends on the exact timing of threads',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_24',
+                lesson_id: 'les_pya_05_04',
+                question: 'Why must code that starts a process pool be inside if __name__ == "__main__":?',
+                options: [
+                  'Each worker imports the main file, and would start pools of its own',
+                  'Processes only work inside functions',
+                  'It makes the pool use every processor core instead of only one of them',
+                  'It stops the workers sharing memory',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_25',
+                lesson_id: 'les_pya_05_04',
+                question: 'Which can’t be sent to a ProcessPoolExecutor job?',
+                options: [
+                  'A list of floats',
+                  'A lambda function',
+                  'A dataclass object',
+                  'A string',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_06',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 6: Asynchronous programming with asyncio',
+        position: 7,
+        lessons: [
+          {
+            id: 'les_pya_06_01',
+            section_id: 'sec_pya_06',
+            title: '6.1 asyncio fundamentals',
+            type: 'article',
+            summary: 'Learn how asyncio runs thousands of tasks on one thread with an event loop and cooperative multitasking. Write coroutines with async def and await, start programs with asyncio.run, run tasks concurrently with gather and TaskGroup, catch grouped errors with except*, add timeouts and cancel tasks cleanly, and avoid the one mistake that freezes everything: blocking the event loop. Then Adaeze polls 2,000 sensors in one second.',
+            implementation_tip: 'Inside async def, every call that waits must be awaited. If a library has no async version, wrap the call in asyncio.to_thread rather than calling it directly.',
+            content: `### asyncio fundamentals
+
+Threads let airwatch wait for 40 sensors at once. But Adaeze's city is planning a much larger network: 2,000 low-cost sensors, each answering in its own time. Two thousand threads would be heavy: each one needs its own memory, and the operating system has to keep switching between them. **asyncio** takes a different approach. It runs **one** thread, with an **event loop** that switches between thousands of tasks at the points where they say "I'm waiting now". In this lesson you'll learn the new keywords \`async\` and \`await\`, what a **coroutine** is, how to run tasks concurrently with \`gather\` and \`TaskGroup\`, how to add **timeouts** and **cancel** tasks, and the one mistake that freezes everything: blocking the event loop. Lesson 6.2 puts it all to work with real network calls.
+
+Everything in this lesson runs in VS Code. It runs in the ReactJav sandbox too, with one change, explained in section 3.
+
+#### 1. Cooperative multitasking
+
+With threads, the **operating system** decides when to switch from one thread to another, and it can do so at any moment, even halfway through \`count += 1\`. That's why threads need locks.
+
+asyncio works the other way round. Each task runs until it reaches an **\`await\`**, a point where it has to wait for something, such as a network reply. There, it **hands control back** to the event loop, which runs another task that's ready to continue. When the reply arrives, the loop resumes the first task where it left off. Tasks cooperate by giving up control voluntarily, so this is called **cooperative multitasking**.
+
+![The asyncio event loop. In the centre is the event loop. Around it are three tasks. Task A runs until it reaches await, which hands control back to the loop while it waits for the network. The loop then runs task B until its await, then task C. When A's network reply arrives, the loop resumes A from where it paused. A caption says that only one task runs at any moment, and tasks only switch at await.](/lesson-images/python-3-advanced/event-loop.svg)
+
+Two consequences follow, and they're the key to asyncio:
+
+- Code between two \`await\`s runs **without interruption**. \`count += 1\` is safe, with no lock needed, as long as there's no \`await\` in the middle.
+- A task that never reaches an \`await\`, because it's computing or calling a blocking function, **stops every other task**. You'll see this in section 7.
+
+#### 2. Coroutines: \`async def\` and \`await\`
+
+A function defined with **\`async def\`** is a **coroutine function**. Calling it doesn't run its body. Instead, it returns a **coroutine** object, a paused piece of work, much like calling a generator function returns a generator:
+
+\`\`\`python
+import asyncio
+
+
+async def read_sensor(code: str) -> float:
+    print(f"{code}: asking")
+    await asyncio.sleep(0.5)          # waiting, without blocking the loop
+    print(f"{code}: answered")
+    return 41.5
+
+
+coro = read_sensor("S01")
+print(type(coro).__name__)
+print(asyncio.run(coro))
+\`\`\`
+
+\`\`\`text
+coroutine
+S01: asking
+S01: answered
+41.5
+\`\`\`
+
+**\`await\`** runs a coroutine (or anything "awaitable") and waits for its result, letting other tasks run while it waits. It can only be used inside an \`async def\` function.
+
+**\`asyncio.run(coroutine)\`** is the entry point: it creates an event loop, runs the coroutine until it finishes, then closes the loop. A program normally calls it **once**, at the bottom, on a \`main()\` coroutine that does everything else.
+
+\`asyncio.sleep\` is the asyncio version of \`time.sleep\`: it pauses **this task** and lets others run. In this lesson it stands in for waiting for the network.
+
+#### 3. Running it in the ReactJav sandbox
+
+The sandbox runs Python inside your browser, which already has an event loop of its own, so \`asyncio.run()\` can't start another one. Instead, the sandbox lets you use \`await\` at the top level of your program. Wherever this module writes:
+
+\`\`\`python
+asyncio.run(main())
+\`\`\`
+
+write this in the sandbox instead:
+
+\`\`\`python
+await main()
+\`\`\`
+
+On your own computer, \`asyncio.run(main())\` is right, and top-level \`await\` is a syntax error.
+
+#### 4. Awaiting one after another is still sequential
+
+Here's a trap. This \`main\` reads three sensors, and takes 1.5 seconds:
+
+\`\`\`python
+import asyncio
+import time
+
+
+async def read_sensor(code: str) -> float:
+    await asyncio.sleep(0.5)
+    return 41.5
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    a = await read_sensor("S01")
+    b = await read_sensor("S02")
+    c = await read_sensor("S03")
+    print(a, b, c, f"took {time.perf_counter() - start:.1f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+41.5 41.5 41.5 took 1.5 s
+\`\`\`
+
+Each \`await\` waits for its read to **finish** before the next line starts. \`async\` code isn't automatically concurrent: there's only one task here, and it waits three times in a row. To run things concurrently, you have to create **several tasks**.
+
+#### 5. Running tasks concurrently: \`gather\`
+
+**\`asyncio.gather(*coroutines)\`** wraps each coroutine in a **task**, runs them all concurrently, and returns their results **in the order you passed them**:
+
+\`\`\`python
+import asyncio
+import time
+
+DELAYS = {"S01": 0.3, "S02": 0.1, "S03": 0.2}
+
+
+async def read_sensor(code: str) -> float:
+    print(f"{code}: asking")
+    await asyncio.sleep(DELAYS[code])
+    print(f"{code}: answered")
+    return 41.5
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    results = await asyncio.gather(*(read_sensor(code) for code in DELAYS))
+    print(results, f"took {time.perf_counter() - start:.1f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+S01: asking
+S02: asking
+S03: asking
+S02: answered
+S03: answered
+S01: answered
+[41.5, 41.5, 41.5] took 0.3 s
+\`\`\`
+
+All three start at once; they answer in order of their delays; and the whole thing takes as long as the slowest one. Unlike threads, the order is **predictable**: the event loop runs ready tasks in the order they became ready.
+
+Thousands of tasks are no problem. A task is just a small Python object, far lighter than a thread:
+
+\`\`\`python
+import asyncio
+import time
+
+
+async def read_sensor(code: str) -> float:
+    await asyncio.sleep(0.5)
+    return 41.5
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    results = await asyncio.gather(*(read_sensor(f"S{n:04}") for n in range(2000)))
+    print(len(results), f"readings in {time.perf_counter() - start:.1f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+2000 readings in 0.5 s
+\`\`\`
+
+**Try it:** make the delays random with \`random.uniform(0.1, 1.0)\`, and check that the total time is close to the largest delay.
+
+#### 6. Tasks and \`TaskGroup\`
+
+You can also start tasks yourself with **\`asyncio.create_task(coroutine)\`**. The task starts running in the background straight away, at the next \`await\`, and you \`await\` the task later to get its result. That lets the current code carry on with other work meanwhile.
+
+Since Python 3.11, the best way to run a group of tasks is a **\`TaskGroup\`**. It's an \`async with\` block: you create tasks inside it, and the block doesn't end until **all** of them have finished:
+
+\`\`\`python
+import asyncio
+
+
+async def read_sensor(code: str) -> float:
+    await asyncio.sleep(0.1)
+    return 41.5
+
+
+async def main() -> None:
+    async with asyncio.TaskGroup() as group:
+        tasks = {code: group.create_task(read_sensor(code)) for code in ["S01", "S02", "S03"]}
+    print({code: task.result() for code, task in tasks.items()})
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+{'S01': 41.5, 'S02': 41.5, 'S03': 41.5}
+\`\`\`
+
+\`async with\` is the asynchronous version of \`with\`: its enter and exit steps can \`await\`. Here, the exit step waits for the tasks.
+
+What makes \`TaskGroup\` better than \`gather\` is how it handles **errors**. If any task fails, the group **cancels** all the others, waits for them to stop, and then raises the errors together in an **\`ExceptionGroup\`**. You catch errors from a group with **\`except*\`**, which picks out the exceptions of one type from the group:
+
+\`\`\`python
+import asyncio
+
+
+async def read_sensor(code: str, delay: float) -> float:
+    try:
+        await asyncio.sleep(delay)
+        if code == "S02":
+            raise ConnectionError(f"{code} not responding")
+        print(f"{code}: answered")
+        return 41.5
+    except asyncio.CancelledError:
+        print(f"{code}: cancelled")
+        raise
+
+
+async def main() -> None:
+    try:
+        async with asyncio.TaskGroup() as group:
+            group.create_task(read_sensor("S01", 0.1))
+            group.create_task(read_sensor("S02", 0.2))
+            group.create_task(read_sensor("S03", 0.5))
+    except* ConnectionError as eg:
+        for e in eg.exceptions:
+            print("failed:", e)
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+S01: answered
+S03: cancelled
+failed: S02 not responding
+\`\`\`
+
+When S02 failed, S03 was still waiting, so the group cancelled it. Cancelling a task raises **\`asyncio.CancelledError\`** inside it, at the \`await\` where it's paused. A task can catch it to clean up, but it must **raise it again**, as this one does, so that the cancellation completes.
+
+"Cancel the rest if one fails" is right when the tasks are parts of one job. When they're independent, such as separate sensors, you usually want every result and every error. \`asyncio.gather(..., return_exceptions=True)\` does that: failed tasks put their exception in the results list instead of raising it. You'll use it in lesson 6.2.
+
+#### 7. Timeouts and cancellation
+
+A network call that never answers would make a task wait forever. **\`asyncio.timeout(seconds)\`** (Python 3.11 and later) puts a time limit on a block. If the block takes too long, the task inside is **cancelled**, and the \`async with\` raises \`TimeoutError\`:
+
+\`\`\`python
+import asyncio
+
+
+async def read_sensor(code: str, delay: float) -> float:
+    await asyncio.sleep(delay)
+    return 41.5
+
+
+async def read_with_timeout(code: str, delay: float) -> float | None:
+    try:
+        async with asyncio.timeout(0.5):
+            return await read_sensor(code, delay)
+    except TimeoutError:
+        print(f"{code}: no answer within 0.5 s")
+        return None
+
+
+async def main() -> None:
+    results = await asyncio.gather(read_with_timeout("S01", 0.2), read_with_timeout("S02", 5))
+    print(results)
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+S02: no answer within 0.5 s
+[41.5, None]
+\`\`\`
+
+Unlike threads, which can't be stopped from outside, an asyncio task can be cancelled at any \`await\`. This is one of asyncio's real advantages: timeouts and cancellation are clean and reliable.
+
+#### 8. Never block the event loop
+
+Remember: tasks only switch at an \`await\`. Anything that takes time **without** awaiting freezes every task in the program. The classic mistake is calling an ordinary blocking function, such as \`time.sleep\`, \`requests.get\` or a slow calculation, inside \`async def\`:
+
+\`\`\`python
+import asyncio
+import time
+
+
+async def read_sensor(code: str) -> float:
+    time.sleep(0.5)                 # wrong: blocks the whole event loop
+    return 41.5
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    await asyncio.gather(*(read_sensor(c) for c in ["S01", "S02", "S03"]))
+    print(f"took {time.perf_counter() - start:.1f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+took 1.5 s
+\`\`\`
+
+1.5 seconds, as slow as doing them one by one, because \`time.sleep\` never gives control back. With 2,000 sensors, it would take over 16 minutes.
+
+When you must call blocking code from async code, such as a library with no async version, hand it to a thread with **\`asyncio.to_thread(function, *args)\`**. The blocking call runs on a worker thread, and your task awaits the result, so the loop stays free:
+
+\`\`\`python
+import asyncio
+import time
+
+
+def read_sensor_blocking(code: str) -> float:
+    time.sleep(0.5)                 # an old library that blocks
+    return 41.5
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    results = await asyncio.gather(*(asyncio.to_thread(read_sensor_blocking, c) for c in ["S01", "S02", "S03"]))
+    print(results, f"took {time.perf_counter() - start:.1f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+[41.5, 41.5, 41.5] took 0.5 s
+\`\`\`
+
+For CPU-heavy work inside async code, use a process pool through \`loop.run_in_executor\`, as in lesson 5.2.
+
+#### 9. airwatch: 2,000 sensors with one thread
+
+Adaeze's plan for the large network, simulated with random delays, timeouts and failures. Each sensor read has its own timeout, failures are collected, and the whole poll is timed:
+
+\`\`\`python
+import asyncio
+import random
+import time
+
+rng = random.Random(42)
+CODES = [f"S{n:04}" for n in range(2000)]
+DELAYS = {code: rng.uniform(0.05, 0.8) for code in CODES}
+SLOW = set(rng.sample(CODES, 40))       # these never answer in time
+BROKEN = set(rng.sample(CODES, 25))     # these answer with an error
+
+
+async def read_sensor(code: str) -> float:
+    await asyncio.sleep(10 if code in SLOW else DELAYS[code])
+    if code in BROKEN:
+        raise ConnectionError(code)
+    return 41.5
+
+
+async def poll(code: str) -> tuple[str, float | str]:
+    try:
+        async with asyncio.timeout(1.0):
+            return code, await read_sensor(code)
+    except TimeoutError:
+        return code, "timeout"
+    except ConnectionError:
+        return code, "error"
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    results = await asyncio.gather(*(poll(code) for code in CODES))
+    good = sum(1 for _, v in results if isinstance(v, float))
+    timeouts = sum(1 for _, v in results if v == "timeout")
+    errors = sum(1 for _, v in results if v == "error")
+    print(f"{good} readings, {timeouts} timeouts, {errors} errors")
+    print(f"took {time.perf_counter() - start:.1f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+1936 readings, 40 timeouts, 24 errors
+took 1.0 s
+\`\`\`
+
+Two thousand sensors polled in one second, on one thread, with a hard limit on how long any single sensor can hold things up. (One sensor happened to be picked as both slow and broken, and its timeout came first, which is why there are 24 errors rather than 25.) In lesson 6.2, the simulated reads become real web requests.
+
+#### Your turn
+
+1. Write a coroutine \`countdown(name, n)\` that prints \`name: n\`, then \`n - 1\` and so on, sleeping 0.1 seconds between numbers. Run two countdowns concurrently with \`gather\`, and look at how their lines interleave.
+2. Rewrite \`main\` from section 4 so that it uses \`create_task\` for all three reads before awaiting any of them. How long does it take now?
+3. Use a \`TaskGroup\` with one task that fails after 0.2 seconds and two slow ones. Catch the error with \`except*\` and print which tasks were cancelled.
+4. Change the timeout in Adaeze's program to 0.5 seconds and then 2 seconds. How do the counts change?
+5. Replace \`asyncio.sleep\` in a coroutine with a CPU-heavy loop that takes about half a second. Run three of them with \`gather\`. What happens to the total time, and why?
+
+#### Key points
+
+- asyncio runs many tasks on one thread; the event loop switches between them only at \`await\` (cooperative multitasking).
+- \`async def\` defines a coroutine function; calling it returns a coroutine, which does nothing until awaited or wrapped in a task.
+- \`asyncio.run(main())\` starts the event loop once, at the top of a program. In the ReactJav sandbox, write \`await main()\` instead.
+- Awaiting one coroutine after another is sequential. Use \`gather\` or tasks to run them concurrently.
+- \`asyncio.TaskGroup\` waits for all its tasks, cancels the rest if one fails, and raises errors in an \`ExceptionGroup\`, caught with \`except*\`.
+- \`asyncio.timeout(seconds)\` cancels slow work cleanly; cancelled tasks get \`CancelledError\`, which they must re-raise.
+- Never call blocking functions in async code. Use async libraries, or \`asyncio.to_thread\` for blocking calls.`,
+            lecture_notes: `#### Key points
+- Cooperative multitasking: switches only at \`await\`; no switch between awaits, so no locks needed there.
+- \`async def f()\` → \`f()\` returns a coroutine; \`await f()\` runs it; \`asyncio.run(main())\` once per program.
+- Sandbox: \`await main()\` at the top level instead of \`asyncio.run(main())\`.
+- \`asyncio.sleep(s)\` pauses only this task.
+- Sequential: \`a = await f(); b = await g()\`. Concurrent: \`await asyncio.gather(f(), g())\` (results in argument order).
+- \`asyncio.create_task(coro)\` starts it in the background.
+- \`async with asyncio.TaskGroup() as tg: tg.create_task(...)\` → waits for all; on failure cancels the rest; \`ExceptionGroup\`; \`except* ConnectionError as eg: eg.exceptions\`.
+- \`gather(..., return_exceptions=True)\` collects exceptions as results.
+- \`async with asyncio.timeout(1.0):\` → \`TimeoutError\`; cancelled tasks see \`CancelledError\` (re-raise it).
+- Blocking calls (\`time.sleep\`, \`requests\`, heavy loops) freeze the loop. \`await asyncio.to_thread(func, *args)\`.
+
+#### Words to know
+- **asyncio:** Python's standard library for running many tasks concurrently in one thread.
+- **Event loop:** the scheduler that runs asyncio tasks and resumes them when what they wait for is ready.
+- **Cooperative multitasking:** tasks hand over control themselves, at chosen points.
+- **Coroutine:** the paused piece of work returned by calling an \`async def\` function.
+- **await:** waits for an awaitable's result, letting other tasks run meanwhile.
+- **Task:** a coroutine scheduled to run on the event loop.
+- **TaskGroup:** an \`async with\` block that runs tasks and waits for all of them.
+- **ExceptionGroup:** an exception that holds several exceptions at once; caught with \`except*\`.
+- **Cancellation:** stopping a task by raising \`CancelledError\` inside it at its current \`await\`.
+- **Blocking call:** a call that doesn't return until its work is done, holding up the thread.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_06_02',
+            section_id: 'sec_pya_06',
+            title: '6.2 asyncio in practice',
+            type: 'article',
+            summary: 'Make concurrent web requests with httpx’s AsyncClient, calling a real air-quality forecast service, and test async code offline with a mock transport. Keep every result with return_exceptions, limit concurrency with a semaphore, build worker pools with asyncio.Queue, stream data with async generators and async for, and write async context managers. Then Adaeze builds airwatch’s collector.',
+            implementation_tip: 'Always give network calls a timeout and a concurrency limit. Servers are slower and stricter than you expect, and an unlimited program can be blocked as an attack.',
+            content: `### asyncio in practice
+
+Lesson 6.1 used \`asyncio.sleep\` to stand in for the network. In this lesson, the network is real. You'll make concurrent web requests with httpx's **\`AsyncClient\`**, test async code offline with a mock transport, handle each request's errors separately, and **limit** how many requests run at once with a semaphore, so that you don't overwhelm a server. Then you'll learn the async versions of familiar tools: **queues** for worker pools, **async generators** and \`async for\` for streams of data, and **async context managers**. Adaeze uses them to compare her sensors with a free air-quality forecast service, and to build the collector at the heart of airwatch.
+
+**Do this lesson in VS Code**, with httpx installed (\`uv add httpx\`). The ReactJav sandbox doesn't include httpx, and it can't open network connections, so this lesson needs your own computer.
+
+#### 1. Async web requests with httpx
+
+In Python 2 you called web APIs with \`httpx.Client\`. httpx also has an **\`AsyncClient\`**, with the same methods, but every request is a coroutine that you \`await\`. Adaeze wants to compare her own sensors with **Open-Meteo**, a free web service that forecasts air quality anywhere in the world, using data from the European Copernicus Atmosphere Monitoring Service. It needs no key, and allows up to 10,000 requests a day for non-commercial use.
+
+Here she asks for the current PM2.5 level in six cities, all at once:
+
+\`\`\`python
+"""Fetch the modelled PM2.5 for several places at once."""
+import asyncio
+import time
+
+import httpx
+
+URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
+PLACES = {
+    "Lagos": (6.45, 3.39),
+    "Nairobi": (-1.29, 36.82),
+    "Delhi": (28.61, 77.21),
+    "London": (51.51, -0.13),
+    "São Paulo": (-23.55, -46.63),
+    "Sydney": (-33.87, 151.21),
+}
+
+
+async def pm25(client: httpx.AsyncClient, place: str, lat: float, lon: float) -> tuple[str, float]:
+    response = await client.get(URL, params={"latitude": lat, "longitude": lon, "current": "pm2_5"})
+    response.raise_for_status()
+    return place, response.json()["current"]["pm2_5"]
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    async with httpx.AsyncClient(timeout=10) as client:
+        results = await asyncio.gather(*(pm25(client, p, lat, lon) for p, (lat, lon) in PLACES.items()))
+    for place, value in sorted(results, key=lambda r: r[1], reverse=True):
+        print(f"{place:10} {value:6.1f} µg/m³")
+    print(f"{len(results)} places in {time.perf_counter() - start:.2f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+When Adaeze ran it, one December morning, she saw:
+
+\`\`\`text
+Lagos        85.4 µg/m³
+Delhi        31.5 µg/m³
+São Paulo    23.7 µg/m³
+Sydney       18.7 µg/m³
+Nairobi      10.4 µg/m³
+London        3.1 µg/m³
+6 places in 0.26 s
+\`\`\`
+
+Your numbers will be different: they're updated every hour. Doing the same six requests one after another took 0.43 seconds. Open-Meteo answers very quickly, so the gain is small here. With slower servers, or hundreds of requests, it's the difference you saw in lesson 6.1.
+
+A few things to notice:
+
+- **One client for all the requests.** \`async with httpx.AsyncClient() as client:\` opens a client that keeps connections to the server open and reuses them. Creating a new client for every request would be much slower.
+- **The client is passed in** to \`pm25\`, which makes it easy to test, as you'll see next.
+- **\`timeout=10\`** makes any request that takes longer than ten seconds raise \`httpx.TimeoutException\`. httpx's default is five seconds. Never let a request wait forever.
+
+The response's units say \`"μg/m³"\`. Look closely: that's the Greek letter mu (\`μ\`, U+03BC), not the micro sign (\`µ\`, U+00B5) used elsewhere in this course. They look the same, but they're different characters, so \`"μg/m³" == "µg/m³"\` is \`False\`. Data from outside is full of surprises like this.
+
+#### 2. Testing async code offline
+
+Tests that call a real web service are slow, need the internet, and give different answers each time. As in Python 2, httpx's **\`MockTransport\`** lets you give the client a fake server: a function that receives each request and returns a response. The handler can even be \`async\`, so it can pretend to be slow:
+
+\`\`\`python
+import asyncio
+
+import httpx
+
+FAKE_PM25 = {"6.45": 85.4, "-1.29": 10.4, "51.51": 3.1}
+
+
+async def fake_open_meteo(request: httpx.Request) -> httpx.Response:
+    await asyncio.sleep(0.1)                       # a slow-ish server
+    lat = request.url.params["latitude"]
+    if lat not in FAKE_PM25:
+        return httpx.Response(400, json={"error": True, "reason": "unknown place"})
+    return httpx.Response(200, json={"current": {"pm2_5": FAKE_PM25[lat]}})
+
+
+async def pm25(client: httpx.AsyncClient, lat: float, lon: float) -> float:
+    response = await client.get(
+        "https://air-quality-api.open-meteo.com/v1/air-quality",
+        params={"latitude": lat, "longitude": lon, "current": "pm2_5"},
+    )
+    response.raise_for_status()
+    return response.json()["current"]["pm2_5"]
+
+
+async def main() -> None:
+    transport = httpx.MockTransport(fake_open_meteo)
+    async with httpx.AsyncClient(transport=transport) as client:
+        print(await asyncio.gather(pm25(client, 6.45, 3.39), pm25(client, 51.51, -0.13)))
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+[85.4, 3.1]
+\`\`\`
+
+No network was used at all. The same \`pm25\` function works with the real client and the fake one, because it receives the client instead of creating it. In a pytest test, you'd put the client in a fixture. (pytest needs a plugin, such as \`pytest-asyncio\` or \`anyio\`'s, to run \`async def\` tests.)
+
+#### 3. Errors in some of the requests
+
+When you send many requests, some will fail. With plain \`gather\`, the first failure is raised straight away and the other results are lost. With **\`return_exceptions=True\`**, every task finishes, and failed ones put their exception into the results list in their place. Here, Atlantis isn't one of the fake server's places, so it gets a \`400 Bad Request\`:
+
+\`\`\`python
+async def main() -> None:
+    transport = httpx.MockTransport(fake_open_meteo)
+    places = {"Lagos": (6.45, 3.39), "Atlantis": (0.0, 0.0), "London": (51.51, -0.13)}
+    async with httpx.AsyncClient(transport=transport) as client:
+        results = await asyncio.gather(
+            *(pm25(client, lat, lon) for lat, lon in places.values()),
+            return_exceptions=True,
+        )
+    for place, result in zip(places, results):
+        if isinstance(result, Exception):
+            print(f"{place}: failed: {result}")
+        else:
+            print(f"{place}: {result}")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+Lagos: 85.4
+Atlantis: failed: Client error '400 Bad Request' for url 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=0.0&longitude=0.0&current=pm2_5'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+London: 3.1
+\`\`\`
+
+\`raise_for_status()\` turned the 400 response into an \`httpx.HTTPStatusError\`, which \`gather\` put into the results list instead of raising. The other two results arrived normally, so a single bad place can't stop the rest. Print the whole error message, not just its type: here it shows the exact URL that failed, which is usually the quickest way to see what went wrong.
+
+#### 4. Limiting concurrency with a semaphore
+
+Starting 2,000 requests at the same moment is fast, but rude: a small server may slow down, refuse connections, or block you. Most web services publish a **rate limit**. An **\`asyncio.Semaphore(n)\`** lets at most \`n\` tasks into a block at once; the rest wait their turn at \`async with\`:
+
+\`\`\`python
+import asyncio
+
+limit = asyncio.Semaphore(50)
+running = 0
+most = 0
+
+
+async def read_sensor(code: str) -> float:
+    global running, most
+    async with limit:
+        running += 1
+        most = max(most, running)
+        await asyncio.sleep(0.1)
+        running -= 1
+    return 41.5
+
+
+async def main() -> None:
+    results = await asyncio.gather(*(read_sensor(f"S{n:04}") for n in range(2000)))
+    print(f"{len(results)} readings, at most {most} at once")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+2000 readings, at most 50 at once
+\`\`\`
+
+Two thousand reads, 50 at a time, each taking 0.1 seconds: that's 40 rounds, so it takes a little over 4 seconds. Notice that \`running += 1\` needs no lock: there's no \`await\` between reading and writing \`running\`, so no other task can run in between. httpx can also limit connections itself, with \`httpx.AsyncClient(limits=httpx.Limits(max_connections=50))\`.
+
+**Try it:** change the semaphore to 200. How long does it take now?
+
+#### 5. Worker pools with \`asyncio.Queue\`
+
+\`gather\` creates one task per job. Another design, often better for long-running programs, is a fixed number of **workers** that take jobs from an **\`asyncio.Queue\`**. It's the async version of \`queue.Queue\` from lesson 5.1: \`await queue.get()\` waits for an item without blocking the loop. Calling \`queue.task_done()\` after each job, and \`await queue.join()\`, lets you wait until every job is finished:
+
+\`\`\`python
+import asyncio
+
+
+async def worker(name: str, jobs: asyncio.Queue[str], results: dict[str, float]) -> None:
+    while True:
+        code = await jobs.get()
+        try:
+            await asyncio.sleep(0.1)          # read the sensor
+            results[code] = 41.5
+        finally:
+            jobs.task_done()
+
+
+async def main() -> None:
+    jobs: asyncio.Queue[str] = asyncio.Queue()
+    for n in range(1, 21):
+        jobs.put_nowait(f"S{n:02}")
+    results: dict[str, float] = {}
+    workers = [asyncio.create_task(worker(f"w{i}", jobs, results)) for i in range(5)]
+    await jobs.join()                         # until every job is done
+    for w in workers:
+        w.cancel()                            # the workers loop forever: stop them
+    print(len(results), "readings from", len(workers), "workers")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+20 readings from 5 workers
+\`\`\`
+
+Queues shine when jobs keep arriving over time, such as readings streaming in from sensors, rather than as one fixed list. The queue can also be given a \`maxsize\`, so that a fast producer waits for slow consumers to catch up instead of filling the memory.
+
+#### 6. Async iteration: \`async for\` and async generators
+
+A normal generator can't \`await\`. An **async generator**, an \`async def\` function that contains \`yield\`, can: it produces values one at a time, and may wait between them. You loop over it with **\`async for\`**:
+
+\`\`\`python
+import asyncio
+
+
+async def live_readings(code: str, count: int):
+    """Yield a reading from a sensor every 0.1 seconds."""
+    for n in range(count):
+        await asyncio.sleep(0.1)
+        yield code, 40.0 + n
+
+
+async def main() -> None:
+    async for code, value in live_readings("S01", 3):
+        print(code, value)
+    print([v async for _, v in live_readings("S02", 3)])
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+S01 40.0
+S01 41.0
+S01 42.0
+[40.0, 41.0, 42.0]
+\`\`\`
+
+Comprehensions work with \`async for\` too, inside \`async def\`. Many async libraries hand you data this way: database rows, lines from a network stream, or messages from a server.
+
+**\`asyncio.as_completed\`** is related: it gives you tasks' results in the order they **finish**, so you can deal with fast answers without waiting for slow ones:
+
+\`\`\`python
+import asyncio
+
+DELAYS = {"S01": 0.3, "S02": 0.1, "S03": 0.2}
+
+
+async def read_sensor(code: str) -> tuple[str, float]:
+    await asyncio.sleep(DELAYS[code])
+    return code, 41.5
+
+
+async def main() -> None:
+    for next_done in asyncio.as_completed([read_sensor(c) for c in DELAYS]):
+        code, value = await next_done
+        print(code, value)
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+S02 41.5
+S03 41.5
+S01 41.5
+\`\`\`
+
+#### 7. Async context managers
+
+\`async with\` needs an object whose enter and exit steps are coroutines: \`__aenter__\` and \`__aexit__\`. As with \`@contextmanager\` in lesson 2.2, the easiest way to write one is **\`@contextlib.asynccontextmanager\`**:
+
+\`\`\`python
+import asyncio
+import contextlib
+
+
+@contextlib.asynccontextmanager
+async def sensor_session(code: str):
+    print(f"{code}: connecting")
+    await asyncio.sleep(0.05)
+    try:
+        yield code
+    finally:
+        await asyncio.sleep(0.05)
+        print(f"{code}: disconnected")
+
+
+async def main() -> None:
+    async with sensor_session("S01") as session:
+        print(f"reading from {session}")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+S01: connecting
+reading from S01
+S01: disconnected
+\`\`\`
+
+The same rule applies as before: put \`yield\` inside \`try\`/\`finally\`, so the clean-up runs even if the block fails or the task is cancelled.
+
+#### 8. Async or threads?
+
+Both handle I/O-bound work. Some guidance:
+
+- **asyncio** shines with **very many** connections, with **timeouts and cancellation**, and in frameworks that are async already, such as FastAPI (Module 10). But it's "all or nothing": every library you call while waiting must be async, such as httpx, \`aiosqlite\` or \`asyncpg\`, or wrapped with \`to_thread\`.
+- **Threads** work with **any** library, including ones that block, and suit a few dozen concurrent calls well.
+- **Neither** helps CPU-bound work. That needs processes, or NumPy.
+
+A common mistake is making a program async because it sounds modern. If your program makes a handful of requests, plain synchronous code is simpler, and fast enough.
+
+#### 9. airwatch: the collector
+
+Adaeze's collector brings the module together. A fake server stands in for 200 sensors, some slow and some broken. The collector limits itself to 20 requests at a time, gives each request a timeout, and retries failures once. Results go into a queue, where a single saver task handles them, just as a real collector would write them to a database:
+
+\`\`\`python
+import asyncio
+import random
+import time
+
+import httpx
+
+rng = random.Random(7)
+CODES = [f"S{n:03}" for n in range(1, 201)]
+SLOW = set(rng.sample(CODES, 6))
+FLAKY = set(rng.sample(CODES, 10))
+attempts: dict[str, int] = {}
+
+
+async def fake_sensors(request: httpx.Request) -> httpx.Response:
+    code = request.url.path.rsplit("/", 1)[-1]
+    attempts[code] = attempts.get(code, 0) + 1
+    await asyncio.sleep(5 if code in SLOW else 0.05)
+    if code in FLAKY and attempts[code] == 1:          # fails the first time only
+        return httpx.Response(503)
+    return httpx.Response(200, json={"code": code, "pm25": 41.5})
+
+
+async def fetch(client: httpx.AsyncClient, limit: asyncio.Semaphore, code: str) -> dict | str:
+    for attempt in (1, 2):
+        try:
+            async with limit, asyncio.timeout(0.5):
+                response = await client.get(f"https://sensors.example/readings/{code}")
+                response.raise_for_status()
+                return response.json()
+        except TimeoutError:
+            return "timeout"
+        except httpx.HTTPStatusError:
+            if attempt == 2:
+                return "error"
+    return "error"
+
+
+async def saver(queue: asyncio.Queue[tuple[str, dict | str]], totals: dict[str, int]) -> None:
+    while True:
+        code, result = await queue.get()
+        kind = result if isinstance(result, str) else "saved"
+        totals[kind] = totals.get(kind, 0) + 1
+        queue.task_done()
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    queue: asyncio.Queue[tuple[str, dict | str]] = asyncio.Queue()
+    totals: dict[str, int] = {}
+    saving = asyncio.create_task(saver(queue, totals))
+    limit = asyncio.Semaphore(20)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(fake_sensors)) as client:
+
+        async def collect(code: str) -> None:
+            await queue.put((code, await fetch(client, limit, code)))
+
+        async with asyncio.TaskGroup() as group:
+            for code in CODES:
+                group.create_task(collect(code))
+    await queue.join()
+    saving.cancel()
+    print(dict(sorted(totals.items())))
+    print(f"retried {sum(1 for n in attempts.values() if n > 1)} sensors in {time.perf_counter() - start:.0f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+{'saved': 194, 'timeout': 6}
+retried 10 sensors in 1 s
+\`\`\`
+
+All the flaky sensors succeeded on their second try, and the six slow ones were cut off after half a second each, instead of holding things up for five. \`async with limit, asyncio.timeout(0.5):\` enters the semaphore first, so each request's half-second only starts counting once it's allowed to run, not while it waits its turn. Nothing here waits for anything it doesn't need to. And because the fake server is a \`MockTransport\`, the whole collector can be tested in a second, with no network and the same result every time. Pointing it at real sensors means changing only the client.
+
+#### Your turn
+
+1. Add two more cities to Adaeze's comparison, using their latitude and longitude, and run it on your own computer.
+2. Change the fake server in section 2 to fail with status 503 for one place, and handle the error with \`return_exceptions=True\`.
+3. In the semaphore example, measure the total time with limits of 10, 50 and 500. Explain the numbers.
+4. Turn \`live_readings\` into a stream from **two** sensors at once: write \`merged(*streams)\` that yields readings from several async generators as they arrive. (Hint: one task per stream, feeding one queue.)
+5. In Adaeze's collector, change the timeout so that it applies to the whole collection rather than each request. What happens to the slow sensors' results, and to the others?
+
+#### Key points
+
+- \`httpx.AsyncClient\` makes concurrent web requests: create one client, reuse it, and always set a timeout.
+- Pass the client into your functions, so tests can use \`httpx.MockTransport\`, even with an async handler that simulates delays.
+- \`gather(..., return_exceptions=True)\` keeps every result and puts failures in their place.
+- Print full error messages, not just their type: they often show exactly what went wrong.
+- \`asyncio.Semaphore(n)\` limits how many tasks do something at once; respect servers' rate limits.
+- \`asyncio.Queue\` with workers, \`task_done()\` and \`join()\` suits jobs that arrive over time; give it a \`maxsize\` to stop a fast producer.
+- Async generators (\`async def\` with \`yield\`) are consumed with \`async for\`; \`as_completed\` gives results as they finish.
+- \`@contextlib.asynccontextmanager\` writes async context managers; put \`yield\` in \`try\`/\`finally\`.
+- Choose asyncio for many connections and clean timeouts; threads for blocking libraries and a few dozen calls.`,
+            lecture_notes: `#### Key points
+- \`async with httpx.AsyncClient(timeout=10) as client:\` then \`await client.get(url, params=...)\`; one client, reused.
+- Open-Meteo air quality: \`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=..&longitude=..&current=pm2_5\`; free, no key, non-commercial; units use Greek \`μ\`.
+- \`httpx.MockTransport(handler)\`; handler may be \`async def\`; \`request.url.params["latitude"]\` is a string.
+- \`await asyncio.gather(*coros, return_exceptions=True)\` → exceptions in the results list.
+- \`sem = asyncio.Semaphore(n)\`; \`async with sem:\`. No lock needed between awaits. \`httpx.Limits(max_connections=n)\`.
+- \`asyncio.Queue()\`: \`await q.get()\`, \`q.put_nowait(x)\`, \`q.task_done()\`, \`await q.join()\`; cancel looping workers at the end.
+- Async generator: \`async def g(): ... yield x\`; \`async for x in g():\`; \`[x async for x in g()]\`.
+- \`for f in asyncio.as_completed(coros): result = await f\`.
+- \`@contextlib.asynccontextmanager\` + \`async with\`; \`__aenter__\`/\`__aexit__\`.
+- \`async with limit, asyncio.timeout(0.5):\` combines two async context managers.
+- Async needs async libraries all the way down (httpx, aiosqlite, asyncpg), or \`to_thread\`.
+
+#### Words to know
+- **AsyncClient:** httpx's client for making web requests from async code.
+- **Rate limit:** a limit set by a service on how many requests a client may make in a period of time.
+- **Semaphore:** a counter that lets a fixed number of tasks into a block at once.
+- **Worker:** a long-running task that repeatedly takes jobs from a queue and does them.
+- **Async generator:** an \`async def\` function containing \`yield\`, looped over with \`async for\`.
+- **Async context manager:** an object used with \`async with\`, whose enter and exit steps can await.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_06_03',
+            section_id: 'sec_pya_06',
+            title: '6.3 Practice lab: asyncio',
+            type: 'article',
+            summary: 'Ten exercises: predict the order of concurrent tasks, find a forgotten await, convert threads to tasks, write an async retry decorator, combine per-call and overall timeouts, test a polite downloader offline, batch an async stream, apply backpressure with a bounded queue, take the first successful answer from three mirrors, and build a collector context manager. Hints and full solutions are at the end.',
+            implementation_tip: 'If an async program is mysteriously slow, look for a blocking call such as time.sleep or a synchronous library inside async def. One is enough to make every task wait.',
+            content: `### Practice lab: asyncio
+
+This lab practises the skills from Module 6: coroutines, \`gather\` and \`TaskGroup\`, timeouts and cancellation, semaphores, queues, async generators, async context managers, and testing async code with httpx's \`MockTransport\`. As in the lessons, \`asyncio.sleep\` stands in for waiting for the network, so every exercise runs offline and gives the same output every time.
+
+Do the exercises in VS Code, or in the ReactJav sandbox with \`await main()\` instead of \`asyncio.run(main())\`. Exercise 6 needs httpx, which the sandbox doesn't have, so do that one in VS Code. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Predict the output.** Work out what this prints, in what order, and how long it takes. Then run it.
+
+\`\`\`python
+import asyncio
+import time
+
+
+async def step(name: str, delay: float) -> str:
+    print(f"start {name}")
+    await asyncio.sleep(delay)
+    print(f"end {name}")
+    return name
+
+
+async def main() -> None:
+    t = time.perf_counter()
+    first = await step("a", 0.2)
+    rest = await asyncio.gather(step("b", 0.3), step("c", 0.1))
+    print(first, rest, f"{time.perf_counter() - t:.1f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+*Hint:* \`gather\` returns results in the order of its arguments, not the order they finish.
+
+**Exercise 2: The forgotten \`await\`.** This program is meant to save a reading, but nothing is saved. Run it, read the warning, and fix it.
+
+\`\`\`python
+import asyncio
+
+saved = []
+
+
+async def save(code: str, value: float) -> None:
+    await asyncio.sleep(0.01)
+    saved.append((code, value))
+
+
+async def main() -> None:
+    save("S01", 41.5)
+    print(saved)
+
+
+asyncio.run(main())
+\`\`\`
+
+*Hint:* calling a coroutine function only creates a coroutine.
+
+**Exercise 3: From threads to tasks.** Rewrite this thread-based code with asyncio. Each "read" should take 0.2 seconds, and all ten should take about 0.2 seconds in total.
+
+\`\`\`python
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+
+def read(code: str) -> float:
+    time.sleep(0.2)
+    return 41.5
+
+
+with ThreadPoolExecutor(max_workers=10) as pool:
+    values = list(pool.map(read, [f"S{n:02}" for n in range(10)]))
+print(len(values), sum(values))
+\`\`\`
+
+\`\`\`text
+10 415.0
+\`\`\`
+
+#### Core
+
+**Exercise 4: An async retry decorator.** Write \`@retry(times)\` for **coroutine functions**: the wrapper is itself \`async def\`, awaits the function, and retries on \`ConnectionError\`, waiting 0.01, 0.02, 0.04 seconds and so on between attempts. Test it on a function that fails twice and then succeeds, and print the number of attempts.
+
+\`\`\`text
+41.5 after 3 attempts
+\`\`\`
+
+*Hint:* the wrapper must \`await func(*args, **kwargs)\`, and use \`await asyncio.sleep(...)\`, never \`time.sleep\`.
+
+**Exercise 5: Two kinds of time limit.** Read the six sensors below. Each read has its own limit of 0.3 seconds, and the whole poll has a limit of 1 second. Sensors that time out individually count as \`"timeout"\`. Print the results.
+
+\`\`\`python
+DELAYS = {"S01": 0.1, "S02": 0.5, "S03": 0.2, "S04": 2.0, "S05": 0.25, "S06": 0.1}
+\`\`\`
+
+\`\`\`text
+{'S01': 41.5, 'S02': 'timeout', 'S03': 41.5, 'S04': 'timeout', 'S05': 41.5, 'S06': 41.5}
+\`\`\`
+
+*Hint:* wrap each read in its own \`asyncio.timeout(0.3)\`, and the \`gather\` in \`asyncio.timeout(1.0)\`. Which one is hit first for S04?
+
+**Exercise 6: A polite downloader, tested offline.** Write \`download_all(client, codes, limit)\`, which fetches \`https://sensors.example/readings/{code}\` for each code with at most \`limit\` requests at once, and returns a dictionary of code to PM2.5 value. Test it with a \`MockTransport\` whose handler waits 0.05 seconds and records the largest number of requests it was handling at the same time.
+
+\`\`\`text
+30 readings, at most 5 requests at once
+\`\`\`
+
+*Hint:* the handler can count how many requests are "inside" it, just like the semaphore example in lesson 6.2.
+
+**Exercise 7: Batches from a stream.** Write an async generator \`batched(stream, size)\` that takes an async iterable and yields lists of up to \`size\` items, with a shorter last list if needed. Test it on an async generator that yields ten readings.
+
+\`\`\`text
+[40, 41, 42, 43]
+[44, 45, 46, 47]
+[48, 49]
+\`\`\`
+
+#### Challenge
+
+**Exercise 8: A full queue makes the producer wait.** A producer reads sensors quickly (every 0.01 seconds), and a consumer saves them slowly (every 0.05 seconds). Connect them with \`asyncio.Queue(maxsize=5)\`. Show that the queue never holds more than five items, that all 20 readings are saved, and that the producer finishes long before the consumer would have if the queue had no limit.
+
+\`\`\`text
+saved 20, largest queue size 5
+\`\`\`
+
+*Hint:* \`await queue.put(item)\` waits while the queue is full. Record \`queue.qsize()\` after each \`put\`.
+
+**Exercise 9: The first answer wins.** Every sensor reading is available from three mirror servers, which answer after different delays, and one of them may fail. Write \`fastest(code)\`, which asks all three at once, returns the **first successful** answer, and cancels the others. Show which mirror won and that the others were cancelled.
+
+\`\`\`python
+MIRRORS = {"north": 0.3, "south": 0.1, "east": 0.2}
+BROKEN = {"south"}
+\`\`\`
+
+\`\`\`text
+cancelled: north
+east answered first: 41.5
+\`\`\`
+
+*Hint:* \`asyncio.as_completed\` gives you tasks as they finish. Skip ones that raised an error, and cancel the remaining tasks once you have an answer.
+
+**Exercise 10: A collector context manager.** Write a class \`Collector\` used like this:
+
+\`\`\`python
+async with Collector(limit=3) as collector:
+    for code in ["S01", "S02", "S03", "S04", "S05"]:
+        collector.submit(code)
+print(collector.results)
+\`\`\`
+
+\`submit\` starts reading a sensor in the background, at most \`limit\` at a time. Leaving the \`async with\` block waits for every read, and \`results\` then holds every reading in order of code.
+
+\`\`\`text
+{'S01': 41.5, 'S02': 41.5, 'S03': 41.5, 'S04': 41.5, 'S05': 41.5}
+\`\`\`
+
+*Hint:* create a \`TaskGroup\` in \`__aenter__\` and enter it with \`await self.group.__aenter__()\`; in \`__aexit__\`, call \`await self.group.__aexit__(exc_type, exc, tb)\`.
+
+#### Solutions
+
+Try every exercise before you read its solution. When your answer is different, check whether it still works: there's usually more than one good solution.
+
+**Exercise 1.**
+
+\`\`\`python
+import asyncio
+import time
+
+
+async def step(name: str, delay: float) -> str:
+    print(f"start {name}")
+    await asyncio.sleep(delay)
+    print(f"end {name}")
+    return name
+
+
+async def main() -> None:
+    t = time.perf_counter()
+    first = await step("a", 0.2)
+    rest = await asyncio.gather(step("b", 0.3), step("c", 0.1))
+    print(first, rest, f"{time.perf_counter() - t:.1f} s")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+start a
+end a
+start b
+start c
+end c
+end b
+a ['b', 'c'] 0.5 s
+\`\`\`
+
+\`a\` runs on its own first: 0.2 seconds. Then \`b\` and \`c\` run together, and take as long as the slower one: 0.3 seconds. \`c\` ends first, but \`gather\` still returns \`['b', 'c']\`, in argument order.
+
+**Exercise 2.** \`save("S01", 41.5)\` creates a coroutine and throws it away without running it, so nothing is saved. Python prints a warning when the unused coroutine is cleaned up, followed by the empty list. (Your file's full path appears before \`main.py\`.)
+
+\`\`\`text
+main.py:12: RuntimeWarning: coroutine 'save' was never awaited
+  save("S01", 41.5)
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+[]
+\`\`\`
+
+The fix is to await it:
+
+\`\`\`python
+import asyncio
+
+saved = []
+
+
+async def save(code: str, value: float) -> None:
+    await asyncio.sleep(0.01)
+    saved.append((code, value))
+
+
+async def main() -> None:
+    await save("S01", 41.5)
+    print(saved)
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+[('S01', 41.5)]
+\`\`\`
+
+Pyright reports this mistake too, before you run anything: a coroutine that's neither awaited nor stored is almost always a bug.
+
+**Exercise 3.**
+
+\`\`\`python
+import asyncio
+
+
+async def read(code: str) -> float:
+    await asyncio.sleep(0.2)
+    return 41.5
+
+
+async def main() -> None:
+    values = await asyncio.gather(*(read(f"S{n:02}") for n in range(10)))
+    print(len(values), sum(values))
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+10 415.0
+\`\`\`
+
+There's no pool size to choose: each read is a task, and tasks are cheap.
+
+**Exercise 4.**
+
+\`\`\`python
+import asyncio
+import functools
+
+calls = 0
+
+
+def retry(times: int):
+    def decorator(func):
+        @functools.wraps(func)
+        async def wrapper(*args, **kwargs):
+            wait = 0.01
+            for attempt in range(1, times + 1):
+                try:
+                    return await func(*args, **kwargs)
+                except ConnectionError:
+                    if attempt == times:
+                        raise
+                    await asyncio.sleep(wait)
+                    wait *= 2
+        return wrapper
+    return decorator
+
+
+@retry(times=5)
+async def read_sensor(code: str) -> float:
+    global calls
+    calls += 1
+    if calls < 3:
+        raise ConnectionError(code)
+    return 41.5
+
+
+async def main() -> None:
+    print(await read_sensor("S01"), f"after {calls} attempts")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+41.5 after 3 attempts
+\`\`\`
+
+The only changes from the synchronous version in Module 2 are \`async def wrapper\`, \`await func(...)\` and \`await asyncio.sleep(...)\`. \`functools.wraps\` works the same, and \`inspect.iscoroutinefunction(read_sensor)\` is still \`True\` after decoration.
+
+**Exercise 5.**
+
+\`\`\`python
+import asyncio
+
+DELAYS = {"S01": 0.1, "S02": 0.5, "S03": 0.2, "S04": 2.0, "S05": 0.25, "S06": 0.1}
+
+
+async def read(code: str) -> float | str:
+    try:
+        async with asyncio.timeout(0.3):
+            await asyncio.sleep(DELAYS[code])
+            return 41.5
+    except TimeoutError:
+        return "timeout"
+
+
+async def main() -> None:
+    async with asyncio.timeout(1.0):
+        values = await asyncio.gather(*(read(code) for code in DELAYS))
+    print(dict(zip(DELAYS, values)))
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+{'S01': 41.5, 'S02': 'timeout', 'S03': 41.5, 'S04': 'timeout', 'S05': 41.5, 'S06': 41.5}
+\`\`\`
+
+S04's own limit of 0.3 seconds is hit long before the overall limit, so it becomes \`"timeout"\` and the poll finishes in about 0.3 seconds. The overall limit is a safety net: if something unexpected made the whole poll hang, it would raise \`TimeoutError\` after one second, instead of letting the program wait forever.
+
+**Exercise 6.**
+
+\`\`\`python
+import asyncio
+
+import httpx
+
+inside = 0
+most = 0
+
+
+async def fake_server(request: httpx.Request) -> httpx.Response:
+    global inside, most
+    inside += 1
+    most = max(most, inside)
+    await asyncio.sleep(0.05)
+    inside -= 1
+    code = request.url.path.rsplit("/", 1)[-1]
+    return httpx.Response(200, json={"code": code, "pm25": 41.5})
+
+
+async def download_all(client: httpx.AsyncClient, codes: list[str], limit: int) -> dict[str, float]:
+    gate = asyncio.Semaphore(limit)
+
+    async def one(code: str) -> tuple[str, float]:
+        async with gate:
+            response = await client.get(f"https://sensors.example/readings/{code}")
+        response.raise_for_status()
+        return code, response.json()["pm25"]
+
+    return dict(await asyncio.gather(*(one(c) for c in codes)))
+
+
+async def main() -> None:
+    async with httpx.AsyncClient(transport=httpx.MockTransport(fake_server)) as client:
+        values = await download_all(client, [f"S{n:02}" for n in range(30)], limit=5)
+    print(f"{len(values)} readings, at most {most} requests at once")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+30 readings, at most 5 requests at once
+\`\`\`
+
+The test checks the behaviour that matters, the limit, from the **server's** side, without any real server. The semaphore is created inside \`download_all\`, so each call gets its own limit.
+
+**Exercise 7.**
+
+\`\`\`python
+import asyncio
+from collections.abc import AsyncIterable, AsyncIterator
+
+
+async def batched[T](stream: AsyncIterable[T], size: int) -> AsyncIterator[list[T]]:
+    batch: list[T] = []
+    async for item in stream:
+        batch.append(item)
+        if len(batch) == size:
+            yield batch
+            batch = []
+    if batch:
+        yield batch
+
+
+async def readings():
+    for n in range(10):
+        await asyncio.sleep(0.01)
+        yield 40 + n
+
+
+async def main() -> None:
+    async for batch in batched(readings(), 4):
+        print(batch)
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+[40, 41, 42, 43]
+[44, 45, 46, 47]
+[48, 49]
+\`\`\`
+
+An async generator is hinted as returning \`AsyncIterator[...]\`. Batching like this is common before writing to a database, where one insert of 100 rows is much faster than 100 inserts of one row. (Python 3.12 added \`itertools.batched\` for ordinary iterables, but there's no async version in the standard library.)
+
+**Exercise 8.**
+
+\`\`\`python
+import asyncio
+
+largest = 0
+
+
+async def producer(queue: asyncio.Queue[int | None]) -> None:
+    global largest
+    for n in range(20):
+        await asyncio.sleep(0.01)
+        await queue.put(n)                 # waits while the queue is full
+        largest = max(largest, queue.qsize())
+    await queue.put(None)
+
+
+async def consumer(queue: asyncio.Queue[int | None]) -> int:
+    saved = 0
+    while (item := await queue.get()) is not None:
+        await asyncio.sleep(0.05)
+        saved += 1
+    return saved
+
+
+async def main() -> None:
+    queue: asyncio.Queue[int | None] = asyncio.Queue(maxsize=5)
+    saved, _ = await asyncio.gather(consumer(queue), producer(queue))
+    print(f"saved {saved}, largest queue size {largest}")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+saved 20, largest queue size 5
+\`\`\`
+
+Once five readings are waiting, \`put\` waits until the consumer takes one. The producer slows down to the consumer's speed instead of filling the memory. This is called **backpressure**, and it matters in real systems: without \`maxsize\`, a fast source and a slow database could build up millions of waiting items.
+
+**Exercise 9.**
+
+\`\`\`python
+import asyncio
+
+MIRRORS = {"north": 0.3, "south": 0.1, "east": 0.2}
+BROKEN = {"south"}
+
+
+async def ask(mirror: str, code: str) -> tuple[str, float]:
+    await asyncio.sleep(MIRRORS[mirror])
+    if mirror in BROKEN:
+        raise ConnectionError(mirror)
+    return mirror, 41.5
+
+
+async def fastest(code: str) -> tuple[str, float]:
+    tasks = {asyncio.create_task(ask(m, code)): m for m in MIRRORS}
+    try:
+        for next_done in asyncio.as_completed(tasks):
+            try:
+                return await next_done
+            except ConnectionError:
+                continue
+        raise ConnectionError("every mirror failed")
+    finally:
+        for task, mirror in tasks.items():
+            if not task.done():
+                task.cancel()
+                print("cancelled:", mirror)
+
+
+async def main() -> None:
+    mirror, value = await fastest("S01")
+    print(f"{mirror} answered first: {value}")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+cancelled: north
+east answered first: 41.5
+\`\`\`
+
+South answered first, but with an error, so it's skipped. East's answer is the first good one. The \`finally\` block runs as the function returns, and cancels north, which was still waiting. That's why "cancelled" is printed before the winner. Asking several servers and taking the fastest answer is called **hedging** requests, and it's used to make slow responses rarer.
+
+**Exercise 10.**
+
+\`\`\`python
+import asyncio
+
+
+async def read_sensor(code: str) -> float:
+    await asyncio.sleep(0.05)
+    return 41.5
+
+
+class Collector:
+    def __init__(self, limit: int) -> None:
+        self.gate = asyncio.Semaphore(limit)
+        self.results: dict[str, float] = {}
+
+    async def __aenter__(self) -> "Collector":
+        self.group = asyncio.TaskGroup()
+        await self.group.__aenter__()
+        return self
+
+    async def __aexit__(self, exc_type, exc, tb) -> None:
+        await self.group.__aexit__(exc_type, exc, tb)
+        self.results = dict(sorted(self.results.items()))
+
+    def submit(self, code: str) -> None:
+        async def run() -> None:
+            async with self.gate:
+                self.results[code] = await read_sensor(code)
+        self.group.create_task(run())
+
+
+async def main() -> None:
+    async with Collector(limit=3) as collector:
+        for code in ["S01", "S02", "S03", "S04", "S05"]:
+            collector.submit(code)
+    print(collector.results)
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+{'S01': 41.5, 'S02': 41.5, 'S03': 41.5, 'S04': 41.5, 'S05': 41.5}
+\`\`\`
+
+\`Collector\` hands the hard work to a \`TaskGroup\` it holds inside: waiting for every task on exit, and cancelling the rest if one fails. That's **composition**, from Python 2, applied to async context managers. \`submit\` is a plain method, not a coroutine, because creating a task doesn't need to wait for anything.
+
+#### Key points
+
+- Awaiting one after another is sequential; \`gather\` runs coroutines concurrently and keeps argument order.
+- A coroutine that's called but never awaited does nothing, and Python warns about it.
+- Async decorators need an \`async def\` wrapper that awaits the function, and \`asyncio.sleep\` between retries.
+- Put a timeout on each operation, and a larger one around the whole job as a safety net.
+- Test async code with \`MockTransport\`; a fake server can measure things like concurrency from the outside.
+- Async generators are hinted as \`AsyncIterator[T]\` and are good for batching streams.
+- A bounded \`asyncio.Queue\` creates backpressure, so a fast producer can't overwhelm a slow consumer.
+- \`as_completed\` plus cancelling the rest gives the first successful answer; clean up in \`finally\`.
+- Wrap a \`TaskGroup\` inside your own async context manager to offer a simpler interface.`,
+            lecture_notes: `#### Key points
+- \`await a(); await b()\` = sequential. \`await gather(a(), b())\` = concurrent, argument order.
+- \`RuntimeWarning: coroutine '...' was never awaited\` → add \`await\` (or create a task).
+- Async decorator: \`async def wrapper(*args, **kwargs): return await func(*args, **kwargs)\`.
+- Per-call \`asyncio.timeout(0.3)\` inside; overall \`asyncio.timeout(1.0)\` outside.
+- MockTransport handler can count concurrent requests.
+- \`async def batched[T](stream: AsyncIterable[T], size: int) -> AsyncIterator[list[T]]\`.
+- \`asyncio.Queue(maxsize=5)\`: \`await put\` waits when full → backpressure.
+- First success: \`for f in as_completed(tasks): try: return await f ...; finally: cancel the rest\`.
+- Async context manager class: \`__aenter__\`/\`__aexit__\`; delegating to a \`TaskGroup\`.
+
+#### Words to know
+- **Backpressure:** slowing down a producer so that it doesn't send work faster than consumers can handle it.
+- **Hedged requests:** asking several servers for the same thing and using the first answer.
+- **Mirror:** a server that holds a copy of the same data as another.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_06_04',
+            section_id: 'sec_pya_06',
+            title: '6.4 Module 6 quiz',
+            type: 'quiz',
+            summary: 'Five questions on coroutines, tasks, timeouts and async tools. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_26',
+                lesson_id: 'les_pya_06_04',
+                question: 'What does calling an async def function, without await, return?',
+                options: [
+                  'Its result',
+                  'None',
+                  'A coroutine object that hasn’t run yet',
+                  'A thread that is already running the function',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_27',
+                lesson_id: 'les_pya_06_04',
+                question: 'When does asyncio switch from one task to another?',
+                options: [
+                  'At any moment, as the operating system decides',
+                  'After every line of code',
+                  'Only when a task finishes completely',
+                  'Only at an await',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_28',
+                lesson_id: 'les_pya_06_04',
+                question: 'a = await f(); b = await g(). Do f and g run concurrently?',
+                options: [
+                  'No: g starts only after f has finished',
+                  'Yes, always',
+                  'Only if they are in a TaskGroup',
+                  'Only when Python is a free-threaded build',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_29',
+                lesson_id: 'les_pya_06_04',
+                question: 'What happens if you call time.sleep(1) inside a coroutine?',
+                options: [
+                  'Only that task waits, as with asyncio.sleep',
+                  'Every task in the program waits for a second',
+                  'Python raises a RuntimeError at once, before sleeping',
+                  'The call is skipped by the event loop',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_30',
+                lesson_id: 'les_pya_06_04',
+                question: 'What does asyncio.Semaphore(20) do when used with async with?',
+                options: [
+                  'Lets at most 20 tasks into the block at once',
+                  'Runs 20 copies of the block',
+                  'Times the block out after 20 seconds of waiting',
+                  'Retries the block up to 20 times',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_07',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 7: Performance',
+        position: 8,
+        lessons: [
+          {
+            id: 'les_pya_07_01',
+            section_id: 'sec_pya_07',
+            title: '7.1 Measuring performance',
+            type: 'article',
+            summary: 'Learn the rule behind every speed-up: measure first. Time code with perf_counter and timeit, see how running time grows with big-O, find the slow functions in Adaeze’s airwatch report with cProfile and pstats, measure memory with tracemalloc, meet line_profiler, py-spy and Scalene, and follow the rules for honest benchmarks.',
+            implementation_tip: 'A profiler slows your program down. Use it to find where the time goes, then measure the real time without it.',
+            content: `### Measuring performance
+
+airwatch now has 2,000 sensors, and the script that builds Adaeze's daily report has become slow. Her first idea is to rewrite the whole thing, maybe in another language. Her team lead asks one question first: **"Which part is slow?"** Nobody knows. This module is about making Python programs faster, and it starts where every speed-up should start: with **measuring**. In this lesson you'll time small pieces of code with \`perf_counter\` and \`timeit\`, see how running time **grows** as the input grows (big-O), find the slow functions in a real program with the **cProfile** profiler and **pstats**, and measure memory with **tracemalloc**. Lesson 7.2 uses what you find here to make the report 15 times faster.
+
+**Do this lesson in VS Code.** Timings depend on the computer. The numbers below come from Adaeze's laptop, and yours will be different, faster or slower. What matters is the **comparison** between two versions run on the same machine. The ReactJav sandbox runs Python inside your browser, which is several times slower than normal Python, so its numbers are even less like the ones here.
+
+#### 1. Measure first
+
+Programmers are famously bad at guessing where their programs spend their time. The slow part is usually somewhere you didn't expect: a line that looks harmless but runs a million times, or a library function that does more work than you thought. Time spent speeding up the wrong part is wasted, and it usually makes the code harder to read as well.
+
+Donald Knuth, one of the founders of computer science, put it like this in 1974:
+
+> We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil.
+
+He didn't mean "never think about speed". He meant: write clear code first, then **measure**, then speed up the few places that matter. That gives you this loop:
+
+1. **Check that it's slow enough to matter.** A report that takes 2 seconds once a day may be fine as it is.
+2. **Measure** to find where the time goes.
+3. **Change one thing.**
+4. **Check that the answer is still the same.** A fast program that gives the wrong answer is worse than a slow one.
+5. **Measure again** to see whether it helped. Keep the change only if it did.
+
+#### 2. Timing code: \`perf_counter\` and \`timeit\`
+
+The simplest way to time something is to read a clock before and after. Use \`time.perf_counter()\`: it's the clock with the highest resolution that Python has, and unlike \`time.time()\` it never jumps when the computer adjusts its clock.
+
+\`\`\`python
+import time
+
+start = time.perf_counter()
+total = sum(n * n for n in range(1_000_000))
+elapsed = time.perf_counter() - start
+print(f"took {elapsed * 1000:.1f} ms")
+\`\`\`
+
+One timing like this is fine for slow things, like a report that takes seconds. For short pieces of code it's unreliable: other programs, the operating system and the processor's power saving all add noise. The **\`timeit\`** module deals with that. It runs your code many times in a loop, repeats the whole loop several times, and lets you take the **fastest** run, the one with the least noise.
+
+Adaeze wants to know how fast it is to check whether a sensor code is in her list of 1,000 sensors in service, compared with a set of the same codes:
+
+\`\`\`python
+import timeit
+
+codes_list = [f"S{n:04}" for n in range(0, 2000, 2)]
+codes_set = set(codes_list)
+
+for name, codes in [("list", codes_list), ("set", codes_set)]:
+    seconds = min(timeit.repeat(lambda: "S1999" in codes, number=10_000, repeat=5))
+    print(f"{name}: {seconds / 10_000 * 1e9:,.0f} ns per lookup")
+\`\`\`
+
+\`timeit.repeat\` runs the lambda 10,000 times, five times over, and returns the five total times. Dividing the fastest by 10,000 gives the time of one lookup. On Adaeze's laptop it printed:
+
+\`\`\`text
+list: 7,512 ns per lookup
+set: 29 ns per lookup
+\`\`\`
+
+\`"S1999"\` isn't in the collection, so the list has to compare it with all 1,000 codes before it can answer \`False\`. The set finds the answer in one step, using a hash. That's about **250 times faster**.
+
+\`timeit\` also works from the terminal, which is handy for quick experiments. \`-s\` gives setup code that runs once and isn't timed:
+
+\`\`\`bash
+python -m timeit -s 'codes = [f"S{n:04}" for n in range(0, 2000, 2)]' '"S1999" in codes'
+python -m timeit -s 'codes = {f"S{n:04}" for n in range(0, 2000, 2)}' '"S1999" in codes'
+\`\`\`
+
+It chooses the number of loops itself, and reports the best of five:
+
+\`\`\`text
+50000 loops, best of 5: 7.53 usec per loop
+20000000 loops, best of 5: 16.2 nsec per loop
+\`\`\`
+
+\`usec\` is microseconds (µs, millionths of a second), and \`nsec\` is nanoseconds (billionths). The set result is a bit faster here than in the script, because the terminal version doesn't call a lambda each time. That's a good reminder that a timing measures **exactly** the code you timed, extras included.
+
+In Jupyter notebooks, \`%timeit\` does the same job: \`%timeit "S1999" in codes\`.
+
+#### 3. How time grows: big-O
+
+A timing tells you how long something takes **today**, with today's data. Adaeze also needs to know what happens next year, when there are twice as many sensors. That's about how the time **grows** as the input grows, and programmers describe it with **big-O notation**:
+
+- **O(1)**, constant: the time doesn't depend on the size. Looking up a key in a dict or a set, or \`list[i]\`.
+- **O(n)**, linear: double the data, double the time. \`x in a_list\`, \`sum(a_list)\`, one loop over the data.
+- **O(n log n)**: a little worse than linear. Sorting.
+- **O(n²)**, quadratic: double the data, **four** times the time. A loop inside a loop over the same data.
+
+This script measures three operations at four sizes:
+
+\`\`\`python
+import timeit
+
+for n in (1_000, 2_000, 4_000, 8_000):
+    values = list(range(n))
+    as_set = set(values)
+    t_list = timeit.timeit(lambda: n - 1 in values, number=1000) / 1000
+    t_set = timeit.timeit(lambda: n - 1 in as_set, number=1000) / 1000
+
+    def dupes_nested():
+        return [v for i, v in enumerate(values) if v in values[:i]]
+
+    t_nested = timeit.timeit(dupes_nested, number=1)
+    print(f"n={n:>5}  list in: {t_list * 1e6:6.1f} µs   set in: {t_set * 1e6:5.2f} µs   nested loop: {t_nested * 1000:7.1f} ms")
+\`\`\`
+
+\`dupes_nested\` looks for repeated values by checking each value against all the values before it: a hidden loop inside a loop. On Adaeze's laptop:
+
+\`\`\`text
+n= 1000  list in:    5.4 µs   set in:  0.05 µs   nested loop:     3.8 ms
+n= 2000  list in:   12.2 µs   set in:  0.05 µs   nested loop:    14.9 ms
+n= 4000  list in:   29.5 µs   set in:  0.09 µs   nested loop:    71.5 ms
+n= 8000  list in:   47.2 µs   set in:  0.04 µs   nested loop:   230.4 ms
+\`\`\`
+
+Read each column from top to bottom. The set lookup stays at about the same tiny time: O(1). The list lookup roughly doubles each time n doubles: O(n). The nested loop roughly **quadruples**: O(n²). With 8,000 values it takes a quarter of a second; with 80,000 it would take about 100 times longer, close to half a minute. With a million, it would take hours.
+
+Real timings are noisy (look at the jump from 2,000 to 4,000), but the pattern is clear. That's why the shape matters more than any single number: **an O(n²) piece of code that's fine in testing can be what brings a program down in production**, when the data is ten times bigger.
+
+![How running time grows with input size. A chart with input size n on the horizontal axis and time on the vertical axis shows three curves. The O(1) line is flat near the bottom. The O(n) line rises steadily in a straight line. The O(n squared) curve starts low but bends sharply upwards and soon leaves the chart. A caption says that doubling n doubles an O(n) time and quadruples an O(n squared) time.](/lesson-images/python-3-advanced/big-o.svg)
+
+#### 4. Finding the slow parts with cProfile
+
+Timing tells you **how long** something takes. A **profiler** tells you **where** the time goes, function by function. Python comes with one, **cProfile**.
+
+Here is Adaeze's report script, \`report_slow.py\`. \`make_lines\` makes 200,000 fake readings, each a text line like \`S0402,2026-03-07T14:00,18.3\`. \`daily_means\` groups the readings of sensors in service by sensor and day and averages them, and \`report\` lists the sensor-days over the WHO guideline of 15 µg/m³:
+
+\`\`\`python
+"""airwatch daily report: the first, slow version."""
+import random
+import statistics
+from datetime import datetime
+
+
+def make_lines(n: int) -> list[str]:
+    """Fake readings, one per line: code,time,value."""
+    rng = random.Random(1)
+    return [
+        f"S{rng.randrange(2000):04},2026-03-{rng.randrange(1, 29):02}T{rng.randrange(24):02}:00,{rng.uniform(2, 30):.1f}"
+        for _ in range(n)
+    ]
+
+
+KNOWN = [f"S{n:04}" for n in range(0, 2000, 2)]          # the sensors in service
+
+
+def daily_means(lines: list[str]) -> dict[tuple[str, str], float]:
+    groups: dict[tuple[str, str], list[float]] = {}
+    for line in lines:
+        code, stamp, value = line.split(",")
+        if code not in KNOWN:
+            continue
+        day = datetime.strptime(stamp, "%Y-%m-%dT%H:%M").date().isoformat()
+        groups.setdefault((code, day), []).append(float(value))
+    return {key: statistics.mean(values) for key, values in groups.items()}
+
+
+def report(means: dict[tuple[str, str], float]) -> str:
+    text = ""
+    for (code, day), mean in sorted(means.items()):
+        if mean > 15:
+            text += f"{day} {code} {mean:.1f}\\n"
+    return text
+
+
+def main() -> None:
+    lines = make_lines(200_000)
+    means = daily_means(lines)
+    text = report(means)
+    print(len(means), "sensor-days,", text.count("\\n"), "over the guideline")
+
+
+if __name__ == "__main__":
+    main()
+\`\`\`
+
+It prints \`27198 sensor-days, 15696 over the guideline\`. To profile the whole script, run it through cProfile from the terminal. \`-s tottime\` sorts the results by the time spent inside each function:
+
+\`\`\`bash
+python -m cProfile -s tottime report_slow.py
+\`\`\`
+
+The output is long, with one row for every function that was called. These are the first rows:
+
+\`\`\`text
+         8869324 function calls (8868781 primitive calls) in 4.584 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    1.409    1.409    3.488    3.488 report_slow.py:19(daily_means)
+   100027    0.548    0.000    1.052    0.000 _strptime.py:516(_strptime)
+        1    0.294    0.294    1.039    1.039 report_slow.py:7(make_lines)
+   600000    0.264    0.000    0.676    0.000 random.py:294(randrange)
+   600000    0.209    0.000    0.335    0.000 random.py:245(_randbelow_with_getrandbits)
+    27198    0.094    0.000    0.503    0.000 statistics.py:1453(_sum)
+\`\`\`
+
+The columns:
+
+- **ncalls**: how many times the function was called.
+- **tottime**: the time spent **inside** the function itself, not counting the functions it called.
+- **percall**: tottime divided by ncalls.
+- **cumtime**: the **cumulative** time: the function plus everything it called.
+- the second **percall**: cumtime divided by ncalls.
+
+Now read it like a detective:
+
+- \`daily_means\` takes 3.5 of the 4.6 seconds (cumtime). That's the function to work on.
+- 1.4 of those seconds are spent in \`daily_means\` **itself** (tottime). cProfile only sees function calls, and the only lines in \`daily_means\` that don't call a function are the \`for\` loop, the unpacking and \`code not in KNOWN\`. A lookup in a list of 1,000 codes, done 200,000 times, is the prime suspect.
+- \`_strptime\` is called 100,027 times and takes about 1 second in total (cumtime 1.052). That's the date parsing: \`datetime.strptime\` is flexible but slow. It's called 100,027 times, not 200,000, because the readings from sensors that aren't in service are skipped first.
+- \`statistics\` functions take another half second: \`statistics.mean\` is careful and exact, which makes it slow.
+- \`make_lines\` takes about 1 second, but it only makes test data, so it doesn't matter.
+
+Notice the total: **4.6 seconds**, but the script takes about 2.4 seconds without the profiler. cProfile adds work to every function call, so programs run slower under it, and programs with many small function calls are slowed the most. Use a profile to see **where** the time goes, not to measure **how much** there is. Measure that without the profiler.
+
+#### 5. Profiling one part with pstats
+
+Profiling a whole script mixes in everything: imports, test data, printing. To profile just one piece, use \`cProfile.Profile\` as a context manager, and the **pstats** module to sort and print the results:
+
+\`\`\`python
+import cProfile
+import pstats
+
+from report_slow import daily_means, make_lines
+
+lines = make_lines(200_000)
+with cProfile.Profile() as profiler:
+    daily_means(lines)
+
+stats = pstats.Stats(profiler).strip_dirs()
+stats.sort_stats("cumulative").print_stats(6)
+\`\`\`
+
+\`strip_dirs()\` shortens the long file paths to file names, \`sort_stats("cumulative")\` sorts by cumtime, and \`print_stats(6)\` prints the first 6 rows only. On Adaeze's laptop:
+
+\`\`\`text
+         4957695 function calls (4957543 primitive calls) in 3.499 seconds
+
+   Ordered by: cumulative time
+   List reduced from 305 to 6 due to restriction <6>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    1.364    1.364    3.499    3.499 report_slow.py:19(daily_means)
+   100027    0.078    0.000    1.173    0.000 {built-in method strptime}
+   100027    0.079    0.000    1.088    0.000 _strptime.py:812(_strptime_datetime_datetime)
+   100027    0.527    0.000    1.008    0.000 _strptime.py:516(_strptime)
+    27198    0.029    0.000    0.790    0.000 statistics.py:158(mean)
+    27198    0.113    0.000    0.593    0.000 statistics.py:1453(_sum)
+\`\`\`
+
+Now there's no test data in the way, and the three suspects are clear: the time inside \`daily_means\` itself, \`strptime\` and \`statistics.mean\`. Other useful sort keys are \`"tottime"\`, \`"ncalls"\` and \`"filename"\`. You can also save a profile to a file with \`python -m cProfile -o report.prof report_slow.py\` and explore it later with pstats, or with a graphical viewer such as **snakeviz** (\`pip install snakeviz\`, then \`snakeviz report.prof\`), which draws the time as nested boxes.
+
+#### 6. Measuring memory with tracemalloc
+
+Sometimes the problem isn't time but **memory**: a program that runs out of memory on a big file, or a server whose memory keeps growing. The **tracemalloc** module, also built in, records every memory allocation Python makes.
+
+\`get_traced_memory()\` returns two numbers: the memory in use now, and the **peak**, the most that was in use at any moment. This example adds up 200,000 values two ways: from a list that holds all the lines at once, and from a generator that makes each line only when it's needed (lesson 7.1 of Python 2):
+
+\`\`\`python
+import random
+import tracemalloc
+
+
+def make_lines(n):
+    rng = random.Random(1)
+    return [f"S{rng.randrange(2000):04},{rng.uniform(2, 30):.1f}" for _ in range(n)]
+
+
+def iter_lines(n):
+    rng = random.Random(1)
+    for _ in range(n):
+        yield f"S{rng.randrange(2000):04},{rng.uniform(2, 30):.1f}"
+
+
+def total(lines):
+    return sum(float(line.split(",")[1]) for line in lines)
+
+
+for build in (make_lines, iter_lines):
+    tracemalloc.start()
+    result = total(build(200_000))
+    current, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    print(f"{build.__name__:10} total={result:.0f} peak={peak / 1024:,.0f} KiB")
+\`\`\`
+
+On Adaeze's laptop it printed:
+
+\`\`\`text
+make_lines total=3205803 peak=11,494 KiB
+iter_lines total=3205803 peak=4 KiB
+\`\`\`
+
+The same answer, but the list needed about 11 MiB at its peak, and the generator only 4 KiB, because it never holds more than one line at a time. With a 10 GB file of readings, that's the difference between a program that works and one that crashes.
+
+To find **which lines** use the memory, take a **snapshot** and ask for statistics by line:
+
+\`\`\`python
+import tracemalloc
+
+tracemalloc.start()
+codes = [f"S{n:04}" for n in range(100_000)]
+values = [n * 0.5 for n in range(100_000)]
+lookup = dict(zip(codes, values))
+snapshot = tracemalloc.take_snapshot()
+for stat in snapshot.statistics("lineno")[:3]:
+    frame = stat.traceback[0]
+    print(f"line {frame.lineno}: {stat.size / 1024:,.0f} KiB in {stat.count:,} blocks")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+line 4: 5,362 KiB in 100,001 blocks
+line 6: 3,755 KiB in 2 blocks
+line 5: 3,126 KiB in 99,997 blocks
+\`\`\`
+
+Line 4 made 100,000 small string objects (plus the list that holds them), line 5 made about 100,000 floats, and line 6 made a dict that's one big block of memory. A useful trick for leaks is to take two snapshots, one before and one after some work, and call \`after.compare_to(before, "lineno")\` to see which lines' memory grew. Exercise 8 of lab 1.3 found a cache that kept growing; tracemalloc is how you'd find one in a big program.
+
+#### 7. More tools worth knowing
+
+The built-in tools cover most needs. A few third-party tools go further:
+
+- **line_profiler** (\`pip install line_profiler\`) times **each line** of the functions you mark with \`@profile\`, and shows the result as a table next to the source. It would have pointed straight at \`if code not in KNOWN:\`.
+- **py-spy** (\`pip install py-spy\`) is a **sampling profiler**: instead of recording every call, it looks at the program many times a second and counts where it is. That adds almost no slowdown, so you can use it on a real server. It can even attach to a Python program that's already running: \`py-spy top --pid 12345\`.
+- **Scalene** (\`pip install scalene\`) profiles time and memory together, line by line, and separates the time spent in Python from the time spent in C libraries.
+- **\`python -X importtime\`** shows how long each import takes, which matters for command-line tools that should start quickly. On Adaeze's laptop, \`python -X importtime -c "import pandas"\` showed that importing pandas, with everything it imports, takes about 0.45 s.
+
+#### 8. Rules for honest benchmarks
+
+Timings are easy to get wrong. A few rules keep them honest:
+
+- **Use realistic data.** A function that's fast on 10 items may be O(n²) and slow on 100,000. Test with data the size of the real thing.
+- **Repeat and take the minimum**, as \`timeit\` does. The noise only ever makes things slower, so the fastest run is closest to the true cost.
+- **Compare on the same machine, at the same time.** A number from your laptop can't be compared with one from a server, or from yesterday.
+- **Time the right thing.** Keep setup, test data and printing out of the timed part.
+- **Check the answer.** Compare the output of the old and new versions, every time.
+- **Don't trust tiny differences.** If two versions differ by 3%, run again: the difference is probably noise.
+
+#### Your turn
+
+1. Use \`python -m timeit\` to compare \`"x" in "a long sentence with no letter in it"\` with the same test on a set of the words. Then make the sentence 10 times longer and run both again.
+2. Write a function that finds the duplicate codes in a list using a set, and time it against \`dupes_nested\` from section 3 for n = 1,000 and 8,000.
+3. Profile any program you wrote in Python 2 with \`python -m cProfile -s cumtime yourfile.py\`. Which function takes the most time?
+4. Use \`tracemalloc\` to compare the peak memory of \`sum([n for n in range(1_000_000)])\` and \`sum(n for n in range(1_000_000))\`.
+
+#### Key points
+
+- Measure before you speed anything up, then change one thing, check the answer and measure again.
+- \`time.perf_counter()\` for one timing; \`timeit\` (and \`python -m timeit\`) to repeat small pieces and take the best.
+- Big-O describes how time grows: O(1) set and dict lookups, O(n) list search, O(n²) nested loops.
+- cProfile shows where the time goes: tottime is time inside a function, cumtime includes what it calls. It slows the program down, so don't use its totals as timings.
+- pstats sorts and filters a profile; tracemalloc measures current and peak memory and finds which lines allocated it.`,
+            lecture_notes: `#### Key points
+- Optimisation loop: is it slow enough to matter? → measure → change one thing → check the answer → measure again.
+- \`time.perf_counter()\`: high-resolution clock for timing. Not \`time.time()\`.
+- \`timeit.timeit(f, number=n)\`, \`timeit.repeat(f, number=n, repeat=5)\` → take \`min\`. CLI: \`python -m timeit -s "setup" "stmt"\`. Jupyter: \`%timeit\`.
+- Big-O: O(1) dict/set lookup, \`list[i]\`; O(n) \`x in list\`, one loop; O(n log n) sorting; O(n²) loop in a loop.
+- \`python -m cProfile -s tottime file.py\`. Columns: ncalls, tottime (inside the function), cumtime (with callees).
+- cProfile adds overhead: use it to find where, not to measure how long. Operators like \`in\` don't appear as separate rows.
+- \`with cProfile.Profile() as p:\` then \`pstats.Stats(p).strip_dirs().sort_stats("cumulative").print_stats(10)\`.
+- \`python -m cProfile -o out.prof file.py\`; view with \`snakeviz out.prof\`.
+- \`tracemalloc.start()\`, \`get_traced_memory()\` → (current, peak); \`take_snapshot().statistics("lineno")\`; \`compare_to\` for leaks.
+- Other tools: line_profiler (per line), py-spy (sampling, attach to a running process), Scalene, \`python -X importtime\`.
+
+#### Words to know
+- **Optimisation:** changing a program so it uses less time or memory, without changing what it does.
+- **Benchmark:** a measurement of how fast a piece of code runs, made so that it can be compared.
+- **Big-O notation:** a way of describing how the running time grows as the input grows, such as O(n) or O(n²).
+- **Profiler:** a tool that measures where a program spends its time.
+- **tottime:** in cProfile, the time spent inside a function itself.
+- **cumtime:** in cProfile, the time spent in a function and in everything it calls.
+- **Overhead:** extra work added by a tool or a technique, such as the slowdown a profiler causes.
+- **Peak memory:** the most memory a program used at any moment.
+- **Sampling profiler:** a profiler that checks what a program is doing many times a second, instead of recording every call.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_07_02',
+            section_id: 'sec_pya_07',
+            title: '7.2 Making Python faster',
+            type: 'article',
+            summary: 'Fix the hot spots one at a time and make the airwatch report 15 times faster, then check that the answer hasn’t changed, down to the last digit. Choose the right data structures, do less work, cache results with lru_cache, let built-ins and str.join do the looping, and preview NumPy. Finally, meet PyPy, Cython, Numba, Rust extensions and the experimental JIT in Python 3.14.',
+            implementation_tip: 'Keep the slow version while you work, and compare its output with the fast one on real data. A faster wrong answer is no improvement.',
+            content: `### Making Python faster
+
+In lesson 7.1, Adaeze profiled her airwatch report and found three suspects: a membership test on a list, date parsing with \`strptime\`, and \`statistics.mean\`. In this lesson she fixes them one at a time, measuring after each change, and makes the report about **15 times faster** without making the code any harder to read. Then you'll learn the general techniques behind those fixes: choosing the right **data structure**, doing **less work** (including caching with \`lru_cache\`), letting **built-in functions** written in C do the work, and saving memory with generators. The lesson ends with what to do when pure Python isn't enough: **NumPy**, **processes**, and other ways of running Python code faster, such as **PyPy**, **Cython**, **Numba**, extensions written in **Rust**, and the experimental **JIT compiler** in Python 3.14.
+
+**Do this lesson in VS Code**, for the same reason as lesson 7.1: the timings below come from Adaeze's laptop, and only comparisons made on one machine mean anything.
+
+#### 1. Fixing the report, one step at a time
+
+Here is the plan, straight from the profile:
+
+1. \`KNOWN\` is a list of 1,000 codes, and \`code not in KNOWN\` searches it 200,000 times. Make it a **set**.
+2. \`datetime.strptime\` parses every timestamp, just to get the date back as text. The stamps always look like \`2026-03-07T14:00\`, so the date is simply the first 10 characters: \`stamp[:10]\`.
+3. \`statistics.mean\` is exact but slow. \`sum(values) / len(values)\` does the same job with two fast built-in functions.
+
+To see what each change is worth on its own, Adaeze wrote a script that runs the grouping with each change added in turn. It imports \`make_lines\` and \`KNOWN\` from \`report_slow.py\` in lesson 7.1:
+
+\`\`\`python
+import statistics
+import time
+from datetime import datetime
+
+from report_slow import KNOWN, make_lines
+
+lines = make_lines(200_000)
+KNOWN_SET = set(KNOWN)
+
+
+def run(known, parse_day, mean):
+    groups = {}
+    for line in lines:
+        code, stamp, value = line.split(",")
+        if code not in known:
+            continue
+        groups.setdefault((code, parse_day(stamp)), []).append(float(value))
+    return {key: mean(values) for key, values in groups.items()}
+
+
+def strp(stamp):
+    return datetime.strptime(stamp, "%Y-%m-%dT%H:%M").date().isoformat()
+
+
+def fast_mean(values):
+    return sum(values) / len(values)
+
+
+steps = [
+    ("original", KNOWN, strp, statistics.mean),
+    ("+ set for KNOWN", KNOWN_SET, strp, statistics.mean),
+    ("+ slice the date", KNOWN_SET, lambda s: s[:10], statistics.mean),
+    ("+ sum / len", KNOWN_SET, lambda s: s[:10], fast_mean),
+]
+for name, *args in steps:
+    start = time.perf_counter()
+    run(*args)
+    print(f"{name:18} {time.perf_counter() - start:.2f} s")
+\`\`\`
+
+\`for name, *args in steps\` uses extended unpacking: \`name\` gets the first item of each tuple and \`args\` a list of the rest, which \`run(*args)\` passes on as three arguments. On Adaeze's laptop:
+
+\`\`\`text
+original           2.04 s
++ set for KNOWN    1.06 s
++ slice the date   0.43 s
++ sum / len        0.08 s
+\`\`\`
+
+Every change helped, and together they make the grouping about 25 times faster. The middle numbers changed quite a lot between runs (the slicing step took anywhere from 0.28 to 0.67 seconds), but the order and the final result didn't.
+
+Here is the finished version, \`report_fast.py\`. The report itself is now built with \`"".join\` instead of \`+=\`; section 5 explains why:
+
+\`\`\`python
+"""airwatch daily report: the faster version."""
+from report_slow import make_lines
+
+KNOWN = {f"S{n:04}" for n in range(0, 2000, 2)}          # a set, not a list
+
+
+def daily_means(lines: list[str]) -> dict[tuple[str, str], float]:
+    groups: dict[tuple[str, str], list[float]] = {}
+    for line in lines:
+        code, stamp, value = line.split(",")
+        if code not in KNOWN:
+            continue
+        day = stamp[:10]                                 # "2026-03-07T14:00" -> "2026-03-07"
+        groups.setdefault((code, day), []).append(float(value))
+    return {key: sum(values) / len(values) for key, values in groups.items()}
+
+
+def report(means: dict[tuple[str, str], float]) -> str:
+    rows = [
+        f"{day} {code} {mean:.1f}\\n"
+        for (code, day), mean in sorted(means.items())
+        if mean > 15
+    ]
+    return "".join(rows)
+\`\`\`
+
+It's the same length as the old version, and just as easy to read. Timed on the same 200,000 lines, the two versions of \`daily_means\` plus \`report\` took:
+
+\`\`\`text
+slow: 2.04 s
+fast: 0.13 s
+\`\`\`
+
+That's a speed-up of about **15 times**. Notice what Adaeze **didn't** need to do: rewrite it in another language, use threads, or make the code clever. Three small changes, in the three places the profiler pointed to.
+
+#### 2. Check the answer
+
+Step 4 of the loop in lesson 7.1 was "check that the answer is still the same". Adaeze compared the results of the two versions:
+
+\`\`\`python
+import math
+
+print("same keys:", slow_means.keys() == fast_means.keys())
+print("means close:", all(math.isclose(slow_means[k], fast_means[k]) for k in slow_means))
+print("identical text:", slow_text == fast_text)
+\`\`\`
+
+It printed:
+
+\`\`\`text
+same keys: True
+means close: True
+identical text: False
+\`\`\`
+
+The same sensor-days and means that are all **close**, yet the reports aren't identical. She looked at the differences: 72 of the 15,696 lines differ, all in the last digit, such as \`2026-03-20 S0008 18.1\` in the old report and \`18.2\` in the new one. Here are that sensor-day's six readings:
+
+\`\`\`python
+>>> values = [19.4, 20.4, 26.7, 16.1, 15.9, 10.4]
+>>> import statistics
+>>> statistics.mean(values)
+18.15
+>>> sum(values) / len(values)
+18.150000000000002
+\`\`\`
+
+The true mean is exactly 18.15. \`statistics.mean\` calculates it exactly, with fractions, and only turns it into a float at the end, which gives the float closest to 18.15. \`sum\` adds floats one at a time, and each addition can be off in the last binary digit (lesson 3.1 of Python 1 showed \`0.1 + 0.2\`). Then \`:.1f\` rounds both to one decimal:
+
+\`\`\`python
+>>> f"{18.15:.1f}", f"{18.150000000000002:.1f}"
+('18.1', '18.2')
+>>> f"{18.15:.20f}"
+'18.14999999999999857891'
+\`\`\`
+
+The float closest to 18.15 is actually a tiny bit **below** it, so it rounds down, while the \`sum\` version is a tiny bit above, so it rounds up. Neither answer is wrong: they're the same number to 15 digits, and the sensors only measure to one decimal anyway. But it's exactly the kind of difference that makes a test fail, or makes a colleague ask why the report changed. Adaeze decided it was acceptable, wrote that down in the commit message, and changed the tests to compare means with \`math.isclose\` instead of comparing text. If exact rounding had mattered, for example for money, she'd have kept the exact calculation, or used \`Decimal\`.
+
+**A faster version must be checked, not assumed.** Keep the slow version around while you work, and compare outputs on real data.
+
+#### 3. Choose the right data structure
+
+Most big speed-ups come from replacing an O(n) operation with an O(1) one. The usual cases:
+
+- **Searching** with \`in\`, or finding an item by a key: use a **set** or a **dict**, not a list.
+- **Taking items from the front** of a list: \`list.pop(0)\` has to move every other item one place to the left, so it's O(n). \`collections.deque\` (lesson 7.2 of Python 2) is built for this: \`popleft()\` is O(1).
+- **Counting**: \`collections.Counter\` instead of a dict and an \`if\`.
+- **Keeping a list sorted** and searching it: the \`bisect\` module finds positions in O(log n).
+
+The cost of the wrong choice grows with the data. This script empties a list and a deque from the front:
+
+\`\`\`python
+import timeit
+from collections import deque
+
+def drain_list(n):
+    items = list(range(n))
+    while items:
+        items.pop(0)
+
+def drain_deque(n):
+    items = deque(range(n))
+    while items:
+        items.popleft()
+
+for n in (10_000, 100_000):
+    for f in (drain_list, drain_deque):
+        t = min(timeit.repeat(lambda: f(n), number=1, repeat=3))
+        print(f"{f.__name__:11} n={n:>7,}: {t * 1000:7.1f} ms")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+drain_list  n= 10,000:     5.1 ms
+drain_deque n= 10,000:     0.3 ms
+drain_list  n=100,000:   574.9 ms
+drain_deque n=100,000:     3.6 ms
+\`\`\`
+
+With 10 times more items, the deque takes about 10 times longer (O(n) in total), but the list takes about **100 times** longer (O(n²) in total). At 100,000 items the list is 160 times slower.
+
+#### 4. Do less work
+
+The fastest code is code that doesn't run. Look for work that's repeated, or not needed at all:
+
+- **Move work out of loops.** A value that's the same on every pass, like \`set(KNOWN)\` or a compiled regular expression, should be made once, before the loop.
+- **Stop early.** \`any()\` and \`all()\` stop as soon as they know the answer; a loop can \`break\`.
+- **Filter first.** In the report, readings from sensors that aren't in service are skipped **before** the date is parsed, which is why \`strptime\` ran 100,027 times, not 200,000.
+- **Remember answers** instead of working them out again. This is called **caching**, or **memoisation**.
+
+\`functools.lru_cache\` (lesson 7.2 of Python 2) adds a cache to a function: the first call with some arguments runs the function and stores the result, and later calls with the same arguments return the stored result immediately. The classic example is the Fibonacci numbers, where the plain recursive version works out the same values over and over:
+
+\`\`\`python
+import time
+from functools import lru_cache
+
+
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+
+@lru_cache(maxsize=None)
+def fib_cached(n):
+    return n if n < 2 else fib_cached(n - 1) + fib_cached(n - 2)
+
+
+for f in (fib, fib_cached):
+    start = time.perf_counter()
+    result = f(32)
+    print(f"{f.__name__:10} {result} in {(time.perf_counter() - start) * 1000:.3f} ms")
+print(fib_cached.cache_info())
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+fib        2178309 in 237.311 ms
+fib_cached 2178309 in 0.052 ms
+CacheInfo(hits=30, misses=33, maxsize=None, currsize=33)
+\`\`\`
+
+The plain version makes over 7 million calls. The cached one calculates each of the 33 values from \`fib(0)\` to \`fib(32)\` once (33 misses) and finds the rest in the cache (30 hits): about **4,500 times faster**. \`cache_info()\` is how you check that a cache is actually being used.
+
+Caches have rules. The arguments must be hashable (no lists or dicts), the function must always return the same result for the same arguments (so not for "the current reading of sensor S01"), and an unbounded cache (\`maxsize=None\`, or \`functools.cache\`) can grow forever. That's the leak from Exercise 8 of lab 1.3. For real programs, give it a size, such as \`@lru_cache(maxsize=1024)\`, and call \`fib_cached.cache_clear()\` when the data behind it changes.
+
+#### 5. Let built-ins and C do the work
+
+Each Python bytecode instruction costs time. Built-in functions like \`sum\`, \`min\`, \`max\`, \`sorted\`, \`str.join\` and \`str.split\`, and the methods of lists, dicts and sets, are written in C: they do their whole loop in one call, without running bytecode for each item. So **a built-in is almost always faster than the same loop written in Python**.
+
+The report used to build its text with \`+=\`. This script compares that with \`"".join\`, for the 56,000 lines of a full month:
+
+\`\`\`python
+import time
+
+rows = [f"2026-03-{d:02} S{n:04} 18.1\\n" for n in range(2000) for d in range(1, 29)]
+
+
+def build_with_plus(rows):
+    text = ""
+    for row in rows:
+        text += row
+    return text
+
+
+start = time.perf_counter()
+build_with_plus(rows)
+print(f"+= in a function:   {(time.perf_counter() - start) * 1000:8.1f} ms")
+
+start = time.perf_counter()
+"".join(rows)
+print(f"join:               {(time.perf_counter() - start) * 1000:8.1f} ms")
+
+start = time.perf_counter()
+text = ""
+for row in rows:
+    text += row
+print(f"+= at the top level: {(time.perf_counter() - start) * 1000:7.1f} ms")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
++= in a function:       14.8 ms
+join:                    0.6 ms
++= at the top level:  4418.8 ms
+\`\`\`
+
+Strings can't be changed, so \`text += row\` normally has to make a whole new string and copy everything into it: for 56,000 rows that's O(n²) copying, which is what the third timing shows. Inside a function, CPython has a trick: when nothing else refers to \`text\`, it can grow the string in place. That trick is why the first timing is reasonable. But it's an implementation detail: it doesn't work for module-level variables, as the third timing shows, nor in some other Pythons. \`"".join(rows)\` works out the total size once and copies each piece once, so it's fast everywhere. **Collect pieces in a list and join them at the end.**
+
+Comprehensions are a smaller win. They do the same work as a loop with \`append\`, but with fewer bytecode instructions:
+
+\`\`\`python
+import timeit
+
+values = [n * 0.1 for n in range(1_000_000)]
+
+
+def with_loop():
+    result = []
+    for v in values:
+        if v > 15:
+            result.append(v * 2)
+    return result
+
+
+def with_comprehension():
+    return [v * 2 for v in values if v > 15]
+
+
+for f in (with_loop, with_comprehension):
+    t = min(timeit.repeat(f, number=1, repeat=5))
+    print(f"{f.__name__:18} {t * 1000:.1f} ms")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+with_loop          84.0 ms
+with_comprehension 75.8 ms
+\`\`\`
+
+About 10% faster. Worth having, since comprehensions are usually clearer too, but nothing like the set or the join. That's typical: **choosing a better algorithm or data structure saves far more than small tricks**. You may read old advice about other tricks, such as copying a global into a local variable before a loop. They save a few per cent at most, and recent versions of Python have made most of them unnecessary. Use them only when a profile shows a tight loop that still matters.
+
+#### 6. When pure Python isn't enough: NumPy
+
+Some jobs are pure number crunching over millions of values: averages, sums, distances. For those, the answer is usually **NumPy**, the subject of Module 8. A NumPy array stores numbers packed together in memory, the way C does, and its operations loop over them in C. Here is a preview:
+
+\`\`\`python
+import time
+
+import numpy as np
+
+rng = np.random.default_rng(1)
+values = rng.uniform(2, 30, size=1_000_000)
+as_list = values.tolist()
+
+start = time.perf_counter()
+mean_list = sum(as_list) / len(as_list)
+list_time = time.perf_counter() - start
+
+start = time.perf_counter()
+mean_np = values.mean()
+np_time = time.perf_counter() - start
+
+print(f"list: {mean_list:.3f} in {list_time * 1000:.1f} ms")
+print(f"numpy: {mean_np:.3f} in {np_time * 1000:.1f} ms")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+list: 15.999 in 6.4 ms
+numpy: 15.999 in 0.8 ms
+\`\`\`
+
+\`sum\` on a list is already C code, and NumPy is still about 8 times faster, because it doesn't have to deal with a million separate Python float objects. For more complex calculations, the difference is often 50 or 100 times.
+
+#### 7. Other ways to run Python faster
+
+When you've fixed the algorithm, the data structures and the hot loops, and it's still too slow, there are bigger tools:
+
+- **Use more cores.** For CPU-bound work, \`ProcessPoolExecutor\` (lesson 5.2) or the free-threaded build of Python 3.14 (lesson 5.1).
+- **PyPy** is a different Python interpreter with a **JIT compiler**: it watches the program run and turns the hot loops into machine code. Pure-Python loops often run several times faster, with no changes to your code. Its support for libraries that use C extensions is good but not complete, and it usually supports a slightly older version of Python.
+- **Cython** lets you add C types to Python-like code and compiles it to a C extension. Much of scikit-learn and pandas is written in it.
+- **Numba** compiles numeric Python functions to machine code when you add the \`@numba.njit\` decorator. It works best on loops over NumPy arrays.
+- **Rust with PyO3** (or C and C++ with pybind11) for writing the hot part in a fast compiled language. Many modern tools are built this way: Ruff, uv and the core of pydantic are written in Rust.
+
+Python itself is getting faster as well. Python 3.11 was about 25% faster than 3.10 on average, and later versions continued that work. Python 3.13 added an **experimental JIT compiler** to CPython, and in 3.14 the official Windows and macOS installers include it, switched off by default. You switch it on with the environment variable \`PYTHON_JIT=1\`, and \`sys._jit.is_enabled()\` tells you whether it's on. Adaeze timed a simple loop that adds up 30 million numbers:
+
+\`\`\`python
+import sys
+import time
+
+
+def busy(n):
+    total = 0
+    for i in range(n):
+        if i % 3:
+            total += i * i
+        else:
+            total -= i
+    return total
+
+
+start = time.perf_counter()
+result = busy(30_000_000)
+print(f"JIT enabled: {sys._jit.is_enabled()}  result={result}  {time.perf_counter() - start:.2f} s")
+\`\`\`
+
+Run once normally and once with \`PYTHON_JIT=1\` (in PowerShell, \`$env:PYTHON_JIT = "1"\` before running it), it printed:
+
+\`\`\`text
+JIT enabled: False  result=5999999850000005000000  1.52 s
+JIT enabled: True  result=5999999850000005000000  1.39 s
+\`\`\`
+
+About 9% faster for this loop: helpful, but not the big jump that PyPy gives. The Python developers describe the JIT as experimental: it speeds some programs up a little, can make others slightly slower, and isn't yet recommended for production. \`sys._jit\` starts with an underscore because it's not an official, stable part of the language yet. Expect the JIT to get better in future versions.
+
+Always try the simple things first: a better algorithm or data structure, doing less work, built-ins, NumPy. Together they solve the great majority of real speed problems, and they keep your code plain Python that anyone on your team can read.
+
+#### Your turn
+
+1. Add \`@lru_cache(maxsize=None)\` to a function in your own code that's called many times with the same arguments, and check \`cache_info()\` afterwards. How many hits did you get?
+2. Rewrite a loop that builds a string with \`+=\` to collect the pieces in a list and \`"".join\` them. Time both versions with 100,000 pieces, once inside a function and once at the top level of the script.
+3. Time \`sorted(values)[0]\` against \`min(values)\` for a list of a million random numbers. Explain the difference using big-O.
+4. Measure the \`busy\` function from section 7 with and without \`PYTHON_JIT=1\`. Is the difference on your computer similar to Adaeze's?
+
+#### Key points
+
+- Fix the hot spots the profiler shows, one at a time, measuring after each change.
+- Check that a faster version gives the same answer; floating-point results can differ in the last digit.
+- The biggest wins come from better data structures and algorithms: set and dict lookups, deque for queues.
+- Do less work: move work out of loops, stop early, cache results with \`lru_cache\`.
+- Built-ins and \`"".join\` run in C and beat Python loops; NumPy goes further for numbers.
+- When that isn't enough: processes, PyPy, Cython, Numba, Rust extensions, or the experimental JIT in Python 3.14.`,
+            lecture_notes: `#### Key points
+- airwatch report: list → set for membership, \`strptime\` → \`stamp[:10]\`, \`statistics.mean\` → \`sum/len\`, \`+=\` → \`"".join\`: 2.04 s → 0.13 s.
+- Check the answer: compare old and new outputs; floats can differ in the last digit (\`math.isclose\`). \`statistics.mean\` is exact; \`sum/len\` may be off by one unit in the last place.
+- Data structures: set/dict for lookups (O(1)); \`deque.popleft()\` not \`list.pop(0)\`; \`Counter\`; \`bisect\` for sorted lists.
+- Do less: hoist invariant work out of loops; \`any\`/\`all\`/\`break\` to stop early; filter before expensive work.
+- \`@lru_cache(maxsize=N)\` / \`@cache\`: arguments must be hashable, results must not change; \`cache_info()\`, \`cache_clear()\`. Unbounded caches can leak.
+- Built-ins (\`sum\`, \`min\`, \`sorted\`, \`join\`, \`split\`) loop in C. \`+=\` on strings can be O(n²); in-place trick is a CPython detail for locals only.
+- Comprehensions ≈ 10% faster than \`append\` loops. Micro-tricks (local aliases) rarely worth it now.
+- NumPy for number crunching (Module 8).
+- Beyond: processes / free-threading (Module 5), PyPy (JIT), Cython, Numba (\`@njit\`), Rust/PyO3, C/pybind11.
+- CPython 3.14 experimental JIT in Windows/macOS installers: \`PYTHON_JIT=1\`; \`sys._jit.is_enabled()\`.
+
+#### Words to know
+- **Hot spot:** a small part of a program where most of its time is spent.
+- **Caching (memoisation):** storing the result of a calculation so it doesn't have to be done again.
+- **Cache hit / miss:** a call whose result was / wasn't already in the cache.
+- **Implementation detail:** a behaviour of one version of Python that the language doesn't promise.
+- **JIT (just-in-time) compiler:** a compiler that turns the parts of a program that run most into machine code while the program runs.
+- **PyPy:** an alternative Python interpreter with a JIT compiler.
+- **Cython:** a language like Python with C types, compiled to fast C extensions.
+- **Numba:** a library that compiles numeric Python functions to machine code.
+- **Extension module:** a module written in a compiled language such as C or Rust that Python can import.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_07_03',
+            section_id: 'sec_pya_07',
+            title: '7.3 Practice lab: performance',
+            type: 'article',
+            summary: 'Ten exercises: estimate big-O, fix an unfair benchmark, read a real cProfile report, find duplicates in O(n), replace a slow queue, cache a slow lookup, stream a big file in little memory, speed up a report 65 times without changing its result, write an O(n) moving average, and find the top ten of a million values. Full solutions with real timings are at the end.',
+            implementation_tip: 'Before optimising a loop, look for the loop inside it: an in test on a list, a slice, or a function that parses or reads something every time.',
+            content: `### Practice lab: performance
+
+This lab practises the skills from Module 7: estimating big-O, timing code honestly with \`timeit\`, reading a cProfile report, choosing the right data structure, caching, measuring memory with \`tracemalloc\`, and speeding code up without changing its answer. In every exercise where you make something faster, **check that the result is the same** as before, and measure both versions.
+
+**Do this lab in VS Code.** Your timings will differ from the ones shown, which come from Adaeze's laptop. What should match is the result, and roughly how many times faster one version is than the other. Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Guess the big-O.** \`readings\` and \`values\` are lists with n items, \`codes_dict\` is a dict and \`other_list\` is a list with m items. For each line, give the big-O of its running time.
+
+\`\`\`python
+value = readings[500]                         # a
+found = "S0402" in codes_dict                 # b
+total = sum(values)                           # c
+values.insert(0, 12.5)                        # d
+ordered = sorted(values)                      # e
+pairs = [(a, b) for a in values for b in values if a < b]   # f
+common = [c for c in readings if c in other_list]           # g
+readings.append(18.3)                         # h
+\`\`\`
+
+**Exercise 2: Time it right.** Adaeze's colleague wrote this benchmark to decide whether \`sorted(readings)[-1]\` or \`max(readings)\` is the faster way to find the highest reading. Find three things wrong with it, then write a fair benchmark with \`timeit\`.
+
+\`\`\`python
+import time
+
+start = time.time()
+readings = [float(n % 97) for n in range(100_000)]
+highest = sorted(readings)[-1]
+print("sorted:", time.time() - start)
+
+start = time.time()
+highest = max(readings)
+print("max:", time.time() - start)
+\`\`\`
+
+**Exercise 3: Read the profile.** This program sorts 100,000 readings into the air-quality bands of a config, and counts them:
+
+\`\`\`python
+import json
+import random
+
+CONFIG = '{"bands": [[12, "good"], [35, "moderate"], [55, "unhealthy for some"], [150, "unhealthy"]]}'
+
+
+def classify(value):
+    bands = json.loads(CONFIG)["bands"]
+    for limit, name in bands:
+        if value <= limit:
+            return name
+    return "hazardous"
+
+
+def summarise(values):
+    counts = {}
+    for value in values:
+        name = classify(value)
+        counts[name] = counts.get(name, 0) + 1
+    return counts
+
+
+rng = random.Random(3)
+values = [rng.uniform(0, 200) for _ in range(100_000)]
+print(summarise(values))
+\`\`\`
+
+Running \`python -m cProfile -s tottime bands.py\` on Adaeze's laptop printed (after the counts):
+
+\`\`\`text
+         1404999 function calls (1404855 primitive calls) in 0.650 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   100000    0.126    0.000    0.326    0.000 decoder.py:340(decode)
+   100000    0.106    0.000    0.106    0.000 decoder.py:351(raw_decode)
+   100000    0.073    0.000    0.424    0.000 __init__.py:304(loads)
+   100000    0.071    0.000    0.496    0.000 bands.py:7(classify)
+        1    0.064    0.064    0.578    0.578 bands.py:15(summarise)
+   200000    0.057    0.000    0.057    0.000 {method 'match' of 're.Pattern' objects}
+   100000    0.030    0.000    0.043    0.000 random.py:500(uniform)
+   200000    0.026    0.000    0.026    0.000 {method 'end' of 're.Match' objects}
+\`\`\`
+
+1. How much of \`summarise\`'s time is spent inside \`json.loads\` and the functions it calls?
+2. Why is \`json.loads\` called 100,000 times? Nobody wrote a loop around it.
+3. Where do the 200,000 calls to a regular expression's \`match\` come from?
+4. Fix the program, and measure \`summarise\` before and after with \`time.perf_counter\`.
+
+#### Core
+
+**Exercise 4: Find the duplicates.** \`dupes_nested\` from lesson 7.1 finds repeated codes with a hidden loop inside a loop. Write \`dupes_set\`, which returns the same list (each repeat, in the order it appears) in O(n) time. Test both on 20,000 random codes made with \`random.Random(4)\` from 30,000 possible codes, check that they give the same result, and compare the times.
+
+**Exercise 5: The job queue.** airwatch's import job keeps a list of files to process, and takes them from the front with \`jobs.pop(0)\`. With 200,000 waiting jobs it has become very slow. Show how slow, using fake job names, then fix it and measure again.
+
+**Exercise 6: Cache the lookup.** \`station_info(code)\` asks a database which district a sensor belongs to. It takes 0.01 seconds each time, simulated with \`time.sleep(0.01)\`, and the answer for a sensor never changes during a run. Adaeze's script counts 2,000 readings from 20 sensors by district. Make it fast with \`lru_cache\`, and use \`cache_info()\` to show how many real queries were made.
+
+\`\`\`python
+import time
+
+
+def station_info(code):
+    time.sleep(0.01)                      # stands in for a slow database query
+    return {"code": code, "district": f"D{int(code[1:]) % 5}"}
+
+
+readings = [(f"S{n % 20:02}", 10 + n % 30) for n in range(2000)]
+by_district = {}
+for code, value in readings:
+    district = station_info(code)["district"]
+    by_district[district] = by_district.get(district, 0) + 1
+print(by_district)
+\`\`\`
+
+**Exercise 7: Big file, small memory.** Write a file \`readings.csv\` of 300,000 lines like \`S042,18.3\`, using \`random.Random(7)\`. Then work out the mean value two ways: with \`f.readlines()\`, which reads every line into a list, and by looping over the file object one line at a time. Use \`tracemalloc\` to compare the peak memory of the two.
+
+#### Challenge
+
+**Exercise 8: The worst hour.** For each sensor, this function finds the time of its highest reading. Profile it, explain why it's slow, and write \`worst_hours_fast\`, which gives exactly the same result. Test with 100,000 lines from 300 sensors.
+
+\`\`\`python
+import random
+
+
+def make_lines(n):
+    rng = random.Random(8)
+    return [
+        f"S{rng.randrange(300):03},2026-03-{rng.randrange(1, 29):02}T{rng.randrange(24):02}:00,{rng.uniform(2, 90):.1f}"
+        for _ in range(n)
+    ]
+
+
+def worst_hours(lines):
+    result = {}
+    codes = []
+    for line in lines:
+        code = line.split(",")[0]
+        if code not in codes:
+            codes.append(code)
+    for code in codes:
+        rows = [line.split(",") for line in lines if line.startswith(code + ",")]
+        rows.sort(key=lambda r: float(r[2]), reverse=True)
+        result[code] = rows[0][1]
+    return result
+\`\`\`
+
+**Exercise 9: A moving average.** The 24-hour **moving average** of hourly readings is the mean of each reading and the 23 before it. This version adds up all 24 values again for every hour:
+
+\`\`\`python
+def moving_mean_slow(values, k):
+    return [sum(values[i - k + 1:i + 1]) / k for i in range(k - 1, len(values))]
+\`\`\`
+
+Write \`moving_mean_fast\`, which keeps a **running total**: when the window moves on by one hour, add the new value and subtract the one that left. Compare the two on 100,000 values for windows of 24 and 240 hours. What's the big-O of each? Check that the results are close with \`math.isclose\`. Why might they not be exactly equal?
+
+**Exercise 10: The top ten.** Find the 10 highest of a million readings, made with \`random.Random(10)\` and \`uniform(2, 300)\`, in two ways: \`sorted(values, reverse=True)[:10]\` and \`heapq.nlargest(10, values)\`. Compare their time and their peak memory with \`tracemalloc\`, and check that they give the same ten values. Which would you use, and why?
+
+#### Solutions
+
+Your timings will differ. Compare how many times faster one version is, not the numbers themselves.
+
+**Exercise 1.**
+
+- a. O(1): indexing a list goes straight to the position.
+- b. O(1): a dict lookup uses the hash.
+- c. O(n): \`sum\` has to visit every value.
+- d. O(n): every item has to move one place to the right to make room at the front.
+- e. O(n log n): sorting.
+- f. O(n²): a loop inside a loop over the same list. With 10,000 values, that's 100 million pairs.
+- g. O(n × m): for each of the n readings, \`in\` searches the m items of \`other_list\`. Making \`other_list\` a set first makes it O(n + m).
+- h. O(1): appending to the end of a list is fast. Now and then the list needs a bigger block of memory and copies itself, but that happens so rarely that the average cost is constant (programmers say **amortised O(1)**).
+
+**Exercise 2.** Three problems:
+
+1. The first timing includes **building the list**, so it measures the setup as well as \`sorted\`. Make the data first, outside the timed part.
+2. \`time.time()\` isn't meant for timing code. Use \`time.perf_counter()\`, or \`timeit\`.
+3. Each version runs **once**. One run is noisy. Repeat many times and take the best.
+
+\`\`\`python
+import timeit
+
+readings = [float(n % 97) for n in range(100_000)]
+
+for name, stmt in [
+    ("sorted(...)[-1]", lambda: sorted(readings)[-1]),
+    ("max(...)", lambda: max(readings)),
+]:
+    best = min(timeit.repeat(stmt, number=20, repeat=5)) / 20
+    print(f"{name:16} {best * 1000:.2f} ms")
+\`\`\`
+
+On Adaeze's laptop it printed:
+
+\`\`\`text
+sorted(...)[-1]  2.91 ms
+max(...)         0.80 ms
+\`\`\`
+
+\`max\` is about 3.6 times faster, and the gap grows with the size of the list: \`max\` is O(n), and sorting is O(n log n). Sorting the whole list to find one value is wasted work. (Sorting these readings is quicker than you might expect, because they contain long runs that are already in order, and Python's sort takes advantage of that. With random data the gap would be bigger.)
+
+**Exercise 3.**
+
+1. \`loads\` has a cumtime of 0.424 seconds, out of 0.578 for \`summarise\`: almost three quarters of the time.
+2. \`classify\` calls \`json.loads(CONFIG)\` every time it runs, and \`summarise\` calls \`classify\` for each of the 100,000 values. The config is parsed 100,000 times, although it never changes.
+3. From inside the \`json\` module: its decoder uses regular expressions to find the parts of the JSON text. A profile shows you the cost of library code you never see.
+
+Parse the config **once**, outside the function:
+
+\`\`\`python
+import json
+import random
+import time
+
+CONFIG = '{"bands": [[12, "good"], [35, "moderate"], [55, "unhealthy for some"], [150, "unhealthy"]]}'
+BANDS = json.loads(CONFIG)["bands"]
+
+
+def classify(value):
+    for limit, name in BANDS:
+        if value <= limit:
+            return name
+    return "hazardous"
+
+
+def summarise(values):
+    counts = {}
+    for value in values:
+        name = classify(value)
+        counts[name] = counts.get(name, 0) + 1
+    return counts
+
+
+rng = random.Random(3)
+values = [rng.uniform(0, 200) for _ in range(100_000)]
+start = time.perf_counter()
+print(summarise(values))
+print(f"{time.perf_counter() - start:.2f} s")
+\`\`\`
+
+Before and after, on Adaeze's laptop:
+
+\`\`\`text
+{'unhealthy for some': 10116, 'unhealthy': 47543, 'moderate': 11441, 'good': 6066, 'hazardous': 24834}
+0.25 s
+{'unhealthy for some': 10116, 'unhealthy': 47543, 'moderate': 11441, 'good': 6066, 'hazardous': 24834}
+0.03 s
+\`\`\`
+
+The same counts, about 8 times faster. (\`summarise\` alone takes 0.25 seconds without the profiler, but 0.58 with it: another reminder of the profiler's overhead.)
+
+**Exercise 4.**
+
+\`\`\`python
+import random
+import time
+
+
+def dupes_nested(codes):
+    return [c for i, c in enumerate(codes) if c in codes[:i]]
+
+
+def dupes_set(codes):
+    seen = set()
+    result = []
+    for c in codes:
+        if c in seen:
+            result.append(c)
+        else:
+            seen.add(c)
+    return result
+
+
+rng = random.Random(4)
+codes = [f"S{rng.randrange(30_000):05}" for _ in range(20_000)]
+for f in (dupes_nested, dupes_set):
+    start = time.perf_counter()
+    result = f(codes)
+    print(f"{f.__name__:12} {len(result)} duplicates in {time.perf_counter() - start:.3f} s")
+print("same:", dupes_nested(codes) == dupes_set(codes))
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+dupes_nested 5408 duplicates in 3.110 s
+dupes_set    5408 duplicates in 0.002 s
+same: True
+\`\`\`
+
+More than a thousand times faster, with the same result. \`dupes_nested\` makes a new slice \`codes[:i]\` and searches it for every code, so its work grows with n². \`dupes_set\` remembers the codes it has seen in a set, so each check is O(1).
+
+**Exercise 5.**
+
+\`\`\`python
+import time
+from collections import deque
+
+
+def process_list(jobs):
+    done = 0
+    while jobs:
+        jobs.pop(0)
+        done += 1
+    return done
+
+
+def process_deque(jobs):
+    done = 0
+    while jobs:
+        jobs.popleft()
+        done += 1
+    return done
+
+
+start = time.perf_counter()
+print(process_list([f"S{n:05}" for n in range(200_000)]), "jobs", end=" ")
+print(f"(list): {time.perf_counter() - start:.2f} s")
+start = time.perf_counter()
+print(process_deque(deque(f"S{n:05}" for n in range(200_000))), "jobs", end=" ")
+print(f"(deque): {time.perf_counter() - start:.2f} s")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+200000 jobs (list): 5.72 s
+200000 jobs (deque): 0.06 s
+\`\`\`
+
+Each \`pop(0)\` moves all the remaining items one place to the left, so emptying the list is O(n²) in total. \`deque.popleft()\` is O(1), so emptying the deque is O(n): about 100 times faster here, and the difference grows with the queue. If the order of the jobs didn't matter, \`jobs.pop()\` from the **end** of the list would also be O(1).
+
+**Exercise 6.**
+
+\`\`\`python
+import time
+from functools import lru_cache
+
+
+@lru_cache(maxsize=256)
+def station_info(code):
+    time.sleep(0.01)                      # stands in for a slow database query
+    return {"code": code, "district": f"D{int(code[1:]) % 5}"}
+
+
+readings = [(f"S{n % 20:02}", 10 + n % 30) for n in range(2000)]
+start = time.perf_counter()
+by_district = {}
+for code, value in readings:
+    district = station_info(code)["district"]
+    by_district[district] = by_district.get(district, 0) + 1
+print(by_district)
+print(f"{time.perf_counter() - start:.2f} s")
+print(station_info.cache_info())
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+{'D0': 400, 'D1': 400, 'D2': 400, 'D3': 400, 'D4': 400}
+0.21 s
+CacheInfo(hits=1980, misses=20, maxsize=256, currsize=20)
+\`\`\`
+
+Without the cache, the 2,000 queries take at least 20 seconds (2,000 × 0.01). With it, only the first query for each of the 20 sensors goes to the "database" (20 misses), and the other 1,980 come from the cache. \`maxsize=256\` keeps the cache from growing without limit if there are suddenly thousands of sensors. A real database could change while the program runs; for a long-running server you'd call \`station_info.cache_clear()\` from time to time, or use a cache whose entries expire.
+
+**Exercise 7.**
+
+\`\`\`python
+import random
+import tracemalloc
+from pathlib import Path
+
+path = Path("readings.csv")
+rng = random.Random(7)
+with path.open("w") as f:
+    for _ in range(300_000):
+        f.write(f"S{rng.randrange(100):03},{rng.uniform(2, 60):.1f}\\n")
+
+
+def mean_readlines(path):
+    with path.open() as f:
+        lines = f.readlines()
+    return sum(float(line.split(",")[1]) for line in lines) / len(lines)
+
+
+def mean_streaming(path):
+    total = count = 0
+    with path.open() as f:
+        for line in f:
+            total += float(line.split(",")[1])
+            count += 1
+    return total / count
+
+
+for f in (mean_readlines, mean_streaming):
+    tracemalloc.start()
+    result = f(path)
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    print(f"{f.__name__:15} mean={result:.3f}  peak={peak / 1024:,.0f} KiB")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+mean_readlines  mean=30.979  peak=17,579 KiB
+mean_streaming  mean=30.979  peak=153 KiB
+\`\`\`
+
+The same mean, with about a hundredth of the memory. \`readlines()\` keeps all 300,000 lines as string objects at once, about 17 MiB. Looping over the file object reads one line at a time, so the memory needed stays the same however big the file is.
+
+**Exercise 8.** \`worst_hours\` is slow for two reasons. Collecting the codes uses \`code not in codes\` on a list, which is O(number of sensors) for each line. Then, for **each** of the 300 sensors, it goes through all 100,000 lines again, splitting the matching ones and sorting them: 300 passes over the data, when one would do. A profile shows most of the time inside \`worst_hours\` itself and in \`str.startswith\`, called 30 million times.
+
+The fast version makes one pass, and keeps the highest value seen so far for each sensor in a dict:
+
+\`\`\`python
+import random
+import time
+
+
+def make_lines(n):
+    rng = random.Random(8)
+    return [
+        f"S{rng.randrange(300):03},2026-03-{rng.randrange(1, 29):02}T{rng.randrange(24):02}:00,{rng.uniform(2, 90):.1f}"
+        for _ in range(n)
+    ]
+
+
+def worst_hours(lines):
+    result = {}
+    codes = []
+    for line in lines:
+        code = line.split(",")[0]
+        if code not in codes:
+            codes.append(code)
+    for code in codes:
+        rows = [line.split(",") for line in lines if line.startswith(code + ",")]
+        rows.sort(key=lambda r: float(r[2]), reverse=True)
+        result[code] = rows[0][1]
+    return result
+
+
+def worst_hours_fast(lines):
+    best = {}
+    for line in lines:
+        code, stamp, text = line.split(",")
+        value = float(text)
+        if code not in best or value > best[code][0]:
+            best[code] = (value, stamp)
+    return {code: stamp for code, (value, stamp) in best.items()}
+
+
+lines = make_lines(100_000)
+for f in (worst_hours, worst_hours_fast):
+    start = time.perf_counter()
+    result = f(lines)
+    print(f"{f.__name__:16} {len(result)} sensors in {time.perf_counter() - start:.2f} s")
+print("same:", worst_hours(lines) == worst_hours_fast(lines))
+print("S000:", worst_hours_fast(lines)["S000"])
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+worst_hours      300 sensors in 2.59 s
+worst_hours_fast 300 sensors in 0.04 s
+same: True
+S000: 2026-03-04T08:00
+\`\`\`
+
+About 65 times faster. There's one detail to get right for the result to be **exactly** the same: when a sensor has two readings with the same highest value, which time wins? The slow version sorts with \`reverse=True\`, and Python's sort is **stable**: items that compare equal keep their original order, so the earlier reading comes first. The fast version uses \`value > best[code][0]\`, not \`>=\`, so a later reading with the same value doesn't replace the earlier one. With \`>=\`, the result would sometimes differ, and \`same:\` would print \`False\`.
+
+**Exercise 9.**
+
+\`\`\`python
+import math
+import random
+import time
+
+rng = random.Random(9)
+values = [rng.uniform(2, 60) for _ in range(100_000)]
+
+
+def moving_mean_slow(values, k):
+    return [sum(values[i - k + 1:i + 1]) / k for i in range(k - 1, len(values))]
+
+
+def moving_mean_fast(values, k):
+    total = sum(values[:k])
+    result = [total / k]
+    for i in range(k, len(values)):
+        total += values[i] - values[i - k]
+        result.append(total / k)
+    return result
+
+
+for k in (24, 240):
+    start = time.perf_counter()
+    slow = moving_mean_slow(values, k)
+    t_slow = time.perf_counter() - start
+    start = time.perf_counter()
+    fast = moving_mean_fast(values, k)
+    t_fast = time.perf_counter() - start
+    close = len(slow) == len(fast) and all(math.isclose(a, b) for a, b in zip(slow, fast))
+    print(f"k={k:3}: slow {t_slow:.3f} s, fast {t_fast:.3f} s, close: {close}")
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+k= 24: slow 0.048 s, fast 0.010 s, close: True
+k=240: slow 0.241 s, fast 0.010 s, close: True
+\`\`\`
+
+The slow version is O(n × k): for each of the n hours it adds up k values. Ten times bigger windows make it about five times slower here, and it would keep getting slower. The fast version is O(n): each step does one addition and one subtraction, whatever the window size, so it takes the same time for both.
+
+The results are close, not equal, because of floating-point rounding. The running total adds and subtracts 100,000 times, and each operation can be off in the last binary digit, so the small errors build up over the run. For hourly sensor readings that doesn't matter. In a long-running program you could recalculate the total from scratch every few thousand steps, to stop the errors growing, or use \`math.fsum\` for that.
+
+**Exercise 10.**
+
+\`\`\`python
+import heapq
+import random
+import time
+import tracemalloc
+
+rng = random.Random(10)
+values = [rng.uniform(2, 300) for _ in range(1_000_000)]
+
+for name, f in [
+    ("sorted", lambda: sorted(values, reverse=True)[:10]),
+    ("heapq.nlargest", lambda: heapq.nlargest(10, values)),
+]:
+    tracemalloc.start()
+    start = time.perf_counter()
+    top = f()
+    elapsed = time.perf_counter() - start
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    print(f"{name:15} {elapsed * 1000:6.1f} ms  peak {peak:>10,} bytes  top: {top[0]:.2f}")
+print(sorted(values, reverse=True)[:10] == heapq.nlargest(10, values))
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+sorted           233.9 ms  peak 11,999,760 bytes  top: 300.00
+heapq.nlargest    20.9 ms  peak        256 bytes  top: 300.00
+True
+\`\`\`
+
+\`heapq.nlargest\` is about 11 times faster and needs almost no extra memory. \`sorted\` makes a new list of a million items (8 bytes per item, for the references) and needs temporary space while it sorts: 12 MB in all, to keep 10 values. \`nlargest\` goes through the values once, and keeps only the 10 best seen so far in a small **heap**, a structure that always knows its smallest item. That's O(n log k) with k = 10, instead of O(n log n). Use \`nlargest\` (or \`nsmallest\`) when you need a few top items; use \`sorted\` when you need everything in order. For a single highest value, \`max\` is simpler still.
+
+#### Key points
+
+- Estimate the big-O before measuring: loops inside loops and \`in\` on lists are the usual suspects.
+- Benchmark fairly: no setup in the timed part, \`perf_counter\` or \`timeit\`, repeat and take the best.
+- A profile often points at library code called far more often than you thought.
+- Sets for membership, deques for queues, \`lru_cache\` for repeated slow lookups, \`heapq.nlargest\` for a top k.
+- Stream big files instead of reading them whole; check memory with \`tracemalloc\`.
+- Always confirm that a faster version gives the same result, down to how it handles ties.`,
+            lecture_notes: `#### Key points
+- Big-O of common operations: index/dict/set/append O(1); \`in\` list, \`sum\`, \`insert(0, x)\` O(n); \`sorted\` O(n log n); nested loops O(n²).
+- Fair benchmarks: setup outside the timing; \`timeit.repeat\` + \`min\`.
+- Parse config / compile patterns once, outside hot functions.
+- \`seen = set()\` for duplicates; \`deque.popleft()\`; \`@lru_cache(maxsize=N)\` + \`cache_info()\`.
+- Iterate over a file object instead of \`readlines()\` for constant memory.
+- One pass with a dict of "best so far" instead of one pass per key; match tie-breaking (\`>\` vs \`>=\`, stable sort).
+- Running totals: O(n) moving averages; floating-point drift → \`math.isclose\`.
+- \`heapq.nlargest(k, values)\`: O(n log k), tiny memory.
+
+#### Words to know
+- **Amortised cost:** the average cost of an operation over many calls, when it's occasionally expensive but usually cheap.
+- **Moving average:** the mean of the last k values, recalculated as each new value arrives.
+- **Running total:** a sum that's updated as values are added or removed, instead of recalculated.
+- **Stable sort:** a sort that keeps items that compare equal in their original order.
+- **Heap:** a data structure that keeps its smallest item at the front, and can add and remove items in O(log n) time.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_07_04',
+            section_id: 'sec_pya_07',
+            title: '7.4 Module 7 quiz',
+            type: 'quiz',
+            summary: 'Five questions on measuring and improving performance. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_31',
+                lesson_id: 'les_pya_07_04',
+                question: 'Why does timeit run code many times and report the fastest run?',
+                options: [
+                  'The first runs are always wrong',
+                  'Noise only slows runs, so the fastest is the truest',
+                  'Python compiles code to machine code only after the fifth run',
+                  'The fastest run is the only one that finishes',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_32',
+                lesson_id: 'les_pya_07_04',
+                question: 'In a cProfile report, what is tottime?',
+                options: [
+                  'Time inside the function itself, without its callees',
+                  'Time spent in the function and in everything it calls',
+                  'The total time of the whole program',
+                  'The average time of one call',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_33',
+                lesson_id: 'les_pya_07_04',
+                question: 'A loop doubles its input and takes four times as long. What is its big-O?',
+                options: [
+                  'O(1)',
+                  'O(log n)',
+                  'O(n)',
+                  'O(n²)',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_34',
+                lesson_id: 'les_pya_07_04',
+                question: 'Which is the fastest way to build one string from 50,000 pieces?',
+                options: [
+                  'text += piece in a loop at the top level',
+                  'text = text + piece in a loop',
+                  '"".join(pieces)',
+                  'str(pieces)',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_35',
+                lesson_id: 'les_pya_07_04',
+                question: 'What does tracemalloc’s get_traced_memory() return?',
+                options: [
+                  'The memory in the whole computer',
+                  'The memory in use now and the peak so far',
+                  'The number of objects created since the program started',
+                  'The size of the program file',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_08',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 8: NumPy and pandas',
+        position: 9,
+        lessons: [
+          {
+            id: 'les_pya_08_01',
+            section_id: 'sec_pya_08',
+            title: '8.1 NumPy: fast arrays of numbers',
+            type: 'article',
+            summary: 'Create NumPy arrays and random data with a seeded generator, index and slice them (and learn why a slice is a view), do arithmetic on whole arrays at once, collapse rows or columns with the axis argument, filter with boolean masks, combine shapes with broadcasting, reshape, and handle missing values. Then analyse a week of airwatch readings in a few lines, 30 times faster than with lists.',
+            implementation_tip: 'When a NumPy result has a surprising shape, print the shapes of everything involved. The axis you name in sum or mean is the one that disappears.',
+            content: `### NumPy: fast arrays of numbers
+
+airwatch now stores a reading from every sensor every hour: 2,000 sensors × 24 hours × 365 days is more than 17 million numbers a year. Lists of Python floats can hold them, but slowly, and each float takes about 24 bytes plus 8 for the list's reference to it. In lesson 7.2 you saw a preview of the answer: **NumPy**, the library underneath almost all of Python's data science and AI tools, including pandas, scikit-learn, PyTorch and TensorFlow. In this lesson you'll create NumPy **arrays**, index and slice them (and learn why a slice is a **view**), do arithmetic on whole arrays at once (**vectorisation**), add up along rows or columns with the \`axis\` argument, filter with **boolean masks**, combine arrays of different shapes with **broadcasting**, reshape them, and handle missing values. Then Adaeze analyses a week of readings from 10 sensors in a few lines.
+
+**Where to run this lesson.** In VS Code, install NumPy first: \`uv add numpy\` in a uv project, or \`pip install numpy\`. The examples here were run with NumPy 2.5. The ReactJav sandbox loads NumPy automatically when your code imports it, but it has an older version (1.26), so a few outputs look different there: most noticeably, the sandbox shows a single number from an array as \`3.5\`, where NumPy 2 at the \`>>>\` prompt shows \`np.float64(3.5)\`. The examples below use \`print\`, which shows \`3.5\` in both.
+
+#### 1. Arrays
+
+A NumPy **array** (its type is \`ndarray\`, for "n-dimensional array") holds numbers of **one type**, packed next to each other in memory, the way C or Fortran would store them. That's what makes it fast: NumPy's operations are loops written in C that run straight through that memory.
+
+By tradition, NumPy is imported as \`np\`:
+
+\`\`\`python
+import numpy as np
+
+readings = np.array([18.3, 22.1, 9.7, 41.0, 15.2])
+print(readings)
+print(type(readings))
+print(readings.dtype, readings.shape, readings.size)
+\`\`\`
+
+\`\`\`text
+[18.3 22.1  9.7 41.  15.2]
+<class 'numpy.ndarray'>
+float64 (5,) 5
+\`\`\`
+
+- \`dtype\` is the type of every element: \`float64\` is an ordinary Python float, 8 bytes each.
+- \`shape\` is a tuple with the length along each **dimension** (or **axis**). This array has one dimension of length 5.
+- \`size\` is the total number of elements.
+
+A list of lists makes a **2-D** array: here, 3 sensors (rows) × 4 hours (columns):
+
+\`\`\`python
+week = np.array([
+    [18.3, 22.1, 19.0, 17.5],
+    [9.7, 11.2, 10.4, 8.9],
+    [41.0, 38.6, 44.2, 40.1],
+])
+print(week.shape, week.ndim)
+\`\`\`
+
+\`\`\`text
+(3, 4) 2
+\`\`\`
+
+NumPy has functions to make common arrays without typing them:
+
+\`\`\`python
+print(np.zeros(4))                 # four 0.0s
+print(np.ones((2, 3), dtype=int))  # a 2 × 3 array of 1s, as integers
+print(np.full(3, 15.0))            # three copies of 15.0
+print(np.arange(0, 24, 6))         # like range: 0, 6, 12, 18
+print(np.linspace(0, 1, 5))        # 5 evenly spaced numbers from 0 to 1
+\`\`\`
+
+\`\`\`text
+[0. 0. 0. 0.]
+[[1 1 1]
+ [1 1 1]]
+[15. 15. 15.]
+[ 0  6 12 18]
+[0.   0.25 0.5  0.75 1.  ]
+\`\`\`
+
+For random numbers, make a **generator** with a seed, so your results can be repeated, and ask it for arrays:
+
+\`\`\`python
+rng = np.random.default_rng(42)
+print(rng.integers(1, 7, size=10))          # ten dice throws
+print(rng.uniform(2, 60, size=3).round(1))  # three readings between 2 and 60
+print(rng.normal(20, 5, size=3).round(1))   # three readings around 20
+\`\`\`
+
+\`\`\`text
+[1 5 4 3 3 6 1 5 2 1]
+[58.6 46.1 47.6]
+[19.9 15.7 24.4]
+\`\`\`
+
+\`default_rng\` is the modern way to make random numbers in NumPy. You'll see older code that calls \`np.random.seed(42)\` and \`np.random.rand()\`; that still works, but new code should use a generator.
+
+#### 2. Indexing and slicing
+
+One-dimensional arrays are indexed and sliced just like lists:
+
+\`\`\`python
+readings = np.array([18.3, 22.1, 9.7, 41.0, 15.2])
+print(readings[0], readings[-1])
+print(readings[1:4])
+print(readings[::2])
+\`\`\`
+
+\`\`\`text
+18.3 15.2
+[22.1  9.7 41. ]
+[18.3  9.7 15.2]
+\`\`\`
+
+A 2-D array takes **one index per axis**, separated by commas: \`week[row, column]\`. A \`:\` on its own means "all of that axis":
+
+\`\`\`python
+week = np.array([
+    [18.3, 22.1, 19.0, 17.5],
+    [9.7, 11.2, 10.4, 8.9],
+    [41.0, 38.6, 44.2, 40.1],
+])
+print(week[2, 0])      # sensor 2, hour 0
+print(week[1])         # all of sensor 1's readings
+print(week[:, 3])      # hour 3, from every sensor
+print(week[:2, 1:3])   # sensors 0 and 1, hours 1 and 2
+\`\`\`
+
+\`\`\`text
+41.0
+[ 9.7 11.2 10.4  8.9]
+[17.5  8.9 40.1]
+[[22.1 19. ]
+ [11.2 10.4]]
+\`\`\`
+
+There's one big difference from lists. **Slicing a list makes a copy, but slicing an array makes a view**: a new array object that looks at the **same memory**. Changing the view changes the original:
+
+\`\`\`python
+readings = np.array([18.3, 22.1, 9.7, 41.0, 15.2])
+first_three = readings[:3]
+first_three[0] = 0.0
+print(readings)
+
+safe = readings[:3].copy()
+safe[1] = -1.0
+print(readings)
+\`\`\`
+
+\`\`\`text
+[ 0.  22.1  9.7 41.  15.2]
+[ 0.  22.1  9.7 41.  15.2]
+\`\`\`
+
+NumPy does this on purpose: copying a slice of a huge array would waste time and memory. But it means that a function which changes "its" slice also changes the caller's data. **When you want an independent array, call \`.copy()\`.** You met the same idea, names sharing one object, in lesson 1.1.
+
+#### 3. Vectorised operations
+
+Arithmetic on an array works **element by element**, with no loop in your code. This is called **vectorisation**:
+
+\`\`\`python
+readings = np.array([18.3, 22.1, 9.7, 41.0, 15.2])
+print(readings * 2)
+print(readings - 15)
+print(readings / readings.max())
+print(np.sqrt(readings).round(2))
+\`\`\`
+
+\`\`\`text
+[36.6 44.2 19.4 82.  30.4]
+[ 3.3  7.1 -5.3 26.   0.2]
+[0.44634146 0.53902439 0.23658537 1.         0.37073171]
+[4.28 4.7  3.11 6.4  3.9 ]
+\`\`\`
+
+Operations between two arrays of the same shape pair up their elements:
+
+\`\`\`python
+morning = np.array([18.3, 22.1, 9.7])
+evening = np.array([24.0, 20.5, 12.1])
+print(evening - morning)
+print((morning + evening) / 2)
+\`\`\`
+
+\`\`\`text
+[ 5.7 -1.6  2.4]
+[21.15 21.3  10.9 ]
+\`\`\`
+
+Functions like \`np.sqrt\`, \`np.log\`, \`np.abs\`, \`np.exp\` and \`np.round\` that work on every element are called **universal functions**, or **ufuncs**. Always use them on arrays rather than the \`math\` module's functions, which only accept single numbers.
+
+Comparisons are vectorised too, and give arrays of \`True\` and \`False\`:
+
+\`\`\`python
+print(readings > 15)
+print(np.where(readings > 15, "over", "ok"))
+\`\`\`
+
+\`\`\`text
+[ True  True False  True  True]
+['over' 'over' 'ok' 'over' 'over']
+\`\`\`
+
+\`np.where(condition, a, b)\` picks from \`a\` where the condition is true and from \`b\` where it's false: a vectorised \`if\`.
+
+#### 4. Aggregations and the \`axis\` argument
+
+Methods like \`sum\`, \`mean\`, \`min\`, \`max\` and \`std\` (standard deviation) reduce an array to a single number:
+
+\`\`\`python
+week = np.array([
+    [18.3, 22.1, 19.0, 17.5],
+    [9.7, 11.2, 10.4, 8.9],
+    [41.0, 38.6, 44.2, 40.1],
+])
+print(week.mean(), week.max())
+\`\`\`
+
+\`\`\`text
+23.41666666666667 44.2
+\`\`\`
+
+For a 2-D array you usually want one result per row or per column. The **\`axis\`** argument says which axis to **collapse**:
+
+\`\`\`python
+print(week.mean(axis=1))   # collapse the hours: one mean per sensor
+print(week.mean(axis=0))   # collapse the sensors: one mean per hour
+print(week.argmax(axis=1)) # the hour of each sensor's highest reading
+\`\`\`
+
+\`\`\`text
+[19.225 10.05  40.975]
+[23.         23.96666667 24.53333333 22.16666667]
+[1 1 2]
+\`\`\`
+
+\`axis=1\` runs **along** each row, across the columns, and leaves one value per row. \`axis=0\` runs down each column and leaves one value per column. A good way to remember it: the axis you name is the one that disappears from the shape. \`week\` has shape \`(3, 4)\`; \`week.mean(axis=1)\` has shape \`(3,)\`, and \`week.mean(axis=0)\` has shape \`(4,)\`.
+
+\`argmax\` and \`argmin\` return the **position** of the largest or smallest value, not the value itself.
+
+#### 5. Boolean masks
+
+An array of \`True\` and \`False\` can be used as an index. It keeps the elements where the **mask** is \`True\`:
+
+\`\`\`python
+readings = np.array([18.3, 22.1, 9.7, 41.0, 15.2])
+over = readings > 15
+print(over)
+print(readings[over])
+print(readings[readings > 15].size, "readings over the guideline")
+print(over.sum(), over.mean())
+\`\`\`
+
+\`\`\`text
+[ True  True False  True  True]
+[18.3 22.1 41.  15.2]
+4 readings over the guideline
+4 0.8
+\`\`\`
+
+\`True\` counts as 1 and \`False\` as 0, so \`.sum()\` of a mask counts the \`True\` values, and \`.mean()\` gives the fraction that are \`True\`: here, 80% of readings are over 15.
+
+Combine conditions with \`&\` (and), \`|\` (or) and \`~\` (not), **not** with \`and\`, \`or\` and \`not\`, and put each comparison in brackets, because \`&\` binds more tightly than \`>\`:
+
+\`\`\`python
+print(readings[(readings > 15) & (readings < 30)])
+print(readings[(readings < 10) | (readings > 40)])
+\`\`\`
+
+\`\`\`text
+[18.3 22.1 15.2]
+[ 9.7 41. ]
+\`\`\`
+
+If you write \`readings > 15 and readings < 30\`, Python asks whether the whole array is true, which has no single answer, and NumPy raises \`ValueError: The truth value of an array with more than one element is ambiguous\`.
+
+A mask can also be used to change elements. Here a faulty sensor reported negative values, which are replaced by "not a number" (section 7):
+
+\`\`\`python
+raw = np.array([12.0, -1.0, 15.5, -1.0, 9.8])
+raw[raw < 0] = np.nan
+print(raw)
+\`\`\`
+
+\`\`\`text
+[12.   nan 15.5  nan  9.8]
+\`\`\`
+
+#### 6. Broadcasting
+
+What happens when the shapes don't match? \`readings - 15\` already worked: NumPy **stretched** the single number 15 to the shape of the array. This is called **broadcasting**, and it works between arrays too.
+
+Adaeze wants to know how far each reading is from its own sensor's average. \`week\` has shape \`(3, 4)\`, and the means have shape \`(3,)\`. To line one mean up with each **row**, she gives the means an extra axis of length 1, making shape \`(3, 1)\`:
+
+\`\`\`python
+means = week.mean(axis=1, keepdims=True)
+print(means.shape)
+print((week - means).round(1))
+\`\`\`
+
+\`\`\`text
+(3, 1)
+[[-0.9  2.9 -0.2 -1.7]
+ [-0.3  1.2  0.4 -1.1]
+ [ 0.  -2.4  3.2 -0.9]]
+\`\`\`
+
+\`keepdims=True\` keeps the collapsed axis with length 1, which is exactly the shape needed. NumPy then copies the column of means across all 4 hours, without really making the copies in memory.
+
+The rule: NumPy compares the shapes **from the right**. Two lengths fit if they're equal, or if one of them is 1 (which is then stretched). A missing axis on the left counts as 1.
+
+- \`(3, 4)\` and \`(3, 1)\`: 4 and 1 fit, 3 and 3 fit. The result is \`(3, 4)\`.
+- \`(3, 4)\` and \`(4,)\`: 4 and 4 fit, and the missing axis counts as 1. Each **column** gets its own value.
+- \`(3, 4)\` and \`(3,)\`: 4 and 3 don't fit, so it's an error.
+
+![Broadcasting a column of sensor means across a table of readings. On the left, a grid of 3 rows and 4 columns of readings, shape 3 by 4. Next to it, a single column of 3 means, shape 3 by 1, with faded copies of it stretched across 4 columns. A minus sign between them, and an equals sign leading to a 3 by 4 grid of differences. A caption says that a length of 1 is stretched to match, and shapes are compared from the right.](/lesson-images/python-3-advanced/broadcasting.svg)
+
+The third case is a classic mistake:
+
+\`\`\`python
+print(week - week.mean(axis=1))
+\`\`\`
+
+\`\`\`text
+Traceback (most recent call last):
+  File "main.py", line 1, in <module>
+    print(week - week.mean(axis=1))
+          ~~~~~^~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,4) (3,) 
+\`\`\`
+
+The message shows both shapes. The fix is \`keepdims=True\`, or \`week.mean(axis=1)[:, np.newaxis]\`, which adds the axis by hand.
+
+#### 7. Reshaping, joining and missing values
+
+\`reshape\` gives the same data a new shape, as long as the number of elements stays the same. \`-1\` means "work this one out":
+
+\`\`\`python
+hours = np.arange(12)
+print(hours.reshape(3, 4))
+print(hours.reshape(2, -1).shape)
+print(hours.reshape(3, 4).T)       # .T swaps rows and columns
+\`\`\`
+
+\`\`\`text
+[[ 0  1  2  3]
+ [ 4  5  6  7]
+ [ 8  9 10 11]]
+(2, 6)
+[[ 0  4  8]
+ [ 1  5  9]
+ [ 2  6 10]
+ [ 3  7 11]]
+\`\`\`
+
+\`np.concatenate\`, \`np.vstack\` (stack rows) and \`np.hstack\` (stack columns side by side) join arrays:
+
+\`\`\`python
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6]])
+print(np.vstack([a, b]))
+print(np.concatenate([a, a], axis=1))
+\`\`\`
+
+\`\`\`text
+[[1 2]
+ [3 4]
+ [5 6]]
+[[1 2 1 2]
+ [3 4 3 4]]
+\`\`\`
+
+Missing readings are stored as **\`np.nan\`** ("not a number"), a special float value. NaN spreads through calculations: anything added to NaN is NaN, so an ordinary \`mean\` of an array with one NaN is NaN. The \`nan\` functions skip them:
+
+\`\`\`python
+raw = np.array([12.0, np.nan, 15.5, np.nan, 9.8])
+print(raw.mean())
+print(np.nanmean(raw).round(2), np.nanmax(raw))
+print(np.isnan(raw).sum(), "missing")
+print(raw == np.nan)
+\`\`\`
+
+\`\`\`text
+nan
+12.43 15.5
+2 missing
+[False False False False False]
+\`\`\`
+
+The last line is a trap: NaN is not equal to anything, **not even itself**, so \`== np.nan\` is always \`False\`. Use \`np.isnan\` to find missing values.
+
+#### 8. airwatch: a week of readings
+
+Adaeze builds a realistic week of hourly readings from 10 sensors. Each sensor has its own typical level, every day the air is worse in the afternoon, and there's some random noise on top. Each piece has a different shape, and broadcasting combines them:
+
+\`\`\`python
+rng = np.random.default_rng(42)
+hour = np.arange(7 * 24)                            # shape (168,): hours of the week
+level = rng.uniform(8, 25, size=(10, 1))            # shape (10, 1): each sensor's level
+daily = 6 * np.sin((hour % 24 - 9) / 24 * 2 * np.pi)  # shape (168,): the daily cycle
+noise = rng.normal(0, 3, size=(10, 168))            # shape (10, 168)
+pm25 = np.clip(level + daily + noise, 0, None).round(1)
+print(pm25.shape, pm25.nbytes, "bytes")
+print(pm25[0, :6])
+\`\`\`
+
+\`\`\`text
+(10, 168) 13440 bytes
+[19.6 18.3 15.6 18.5 16.8 13.4]
+\`\`\`
+
+\`np.clip(..., 0, None)\` replaces negative values with 0, since a concentration can't be negative. The whole week is 13,440 bytes: 1,680 numbers of 8 bytes each.
+
+Now the analysis. The 24-hour mean is what the WHO guideline is about, so she reshapes each sensor's 168 hours into 7 days of 24 hours, and averages over the hours:
+
+\`\`\`python
+daily_means = pm25.reshape(10, 7, 24).mean(axis=2)
+print(daily_means.shape)
+print(daily_means[0].round(1))
+
+bad_days = (daily_means > 15).sum(axis=1)
+print("days over the guideline:", bad_days)
+worst = daily_means.mean(axis=1).argmax()
+print(f"worst sensor: S{worst:02}, weekly mean {daily_means[worst].mean():.1f}")
+
+by_hour = pm25.reshape(10, 7, 24).mean(axis=(0, 1))
+print("worst hour of the day:", by_hour.argmax(), "best:", by_hour.argmin())
+\`\`\`
+
+\`\`\`text
+(10, 7)
+[21.7 21.5 20.9 20.3 20.9 20.6 21.2]
+days over the guideline: [7 6 7 7 0 7 7 7 0 5]
+worst sensor: S05, weekly mean 24.4
+worst hour of the day: 15 best: 3
+\`\`\`
+
+Read the shapes: \`(10, 7, 24)\` is sensors × days × hours. \`mean(axis=2)\` collapses the hours, giving one mean per sensor per day, shape \`(10, 7)\`. \`mean(axis=(0, 1))\` collapses both sensors and days, leaving the average for each hour of the day across the whole city.
+
+No loops at all, and every step is a fast C loop over packed numbers. How fast? Here are the daily means of a whole year for 2,000 sensors, 17.5 million readings, worked out with NumPy and with plain Python lists:
+
+\`\`\`python
+import time
+
+year = rng.uniform(2, 60, size=(2000, 365 * 24))
+as_lists = year.tolist()
+
+start = time.perf_counter()
+np_means = year.reshape(2000, 365, 24).mean(axis=2)
+t_np = time.perf_counter() - start
+
+start = time.perf_counter()
+py_means = [[sum(row[d * 24:(d + 1) * 24]) / 24 for d in range(365)] for row in as_lists]
+t_py = time.perf_counter() - start
+
+print(f"NumPy {t_np * 1000:.0f} ms, lists {t_py * 1000:.0f} ms, same: {np.allclose(np_means, py_means)}")
+\`\`\`
+
+On Adaeze's laptop it printed:
+
+\`\`\`text
+NumPy 15 ms, lists 466 ms, same: True
+\`\`\`
+
+About 30 times faster. The memory difference is big too: measured with \`tracemalloc\`, the lists of Python floats took 561 MB, and the array 140 MB. \`np.allclose\` checks that two arrays are equal apart from tiny floating-point differences, like \`math.isclose\` for a whole array.
+
+#### 9. dtypes and their limits
+
+Every array has one \`dtype\`. NumPy picks it from the data, and you can choose it yourself:
+
+\`\`\`python
+print(np.array([1, 2, 3]).dtype)
+print(np.array([1, 2, 3.5]).dtype)
+small = np.array([18.3, 22.1], dtype=np.float32)
+print(small.dtype, small.itemsize, "bytes each")
+print(np.array([18.3, 22.1]).astype(int))
+\`\`\`
+
+\`\`\`text
+int64
+float64
+float32 4 bytes each
+[18 22]
+\`\`\`
+
+\`float32\` uses half the memory of \`float64\` and is precise to about 7 digits, which is plenty for sensor readings and is what most AI models use. \`astype\` converts, and converting floats to integers **cuts off** the decimals rather than rounding. (The first line prints \`int32\` in the ReactJav sandbox, which runs as a 32-bit program inside the browser: there, NumPy's default integer has 4 bytes, not 8.)
+
+NumPy integers have a fixed size. Unlike Python's integers, they can **overflow**, wrapping around when they get too big for their type:
+
+\`\`\`python
+counts = np.array([100, 120], dtype=np.int8)   # int8 holds -128 to 127
+print(counts + 10)
+print(np.iinfo(np.int8).max, np.iinfo(np.int64).max)
+\`\`\`
+
+\`\`\`text
+[ 110 -126]
+127 9223372036854775807
+\`\`\`
+
+\`120 + 10\` became \`-126\`, without any error. The default integer type, \`int64\`, goes up to about 9 × 10¹⁸ (the sandbox's \`int32\` only to about 2.1 billion), so this rarely happens by accident, but watch out when you choose small types to save memory, or when you work with images, which are often \`uint8\` (0 to 255).
+
+#### Your turn
+
+1. Make an array of the 24 hourly readings \`np.arange(24) * 1.5 + 5\`, and print the hours (positions) where the reading is over 30.
+2. For \`pm25\` from section 8, find each sensor's highest reading of the week and the hour of the week it happened.
+3. Subtract each **hour's** city-wide mean from \`pm25\` (one mean per column) using broadcasting. What shape do the means need?
+4. Replace every reading in \`pm25\` above 40 with \`np.nan\`, then work out each sensor's mean with \`np.nanmean\`.
+
+#### Key points
+
+- An \`ndarray\` holds numbers of one \`dtype\`, packed in memory; \`shape\`, \`ndim\`, \`size\`.
+- Make arrays with \`np.array\`, \`zeros\`, \`ones\`, \`full\`, \`arange\`, \`linspace\` and \`np.random.default_rng(seed)\`.
+- Index 2-D arrays with \`a[row, col]\`; slices are views, so use \`.copy()\` for an independent array.
+- Arithmetic, comparisons and ufuncs work element by element; \`np.where\` is a vectorised if.
+- \`axis\` names the axis to collapse; boolean masks filter with \`&\`, \`|\` and \`~\`.
+- Broadcasting compares shapes from the right; lengths must match or be 1. \`keepdims=True\` helps.
+- Use \`np.nan\` with the \`nan\` functions and \`np.isnan\`; watch integer overflow in small dtypes.`,
+            lecture_notes: `#### Key points
+- \`import numpy as np\`; \`np.array(list)\`; \`.dtype\`, \`.shape\`, \`.ndim\`, \`.size\`, \`.nbytes\`.
+- Creation: \`zeros\`, \`ones\`, \`full\`, \`arange\`, \`linspace\`; \`rng = np.random.default_rng(42)\` → \`rng.integers\`, \`rng.uniform\`, \`rng.normal\`.
+- Indexing: \`a[i]\`, \`a[r, c]\`, \`a[:, c]\`, \`a[r1:r2, c1:c2]\`. Slices are views → \`.copy()\`.
+- Vectorised arithmetic, ufuncs (\`np.sqrt\`, \`np.log\`, \`np.round\`), comparisons → boolean arrays; \`np.where(cond, a, b)\`.
+- Aggregations: \`sum\`, \`mean\`, \`min\`, \`max\`, \`std\`, \`argmax\`, \`argmin\`; \`axis=0\` (down columns), \`axis=1\` (along rows); \`axis=(0, 1)\`.
+- Masks: \`a[a > 15]\`; \`&\`, \`|\`, \`~\` with brackets; \`mask.sum()\` counts, \`mask.mean()\` fraction; \`a[mask] = value\`.
+- Broadcasting: compare shapes from the right; equal or 1. \`keepdims=True\` or \`[:, np.newaxis]\`.
+- \`reshape\` (−1 = infer), \`.T\`, \`np.concatenate\`, \`np.vstack\`, \`np.hstack\`.
+- \`np.nan\`: \`np.nanmean\`, \`np.nanmax\`, \`np.isnan\` (never \`== np.nan\`).
+- dtypes: \`float64\` default, \`float32\` half the memory; \`astype(int)\` truncates; small ints overflow silently (\`np.iinfo\`).
+- \`np.allclose(a, b)\` compares arrays with tolerance.
+- Sandbox has NumPy 1.26: scalars display without \`np.float64(...)\`.
+
+#### Words to know
+- **NumPy:** the standard Python library for fast arrays of numbers.
+- **Array (ndarray):** a grid of values of one type, with any number of dimensions.
+- **dtype:** the data type of an array's elements, such as \`float64\` or \`int8\`.
+- **Axis:** one of the dimensions of an array; axis 0 is the rows of a 2-D array, axis 1 the columns.
+- **Shape:** the length of an array along each axis, as a tuple.
+- **View:** an array that shares its data with another array, such as a slice.
+- **Vectorisation:** writing an operation on whole arrays instead of a loop over elements.
+- **Ufunc (universal function):** a NumPy function that works element by element on arrays.
+- **Boolean mask:** an array of \`True\` and \`False\` values used to choose elements.
+- **Broadcasting:** NumPy's rule for combining arrays of different shapes by stretching axes of length 1.
+- **NaN:** "not a number", the special float value used for missing data.
+- **Overflow:** when a number is too big for its fixed-size type and wraps around.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_08_02',
+            section_id: 'sec_pya_08',
+            title: '8.2 pandas: tables of data',
+            type: 'article',
+            summary: 'Work with tables in pandas: create Series and DataFrames, load a CSV with real dates, inspect it, select with loc and iloc, change values safely without chained assignment, fill gaps by interpolation, resample by day, summarise with groupby, named aggregations and pivot tables, and merge two tables. Then Adaeze rewrites her daily report from Module 7 in a few lines.',
+            implementation_tip: 'Change values with one df.loc[rows, column] = value. Two indexing steps in a row change a temporary copy, not your table.',
+            content: `### pandas: tables of data
+
+NumPy is perfect for grids of numbers. Real data, though, usually arrives as a **table**: a CSV export or a database query, with a column of times, a column of sensor codes, a column of readings, and gaps where a sensor was offline. **pandas** is the Python library for tables. It's built on NumPy, so it's fast, and it adds labels, mixed column types, missing values, dates and powerful grouping. In this lesson you'll create **Series** and **DataFrames**, load a CSV file, inspect and select data with \`loc\` and \`iloc\`, filter rows, add columns, deal with missing values, work with dates and **resample** them, summarise with **\`groupby\`** and pivot tables, and **merge** two tables. At the end, Adaeze rewrites her daily report from Module 7 in a few lines of pandas.
+
+**Where to run this lesson.** In VS Code, \`uv add pandas\` (or \`pip install pandas\`), which also installs NumPy. The examples were run with pandas 3.1. The ReactJav sandbox has pandas 2.2, and the outputs there differ in a few small ways: text columns are shown as type \`object\` instead of \`str\`, times as \`datetime64[ns]\` instead of \`datetime64[us]\`, and \`type(df)\` shows \`pandas.core.frame.DataFrame\`. The results are the same. The sandbox also prints a \`DeprecationWarning\` about a package called pyarrow when pandas is imported; it's harmless, and you can ignore it.
+
+#### 1. Series and DataFrames
+
+A **Series** is one column: a NumPy array with a **label** for each value, called the **index**. A **DataFrame** is a table: several Series that share one index, one per column. By tradition, pandas is imported as \`pd\`:
+
+\`\`\`python
+import pandas as pd
+
+pm25 = pd.Series([18.3, 22.1, 9.7], index=["S01", "S02", "S03"], name="pm25")
+print(pm25)
+print(pm25["S02"], round(pm25.mean(), 2))
+\`\`\`
+
+\`\`\`text
+S01    18.3
+S02    22.1
+S03     9.7
+Name: pm25, dtype: float64
+22.1 16.7
+\`\`\`
+
+A DataFrame is often made from a dict of columns:
+
+\`\`\`python
+df = pd.DataFrame({
+    "code": ["S01", "S02", "S03", "S04"],
+    "district": ["Centre", "Harbour", "Centre", "Hills"],
+    "pm25": [18.3, 22.1, 9.7, 41.0],
+})
+print(df)
+print(df.shape)
+print(df.columns.tolist())
+\`\`\`
+
+\`\`\`text
+  code district  pm25
+0  S01   Centre  18.3
+1  S02  Harbour  22.1
+2  S03   Centre   9.7
+3  S04    Hills  41.0
+(4, 3)
+['code', 'district', 'pm25']
+\`\`\`
+
+The numbers on the left, 0 to 3, are the default index. Picking one column with \`df["pm25"]\` gives a Series, and vectorised arithmetic works just like in NumPy:
+
+\`\`\`python
+print(df["pm25"] * 2)
+print(df["pm25"].max(), df["pm25"].idxmax())
+\`\`\`
+
+\`\`\`text
+0    36.6
+1    44.2
+2    19.4
+3    82.0
+Name: pm25, dtype: float64
+41.0 3
+\`\`\`
+
+\`idxmax\` gives the **index label** of the largest value, here row 3.
+
+#### 2. Loading and inspecting data
+
+Most data comes from files. This code makes a realistic file of airwatch readings to work with: hourly readings from five sensors over two weeks in March, with a few gaps. Run it once:
+
+\`\`\`python
+import numpy as np
+
+rng = np.random.default_rng(7)
+times = pd.date_range("2026-03-01", periods=14 * 24, freq="h")
+rows = []
+for i, code in enumerate(["S01", "S02", "S03", "S04", "S05"]):
+    level = 10 + 4 * i
+    daily = 6 * np.sin((times.hour.to_numpy() - 9) / 24 * 2 * np.pi)
+    values = (level + daily + rng.normal(0, 3, len(times))).clip(0).round(1)
+    values[rng.random(len(times)) < 0.02] = np.nan      # about 2% missing
+    rows.append(pd.DataFrame({"time": times, "code": code, "pm25": values}))
+pd.concat(rows).to_csv("readings.csv", index=False)
+print(open("readings.csv").read()[:120])
+\`\`\`
+
+\`\`\`text
+time,code,pm25
+2026-03-01 00:00:00,S01,5.8
+2026-03-01 01:00:00,S01,5.7
+2026-03-01 02:00:00,S01,3.4
+2026-03-01 03:00:00,S
+\`\`\`
+
+\`pd.date_range\` makes a sequence of times (\`freq="h"\` means hourly), and \`to_csv(..., index=False)\` writes the table without the index column. Now read it back, the way you'd read any CSV:
+
+\`\`\`python
+df = pd.read_csv("readings.csv", parse_dates=["time"])
+print(df.shape)
+print(df.head())
+\`\`\`
+
+\`\`\`text
+(1680, 3)
+                 time code  pm25
+0 2026-03-01 00:00:00  S01   5.8
+1 2026-03-01 01:00:00  S01   5.7
+2 2026-03-01 02:00:00  S01   3.4
+3 2026-03-01 03:00:00  S01   1.3
+4 2026-03-01 04:00:00  S01   2.8
+\`\`\`
+
+\`parse_dates\` turns the \`time\` column into real dates and times instead of text. The first things to do with any new data are to look at its size, its first rows, and then its columns and their types with \`info()\`:
+
+\`\`\`python
+df.info()
+\`\`\`
+
+\`\`\`text
+<class 'pandas.DataFrame'>
+RangeIndex: 1680 entries, 0 to 1679
+Data columns (total 3 columns):
+ #   Column  Non-Null Count  Dtype         
+---  ------  --------------  -----         
+ 0   time    1680 non-null   datetime64[us]
+ 1   code    1680 non-null   str           
+ 2   pm25    1647 non-null   float64       
+dtypes: datetime64[us](1), float64(1), str(1)
+memory usage: 39.5 KB
+\`\`\`
+
+\`info()\` shows that \`pm25\` has fewer non-null values than there are rows: those are the missing readings. \`describe()\` summarises the numeric columns:
+
+\`\`\`python
+print(df["pm25"].describe().round(2))
+\`\`\`
+
+\`\`\`text
+count    1647.00
+mean       17.86
+std         7.74
+min         0.00
+25%        12.40
+50%        18.10
+75%        23.20
+max        39.70
+Name: pm25, dtype: float64
+\`\`\`
+
+Other useful first looks: \`df.tail()\` for the last rows, \`df["code"].value_counts()\` to count each value, and \`df["code"].unique()\` for the distinct values.
+
+#### 3. Selecting rows and columns
+
+A list of column names selects several columns. A **boolean mask** selects rows, just like in NumPy:
+
+\`\`\`python
+high = df[df["pm25"] > 35]
+print(len(high), "readings over 35")
+print(high[["time", "code", "pm25"]].head(3))
+\`\`\`
+
+\`\`\`text
+11 readings over 35
+                    time code  pm25
+1143 2026-03-06 15:00:00  S04  35.5
+1215 2026-03-09 15:00:00  S04  35.7
+1362 2026-03-01 18:00:00  S05  39.7
+\`\`\`
+
+Combine conditions with \`&\` and \`|\`, with brackets around each one. \`isin\` tests for membership in a list:
+
+\`\`\`python
+centre = df[df["code"].isin(["S01", "S02"]) & (df["pm25"] > 25)]
+print(len(centre))
+\`\`\`
+
+\`\`\`text
+1
+\`\`\`
+
+To pick rows **and** columns at the same time, use **\`loc\`** (by label) or **\`iloc\`** (by position):
+
+\`\`\`python
+print(df.loc[0, "pm25"])                    # row label 0, column "pm25"
+print(df.loc[df["pm25"] > 38, ["code", "pm25"]])
+print(df.iloc[-2:, :2])                     # last two rows, first two columns
+\`\`\`
+
+\`\`\`text
+5.8
+     code  pm25
+1362  S05  39.7
+1382  S05  38.6
+                    time code
+1678 2026-03-14 22:00:00  S05
+1679 2026-03-14 23:00:00  S05
+\`\`\`
+
+\`loc\` uses labels, and its slices **include** the end: \`df.loc[0:2]\` has three rows. \`iloc\` uses positions, and works like Python slicing, excluding the end. With the default index the labels and positions are the same numbers, which hides the difference until you filter or sort, and then the labels no longer match the positions.
+
+#### 4. Changing data
+
+Assigning to a column creates it or replaces it. Operations work on the whole column at once:
+
+\`\`\`python
+df["over"] = df["pm25"] > 15
+df["pm10_estimate"] = (df["pm25"] * 1.6).round(1)
+print(df.head(3))
+\`\`\`
+
+\`\`\`text
+                 time code  pm25   over  pm10_estimate
+0 2026-03-01 00:00:00  S01   5.8  False            9.3
+1 2026-03-01 01:00:00  S01   5.7  False            9.1
+2 2026-03-01 02:00:00  S01   3.4  False            5.4
+\`\`\`
+
+To change some values, use \`loc\` with a mask and a column, in **one** step. A calibration check showed that sensor S03 has always read 10% too high, so Adaeze corrects its readings:
+
+\`\`\`python
+is_s03 = df["code"] == "S03"
+print(df.loc[is_s03, "pm25"].mean().round(2))
+df.loc[is_s03, "pm25"] = (df.loc[is_s03, "pm25"] / 1.1).round(1)
+print(df.loc[is_s03, "pm25"].mean().round(2))
+df["over"] = df["pm25"] > 15                    # update the column that depends on pm25
+\`\`\`
+
+\`\`\`text
+17.94
+16.3
+\`\`\`
+
+Notice the last line. A column worked out from another one, like \`over\`, is a separate column of values, not a formula as in a spreadsheet: it doesn't change when \`pm25\` changes, so Adaeze works it out again.
+
+Don't write the change as two steps, \`df[is_s03]["pm25"] = ...\`. That's called **chained assignment**: the first step makes a new DataFrame, and the second changes that new one, not \`df\`. In pandas 3, which always uses **Copy-on-Write**, this never changes \`df\`, and pandas warns you about it. Older versions sometimes changed it and sometimes didn't, which was a famous source of bugs. The rule is the same in every version: **one \`loc\` with the row condition and the column**.
+
+#### 5. Missing values
+
+pandas shows missing values as \`NaN\` (or \`NaT\` for missing times). \`isna()\` finds them, and there are three common ways to deal with them:
+
+\`\`\`python
+print(df["pm25"].isna().sum(), "missing")
+print(len(df.dropna(subset=["pm25"])), "rows after dropna")
+
+s01 = df[df["code"] == "S01"].set_index("time")["pm25"]
+gap = s01[s01.isna()].index[0]
+window = s01[gap - pd.Timedelta(hours=2):gap + pd.Timedelta(hours=2)]
+print(pd.DataFrame({
+    "raw": window,
+    "fillna": window.fillna(window.mean()).round(1),
+    "interpolate": window.interpolate().round(1),
+}))
+\`\`\`
+
+\`\`\`text
+33 missing
+1647 rows after dropna
+                      raw  fillna  interpolate
+time                                          
+2026-03-04 08:00:00   7.2     7.2          7.2
+2026-03-04 09:00:00   9.1     9.1          9.1
+2026-03-04 10:00:00   NaN    10.6         10.8
+2026-03-04 11:00:00  12.6    12.6         12.6
+2026-03-04 12:00:00  13.7    13.7         13.7
+\`\`\`
+
+- **\`dropna\`** removes the rows. That's simple, but it throws data away.
+- **\`fillna(value)\`** puts a value in the gaps, such as the mean. For sensor readings that ignores the time of day.
+- **\`interpolate()\`** draws a straight line between the neighbouring values. For a slowly changing measurement, like air quality, that's usually the best guess.
+
+Many calculations skip missing values automatically: \`mean\`, \`sum\`, \`max\` and \`groupby\` ignore NaN, unlike NumPy's ordinary functions.
+
+#### 6. Dates and resampling
+
+A datetime column has a **\`.dt\`** accessor with the parts of each date. In the same way, text columns have a \`.str\` accessor with the string methods:
+
+\`\`\`python
+df["day"] = df["time"].dt.date
+df["hour"] = df["time"].dt.hour
+df["weekday"] = df["time"].dt.day_name()
+print(df[["time", "day", "hour", "weekday"]].head(3))
+print(df["code"].str.replace("S", "Sensor ").unique().tolist())
+\`\`\`
+
+\`\`\`text
+                 time         day  hour weekday
+0 2026-03-01 00:00:00  2026-03-01     0  Sunday
+1 2026-03-01 01:00:00  2026-03-01     1  Sunday
+2 2026-03-01 02:00:00  2026-03-01     2  Sunday
+['Sensor 01', 'Sensor 02', 'Sensor 03', 'Sensor 04', 'Sensor 05']
+\`\`\`
+
+When the times are the index, **\`resample\`** groups them into regular periods: \`"D"\` for days, \`"W"\` for weeks, \`"h"\` for hours. Here are sensor S01's daily means and its worst hour each day:
+
+\`\`\`python
+s01 = df[df["code"] == "S01"].set_index("time")["pm25"]
+daily = s01.resample("D").agg(["mean", "max"]).round(1)
+print(daily.head(4))
+\`\`\`
+
+\`\`\`text
+            mean   max
+time                  
+2026-03-01   8.8  18.1
+2026-03-02   9.3  17.8
+2026-03-03  10.0  16.9
+2026-03-04  10.4  19.3
+\`\`\`
+
+#### 7. Grouping and summarising
+
+**\`groupby\`** is the heart of pandas. It **splits** the rows into groups by the values of one or more columns, **applies** a calculation to each group, and **combines** the results into a new table. One mean per sensor:
+
+\`\`\`python
+print(df.groupby("code")["pm25"].mean().round(1))
+\`\`\`
+
+\`\`\`text
+code
+S01     9.7
+S02    14.1
+S03    16.3
+S04    21.9
+S05    25.8
+Name: pm25, dtype: float64
+\`\`\`
+
+\`agg\` runs several calculations at once, and **named aggregations** let you choose the names of the result columns:
+
+\`\`\`python
+summary = df.groupby("code").agg(
+    mean=("pm25", "mean"),
+    worst=("pm25", "max"),
+    hours_over=("over", "sum"),
+    missing=("pm25", lambda s: s.isna().sum()),
+)
+print(summary.round(1))
+\`\`\`
+
+\`\`\`text
+      mean  worst  hours_over  missing
+code                                  
+S01    9.7   21.2          57        4
+S02   14.1   25.7         149        7
+S03   16.3   29.3         198        7
+S04   21.9   35.7         293        6
+S05   25.8   39.7         323        9
+\`\`\`
+
+Group by several columns to get one row per combination. A **pivot table** puts one of the grouping columns across the top, which is often easier to read:
+
+\`\`\`python
+by_day = df.groupby(["code", "day"])["pm25"].mean().round(1)
+print(by_day.head(3))
+
+table = df.pivot_table(index="hour", columns="code", values="pm25", aggfunc="mean").round(1)
+print(table.loc[[3, 9, 15, 21]])
+\`\`\`
+
+\`\`\`text
+code  day       
+S01   2026-03-01     8.8
+      2026-03-02     9.3
+      2026-03-03    10.0
+Name: pm25, dtype: float64
+code   S01   S02   S03   S04   S05
+hour                              
+3      3.8   7.5  11.1  14.6  19.8
+9      9.9  13.8  17.7  21.2  27.0
+15    14.9  19.1  20.8  28.2  33.2
+21     8.7  13.8  16.1  21.5  26.7
+\`\`\`
+
+The pivot table shows each sensor's average for each hour of the day. In the four hours shown, every sensor is worst at 15:00 and best at 03:00, and S05 is always the worst.
+
+\`sort_values\` sorts by one or more columns, and \`nlargest\` takes the top rows:
+
+\`\`\`python
+print(df.nlargest(3, "pm25")[["time", "code", "pm25"]])
+\`\`\`
+
+\`\`\`text
+                    time code  pm25
+1362 2026-03-01 18:00:00  S05  39.7
+1382 2026-03-02 14:00:00  S05  38.6
+1648 2026-03-13 16:00:00  S05  37.9
+\`\`\`
+
+#### 8. Joining tables
+
+Information is often split across tables. airwatch keeps the details of each station in a separate table:
+
+\`\`\`python
+stations = pd.DataFrame({
+    "code": ["S01", "S02", "S03", "S04", "S05", "S06"],
+    "district": ["Hills", "Centre", "Centre", "Harbour", "Harbour", "Airport"],
+    "installed": pd.to_datetime(["2024-05-01", "2024-05-01", "2025-01-15", "2025-01-15", "2025-09-30", "2026-03-20"]),
+})
+means = df.groupby("code", as_index=False)["pm25"].mean().round(1)
+joined = means.merge(stations, on="code", how="left")
+print(joined)
+print(joined.groupby("district")["pm25"].mean())
+\`\`\`
+
+\`\`\`text
+  code  pm25 district  installed
+0  S01   9.7    Hills 2024-05-01
+1  S02  14.1   Centre 2024-05-01
+2  S03  16.3   Centre 2025-01-15
+3  S04  21.9  Harbour 2025-01-15
+4  S05  25.8  Harbour 2025-09-30
+district
+Centre     15.20
+Harbour    23.85
+Hills       9.70
+Name: pm25, dtype: float64
+\`\`\`
+
+\`merge\` works like a join in SQL (lesson 10.2 of Python 2). \`on="code"\` names the column to match. \`how\` says what to do with rows that have no partner: \`"inner"\` keeps only rows found in both tables, \`"left"\` keeps every row of the left table, \`"right"\` every row of the right one, and \`"outer"\` keeps everything. Station S06 has no readings yet, so a left join from \`means\` leaves it out; with \`how="right"\` it would appear with NaN for \`pm25\`. \`pd.concat\` stacks tables on top of each other, as you saw in section 2.
+
+#### 9. airwatch: the daily report in pandas
+
+In Module 7, Adaeze made her daily report 15 times faster in plain Python. Here is the same report with pandas, from the same 200,000 text lines. \`make_lines\` and the set \`KNOWN\` are as in lesson 7.2:
+
+\`\`\`python
+import random
+import time
+
+
+def make_lines(n):
+    rng = random.Random(1)
+    return [
+        f"S{rng.randrange(2000):04},2026-03-{rng.randrange(1, 29):02}T{rng.randrange(24):02}:00,{rng.uniform(2, 30):.1f}"
+        for _ in range(n)
+    ]
+
+
+KNOWN = {f"S{n:04}" for n in range(0, 2000, 2)}
+lines = make_lines(200_000)
+
+start = time.perf_counter()
+data = pd.DataFrame([line.split(",") for line in lines], columns=["code", "stamp", "value"])
+data["value"] = data["value"].astype(float)
+data["day"] = data["stamp"].str[:10]
+means = data[data["code"].isin(KNOWN)].groupby(["code", "day"])["value"].mean()
+over = means[means > 15]
+print(len(means), "sensor-days,", len(over), "over the guideline")
+print(f"{time.perf_counter() - start:.2f} s")
+\`\`\`
+
+On Adaeze's laptop it printed:
+
+\`\`\`text
+27198 sensor-days, 15696 over the guideline
+0.25 s
+\`\`\`
+
+The same counts as before, in a few clear lines. For this job, pandas isn't faster than her tuned Python, which took 0.13 seconds in lesson 7.2: about half of its time goes into splitting 200,000 text lines in Python and turning them into a table. pandas shines when the data starts in a file, \`read_csv\` does the parsing in C, and the analysis is more than one \`groupby\`. Its real advantage is that each step is one readable line, and the next question (which district is worst? which day of the week?) is one more line.
+
+Finally, save results with \`to_csv\`, or \`to_excel\` (which needs the \`openpyxl\` package). For big data, **Parquet** (\`to_parquet\`, which needs the \`pyarrow\` package) is the modern choice: it's compressed, keeps the column types, and loads much faster than CSV.
+
+#### Your turn
+
+1. Find the date and time of the single worst reading of each sensor. Hint: \`df.loc[df.groupby("code")["pm25"].idxmax()]\`.
+2. Make a table of each sensor's daily mean, with the days as rows and the sensors as columns, and count the days each sensor was over 15.
+3. Which day of the week is worst, on average, across all sensors?
+4. Fill each sensor's gaps by interpolation, separately for each sensor, and check that no NaN is left. Hint: \`groupby("code")["pm25"].transform(...)\`.
+
+#### Key points
+
+- A Series is a labelled column; a DataFrame is a table of columns that share an index.
+- \`pd.read_csv(path, parse_dates=[...])\`; inspect with \`head\`, \`info\`, \`describe\`, \`value_counts\`.
+- Select with \`df[col]\`, \`df[[cols]]\`, boolean masks, \`loc\` (labels, end included) and \`iloc\` (positions).
+- Change values with one \`df.loc[mask, col] = value\`, never chained assignment.
+- Missing values: \`isna\`, \`dropna\`, \`fillna\`, \`interpolate\`.
+- Dates: \`.dt\` accessor, \`resample\` on a time index; text: \`.str\` accessor.
+- \`groupby(...).agg(...)\` with named aggregations, \`pivot_table\`, and \`merge\` with \`how=\`.`,
+            lecture_notes: `#### Key points
+- \`import pandas as pd\`; \`pd.Series(values, index=..., name=...)\`; \`pd.DataFrame({col: values})\`.
+- \`df.shape\`, \`df.columns\`, \`df.dtypes\`, \`df.info()\`, \`df.describe()\`, \`df.head()/tail()\`, \`value_counts()\`, \`unique()\`.
+- \`pd.read_csv(path, parse_dates=["time"])\`; \`df.to_csv(path, index=False)\`; Parquet with pyarrow.
+- Selection: \`df["c"]\` → Series; \`df[["a", "b"]]\`; \`df[mask]\`; \`&\`, \`|\`, \`~\` with brackets; \`isin\`.
+- \`df.loc[row_labels, cols]\` (end inclusive), \`df.iloc[rows, cols]\` (positions, end exclusive).
+- New columns by assignment; \`df.loc[mask, "c"] = v\`. Chained assignment never works in pandas 3 (Copy-on-Write).
+- Missing: \`isna().sum()\`, \`dropna(subset=[...])\`, \`fillna(v)\`, \`interpolate()\`. Aggregations skip NaN.
+- Dates: \`pd.date_range\`, \`pd.to_datetime\`, \`.dt.hour\`, \`.dt.date\`, \`.dt.day_name()\`, \`pd.Timedelta\`; \`set_index("time").resample("D").mean()\`.
+- \`groupby(cols)[col].mean()\`; \`.agg(name=(col, func))\`; \`pivot_table(index, columns, values, aggfunc)\`; \`nlargest\`, \`sort_values\`.
+- \`merge(other, on=, how="inner"/"left"/"right"/"outer")\`; \`pd.concat([...])\`.
+- Sandbox: pandas 2.2, text dtype \`object\`.
+
+#### Words to know
+- **pandas:** the standard Python library for working with tables of data.
+- **Series:** a one-dimensional labelled array, like one column of a table.
+- **DataFrame:** a two-dimensional table of labelled columns.
+- **Index:** the labels of the rows of a Series or DataFrame.
+- **Chained assignment:** assigning through two indexing steps, which changes a temporary copy instead of the original.
+- **Copy-on-Write:** pandas' rule that a result derived from a DataFrame behaves as a separate copy.
+- **Interpolation:** estimating a missing value from the values around it.
+- **Resampling:** grouping time-series data into regular periods, such as days.
+- **Group by:** splitting rows into groups, calculating something for each group, and combining the results.
+- **Pivot table:** a summary table with one grouping variable down the side and another across the top.
+- **Merge (join):** combining two tables by matching the values in a column.
+- **Parquet:** a compressed file format for tables that keeps the column types.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_08_03',
+            section_id: 'sec_pya_08',
+            title: '8.3 Practice lab: NumPy and pandas',
+            type: 'article',
+            summary: 'Ten exercises: predict array shapes, find the bug caused by a view, vectorise z-scores with broadcasting, sort readings into AQI bands, clean a messy export, build a daily pivot table, compute rolling 24-hour means per sensor, merge with a station table without losing rows, flag unusual readings with transform, and find each sensor’s nearest neighbour with a table of distances. Full solutions at the end.',
+            implementation_tip: 'Clean data in the right order: tidy text and mark invalid values first, then remove duplicates, so that rows which only look different are caught.',
+            content: `### Practice lab: NumPy and pandas
+
+This lab practises the skills from Module 8: array shapes and the \`axis\` argument, views and copies, vectorising loops with broadcasting, sorting values into bands, cleaning messy data, grouping and pivoting, rolling windows, merging tables, finding unusual values with \`transform\`, and computing a table of distances with broadcasting.
+
+**Where to do it.** Everything here works in VS Code and in the ReactJav sandbox, which loads NumPy and pandas automatically. The outputs shown come from NumPy 2.5 and pandas 3.1; in the sandbox's older versions a few type names look different, but the numbers are the same. Several exercises use the file \`readings.csv\` from lesson 8.2: run the code in section 2 of that lesson first, in the same folder, or in the same sandbox session. Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Predict the shape.** \`a = np.arange(12).reshape(4, 3)\`. Write down the shape of each result, then check with \`.shape\`.
+
+\`\`\`python
+a.sum(axis=0)
+a.sum(axis=1)
+a[:, 1]
+a[1:2]
+a.reshape(2, -1)
+a - a.mean(axis=0)
+a[a > 6]
+a.T @ a
+\`\`\`
+
+The last one uses \`@\`, the **matrix multiplication** operator. You'll meet it again in Module 9.
+
+**Exercise 2: Who changed my data?** This function is meant to return a cleaned copy of a sensor's readings, with negative values set to 0. Run the code: why do the original readings change too? Fix the function.
+
+\`\`\`python
+import numpy as np
+
+
+def cleaned(readings):
+    part = readings[:]
+    part[part < 0] = 0
+    return part
+
+
+raw = np.array([12.5, -1.0, 15.2, -3.0])
+clean = cleaned(raw)
+print(clean)
+print(raw)
+\`\`\`
+
+**Exercise 3: Vectorise it.** A **z-score** says how unusual a value is: how many standard deviations it is from the mean. This code works out each reading's z-score **within its own sensor** (row) with loops. Rewrite it without any loops, and check with \`np.allclose\` that the result is the same.
+
+\`\`\`python
+rng = np.random.default_rng(3)
+pm25 = rng.normal(20, 5, size=(4, 6)).round(1)
+
+z = np.zeros_like(pm25)
+for i in range(pm25.shape[0]):
+    row = pm25[i]
+    mean = row.mean()
+    std = row.std()
+    for j in range(pm25.shape[1]):
+        z[i, j] = (row[j] - mean) / std
+\`\`\`
+
+#### Core
+
+**Exercise 4: Air-quality bands.** The United States' AQI sorts 24-hour PM2.5 means into bands. Using the 2024 values: up to 9.0 is *good*, up to 35.4 *moderate*, up to 55.4 *unhealthy for sensitive groups*, up to 125.4 *unhealthy*, and anything higher is worse. Use \`pd.cut\` to put these daily means into bands, and count how many fall in each band.
+
+\`\`\`python
+means = pd.Series([4.2, 8.9, 9.0, 12.5, 35.4, 35.5, 60.1, 130.0, 18.7, 7.1])
+\`\`\`
+
+**Exercise 5: Clean the export.** An old airwatch system exports CSV files with problems. Load this text with \`pd.read_csv(io.StringIO(text))\`, then: treat \`n/a\` and empty values as missing, tidy the codes (\`" s01"\` should be \`"S01"\`), set negative readings to missing, and remove exact duplicate rows. How many good readings are left?
+
+\`\`\`python
+text = """code,time,pm25
+S01,2026-03-01 08:00,12.4
+ s01,2026-03-01 09:00,n/a
+S02,2026-03-01 08:00,-1
+S02,2026-03-01 08:00,-1
+s02 ,2026-03-01 09:00,18.0
+S03,2026-03-01 08:00,
+S03,2026-03-01 09:00,22.7
+S03,2026-03-01 09:00,22.7
+"""
+\`\`\`
+
+**Exercise 6: Daily summary.** Using \`readings.csv\` from lesson 8.2, make a table with one row per day and one column per sensor, holding the daily mean. Then answer: how many days was each sensor over 15? Which three sensor-days were the worst?
+
+**Exercise 7: Rolling means.** For each sensor in \`readings.csv\`, work out the rolling 24-hour mean of \`pm25\`, which is the mean of each hour and the 23 before it (lab 7.3, exercise 9). pandas does this with \`rolling(24).mean()\`. When did each sensor's rolling mean first go above 20?
+
+#### Challenge
+
+**Exercise 8: The worst district.** Merge the daily means of each sensor with this station table. One sensor is missing from it: it should be shown in the district \`"Unknown"\`, not dropped. Then find the worst district on each day, and how many days each district was the worst.
+
+\`\`\`python
+stations = pd.DataFrame({
+    "code": ["S01", "S02", "S03", "S04"],
+    "district": ["Hills", "Centre", "Centre", "Harbour"],
+})
+\`\`\`
+
+**Exercise 9: Unusual hours.** A reading is unusual if it's more than 2.5 standard deviations away from the mean **for that sensor at that hour of the day**: 18.0 at 15:00 is normal, but 18.0 at 03:00 may not be. Add a column \`z\` with this z-score to the readings, using \`groupby(...).transform\`, and list the unusual readings.
+
+**Exercise 10: The nearest neighbour.** Six sensors have these positions, in kilometres east and north of the city centre. For each sensor, find the nearest **other** sensor and its distance, without any loops, by building a 6 × 6 table of distances with broadcasting.
+
+\`\`\`python
+codes = np.array(["S01", "S02", "S03", "S04", "S05", "S06"])
+xy = np.array([[0.0, 0.0], [1.5, 0.4], [-2.0, 3.1], [4.2, -1.0], [1.1, 1.0], [-2.4, 2.2]])
+\`\`\`
+
+#### Solutions
+
+**Exercise 1.**
+
+\`\`\`python
+import numpy as np
+
+a = np.arange(12).reshape(4, 3)
+for name, result in [
+    ("a.sum(axis=0)", a.sum(axis=0)),
+    ("a.sum(axis=1)", a.sum(axis=1)),
+    ("a[:, 1]", a[:, 1]),
+    ("a[1:2]", a[1:2]),
+    ("a.reshape(2, -1)", a.reshape(2, -1)),
+    ("a - a.mean(axis=0)", a - a.mean(axis=0)),
+    ("a[a > 6]", a[a > 6]),
+    ("a.T @ a", a.T @ a),
+]:
+    print(f"{name:20} {result.shape}")
+\`\`\`
+
+\`\`\`text
+a.sum(axis=0)        (3,)
+a.sum(axis=1)        (4,)
+a[:, 1]              (4,)
+a[1:2]               (1, 3)
+a.reshape(2, -1)     (2, 6)
+a - a.mean(axis=0)   (4, 3)
+a[a > 6]             (5,)
+a.T @ a              (3, 3)
+\`\`\`
+
+- \`axis=0\` collapses the 4 rows, leaving 3 values; \`axis=1\` collapses the 3 columns, leaving 4.
+- \`a[:, 1]\` is a column, but as a 1-D array of 4 values. \`a[1:2]\` is a slice of rows, so it stays 2-D: one row of 3. A single index removes an axis; a slice keeps it.
+- \`a.mean(axis=0)\` has shape \`(3,)\`, which broadcasts against \`(4, 3)\`: one mean per column.
+- A boolean mask always gives a 1-D array, with as many values as there are \`True\`s: here the five values 7 to 11, so \`(5,)\`.
+- \`a.T\` is \`(3, 4)\`, and \`(3, 4) @ (4, 3)\` gives \`(3, 3)\`.
+
+**Exercise 2.** \`readings[:]\` copies a **list**, but for a NumPy array it makes a **view** of the same memory. Changing \`part\` changes \`raw\`. Ask for a copy:
+
+\`\`\`python
+def cleaned(readings):
+    part = readings.copy()
+    part[part < 0] = 0
+    return part
+
+
+raw = np.array([12.5, -1.0, 15.2, -3.0])
+clean = cleaned(raw)
+print(clean)
+print(raw)
+\`\`\`
+
+\`\`\`text
+[12.5  0.  15.2  0. ]
+[12.5 -1.  15.2 -3. ]
+\`\`\`
+
+An even shorter version that never changes its input is \`np.clip(readings, 0, None)\`, or \`np.where(readings < 0, 0, readings)\`: both make a new array.
+
+**Exercise 3.**
+
+\`\`\`python
+rng = np.random.default_rng(3)
+pm25 = rng.normal(20, 5, size=(4, 6)).round(1)
+
+z_loops = np.zeros_like(pm25)
+for i in range(pm25.shape[0]):
+    row = pm25[i]
+    for j in range(pm25.shape[1]):
+        z_loops[i, j] = (row[j] - row.mean()) / row.std()
+
+z = (pm25 - pm25.mean(axis=1, keepdims=True)) / pm25.std(axis=1, keepdims=True)
+print(z.round(2))
+print(np.allclose(z, z_loops))
+\`\`\`
+
+\`\`\`text
+[[ 1.66 -1.71  0.47 -0.25 -0.17  0.  ]
+ [-1.24 -0.15 -0.53  2.02  0.13 -0.23]
+ [ 0.17 -0.64 -1.5  -0.09  1.8   0.26]
+ [ 0.81 -0.85 -0.53  1.64  0.21 -1.27]]
+True
+\`\`\`
+
+\`keepdims=True\` gives the means and standard deviations the shape \`(4, 1)\`, so that each row's values are compared with that row's mean. Without it, the shapes \`(4, 6)\` and \`(4,)\` can't be broadcast. Each row of \`z\` has a mean of 0 and a standard deviation of 1.
+
+**Exercise 4.**
+
+\`\`\`python
+import pandas as pd
+
+means = pd.Series([4.2, 8.9, 9.0, 12.5, 35.4, 35.5, 60.1, 130.0, 18.7, 7.1])
+bands = pd.cut(
+    means,
+    bins=[0, 9.0, 35.4, 55.4, 125.4, float("inf")],
+    labels=["good", "moderate", "sensitive groups", "unhealthy", "worse"],
+)
+print(pd.DataFrame({"mean": means, "band": bands}).head(6))
+print(bands.value_counts(sort=False))
+\`\`\`
+
+\`\`\`text
+   mean              band
+0   4.2              good
+1   8.9              good
+2   9.0              good
+3  12.5          moderate
+4  35.4          moderate
+5  35.5  sensitive groups
+good                4
+moderate            3
+sensitive groups    1
+unhealthy           1
+worse               1
+Name: count, dtype: int64
+\`\`\`
+
+\`pd.cut\` puts each value in the band whose right edge it doesn't pass. By default the right edge is **included**, so 9.0 is still *good* and 35.4 still *moderate*, matching the AQI rules. \`value_counts(sort=False)\` keeps the bands in their own order instead of sorting by count. The NumPy way to do this is \`np.digitize\`, or \`np.select\` for more complicated conditions.
+
+**Exercise 5.**
+
+\`\`\`python
+import io
+
+text = """code,time,pm25
+S01,2026-03-01 08:00,12.4
+ s01,2026-03-01 09:00,n/a
+S02,2026-03-01 08:00,-1
+S02,2026-03-01 08:00,-1
+s02 ,2026-03-01 09:00,18.0
+S03,2026-03-01 08:00,
+S03,2026-03-01 09:00,22.7
+S03,2026-03-01 09:00,22.7
+"""
+raw = pd.read_csv(io.StringIO(text), na_values=["n/a"], parse_dates=["time"])
+clean = raw.copy()
+clean["code"] = clean["code"].str.strip().str.upper()
+clean.loc[clean["pm25"] < 0, "pm25"] = np.nan
+clean = clean.drop_duplicates()
+print(clean)
+print(clean["pm25"].notna().sum(), "good readings")
+\`\`\`
+
+\`\`\`text
+  code                time  pm25
+0  S01 2026-03-01 08:00:00  12.4
+1  S01 2026-03-01 09:00:00   NaN
+2  S02 2026-03-01 08:00:00   NaN
+4  S02 2026-03-01 09:00:00  18.0
+5  S03 2026-03-01 08:00:00   NaN
+6  S03 2026-03-01 09:00:00  22.7
+3 good readings
+\`\`\`
+
+Empty fields are read as missing automatically; \`na_values\` adds other markers, like \`n/a\`. Notice the order of the steps: if \`drop_duplicates\` came before the codes were tidied, \`" s01"\` and \`"S01"\` would count as different. The two identical \`S02\` rows at 08:00 become one row with a missing value, which is right: the sensor did report, but its value was invalid.
+
+**Exercise 6.** If you haven't got \`readings.csv\`, this makes it, exactly as in lesson 8.2:
+
+\`\`\`python
+rng = np.random.default_rng(7)
+times = pd.date_range("2026-03-01", periods=14 * 24, freq="h")
+rows = []
+for i, code in enumerate(["S01", "S02", "S03", "S04", "S05"]):
+    level = 10 + 4 * i
+    daily = 6 * np.sin((times.hour.to_numpy() - 9) / 24 * 2 * np.pi)
+    values = (level + daily + rng.normal(0, 3, len(times))).clip(0).round(1)
+    values[rng.random(len(times)) < 0.02] = np.nan
+    rows.append(pd.DataFrame({"time": times, "code": code, "pm25": values}))
+pd.concat(rows).to_csv("readings.csv", index=False)
+
+df = pd.read_csv("readings.csv", parse_dates=["time"])
+df["day"] = df["time"].dt.date
+daily = df.pivot_table(index="day", columns="code", values="pm25", aggfunc="mean").round(1)
+print(daily.head(3))
+print((daily > 15).sum())
+worst = df.groupby(["code", "day"])["pm25"].mean().nlargest(3).round(1)
+print(worst)
+\`\`\`
+
+\`\`\`text
+code         S01   S02   S03   S04   S05
+day                                     
+2026-03-01   8.8  14.1  17.3  20.8  26.8
+2026-03-02   9.3  14.9  17.7  22.0  25.3
+2026-03-03  10.0  13.0  18.0  22.2  25.7
+code
+S01     0
+S02     1
+S03    14
+S04    14
+S05    14
+dtype: int64
+code  day       
+S05   2026-03-12    26.9
+      2026-03-01    26.8
+      2026-03-10    26.7
+Name: pm25, dtype: float64
+\`\`\`
+
+\`daily > 15\` is a table of \`True\` and \`False\`, and \`sum()\` adds up each column, counting the days. S01 is never over the guideline on a daily average, and S02 only once, although many of their single hours are. S03, S04 and S05 are over on all 14 days.
+
+**Exercise 7.**
+
+\`\`\`python
+df = df.sort_values(["code", "time"])
+df["mean24"] = df.groupby("code")["pm25"].transform(lambda s: s.rolling(24, min_periods=20).mean())
+first = df[df["mean24"] > 20].groupby("code")["time"].min()
+print(df.loc[df["code"] == "S04", ["time", "pm25", "mean24"]].iloc[22:26].round({"pm25": 1, "mean24": 1}))
+print(first)
+\`\`\`
+
+\`\`\`text
+                    time  pm25  mean24
+1030 2026-03-01 22:00:00  21.2    21.1
+1031 2026-03-01 23:00:00  13.7    20.8
+1032 2026-03-02 00:00:00  14.6    20.7
+1033 2026-03-02 01:00:00  19.7    20.8
+code
+S04   2026-03-01 20:00:00
+S05   2026-03-01 20:00:00
+Name: time, dtype: datetime64[us]
+\`\`\`
+
+\`transform\` runs the rolling mean separately for each sensor, and returns a result with the same index as \`df\`, so it can be put straight into a new column. Without \`groupby\`, the window would run from the end of one sensor's readings into the start of the next. \`rolling(24)\` gives NaN until there are 24 values in the window, and also wherever a window contains a missing reading; \`min_periods=20\` allows a window to have up to 4 missing values. S04 and S05 go over 20 almost as soon as their windows have 20 readings: at 20:00 on the first day. S01, S02 and S03 never reach 20, so they're not in the result.
+
+**Exercise 8.**
+
+\`\`\`python
+stations = pd.DataFrame({
+    "code": ["S01", "S02", "S03", "S04"],
+    "district": ["Hills", "Centre", "Centre", "Harbour"],
+})
+daily_means = df.groupby(["code", "day"], as_index=False)["pm25"].mean()
+merged = daily_means.merge(stations, on="code", how="left")
+merged["district"] = merged["district"].fillna("Unknown")
+by_district = merged.groupby(["day", "district"])["pm25"].mean().unstack()
+print(by_district.round(1).head(3))
+print(by_district.idxmax(axis=1).value_counts())
+\`\`\`
+
+\`\`\`text
+district    Centre  Harbour  Hills  Unknown
+day                                        
+2026-03-01    15.7     20.8    8.8     26.8
+2026-03-02    16.3     22.0    9.3     25.3
+2026-03-03    15.5     22.2   10.0     25.7
+Unknown    14
+Name: count, dtype: int64
+\`\`\`
+
+S05 isn't in \`stations\`, so after the left join its \`district\` is missing, and \`fillna\` labels it. With the default \`how="inner"\`, S05's rows would silently disappear. \`unstack\` turns the inner level of the index, the districts, into columns, like a pivot table. \`idxmax(axis=1)\` gives, for each day, the column with the highest value.
+
+Notice that "Unknown" is worst every day: it contains only S05, the worst sensor. An average over a district hides how many sensors it has. Before you publish a ranking like this, check how many sensors each group contains.
+
+**Exercise 9.**
+
+\`\`\`python
+df["hour"] = df["time"].dt.hour
+groups = df.groupby(["code", "hour"])["pm25"]
+df["z"] = (df["pm25"] - groups.transform("mean")) / groups.transform("std")
+unusual = df[df["z"].abs() > 2.5]
+print(len(unusual), "unusual readings")
+print(unusual[["time", "code", "pm25", "z"]].round({"z": 2}).head())
+\`\`\`
+
+\`\`\`text
+9 unusual readings
+                   time code  pm25     z
+49  2026-03-03 01:00:00  S01  10.8  2.59
+250 2026-03-11 10:00:00  S01   1.8 -2.56
+400 2026-03-03 16:00:00  S02  14.4 -2.77
+726 2026-03-03 06:00:00  S03  21.6  2.84
+832 2026-03-07 16:00:00  S03  31.8  2.64
+\`\`\`
+
+\`transform("mean")\` returns each reading's own group mean, lined up with the original rows, so the subtraction works row by row. Each sensor-and-hour group has only 14 readings, one per day, so these statistics are rough. With real data, Adaeze would use several months, and look at each unusual reading before calling it a fault.
+
+**Exercise 10.**
+
+\`\`\`python
+codes = np.array(["S01", "S02", "S03", "S04", "S05", "S06"])
+xy = np.array([[0.0, 0.0], [1.5, 0.4], [-2.0, 3.1], [4.2, -1.0], [1.1, 1.0], [-2.4, 2.2]])
+
+diff = xy[:, np.newaxis, :] - xy[np.newaxis, :, :]     # (6, 1, 2) - (1, 6, 2) -> (6, 6, 2)
+dist = np.sqrt((diff ** 2).sum(axis=2))                # (6, 6)
+np.fill_diagonal(dist, np.inf)                         # a sensor isn't its own neighbour
+nearest = dist.argmin(axis=1)
+for code, j, d in zip(codes, nearest, dist.min(axis=1)):
+    print(f"{code}: nearest {codes[j]}, {d:.2f} km")
+\`\`\`
+
+\`\`\`text
+S01: nearest S05, 1.49 km
+S02: nearest S05, 0.72 km
+S03: nearest S06, 0.98 km
+S04: nearest S02, 3.04 km
+S05: nearest S02, 0.72 km
+S06: nearest S03, 0.98 km
+\`\`\`
+
+\`xy[:, np.newaxis, :]\` has shape \`(6, 1, 2)\` and \`xy[np.newaxis, :, :]\` has shape \`(1, 6, 2)\`. Broadcasting stretches both to \`(6, 6, 2)\`: entry \`[i, j]\` holds the difference between sensor i and sensor j, in x and in y. Squaring, adding along the last axis and taking the square root gives the straight-line distance. The diagonal holds each sensor's distance to itself, 0, so it's set to infinity before looking for the minimum. SciPy has this as one function, \`scipy.spatial.distance.cdist(xy, xy)\`, and the same broadcasting pattern is at the heart of many machine-learning methods, such as finding the nearest neighbours of a point in Module 9.
+
+#### Key points
+
+- A single index removes an axis; a slice keeps it; a boolean mask gives a 1-D result.
+- Slices of arrays are views: use \`.copy()\` or functions that return new arrays.
+- \`keepdims=True\` lines up per-row statistics for broadcasting.
+- \`pd.cut\` sorts values into labelled bands; clean data in the right order before removing duplicates.
+- \`pivot_table\`, \`groupby().transform\`, and \`rolling\` per group; \`merge(how="left")\` keeps rows with no match.
+- \`xy[:, None] - xy[None, :]\` builds every pairwise difference.`,
+            lecture_notes: `#### Key points
+- Shapes: \`a.sum(axis=0)\` drops axis 0; \`a[:, 1]\` is 1-D; \`a[1:2]\` stays 2-D; mask → 1-D.
+- \`@\` is matrix multiplication: \`(m, n) @ (n, k)\` → \`(m, k)\`.
+- \`arr[:]\` is a view; \`.copy()\`; \`np.clip\`, \`np.where\` return new arrays.
+- Per-row z-scores: \`(x - x.mean(axis=1, keepdims=True)) / x.std(axis=1, keepdims=True)\`.
+- \`pd.cut(values, bins, labels)\` (right edge included); \`value_counts(sort=False)\`; \`np.digitize\`, \`np.select\`.
+- Cleaning: \`read_csv(na_values=[...])\`, \`.str.strip().str.upper()\`, mask invalid values, then \`drop_duplicates()\`.
+- \`(table > 15).sum()\` counts per column; \`nlargest\`.
+- \`groupby(col)[x].transform(lambda s: s.rolling(24, min_periods=20).mean())\`.
+- \`merge(how="left")\` + \`fillna("Unknown")\`; \`unstack()\`; \`idxmax(axis=1)\`.
+- \`transform("mean")\`, \`transform("std")\` for group-relative values.
+- Pairwise distances: \`diff = xy[:, None, :] - xy[None, :, :]\`; \`np.fill_diagonal(d, np.inf)\`; \`scipy.spatial.distance.cdist\`.
+
+#### Words to know
+- **Matrix multiplication:** combining two 2-D arrays so each result is the sum of products of a row and a column; \`@\` in Python.
+- **Z-score:** how many standard deviations a value is from the mean.
+- **Rolling window:** a fixed number of consecutive values that moves along the data, one step at a time.
+- **Data cleaning:** fixing or removing wrong, missing, duplicate or badly formatted data before analysing it.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_08_04',
+            section_id: 'sec_pya_08',
+            title: '8.4 Module 8 quiz',
+            type: 'quiz',
+            summary: 'Five questions on NumPy arrays and pandas tables. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_36',
+                lesson_id: 'les_pya_08_04',
+                question: 'a has shape (10, 24). What is the shape of a.mean(axis=1)?',
+                options: [
+                  '(24,)',
+                  '(10, 1)',
+                  '(1, 24)',
+                  '(10,)',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_37',
+                lesson_id: 'les_pya_08_04',
+                question: 'b = a[:3]; b[0] = 99, where a is a NumPy array. What happens to a?',
+                options: [
+                  'Nothing, because slicing always makes a copy of a',
+                  'NumPy raises an error',
+                  'a[0] becomes 99 too, because b is a view',
+                  'a is converted to a list',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_38',
+                lesson_id: 'les_pya_08_04',
+                question: 'Which expression keeps the readings between 15 and 30?',
+                options: [
+                  'r[(r > 15) & (r < 30)]',
+                  'r[r > 15 and r < 30]',
+                  'r[15 < r < 30]',
+                  'r[(r > 15) or (r < 30)]',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_39',
+                lesson_id: 'les_pya_08_04',
+                question: 'Why is df[df["x"] > 5]["y"] = 0 wrong in pandas?',
+                options: [
+                  'It sets every value in the table to 0',
+                  'pandas can’t compare numbers with >',
+                  'It only works on columns of whole numbers',
+                  'It changes a temporary copy, not df',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_40',
+                lesson_id: 'les_pya_08_04',
+                question: 'What does df.merge(stations, on="code", how="left") keep?',
+                options: [
+                  'Only codes found in both tables',
+                  'Every row of stations, even those without any readings',
+                  'Every row of df, with NaN where stations has no match',
+                  'Only the codes that are missing from stations',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_09',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 9: Charts and machine learning',
+        position: 10,
+        lessons: [
+          {
+            id: 'les_pya_09_01',
+            section_id: 'sec_pya_09',
+            title: '9.1 Charts with matplotlib',
+            type: 'article',
+            summary: 'Draw line, bar, histogram, scatter and box plots with matplotlib’s figures and axes, label them with units, save them as PNG or SVG, put several charts in one figure, choose colours that everyone can tell apart, and plot straight from pandas. Then Adaeze builds a four-chart dashboard of two weeks of airwatch readings for the city council.',
+            implementation_tip: 'Every chart needs a title and axis labels with units, and bar charts must start at zero. Check these before you share any chart.',
+            content: `### Charts with matplotlib
+
+Numbers in a table tell you what happened; a chart shows it at a glance. The city council doesn't want Adaeze's pivot tables, it wants to **see** whether the air is getting better or worse. **matplotlib** is Python's original and most widely used plotting library. pandas uses it to draw its charts, and many other libraries, such as seaborn, are built on it. In this lesson you'll learn matplotlib's two ways of working (the quick **pyplot** style and the **object-oriented** style with figures and axes), draw line charts, bar charts, histograms, scatter plots and box plots, put several charts in one figure, label them properly, save them as image files, and plot straight from pandas. You'll also learn a few rules that make charts honest and readable. At the end, Adaeze builds a one-page dashboard of two weeks of readings.
+
+**Where to run this lesson.** In VS Code, \`uv add matplotlib pandas\` (or \`pip install matplotlib pandas\`). The examples were run with matplotlib 3.11, and save the charts as files, which you open from VS Code's file list. In the ReactJav sandbox, \`plt.show()\` draws the chart on the page, below the editor: scroll down to find it. The sandbox has an older matplotlib (3.5), so a few newer options used near the end of this lesson give errors there; they're marked when they appear.
+
+#### 1. Two ways to use matplotlib
+
+The quickest way is the **pyplot** interface, \`matplotlib.pyplot\`, imported as \`plt\` by tradition. Each call draws on "the current chart":
+
+\`\`\`python
+import matplotlib.pyplot as plt
+
+hours = [0, 3, 6, 9, 12, 15, 18, 21]
+pm25 = [21.2, 19.8, 20.6, 27.0, 29.8, 33.2, 31.7, 26.7]
+
+plt.plot(hours, pm25)
+plt.title("S05, an average day")
+plt.xlabel("Hour")
+plt.ylabel("PM2.5 (µg/m³)")
+plt.savefig("quick.png")
+print("saved quick.png")
+\`\`\`
+
+\`\`\`text
+saved quick.png
+\`\`\`
+
+That's fine for a quick look. But as soon as a figure has more than one chart, "the current chart" becomes confusing. The **object-oriented** style is clearer, and it's what you'll see in most real code. You ask \`plt.subplots()\` for two objects:
+
+- a **Figure**: the whole image, the canvas everything is drawn on;
+- one or more **Axes**: the individual charts on it, each with its own x and y axis. (The name is confusing: an \`Axes\` is a whole chart, not one axis.)
+
+Then you call methods on the Axes: \`ax.plot\` instead of \`plt.plot\`, \`ax.set_title\` instead of \`plt.title\`, and so on. This lesson uses the object-oriented style from now on.
+
+To have data to plot, make the file of readings from lesson 8.2 again: hourly readings from five sensors over two weeks.
+
+\`\`\`python
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(7)
+times = pd.date_range("2026-03-01", periods=14 * 24, freq="h")
+rows = []
+for i, code in enumerate(["S01", "S02", "S03", "S04", "S05"]):
+    level = 10 + 4 * i
+    daily = 6 * np.sin((times.hour.to_numpy() - 9) / 24 * 2 * np.pi)
+    values = (level + daily + rng.normal(0, 3, len(times))).clip(0).round(1)
+    values[rng.random(len(times)) < 0.02] = np.nan
+    rows.append(pd.DataFrame({"time": times, "code": code, "pm25": values}))
+pd.concat(rows).to_csv("readings.csv", index=False)
+print(len(pd.read_csv("readings.csv")), "readings saved")
+\`\`\`
+
+\`\`\`text
+1680 readings saved
+\`\`\`
+
+#### 2. A line chart
+
+Line charts show how something changes over time. Here is sensor S05's fortnight, with the WHO guideline drawn across it:
+
+\`\`\`python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("readings.csv", parse_dates=["time"])
+s05 = df[df["code"] == "S05"]
+
+fig, ax = plt.subplots(figsize=(8, 3.5))
+ax.plot(s05["time"], s05["pm25"], color="#257de0", linewidth=1.5, label="S05")
+ax.axhline(15, color="#666666", linestyle="--", linewidth=1, label="WHO guideline")
+ax.set_title("Sensor S05, 1-14 March 2026")
+ax.set_xlabel("Date")
+ax.set_ylabel("PM2.5 (µg/m³)")
+ax.set_ylim(0, None)
+ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="y", color="#e5e5e5")
+ax.legend(loc="lower left")
+fig.autofmt_xdate()
+fig.savefig("s05.svg", bbox_inches="tight")
+print("saved s05.svg")
+\`\`\`
+
+\`\`\`text
+saved s05.svg
+\`\`\`
+
+![A line chart titled Sensor S05, 1-14 March 2026. The x axis shows dates from 1 to 15 March, and the y axis PM2.5 in micrograms per cubic metre, from 0 to 40. A blue line goes up and down every day between about 15 and 40, highest each afternoon, with a few short gaps. A grey dashed horizontal line at 15 is labelled WHO guideline in the legend at the lower left.](/lesson-images/python-3-advanced/mpl-line.svg)
+
+What each part does:
+
+- \`plt.subplots(figsize=(8, 3.5))\` makes a figure 8 inches wide and 3.5 high, with one Axes.
+- \`ax.plot(x, y, ...)\` draws the line. \`color\` takes a name or a hex code, \`linewidth\` the thickness, and \`label\` names the line for the legend. Missing values (NaN) leave **gaps** in the line, which is honest: nothing was measured there.
+- \`ax.axhline(15, ...)\` draws a horizontal line across the whole chart; \`axvline\` draws a vertical one.
+- \`set_title\`, \`set_xlabel\` and \`set_ylabel\` add the text. **Always label your axes, with units.**
+- \`ax.set_ylim(0, None)\` starts the y axis at 0 and leaves the top automatic.
+- Hiding the top and right **spines** (the frame lines) and adding a light grid on the y axis make the data stand out more than the decorations.
+- \`fig.autofmt_xdate()\` tilts the date labels so they don't overlap.
+- \`fig.savefig("s05.svg", bbox_inches="tight")\` saves the figure, trimming spare white space. The format comes from the file name: \`.png\` for a picture, \`.svg\` or \`.pdf\` for **vector** graphics that stay sharp at any size.
+
+In a script, \`plt.show()\` opens the figure in a window instead of, or as well as, saving it. In Jupyter notebooks, charts appear below the cell automatically.
+
+#### 3. Other kinds of chart
+
+The right kind of chart depends on the question:
+
+| Question | Chart | Method |
+|---|---|---|
+| How does it change over time? | line chart | \`ax.plot\` |
+| How do categories compare? | bar chart | \`ax.bar\`, \`ax.barh\` |
+| How are the values spread out? | histogram, box plot | \`ax.hist\`, \`ax.boxplot\` |
+| How are two measurements related? | scatter plot | \`ax.scatter\` |
+
+\`plt.subplots(1, 3)\` makes a figure with one row of three Axes, returned as a tuple you can unpack:
+
+\`\`\`python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("readings.csv", parse_dates=["time"])
+means = df.groupby("code")["pm25"].mean()
+s01 = df.loc[df["code"] == "S01", "pm25"].dropna()
+s05 = df[df["code"] == "S05"]
+
+fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12, 3.5))
+
+ax1.bar(means.index, means.values, color="#257de0", width=0.6)
+ax1.axhline(15, color="#666666", linestyle="--", linewidth=1)
+ax1.set_title("Mean by sensor")
+ax1.set_ylabel("PM2.5 (µg/m³)")
+
+ax2.hist(s01, bins=range(0, 42, 2), color="#257de0", alpha=0.7, label="S01")
+ax2.hist(s05["pm25"].dropna(), bins=range(0, 42, 2), color="#f47230", alpha=0.7, label="S05")
+ax2.set_title("Distribution of hourly readings")
+ax2.set_xlabel("PM2.5 (µg/m³)")
+ax2.set_ylabel("Hours")
+ax2.legend()
+
+ax3.scatter(s05["time"].dt.hour, s05["pm25"], s=12, color="#00b894", alpha=0.6)
+ax3.set_title("S05 by hour of the day")
+ax3.set_xlabel("Hour")
+ax3.set_ylabel("PM2.5 (µg/m³)")
+ax3.set_xticks(range(0, 24, 6))
+
+for ax in (ax1, ax2, ax3):
+    ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+fig.savefig("kinds.svg")
+print("saved kinds.svg")
+\`\`\`
+
+\`\`\`text
+saved kinds.svg
+\`\`\`
+
+![Three charts side by side. On the left, a bar chart titled Mean by sensor shows five blue bars rising from about 10 for S01 to about 26 for S05, with a grey dashed line at 15. In the middle, a histogram titled Distribution of hourly readings shows two overlapping groups of bars: S01 in blue between 0 and about 22, and S05 in orange between about 14 and 40. On the right, a scatter plot titled S05 by hour of the day shows green dots for each reading, low around hour 4 and highest around hour 15.](/lesson-images/python-3-advanced/mpl-kinds.svg)
+
+- **\`ax.bar(labels, heights)\`** draws one bar per category. Bars must start at zero, otherwise their lengths lie about the differences, so matplotlib always draws them from zero.
+- **\`ax.hist(values, bins=...)\`** counts how many values fall in each interval, or **bin**. Giving both histograms the same bins, \`range(0, 42, 2)\`, makes them comparable. \`alpha=0.7\` makes the bars partly see-through, so you can see where they overlap.
+- **\`ax.scatter(x, y, s=12)\`** draws one dot per reading; \`s\` is the dot size. Here it shows the daily cycle: S05 is cleanest at night and worst in the afternoon. With many dots, transparency shows where they pile up.
+
+\`fig.tight_layout()\` adjusts the spacing so that titles and labels don't overlap.
+
+#### 4. Choosing colours
+
+matplotlib picks colours automatically, but choosing them yourself makes charts consistent and easier to read for everyone. A few rules:
+
+- **Give each thing one colour, and keep it.** If S01 is blue in one chart, it should be blue in all of them. A dict such as \`COLORS = {"S01": "#257de0", "S03": "#f47230"}\` makes that easy.
+- **Use few colours.** About 1 in 12 men and 1 in 200 women have some form of colour blindness. Three or four well-chosen colours, such as the blue, orange and green used here, can be told apart by almost everyone. With more series than that, split the chart into several small ones.
+- **Don't rely on colour alone.** Add a legend, or label the lines directly, and use dashes or markers as well where it helps.
+- **Grey is for context**, such as reference lines and grids; strong colours are for the data.
+- For values on a scale (a **heat map**, for example), use one colour from light to dark, such as matplotlib's \`"viridis"\` or \`"Blues"\` colour maps, not a rainbow.
+
+#### 5. Plotting from pandas
+
+DataFrames and Series have a \`.plot()\` method that calls matplotlib for you. It uses the index as the x axis and draws one line per column, with a legend:
+
+\`\`\`python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("readings.csv", parse_dates=["time"])
+daily = df.pivot_table(index=df["time"].dt.date, columns="code", values="pm25", aggfunc="mean")
+
+ax = daily[["S01", "S03", "S05"]].plot(figsize=(8, 3.5), color=["#257de0", "#f47230", "#00b894"])
+ax.set_title("Daily mean PM2.5")
+ax.set_xlabel("Day")
+ax.set_ylabel("PM2.5 (µg/m³)")
+ax.set_ylim(0, None)
+ax.figure.savefig("daily.png", bbox_inches="tight")
+print("saved daily.png")
+\`\`\`
+
+\`\`\`text
+saved daily.png
+\`\`\`
+
+\`kind=\` chooses the chart: \`"line"\` (the default), \`"bar"\`, \`"barh"\`, \`"hist"\`, \`"box"\`, \`"scatter"\` and others. \`.plot()\` returns the Axes it drew on, so you can go on adjusting it with the methods you already know. Use pandas plotting for quick looks at your data, and plain matplotlib when you need full control.
+
+#### 6. Other plotting libraries
+
+matplotlib can draw almost anything, but other libraries make some jobs easier:
+
+- **seaborn** (\`pip install seaborn\`) is built on matplotlib and pandas. It draws statistical charts, such as a scatter plot with a fitted line, or a grid of histograms for each group, in one call, with good defaults.
+- **Plotly** (\`pip install plotly\`) makes **interactive** charts for web pages and notebooks, where you can hover over a point to see its value, and zoom in.
+- **Altair** describes charts in a short declarative way, and also makes interactive charts for the web.
+
+The ideas in this lesson, choosing the chart for the question, labelling axes with units, starting bars at zero and choosing colours with care, apply to all of them.
+
+#### 7. airwatch: the fortnight dashboard
+
+Adaeze's dashboard for the council puts four charts on one page. \`plt.subplots(2, 2)\` returns the Axes as a 2 × 2 NumPy array, so \`axes[0, 1]\` is the top right one, and \`axes.flat\` goes through all four:
+
+\`\`\`python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+COLORS = {"S01": "#257de0", "S03": "#f47230", "S05": "#00b894"}
+
+df = pd.read_csv("readings.csv", parse_dates=["time"])
+df["day"] = df["time"].dt.date
+df["hour"] = df["time"].dt.hour
+daily = df.pivot_table(index="day", columns="code", values="pm25", aggfunc="mean")
+by_hour = df.pivot_table(index="hour", columns="code", values="pm25", aggfunc="mean")
+days_over = (daily > 15).sum()
+
+fig, axes = plt.subplots(2, 2, figsize=(11, 7))
+fig.suptitle("airwatch: 1-14 March 2026", fontsize=14)
+
+ax = axes[0, 0]
+for code, color in COLORS.items():
+    ax.plot(daily.index, daily[code], color=color, linewidth=2, marker="o", markersize=4, label=code)
+ax.axhline(15, color="#666666", linestyle="--", linewidth=1)
+ax.set_title("Daily mean")
+ax.set_ylabel("PM2.5 (µg/m³)")
+ax.set_ylim(0, None)
+ax.tick_params(axis="x", labelrotation=45)
+ax.legend(loc="lower right", ncols=3)
+
+ax = axes[0, 1]
+for code, color in COLORS.items():
+    ax.plot(by_hour.index, by_hour[code], color=color, linewidth=2, label=code)
+ax.set_title("Average day")
+ax.set_xlabel("Hour")
+ax.set_xticks(range(0, 24, 3))
+ax.set_ylim(0, None)
+ax.legend(loc="lower right", ncols=3)
+
+ax = axes[1, 0]
+codes = sorted(df["code"].unique())
+ax.boxplot([df.loc[df["code"] == c, "pm25"].dropna() for c in codes], tick_labels=codes)
+ax.axhline(15, color="#666666", linestyle="--", linewidth=1)
+ax.set_title("Spread of hourly readings")
+ax.set_ylabel("PM2.5 (µg/m³)")
+
+ax = axes[1, 1]
+bars = ax.bar(days_over.index, days_over.values, color="#257de0", width=0.6)
+ax.bar_label(bars)
+ax.set_title("Days over the guideline (of 14)")
+ax.set_ylim(0, 15)
+
+for ax in axes.flat:
+    ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+fig.savefig("dashboard.svg")
+fig.savefig("dashboard.png", dpi=150)
+print("saved dashboard.svg and dashboard.png")
+\`\`\`
+
+\`\`\`text
+saved dashboard.svg and dashboard.png
+\`\`\`
+
+![A dashboard titled airwatch: 1-14 March 2026, with four charts. Top left, Daily mean: three lines with dots, S01 in blue around 10, S03 in orange around 18, and S05 in green around 26, flat across the fortnight, with a grey dashed line at 15. Top right, Average day: the same three sensors by hour, each lowest around 4 in the morning and highest around 3 in the afternoon. Bottom left, Spread of hourly readings: box plots for S01 to S05, rising from left to right. Bottom right, Days over the guideline, of 14: blue bars labelled 0 for S01, 1 for S02, and 14 each for S03, S04 and S05.](/lesson-images/python-3-advanced/mpl-dashboard.svg)
+
+The dashboard answers four questions at once. The daily means are steady, so nothing changed during the fortnight. Every sensor follows the same daily rhythm, which suggests a city-wide cause, such as traffic, rather than one local source. S03, S04 and S05 were over the guideline every single day. And the box plots show each sensor's typical range: the box holds the middle half of the readings, the line inside it is the median, the whiskers reach the furthest readings that aren't unusual, and the circle marks an **outlier**.
+
+A few new methods appear here: \`ax.boxplot\` takes a list of arrays, one box per sensor; \`ax.bar_label\` writes each bar's value above it; \`ax.tick_params\` turns the tick labels; and \`fig.suptitle\` gives the whole figure a title. Saving the same figure twice gives an SVG for the web and a PNG at 150 dots per inch for a report.
+
+\`tick_labels=\` in \`boxplot\` needs matplotlib 3.9 or later, and \`ncols=\` in \`legend\` needs 3.6 or later, so these two lines give errors in the sandbox. There, write \`labels=codes\` and \`ncol=3\` instead.
+
+#### Your turn
+
+1. Plot all five sensors' daily means on one chart, using a dict of five colours. Is it still easy to read? Try it as five small charts instead, with \`plt.subplots(5, 1, sharex=True)\`.
+2. Draw a horizontal bar chart (\`ax.barh\`) of each sensor's highest reading, sorted from highest to lowest.
+3. Make a histogram of all readings, and draw a vertical line at the median with \`ax.axvline\`.
+4. Make a scatter plot of S04's readings against S05's at the same hours. Do they rise and fall together?
+
+#### Key points
+
+- \`fig, ax = plt.subplots()\` gives a Figure and an Axes; draw with \`ax.plot\`, \`ax.bar\`, \`ax.hist\`, \`ax.scatter\`, \`ax.boxplot\`.
+- Always add a title and axis labels with units; start bar charts at zero.
+- \`fig.savefig("name.png")\` saves; the extension chooses the format. \`plt.show()\` displays.
+- \`plt.subplots(rows, cols)\` puts several charts in one figure; \`tight_layout()\` fixes the spacing.
+- Few, consistent colours, with legends or labels, and grey for context.
+- \`df.plot(kind=...)\` draws straight from pandas.`,
+            lecture_notes: `#### Key points
+- \`import matplotlib.pyplot as plt\`. pyplot style: \`plt.plot(...)\`, \`plt.title(...)\`. Object-oriented: \`fig, ax = plt.subplots(figsize=(w, h))\`, \`ax.plot(...)\`, \`ax.set_title/xlabel/ylabel\`.
+- Figure = whole image; Axes = one chart.
+- \`ax.plot(x, y, color=, linewidth=, label=, marker=)\`; NaN → gaps. \`ax.legend(loc=)\`.
+- \`ax.axhline(y)\`, \`ax.axvline(x)\`; \`ax.set_ylim(0, None)\`; \`ax.spines[["top", "right"]].set_visible(False)\`; \`ax.grid(axis="y")\`.
+- \`ax.bar\`, \`ax.barh\`, \`ax.bar_label(bars)\`; \`ax.hist(values, bins=, alpha=)\`; \`ax.scatter(x, y, s=, alpha=)\`; \`ax.boxplot([arrays], tick_labels=)\`.
+- \`fig.savefig("f.svg"/"f.png", dpi=, bbox_inches="tight")\`; \`plt.show()\`; \`fig.autofmt_xdate()\`; \`fig.tight_layout()\`; \`fig.suptitle\`.
+- \`plt.subplots(2, 2)\` → \`axes[r, c]\`, \`axes.flat\`.
+- \`df.plot(kind="line"/"bar"/"hist"/"box"/"scatter", ax=...)\` returns an Axes.
+- Colours: one colour per thing, kept everywhere; 3-4 series max; legends/labels; grey for context; one-hue colour maps (viridis) for scales.
+- seaborn (statistical), Plotly and Altair (interactive).
+- Sandbox: matplotlib 3.5; \`plt.show()\` draws at the bottom of the page; use \`labels=\` and \`ncol=\`.
+
+#### Words to know
+- **matplotlib:** Python's most widely used plotting library.
+- **Figure:** the whole image that charts are drawn on.
+- **Axes:** one chart inside a figure, with its own x and y axes.
+- **Legend:** the key that says which colour or style belongs to which data.
+- **Histogram:** a chart of how many values fall into each interval.
+- **Bin:** one interval of a histogram.
+- **Box plot:** a chart of the median, the middle half and the range of a set of values.
+- **Outlier:** a value far away from most of the others.
+- **Vector graphics:** images stored as shapes, such as SVG and PDF, which stay sharp at any size.
+- **Colour map:** a range of colours used to show values on a scale.
+- **Dashboard:** a single view with several charts that summarise a situation.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_09_02',
+            section_id: 'sec_pya_09',
+            title: '9.2 Machine learning with scikit-learn',
+            type: 'article',
+            summary: 'Teach a program to predict air quality from the weather. Split data into training and test sets, beat a baseline, train linear regression and random forests, measure them with MAE and R², predict "over the guideline" with classification and read a confusion matrix, prevent data leakage with pipelines, score fairly with cross-validation, find groups of sensors with k-means, and save a trained model.',
+            implementation_tip: 'Always compare a model with a simple baseline, on data it has never seen. A model that can’t beat the average is not a model.',
+            content: `### Machine learning with scikit-learn
+
+The council has a new request for Adaeze: **"Can airwatch warn us before the air gets bad?"** The weather service forecasts the wind, temperature and humidity for tomorrow. If a program could learn from past readings how the air quality depends on those things, and on the time of day, it could predict tomorrow's PM2.5 from the forecast. That's **machine learning**: instead of writing the rules yourself, you let the computer **learn** them from examples. In this lesson you'll use **scikit-learn**, Python's standard library for classic machine learning, to train **regression** models that predict a number, compare them with a **baseline**, train a **classification** model that predicts a yes or no answer, build a **pipeline**, check a model fairly with **cross-validation**, and find groups in data with **clustering**. This is a first taste: the site's machine-learning courses go much deeper.
+
+**Where to run this lesson.** This lesson's outputs come from the **ReactJav sandbox**, which loads scikit-learn automatically when your code imports it (it has scikit-learn 1.4). In VS Code, \`uv add scikit-learn pandas\` (or \`pip install scikit-learn pandas\`). Newer versions should give the same numbers, or very nearly the same. The sandbox also prints a harmless warning about pyarrow when pandas is imported.
+
+#### 1. What machine learning is
+
+In **supervised learning**, you give the computer examples where you know the answer, and it learns to predict the answer for new examples:
+
+- The inputs are called **features**, by convention collected in a table named **\`X\`**: here the hour, whether it's a weekend, the wind speed, the temperature and the humidity.
+- The answer you want to predict is the **target**, named **\`y\`**: here the PM2.5 reading.
+- Predicting a number, like PM2.5, is called **regression**. Predicting a category, like "over the guideline or not", is called **classification**.
+
+In **unsupervised learning** there's no answer to learn from: the computer looks for structure in the data by itself, such as groups of similar sensors (section 7).
+
+A model is only useful if it works on data it **hasn't seen**. A model that memorises its examples perfectly but fails on new ones is **overfitting**, like a student who learns past exam answers by heart without understanding them. That's why the first step is always to hold back part of the data for testing.
+
+#### 2. The data
+
+Real weather and sensor history would take a lot of setting up, so Adaeze makes a realistic data set with NumPy. PM2.5 rises with traffic in the morning and evening rush hours (less at weekends), falls as the wind gets stronger, and rises a little with humidity. Temperature has no effect at all in this data, which will be interesting later:
+
+\`\`\`python
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(11)
+n = 2000
+hour = rng.integers(0, 24, n)
+weekend = (rng.random(n) < 2 / 7).astype(int)
+wind = rng.gamma(2.0, 2.0, n).round(1)                 # wind speed, m/s
+temp = rng.normal(18, 6, n).round(1)                   # temperature, °C
+humidity = rng.uniform(30, 95, n).round(0)             # humidity, %
+rush = np.exp(-((hour - 8) ** 2) / 8) + np.exp(-((hour - 17) ** 2) / 8)
+traffic = np.where(weekend == 1, 0.5, 1.0) * rush
+pm25 = 1 + 12 * traffic + 24 / (1 + wind) + 0.06 * humidity + rng.normal(0, 3, n)
+
+data = pd.DataFrame({"hour": hour, "weekend": weekend, "wind": wind, "temp": temp,
+                     "humidity": humidity, "pm25": pm25.clip(0).round(1)})
+print(data.head())
+print(f"{len(data)} rows, mean PM2.5 {data['pm25'].mean():.1f}")
+\`\`\`
+
+\`\`\`text
+   hour  weekend  wind  temp  humidity  pm25
+0     3        0   1.3  19.5      45.0   9.3
+1     3        1   1.9   9.7      80.0  13.3
+2    19        1   1.1   5.9      87.0  24.1
+3    11        0   5.7  26.4      52.0  14.6
+4    14        0   3.7  18.4      51.0  16.7
+2000 rows, mean PM2.5 15.4
+\`\`\`
+
+The last part of the formula, \`rng.normal(0, 3, n)\`, is random **noise**: things that affect the air but aren't in the data. No model can predict that part, so even a perfect model will be off by about 2 to 3 µg/m³ on average.
+
+#### 3. The scikit-learn pattern
+
+Every model in scikit-learn works the same way:
+
+1. **Create** the model object, choosing its settings (called **hyperparameters**).
+2. **\`model.fit(X_train, y_train)\`** learns from the training data.
+3. **\`model.predict(X_new)\`** predicts targets for new rows.
+
+First, split the data. \`train_test_split\` shuffles the rows and keeps 25% for testing. \`random_state=42\` fixes the shuffle, so the results can be repeated:
+
+\`\`\`python
+from sklearn.model_selection import train_test_split
+
+X = data[["hour", "weekend", "wind", "temp", "humidity"]]
+y = data["pm25"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+print(X_train.shape, X_test.shape)
+\`\`\`
+
+\`\`\`text
+(1500, 5) (500, 5)
+\`\`\`
+
+Before training a real model, train a **baseline**: the simplest possible "model", which always predicts the average of the training data. Any real model must beat it, or it's useless. Then a **linear regression**, which finds the best weighted sum of the features:
+
+\`\`\`python
+from sklearn.dummy import DummyRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, r2_score
+
+for name, model in [("baseline", DummyRegressor()), ("linear", LinearRegression())]:
+    model.fit(X_train, y_train)
+    predicted = model.predict(X_test)
+    mae = mean_absolute_error(y_test, predicted)
+    r2 = r2_score(y_test, predicted)
+    print(f"{name:9} MAE {mae:.2f}  R² {r2:.3f}")
+\`\`\`
+
+\`\`\`text
+baseline  MAE 4.91  R² -0.005
+linear    MAE 4.25  R² 0.257
+\`\`\`
+
+Two ways to measure a regression model, both worked out on the **test** data:
+
+- **MAE**, the **mean absolute error**: on average, how far the predictions are from the truth, in the target's own units. The baseline is off by 4.9 µg/m³; the linear model by 4.3.
+- **R²** (R squared): how much of the variation in the target the model explains, from 0 (no better than the average) to 1 (perfect). The baseline scores about 0. The linear model explains only about a quarter.
+
+A linear model learns one **coefficient** (weight) per feature:
+
+\`\`\`python
+linear = LinearRegression().fit(X_train, y_train)
+for feature, coef in zip(X.columns, linear.coef_):
+    print(f"{feature:9} {coef:+.2f}")
+\`\`\`
+
+\`\`\`text
+hour      +0.09
+weekend   -2.91
+wind      -1.04
+temp      +0.03
+humidity  +0.06
+\`\`\`
+
+Each coefficient says how much the prediction changes when that feature goes up by one, with the others fixed. Weekends lower PM2.5 by about 2.9, and each extra metre per second of wind lowers it by about 1. But the linear model can only draw straight lines, and the real effects aren't straight: traffic has two peaks a day, so "hour" has a **curved** effect, and a straight line through it is almost flat (0.09 per hour). That's why the linear model does badly.
+
+#### 4. A better model: random forests
+
+A **decision tree** predicts by asking a series of yes or no questions about the features: "is the wind under 2.5 m/s? Is the hour between 7 and 10?", and so on, like a flowchart learned from the data. One tree tends to overfit. A **random forest** trains many trees, each on a random sample of the rows and features, and averages their predictions. It's one of the most reliable models for tables of data, and it learns curved effects and combinations of features by itself:
+
+\`\`\`python
+from sklearn.ensemble import RandomForestRegressor
+
+forest = RandomForestRegressor(n_estimators=200, random_state=42)
+forest.fit(X_train, y_train)
+predicted = forest.predict(X_test)
+print(f"forest    MAE {mean_absolute_error(y_test, predicted):.2f}  R² {r2_score(y_test, predicted):.3f}")
+for feature, importance in sorted(zip(X.columns, forest.feature_importances_), key=lambda p: -p[1]):
+    print(f"{feature:9} {importance:.3f}")
+\`\`\`
+
+\`\`\`text
+forest    MAE 2.66  R² 0.697
+wind      0.450
+hour      0.326
+humidity  0.104
+temp      0.070
+weekend   0.050
+\`\`\`
+
+The forest's typical error is 2.7 µg/m³, close to the noise that no model can predict, and it explains 70% of the variation. \`n_estimators=200\` is the number of trees; \`random_state\` makes the random choices repeatable.
+
+**Feature importances** show how much each feature helped the forest's predictions. Wind and hour matter most, and humidity a little. Temperature scores 0.07 even though it has **no effect at all** in this data, more than \`weekend\`, which really does matter: trees can always find small, accidental patterns in noise. Treat small importances with suspicion, and never read them as proof of cause and effect.
+
+#### 5. Classification: will it be over the guideline?
+
+For the council's warning, Adaeze doesn't need the exact number: she needs a yes or no answer. That's classification. The target is now \`1\` if PM2.5 is over 15, and \`0\` if not. \`stratify=\` keeps the same share of each class in the training and test sets:
+
+\`\`\`python
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+over = (y > 15).astype(int)
+print(f"{over.mean():.0%} of readings are over 15")
+X_train, X_test, o_train, o_test = train_test_split(X, over, test_size=0.25, random_state=42, stratify=over)
+
+for name, model in [("logistic", LogisticRegression(max_iter=1000)),
+                    ("forest", RandomForestClassifier(n_estimators=200, random_state=42))]:
+    model.fit(X_train, o_train)
+    predicted = model.predict(X_test)
+    print(f"{name}: accuracy {accuracy_score(o_test, predicted):.3f}")
+    print(confusion_matrix(o_test, predicted))
+\`\`\`
+
+\`\`\`text
+49% of readings are over 15
+logistic: accuracy 0.666
+[[159  94]
+ [ 73 174]]
+forest: accuracy 0.834
+[[212  41]
+ [ 42 205]]
+\`\`\`
+
+**Logistic regression**, despite its name, is a classification model: the linear model's cousin for yes or no answers. **Accuracy** is the share of predictions that are right. The **confusion matrix** shows **which** mistakes the model makes. Rows are the true classes (0, then 1) and columns the predicted ones:
+
+- top left: clean hours correctly predicted clean (**true negatives**);
+- top right: clean hours wrongly flagged as bad (**false positives**, false alarms);
+- bottom left: bad hours that were missed (**false negatives**);
+- bottom right: bad hours correctly flagged (**true positives**).
+
+For a health warning, a missed bad hour is worse than a false alarm, so Adaeze also looks at **recall**: of all the truly bad hours, how many did the model catch? For the forest, that's the bottom-right number divided by the whole bottom row: 205 of 247, or 83%. The logistic model caught 174, or 70%. Accuracy alone can fool you: if 95% of hours were over the guideline, a "model" that always said "over" would be 95% accurate and completely useless.
+
+#### 6. Pipelines and cross-validation
+
+Many models work better when the features are on similar scales: here, humidity goes up to 95 while "weekend" is 0 or 1. **\`StandardScaler\`** rescales each feature to a mean of 0 and a standard deviation of 1. The scaler must learn its means **only from the training data**: if it saw the test data too, information about the test would leak into the model, and its score would look better than it really is. This mistake is called **data leakage**. A **pipeline** joins the steps into one model, so that \`fit\` always fits the scaler and the model together, on the training data only:
+
+\`\`\`python
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score
+
+pipeline = make_pipeline(StandardScaler(), LogisticRegression())
+scores = cross_val_score(pipeline, X, over, cv=5)
+print(scores.round(3), f"mean {scores.mean():.3f}")
+
+forest = RandomForestClassifier(n_estimators=200, random_state=42)
+scores = cross_val_score(forest, X, over, cv=5)
+print(scores.round(3), f"mean {scores.mean():.3f}")
+\`\`\`
+
+\`\`\`text
+[0.68  0.682 0.69  0.728 0.702] mean 0.697
+[0.828 0.835 0.832 0.835 0.805] mean 0.827
+\`\`\`
+
+One train and test split is a single, somewhat lucky or unlucky, sample. **Cross-validation** splits the data into 5 parts, or **folds**, trains 5 times, each time testing on a different fold, and reports all 5 scores. Their spread shows how much a score depends on luck; their mean is a fairer estimate. Here the forest is clearly better: its worst fold beats the logistic model's best.
+
+To choose hyperparameters, such as the number of trees, \`GridSearchCV\` tries every combination you list, with cross-validation, and keeps the best.
+
+#### 7. Clustering: finding groups
+
+Unsupervised learning needs no target. Adaeze has 12 sensors, and wants to know which ones behave alike. She describes each one by its average reading for each hour of the day: 24 features per sensor. **k-means** clustering puts the sensors into k groups, so that sensors in the same group are as similar as possible:
+
+\`\`\`python
+from sklearn.cluster import KMeans
+
+hours = np.arange(24)
+rush_shape = np.exp(-((hours - 8) ** 2) / 8) + np.exp(-((hours - 17) ** 2) / 8)
+evening_shape = np.exp(-((hours - 20) ** 2) / 6)
+profiles = []
+for i in range(12):
+    if i % 3 == 0:
+        shape = 10 + 14 * rush_shape                  # near busy roads
+    elif i % 3 == 1:
+        shape = 12 + 0 * hours                        # near a factory: steady all day
+    else:
+        shape = 8 + 12 * evening_shape                # homes: wood stoves in the evening
+    profiles.append(shape + rng.normal(0, 1.5, 24))
+profiles = np.array(profiles)
+
+kmeans = KMeans(n_clusters=3, n_init=10, random_state=0)
+groups = kmeans.fit_predict(profiles)
+for g in range(3):
+    members = [f"S{i + 1:02}" for i in np.flatnonzero(groups == g)]
+    center = kmeans.cluster_centers_[g]
+    print(f"group {g}: {', '.join(members)}  highest at {center.argmax()}:00, range {np.ptp(center):.1f}")
+\`\`\`
+
+\`\`\`text
+group 0: S01, S04, S07, S10  highest at 8:00, range 15.1
+group 1: S03, S06, S09, S12  highest at 20:00, range 12.1
+group 2: S02, S05, S08, S11  highest at 1:00, range 3.3
+\`\`\`
+
+k-means found the three kinds of sensor from the shapes of their days alone, without being told what to look for: the traffic sensors that peak in the morning rush hour, the residential sensors that peak in the evening, and the factory sensors, whose range over the day is so small that their "highest" hour is just noise. \`cluster_centers_\` holds the average profile of each group. You choose k yourself; with real data, try several values and look at whether the groups make sense.
+
+#### 8. Using a trained model
+
+Training can take a long time, so a trained model is usually saved to a file and loaded by the program that uses it. scikit-learn recommends \`joblib\`, which is installed with it:
+
+\`\`\`python
+import joblib
+
+model = RandomForestClassifier(n_estimators=200, random_state=42).fit(X, over)
+joblib.dump(model, "over15.joblib")
+
+loaded = joblib.load("over15.joblib")
+tomorrow = pd.DataFrame({"hour": [8, 8, 14], "weekend": [0, 0, 1], "wind": [0.8, 6.5, 3.0],
+                         "temp": [12.0, 12.0, 20.0], "humidity": [85, 60, 50]})
+print(loaded.predict(tomorrow))
+print(loaded.predict_proba(tomorrow)[:, 1].round(2))
+\`\`\`
+
+\`\`\`text
+[1 1 0]
+[1.   0.78 0.44]
+\`\`\`
+
+\`predict_proba\` gives the model's estimated probability of each class; column 1 is the probability of "over 15". A calm, humid weekday morning rush is certain to be bad (1.0). Even with a strong wind, the morning rush is probably bad (0.78), while a weekend afternoon with a moderate breeze is a little more likely to be fine (0.44). Adaeze could send a warning when the probability is over, say, 0.6. Where that line goes is a decision for people, not for the model: a lower line catches more bad hours, and raises more false alarms.
+
+Like \`pickle\`, which it uses, \`joblib.load\` can run code hidden in the file. **Only load model files you made yourself, or from a source you trust.** The model in a file only works with the same scikit-learn version, so record the version with the model.
+
+This is only the beginning. Real projects spend most of their time on the data: collecting it, cleaning it, choosing and building features, and checking for leakage. The ReactJav **Machine Learning Essentials** course covers the ideas behind these models properly, and **Deep Learning and Advanced Techniques** goes on to neural networks.
+
+#### Your turn
+
+1. Add a feature \`calm = 1 / (1 + wind)\` to \`X\`, and train the linear model again. Does its MAE improve? Why might it?
+2. Train \`RandomForestRegressor\` with \`n_estimators\` set to 10, 50 and 200. How do the MAE and the time taken change?
+3. Remove \`temp\` from the features of the forest regressor. Does the MAE get worse?
+4. Run k-means on the profiles with \`n_clusters=2\` and \`n_clusters=4\`. What happens to the groups?
+
+#### Key points
+
+- Supervised learning learns from features \`X\` and a target \`y\`: regression predicts numbers, classification predicts categories.
+- Always split into training and test data, and compare with a baseline.
+- \`model.fit(X_train, y_train)\`, then \`model.predict(X_test)\`; measure with MAE and R², or accuracy and a confusion matrix.
+- Random forests handle curved effects and combinations; feature importances aren't proof of cause.
+- Pipelines prevent data leakage; cross-validation gives a fairer score.
+- k-means finds groups without a target; joblib saves models, and only trusted files should be loaded.`,
+            lecture_notes: `#### Key points
+- Supervised (features X, target y): regression (numbers), classification (categories). Unsupervised: clustering.
+- Overfitting: memorising training data; always evaluate on held-out data.
+- \`train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\`.
+- API: create → \`fit(X_train, y_train)\` → \`predict(X)\`; \`predict_proba\` for probabilities.
+- Baseline: \`DummyRegressor()\` / \`DummyClassifier()\`.
+- Regression metrics: \`mean_absolute_error\` (units of y), \`r2_score\` (0 = mean, 1 = perfect).
+- \`LinearRegression\`: \`coef_\`, \`intercept_\`; straight-line effects only.
+- \`RandomForestRegressor/Classifier(n_estimators=200, random_state=42)\`; \`feature_importances_\` (not causal).
+- Classification: \`LogisticRegression\`, accuracy, \`confusion_matrix\` (rows true, cols predicted), recall = TP / (TP + FN), precision = TP / (TP + FP). Accuracy misleads with imbalanced classes.
+- \`make_pipeline(StandardScaler(), model)\`; fit preprocessing on training data only (data leakage).
+- \`cross_val_score(model, X, y, cv=5)\`; \`GridSearchCV\` for hyperparameters.
+- \`KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(X)\`; \`cluster_centers_\`.
+- \`joblib.dump(model, path)\`, \`joblib.load(path)\`: trusted files only; same scikit-learn version.
+- Sandbox: scikit-learn 1.4, loaded automatically on import.
+
+#### Words to know
+- **Machine learning:** making programs that learn patterns from examples instead of following hand-written rules.
+- **Supervised learning:** learning from examples whose answers are known.
+- **Unsupervised learning:** finding structure in data without known answers.
+- **Feature:** an input value the model uses, such as the wind speed.
+- **Target:** the value the model learns to predict.
+- **Regression:** predicting a number.
+- **Classification:** predicting a category.
+- **Overfitting:** learning the training examples too closely, so the model fails on new data.
+- **Baseline:** a very simple model that a real model must beat.
+- **Hyperparameter:** a setting chosen before training, such as the number of trees.
+- **Random forest:** a model that averages the predictions of many decision trees.
+- **Confusion matrix:** a table of a classifier's correct and wrong predictions by class.
+- **Recall:** the share of the true positive cases that a classifier finds.
+- **Data leakage:** information from the test data getting into training, which makes scores look too good.
+- **Cross-validation:** testing a model several times on different parts of the data.
+- **Clustering:** putting similar items into groups without a target.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_09_03',
+            section_id: 'sec_pya_09',
+            title: '9.3 Practice lab: charts and machine learning',
+            type: 'article',
+            summary: 'Ten exercises: choose the right chart, fix a misleading one, name the kind of learning problem, draw small multiples, catch a leaking feature, beat a baseline on rare events, plot predictions against the truth, engineer features that let a linear model beat a forest, tune a forest with a grid search, and choose the number of clusters with the elbow method. Full solutions at the end.',
+            implementation_tip: 'If a model scores far better than you expected, look for leakage first: a feature that wouldn’t be known at the moment of prediction.',
+            content: `### Practice lab: charts and machine learning
+
+This lab practises the skills from Module 9: choosing and fixing charts, small multiples, plotting predictions, regression and classification, baselines, spotting data leakage, building better features, tuning hyperparameters with a grid search, and choosing the number of clusters.
+
+**Where to do it.** Everything here runs in the ReactJav sandbox, and the outputs shown come from it. In VS Code, you need \`matplotlib\`, \`pandas\` and \`scikit-learn\`. The exercises use three data sets from the lessons: \`readings.csv\` from lesson 8.2, the weather data \`data\`, \`X\` and \`y\` from section 2 of lesson 9.2, and the sensor \`profiles\` from section 7 of lesson 9.2. The solutions start with a setup block that makes all three. The charts are saved as files; in the sandbox, add \`plt.show()\` to see them at the bottom of the page. Try each exercise before you look at the solutions.
+
+#### Warm-up
+
+**Exercise 1: Which chart?** Choose a kind of chart for each question, and say what goes on each axis.
+
+1. How did the PM2.5 at sensor S03 change over the last month?
+2. Which of the 12 districts had the highest average last year?
+3. Are high readings at S04 usually high at S05 at the same time?
+4. How are a sensor's hourly readings spread: mostly near the average, or with many extreme values?
+5. Compare the spread of readings of eight sensors in one chart.
+6. What share of last year's days were good, moderate or worse?
+
+**Exercise 2: Fix the chart.** List everything wrong with this chart, then write a better version.
+
+\`\`\`python
+import matplotlib.pyplot as plt
+
+districts = ["Centre", "Harbour", "Hills", "Airport"]
+means = [16.1, 23.9, 9.7, 18.4]
+fig, ax = plt.subplots()
+ax.bar(districts, means, color=["red", "orange", "yellow", "green"])
+ax.set_ylim(8, 25)
+fig.savefig("districts.png")
+\`\`\`
+
+**Exercise 3: What kind of problem?** For each task, say whether it's regression, classification or clustering, and name one way to measure how well a model does it.
+
+1. Predict tomorrow's highest PM2.5 at each sensor.
+2. Decide from a photo whether a sensor's air filter needs changing.
+3. Group 300 sensors by the shape of their weekly pattern.
+4. Predict whether a resident will report a breathing problem on a given day.
+
+#### Core
+
+**Exercise 4: Small multiples.** Plot the daily mean of each of the five sensors in \`readings.csv\` in its **own** small chart, stacked in one column, with the same x and y axes, and the guideline at 15 in each. Use \`plt.subplots(5, 1, sharex=True, sharey=True)\`.
+
+**Exercise 5: Too good to be true.** A colleague adds a column \`alert\` to the weather data: 1 if the city sent a pollution alert during that hour. The alert is sent when the reading goes over 15, and occasionally by mistake. Their classifier for "over 15" is now almost perfect. Train a forest with and without \`alert\`, and explain why the better score is worthless for forecasting.
+
+\`\`\`python
+alert = ((y > 15) ^ (rng.random(len(y)) < 0.05)).astype(int)    # ^ flips 5% of them
+\`\`\`
+
+**Exercise 6: Beat the baseline.** Make the target "over 25" instead of "over 15". What share of readings is over 25? Compare \`DummyClassifier(strategy="most_frequent")\` with a random forest, using accuracy **and** recall (\`recall_score\`). What does the baseline's recall tell you?
+
+**Exercise 7: Predicted against actual.** Train the forest regressor from lesson 9.2, then draw a scatter plot of its predictions against the true values on the test data, with a diagonal line where they'd be equal. Where does the model do worst?
+
+#### Challenge
+
+**Exercise 8: Better features.** The linear model in lesson 9.2 did badly because the effects of hour and wind are curved. Add two new features: \`rush\`, the traffic shape worked out from the hour (\`np.exp(-((hour - 8) ** 2) / 8) + np.exp(-((hour - 17) ** 2) / 8)\`), and \`calm\`, which is \`1 / (1 + wind)\`. Train a linear regression on the new features, and compare its MAE with the forest's.
+
+**Exercise 9: Tune the forest.** Use \`GridSearchCV\` to try \`max_depth\` of 3, 6 and None, and \`min_samples_leaf\` of 1, 5 and 20, for a \`RandomForestRegressor(n_estimators=100, random_state=42)\`, scoring by MAE. Which combination is best, and what's its MAE on the test data?
+
+**Exercise 10: How many clusters?** For the sensor \`profiles\`, run k-means with k from 1 to 6, and print each model's \`inertia_\`: the total squared distance from each sensor to its group's centre. Plot inertia against k. Where's the "elbow", the point after which more clusters stop helping much?
+
+#### Solutions
+
+**Setup.** This makes the three data sets used in the exercises, exactly as in lessons 8.2 and 9.2:
+
+\`\`\`python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+# readings.csv, as in lesson 8.2
+rng = np.random.default_rng(7)
+times = pd.date_range("2026-03-01", periods=14 * 24, freq="h")
+rows = []
+for i, code in enumerate(["S01", "S02", "S03", "S04", "S05"]):
+    level = 10 + 4 * i
+    daily = 6 * np.sin((times.hour.to_numpy() - 9) / 24 * 2 * np.pi)
+    values = (level + daily + rng.normal(0, 3, len(times))).clip(0).round(1)
+    values[rng.random(len(times)) < 0.02] = np.nan
+    rows.append(pd.DataFrame({"time": times, "code": code, "pm25": values}))
+pd.concat(rows).to_csv("readings.csv", index=False)
+
+# data, X and y, as in lesson 9.2
+rng = np.random.default_rng(11)
+n = 2000
+hour = rng.integers(0, 24, n)
+weekend = (rng.random(n) < 2 / 7).astype(int)
+wind = rng.gamma(2.0, 2.0, n).round(1)
+temp = rng.normal(18, 6, n).round(1)
+humidity = rng.uniform(30, 95, n).round(0)
+rush = np.exp(-((hour - 8) ** 2) / 8) + np.exp(-((hour - 17) ** 2) / 8)
+traffic = np.where(weekend == 1, 0.5, 1.0) * rush
+pm25 = 1 + 12 * traffic + 24 / (1 + wind) + 0.06 * humidity + rng.normal(0, 3, n)
+data = pd.DataFrame({"hour": hour, "weekend": weekend, "wind": wind, "temp": temp,
+                     "humidity": humidity, "pm25": pm25.clip(0).round(1)})
+X = data[["hour", "weekend", "wind", "temp", "humidity"]]
+y = data["pm25"]
+
+# profiles, as in lesson 9.2
+hours = np.arange(24)
+rush_shape = np.exp(-((hours - 8) ** 2) / 8) + np.exp(-((hours - 17) ** 2) / 8)
+evening_shape = np.exp(-((hours - 20) ** 2) / 6)
+profiles = []
+for i in range(12):
+    if i % 3 == 0:
+        shape = 10 + 14 * rush_shape
+    elif i % 3 == 1:
+        shape = 12 + 0 * hours
+    else:
+        shape = 8 + 12 * evening_shape
+    profiles.append(shape + rng.normal(0, 1.5, 24))
+profiles = np.array(profiles)
+print(len(data), "weather rows,", profiles.shape, "profiles")
+\`\`\`
+
+\`\`\`text
+2000 weather rows, (12, 24) profiles
+\`\`\`
+
+**Exercise 1.**
+
+1. A **line chart**: time on the x axis, PM2.5 on the y axis.
+2. A **bar chart** (horizontal, \`barh\`, if the names are long): districts on one axis, the mean on the other, starting at zero, sorted from highest to lowest.
+3. A **scatter plot**: S04's reading on one axis, S05's at the same hour on the other. Points along a rising diagonal mean they go up and down together.
+4. A **histogram** of the readings.
+5. **Box plots**, one per sensor, side by side.
+6. A **bar chart** of the number of days in each band, in the order of the bands. A pie chart is often used for shares, but people compare lengths much more accurately than angles, so bars are easier to read.
+
+**Exercise 2.** The problems:
+
+- \`set_ylim(8, 25)\` makes the bars start at 8, not 0. The Hills bar looks a tenth as tall as Harbour's, although its value is about 40% of it. **Bars must start at zero.**
+- There's no title, and no y-axis label, so nobody knows what is measured, or in which units.
+- The red-to-green colours suggest good and bad, but they're given by position, not by value: Airport is green although it's over the guideline. One colour is enough, because the bars already have labels.
+- The bars are in no particular order. Sorting them makes the ranking easy to see.
+- A reference line at the guideline would show which districts are over it.
+
+\`\`\`python
+districts = ["Centre", "Harbour", "Hills", "Airport"]
+means = [16.1, 23.9, 9.7, 18.4]
+order = sorted(zip(means, districts), reverse=True)
+values = [m for m, d in order]
+names = [d for m, d in order]
+
+fig, ax = plt.subplots(figsize=(6, 3.5))
+bars = ax.bar(names, values, color="#257de0", width=0.6)
+ax.bar_label(bars, fmt="%.1f")
+ax.axhline(15, color="#666666", linestyle="--", linewidth=1)
+ax.set_title("Mean PM2.5 by district, 2026")
+ax.set_ylabel("PM2.5 (µg/m³)")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+fig.savefig("districts.png")
+print(names)
+\`\`\`
+
+\`\`\`text
+['Harbour', 'Airport', 'Centre', 'Hills']
+\`\`\`
+
+**Exercise 3.**
+
+1. **Regression**: the target is a number. Measure with MAE, in µg/m³.
+2. **Classification**, into two classes. Measure with recall and precision, not just accuracy: most filters are probably fine on any given day.
+3. **Clustering**: there's no target. Check whether the groups make sense, and use inertia to choose their number (exercise 10).
+4. **Classification**. The "yes" days will be rare, so accuracy is misleading; use recall and precision, and compare with a baseline.
+
+**Exercise 4.**
+
+\`\`\`python
+df = pd.read_csv("readings.csv", parse_dates=["time"])
+daily = df.pivot_table(index=df["time"].dt.date, columns="code", values="pm25", aggfunc="mean")
+
+fig, axes = plt.subplots(5, 1, sharex=True, sharey=True, figsize=(7, 8))
+for ax, code in zip(axes, daily.columns):
+    ax.plot(daily.index, daily[code], color="#257de0", linewidth=2)
+    ax.axhline(15, color="#666666", linestyle="--", linewidth=1)
+    ax.set_title(code, loc="left", fontsize=10)
+    ax.set_ylim(0, 30)
+    ax.spines[["top", "right"]].set_visible(False)
+axes[2].set_ylabel("Daily mean PM2.5 (µg/m³)")
+fig.autofmt_xdate()
+fig.tight_layout()
+fig.savefig("small_multiples.png")
+print(len(axes), "charts")
+\`\`\`
+
+\`\`\`text
+5 charts
+\`\`\`
+
+\`sharex\` and \`sharey\` give every chart the same scales, so the charts can be compared at a glance, and tick labels are only drawn on the outer charts. **Small multiples** like this stay readable with any number of sensors, unlike one chart with five or more colours. One colour is enough, because each chart has its own title.
+
+**Exercise 5.**
+
+\`\`\`python
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+over = (y > 15).astype(int)
+alert = ((y > 15) ^ (rng.random(len(y)) < 0.05)).astype(int)
+X_leaky = X.assign(alert=alert)
+
+for name, features in [("without alert", X), ("with alert", X_leaky)]:
+    X_train, X_test, o_train, o_test = train_test_split(features, over, test_size=0.25, random_state=42, stratify=over)
+    model = RandomForestClassifier(n_estimators=200, random_state=42).fit(X_train, o_train)
+    print(f"{name:14} accuracy {accuracy_score(o_test, model.predict(X_test)):.3f}")
+\`\`\`
+
+\`\`\`text
+without alert  accuracy 0.834
+with alert     accuracy 0.938
+\`\`\`
+
+With \`alert\`, the model is about 94% right, up from 83%, because \`alert\` is almost the answer itself: it was **caused by** the reading the model is supposed to predict. That's **data leakage**. When Adaeze forecasts tomorrow's air, tomorrow's alerts don't exist yet, so the model can't use that column, and in real use it would do no better than without it. Before training, ask of every feature: **would I know this value at the moment I make the prediction?** Scores that look too good usually are.
+
+**Exercise 6.**
+
+\`\`\`python
+from sklearn.dummy import DummyClassifier
+from sklearn.metrics import recall_score
+
+high = (y > 25).astype(int)
+print(f"{high.mean():.1%} of readings are over 25")
+X_train, X_test, h_train, h_test = train_test_split(X, high, test_size=0.25, random_state=42, stratify=high)
+for name, model in [("baseline", DummyClassifier(strategy="most_frequent")),
+                    ("forest", RandomForestClassifier(n_estimators=200, random_state=42))]:
+    predicted = model.fit(X_train, h_train).predict(X_test)
+    print(f"{name:8} accuracy {accuracy_score(h_test, predicted):.3f}  recall {recall_score(h_test, predicted):.3f}")
+\`\`\`
+
+\`\`\`text
+7.4% of readings are over 25
+baseline accuracy 0.926  recall 0.000
+forest   accuracy 0.954  recall 0.486
+\`\`\`
+
+The baseline always predicts the most common class, "not over 25", so its accuracy equals the share of clean hours, which looks impressive, and its recall is **0**: it never catches a single bad hour. The forest's accuracy is only a little higher, but it catches about half of the bad hours. With rare events, accuracy hides almost everything; recall shows what matters. To catch more, you can predict "over" when \`predict_proba\` is above a lower threshold than 0.5, or pass \`class_weight="balanced"\`, which makes mistakes on the rare class count for more in training.
+
+**Exercise 7.**
+
+\`\`\`python
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+forest = RandomForestRegressor(n_estimators=200, random_state=42).fit(X_train, y_train)
+predicted = forest.predict(X_test)
+
+fig, ax = plt.subplots(figsize=(5, 5))
+ax.scatter(y_test, predicted, s=10, color="#257de0", alpha=0.5)
+ax.plot([0, 40], [0, 40], color="#666666", linestyle="--", linewidth=1)
+ax.set_xlabel("True PM2.5 (µg/m³)")
+ax.set_ylabel("Predicted PM2.5 (µg/m³)")
+ax.set_title("Random forest, test data")
+fig.savefig("predicted_vs_true.png")
+
+errors = pd.DataFrame({"true": y_test, "error": predicted - y_test})
+errors["band"] = pd.cut(errors["true"], [0, 10, 20, 30, 50])
+print(errors.groupby("band", observed=True)["error"].agg(["mean", "count"]).round(2))
+\`\`\`
+
+\`\`\`text
+          mean  count
+band                 
+(0, 10]   2.69     90
+(10, 20] -0.13    297
+(20, 30] -2.26    103
+(30, 50] -4.84     10
+\`\`\`
+
+Points on the dashed line are perfect predictions. The table shows the pattern you'd see in the chart: for low true values the predictions are too **high** on average, and for high values too **low**. The model pulls its predictions towards the middle. That's typical: the random noise that pushed some readings to extremes can't be predicted, so the model guesses something more ordinary. For a warning system, the under-prediction of the worst hours matters most, which is one reason to use classification with a carefully chosen threshold for warnings.
+
+**Exercise 8.**
+
+\`\`\`python
+from sklearn.linear_model import LinearRegression
+
+X_feat = X.assign(rush=np.exp(-((X["hour"] - 8) ** 2) / 8) + np.exp(-((X["hour"] - 17) ** 2) / 8),
+                  calm=1 / (1 + X["wind"]))
+Xf_train, Xf_test, y_train, y_test = train_test_split(X_feat, y, test_size=0.25, random_state=42)
+for name, features in [("linear, original", ["hour", "weekend", "wind", "temp", "humidity"]),
+                       ("linear, new features", ["rush", "weekend", "calm", "temp", "humidity"])]:
+    model = LinearRegression().fit(Xf_train[features], y_train)
+    mae = mean_absolute_error(y_test, model.predict(Xf_test[features]))
+    print(f"{name:21} MAE {mae:.2f}")
+print(f"{'forest':21} MAE {mean_absolute_error(y_test, predicted):.2f}")
+\`\`\`
+
+\`\`\`text
+linear, original      MAE 4.25
+linear, new features  MAE 2.46
+forest                MAE 2.66
+\`\`\`
+
+With features that have the right shape, the simple linear model beats the forest. **Feature engineering**, turning what you know about the problem into features, is often worth more than a fancier model. The linear model is also easier to explain and faster. The limit is that you have to know the shapes. Here we know them because we made the data; with real data, charts like the average day in lesson 9.1 give you the clues. The linear model is still not perfect: the weekend effect really multiplies the rush-hour effect, and a sum can't capture that exactly.
+
+**Exercise 9.**
+
+\`\`\`python
+from sklearn.model_selection import GridSearchCV
+
+search = GridSearchCV(
+    RandomForestRegressor(n_estimators=100, random_state=42),
+    param_grid={"max_depth": [3, 6, None], "min_samples_leaf": [1, 5, 20]},
+    scoring="neg_mean_absolute_error",
+    cv=5,
+)
+search.fit(X_train, y_train)
+print(search.best_params_)
+print(f"cross-validated MAE {-search.best_score_:.2f}")
+print(f"test MAE {mean_absolute_error(y_test, search.predict(X_test)):.2f}")
+\`\`\`
+
+\`\`\`text
+{'max_depth': None, 'min_samples_leaf': 5}
+cross-validated MAE 2.66
+test MAE 2.62
+\`\`\`
+
+\`GridSearchCV\` trains one model for every combination, 9 here, with 5-fold cross-validation, so 45 forests in all, and then retrains the best one on all of the training data. scikit-learn's scores are always "higher is better", so the error is given as a **negative** MAE, and the minus sign turns it back. \`min_samples_leaf\` stops trees from making a separate prediction for every few rows, which is a common way to reduce overfitting. The test data is used only once, at the very end; if you chose settings by looking at test scores, the test would stop being a fair check.
+
+**Exercise 10.**
+
+\`\`\`python
+from sklearn.cluster import KMeans
+
+inertias = []
+for k in range(1, 7):
+    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(profiles)
+    inertias.append(km.inertia_)
+    print(f"k={k}: inertia {km.inertia_:8.1f}")
+
+fig, ax = plt.subplots(figsize=(5, 3.5))
+ax.plot(range(1, 7), inertias, color="#257de0", marker="o", linewidth=2)
+ax.set_xlabel("Number of clusters, k")
+ax.set_ylabel("Inertia")
+ax.set_title("Choosing k")
+fig.savefig("elbow.png")
+\`\`\`
+
+\`\`\`text
+k=1: inertia   4708.3
+k=2: inertia   1227.2
+k=3: inertia    524.3
+k=4: inertia    418.6
+k=5: inertia    327.9
+k=6: inertia    263.5
+\`\`\`
+
+Inertia always goes down as k goes up: with 12 clusters, every sensor would be its own group, with an inertia of 0. What matters is where it stops falling steeply. Here it drops a lot from 1 to 2 and from 2 to 3, then only a little after 3: the elbow is at **k = 3**, the three kinds of sensor in the data. With real data the elbow is often less clear, and the best test is whether the groups mean something to the people who use them.
+
+#### Key points
+
+- Choose the chart for the question; bars start at zero; colour carries meaning only when it should.
+- Small multiples with shared axes beat one crowded chart.
+- Ask of every feature: would I know it when predicting? Scores that look too good usually are.
+- With rare classes, compare against a baseline and look at recall, not just accuracy.
+- Models pull predictions towards the middle; check errors by range.
+- Good features can beat a fancier model; tune with \`GridSearchCV\` and keep the test data for the end.
+- Choose k for k-means with the elbow of the inertia, and with common sense.`,
+            lecture_notes: `#### Key points
+- Chart choice: time → line; categories → bar (zero baseline, sorted); relationship → scatter; spread → histogram / box plots; shares → bars rather than pie.
+- \`plt.subplots(n, 1, sharex=True, sharey=True)\` for small multiples.
+- Leakage: features caused by the target, or unknown at prediction time.
+- \`DummyClassifier(strategy="most_frequent")\`; \`recall_score\`; \`class_weight="balanced"\`; lower probability threshold.
+- Predicted-vs-true scatter with a diagonal; regression to the middle.
+- Feature engineering (\`rush\`, \`calm\`) can make a linear model beat a forest.
+- \`GridSearchCV(model, param_grid, scoring="neg_mean_absolute_error", cv=5)\`; \`best_params_\`, \`best_score_\` (negative); test once at the end.
+- \`KMeans(...).inertia_\`; elbow method.
+
+#### Words to know
+- **Small multiples:** a set of small charts with the same axes, one per group.
+- **Feature engineering:** creating new features from existing data, using knowledge of the problem.
+- **Grid search:** trying every combination of a list of hyperparameter values to find the best.
+- **Inertia:** in k-means, the total squared distance from each point to the centre of its cluster.
+- **Elbow method:** choosing the number of clusters where adding more stops reducing inertia much.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_09_04',
+            section_id: 'sec_pya_09',
+            title: '9.4 Module 9 quiz',
+            type: 'quiz',
+            summary: 'Five questions on charts and machine learning. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_41',
+                lesson_id: 'les_pya_09_04',
+                question: 'In matplotlib, what is an Axes?',
+                options: [
+                  'One of the two lines at the edge of a chart',
+                  'The window that shows the figure',
+                  'The list of colours that matplotlib uses by default for lines',
+                  'One chart inside a figure, with its own x and y axes',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_42',
+                lesson_id: 'les_pya_09_04',
+                question: 'Why must the bars of a bar chart start at zero?',
+                options: [
+                  'matplotlib can’t draw them any other way',
+                  'It makes the chart load faster when it is shown on web pages',
+                  'Otherwise the bar lengths exaggerate the differences',
+                  'Bars that don’t start at zero can’t have labels',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_43',
+                lesson_id: 'les_pya_09_04',
+                question: 'Why is part of the data kept back as a test set?',
+                options: [
+                  'To check the model on data it hasn’t seen',
+                  'To make training faster',
+                  'Because scikit-learn can only use 75% of the rows',
+                  'To store the model’s predictions',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_44',
+                lesson_id: 'les_pya_09_04',
+                question: '95% of hours are clean. A model is 95% accurate. What should you check?',
+                options: [
+                  'Nothing: 95% is an excellent score',
+                  'Its recall on the rare class, and a baseline',
+                  'Whether the data has exactly 2,000 rows',
+                  'Whether it was trained with random_state=42 for repeatable results',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_45',
+                lesson_id: 'les_pya_09_04',
+                question: 'Why put a StandardScaler and a model in one pipeline?',
+                options: [
+                  'Pipelines train twice as fast',
+                  'So the model can use text columns',
+                  'So the scaler learns only from the training data',
+                  'Because a model can’t be trained at all without a pipeline around it',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pya_10',
+        course_id: 'crs_python_advanced_18',
+        title: 'Module 10: Web APIs and shipping',
+        position: 11,
+        lessons: [
+          {
+            id: 'les_pya_10_01',
+            section_id: 'sec_pya_10',
+            title: '10.1 Web APIs with FastAPI',
+            type: 'article',
+            summary: 'Build a web API for airwatch with FastAPI. Learn how requests, methods, status codes and JSON fit together, write endpoints whose type hints become validation and documentation, accept request bodies with pydantic, return the right errors, protect writes with an API key through dependencies, and test everything with `TestClient` and pytest, without starting a server.',
+            implementation_tip: 'Let the type hints do the checking: a parameter typed `int` or a pydantic model rejects bad requests with a clear 422 before your code runs.',
+            content: `### Web APIs with FastAPI
+
+In Python 2 you **called** web APIs with httpx. Now Adaeze needs to **build** one. The city's new website wants live readings from airwatch, the sensors themselves should send their readings over the network instead of through files, and the council's analysts want to ask for any sensor's history. All of them need the same thing: a **web API**, a program that waits for requests over HTTP and answers them with data. **FastAPI** is the most popular modern way to build one in Python. You describe each endpoint with an ordinary function and type hints, and FastAPI uses those hints to read and **validate** requests with pydantic (lesson 4.2), to turn results into JSON, and to write interactive **documentation** for you. In this lesson you'll create an API, run it, add path and query parameters and request bodies, return errors with the right status codes, share resources and check API keys with **dependencies**, and test the whole thing with \`TestClient\` and pytest.
+
+**Do this lesson in VS Code.** The ReactJav sandbox runs inside your browser, which can't accept network connections, so it can't run a web server. In a uv project, install FastAPI with its standard extras: \`uv add "fastapi[standard]"\` (or \`pip install "fastapi[standard]"\`). That also installs **uvicorn**, the server that runs your app, the \`fastapi\` command, and the packages that the test client needs. The examples were run with FastAPI 0.168.
+
+#### 1. How a web API works
+
+A quick reminder from lesson 10.1 of Python 2. A **client** sends an HTTP **request** with:
+
+- a **method**, which says what to do: \`GET\` to read, \`POST\` to create, \`PUT\` or \`PATCH\` to change, \`DELETE\` to remove;
+- a **path**, such as \`/sensors/S04/readings\`, and perhaps a **query string**, such as \`?limit=10\`;
+- **headers**, such as an API key, and for \`POST\` and \`PUT\`, a **body**, usually JSON.
+
+The server sends back a **response** with a **status code**: \`200 OK\`, \`201 Created\`, \`404 Not Found\`, \`422 Unprocessable Content\` (the data was invalid), \`401 Unauthorized\` (missing or wrong credentials), or \`500 Internal Server Error\` (a bug in the server), and usually a JSON body.
+
+Each combination of method and path that the API answers is called an **endpoint**, or **route**.
+
+#### 2. A first API
+
+Save this as \`main.py\`:
+
+\`\`\`python
+# main.py
+from fastapi import FastAPI
+
+app = FastAPI(title="airwatch API")
+
+
+@app.get("/")
+def home():
+    return {"service": "airwatch", "status": "ok"}
+
+
+@app.get("/sensors/{code}")
+def sensor(code: str):
+    return {"code": code, "district": "Centre"}
+\`\`\`
+
+\`app\` is the application. The decorator \`@app.get("/")\` registers the function below it as the handler for \`GET\` requests to \`/\`. Whatever the function returns, here a dict, FastAPI turns into a JSON response. \`{code}\` in a path is a **path parameter**: FastAPI takes that part of the path and passes it to the function argument with the same name.
+
+Start the development server in the terminal, in the folder of \`main.py\`:
+
+\`\`\`bash
+uv run fastapi dev main.py
+\`\`\`
+
+Among the lines it prints are these:
+
+\`\`\`text
+ ⚡️ Starting FastAPI in development mode
+ 🐍 Using import string: main:app
+ 🌐 Server started at http://127.0.0.1:8000
+    Documentation at http://127.0.0.1:8000/docs
+\`\`\`
+
+Open \`http://127.0.0.1:8000/sensors/S04\` in your browser, and you'll see \`{"code":"S04","district":"Centre"}\`. \`127.0.0.1\` is your own computer, and \`8000\` is the **port** the server listens on. \`fastapi dev\` restarts the server whenever you save a change, which is handy while you work. Stop it with Ctrl+C.
+
+Now open \`http://127.0.0.1:8000/docs\`. FastAPI has written **interactive documentation** for your API, from your code: every endpoint, its parameters and their types. Click an endpoint, then **Try it out** and **Execute**, to send a real request from the page. The same description is available as JSON at \`/openapi.json\`, in a standard format called **OpenAPI**, which other tools can use to generate client code.
+
+#### 3. Testing without a server
+
+Clicking in a browser is fine for a look, but you'll want automatic tests. **\`TestClient\`** sends requests straight to your app, inside your program, without starting a server or using the network. It has the same methods as an httpx client. Save this as \`try_api.py\`, next to \`main.py\`, and run it:
+
+\`\`\`python
+from fastapi.testclient import TestClient
+
+from main import app
+
+client = TestClient(app)
+response = client.get("/sensors/S04")
+print(response.status_code)
+print(response.json())
+print(client.get("/nowhere").status_code)
+\`\`\`
+
+\`\`\`text
+200
+{'code': 'S04', 'district': 'Centre'}
+404
+\`\`\`
+
+A path the app doesn't know gives \`404\`. The rest of this lesson uses \`TestClient\` to show what each endpoint does: add each example's endpoint to \`main.py\`, and its test lines to \`try_api.py\`. Section 8 turns them into proper pytest tests.
+
+#### 4. Types and validation
+
+Type hints on the function's parameters tell FastAPI what to expect, and FastAPI checks every request against them. Parameters that aren't in the path are taken from the **query string**. A default value makes a parameter optional:
+
+\`\`\`python
+from datetime import date
+
+
+@app.get("/sensors/{code}/days")
+def days(code: str, start: date, count: int = 7):
+    return {"code": code, "days": [str(date.fromordinal(start.toordinal() + i)) for i in range(count)]}
+
+
+print(client.get("/sensors/S04/days?start=2026-03-01&count=3").json())
+response = client.get("/sensors/S04/days?start=last-monday&count=three")
+print(response.status_code)
+for error in response.json()["detail"]:
+    print(error["loc"], error["msg"])
+\`\`\`
+
+\`\`\`text
+{'code': 'S04', 'days': ['2026-03-01', '2026-03-02', '2026-03-03']}
+422
+['query', 'start'] Input should be a valid date or datetime, invalid character in year
+['query', 'count'] Input should be a valid integer, unable to parse string as an integer
+\`\`\`
+
+FastAPI converted \`"2026-03-01"\` into a real \`date\` and \`"3"\` into an \`int\` before calling the function. When the conversion fails, the function is never called: FastAPI answers \`422\` itself, with a list of every problem and where it was found (\`["query", "count"]\`). You never write that checking code yourself, and invalid data never reaches your function.
+
+\`Annotated\` and \`Query\` add more rules to a parameter, in the same way as pydantic's \`Field\`:
+
+\`\`\`python
+from typing import Annotated
+
+from fastapi import Query
+
+
+@app.get("/top")
+def top(limit: Annotated[int, Query(ge=1, le=50)] = 10):
+    return {"limit": limit}
+
+
+print(client.get("/top").json(), client.get("/top?limit=500").status_code)
+\`\`\`
+
+\`\`\`text
+{'limit': 10} 422
+\`\`\`
+
+#### 5. Request bodies with pydantic
+
+To send data **to** the API, a client puts JSON in the body of a \`POST\` request. A parameter whose type is a pydantic model tells FastAPI to read the body, check it against the model and give you a model object. Here is the real airwatch API, which stores readings in a list for now:
+
+\`\`\`python
+from datetime import datetime
+
+from fastapi import HTTPException, status
+from pydantic import BaseModel, Field
+
+
+class ReadingIn(BaseModel):
+    code: str = Field(pattern=r"^S\\d{2}$")
+    time: datetime
+    pm25: float = Field(ge=0, le=1000)
+
+
+class Reading(ReadingIn):
+    id: int
+
+
+READINGS: list[Reading] = []
+
+
+@app.post("/readings", status_code=status.HTTP_201_CREATED)
+def add_reading(reading: ReadingIn) -> Reading:
+    stored = Reading(id=len(READINGS) + 1, **reading.model_dump())
+    READINGS.append(stored)
+    return stored
+
+
+response = client.post("/readings", json={"code": "S04", "time": "2026-03-01T08:00", "pm25": 31.5})
+print(response.status_code, response.json())
+\`\`\`
+
+\`\`\`text
+201 {'code': 'S04', 'time': '2026-03-01T08:00:00', 'pm25': 31.5, 'id': 1}
+\`\`\`
+
+Two models are used: \`ReadingIn\` describes what a client sends, and \`Reading\` what the API returns, with the \`id\` the server gives each reading. The client can't choose the \`id\`, because it isn't in \`ReadingIn\`. Separate input and output models are a common pattern; they also stop you returning fields, such as password hashes, that clients should never see.
+
+The return type, \`-> Reading\`, tells FastAPI to check and **filter** the response through the model, and to show it in the documentation. \`status_code=201\` is the right answer for "created". \`status.HTTP_201_CREATED\` is the same number with a readable name.
+
+Bad data is rejected before your function runs:
+
+\`\`\`python
+response = client.post("/readings", json={"code": "X1", "time": "yesterday", "pm25": -4})
+print(response.status_code)
+for error in response.json()["detail"]:
+    print(error["loc"], error["msg"])
+print(len(READINGS), "reading stored")
+\`\`\`
+
+\`\`\`text
+422
+['body', 'code'] String should match pattern '^S\\d{2}$'
+['body', 'time'] Input should be a valid datetime or date, input is too short
+['body', 'pm25'] Input should be greater than or equal to 0
+1 reading stored
+\`\`\`
+
+#### 6. Errors and status codes
+
+When a request is valid but can't be answered, raise **\`HTTPException\`** with a status code and a message:
+
+\`\`\`python
+@app.get("/sensors/{code}/latest")
+def latest(code: str) -> Reading:
+    mine = [r for r in READINGS if r.code == code]
+    if not mine:
+        raise HTTPException(status_code=404, detail=f"No readings for {code}")
+    return max(mine, key=lambda r: r.time)
+
+
+print(client.get("/sensors/S04/latest").json())
+response = client.get("/sensors/S09/latest")
+print(response.status_code, response.json())
+\`\`\`
+
+\`\`\`text
+{'code': 'S04', 'time': '2026-03-01T08:00:00', 'pm25': 31.5, 'id': 1}
+404 {'detail': 'No readings for S09'}
+\`\`\`
+
+FastAPI catches the exception and sends \`404\` with \`{"detail": ...}\`. Any **other** exception in your code becomes a \`500 Internal Server Error\`, and the details go to the server's log, not to the client. That's deliberate: error messages and tracebacks can reveal things about your system that attackers can use.
+
+#### 7. Dependencies: shared resources and API keys
+
+Many endpoints need the same things: a database connection, the current user, settings. FastAPI's **dependency injection** lets an endpoint declare what it needs with **\`Depends\`**, and FastAPI calls the function that provides it for each request.
+
+Only airwatch's sensors should be allowed to add readings. Each sensor sends a secret key in a request header, \`X-API-Key\`. A dependency checks it:
+
+\`\`\`python
+import os
+import secrets
+
+from fastapi import Depends, Header
+
+API_KEY = os.environ.get("AIRWATCH_API_KEY", "dev-only-key")
+
+
+def require_key(x_api_key: Annotated[str | None, Header()] = None) -> None:
+    if x_api_key is None or not secrets.compare_digest(x_api_key, API_KEY):
+        raise HTTPException(status_code=401, detail="Missing or wrong API key")
+
+
+@app.post("/v2/readings", status_code=201, dependencies=[Depends(require_key)])
+def add_reading_v2(reading: ReadingIn) -> Reading:
+    return add_reading(reading)
+
+
+body = {"code": "S05", "time": "2026-03-01T09:00", "pm25": 27.0}
+print(client.post("/v2/readings", json=body).status_code)
+print(client.post("/v2/readings", json=body, headers={"X-API-Key": "guess"}).status_code)
+print(client.post("/v2/readings", json=body, headers={"X-API-Key": "dev-only-key"}).status_code)
+\`\`\`
+
+\`\`\`text
+401
+401
+201
+\`\`\`
+
+- \`Header()\` tells FastAPI to read the parameter from a header. The name \`x_api_key\` becomes the header \`x-api-key\`; header names don't depend on upper or lower case.
+- The real key comes from an **environment variable**, never from the source code, which ends up in Git and in other people's hands (lesson 10.2 covers secrets). The default is only for development on your own computer.
+- \`secrets.compare_digest\` compares in a time that doesn't depend on where the strings differ. An ordinary \`==\` stops at the first different character, and by timing many attempts, an attacker could guess a key one character at a time.
+
+A dependency can also **return** something. The usual example is a database session, which \`Depends\` creates for each request and closes afterwards, when the dependency is written as a generator with \`yield\`, just like a \`@contextmanager\` (lesson 2.2).
+
+#### 8. Testing with pytest
+
+Real tests go in a test file, use pytest (Python 2, Module 6), and must not depend on each other. Two tools make that easy: a **fixture** that gives every test a fresh client, and **\`app.dependency_overrides\`**, which replaces a dependency during tests, for example with a test database, or here, with a check that always passes:
+
+\`\`\`python
+# test_main.py
+import pytest
+from fastapi.testclient import TestClient
+
+from main import READINGS, app, require_key
+
+
+@pytest.fixture
+def client():
+    READINGS.clear()
+    app.dependency_overrides[require_key] = lambda: None   # no key needed in tests
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+def test_add_and_read_back(client):
+    response = client.post("/v2/readings", json={"code": "S01", "time": "2026-03-01T08:00", "pm25": 12.5})
+    assert response.status_code == 201
+    assert client.get("/sensors/S01/latest").json()["pm25"] == 12.5
+
+
+def test_unknown_sensor_is_404(client):
+    assert client.get("/sensors/S99/latest").status_code == 404
+
+
+def test_negative_reading_is_rejected(client):
+    response = client.post("/v2/readings", json={"code": "S01", "time": "2026-03-01T08:00", "pm25": -1})
+    assert response.status_code == 422
+\`\`\`
+
+Running \`uv run pytest -q\` in the folder with all the code from this lesson in \`main.py\` printed:
+
+\`\`\`text
+...                                                                      [100%]
+3 passed in 0.38s
+\`\`\`
+
+Test the unhappy paths as well as the happy ones: invalid data, missing keys, unknown sensors. They're where real bugs and security holes hide.
+
+#### 9. \`async def\` endpoints, and running in production
+
+Endpoints can be written with \`async def\` too. Use it when the endpoint \`await\`s something, such as an async database driver or an \`httpx.AsyncClient\` call (Module 6). Then one server process can handle thousands of requests that are waiting at the same time. If an endpoint calls ordinary blocking code, such as \`time.sleep\`, the \`sqlite3\` module or a \`requests\` call, write it with plain \`def\`: FastAPI then runs it in a thread pool, so it doesn't block the event loop. Writing \`async def\` around blocking code is the classic mistake from lesson 6.1, and it freezes every request.
+
+\`fastapi dev\` is only for development. In production, \`fastapi run main.py\` starts the server without automatic reloading, listening on all network interfaces, and options such as \`--workers 4\` start several processes to use several cores. Lesson 10.2 puts this into a Docker container.
+
+Before an API goes on the internet, check at least these things: every endpoint that changes data requires authentication; every input is validated, which FastAPI does for you if you use types; secrets come from the environment; the server uses HTTPS (usually provided by the hosting platform or a proxy in front of it); and clients are limited in how many requests they can send, so that one client can't overload it.
+
+#### Your turn
+
+1. Add \`GET /sensors/{code}/readings\`, which returns a sensor's readings sorted by time, with an optional \`limit\` query parameter between 1 and 100.
+2. Add \`DELETE /readings/{id}\`, protected by the API key, which returns \`204 No Content\`, or \`404\` if there's no such reading.
+3. Add \`GET /sensors/{code}/daily?day=2026-03-01\`, which returns the mean, minimum and maximum of that sensor's readings on that day, and \`404\` if there are none.
+4. Write pytest tests for your three new endpoints, including the error cases.
+
+#### Key points
+
+- \`app = FastAPI()\`; \`@app.get(path)\`, \`@app.post(path)\` and so on register handler functions; returned dicts and models become JSON.
+- \`uv run fastapi dev main.py\` runs a development server; \`/docs\` is interactive documentation, generated from your code.
+- Path parameters come from \`{name}\` in the path, query parameters from other arguments; type hints convert and validate them, with \`422\` for bad input.
+- A pydantic model parameter reads the JSON body; a return type filters the response; separate input and output models.
+- \`raise HTTPException(status_code=404, detail=...)\`; unexpected errors become \`500\` without details.
+- \`Depends\` shares resources and checks such as API keys; keys come from the environment and are compared with \`secrets.compare_digest\`.
+- \`TestClient\`, pytest fixtures and \`app.dependency_overrides\` make fast, independent tests.`,
+            lecture_notes: `#### Key points
+- Install: \`uv add "fastapi[standard]"\` (uvicorn, \`fastapi\` CLI, httpx2 for TestClient).
+- \`app = FastAPI(title=...)\`; decorators \`@app.get/post/put/patch/delete(path, status_code=...)\`.
+- Run: \`uv run fastapi dev main.py\` (reload, 127.0.0.1:8000); production \`fastapi run main.py --workers 4\`.
+- Docs: \`/docs\` (Swagger UI), \`/openapi.json\` (OpenAPI).
+- Path params \`{code}\`; query params = other args; defaults make them optional; \`Annotated[int, Query(ge=1, le=50)]\`; \`Header()\`.
+- Body: pydantic model parameter; \`-> Model\` return type filters output; In/Out models.
+- Validation errors → 422 with \`detail\` list (\`loc\`, \`msg\`).
+- \`HTTPException(status_code, detail)\`; other exceptions → 500.
+- \`Depends(func)\`; \`dependencies=[Depends(check)]\`; yield dependencies for per-request resources.
+- API keys: env vars, \`secrets.compare_digest\`.
+- \`TestClient(app)\`: \`client.get/post(json=, headers=)\`; pytest fixture; \`app.dependency_overrides[dep] = replacement\`.
+- \`async def\` only for awaited I/O; plain \`def\` for blocking code (thread pool).
+- Production checklist: auth, validation, secrets in env, HTTPS, rate limiting.
+- Not runnable in the browser sandbox.
+
+#### Words to know
+- **Web API:** a program that answers requests from other programs over HTTP, usually with JSON.
+- **Endpoint (route):** one combination of HTTP method and path that an API answers.
+- **Path parameter:** a value taken from part of the URL path, such as the sensor code in \`/sensors/S04\`.
+- **Query parameter:** a value from the query string after \`?\` in a URL.
+- **Request body:** data sent with a request, usually JSON, such as a new reading.
+- **Status code:** the number in a response that says how the request went, such as 201 or 404.
+- **OpenAPI:** a standard format for describing an HTTP API, which FastAPI generates.
+- **Dependency injection:** declaring what a function needs and letting the framework provide it.
+- **API key:** a secret string that identifies and authorises a client.
+- **Development server:** a server for working on your computer, which reloads when code changes; not for production.
+- **Port:** the number that identifies which program on a computer receives network traffic.`,
+            duration_seconds: 2400,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_10_02',
+            section_id: 'sec_pya_10',
+            title: '10.2 Shipping Python: packages, CI, containers and security',
+            type: 'article',
+            summary: 'Take the API from “works on my machine” to software others can rely on: an installable package with `pyproject.toml`, versions, wheels and TestPyPI, exact installs with a lockfile, lint, type checks and tests on every push with GitHub Actions, a Docker container that runs as an ordinary user, and good habits for secrets and dependency security.',
+            implementation_tip: 'Never put a secret in code or in Git. Read it from the environment, and if one ever leaks, revoke it: deleting it doesn’t remove it from the history.',
+            content: `### Shipping Python: packages, CI, containers and security
+
+Adaeze's airwatch API works on her laptop. That's not the same as being **shipped**. Her colleagues need to install it with one command, every change needs to be checked automatically before it's merged, the server needs to run exactly the same code and libraries she tested, and none of it may leak a password or pull in a library with a known security hole. This lesson covers the path from "works on my machine" to software that others can rely on. You'll turn the project into an installable **package** with \`pyproject.toml\`, give it **versions**, **build** a wheel and publish it to **TestPyPI**, keep dependencies exact with a **lockfile**, run lint, type checks and tests on every push with **GitHub Actions**, package the API in a **Docker** container, and protect it with good habits for **secrets** and **dependency security**.
+
+**Do this lesson in VS Code**, with uv (Python 1 introduced it, and lesson 9.1 of Python 2 used it for projects). The outputs shown come from uv 0.14. Commands that talk to PyPI, GitHub or Docker need an internet connection, and the last ones need Docker Desktop.
+
+#### 1. From project to package
+
+A **package** you can install, share and publish is described by a file called **\`pyproject.toml\`**. \`uv init --package\` creates one, with the recommended **src layout**:
+
+\`\`\`bash
+uv init --package airwatch-api
+cd airwatch-api
+\`\`\`
+
+\`\`\`text
+Initialized project \`airwatch-api\` at \`C:\\Users\\adaeze\\code\\airwatch-api\`
+\`\`\`
+
+It makes these files:
+
+\`\`\`text
+airwatch-api/
+├── .gitignore
+├── .python-version
+├── README.md
+├── pyproject.toml
+└── src/
+    └── airwatch_api/
+        └── __init__.py
+\`\`\`
+
+The code lives in \`src/airwatch_api/\`. Keeping it inside \`src/\` means your tests import the **installed** package, the way users will, rather than whatever happens to be in the current folder, which catches packaging mistakes early. Note the two spellings: the project's name on PyPI uses a hyphen, \`airwatch-api\`, and the Python package you import uses an underscore, \`airwatch_api\`, because hyphens aren't allowed in Python names.
+
+Here is \`pyproject.toml\`, with Adaeze's details filled in by uv from her Git settings:
+
+\`\`\`toml
+[project]
+name = "airwatch-api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Adaeze Okafor", email = "adaeze@example.org" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+airwatch-api = "airwatch_api:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+\`\`\`
+
+- **\`[project]\`** is the standard metadata that every Python packaging tool understands: the name, the version, a description, the Python versions it supports, and the packages it needs (\`dependencies\`).
+- **\`[project.scripts]\`** creates a **command**: installing the package adds an \`airwatch-api\` command that calls the \`main\` function in \`airwatch_api/__init__.py\`.
+- **\`[build-system]\`** says which **build backend** turns the source into installable files: here uv's own, \`uv_build\`. Others you'll meet are hatchling, setuptools and flit.
+
+Adaeze moves the API from lesson 10.1 into \`src/airwatch_api/app.py\` and its tests into \`tests/test_app.py\`, then adds the dependencies. \`--dev\` marks tools that are only needed for developing, not for running:
+
+\`\`\`bash
+uv add "fastapi[standard]"
+uv add --dev pytest ruff pyright
+\`\`\`
+
+uv writes them into \`pyproject.toml\`, installs them in the project's \`.venv\`, and records the exact version of every package, including the packages they need in turn, in **\`uv.lock\`**.
+
+#### 2. Versions
+
+Every release of a package needs a new version number. Most Python projects use **semantic versioning**, \`MAJOR.MINOR.PATCH\`:
+
+- **PATCH** (0.1.0 → 0.1.1): bug fixes only; nothing else changes.
+- **MINOR** (0.1.1 → 0.2.0): new features, and old code keeps working.
+- **MAJOR** (0.2.0 → 1.0.0): changes that can **break** code that uses the package.
+
+Versions starting with 0 mean "still in development: anything may change". \`uv version\` shows and changes the version:
+
+\`\`\`bash
+uv version
+uv version --bump minor
+\`\`\`
+
+\`\`\`text
+airwatch-api 0.1.0
+airwatch-api 0.1.0 => 0.2.0
+\`\`\`
+
+Version numbers let other projects say what they're compatible with: \`fastapi>=0.168,<1\` accepts any 0.x release from 0.168 on, but not a future 1.0 that might break things.
+
+#### 3. Building
+
+**Building** turns the project into the two files that tools like pip and uv install from:
+
+\`\`\`bash
+uv build
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+Building source distribution...
+Building wheel from source distribution...
+Successfully built dist\\airwatch_api-0.1.0.tar.gz
+Successfully built dist\\airwatch_api-0.1.0-py3-none-any.whl
+\`\`\`
+
+- The **source distribution** (sdist, \`.tar.gz\`) is an archive of the source, from which the package can be built on any computer.
+- The **wheel** (\`.whl\`) is ready to install: installing is just unpacking it. Its name says what it works with: \`py3-none-any\` means any Python 3, any interpreter, any platform, because it's pure Python. Packages with compiled code, like NumPy, publish a separate wheel for each operating system and Python version.
+
+A wheel is a zip file. This is what's inside:
+
+\`\`\`text
+airwatch_api/__init__.py
+airwatch_api/app.py
+airwatch_api-0.1.0.dist-info/WHEEL
+airwatch_api-0.1.0.dist-info/entry_points.txt
+airwatch_api-0.1.0.dist-info/METADATA
+airwatch_api-0.1.0.dist-info/RECORD
+\`\`\`
+
+Only the package is included, not the tests, and the \`dist-info\` folder holds the metadata from \`pyproject.toml\`, the command from \`[project.scripts]\` (\`entry_points.txt\`), and a list of every file with its checksum (\`RECORD\`). Anyone can install the wheel directly with \`uv pip install dist/airwatch_api-0.1.0-py3-none-any.whl\`.
+
+#### 4. Publishing to TestPyPI
+
+**PyPI**, the Python Package Index, is where \`pip install\` and \`uv add\` find packages. Practise on **TestPyPI** first: a separate copy of PyPI for trying out publishing, whose contents can be deleted at any time.
+
+1. Create an account at test.pypi.org, turn on two-factor authentication, and create an **API token** in your account settings. Treat the token like a password.
+2. Choose a name that nobody has used, for example \`airwatch-api-yourname\`, and set it as the \`name\` in \`pyproject.toml\`.
+3. Tell uv about TestPyPI, in \`pyproject.toml\`:
+
+\`\`\`toml
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+\`\`\`
+
+\`explicit = true\` means uv only uses this index for publishing, or for packages you explicitly send there, never for installing your other dependencies.
+
+4. Build, and publish with the token in an environment variable, so it never appears in your files or your shell history:
+
+\`\`\`powershell
+$secret = Read-Host "TestPyPI token" -AsSecureString
+$env:UV_PUBLISH_TOKEN = [Net.NetworkCredential]::new("", $secret).Password
+uv build
+uv publish --index testpypi
+\`\`\`
+
+(On macOS and Linux: \`read -s UV_PUBLISH_TOKEN && export UV_PUBLISH_TOKEN\`.) The package page appears on test.pypi.org a few seconds later. A version can only be uploaded **once**: to fix a mistake, bump the version and upload again.
+
+When you publish for real, from a GitHub repository, don't use a token at all. **Trusted publishing** lets PyPI accept uploads from one particular GitHub Actions workflow in one particular repository, so there's no secret that could leak. You set it up in the project's settings on PyPI, and \`uv publish\` uses it automatically when it runs in that workflow.
+
+#### 5. Lockfiles and reproducible installs
+
+\`pyproject.toml\` says what your project **accepts**, such as \`fastapi>=0.168\`. **\`uv.lock\`** says exactly what was **installed and tested**: every package, its exact version and a checksum of its files. Commit \`uv.lock\` to Git for applications such as this API, and everyone, the CI server and the production server get exactly the same packages:
+
+\`\`\`bash
+uv sync --locked
+\`\`\`
+
+\`--locked\` installs exactly what's in \`uv.lock\`, and fails if the lockfile doesn't match \`pyproject.toml\`, instead of quietly updating it. The checksums also protect you: if a package file on the index were ever replaced by a different one, the install would fail. To update on purpose, run \`uv lock --upgrade\` (or \`--upgrade-package fastapi\`), run the tests, and commit the new lockfile.
+
+A **library**, which other projects install, is different: it should accept a reasonable range of versions in \`pyproject.toml\`, so that it can be installed alongside other libraries. The lockfile only matters for its own development.
+
+#### 6. Continuous integration with GitHub Actions
+
+**Continuous integration (CI)** means every change is checked automatically, by a server, before it's merged. Nobody can forget to run the tests, and "it works on my machine" is tested on a clean machine. **GitHub Actions** runs **workflows**, described in YAML files in \`.github/workflows/\`. This one, \`.github/workflows/ci.yml\`, runs Adaeze's checks on every push to \`main\` and every pull request:
+
+\`\`\`yaml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run pyright
+      - run: uv run pytest -q
+\`\`\`
+
+- **\`on\`** says when it runs. **\`jobs\`** run on fresh virtual machines; \`ubuntu-latest\` is a Linux machine provided by GitHub.
+- Each **step** either **uses** a ready-made action (\`actions/checkout\` fetches the code, \`astral-sh/setup-uv\` installs uv) or **runs** a command. uv installs the Python version from \`.python-version\` by itself.
+- If any command fails, the workflow fails, and GitHub shows a red cross on the commit and the pull request. With **branch protection** on \`main\` (in the repository's settings), a pull request can't be merged until the checks pass.
+- \`permissions: contents: read\` gives the workflow only the access it needs: it can read the code, but not change the repository. Grant the least access that works.
+- Pin actions to an exact version, as here, or even to a commit's SHA, so that a new release of an action can't change your workflow without you knowing.
+
+The checks are the tools from Python 2 and Module 4: Ruff for lint and formatting, Pyright for types, pytest for behaviour. When Adaeze first ran them on her new project, the formatting check failed:
+
+\`\`\`text
+2 files would be reformatted, 2 files already formatted
+\`\`\`
+
+She had copied the code from the lesson files by hand. \`uv format\` (which runs Ruff's formatter) fixed both files, and the check passed. That's exactly the kind of small thing CI catches before a reviewer has to.
+
+uv also has \`uv check\`, which type-checks the project with Astral's own type checker, **ty**. It's newer than Pyright and very fast; this course uses Pyright, which is established and very thorough, but both find the same kinds of mistake.
+
+#### 7. Containers with Docker
+
+The CI server and the production server must run the code in the same environment: the same operating system, the same Python, the same packages. A **container** packages all of that together: it's like a lightweight computer of its own, with just your app inside, which runs the same way on any machine with **Docker**. A **Dockerfile** describes how to build the container's **image**:
+
+\`\`\`dockerfile
+FROM python:3.14-slim
+COPY --from=ghcr.io/astral-sh/uv:0.14 /uv /bin/uv
+
+WORKDIR /app
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+
+# Install the dependencies first: this layer is reused until uv.lock changes.
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
+
+# Then the app itself.
+COPY . .
+RUN uv sync --locked --no-dev
+
+RUN useradd --create-home airwatch
+USER airwatch
+
+EXPOSE 8000
+CMD ["/app/.venv/bin/fastapi", "run", "src/airwatch_api/app.py", "--port", "8000"]
+\`\`\`
+
+- **\`FROM\`** starts from an official image with Python 3.14 on a small Debian Linux. The second line copies the \`uv\` program in from uv's official image.
+- Each instruction makes a **layer**, and Docker reuses layers that haven't changed. Copying \`uv.lock\` and installing the dependencies **before** copying the code means that changing your code doesn't reinstall every package.
+- \`--no-dev\` leaves out pytest, Ruff and Pyright: the image only needs what the app needs to run.
+- **\`USER airwatch\`** runs the app as an ordinary user, not as the all-powerful \`root\`, which limits the damage if an attacker ever found a way in through the app.
+- \`CMD\` starts the production server from lesson 10.1, \`fastapi run\`.
+
+A **\`.dockerignore\`** file keeps unwanted files out of the image, just as \`.gitignore\` keeps them out of Git. It should at least contain \`.venv\`, \`.git\`, \`__pycache__\`, \`dist\` and \`.env\`. Then build the image and run a container from it:
+
+\`\`\`bash
+docker build -t airwatch-api .
+docker run --rm -p 8000:8000 -e AIRWATCH_API_KEY=change-me airwatch-api
+\`\`\`
+
+\`-p 8000:8000\` connects port 8000 on your computer to port 8000 in the container, so \`http://127.0.0.1:8000/docs\` works as before. \`-e\` passes an environment variable into the container; that's how secrets reach the app, as section 8 explains. The same image can then run on almost any hosting service: they all run containers.
+
+#### 8. Security habits
+
+Most security problems in real projects don't come from clever attacks on clever code. They come from leaked secrets, vulnerable libraries and missing checks. Here are the habits that prevent most of them.
+
+**Keep secrets out of code.** API keys, passwords and tokens never belong in source code, in \`pyproject.toml\`, in a Dockerfile, or in a notebook. Once a secret is pushed to Git, it's in the history forever, and public repositories are scanned for keys by bots within minutes. Read secrets from environment variables, as lesson 10.1 did with \`AIRWATCH_API_KEY\`. For development, keep them in a \`.env\` file, and make sure \`.env\` is in \`.gitignore\` **before** you create it. In GitHub Actions, store them as **repository secrets** and use them as \`\${{ secrets.NAME }}\`. If a secret ever leaks, **revoke it and make a new one at once**: deleting the commit isn't enough.
+
+**Check your dependencies for known vulnerabilities.** Your project runs code from dozens of packages written by other people (Adaeze's API needs 68). When a security hole is found in one of them, it's published in vulnerability databases. \`uv audit\` checks your locked dependencies against them:
+
+\`\`\`text
+Found no known vulnerabilities and no adverse project statuses in 68 packages
+\`\`\`
+
+To see what a problem looks like, Adaeze tried it on a test project that uses an old version of Jinja2, a popular template library:
+
+\`\`\`text
+Found 5 known vulnerabilities and no adverse project statuses in 2 packages
+
+Vulnerabilities:
+
+jinja2 3.1.2 has 5 known vulnerabilities:
+
+- PYSEC-2026-1474: Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter
+
+  Fixed in: 3.1.4
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2024-34064
+\`\`\`
+
+That's the first of the five; the others follow in the same form. The fix is to upgrade to a version without the problems (\`uv add "jinja2>=3.1.6"\`). \`uv audit\` is still marked as experimental, and prints a warning saying so; the established tool for the same job is **pip-audit**, from the Python Packaging Authority. Both exit with an error when they find a problem, so a CI step fails. Run an audit in CI too, and use GitHub's **Dependabot**, which opens pull requests to update vulnerable dependencies for you.
+
+**Be careful what you install.** Attackers publish packages with names one letter away from popular ones (\`reqeusts\` instead of \`requests\`), hoping for a typo; this is called **typosquatting**. Check the spelling, and on PyPI, check that a package is the one you mean: its history, its downloads, its source repository. Never \`pip install\` a package because a random comment told you to.
+
+**Validate everything that comes in, and trust nothing you load.** FastAPI and pydantic validate request data for you, as long as you give everything a type. And remember lesson 9.2: \`pickle\` and \`joblib\` files can run code when they're loaded, so only load ones you made or trust.
+
+#### 9. What next
+
+You've come a long way: from the objects and bytecode under Python's surface, through decorators, metaclasses and types, concurrency with threads, processes and asyncio, to fast code, data analysis with NumPy and pandas, charts, machine learning, and a tested, packaged, containerised web API. The capstone lab that follows puts much of it together in one project.
+
+Python is the language of AI, and the ReactJav AI courses build directly on what you now know. **Machine Learning Essentials** goes deeper into the ideas behind scikit-learn's models; **Deep Learning and Advanced Techniques** builds neural networks; **Building AI-Powered Applications** and **Build Your Own AI Agent** use Python and APIs like the one you built here to make applications with large language models. Choose the one that fits what you want to build next.
+
+#### Your turn
+
+1. Create a package with \`uv init --package\`, add a \`main\` function that prints the current air-quality band for a value given on the command line (use \`argparse\` from Python 2), build it, and install the wheel into a fresh virtual environment. Does the command work?
+2. Publish it to TestPyPI under a unique name. Then bump the version to 0.1.1 and publish again.
+3. Put your project on GitHub with the CI workflow from section 6. Make a pull request with a deliberately failing test, and watch the check fail.
+4. Run \`uv audit\` on one of your own projects from Python 2. Did it find anything?
+
+#### Key points
+
+- \`pyproject.toml\` describes a package: \`[project]\` metadata and dependencies, \`[project.scripts]\` commands, \`[build-system]\`.
+- Use the src layout; the distribution name uses hyphens, the import name underscores.
+- Semantic versioning: MAJOR.MINOR.PATCH; \`uv version --bump\`.
+- \`uv build\` makes an sdist and a wheel; \`uv publish\` uploads them; practise on TestPyPI, use trusted publishing for real.
+- Commit \`uv.lock\` for applications and install with \`uv sync --locked\`.
+- GitHub Actions runs lint, type checks and tests on every push and pull request; protect \`main\` so failing changes can't merge.
+- Docker images package the app with its environment: dependencies in their own layer, no dev tools, a non-root user.
+- Secrets live in the environment, never in code; audit dependencies; beware of typosquatting.`,
+            lecture_notes: `#### Key points
+- \`uv init --package name\` → src layout, \`pyproject.toml\`, \`.python-version\`, \`.gitignore\`.
+- \`[project]\`: name, version, description, readme, authors, requires-python, dependencies. \`[project.scripts] cmd = "pkg:func"\`. \`[build-system]\` backend (uv_build, hatchling, setuptools).
+- \`uv add pkg\`, \`uv add --dev pytest ruff pyright\` → \`uv.lock\`.
+- SemVer: MAJOR (breaking), MINOR (features), PATCH (fixes); \`uv version --bump minor\`.
+- \`uv build\` → \`dist/*.tar.gz\` (sdist) + \`*.whl\` (wheel; \`py3-none-any\` = pure Python).
+- TestPyPI: \`[[tool.uv.index]] name="testpypi" url=... publish-url="https://test.pypi.org/legacy/" explicit=true\`; \`UV_PUBLISH_TOKEN\`; \`uv publish --index testpypi\`. Versions upload once. Trusted publishing from GitHub Actions.
+- \`uv sync --locked\`; \`uv lock --upgrade(-package)\`. Applications commit locks; libraries keep ranges.
+- GitHub Actions: \`.github/workflows/ci.yml\`; \`on\`, \`jobs\`, \`runs-on\`, \`steps\` (\`uses\`/\`run\`); \`permissions: contents: read\`; pin action versions; branch protection.
+- \`uv format\` (Ruff formatter); \`uv check\` (ty type checker).
+- Dockerfile: \`FROM python:3.14-slim\`, copy uv, deps layer before code, \`--no-dev\`, non-root \`USER\`, \`CMD fastapi run\`. \`.dockerignore\`. \`docker build -t name .\`, \`docker run -p 8000:8000 -e KEY=... name\`.
+- Security: secrets in env/.env (gitignored)/GitHub secrets; revoke leaked secrets; \`uv audit\` (experimental), pip-audit, Dependabot; typosquatting; validate input; only load trusted pickles.
+
+#### Words to know
+- **Package (distribution):** a project bundled so it can be installed, such as from PyPI.
+- **pyproject.toml:** the standard file that describes a Python project and how to build it.
+- **Build backend:** the tool that turns a project's source into installable files.
+- **Wheel:** a ready-to-install package file (\`.whl\`).
+- **Source distribution (sdist):** an archive of a package's source code.
+- **Semantic versioning:** version numbers of the form MAJOR.MINOR.PATCH that show what kind of change a release is.
+- **Lockfile:** a file that records the exact version of every dependency, so installs can be repeated.
+- **Continuous integration (CI):** automatically building and testing every change.
+- **Workflow:** in GitHub Actions, an automated process described in a YAML file.
+- **Container:** a packaged app together with everything it needs to run, isolated from the rest of the system.
+- **Image:** the template a container is started from, built from a Dockerfile.
+- **Trusted publishing:** publishing to PyPI from a CI workflow without a stored token.
+- **Vulnerability:** a weakness in software that an attacker could use.
+- **Typosquatting:** publishing a harmful package under a name similar to a popular one.`,
+            duration_seconds: 2400,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_10_03',
+            section_id: 'sec_pya_10',
+            title: '10.3 Capstone lab: the airwatch service',
+            type: 'article',
+            summary: 'Eight steps that bring the course together in one service: a thread-safe SQLite store, a FastAPI app with dependencies and an API key, pytest tests with a fresh store for each test, an async load test with a semaphore, a forecast endpoint with a NumPy model, a database index that makes queries 200 times faster, a security review of dangerous code, and the files that ship it. Full solutions at the end.',
+            implementation_tip: 'Build one step at a time, and run the tests after each one. Small steps that work beat a big step you can’t debug.',
+            content: `### Capstone lab: the airwatch service
+
+This capstone puts the whole course to work on one project. Adaeze's office wants a small **airwatch service**: sensors send their readings to it, staff ask it for daily figures and a list of sensors over the WHO guideline, and a forecast warns them before a bad hour. You'll build it in eight steps: a thread-safe store in SQLite, the web API with FastAPI, tests with pytest, a load test with asyncio, a forecast with NumPy, a database index for speed, a security review, and finally the files that ship it.
+
+**Do this lab in VS Code**, in a project with \`fastapi[standard]\`, \`numpy\` and \`pytest\` (\`uv add "fastapi[standard]" numpy\` and \`uv add --dev pytest\`). It needs a web framework, threads and a database, so it doesn't run in the sandbox. Each solution builds on the ones before it: run them in order, in one file or one notebook, and you'll get the outputs shown. Exercise 3 uses separate files instead, because pytest needs them. The exercises say **what** to build; they leave the **how** to you, as a real project would. Try each one before you look at the solutions at the end.
+
+#### Part 1: Build it
+
+**Exercise 1: The store.** Write a Pydantic model \`ReadingIn\` with a sensor \`code\` (an \`S\` and two digits, such as \`S01\`), a \`time\` (a \`datetime\`) and \`pm25\` (a float from 0 to 1000). Then write a class \`Store\` that keeps readings in SQLite, with three methods:
+
+- \`add(readings)\` saves a list of \`ReadingIn\` and returns how many it saved;
+- \`daily(code, day)\` returns a dict with the \`count\`, \`mean\`, \`min\` and \`max\` of one sensor's readings on one day, or \`None\` if there are none;
+- \`over(day, limit=15.0)\` returns the sensors whose mean that day is over the limit, highest first, as a list of dicts with \`code\` and \`mean\`.
+
+Means are rounded to one decimal. The store will be used by a FastAPI app, which runs ordinary \`def\` endpoints in a pool of threads, so make it safe to use from several threads at once. Use \`":memory:"\` as the default database path, so that each \`Store()\` starts empty.
+
+**Exercise 2: The API.** Put the store behind a FastAPI app, with one shared \`Store\` that endpoints get through \`Depends\`:
+
+- \`POST /readings\` takes a list of 1 to 1000 readings and answers \`201\` with \`{"saved": n}\`. It needs an API key in an \`X-API-Key\` header; read the key from the environment variable \`AIRWATCH_API_KEY\`, and compare keys safely.
+- \`GET /sensors/{code}/daily?day=...\` returns the daily figures, or \`404\` if there are none.
+- \`GET /report?day=...\` returns the sensors over the guideline.
+
+Try it with \`TestClient\`, and with \`fastapi dev\` in a browser at \`/docs\`.
+
+**Exercise 3: The tests.** Split the code into three files: \`store.py\` with \`ReadingIn\` and \`Store\`, \`main.py\` with the app, and \`test_api.py\` with pytest tests. Use \`app.dependency_overrides\` so that **every test gets a fresh, empty store**. Test at least: that adding needs a key, that what you add shows up in the daily figures, that bad readings get \`422\` (try several with \`@pytest.mark.parametrize\`), the batch-size limits, and the report. Then remove the override and run the tests again. Which test fails, and why?
+
+**Exercise 4: Load test.** Write an async program with \`httpx.AsyncClient\` that sends one day of hourly readings (24 each) for 20 sensors, \`S01\` to \`S20\`, all at once with \`asyncio.gather\`, but never more than 5 requests at the same time. Count the status codes with a \`Counter\`, and print the top three of that day's report. Use \`httpx.ASGITransport(app=app)\`, which sends the requests straight to the app, so you don't need to start a server.
+
+#### Part 2: Make it better
+
+**Exercise 5: Forecast.** Using the weather data from section 2 of lesson 9.2, fit a **linear model with NumPy alone** (\`np.linalg.lstsq\`) that predicts PM2.5 from the features 1 (a constant), \`rush\`, \`rush * weekend\`, \`1 / (1 + wind)\` and \`humidity\`, where \`rush\` is the traffic shape from lab 9.3. Fit it on the first 1500 rows, and report the MAE on the other 500. Then add \`GET /forecast?hour=...&wind=...&humidity=...&weekend=...\` that returns the predicted \`pm25\` and \`warning: true\` when it's over 15. Reject impossible values, such as hour 25, with \`422\`.
+
+**Exercise 6: Faster queries.** Fill a new store with 90 days of hourly readings from 50 sensors (108,000 rows), time 50 calls to \`daily\`, and look at SQLite's plan for the query with \`EXPLAIN QUERY PLAN\`. Then add an index that helps the query, and measure again. What did the index change?
+
+**Exercise 7: Security review.** A colleague wrote this first version of an endpoint before Adaeze's. Find every security problem you can (there are at least eight), and say how to fix each one.
+
+\`\`\`python
+import pickle
+import sqlite3
+import traceback
+
+from fastapi import FastAPI, UploadFile
+from fastapi.responses import PlainTextResponse
+
+API_KEY = "aw-live-7f3c9d2e41"
+app = FastAPI(debug=True)
+db = sqlite3.connect("airwatch.db", check_same_thread=False)
+
+
+@app.get("/sensors/{code}/readings")
+def readings(code: str, key: str):
+    if key != API_KEY:
+        return {"error": "wrong key"}
+    try:
+        return db.execute(f"SELECT time, pm25 FROM readings WHERE code = '{code}'").fetchall()
+    except Exception:
+        return PlainTextResponse(traceback.format_exc(), status_code=500)
+
+
+@app.post("/models")
+async def upload_model(file: UploadFile):
+    model = pickle.loads(await file.read())
+    return {"loaded": type(model).__name__}
+\`\`\`
+
+**Exercise 8: Ship it.** Write what the project needs to be shipped, as in lesson 10.2: the \`[project]\` table of \`pyproject.toml\`, a GitHub Actions workflow that checks formatting, lint, tests **and** known vulnerabilities in the dependencies on every push and pull request, and a Dockerfile that runs the API as an ordinary user. How does the API key reach the container, without being in the image or in Git?
+
+#### Solutions
+
+**Exercise 1.**
+
+\`\`\`python
+import sqlite3
+import threading
+from datetime import date, datetime, timedelta
+
+from pydantic import BaseModel, Field
+
+
+class ReadingIn(BaseModel):
+    code: str = Field(pattern=r"^S\\d{2}$")
+    time: datetime
+    pm25: float = Field(ge=0, le=1000)
+
+
+class Store:
+    """Readings in SQLite. One connection, shared by FastAPI's worker threads."""
+
+    def __init__(self, path: str = ":memory:") -> None:
+        self._db = sqlite3.connect(path, check_same_thread=False)
+        self._lock = threading.Lock()
+        with self._lock, self._db:
+            self._db.execute(
+                "CREATE TABLE IF NOT EXISTS readings (code TEXT NOT NULL, time TEXT NOT NULL, pm25 REAL NOT NULL)"
+            )
+
+    def add(self, readings: list[ReadingIn]) -> int:
+        rows = [(r.code, r.time.isoformat(), r.pm25) for r in readings]
+        with self._lock, self._db:
+            self._db.executemany("INSERT INTO readings VALUES (?, ?, ?)", rows)
+        return len(rows)
+
+    def daily(self, code: str, day: date) -> dict[str, float | int] | None:
+        with self._lock:
+            row = self._db.execute(
+                "SELECT COUNT(*), AVG(pm25), MIN(pm25), MAX(pm25) FROM readings "
+                "WHERE code = ? AND time >= ? AND time < ?",
+                (code, day.isoformat(), (day + timedelta(days=1)).isoformat()),
+            ).fetchone()
+        if row[0] == 0:
+            return None
+        return {"count": row[0], "mean": round(row[1], 1), "min": row[2], "max": row[3]}
+
+    def over(self, day: date, limit: float = 15.0) -> list[dict[str, str | float]]:
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT code, AVG(pm25) AS mean FROM readings WHERE time >= ? AND time < ? "
+                "GROUP BY code HAVING mean > ? ORDER BY mean DESC",
+                (day.isoformat(), (day + timedelta(days=1)).isoformat(), limit),
+            ).fetchall()
+        return [{"code": code, "mean": round(mean, 1)} for code, mean in rows]
+
+
+store = Store()
+print(store.add([
+    ReadingIn(code="S01", time="2026-03-01T08:00", pm25=18.0),
+    ReadingIn(code="S01", time="2026-03-01T14:00", pm25=14.0),
+    ReadingIn(code="S02", time="2026-03-01T08:00", pm25=9.5),
+]))
+print(store.daily("S01", date(2026, 3, 1)))
+print(store.daily("S01", date(2026, 3, 2)))
+print(store.over(date(2026, 3, 1)))
+\`\`\`
+
+\`\`\`text
+3
+{'count': 2, 'mean': 16.0, 'min': 14.0, 'max': 18.0}
+None
+[{'code': 'S01', 'mean': 16.0}]
+\`\`\`
+
+**Thread safety.** By default, Python's \`sqlite3\` refuses to use a connection from any thread other than the one that made it. Try it, and the error ends like this:
+
+\`\`\`text
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 36648 and this is thread id 41792.
+\`\`\`
+
+\`check_same_thread=False\` turns that check off, and then it's our job to make sure two threads never use the connection at the same moment. That's the \`threading.Lock\` from Module 5: every method holds it while it talks to the database. (The alternative is a new connection for each request; with an in-memory database that wouldn't work, because each connection would get its own empty database.)
+
+- \`with self._db:\` makes a **transaction**: the changes are committed together if the block succeeds, and undone if it fails. So a batch with a bad reading saves nothing, instead of half of it.
+- The \`?\` placeholders pass the values separately from the SQL, so a value can never change the query. Exercise 7 shows why that matters.
+- Times are stored as ISO text, such as \`2026-03-01T08:00:00\`, which sorts in time order. "On 1 March" is then \`time >= '2026-03-01' AND time < '2026-03-02'\`, which works for any time of day.
+- The model checks every reading **at the boundary**, as in lesson 4.2, before anything reaches the database.
+
+**Exercise 2.** This continues in the same file, after Exercise 1 (in the project, it's \`main.py\`):
+
+\`\`\`python
+import os
+import secrets
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+
+API_KEY = os.environ.get("AIRWATCH_API_KEY", "dev-only-key")
+app = FastAPI(title="airwatch")
+_store = Store()
+
+
+def get_store() -> Store:
+    return _store
+
+
+def require_key(x_api_key: Annotated[str | None, Header()] = None) -> None:
+    if x_api_key is None or not secrets.compare_digest(x_api_key, API_KEY):
+        raise HTTPException(status_code=401, detail="Missing or wrong API key")
+
+
+StoreDep = Annotated[Store, Depends(get_store)]
+
+
+@app.post("/readings", status_code=201, dependencies=[Depends(require_key)])
+def add_readings(readings: list[ReadingIn], store: StoreDep) -> dict[str, int]:
+    if not 1 <= len(readings) <= 1000:
+        raise HTTPException(status_code=422, detail="Send between 1 and 1000 readings")
+    return {"saved": store.add(readings)}
+
+
+@app.get("/sensors/{code}/daily")
+def daily(code: str, day: date, store: StoreDep) -> dict[str, float | int]:
+    result = store.daily(code, day)
+    if result is None:
+        raise HTTPException(status_code=404, detail=f"No readings for {code} on {day}")
+    return result
+
+
+@app.get("/report")
+def report(day: date, store: StoreDep) -> list[dict[str, str | float]]:
+    return store.over(day)
+
+
+from fastapi.testclient import TestClient
+
+client = TestClient(app)
+batch = [
+    {"code": "S01", "time": "2026-03-01T08:00", "pm25": 18.0},
+    {"code": "S01", "time": "2026-03-01T14:00", "pm25": 14.0},
+    {"code": "S02", "time": "2026-03-01T08:00", "pm25": 9.5},
+]
+print(client.post("/readings", json=batch, headers={"X-API-Key": "dev-only-key"}).json())
+print(client.get("/sensors/S01/daily", params={"day": "2026-03-01"}).json())
+print(client.get("/report", params={"day": "2026-03-01"}).json())
+print(client.get("/sensors/S09/daily", params={"day": "2026-03-01"}).status_code)
+\`\`\`
+
+\`\`\`text
+{'saved': 3}
+{'count': 2, 'mean': 16.0, 'min': 14.0, 'max': 18.0}
+[{'code': 'S01', 'mean': 16.0}]
+404
+\`\`\`
+
+- \`StoreDep\` gives the type and the dependency one name, so every endpoint just asks for \`store: StoreDep\`. FastAPI calls \`get_store\` for each request; Exercise 3 replaces it in the tests.
+- The key comes from the environment, with a default that's only for development. In production, give the default a value that can't be guessed, or better, refuse to start without the variable.
+- \`secrets.compare_digest\` compares in the same time whether the strings differ in the first character or the last, so an attacker can't guess the key one character at a time from how long the answers take.
+- \`dependencies=[Depends(require_key)]\` puts the check on the endpoint without passing anything to the function. Reading stays open to everyone; only writing needs the key.
+- The batch limit stops one request from sending a million readings at once. An endpoint that returns a list should limit what it returns, too; here, the report has at most one row per sensor.
+
+**Exercise 3.** \`store.py\` is Exercise 1's code without the lines at the end that try it, and \`main.py\` is Exercise 2's code up to the last endpoint, starting with \`from store import ReadingIn, Store\`. The tests:
+
+\`\`\`python
+import pytest
+from fastapi.testclient import TestClient
+
+from main import API_KEY, app, get_store
+from store import Store
+
+KEY = {"X-API-Key": API_KEY}
+BATCH = [
+    {"code": "S01", "time": "2026-03-01T08:00", "pm25": 18.0},
+    {"code": "S01", "time": "2026-03-01T14:00", "pm25": 14.0},
+    {"code": "S02", "time": "2026-03-01T08:00", "pm25": 9.5},
+]
+
+
+@pytest.fixture
+def client():
+    fresh = Store()                                   # a new, empty database for every test
+    app.dependency_overrides[get_store] = lambda: fresh
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+def test_add_needs_a_key(client):
+    assert client.post("/readings", json=BATCH).status_code == 401
+    assert client.post("/readings", json=BATCH, headers={"X-API-Key": "guess"}).status_code == 401
+
+
+def test_add_then_daily(client):
+    response = client.post("/readings", json=BATCH, headers=KEY)
+    assert response.status_code == 201
+    assert response.json() == {"saved": 3}
+    daily = client.get("/sensors/S01/daily", params={"day": "2026-03-01"}).json()
+    assert daily == {"count": 2, "mean": 16.0, "min": 14.0, "max": 18.0}
+
+
+def test_each_test_starts_empty(client):
+    response = client.get("/sensors/S01/daily", params={"day": "2026-03-01"})
+    assert response.status_code == 404
+
+
+@pytest.mark.parametrize("bad", [
+    {"code": "X1", "time": "2026-03-01T08:00", "pm25": 10},
+    {"code": "S01", "time": "yesterday", "pm25": 10},
+    {"code": "S01", "time": "2026-03-01T08:00", "pm25": -3},
+])
+def test_bad_readings_are_rejected(client, bad):
+    assert client.post("/readings", json=[bad], headers=KEY).status_code == 422
+
+
+def test_batch_size_limits(client):
+    assert client.post("/readings", json=[], headers=KEY).status_code == 422
+    too_many = [BATCH[0]] * 1001
+    assert client.post("/readings", json=too_many, headers=KEY).status_code == 422
+
+
+def test_report_lists_only_sensors_over_the_limit(client):
+    client.post("/readings", json=BATCH, headers=KEY)
+    assert client.get("/report", params={"day": "2026-03-01"}).json() == [{"code": "S01", "mean": 16.0}]
+\`\`\`
+
+Running \`python -m pytest -q\` in the project folder printed this on Adaeze's laptop:
+
+\`\`\`text
+........                                                                 [100%]
+8 passed in 0.40s
+\`\`\`
+
+The parametrized test counts as three tests, so six test functions make eight tests. The fixture makes a new \`Store()\` (with \`":memory:"\`, a new empty database) and tells FastAPI to use it instead of the real one; \`yield\` hands the client to the test, and after it the overrides are cleared, so no test leaks into the next. Without the override, every test uses the app's one shared store:
+
+\`\`\`text
+FAILED test_api.py::test_each_test_starts_empty - assert 200 == 404
+1 failed, 7 passed in 0.59s
+\`\`\`
+
+\`test_add_then_daily\` ran first and left its readings in the shared store, so the next test found them. Tests that depend on the order they run in are a classic source of failures that come and go; a fresh store for each test makes every test independent.
+
+**Exercise 4.** Again in the same file:
+
+\`\`\`python
+import asyncio
+from collections import Counter
+
+import httpx
+
+
+async def send_day(client: httpx.AsyncClient, limit: asyncio.Semaphore, code: str) -> int:
+    n = int(code[1:])
+    readings = [
+        {"code": code, "time": f"2026-03-02T{h:02}:00", "pm25": round(4 + n + 6 * (8 <= h <= 18), 1)}
+        for h in range(24)
+    ]
+    async with limit:
+        response = await client.post("/readings", json=readings, headers={"X-API-Key": API_KEY})
+    return response.status_code
+
+
+async def main() -> None:
+    limit = asyncio.Semaphore(5)
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://airwatch") as client:
+        codes = [f"S{n:02}" for n in range(1, 21)]
+        statuses = await asyncio.gather(*(send_day(client, limit, code) for code in codes))
+        print(Counter(statuses))
+        report = await client.get("/report", params={"day": "2026-03-02"})
+        print(report.json()[:3], len(report.json()), "sensors over")
+
+
+asyncio.run(main())
+\`\`\`
+
+\`\`\`text
+Counter({201: 20})
+[{'code': 'S20', 'mean': 26.8}, {'code': 'S19', 'mean': 25.8}, {'code': 'S18', 'mean': 24.8}] 12 sensors over
+\`\`\`
+
+All 20 batches were saved. \`asyncio.gather\` starts all 20 coroutines at once, and the \`Semaphore(5)\` lets at most five of them into the \`async with limit:\` block at a time; the others wait at that line. That's how you test a server without overwhelming it, or stay within an API's rate limit (lesson 6.2). Sensor \`n\` in this made-up day has readings of \`4 + n\`, plus 6 during the day, so its daily mean is \`n + 6.75\`, which rounds to \`n + 6.8\`: 12 sensors, \`S09\` to \`S20\`, are over 15. To test a real server started with \`fastapi run\`, leave out \`transport\` and use \`base_url="http://127.0.0.1:8000"\`.
+
+**Exercise 5.**
+
+\`\`\`python
+import numpy as np
+from fastapi import Query
+
+# The weather data from lesson 9.2, section 2
+rng = np.random.default_rng(11)
+n = 2000
+hour = rng.integers(0, 24, n)
+weekend = (rng.random(n) < 2 / 7).astype(int)
+wind = rng.gamma(2.0, 2.0, n).round(1)
+temp = rng.normal(18, 6, n).round(1)
+humidity = rng.uniform(30, 95, n).round(0)
+rush = np.exp(-((hour - 8) ** 2) / 8) + np.exp(-((hour - 17) ** 2) / 8)
+traffic = np.where(weekend == 1, 0.5, 1.0) * rush
+pm25 = (1 + 12 * traffic + 24 / (1 + wind) + 0.06 * humidity + rng.normal(0, 3, n)).clip(0).round(1)
+
+
+def features(hour, weekend, wind, humidity):
+    rush = np.exp(-((hour - 8) ** 2) / 8) + np.exp(-((hour - 17) ** 2) / 8)
+    return np.column_stack([np.ones_like(rush), rush, rush * weekend, 1 / (1 + wind), humidity])
+
+
+F = features(hour, weekend, wind, humidity)
+coef, *_ = np.linalg.lstsq(F[:1500], pm25[:1500], rcond=None)
+test_mae = np.abs(F[1500:] @ coef - pm25[1500:]).mean()
+print("coefficients:", coef.round(2))
+print(f"test MAE {test_mae:.2f}")
+
+
+@app.get("/forecast")
+def forecast(
+    hour: Annotated[int, Query(ge=0, le=23)],
+    wind: Annotated[float, Query(ge=0)],
+    humidity: Annotated[float, Query(ge=0, le=100)],
+    weekend: bool = False,
+) -> dict[str, float | bool]:
+    x = features(np.array([hour]), np.array([int(weekend)]), np.array([wind]), np.array([humidity]))
+    predicted = float((x @ coef)[0])
+    return {"pm25": round(predicted, 1), "warning": predicted > 15}
+
+
+print(client.get("/forecast", params={"hour": 8, "wind": 0.8, "humidity": 85}).json())
+print(client.get("/forecast", params={"hour": 14, "wind": 3.0, "humidity": 50, "weekend": True}).json())
+print(client.get("/forecast", params={"hour": 25, "wind": 1, "humidity": 50}).status_code)
+\`\`\`
+
+\`\`\`text
+coefficients: [ 1.02 11.98 -5.57 24.21  0.06]
+test MAE 2.31
+{'pm25': 31.3, 'warning': True}
+{'pm25': 12.1, 'warning': False}
+422
+\`\`\`
+
+- The MAE of 2.31 µg/m³ is better than the forest's 2.66 in lesson 9.2, and close to the 2.46 of the linear regression with new features in lab 9.3: the right features matter more than the model. It's also the exact shape the data was made with, which real data never gives you.
+- \`np.linalg.lstsq\` finds the coefficients that make the squared errors smallest, which is what scikit-learn's \`LinearRegression\` does. The first column of ones gives the **intercept**. The coefficients can be read directly: a rush hour adds about 12, but about 5.6 less at weekends.
+- \`Query(ge=0, le=23)\` makes FastAPI check the values, so a bad request gets \`422\` before the model sees it.
+- A morning rush hour with almost no wind and high humidity gives a warning; a windy weekend afternoon doesn't.
+- In a real project, train the model once, save the coefficients (\`np.save\`), and load them when the app starts, instead of training at import time.
+
+**Exercise 6.**
+
+\`\`\`python
+import random
+import time
+
+big = Store()
+rng = random.Random(6)
+batch = [
+    ReadingIn(code=f"S{c:02}", time=datetime(2026, 1, 1) + timedelta(hours=h), pm25=round(rng.uniform(2, 40), 1))
+    for c in range(1, 51) for h in range(24 * 90)
+]
+start = time.perf_counter()
+big.add(batch)
+print(f"{len(batch):,} readings added in {time.perf_counter() - start:.2f} s")
+
+
+def time_queries() -> float:
+    start = time.perf_counter()
+    for c in range(1, 51):
+        big.daily(f"S{c:02}", date(2026, 1, 15))
+    return time.perf_counter() - start
+
+
+def plan() -> str:
+    """How SQLite runs the daily query (looking inside the store, just for this experiment)."""
+    sql = "SELECT AVG(pm25) FROM readings WHERE code = ? AND time >= ? AND time < ?"
+    return big._db.execute("EXPLAIN QUERY PLAN " + sql, ("S01", "2026-01-15", "2026-01-16")).fetchall()[0][3]
+
+
+print(f"50 daily queries: {time_queries() * 1000:.0f} ms")
+print(plan())
+big._db.execute("CREATE INDEX idx_code_time ON readings (code, time)")
+print(f"50 daily queries: {time_queries() * 1000:.0f} ms")
+print(plan())
+\`\`\`
+
+On Adaeze's laptop:
+
+\`\`\`text
+108,000 readings added in 0.17 s
+50 daily queries: 201 ms
+SCAN readings
+50 daily queries: 1 ms
+SEARCH readings USING INDEX idx_code_time (code=? AND time>? AND time<?)
+\`\`\`
+
+\`executemany\` in one transaction adds 108,000 rows in a fraction of a second. Without an index, SQLite has to **scan** every row of the table for each query, which is O(n). The index on \`(code, time)\` keeps the rows sorted by sensor and then by time, so SQLite can **search** it, as you'd look up a word in a dictionary, in O(log n), and read just the 24 rows it needs. About 200 times faster, and the gap grows with the table. The order of the columns matters: this index also helps queries on \`code\` alone, but not queries on \`time\` alone. Indexes cost a little space and make inserts a little slower, so add them for the queries you actually run. In the \`Store\` itself, create the index in \`__init__\`, with \`CREATE INDEX IF NOT EXISTS\`.
+
+**Exercise 7.** The problems, roughly from worst to least bad:
+
+1. **\`pickle.loads\` of an upload.** Loading a pickle can run any code the person who made it chose, so anyone can take over the server with one request. Never unpickle data you didn't create yourself. Accept models in a safe format, such as plain numbers in JSON, or train them on the server.
+2. **SQL built with an f-string** (**SQL injection**). The code is pasted into the query, so a code can change the query. See below.
+3. **The key is written in the code**, so it's in Git, in every copy of the repository, and in every image built from it. Read it from the environment, and since this one has been committed, revoke it and make a new one.
+4. **The key is in the URL** (\`?key=...\`). URLs are saved in server logs, browser history and proxies. Send keys in a header.
+5. **\`!=\` compares the keys**, which can leak how many characters are right through timing. Use \`secrets.compare_digest\`.
+6. **A wrong key gets status 200**, which says "success" to every client and tool. Raise \`HTTPException(status_code=401)\`.
+7. **The traceback is sent to the client.** It shows file paths, code and sometimes data that help an attacker. Log the error on the server, and return a plain \`500\`. \`debug=True\` does the same for every error, so turn it off.
+8. **The upload has no key and no size limit**, so anyone can send anything, as big as they like.
+9. **The connection is shared between threads without a lock** (see Exercise 1), and the query returns all of a sensor's readings with no limit.
+
+Here's the injection, with three sensors in a test database:
+
+\`\`\`python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE readings (code TEXT, time TEXT, pm25 REAL)")
+db.executemany("INSERT INTO readings VALUES (?, ?, ?)", [
+    ("S01", "2026-03-01T08:00", 18.0), ("S02", "2026-03-01T08:00", 9.5), ("S03", "2026-03-01T08:00", 31.2),
+])
+code = "S01' OR '1'='1"
+print(db.execute(f"SELECT code, pm25 FROM readings WHERE code = '{code}'").fetchall())
+print(db.execute("SELECT code, pm25 FROM readings WHERE code = ?", (code,)).fetchall())
+\`\`\`
+
+\`\`\`text
+[('S01', 18.0), ('S02', 9.5), ('S03', 31.2)]
+[]
+\`\`\`
+
+The f-string turned the query into \`WHERE code = 'S01' OR '1'='1'\`, which is true for every row: the "code" read the whole table. With other text, it could change or delete data. With the \`?\` placeholder, the same text is just a code that no sensor has.
+
+**Exercise 8.** The \`pyproject.toml\` (with your own name and email):
+
+\`\`\`toml
+[project]
+name = "airwatch-api"
+version = "1.0.0"
+description = "Air-quality readings, reports and forecasts for airwatch"
+readme = "README.md"
+authors = [{ name = "Adaeze Okafor", email = "adaeze@example.org" }]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.115",
+    "numpy>=2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+\`\`\`
+
+\`.github/workflows/ci.yml\`:
+
+\`\`\`yaml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run ruff format --check
+      - run: uv run ruff check
+      - run: uv run pytest -q
+      - run: uv audit
+\`\`\`
+
+The last step checks the locked dependencies for known vulnerabilities. \`uv audit\` exits with an error when it finds one, so the workflow fails, and GitHub shows a red cross. It's still experimental; pip-audit is the established alternative. The \`Dockerfile\`, as in lesson 10.2, with the app in \`main.py\`:
+
+\`\`\`dockerfile
+FROM python:3.14-slim
+COPY --from=ghcr.io/astral-sh/uv:0.14 /uv /bin/uv
+
+WORKDIR /app
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
+
+COPY . .
+RUN uv sync --locked --no-dev
+
+RUN useradd --create-home airwatch
+USER airwatch
+
+EXPOSE 8000
+CMD ["/app/.venv/bin/fastapi", "run", "main.py", "--port", "8000"]
+\`\`\`
+
+The key is given when the container **starts**, not when the image is built: \`docker run -p 8000:8000 -e AIRWATCH_API_KEY=... airwatch-api\`, or from the hosting service's secret settings. A \`.dockerignore\` with \`.env\`, \`.venv\` and \`.git\` keeps local secrets and clutter out of the image, and \`.gitignore\` keeps \`.env\` out of Git. If a key ever does leak, revoke it and make a new one: deleting it from the code doesn't remove it from the history.
+
+**Where next?** You've built a tested, documented, fast and secure service, and you know how to ship it. Some ways to take it further: keep the data in a file (\`Store("airwatch.db")\`) or in PostgreSQL, add a \`/sensors\` endpoint with paging, draw the daily figures with matplotlib, or replace the forecast with a scikit-learn model trained on real data. The AI courses on ReactJav build on all of it.
+
+#### Key points
+
+- Make shared resources thread-safe: \`check_same_thread=False\` only with a lock, and transactions for batches.
+- Validate at the boundary with Pydantic and \`Query\` limits; limit batch and result sizes.
+- Get shared objects through \`Depends\`, so tests can swap them with \`dependency_overrides\`; give every test a fresh state.
+- Load-test with \`asyncio.gather\`, a \`Semaphore\` and \`httpx.ASGITransport\`.
+- Simple models with good features can beat complex ones; NumPy's \`lstsq\` fits a linear model.
+- Measure, then index: \`EXPLAIN QUERY PLAN\` shows SCAN or SEARCH.
+- Security: placeholders in SQL, secrets from the environment, keys in headers compared with \`compare_digest\`, no tracebacks for clients, never unpickle uploads.
+- Ship with a lockfile, CI that also audits dependencies, and a non-root container that gets its secrets when it starts.`,
+            lecture_notes: `#### Key points
+- \`sqlite3.connect(path, check_same_thread=False)\` plus a \`threading.Lock\`; \`with db:\` for a transaction; \`?\` placeholders; ISO time text sorts in time order.
+- \`StoreDep = Annotated[Store, Depends(get_store)]\`; \`dependencies=[Depends(require_key)]\`; \`secrets.compare_digest\`; \`HTTPException(401/404/422)\`.
+- pytest fixture with \`app.dependency_overrides[get_store] = lambda: fresh\`, \`yield\`, then \`.clear()\`; \`@pytest.mark.parametrize\`.
+- \`asyncio.Semaphore(5)\` with \`async with\`; \`asyncio.gather\`; \`httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=...)\`.
+- \`np.linalg.lstsq(F, y, rcond=None)\`; a column of ones for the intercept; \`Query(ge=..., le=...)\`.
+- \`EXPLAIN QUERY PLAN\`; \`CREATE INDEX ... ON readings (code, time)\`; SCAN O(n) vs SEARCH O(log n).
+- Security review: pickle, SQL injection, hard-coded keys, keys in URLs, \`==\` on secrets, wrong status codes, tracebacks, \`debug=True\`, missing auth and size limits.
+- \`uv audit\` (or pip-audit) in CI; \`docker run -e KEY=...\`; \`.dockerignore\`; revoke leaked secrets.
+
+#### Words to know
+- **Transaction:** a group of database changes that are saved together, or not at all.
+- **Dependency override:** in FastAPI, replacing a dependency with another one, usually in tests.
+- **SQL injection:** an attack where text sent by a user changes an SQL query, because the query was built by pasting the text in.
+- **Index (database):** a sorted structure that lets the database find rows without reading the whole table.
+- **Query plan:** the steps a database chooses to answer a query.
+- **Load test:** sending many requests to a service to see how it behaves under pressure.`,
+            duration_seconds: 3000,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pya_10_04',
+            section_id: 'sec_pya_10',
+            title: '10.4 Module 10 quiz',
+            type: 'quiz',
+            summary: 'Five questions on web APIs and shipping. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pya_46',
+                lesson_id: 'les_pya_10_04',
+                question: 'A request to a FastAPI endpoint sends hour=25 to a parameter declared as Query(ge=0, le=23). What happens?',
+                options: [
+                  'The endpoint runs anyway, and simply gets hour=23 instead',
+                  'The server crashes with a traceback',
+                  'FastAPI answers 422 before the endpoint runs',
+                  'FastAPI answers 404 Not Found',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pya_47',
+                lesson_id: 'les_pya_10_04',
+                question: 'Why do the capstone tests use app.dependency_overrides?',
+                options: [
+                  'To give each test its own fresh store',
+                  'To make the tests run in parallel',
+                  'Because TestClient can’t call real endpoints at all',
+                  'To skip the API key check in every test',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pya_48',
+                lesson_id: 'les_pya_10_04',
+                question: 'Why compare API keys with secrets.compare_digest instead of ==?',
+                options: [
+                  '== can’t compare two strings that have different lengths',
+                  'It takes the same time wherever the strings differ',
+                  'It also checks that the key hasn’t expired',
+                  'It stores the key in encrypted form',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pya_49',
+                lesson_id: 'les_pya_10_04',
+                question: 'What does a lockfile such as uv.lock record?',
+                options: [
+                  'Which files are locked for editing',
+                  'The passwords for the package index',
+                  'Which threads may use the database connection',
+                  'The exact version of every dependency',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pya_50',
+                lesson_id: 'les_pya_10_04',
+                question: 'A Dockerfile copies uv.lock and installs dependencies before copying the code. Why?',
+                options: [
+                  'Docker requires that order',
+                  'It makes the final image smaller, because layers are shared',
+                  'It runs the app as a non-root user',
+                  'Code changes then don’t reinstall every package',
                 ],
                 position: 5,
               },

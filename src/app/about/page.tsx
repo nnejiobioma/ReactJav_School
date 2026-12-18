@@ -38,7 +38,7 @@ export default function AboutPage() {
 
   const stats = [
     { value: '350,000+', label: 'Learners & Builders Using AI', icon: Users, color: 'var(--primary)' },
-    { value: '17 Courses', label: 'Beginner to AI Engineering Tracks', icon: Rocket, color: 'var(--success)' },
+    { value: '18 Courses', label: 'Beginner to AI Engineering Tracks', icon: Rocket, color: 'var(--success)' },
     { value: '54+', label: 'Global AI Hubs & Learning Pods', icon: Globe, color: 'var(--primary)' },
     { value: 'One Pass', label: 'Every Course, One Payment', icon: HeartHandshake, color: 'var(--warning)' },
   ];
