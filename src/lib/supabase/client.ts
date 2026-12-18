@@ -150,7 +150,7 @@ const STORAGE_KEYS = {
   ENROLLMENTS: 'reactjav_enrollments_v2',
   QUIZ_SUBMISSIONS: 'reactjav_quiz_submissions_v2',
   // v3: exams without answers (grading happens on the server)
-  CBT_EXAMS: 'reactjav_cbt_exams_ai_v17',
+  CBT_EXAMS: 'reactjav_cbt_exams_ai_v18',
   CBT_ATTEMPTS: 'reactjav_cbt_attempts_ai_v3',
   LIVE_ROOMS: 'reactjav_live_rooms_ai_v2',
   LIVE_MESSAGES: 'reactjav_live_messages_ai_v2',

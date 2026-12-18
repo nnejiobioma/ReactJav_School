@@ -12,6 +12,246 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_pyi_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "A list comprehension builds a new list from each item. Covered in Module 1."
+  },
+  "q_pyi_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "*args collects extra positional arguments into a tuple. Covered in Module 2."
+  },
+  "q_pyi_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "obj.method() passes obj as self. Covered in Module 3."
+  },
+  "q_pyi_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "Dataclasses save writing the same methods by hand. Covered in Module 4."
+  },
+  "q_pyi_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "raise ValueError(\"...\") signals a problem. Covered in Module 5."
+  },
+  "q_pyi_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "pytest runs test functions and reports failures. Covered in Module 6."
+  },
+  "q_pyi_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "Generators are lazy, so they save memory. Covered in Module 7."
+  },
+  "q_pyi_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "json.loads turns JSON text into Python data. Covered in Modules 8 and 10."
+  },
+  "q_pyi_pre_9": {
+    "correct_option_index": 0,
+    "explanation": "uv and other tools read it. Covered in Module 9."
+  },
+  "q_pyi_pre_10": {
+    "correct_option_index": 1,
+    "explanation": "Building SQL from input allows SQL injection. Covered in Module 10."
+  },
+  "q_pyi_01": {
+    "correct_option_index": 0,
+    "explanation": "A dictionary comprehension: key: value for each item."
+  },
+  "q_pyi_02": {
+    "correct_option_index": 1,
+    "explanation": "A starred name collects the remaining items into a list."
+  },
+  "q_pyi_03": {
+    "correct_option_index": 2,
+    "explanation": "Without strict=True, zip silently stops at the shortest."
+  },
+  "q_pyi_04": {
+    "correct_option_index": 3,
+    "explanation": "The formatter never changes what the code does."
+  },
+  "q_pyi_05": {
+    "correct_option_index": 0,
+    "explanation": "Empty collections are falsy."
+  },
+  "q_pyi_06": {
+    "correct_option_index": 1,
+    "explanation": "Parameters after a bare * are keyword-only."
+  },
+  "q_pyi_07": {
+    "correct_option_index": 2,
+    "explanation": "The key function returns the value to compare."
+  },
+  "q_pyi_08": {
+    "correct_option_index": 3,
+    "explanation": "The returned function keeps access to the enclosing variables."
+  },
+  "q_pyi_09": {
+    "correct_option_index": 0,
+    "explanation": "A decorator replaces the function with whatever it returns."
+  },
+  "q_pyi_10": {
+    "correct_option_index": 1,
+    "explanation": "Type hints are checked by tools such as Pyright, not at run time."
+  },
+  "q_pyi_11": {
+    "correct_option_index": 3,
+    "explanation": "Book(\"Beloved\") creates the object and runs __init__."
+  },
+  "q_pyi_12": {
+    "correct_option_index": 0,
+    "explanation": "Lookups check the instance first, then the class."
+  },
+  "q_pyi_13": {
+    "correct_option_index": 1,
+    "explanation": "For example, a setter that rejects negative copies."
+  },
+  "q_pyi_14": {
+    "correct_option_index": 2,
+    "explanation": "Class methods are often alternative constructors, such as Book.from_line(...)."
+  },
+  "q_pyi_15": {
+    "correct_option_index": 3,
+    "explanation": "Assignment never copies; a is b is True."
+  },
+  "q_pyi_16": {
+    "correct_option_index": 1,
+    "explanation": "Extend the parent’s set-up rather than copying it."
+  },
+  "q_pyi_17": {
+    "correct_option_index": 2,
+    "explanation": "Composition: an object has other objects, and delegates to them."
+  },
+  "q_pyi_18": {
+    "correct_option_index": 3,
+    "explanation": "Python then tries the other object’s __eq__, and finally falls back to identity."
+  },
+  "q_pyi_19": {
+    "correct_option_index": 0,
+    "explanation": "A plain mutable default would be shared, and dataclasses refuse it."
+  },
+  "q_pyi_20": {
+    "correct_option_index": 1,
+    "explanation": "Frozen dataclasses are read-only, and hashable."
+  },
+  "q_pyi_21": {
+    "correct_option_index": 0,
+    "explanation": "finally runs in every case, even after a return."
+  },
+  "q_pyi_22": {
+    "correct_option_index": 1,
+    "explanation": "The traceback shows both, with \"direct cause\"."
+  },
+  "q_pyi_23": {
+    "correct_option_index": 2,
+    "explanation": "It is a kind of both parent classes."
+  },
+  "q_pyi_24": {
+    "correct_option_index": 3,
+    "explanation": "Lower it with logging.basicConfig(level=logging.INFO)."
+  },
+  "q_pyi_25": {
+    "correct_option_index": 0,
+    "explanation": "The program carries on, and the log keeps the full details."
+  },
+  "q_pyi_26": {
+    "correct_option_index": 1,
+    "explanation": "Discovery is by name: no classes or registration needed."
+  },
+  "q_pyi_27": {
+    "correct_option_index": 2,
+    "explanation": "Add match=\"...\" to check the message too."
+  },
+  "q_pyi_28": {
+    "correct_option_index": 3,
+    "explanation": "A test asks for a fixture by naming it as a parameter."
+  },
+  "q_pyi_29": {
+    "correct_option_index": 0,
+    "explanation": "Each case is reported as its own test."
+  },
+  "q_pyi_30": {
+    "correct_option_index": 1,
+    "explanation": "Red, green, refactor: the new test must fail for the expected reason."
+  },
+  "q_pyi_31": {
+    "correct_option_index": 0,
+    "explanation": "zip returns an iterator, which the first list() used up."
+  },
+  "q_pyi_32": {
+    "correct_option_index": 1,
+    "explanation": "The body runs up to each yield as values are requested."
+  },
+  "q_pyi_33": {
+    "correct_option_index": 2,
+    "explanation": "Sort by the same key first."
+  },
+  "q_pyi_34": {
+    "correct_option_index": 3,
+    "explanation": "A list of (item, count) pairs, most common first."
+  },
+  "q_pyi_35": {
+    "correct_option_index": 0,
+    "explanation": "Cached results must depend only on the arguments, which are used as dictionary keys."
+  },
+  "q_pyi_36": {
+    "correct_option_index": 1,
+    "explanation": ".name is books.csv, .suffix is .csv and .parent is data."
+  },
+  "q_pyi_37": {
+    "correct_option_index": 2,
+    "explanation": "JSON writes true, false and null, always in double quotes."
+  },
+  "q_pyi_38": {
+    "correct_option_index": 3,
+    "explanation": "For example, \"Half of a Yellow Sun, a novel\"."
+  },
+  "q_pyi_39": {
+    "correct_option_index": 0,
+    "explanation": "timedelta handles month lengths and leap years."
+  },
+  "q_pyi_40": {
+    "correct_option_index": 1,
+    "explanation": "Exactly two capital letters, then exactly four digits."
+  },
+  "q_pyi_41": {
+    "correct_option_index": 3,
+    "explanation": "Modules are cached in sys.modules after the first import."
+  },
+  "q_pyi_42": {
+    "correct_option_index": 0,
+    "explanation": "The script’s own folder is searched first."
+  },
+  "q_pyi_43": {
+    "correct_option_index": 1,
+    "explanation": "pyproject.toml says what is needed; uv.lock says exactly what was installed."
+  },
+  "q_pyi_44": {
+    "correct_option_index": 2,
+    "explanation": "Flags take no value."
+  },
+  "q_pyi_45": {
+    "correct_option_index": 3,
+    "explanation": "Any other code means something went wrong; argparse uses 2 for bad arguments."
+  },
+  "q_pyi_46": {
+    "correct_option_index": 0,
+    "explanation": "For success codes it does nothing."
+  },
+  "q_pyi_47": {
+    "correct_option_index": 1,
+    "explanation": "Code is shared and committed; a leaked key must be revoked."
+  },
+  "q_pyi_48": {
+    "correct_option_index": 2,
+    "explanation": "The fake function receives each request and returns a ready-made response."
+  },
+  "q_pyi_49": {
+    "correct_option_index": 3,
+    "explanation": "Values go through placeholders, never into the SQL text."
+  },
+  "q_pyi_50": {
+    "correct_option_index": 0,
+    "explanation": "A transaction: all or nothing."
+  },
   "q_pyb_pre_1": {
     "correct_option_index": 0,
     "explanation": "Installing Python means installing the interpreter. Covered in Module 1."
@@ -3763,6 +4003,206 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "pyi_q_01": {
+    "correct_option_index": 0,
+    "explanation": "The filter keeps 0, 2 and 4, then each is squared."
+  },
+  "pyi_q_02": {
+    "correct_option_index": 2,
+    "explanation": "enumerate gives (number, item) pairs from start."
+  },
+  "pyi_q_03": {
+    "correct_option_index": 2,
+    "explanation": "When merging, the later dictionary wins for shared keys."
+  },
+  "pyi_q_04": {
+    "correct_option_index": 3,
+    "explanation": "Unsafe fixes also need --unsafe-fixes."
+  },
+  "pyi_q_05": {
+    "correct_option_index": 3,
+    "explanation": "get returns the default instead of raising KeyError."
+  },
+  "pyi_q_06": {
+    "correct_option_index": 1,
+    "explanation": "Extra positional arguments form a tuple; extra keywords form a dict."
+  },
+  "pyi_q_07": {
+    "correct_option_index": 2,
+    "explanation": "Wrap it in list() to see the values."
+  },
+  "pyi_q_08": {
+    "correct_option_index": 3,
+    "explanation": "Without it, assignment creates a new local variable."
+  },
+  "pyi_q_09": {
+    "correct_option_index": 2,
+    "explanation": "Without it, f.__name__ becomes \"wrapper\"."
+  },
+  "pyi_q_10": {
+    "correct_option_index": 3,
+    "explanation": "Since Python 3.10, | joins types in a hint."
+  },
+  "pyi_q_11": {
+    "correct_option_index": 2,
+    "explanation": "Python passes the object as the first argument."
+  },
+  "pyi_q_12": {
+    "correct_option_index": 3,
+    "explanation": "The instance attribute hides the class attribute for b alone."
+  },
+  "pyi_q_13": {
+    "correct_option_index": 0,
+    "explanation": "A property without a setter is read-only."
+  },
+  "pyi_q_14": {
+    "correct_option_index": 1,
+    "explanation": "An alternative constructor that returns cls(...)."
+  },
+  "pyi_q_15": {
+    "correct_option_index": 2,
+    "explanation": "A single underscore is the usual way to mark internal names."
+  },
+  "pyi_q_16": {
+    "correct_option_index": 3,
+    "explanation": "An instance of a subclass is also an instance of its parent."
+  },
+  "pyi_q_17": {
+    "correct_option_index": 0,
+    "explanation": "TypeError: Can’t instantiate abstract class ..."
+  },
+  "pyi_q_18": {
+    "correct_option_index": 1,
+    "explanation": "If there is no __str__, Python falls back to __repr__."
+  },
+  "pyi_q_19": {
+    "correct_option_index": 2,
+    "explanation": "Objects compare like tuples of their fields."
+  },
+  "pyi_q_20": {
+    "correct_option_index": 3,
+    "explanation": ".name is the name; .value is the value that auto() chose."
+  },
+  "pyi_q_21": {
+    "correct_option_index": 0,
+    "explanation": "The first matching clause wins, so put specific exceptions first."
+  },
+  "pyi_q_22": {
+    "correct_option_index": 1,
+    "explanation": "Useful after cleaning up, or logging, when the caller should still see the error."
+  },
+  "pyi_q_23": {
+    "correct_option_index": 2,
+    "explanation": "Step Over (F10) runs the call without stopping inside it."
+  },
+  "pyi_q_24": {
+    "correct_option_index": 3,
+    "explanation": "Logging also groups messages with the same template."
+  },
+  "pyi_q_25": {
+    "correct_option_index": 2,
+    "explanation": "Libraries log; applications configure."
+  },
+  "pyi_q_26": {
+    "correct_option_index": 1,
+    "explanation": "approx allows a tiny tolerance."
+  },
+  "pyi_q_27": {
+    "correct_option_index": 2,
+    "explanation": "pytest finds conftest.py automatically."
+  },
+  "pyi_q_28": {
+    "correct_option_index": 3,
+    "explanation": "tmp_path is a pathlib.Path to a new temporary folder."
+  },
+  "pyi_q_29": {
+    "correct_option_index": 0,
+    "explanation": "Coverage measures what ran, not the quality of the assertions."
+  },
+  "pyi_q_30": {
+    "correct_option_index": 1,
+    "explanation": "--lf runs only the tests that failed last time."
+  },
+  "pyi_q_31": {
+    "correct_option_index": 2,
+    "explanation": "It calls iter() once, then next() until StopIteration."
+  },
+  "pyi_q_32": {
+    "correct_option_index": 3,
+    "explanation": "The generator yields each value in turn."
+  },
+  "pyi_q_33": {
+    "correct_option_index": 0,
+    "explanation": "Lazy evaluation: values are produced one at a time."
+  },
+  "pyi_q_34": {
+    "correct_option_index": 1,
+    "explanation": "islice takes part of any iterator, even an endless one."
+  },
+  "pyi_q_35": {
+    "correct_option_index": 2,
+    "explanation": "defaultdict calls list() to make the missing value."
+  },
+  "pyi_q_36": {
+    "correct_option_index": 3,
+    "explanation": "glob looks only in the folder itself."
+  },
+  "pyi_q_37": {
+    "correct_option_index": 0,
+    "explanation": "json.loads works on a string instead of a file."
+  },
+  "pyi_q_38": {
+    "correct_option_index": 1,
+    "explanation": "Python refuses to mix datetimes with and without time zones."
+  },
+  "pyi_q_39": {
+    "correct_option_index": 2,
+    "explanation": "%d is the day and %m is the month."
+  },
+  "pyi_q_40": {
+    "correct_option_index": 3,
+    "explanation": "Every whitespace character or hyphen is replaced with nothing."
+  },
+  "pyi_q_41": {
+    "correct_option_index": 0,
+    "explanation": "The dot means \"this package\": a relative import."
+  },
+  "pyi_q_42": {
+    "correct_option_index": 1,
+    "explanation": "uv add --dev is for tools such as pytest and Ruff."
+  },
+  "pyi_q_43": {
+    "correct_option_index": 2,
+    "explanation": "This is an entry point."
+  },
+  "pyi_q_44": {
+    "correct_option_index": 3,
+    "explanation": "set_defaults(func=...) attaches a function to each subcommand."
+  },
+  "pyi_q_45": {
+    "correct_option_index": 0,
+    "explanation": "Then redirecting the output with > doesn’t hide the errors."
+  },
+  "pyi_q_46": {
+    "correct_option_index": 1,
+    "explanation": "5xx codes are server problems; 4xx codes are problems with the request."
+  },
+  "pyi_q_47": {
+    "correct_option_index": 2,
+    "explanation": "Spaces and commas must be encoded in URLs."
+  },
+  "pyi_q_48": {
+    "correct_option_index": 3,
+    "explanation": "GROUP BY splits the rows into groups, and COUNT counts each group."
+  },
+  "pyi_q_49": {
+    "correct_option_index": 0,
+    "explanation": "with db: commits on success and rolls back on an exception."
+  },
+  "pyi_q_50": {
+    "correct_option_index": 1,
+    "explanation": "SQLite leaves foreign key checks off unless they are turned on for each connection."
+  },
   "pyb_q_01": {
     "correct_option_index": 2,
     "explanation": "pwd prints the current directory."
