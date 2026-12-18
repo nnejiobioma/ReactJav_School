@@ -172,12 +172,12 @@
     "cta_secondary_text": "View Tuition & Sponsorships"
   },
   "footer": {
-    "brand_tagline": "World-class AI skill development academy powered by ReactJav. Built to empower learners worldwide with practical mastery in AI Prompting, Data Annotation, AI Basics, and Large Language Models.",
-    "mission_badge": "MASTER AI SKILLS",
-    "copyright_text": "© 2026 ReactJav AI Academy. All rights reserved. • Global Quality, Accessible AI Education.",
-    "alliance_1": "Global AI Education Partner",
-    "alliance_2": "Learn online, from anywhere",
-    "alliance_3": "Enterprise Verified AI Credentials"
+    "brand_tagline": "Practical online courses in AI and Python, with final tests, certificates and 1-on-1 tutoring when you want it.",
+    "mission_badge": "Learn AI skills",
+    "copyright_text": "© 2026 ReactJav AI Academy. All rights reserved.",
+    "alliance_1": "Learn online, at your own pace",
+    "alliance_2": "Certificates anyone can check",
+    "alliance_3": "1-on-1 tutoring for all ages"
   },
   "tutoring_hero": {
     "badge": "ReactJav AI Academy • Direct 1-on-1 Tutoring",
