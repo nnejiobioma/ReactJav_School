@@ -180,7 +180,7 @@ export default function AdminCourseOutlineModal({
   );
 
   return (
-    <div
+    <div className="modal-overlay"
       style={{
         position: 'fixed',
         inset: 0,

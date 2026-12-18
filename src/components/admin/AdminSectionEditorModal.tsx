@@ -81,7 +81,7 @@ export default function AdminSectionEditorModal({
   };
 
   return (
-    <div
+    <div className="modal-overlay"
       style={{
         position: 'fixed',
         inset: 0,

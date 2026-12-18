@@ -343,7 +343,7 @@ export default function CBTExamCenterPage() {
 
       {/* Pre-Exam Instructions Modal */}
       {selectedExamForModal && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0,0,0,0.65)',

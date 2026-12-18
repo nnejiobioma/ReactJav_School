@@ -327,7 +327,7 @@ export default function CBTResultPage() {
 
       {/* Official CBT Result Slip Modal */}
       {showSlipModal && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0,0,0,0.85)',

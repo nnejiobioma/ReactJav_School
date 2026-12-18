@@ -32,6 +32,8 @@ export default function CookieConsentBanner() {
         transform: 'translateX(-50%)',
         width: 'calc(100% - 2.5rem)',
         maxWidth: '860px',
+        maxHeight: 'calc(100dvh - 2.5rem)',
+        overflowY: 'auto',
         zIndex: 9990,
         background: 'var(--bg-surface)',
         border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',

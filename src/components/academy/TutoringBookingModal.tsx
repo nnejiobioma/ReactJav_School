@@ -29,7 +29,7 @@ export default function TutoringBookingModal({ initialTrack, isOpen, onClose }: 
   if (!isOpen) return null;
 
   return (
-    <div
+    <div className="modal-overlay"
       style={{
         position: 'fixed',
         inset: 0,

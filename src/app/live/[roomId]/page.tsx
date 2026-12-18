@@ -2628,7 +2628,7 @@ videoElement.srcObject = displayStream;`,
 
       {/* Modal 1: Recording Saved Dialog */}
       {showRecordingModal && savedRecordingInfo && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0, 0, 0, 0.75)',
@@ -2760,7 +2760,7 @@ videoElement.srcObject = displayStream;`,
 
       {/* Modal 2: Breakout Rooms Manager */}
       {showBreakoutModal && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0, 0, 0, 0.75)',

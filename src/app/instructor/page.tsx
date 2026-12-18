@@ -919,7 +919,7 @@ export default function InstructorDashboardPage() {
         {/* MODAL: CREATE CATALOG COURSE                             */}
         {/* ======================================================== */}
         {showCreateModal && (
-          <div style={{
+          <div className="modal-overlay" style={{
             position: 'fixed',
             inset: 0,
             background: 'rgba(0,0,0,0.8)',
@@ -1076,7 +1076,7 @@ export default function InstructorDashboardPage() {
         {/* MODAL: CREATE 1-ON-1 DIRECT LEARNING TRACK               */}
         {/* ======================================================== */}
         {showCreateTrackModal && (
-          <div style={{
+          <div className="modal-overlay" style={{
             position: 'fixed',
             inset: 0,
             background: 'rgba(0,0,0,0.8)',
