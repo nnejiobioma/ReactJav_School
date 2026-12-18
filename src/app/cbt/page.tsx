@@ -16,12 +16,46 @@ import {
   FileText, 
   Sparkles,
   ArrowRight,
-  UserCheck
+  UserCheck,
+  Lock
 } from 'lucide-react';
-import { CBTExam, CBTAttempt, Profile } from '@/types';
+import { CBTExam, CBTAttempt, Course, Profile } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import { formatDuration } from '@/lib/utils';
 import AccessGuard from '@/components/auth/AccessGuard';
+
+const STAFF_ROLES = ['admin', 'super_admin', 'instructor'];
+
+/** Whether a test can be started, and if not, why and where to go instead. */
+type ExamStatus =
+  | { open: true }
+  | { open: false; reason: 'checking' }
+  | { open: false; reason: 'pass'; href: string }
+  | { open: false; reason: 'unfinished'; course: Course; completed: number; total: number; href: string };
+
+function getExamStatus(exam: CBTExam, user: Profile | null, courses: Course[] | null): ExamStatus {
+  if (!courses) return { open: false, reason: 'checking' };
+  if (user && STAFF_ROLES.includes(user.role)) return { open: true };
+  const course = courses.find((c) => c.final_exam_id === exam.id);
+  if (!course) {
+    return LocalDataService.hasAllCourseAccess(user) ? { open: true } : { open: false, reason: 'pass', href: '/subscribe' };
+  }
+  if (!LocalDataService.hasCourseAccess(user, course)) {
+    return { open: false, reason: 'pass', href: `/subscribe?courseId=${course.id}` };
+  }
+  const lessonIds = LocalDataService.getCourseLessonIds(course);
+  const progress = user ? LocalDataService.getProgress(user.id) : {};
+  const next = lessonIds.find((id) => !progress[id]?.is_completed);
+  if (!next) return { open: true };
+  return {
+    open: false,
+    reason: 'unfinished',
+    course,
+    completed: lessonIds.length - lessonIds.filter((id) => !progress[id]?.is_completed).length,
+    total: lessonIds.length,
+    href: `/learn/${course.id}/${next}`,
+  };
+}
 
 export default function CBTExamCenterPage() {
   const router = useRouter();
@@ -29,6 +63,9 @@ export default function CBTExamCenterPage() {
   const [exams, setExams] = useState<CBTExam[]>([]);
   const [attempts, setAttempts] = useState<CBTAttempt[]>([]);
   const [selectedExamForModal, setSelectedExamForModal] = useState<CBTExam | null>(null);
+  // Each course's final test opens only once that course is finished
+  const [courses, setCourses] = useState<Course[] | null>(null);
+  const [, setProgressVersion] = useState(0);
 
   useEffect(() => {
     const user = LocalDataService.getCurrentUser();
@@ -37,6 +74,21 @@ export default function CBTExamCenterPage() {
     if (user) {
       setAttempts(LocalDataService.getCBTAttempts(user.id));
     }
+    let cancelled = false;
+    LocalDataService.loadCourseCatalog()
+      .catch(() => [] as Course[])
+      .then((catalog) => {
+        if (!cancelled) setCourses(catalog.length ? catalog : LocalDataService.getCourses());
+      });
+    // Lessons finished on another device
+    if (user) {
+      LocalDataService.fetchProgressFromSupabase(user.id)
+        .then(() => { if (!cancelled) setProgressVersion((v) => v + 1); })
+        .catch(() => {});
+    }
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleStartExam = (examId: string) => {
@@ -177,6 +229,7 @@ export default function CBTExamCenterPage() {
             const diffClass = difficultyClass[exam.difficulty] || 'badge-primary';
             const userAttempts = attempts.filter((a) => a.exam_id === exam.id);
             const highestScore = userAttempts.length > 0 ? Math.max(...userAttempts.map((a) => a.score)) : null;
+            const status = getExamStatus(exam, currentUser, courses);
 
             return (
               <div
@@ -257,14 +310,35 @@ export default function CBTExamCenterPage() {
                     </div>
                   )}
 
-                  <button
-                    onClick={() => setSelectedExamForModal(exam)}
-                    className="btn btn-primary"
-                    style={{ width: '100%' }}
-                  >
-                    <Play size={16} />
-                    <span>Enter Examination Hall</span>
-                  </button>
+                  {status.open ? (
+                    <button
+                      onClick={() => setSelectedExamForModal(exam)}
+                      className="btn btn-primary"
+                      style={{ width: '100%' }}
+                    >
+                      <Play size={16} />
+                      <span>Enter Examination Hall</span>
+                    </button>
+                  ) : status.reason === 'checking' ? (
+                    <button type="button" className="btn btn-secondary" style={{ width: '100%' }} disabled>
+                      <span>Checking…</span>
+                    </button>
+                  ) : (
+                    <div data-testid="exam-locked">
+                      <p style={{ display: 'flex', alignItems: 'flex-start', gap: '0.45rem', fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.45, margin: '0 0 0.75rem' }}>
+                        <Lock size={15} style={{ flexShrink: 0, marginTop: '0.15rem' }} aria-hidden="true" />
+                        <span>
+                          {status.reason === 'unfinished'
+                            ? <>Locked until you finish <strong>{status.course.title}</strong> ({status.completed} of {status.total} lessons done).</>
+                            : <>Locked. This test is included in a course pass.</>}
+                        </span>
+                      </p>
+                      <Link href={status.href} className="btn btn-secondary" style={{ width: '100%' }}>
+                        <span>{status.reason === 'unfinished' ? 'Continue the course' : 'Get a course pass'}</span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </div>
             );
