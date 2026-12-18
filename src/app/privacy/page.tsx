@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { PRIVACY_POLICY_LAST_UPDATED } from '@/lib/privacyPolicy';
 
-const LAST_UPDATED = '18 December 2026';
+const LAST_UPDATED = PRIVACY_POLICY_LAST_UPDATED;
 const EMAIL = 'reactjav@gmail.com';
 
 const contents = [

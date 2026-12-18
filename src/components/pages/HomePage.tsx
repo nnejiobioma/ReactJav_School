@@ -15,10 +15,9 @@ import { BlogPost, Course, Profile, SiteContentConfig } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import { useSiteData } from '@/components/common/SiteDataProvider';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
-import { 
-  Sparkles, 
-  Mail 
-} from 'lucide-react';
+import { Sparkles } from 'lucide-react';
+import WhatsAppIcon from '@/components/common/WhatsAppIcon';
+import { getTutoringWhatsAppUrl } from '@/data/academyTracks';
 
 export default function HomePage({
   initialCourses,
@@ -100,12 +99,12 @@ export default function HomePage({
           boxShadow: 'var(--shadow-md)',
         }}>
           <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.25rem 0.65rem' }}>
-                {siteContent.direct_tutoring?.badge || '1-on-1 Direct Tutoring'}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+              <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.25rem 0.65rem', whiteSpace: 'nowrap' }}>
+                {siteContent.direct_tutoring?.badge || '1-on-1 tutoring'}
               </span>
               <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-                {siteContent.direct_tutoring?.eyebrow || 'ReactJav Academy Tracks & Learning Pathways'}
+                {siteContent.direct_tutoring?.eyebrow || 'Live lessons with your own tutor'}
               </span>
             </div>
 
@@ -118,7 +117,7 @@ export default function HomePage({
                 lineHeight: 1.15,
                 margin: 0,
               }}>
-                {siteContent.direct_tutoring?.title || 'Prefer Dedicated 1-on-1 Mentorship?'}
+                {siteContent.direct_tutoring?.title || 'Prefer learning with a personal tutor?'}
               </h2>
               <p style={{
                 fontSize: '1.05rem',
@@ -127,7 +126,7 @@ export default function HomePage({
                 maxWidth: '780px',
                 margin: 0,
               }}>
-                {siteContent.direct_tutoring?.description || 'Explore our tiered Academy Tracks modeled for students aged 5 to adult. From foundational computational logic to full-stack web and mobile application deployment, every session is a private, live screen-pairing experience with an expert mentor.'}
+                {siteContent.direct_tutoring?.description || 'One-hour live online lessons, one learner at a time, for ages 5 and up. Choose a track, send a request, and we will contact you to arrange lesson times.'}
               </p>
             </div>
 
@@ -145,10 +144,10 @@ export default function HomePage({
               }}>
                 <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>👶 🧠</div>
                 <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)' }}>
-                  {siteContent.direct_tutoring?.zone_1_title || 'Zone 01: Foundation & Explorer'}
+                  {siteContent.direct_tutoring?.zone_1_title || 'Starting out'}
                 </div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.35rem', lineHeight: 1.5 }}>
-                  {siteContent.direct_tutoring?.zone_1_desc || 'Junior Dev (Ages 5–10), Computational Logic, Python Engineering & AI Literacy.'}
+                  {siteContent.direct_tutoring?.zone_1_desc || 'Junior Dev Track (ages 5–10), Logic & Problem Solving, and Python Programming.'}
                 </div>
               </div>
 
@@ -160,10 +159,10 @@ export default function HomePage({
               }}>
                 <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>🌐 📱</div>
                 <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)' }}>
-                  {siteContent.direct_tutoring?.zone_2_title || 'Zone 02: Builder & Professional'}
+                  {siteContent.direct_tutoring?.zone_2_title || 'Building real projects'}
                 </div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.35rem', lineHeight: 1.5 }}>
-                  {siteContent.direct_tutoring?.zone_2_desc || 'Web Architecture, Mobile App Dev, UI/UX Design & Workforce Readiness pathways.'}
+                  {siteContent.direct_tutoring?.zone_2_desc || 'Web Development, App Development, Digital Design, and Working as a Developer.'}
                 </div>
               </div>
 
@@ -175,10 +174,10 @@ export default function HomePage({
               }}>
                 <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>🛠️ 🎯</div>
                 <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)' }}>
-                  {siteContent.direct_tutoring?.zone_3_title || 'Bespoke Custom Roadmaps'}
+                  {siteContent.direct_tutoring?.zone_3_title || 'Build your own track'}
                 </div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.35rem', lineHeight: 1.5 }}>
-                  {siteContent.direct_tutoring?.zone_3_desc || 'Build-your-own track tailored for school syllabus, hackathons, or career milestones.'}
+                  {siteContent.direct_tutoring?.zone_3_desc || 'Tell us what the learner wants to learn, such as schoolwork or a project, and we plan the lessons around it.'}
                 </div>
               </div>
             </div>
@@ -202,11 +201,13 @@ export default function HomePage({
                 }}
               >
                 <Sparkles size={16} />
-                <span>{siteContent.direct_tutoring?.cta_primary_text || 'Explore Academy Tracks & Pathways'}</span>
+                <span>{siteContent.direct_tutoring?.cta_primary_text || 'See the tutoring tracks'}</span>
               </Link>
 
-              <Link
-                href="/contact?department=tutoring"
+              <a
+                href={getTutoringWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn btn-secondary"
                 style={{
                   padding: '0.85rem 1.5rem',
@@ -219,9 +220,9 @@ export default function HomePage({
                   textDecoration: 'none',
                 }}
               >
-                <Mail size={16} color="var(--accent-emerald)" />
-                <span>{siteContent.direct_tutoring?.cta_whatsapp_text === 'Chat With Academy Team' ? 'Contact for Direct Tutoring' : (siteContent.direct_tutoring?.cta_whatsapp_text || 'Contact for Direct Tutoring')}</span>
-              </Link>
+                <WhatsAppIcon size={16} color="#25D366" />
+                <span>{siteContent.direct_tutoring?.cta_whatsapp_text || 'Chat on WhatsApp'}</span>
+              </a>
             </div>
           </div>
         </div>

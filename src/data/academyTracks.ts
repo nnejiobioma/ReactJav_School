@@ -232,22 +232,16 @@ export function withCurrentTrackText(tracks: AcademyTrack[]): AcademyTrack[] {
   });
 }
 
-export const TUTORING_WHATSAPP_NUMBER = '+3580465695068';
-export const TUTORING_WHATSAPP_DISPLAY = '+358 0465695068';
-
-/** A WhatsApp chat link to ReactJav with the message already typed in. */
-export function getWhatsAppUrl(message: string, customNumber?: string): string {
-  const rawNumber = customNumber || TUTORING_WHATSAPP_NUMBER;
-  let cleanNumber = rawNumber.trim().replace(/[\s\-()]/g, '');
-  if (!cleanNumber.startsWith('+')) {
-    cleanNumber = `+${cleanNumber}`;
-  }
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+/**
+ * Link that opens a WhatsApp chat with ReactJav. The number itself is kept on
+ * the server (src/app/whatsapp/route.ts), so it is never shown on the site.
+ */
+export function getWhatsAppUrl(): string {
+  return '/whatsapp';
 }
 
-export function getTutoringWhatsAppUrl(trackName?: string, customNumber?: string): string {
-  const message = trackName
-    ? `Hello ReactJav 👋 I'm interested in 1-on-1 tutoring (${trackName}). Could you tell me more about lesson times and how to enrol?`
-    : `Hello ReactJav 👋 I'd like to know more about 1-on-1 tutoring. Which track would suit our learner, and when are lessons available?`;
-  return getWhatsAppUrl(message, customNumber);
+export function getTutoringWhatsAppUrl(trackName?: string): string {
+  const params = new URLSearchParams({ topic: 'tutoring' });
+  if (trackName) params.set('track', trackName);
+  return `/whatsapp?${params.toString()}`;
 }

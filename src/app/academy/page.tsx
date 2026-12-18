@@ -5,7 +5,8 @@ import type React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, MessageCircle, Pencil, Video } from 'lucide-react';
-import { AcademyTrack } from '@/data/academyTracks';
+import { AcademyTrack, getTutoringWhatsAppUrl } from '@/data/academyTracks';
+import WhatsAppIcon from '@/components/common/WhatsAppIcon';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';
 import { LocalDataService } from '@/lib/supabase/client';
 import { useSiteData } from '@/components/common/SiteDataProvider';
@@ -191,6 +192,9 @@ export default function AcademyPage() {
           <Link href="/contact?department=tutoring" className="btn btn-secondary" style={{ gap: '0.5rem' }}>
             <MessageCircle size={16} aria-hidden="true" /> Ask a question
           </Link>
+          <a href={getTutoringWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ gap: '0.5rem' }}>
+            <WhatsAppIcon size={16} color="#25D366" /> Chat on WhatsApp
+          </a>
         </div>
       </header>
 
@@ -281,6 +285,9 @@ export default function AcademyPage() {
           <Link href="/contact?department=tutoring" className="btn btn-secondary" style={{ gap: '0.5rem' }}>
             <MessageCircle size={16} aria-hidden="true" /> Ask a question
           </Link>
+          <a href={getTutoringWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ gap: '0.5rem' }}>
+            <WhatsAppIcon size={16} color="#25D366" /> Chat on WhatsApp
+          </a>
         </div>
       </section>
 

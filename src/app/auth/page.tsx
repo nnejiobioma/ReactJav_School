@@ -23,6 +23,7 @@ import { LocalDataService } from '@/lib/supabase/client';
 import { Profile, Course } from '@/types';
 import { hasAcceptedCookies, acceptCookies } from '@/lib/cookies';
 import { isFirebaseConfigured } from '@/lib/firebase/env';
+import { needsPrivacyAcceptance } from '@/lib/privacyPolicy';
 
 /*
  * The Firebase and Supabase SDKs load when this page opens (or on first use),
@@ -215,7 +216,7 @@ function AuthContent() {
         loadCurrentUser();
 
         // If existing user has not accepted the Privacy Policy, let the PrivacyPolicyPopup appear immediately
-        if (res.user && res.user.privacy_accepted !== true) {
+        if (res.user && needsPrivacyAcceptance(res.user)) {
           setIsSubmitting(false);
           return;
         }
@@ -387,7 +388,7 @@ function AuthContent() {
       setToastMessage('Signed in with Google successfully!');
       loadCurrentUser();
 
-      if (res.user && res.user.privacy_accepted !== true) {
+      if (res.user && needsPrivacyAcceptance(res.user)) {
         setIsSubmitting(false);
         return;
       }
