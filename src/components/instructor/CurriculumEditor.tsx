@@ -1436,7 +1436,7 @@ export default function CurriculumEditor({
 
       {/* Add / Edit Lesson Modal (Supports Main Lessons & Sub-lessons) */}
       {showLessonModal && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0,0,0,0.7)',
@@ -1669,7 +1669,7 @@ export default function CurriculumEditor({
 
       {/* Edit Section Modal */}
       {showSectionModal && editingSection && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0,0,0,0.7)',

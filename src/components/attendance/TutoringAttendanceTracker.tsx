@@ -779,7 +779,7 @@ export default function TutoringAttendanceTracker({
 
       {/* Add New Session Modal */}
       {showAddSessionModal && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           zIndex: 300,

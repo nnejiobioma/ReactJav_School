@@ -72,7 +72,7 @@ export default function PrivacyPolicyPopup() {
   if (!isOpen || !currentUser) return null;
 
   return (
-    <div
+    <div className="modal-overlay"
       style={{
         position: 'fixed',
         inset: 0,

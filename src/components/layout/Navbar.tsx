@@ -78,6 +78,18 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  // Close the small-screen menu when the window becomes wide enough for the
+  // full header (the same width as the .header-mobile-toggle media query)
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1241px)');
+    const onChange = () => {
+      if (wide.matches) setMobileMenuOpen(false);
+    };
+    onChange();
+    wide.addEventListener('change', onChange);
+    return () => wide.removeEventListener('change', onChange);
+  }, []);
+
 
   const roleBadgeStyle = {
     student: 'badge-primary',
@@ -853,7 +865,7 @@ export default function Navbar() {
 
       {/* ================= MOBILE NAVIGATION DRAWER ================= */}
       {mobileMenuOpen && (
-        <div style={{
+        <div className="header-mobile-drawer" style={{
           background: 'var(--bg-surface)',
           borderBottom: '1px solid var(--border-subtle)',
           padding: '1.25rem 1.25rem 2rem',

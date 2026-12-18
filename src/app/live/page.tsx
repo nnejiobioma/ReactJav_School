@@ -370,7 +370,7 @@ export default function VirtualRoomsHubPage() {
 
       {/* Create Virtual Room Modal */}
       {showCreateModal && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0,0,0,0.65)',

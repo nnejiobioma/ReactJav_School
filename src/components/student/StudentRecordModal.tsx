@@ -1377,7 +1377,7 @@ export default function StudentRecordModal({
       {/* EMAIL DISPATCH SUBMODAL */}
       {isEmailModalOpen && (
         <div 
-          className="no-print"
+          className="no-print modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,

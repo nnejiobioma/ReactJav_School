@@ -972,7 +972,7 @@ export default function StudentDashboardPage() {
 
       {/* Completion Certificate Modal */}
       {selectedCertificateCourse && createPortal(
-        <div className="certificate-print-overlay" style={{
+        <div className="certificate-print-overlay modal-overlay" style={{
           position: 'fixed',
           inset: 0,
           background: 'rgba(0,0,0,0.85)',

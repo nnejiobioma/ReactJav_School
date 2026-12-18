@@ -74,7 +74,7 @@ export default function ProgrammeCheckoutModal({
   };
 
   return (
-    <div style={{
+    <div className="modal-overlay" style={{
       position: 'fixed',
       inset: 0,
       background: 'rgba(5, 7, 15, 0.85)',

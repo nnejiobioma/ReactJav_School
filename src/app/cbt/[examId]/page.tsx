@@ -564,7 +564,7 @@ export default function CBTActiveExamRunnerPage() {
 
         {/* Confirmation Submit Modal */}
         {showSubmitModal && (
-          <div style={{
+          <div className="modal-overlay" style={{
             position: 'fixed',
             inset: 0,
             background: 'rgba(0,0,0,0.85)',
