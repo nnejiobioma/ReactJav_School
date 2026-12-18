@@ -25,7 +25,7 @@ Run the code to see your formatted executive report in the output console!`,
         name: 'main.py',
         language: 'python',
         content: `# ==============================================================================
-# REACTJav Campus Intranet: Python Data Science Practice
+# ReactJav Campus Intranet: Python Data Science Practice
 # Challenge: Student Grade Analytics & Statistical Metrics
 # ==============================================================================
 
@@ -36,7 +36,7 @@ scores = [92, 85, 78, 64, 91, 53, 44, 88, 72, 95, 68, 81, 74, 89, 97, 60]
 
 def analyze_cohort_performance(data):
     print("--------------------------------------------------")
-    print("      REACTJav ACADEMY: COHORT SCORE AUDIT        ")
+    print("      ReactJav ACADEMY: COHORT SCORE AUDIT        ")
     print("--------------------------------------------------")
     
     total_students = len(data)
@@ -90,7 +90,7 @@ Build a modern Object-Oriented model representing:
         name: 'main.py',
         language: 'python',
         content: `# ==============================================================================
-# REACTJav Campus Intranet: OOP Student & Course Registry
+# ReactJav Campus Intranet: OOP Student & Course Registry
 # ==============================================================================
 
 class Person:
@@ -219,11 +219,11 @@ print(f"Efficiency Gain       : ~{target_value / steps:.0f}x faster!")
         id: 'main-py',
         name: 'main.py',
         language: 'python',
-        content: `# Welcome to the REACTJav Python Sandbox!
+        content: `# Welcome to the ReactJav Python Sandbox!
 # Write your code here and press Run Code (or Ctrl+Enter)
 
 def greeting(name):
-    return f"Welcome to REACTJav Campus Sandbox, {name}!"
+    return f"Welcome to ReactJav Campus Sandbox, {name}!"
 
 for i in range(1, 6):
     print(f"Step {i}: {greeting('Scholar')}")
@@ -453,7 +453,7 @@ topPerformers.forEach(item => console.log("  ★ " + item));
         <strong style="color: #34d399;">Active Clearance</strong>
       </div>
     </div>
-    <button class="btn-verify" onclick="alert('Credential cryptographically verified by REACTJav Campus Registry!')">
+    <button class="btn-verify" onclick="alert('Credential cryptographically verified by ReactJav Campus Registry!')">
       Verify Credentials
     </button>
   </div>
@@ -483,7 +483,7 @@ Query the in-memory \`students\` table to list scholars who have achieved GPA >=
         name: 'query.sql',
         language: 'sql',
         content: `-- ==============================================================================
--- REACTJav Database Systems: Query Honor Roll Students
+-- ReactJav Database Systems: Query Honor Roll Students
 -- Available tables: students, courses, cbt_results
 -- ==============================================================================
 

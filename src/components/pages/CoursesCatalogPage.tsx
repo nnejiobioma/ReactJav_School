@@ -113,7 +113,7 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
       </header>
 
       <div>
-        {/* REACTJav Track Tabs */}
+        {/* ReactJav Track Tabs */}
         <div style={{
           display: 'flex',
           alignItems: 'center',

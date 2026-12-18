@@ -155,7 +155,7 @@ export interface Course {
   enrollments_count?: number;
   average_rating?: number;
   reviews_count?: number;
-  // REACTJav Track & Programme Metadata
+  // ReactJav Track & Programme Metadata
   track?: string;
   outcome_hook?: string;
   duration_weeks?: number;

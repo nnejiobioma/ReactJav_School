@@ -278,7 +278,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
             </h3>
           </Link>
 
-          {/* Outcome Statement (REACTJav style punchy career hook) */}
+          {/* Outcome Statement (ReactJav style punchy career hook) */}
           <p style={{
             fontSize: '0.9rem',
             color: 'var(--text-secondary)',
@@ -293,7 +293,7 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
             {course.outcome_hook || course.description}
           </p>
 
-          {/* REACTJav Key Programme Metadata Strip */}
+          {/* ReactJav Key Programme Metadata Strip */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
