@@ -338,6 +338,10 @@ export interface CBTAttempt {
   flagged_questions: string[]; // questionIds flagged for review
   /** Correct answers and explanations, returned by the server when the attempt was graded. */
   review?: Record<string, { correct: boolean; correct_option_index: number; explanation?: string }>;
+  /** The order the questions were shown in for this attempt (they are shuffled each time). */
+  question_order?: string[];
+  /** For each question, the order its answer choices were shown in (original option indexes). */
+  option_orders?: Record<string, number[]>;
   created_at: string;
 }
 

@@ -24,6 +24,7 @@ import { CBTAttempt, CBTExam, Profile } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import { formatDuration } from '@/lib/utils';
 import AccessGuard from '@/components/auth/AccessGuard';
+import { applyCBTOrder } from '@/lib/cbtShuffle';
 
 export default function CBTResultPage() {
   const params = useParams();
@@ -205,7 +206,8 @@ export default function CBTResultPage() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            {exam.questions.map((q, idx) => {
+            {/* Shown in the order the learner saw them in this attempt */}
+            {applyCBTOrder(exam.questions, attempt).map(({ question: q, options }, idx) => {
               const selectedIdx = attempt.answers[q.id];
               // Answers come from the server's grading of this attempt
               const review = attempt.review?.[q.id];
@@ -247,10 +249,10 @@ export default function CBTResultPage() {
 
                   {/* Options with Review Highlights */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                    {q.options.map((opt, oIdx) => {
+                    {options.map(({ text: opt, index: optionIndex }, oIdx) => {
                       const letter = String.fromCharCode(65 + oIdx);
-                      const isOptionCorrect = review !== undefined && oIdx === review.correct_option_index;
-                      const isOptionSelected = oIdx === selectedIdx;
+                      const isOptionCorrect = review !== undefined && optionIndex === review.correct_option_index;
+                      const isOptionSelected = optionIndex === selectedIdx;
 
                       let optBg = 'var(--bg-surface)';
                       let optBorder = 'var(--border-subtle)';

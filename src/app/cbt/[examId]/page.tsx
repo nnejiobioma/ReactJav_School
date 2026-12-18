@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { 
   Timer, 
@@ -19,6 +19,26 @@ import Link from 'next/link';
 import { LocalDataService, authedFetch } from '@/lib/supabase/client';
 import AccessGuard from '@/components/auth/AccessGuard';
 import { formatTimeMMSS } from '@/lib/utils';
+import { applyCBTOrder, createCBTOrder, readLastCBTOrder, saveLastCBTOrder, type CBTOrder } from '@/lib/cbtShuffle';
+
+const STAFF_ROLES = ['admin', 'super_admin', 'instructor'];
+
+interface CourseStatus {
+  finished: boolean;
+  total: number;
+  completed: number;
+  missing: string[];
+}
+
+/** The server's view of whether this learner finished the test's course. */
+async function fetchCourseStatus(examId: string): Promise<CourseStatus | null> {
+  try {
+    const res = await authedFetch(`/api/cbt/grade?examId=${encodeURIComponent(examId)}`);
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function CBTActiveExamRunnerPage() {
   const params = useParams();
@@ -29,12 +49,18 @@ export default function CBTActiveExamRunnerPage() {
   // A course's final test needs a current pass (or an approved payment for that course)
   const [lockedCourse, setLockedCourse] = useState<Course | null>(null);
   const [accessCheckFailed, setAccessCheckFailed] = useState(false);
+  // A course's final test opens only after every lesson of that course is complete
+  const [unfinishedCourse, setUnfinishedCourse] = useState<{ course: Course; completed: number; total: number; nextLessonId?: string } | null>(null);
+  // Questions and answer choices are shuffled for every attempt
+  const [order, setOrder] = useState<CBTOrder | null>(null);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [currentIdx, setCurrentIdx] = useState(0);
 
   // Exam answers & flags
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
+
+  const orderedQuestions = useMemo(() => (exam ? applyCBTOrder(exam.questions, order) : []), [exam, order]);
 
   // Countdown timer state
   const [secondsRemaining, setSecondsRemaining] = useState<number>(0);
@@ -54,7 +80,7 @@ export default function CBTActiveExamRunnerPage() {
     let cancelled = false;
     LocalDataService.loadCourseCatalog()
       .catch(() => [] as Course[])
-      .then((catalog) => {
+      .then(async (catalog) => {
         if (cancelled) return;
         const courses = catalog.length ? catalog : LocalDataService.getCourses();
         if (courses.length === 0) {
@@ -68,6 +94,40 @@ export default function CBTActiveExamRunnerPage() {
           setLockedCourse(examCourse || ({ id: '', slug: '', title: foundExam.title } as Course));
           return;
         }
+
+        const isStaff = !!user && STAFF_ROLES.includes(user.role);
+        const lessonIds = LocalDataService.getCourseLessonIds(examCourse);
+        if (user && examCourse && !isStaff && lessonIds.length > 0) {
+          // Lessons finished on another device are fetched first
+          const progress = await LocalDataService.fetchProgressFromSupabase(user.id).catch(() => LocalDataService.getProgress(user.id));
+          if (cancelled) return;
+          const nextLessonId = lessonIds.find((id) => !progress[id]?.is_completed);
+          if (nextLessonId) {
+            const completed = lessonIds.filter((id) => progress[id]?.is_completed).length;
+            setUnfinishedCourse({ course: examCourse, completed, total: lessonIds.length, nextLessonId });
+            return;
+          }
+          // The server grades the test, so it must agree the course is finished
+          let status = await fetchCourseStatus(foundExam.id);
+          if (status && !status.finished) {
+            await LocalDataService.resendCompletedLessons(user.id, status.missing, examCourse.id);
+            status = await fetchCourseStatus(foundExam.id);
+          }
+          if (cancelled) return;
+          if (!status) {
+            setAccessCheckFailed(true);
+            return;
+          }
+          if (!status.finished) {
+            setUnfinishedCourse({ course: examCourse, completed: status.completed, total: status.total, nextLessonId: status.missing[0] });
+            return;
+          }
+        }
+
+        // A new order for every attempt, never the same question order as last time
+        const newOrder = createCBTOrder(foundExam.questions, user ? readLastCBTOrder(user.id, foundExam.id) : null);
+        if (user) saveLastCBTOrder(user.id, foundExam.id, newOrder);
+        setOrder(newOrder);
         setExam(foundExam);
         setSecondsRemaining(foundExam.duration_minutes * 60);
       });
@@ -99,13 +159,14 @@ export default function CBTActiveExamRunnerPage() {
 
   const handleSelectOption = (optionIndex: number) => {
     if (!exam) return;
-    const currentQ = exam.questions[currentIdx];
+    // optionIndex is the choice's original index, which the server grades against
+    const currentQ = orderedQuestions[currentIdx].question;
     setAnswers((prev) => ({ ...prev, [currentQ.id]: optionIndex }));
   };
 
   const handleClearAnswer = () => {
     if (!exam) return;
-    const currentQ = exam.questions[currentIdx];
+    const currentQ = orderedQuestions[currentIdx].question;
     setAnswers((prev) => {
       const copy = { ...prev };
       delete copy[currentQ.id];
@@ -115,7 +176,7 @@ export default function CBTActiveExamRunnerPage() {
 
   const handleToggleFlag = () => {
     if (!exam) return;
-    const currentQ = exam.questions[currentIdx];
+    const currentQ = orderedQuestions[currentIdx].question;
     setFlagged((prev) => {
       const next = new Set(prev);
       if (next.has(currentQ.id)) {
@@ -141,6 +202,11 @@ export default function CBTActiveExamRunnerPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ examId: exam.id, answers }),
       });
+      if (res.status === 403) {
+        setIsSubmitting(false);
+        window.alert('Finish every lesson of this course before taking its final test.');
+        return;
+      }
       if (!res.ok) throw new Error(`status ${res.status}`);
       graded = await res.json();
     } catch (err) {
@@ -167,6 +233,8 @@ export default function CBTActiveExamRunnerPage() {
       answers,
       flagged_questions: Array.from(flagged),
       review: graded.review,
+      question_order: order?.question_order,
+      option_orders: order?.option_orders,
       created_at: new Date().toISOString(),
     };
 
@@ -185,6 +253,35 @@ export default function CBTActiveExamRunnerPage() {
           <h1 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>We could not open this test</h1>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>Check your connection and reload the page. Your timer has not started.</p>
           <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>Reload</button>
+        </div>
+      </AccessGuard>
+    );
+  }
+
+  if (unfinishedCourse) {
+    const { course, completed, total, nextLessonId } = unfinishedCourse;
+    return (
+      <AccessGuard level="authenticated" pageTitle="CBT Active Examination">
+        <div className="container" style={{ padding: '4rem 1.5rem 5rem', maxWidth: '640px' }}>
+          <div className="glass-card" style={{ padding: '2.5rem 2rem', textAlign: 'center' }} data-testid="final-test-course-unfinished">
+            <h1 style={{ fontSize: '1.6rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
+              Finish the course first
+            </h1>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '0.75rem' }}>
+              The final test for <strong>{course.title}</strong> opens once you have completed every lesson of the course.
+            </p>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginBottom: '1.75rem' }}>
+              {completed} of {total} lessons completed.
+            </p>
+            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link href={nextLessonId ? `/learn/${course.id}/${nextLessonId}` : `/courses/${course.slug}`} className="btn btn-primary">
+                Continue the course
+              </Link>
+              <Link href="/dashboard" className="btn btn-secondary">
+                Go to my dashboard
+              </Link>
+            </div>
+          </div>
         </div>
       </AccessGuard>
     );
@@ -230,7 +327,8 @@ export default function CBTActiveExamRunnerPage() {
     );
   }
 
-  const currentQ = exam.questions[currentIdx];
+  const current = orderedQuestions[currentIdx] || orderedQuestions[0];
+  const currentQ = current.question;
   const isTimeCritical = secondsRemaining < 180; // < 3 mins remaining
   const answeredCount = Object.keys(answers).length;
   const unansweredCount = exam.questions.length - answeredCount;
@@ -378,14 +476,14 @@ export default function CBTActiveExamRunnerPage() {
 
             {/* Options (A, B, C, D) */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', marginBottom: '2.5rem' }}>
-              {currentQ.options.map((opt, oIdx) => {
-                const letter = String.fromCharCode(65 + oIdx); // A, B, C, D
-                const isSelected = answers[currentQ.id] === oIdx;
+              {current.options.map((opt, oIdx) => {
+                const letter = String.fromCharCode(65 + oIdx); // A, B, C, D in the order shown
+                const isSelected = answers[currentQ.id] === opt.index;
 
                 return (
                   <div
-                    key={oIdx}
-                    onClick={() => handleSelectOption(oIdx)}
+                    key={opt.index}
+                    onClick={() => handleSelectOption(opt.index)}
                     style={{
                       padding: '1.1rem 1.25rem',
                       borderRadius: '0.75rem',
@@ -415,7 +513,7 @@ export default function CBTActiveExamRunnerPage() {
                     </span>
 
                     <span style={{ fontSize: '1rem', color: isSelected ? 'var(--text-primary)' : 'var(--text-primary)', lineHeight: 1.4 }}>
-                      {opt}
+                      {opt.text}
                     </span>
                   </div>
                 );
@@ -483,7 +581,7 @@ export default function CBTActiveExamRunnerPage() {
               gap: '0.5rem',
               marginBottom: '1.5rem',
             }}>
-              {exam.questions.map((q, idx) => {
+              {orderedQuestions.map(({ question: q }, idx) => {
                 const isAnswered = answers[q.id] !== undefined;
                 const isQFlagged = flagged.has(q.id);
                 const isCurrent = idx === currentIdx;

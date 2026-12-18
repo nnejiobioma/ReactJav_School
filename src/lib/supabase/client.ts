@@ -1324,6 +1324,32 @@ export class LocalDataService {
     localStorage.setItem(STORAGE_KEYS.QUIZ_SUBMISSIONS, JSON.stringify(list));
   }
 
+  /** Every lesson id in a course, including sub-lessons. */
+  static getCourseLessonIds(course: Pick<Course, 'sections'> | null | undefined): string[] {
+    return (course?.sections || []).flatMap((s) =>
+      (s.lessons || []).flatMap((l) => [l.id, ...(l.sub_lessons || []).map((sub) => sub.id)])
+    );
+  }
+
+  /**
+   * Sends lessons completed in this browser to the server again (for example
+   * when an earlier save failed), so the server sees the course as finished.
+   */
+  static async resendCompletedLessons(userId: string, lessonIds: string[], courseId: string): Promise<void> {
+    const progress = this.getProgress(userId);
+    await Promise.all(
+      lessonIds
+        .filter((id) => progress[id]?.is_completed)
+        .map((id) =>
+          authedFetch('/api/admin/persist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'lesson_progress', data: { ...progress[id], course_id: progress[id].course_id || courseId } }),
+          }).catch(() => undefined)
+        )
+    );
+  }
+
   static getCourseStats(courseId: string, userId: string): { totalLessons: number; completedLessons: number; percentage: number } {
     const course = this.getCourseById(courseId);
     if (!course || !course.sections) {
