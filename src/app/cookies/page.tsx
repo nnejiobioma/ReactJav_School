@@ -63,7 +63,7 @@ export default function CookiePolicyPage() {
       examples: [
         { name: 'sb-auth-token', purpose: 'Stores Supabase authentication session token', duration: 'Session / 30 Days' },
         { name: 'reactjav_cookie_consent', purpose: 'Remembers your cookie consent choices', duration: '1 Year' },
-        { name: 'reactjav_privacy_accepted', purpose: 'Verifies acceptance of institutional privacy terms', duration: '1 Year' },
+        { name: 'reactjav_privacy_accepted', purpose: 'Remembers that you accepted the Privacy Policy', duration: '1 Year' },
       ],
     },
     {

@@ -5,7 +5,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { BlogPost, Course, SiteContentConfig } from '@/types';
 import { DEFAULT_SITE_CONTENT, withSiteContentDefaults } from '@/lib/supabase/defaultSiteContent';
 import { INITIAL_COURSES } from '@/lib/supabase/courseData';
-import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
+import { ACADEMY_TRACKS, AcademyTrack, withCurrentTrackText } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { getSupabaseServiceClient } from '@/lib/server/requestAuth';
 import { withQuizAnswers } from '@/lib/server/answers';
@@ -164,6 +164,7 @@ function buildPublicSiteData(stored: StoredSiteData, keys: SiteDataKey[]): Publi
   if (keys.includes('siteContent') && isUsableSiteContent(stored.siteContent)) siteContent = stored.siteContent;
   if (keys.includes('courses') && isValidCourseList(stored.courses, 'sec_aif_06')) courses = stored.courses as Course[];
   if (keys.includes('tracks') && Array.isArray(stored.tracks)) tracks = stored.tracks;
+  if (keys.includes('tracks')) tracks = withCurrentTrackText(tracks);
   if (keys.includes('blogPosts') && Array.isArray(stored.blogPosts)) blogPosts = stored.blogPosts;
 
   // The saved list may predate newer built-in courses or lesson summaries, and

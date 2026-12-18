@@ -1,727 +1,294 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import type React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { 
-  ACADEMY_TRACKS, 
-  AcademyTrack, 
-  TUTORING_METRICS, 
-  TUTORING_PERKS, 
-  getTutoringWhatsAppUrl 
-} from '@/data/academyTracks';
-import TrackCard from '@/components/academy/TrackCard';
-import TrackDetailsModal from '@/components/academy/TrackDetailsModal';
-import AdminEditableSection from '@/components/admin/AdminEditableSection';
-import AdminSectionEditorModal from '@/components/admin/AdminSectionEditorModal';
+import { ArrowRight, MessageCircle, Pencil, Video } from 'lucide-react';
+import { AcademyTrack } from '@/data/academyTracks';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';
 import { LocalDataService } from '@/lib/supabase/client';
 import { useSiteData } from '@/components/common/SiteDataProvider';
-import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
-import { SiteContentConfig } from '@/types';
-import { 
-  GraduationCap, 
-  Sparkles, 
-  MessageSquare, 
-  ArrowRight, 
-  Users, 
-  Zap, 
-  FolderGit2, 
-  CalendarClock, 
-  ShieldCheck, 
-  CheckCircle2,
-  Mail 
-} from 'lucide-react';
+
+const CUSTOM_TRACK_ID = 'build-your-own-track';
+
+const steps = [
+  {
+    title: 'Choose a track',
+    text: 'Pick the track that fits the learner’s age and interests. Not sure? Send us a message and we’ll help.',
+  },
+  {
+    title: 'Send a request',
+    text: 'Fill in a short form. It takes about three minutes. If the learner is under 18, a parent or guardian fills it in. You’ll need a free ReactJav account.',
+  },
+  {
+    title: 'We contact you',
+    text: 'We get in touch to agree lesson times and explain the fees. Nothing is paid when you send the request.',
+  },
+  {
+    title: 'Start your lessons',
+    text: 'Each lesson is a one-hour live video call. The tutor and learner share screens to code together.',
+  },
+];
+
+const groups = [
+  { zone: 'zone-01', title: 'Starting out', text: 'For children and complete beginners.' },
+  { zone: 'zone-02', title: 'Building real projects', text: 'For teenagers and adults who are ready to build websites, apps and designs.' },
+] as const;
+
+const faqs = [
+  {
+    q: 'Who are the lessons for?',
+    a: 'Children from age 5, teenagers and adults. Each track shows the ages it suits best.',
+  },
+  {
+    q: 'What does the learner need?',
+    a: 'A computer or tablet with a good internet connection, a camera and a microphone. Each track lists anything else it needs under “What’s covered”.',
+  },
+  {
+    q: 'How often are the lessons?',
+    a: 'Each lesson lasts one hour. Most learners have two a week, but you can choose one, two or three a week on the form and say which times suit you.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'We explain the fees when we contact you about your request, before any lessons are booked. Nothing is paid when you send the request.',
+  },
+  {
+    q: 'Can I try the self-paced courses instead?',
+    a: 'Yes. The online courses are a separate option that you study on your own, at your own pace.',
+  },
+];
+
+const card: React.CSSProperties = {
+  background: 'var(--bg-surface)',
+  border: '1px solid var(--border-subtle)',
+  borderRadius: '1rem',
+  padding: '1.5rem',
+};
+const h2: React.CSSProperties = { fontSize: 'clamp(1.5rem, 3vw, 1.9rem)', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.5rem', letterSpacing: '-0.02em' };
+const body: React.CSSProperties = { fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 };
+const section: React.CSSProperties = { marginBottom: '4rem' };
+const smallHeading: React.CSSProperties = { fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', margin: '1rem 0 0.35rem' };
+const list: React.CSSProperties = { margin: 0, paddingLeft: '1.2rem', fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 };
+
+/** "Ages 8–13" from a track's tier text, whatever else the text says. */
+function ageLabel(track: AcademyTrack): string {
+  const text = `${track.tier || ''} ${track.sub || ''}`;
+  const match = text.match(/Ages?\s*\d+\s*(?:–|-|to)\s*\d+\+?|Ages?\s*\d+\s*(?:\+|and up)/i);
+  if (match) return match[0].replace(/^Age\b/i, 'Ages');
+  return /all/i.test(text) ? 'All ages' : track.tier || '';
+}
 
 export default function AcademyPage() {
   const router = useRouter();
   const serverData = useSiteData();
-  const [siteContent, setSiteContent] = useState<SiteContentConfig>(serverData.siteContent);
   const [tracks, setTracks] = useState<AcademyTrack[]>(serverData.tracks);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [selectedTrack, setSelectedTrack] = useState<AcademyTrack | null>(null);
-  const [activeEditModal, setActiveEditModal] = useState<{ key: keyof SiteContentConfig; title: string } | null>(null);
   const [editingTrack, setEditingTrack] = useState<AcademyTrack | null>(null);
 
   useEffect(() => {
-    const loadData = () => {
-      setSiteContent(LocalDataService.getSiteContent());
+    const load = () => {
       setTracks(LocalDataService.getAcademyTracks());
       const user = LocalDataService.getCurrentUser();
-      const hasFacultyRights = user?.role === 'admin' || user?.role === 'super_admin' || user?.role === 'instructor';
-      setIsAdmin(Boolean(hasFacultyRights && LocalDataService.isEditModeActive()));
+      const canEdit = user?.role === 'admin' || user?.role === 'super_admin' || user?.role === 'instructor';
+      setIsAdmin(Boolean(canEdit && LocalDataService.isEditModeActive()));
     };
-
-    loadData();
-
-    window.addEventListener('reactjav-site-content-updated', loadData);
-    window.addEventListener('reactjav-edit-mode-toggled', loadData);
-    window.addEventListener('storage', loadData);
-
+    load();
+    window.addEventListener('reactjav-edit-mode-toggled', load);
+    window.addEventListener('storage', load);
     return () => {
-      window.removeEventListener('reactjav-site-content-updated', loadData);
-      window.removeEventListener('reactjav-edit-mode-toggled', loadData);
-      window.removeEventListener('storage', loadData);
+      window.removeEventListener('reactjav-edit-mode-toggled', load);
+      window.removeEventListener('storage', load);
     };
   }, []);
 
-  // Group tracks by zone
-  const zone01Tracks = tracks.filter((t) => t.zone === 'zone-01');
-  const zone02Tracks = tracks.filter((t) => t.zone === 'zone-02');
-
-  const heroData = siteContent.tutoring_hero || DEFAULT_SITE_CONTENT.tutoring_hero!;
-  const zonesData = siteContent.tutoring_zones || DEFAULT_SITE_CONTENT.tutoring_zones!;
-  const metricsData = siteContent.tutoring_metrics || DEFAULT_SITE_CONTENT.tutoring_metrics!;
-  const perksData = siteContent.tutoring_perks || DEFAULT_SITE_CONTENT.tutoring_perks!;
-  const ctaData = siteContent.tutoring_bottom_cta || DEFAULT_SITE_CONTENT.tutoring_bottom_cta!;
-
-  const handleOpenBooking = (track?: AcademyTrack) => {
-    const trackId = track?.id || 'junior-dev-track';
+  // Sends new visitors to sign up first, then on to the form for the chosen track
+  const enrol = (trackId: string) => {
     const formUrl = `/tutoring/enroll?trackId=${encodeURIComponent(trackId)}`;
-    const currentUser = LocalDataService.getCurrentUser();
-
-    if (!currentUser || currentUser.id === 'guest') {
+    const user = LocalDataService.getCurrentUser();
+    if (!user || user.id === 'guest') {
       router.push(`/auth?mode=signup&tutoringTrackId=${encodeURIComponent(trackId)}&redirect=${encodeURIComponent(formUrl)}`);
     } else {
       router.push(formUrl);
     }
   };
 
-  const getPerkIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Users': return <Users size={24} color="var(--primary)" />;
-      case 'Zap': return <Zap size={24} color="var(--accent-amber)" />;
-      case 'FolderGit2': return <FolderGit2 size={24} color="var(--accent-emerald)" />;
-      case 'CalendarClock': return <CalendarClock size={24} color="var(--accent-cyan)" />;
-      default: return <Sparkles size={24} color="var(--primary)" />;
-    }
-  };
+  const customTrack = tracks.find((t) => t.id === CUSTOM_TRACK_ID);
 
-  const dynamicMetrics = [
-    {
-      value: metricsData.metric_1_value,
-      label: metricsData.metric_1_label,
-      sub: metricsData.metric_1_sub,
-    },
-    {
-      value: metricsData.metric_2_value,
-      label: metricsData.metric_2_label,
-      sub: metricsData.metric_2_sub,
-    },
-    {
-      value: metricsData.metric_3_value,
-      label: metricsData.metric_3_label,
-      sub: metricsData.metric_3_sub,
-    },
-    {
-      value: metricsData.metric_4_value,
-      label: metricsData.metric_4_label,
-      sub: metricsData.metric_4_sub,
-    },
-  ];
-
-  const dynamicPerks = [
-    {
-      title: perksData.perk_1_title,
-      description: perksData.perk_1_desc,
-      icon: 'Users',
-    },
-    {
-      title: perksData.perk_2_title,
-      description: perksData.perk_2_desc,
-      icon: 'Zap',
-    },
-    {
-      title: perksData.perk_3_title,
-      description: perksData.perk_3_desc,
-      icon: 'FolderGit2',
-    },
-    {
-      title: perksData.perk_4_title,
-      description: perksData.perk_4_desc,
-      icon: 'CalendarClock',
-    },
-  ];
-
-  return (
-    <div style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh', paddingBottom: '6rem' }}>
-      {/* Background Decorative Ambient Glows */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '-5%',
-          right: '-5%',
-          width: '550px',
-          height: '550px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, color-mix(in srgb, var(--primary) 18%, transparent) 0%, color-mix(in srgb, var(--primary) 0%, transparent) 70%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          top: '35%',
-          left: '-10%',
-          width: '600px',
-          height: '600px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, color-mix(in srgb, var(--success) 12%, transparent) 0%, color-mix(in srgb, var(--success) 0%, transparent) 70%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-
-      <div className="container" style={{ position: 'relative', zIndex: 1, paddingTop: '3.5rem' }}>
-        {/* Hero Section */}
-        <AdminEditableSection
-          sectionKey="tutoring_hero"
-          sectionTitle="Direct Tutoring Hero & CTAs"
-          onEdit={() => setActiveEditModal({ key: 'tutoring_hero', title: 'Direct Tutoring Hero & CTAs' })}
-        >
-          <div style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto 5rem' }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.45rem 1.15rem',
-                borderRadius: '9999px',
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-accent)',
-                boxShadow: 'var(--shadow-sm)',
-                marginBottom: '1.75rem',
-              }}
-            >
-              <Sparkles size={14} color="var(--primary)" />
-              <span
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 800,
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
-                  color: 'var(--primary)',
-                }}
-              >
-                {heroData.badge}
-              </span>
-            </div>
-
-            <h1
-              style={{
-                fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
-                fontWeight: 900,
-                letterSpacing: '-0.035em',
-                lineHeight: 1.08,
-                color: 'var(--text-primary)',
-                marginBottom: '1.5rem',
-              }}
-            >
-              {heroData.title_prefix}{' '}
-              <br />
-              <span
-                style={{
-                  color: 'var(--primary)',
-                }}
-              >
-                {heroData.title_highlight}
-              </span>
-            </h1>
-
-            <p
-              style={{
-                fontSize: 'clamp(1.05rem, 2vw, 1.25rem)',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.6,
-                marginBottom: '2.5rem',
-                fontWeight: 500,
-              }}
-            >
-              {heroData.subtitle}
-            </p>
-
-            {/* Hero CTAs */}
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-              <button
-                onClick={() => handleOpenBooking()}
-                className="btn btn-primary"
-                style={{
-                  padding: '0.9rem 2.25rem',
-                  fontSize: '1rem',
-                  fontWeight: 700,
-                  background: 'var(--primary-strong)',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '0.85rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  boxShadow: 'var(--shadow-md)',
-                  cursor: 'pointer',
-                }}
-              >
-                <Sparkles size={18} />
-                <span>{heroData.cta_primary_text}</span>
-              </button>
-
-              <a
-                href="#learning-zones"
-                className="btn btn-secondary"
-                style={{
-                  padding: '0.9rem 1.75rem',
-                  fontSize: '1rem',
-                  fontWeight: 600,
-                  borderRadius: '0.85rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  textDecoration: 'none',
-                }}
-              >
-                <span>{heroData.cta_secondary_text}</span>
-                <ArrowRight size={16} />
-              </a>
-
-              <Link
-                href="/contact?department=tutoring"
-                className="btn btn-secondary"
-                style={{
-                  padding: '0.9rem 1.5rem',
-                  fontSize: '0.95rem',
-                  fontWeight: 600,
-                  borderRadius: '0.85rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  textDecoration: 'none',
-                }}
-              >
-                <Mail size={17} color="var(--accent-emerald)" />
-                <span>{heroData.cta_whatsapp_text === 'WhatsApp Direct' ? 'Contact for Tutoring' : (heroData.cta_whatsapp_text || 'Contact for Tutoring')}</span>
-              </Link>
-            </div>
-          </div>
-        </AdminEditableSection>
-
-        {/* Dual-Zone Learning Pathways Grid */}
-        <AdminEditableSection
-          sectionKey="tutoring_zones"
-          sectionTitle="Learning Zones Scope & Headers"
-          onEdit={() => setActiveEditModal({ key: 'tutoring_zones', title: 'Learning Zones Scope & Headers' })}
-        >
-          <div id="learning-zones" style={{ marginBottom: '6rem' }}>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-                gap: 'clamp(1.5rem, 4vw, 3.5rem)',
-                alignItems: 'start',
-              }}
-            >
-              {/* ZONE 01: FOUNDATION & EXPLORER */}
-              <div id="zone-01" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-                <div
-                  style={{
-                    position: 'relative',
-                    paddingLeft: '1.25rem',
-                    borderLeft: '3px solid var(--primary)',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: '0.75rem',
-                      fontWeight: 900,
-                      letterSpacing: '0.2em',
-                      textTransform: 'uppercase',
-                      color: 'var(--primary)',
-                      marginBottom: '0.35rem',
-                    }}
-                  >
-                    {zonesData.zone_1_badge}
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.75rem, 2.5vw, 2.25rem)',
-                      fontWeight: 800,
-                      color: 'var(--text-primary)',
-                      margin: 0,
-                      letterSpacing: '-0.02em',
-                    }}
-                  >
-                    {zonesData.zone_1_title}
-                  </h2>
-                  <p
-                    style={{
-                      fontSize: '0.925rem',
-                      color: 'var(--text-secondary)',
-                      marginTop: '0.4rem',
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {zonesData.zone_1_subtitle}
-                  </p>
-                </div>
-
-                {/* Zone 01 Cards */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  {zone01Tracks.map((track) => (
-                    <TrackCard
-                      key={track.id}
-                      track={track}
-                      onSelectTrack={(t) => setSelectedTrack(t)}
-                      onBookTutoring={(t) => handleOpenBooking(t)}
-                      onEditTrack={(t) => setEditingTrack(t)}
-                      isAdmin={isAdmin}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* ZONE 02: BUILDER & PROFESSIONAL */}
-              <div id="zone-02" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-                <div
-                  style={{
-                    position: 'relative',
-                    paddingLeft: '1.25rem',
-                    borderLeft: '3px solid var(--accent-purple)',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: '0.75rem',
-                      fontWeight: 900,
-                      letterSpacing: '0.2em',
-                      textTransform: 'uppercase',
-                      color: 'var(--accent-purple)',
-                      marginBottom: '0.35rem',
-                    }}
-                  >
-                    {zonesData.zone_2_badge}
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.75rem, 2.5vw, 2.25rem)',
-                      fontWeight: 800,
-                      color: 'var(--text-primary)',
-                      margin: 0,
-                      letterSpacing: '-0.02em',
-                    }}
-                  >
-                    {zonesData.zone_2_title}
-                  </h2>
-                  <p
-                    style={{
-                      fontSize: '0.925rem',
-                      color: 'var(--text-secondary)',
-                      marginTop: '0.4rem',
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {zonesData.zone_2_subtitle}
-                  </p>
-                </div>
-
-                {/* Zone 02 Cards */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  {zone02Tracks.map((track) => (
-                    <TrackCard
-                      key={track.id}
-                      track={track}
-                      onSelectTrack={(t) => setSelectedTrack(t)}
-                      onBookTutoring={(t) => handleOpenBooking(t)}
-                      onEditTrack={(t) => setEditingTrack(t)}
-                      isAdmin={isAdmin}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </AdminEditableSection>
-
-        {/* Impact Metric Strip */}
-        <AdminEditableSection
-          sectionKey="tutoring_metrics"
-          sectionTitle="Tutoring Impact Metrics"
-          onEdit={() => setActiveEditModal({ key: 'tutoring_metrics', title: 'Tutoring Impact Metrics' })}
-        >
-          <div
-            style={{
-              borderRadius: '1.75rem',
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-subtle)',
-              boxShadow: 'var(--shadow-md)',
-              overflow: 'hidden',
-              marginBottom: '6rem',
-            }}
-          >
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              }}
-            >
-              {dynamicMetrics.map((metric, idx) => (
-                <div
-                  key={metric.label || idx}
-                  style={{
-                    padding: '2.25rem 2rem',
-                    borderRight: idx < dynamicMetrics.length - 1 ? '1px solid var(--border-subtle)' : 'none',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.25rem',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: 'clamp(2rem, 3vw, 2.75rem)',
-                      fontWeight: 900,
-                      color: 'var(--primary)',
-                      letterSpacing: '-0.03em',
-                      lineHeight: 1,
-                      marginBottom: '0.35rem',
-                    }}
-                  >
-                    {metric.value}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: '0.85rem',
-                      fontWeight: 800,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    {metric.label}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: '0.75rem',
-                      fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      color: 'var(--text-muted)',
-                    }}
-                  >
-                    {metric.sub}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </AdminEditableSection>
-
-        {/* Why 1-on-1 Direct Tutoring Works */}
-        <AdminEditableSection
-          sectionKey="tutoring_perks"
-          sectionTitle="Why 1-on-1 Tutoring Works (Perks)"
-          onEdit={() => setActiveEditModal({ key: 'tutoring_perks', title: 'Why 1-on-1 Tutoring Works (Perks)' })}
-        >
-          <div style={{ marginBottom: '6rem' }}>
-            <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 3.5rem' }}>
-              <span
-                className="badge badge-primary"
-                style={{ fontSize: '0.8125rem', padding: '0.3rem 0.8rem', marginBottom: '0.75rem' }}
-              >
-                {perksData.badge}
-              </span>
-              <h2
-                style={{
-                  fontSize: 'clamp(1.85rem, 3vw, 2.6rem)',
-                  fontWeight: 800,
-                  color: 'var(--text-primary)',
-                  letterSpacing: '-0.02em',
-                  marginBottom: '0.75rem',
-                }}
-              >
-                {perksData.title}
-              </h2>
-              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                {perksData.subtitle}
-              </p>
-            </div>
-
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                gap: '1.5rem',
-              }}
-            >
-              {dynamicPerks.map((perk) => (
-                <div
-                  key={perk.title}
-                  style={{
-                    background: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '1.25rem',
-                    padding: '2rem',
-                    boxShadow: 'var(--shadow-sm)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '1rem',
-                    transition: 'transform 0.2s ease',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '3.25rem',
-                      height: '3.25rem',
-                      borderRadius: '0.85rem',
-                      background: 'var(--bg-surface-elevated)',
-                      border: '1px solid var(--border-subtle)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    {getPerkIcon(perk.icon)}
-                  </div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                    {perk.title}
-                  </h3>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                    {perk.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </AdminEditableSection>
-
-        {/* Bottom Banner CTA */}
-        <AdminEditableSection
-          sectionKey="tutoring_bottom_cta"
-          sectionTitle="Bottom Roadmap & Quote CTA Banner"
-          onEdit={() => setActiveEditModal({ key: 'tutoring_bottom_cta', title: 'Bottom Roadmap & Quote CTA Banner' })}
-        >
-          <div
-            style={{
-              padding: '3.5rem 2rem',
-              borderRadius: '1.75rem',
-              background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent) 0%, color-mix(in srgb, var(--success) 8%, transparent) 100%)',
-              border: '1px solid var(--border-accent)',
-              textAlign: 'center',
-              boxShadow: 'var(--shadow-md)',
-            }}
-          >
-            <div
-              style={{
-                width: '4rem',
-                height: '4rem',
-                borderRadius: '1rem',
-                background: 'var(--grad-primary)',
-                color: '#ffffff',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 1.5rem',
-                boxShadow: 'var(--shadow-md)',
-              }}
-            >
-              <GraduationCap size={32} />
-            </div>
-
-            <h2
-              style={{
-                fontSize: 'clamp(2rem, 3.5vw, 2.75rem)',
-                fontWeight: 800,
-                color: 'var(--text-primary)',
-                marginBottom: '1rem',
-                letterSpacing: '-0.02em',
-              }}
-            >
-              {ctaData.title}
-            </h2>
-
-            <p
-              style={{
-                fontSize: '1.05rem',
-                color: 'var(--text-secondary)',
-                maxWidth: '640px',
-                margin: '0 auto 2.25rem',
-                lineHeight: 1.6,
-              }}
-            >
-              {ctaData.subtitle}
-            </p>
-
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-              <button
-                onClick={() => handleOpenBooking()}
-                className="btn btn-primary"
-                style={{
-                  padding: '0.9rem 2.25rem',
-                  fontSize: '1rem',
-                  fontWeight: 700,
-                  background: 'var(--primary-strong)',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  cursor: 'pointer',
-                  boxShadow: 'var(--shadow-md)',
-                }}
-              >
-                <Sparkles size={17} />
-                <span>{ctaData.cta_primary_text}</span>
-              </button>
-
-              <Link
-                href="/contact?department=tutoring"
-                className="btn btn-secondary"
-                style={{
-                  padding: '0.9rem 1.75rem',
-                  fontSize: '1rem',
-                  fontWeight: 600,
-                  borderRadius: '0.75rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  textDecoration: 'none',
-                }}
-              >
-                <Mail size={17} color="var(--accent-emerald)" />
-                <span>{ctaData.cta_whatsapp_text === 'Chat on WhatsApp' ? 'Contact for Tutoring' : (ctaData.cta_whatsapp_text || 'Contact for Tutoring')}</span>
-              </Link>
-            </div>
-          </div>
-        </AdminEditableSection>
+  const renderTrack = (track: AcademyTrack) => (
+    <article key={track.id} style={{ ...card, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
+        <span aria-hidden="true" style={{ fontSize: '1.6rem', lineHeight: 1 }}>{track.icon}</span>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>{track.name}</h3>
+          <span style={{ display: 'inline-block', marginTop: '0.35rem', fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary)', background: 'color-mix(in srgb, var(--primary) 10%, transparent)', borderRadius: '9999px', padding: '0.15rem 0.6rem' }}>
+            {ageLabel(track)}
+          </span>
+        </div>
+        {isAdmin && (
+          <button type="button" onClick={() => setEditingTrack(track)} className="btn btn-secondary btn-sm" style={{ gap: '0.35rem' }}>
+            <Pencil size={14} aria-hidden="true" /> Edit
+          </button>
+        )}
       </div>
 
-      {/* Modals */}
-      <TrackDetailsModal
-        track={selectedTrack}
-        onClose={() => setSelectedTrack(null)}
-        onBookTutoring={(track) => {
-          setSelectedTrack(null);
-          handleOpenBooking(track);
-        }}
-      />
+      <p style={{ ...body, fontSize: '0.92rem' }}>{track.description}</p>
 
-      {/* Admin Section Editor Modal */}
-      <AdminSectionEditorModal
-        sectionKey={activeEditModal?.key || null}
-        sectionTitle={activeEditModal?.title || ''}
-        isOpen={!!activeEditModal}
-        onClose={() => setActiveEditModal(null)}
-        onSaved={() => {
-          setSiteContent(LocalDataService.getSiteContent());
-        }}
-      />
+      <details>
+        <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--primary)', fontSize: '0.9rem' }}>What’s covered</summary>
+        {track.overview && <p style={{ ...body, fontSize: '0.9rem', marginTop: '0.75rem' }}>{track.overview}</p>}
+        {track.syllabus?.length > 0 && (
+          <>
+            <h4 style={smallHeading}>Topics</h4>
+            <ul style={list}>{track.syllabus.map((item) => <li key={item}>{item}</li>)}</ul>
+          </>
+        )}
+        {track.projects?.length > 0 && (
+          <>
+            <h4 style={smallHeading}>Projects you’ll make</h4>
+            <ul style={list}>{track.projects.map((item) => <li key={item}>{item}</li>)}</ul>
+          </>
+        )}
+        {track.prerequisites?.length > 0 && (
+          <>
+            <h4 style={smallHeading}>You’ll need</h4>
+            <ul style={list}>{track.prerequisites.map((item) => <li key={item}>{item}</li>)}</ul>
+          </>
+        )}
+        {track.recommendedSchedule && (
+          <>
+            <h4 style={smallHeading}>Suggested lessons</h4>
+            <p style={{ ...body, fontSize: '0.9rem' }}>{track.recommendedSchedule}</p>
+          </>
+        )}
+      </details>
 
-      {/* Admin Track Editor Modal */}
+      <div style={{ marginTop: 'auto', paddingTop: '0.25rem' }}>
+        <button type="button" onClick={() => enrol(track.id)} className="btn btn-primary" style={{ gap: '0.45rem', width: '100%' }}>
+          Request this track <ArrowRight size={16} aria-hidden="true" />
+        </button>
+      </div>
+    </article>
+  );
+
+  return (
+    <div className="container" style={{ padding: '3.5rem 1.25rem 5rem', maxWidth: '1040px' }}>
+      <header style={{ marginBottom: '3.5rem' }}>
+        <p style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 0.75rem' }}>
+          1-on-1 tutoring
+        </p>
+        <h1 style={{ fontSize: 'clamp(2.1rem, 5vw, 3.1rem)', fontWeight: 800, lineHeight: 1.15, color: 'var(--text-primary)', margin: '0 0 1.25rem', letterSpacing: '-0.03em', maxWidth: '760px' }}>
+          Learn to code with <span className="text-gradient">your own tutor</span>
+        </h1>
+        <p style={{ ...body, fontSize: '1.1rem', maxWidth: '720px' }}>
+          Live online lessons with a tutor, one learner at a time. The tutor goes at the learner’s pace and helps them build
+          real projects. There are tracks for children from age 5, for teenagers and for adults.
+        </p>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '2rem' }}>
+          <a href="#tracks" className="btn btn-primary" style={{ gap: '0.5rem' }}>
+            Choose a track <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <Link href="/contact?department=tutoring" className="btn btn-secondary" style={{ gap: '0.5rem' }}>
+            <MessageCircle size={16} aria-hidden="true" /> Ask a question
+          </Link>
+        </div>
+      </header>
+
+      <section style={section} aria-labelledby="how-it-works">
+        <h2 id="how-it-works" style={{ ...h2, marginBottom: '1.25rem' }}>How it works</h2>
+        <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
+          {steps.map((s, i) => (
+            <li key={s.title} style={{ ...card, padding: '1.25rem' }}>
+              <span aria-hidden="true" style={{ width: '2rem', height: '2rem', borderRadius: '50%', background: 'var(--primary-strong)', color: '#ffffff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.9rem' }}>
+                {i + 1}
+              </span>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.75rem 0 0.3rem' }}>{s.title}</h3>
+              <p style={{ ...body, fontSize: '0.9rem' }}>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* "learning-zones" is kept so older links to this part of the page still work */}
+      <section id="tracks" style={section} aria-labelledby="tracks-heading">
+        <span id="learning-zones" />
+        <h2 id="tracks-heading" style={h2}>Choose a track</h2>
+        <p style={{ ...body, marginBottom: '2rem' }}>Open “What’s covered” on any track to see its topics, projects and what the learner needs.</p>
+
+        {groups.map((g) => {
+          const groupTracks = tracks.filter((t) => t.zone === g.zone && t.id !== CUSTOM_TRACK_ID);
+          if (groupTracks.length === 0) return null;
+          return (
+            <div key={g.zone} style={{ marginBottom: '2.5rem' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.25rem' }}>{g.title}</h3>
+              <p style={{ ...body, fontSize: '0.9rem', marginBottom: '1rem' }}>{g.text}</p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1rem', alignItems: 'start' }}>
+                {groupTracks.map(renderTrack)}
+              </div>
+            </div>
+          );
+        })}
+
+        {customTrack && (
+          <div style={{ ...card, display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between', borderColor: 'var(--border-accent)' }}>
+            <div style={{ flex: '1 1 320px' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.35rem' }}>
+                <span aria-hidden="true">{customTrack.icon} </span>Want something different? {customTrack.name}
+              </h3>
+              <p style={{ ...body, fontSize: '0.92rem' }}>{customTrack.description}</p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              {isAdmin && (
+                <button type="button" onClick={() => setEditingTrack(customTrack)} className="btn btn-secondary btn-sm" style={{ gap: '0.35rem' }}>
+                  <Pencil size={14} aria-hidden="true" /> Edit
+                </button>
+              )}
+              <button type="button" onClick={() => enrol(customTrack.id)} className="btn btn-primary" style={{ gap: '0.45rem' }}>
+                Plan my own track <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+
+      <section style={section} aria-labelledby="tutoring-questions">
+        <h2 id="tutoring-questions" style={{ ...h2, marginBottom: '1.25rem' }}>Common questions</h2>
+        <div style={{ display: 'grid', gap: '0.75rem' }}>
+          {faqs.map((f) => (
+            <details key={f.q} style={{ ...card, padding: '1rem 1.25rem' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--text-primary)', fontSize: '1rem' }}>{f.q}</summary>
+              <p style={{ ...body, marginTop: '0.75rem' }}>
+                {f.a}
+                {f.q.startsWith('Can I try') && (
+                  <> <Link href="/courses" style={{ color: 'var(--primary)', fontWeight: 600 }}>Browse the courses</Link>.</>
+                )}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ ...card, textAlign: 'center', padding: '2.5rem 1.5rem' }}>
+        <Video size={28} color="var(--primary)" aria-hidden="true" />
+        <h2 style={{ ...h2, margin: '0.75rem 0 0.5rem' }}>Ready to start?</h2>
+        <p style={{ ...body, maxWidth: '520px', margin: '0 auto 1.5rem' }}>
+          Choose a track and send a request, or ask us first which track fits best.
+        </p>
+        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <a href="#tracks" className="btn btn-primary" style={{ gap: '0.5rem' }}>
+            Choose a track <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <Link href="/contact?department=tutoring" className="btn btn-secondary" style={{ gap: '0.5rem' }}>
+            <MessageCircle size={16} aria-hidden="true" /> Ask a question
+          </Link>
+        </div>
+      </section>
+
       <AdminTrackEditorModal
         track={editingTrack}
         isOpen={!!editingTrack}
         onClose={() => setEditingTrack(null)}
-        onSaved={() => {
-          setTracks(LocalDataService.getAcademyTracks());
-        }}
+        onSaved={() => setTracks(LocalDataService.getAcademyTracks())}
       />
     </div>
   );

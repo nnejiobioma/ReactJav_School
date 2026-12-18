@@ -547,7 +547,7 @@ async function updateProfileByEmail(supabase: SupabaseClient | null, email: stri
 }
 
 const TUTORING_DETAIL_FIELDS = [
-  'learnerName', 'frequency', 'notes', 'ageTier', 'objective',
+  'learnerName', 'frequency', 'preferredTime', 'notes', 'ageTier', 'objective', 'phone', 'email',
   'parentName', 'parentEmail', 'parentPhone', 'parentRelationship',
 ];
 
@@ -591,8 +591,9 @@ async function submitAccessRequest(caller: Caller, data: any, supabase: Supabase
     course_title: pass ? undefined : cleanText(data?.course_title, 200) || undefined,
     track_id: cleanText(data?.track_id, 100) || undefined,
     track_name: cleanText(data?.track_name, 200) || undefined,
-    // As quoted at checkout; the admin checks the bank receipt before approving
-    amount_paid: amount,
+      // As quoted at checkout; the admin checks the bank receipt before approving.
+    // Tutoring requests carry no payment: fees are agreed with the family.
+    amount_paid: kind === 'tutoring' ? 0 : amount,
     payment_method: 'bank_transfer',
     payment_reference: cleanText(data?.payment_reference, 100),
     payment_date: now,
@@ -616,7 +617,8 @@ async function submitAccessRequest(caller: Caller, data: any, supabase: Supabase
   const success = await writeAccessRequests(supabase, list);
   if (!success) return NextResponse.json({ error: 'Could not save your request.' }, { status: 500 });
 
-  if (profile?.subscription_status !== 'active') {
+  // A tutoring request involves no payment, so it leaves the course pass status alone
+  if (kind !== 'tutoring' && profile?.subscription_status !== 'active') {
     await updateProfileByEmail(supabase, caller.email, { subscription_status: 'pending_approval' });
   }
   return NextResponse.json({ success, type: 'accessRequest', request });
@@ -677,7 +679,10 @@ async function decideAccessRequest(caller: Caller, data: any, supabase: Supabase
     });
     // Keep access if the student still has another approved request
     const stillActive = list.some((r) => r !== request && r.user_email === request.user_email && isLiveApproval(r, now));
-    profileUpdates = stillActive
+    // A tutoring request carries no payment, so declining it only ends the tutoring enrolment
+    profileUpdates = request.kind === 'tutoring' && !request.amount_paid
+      ? { tutoring_enrolled: false }
+      : stillActive
       ? {}
       : {
           subscription_status: decision === 'reject' ? 'rejected' : 'none',

@@ -2,22 +2,20 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  Lock, 
-  CheckCircle2, 
-  ArrowRight, 
-  LogOut, 
-  FileText, 
-  ExternalLink,
-  Sparkles,
-  RefreshCw
-} from 'lucide-react';
+import { ShieldCheck, CheckCircle2, ArrowRight, LogOut, ExternalLink, RefreshCw } from 'lucide-react';
 import { Profile } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 /** Sign-out code (and the auth SDKs it uses) loads only when someone signs out. */
 const signOutUser = async () => (await import('@/lib/firebase/auth')).signOutFirebase();
 import { setCookie } from '@/lib/cookies';
+
+/** The short version of the Privacy Policy, as on the /privacy page. */
+const POLICY_POINTS = [
+  'We collect what we need to run your account, your courses, your certificates and any tutoring.',
+  'We never sell your information, and we don’t use it for advertising.',
+  'A few service providers store or process it for us, such as for sign-in and hosting.',
+  'You can ask to see, correct or delete your information at any time.',
+];
 
 export default function PrivacyPolicyPopup() {
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
@@ -117,62 +115,39 @@ export default function PrivacyPolicyPopup() {
             <ShieldCheck size={26} color="var(--primary)" />
           </div>
           <div>
-            <span
-              style={{
-                display: 'inline-block',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                padding: '0.2rem 0.65rem',
-                borderRadius: '9999px',
-                background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-                border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
-                color: 'var(--primary)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
-                marginBottom: '0.2rem',
-              }}
-            >
-              Action Required on Login
-            </span>
             <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-              Updated Privacy Policy Consent
+              Our Privacy Policy
             </h2>
           </div>
         </div>
 
         {/* Description */}
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-          Welcome back, <strong style={{ color: 'var(--text-primary)' }}>{currentUser.full_name || currentUser.email}</strong>. 
-          ReactJav has updated its institutional Privacy Policy to safeguard student data, proctored computer-based testing records, 
-          and campus intranet communications. To continue accessing your dashboard and courses, please accept our privacy terms.
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1rem' }}>
+          Hello <strong style={{ color: 'var(--text-primary)' }}>{currentUser.full_name || currentUser.email}</strong>. Before you
+          continue, please read how ReactJav looks after your information. In short:
         </p>
 
-        {/* Highlights List */}
-        <div
+        {/* The short version */}
+        <ul
           style={{
+            listStyle: 'none',
             background: 'color-mix(in srgb, var(--primary) 6%, transparent)',
             border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
             borderRadius: '0.85rem',
             padding: '1rem',
-            marginBottom: '1.5rem',
+            margin: '0 0 1.25rem',
             display: 'flex',
             flexDirection: 'column',
-            gap: '0.65rem',
+            gap: '0.6rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-            <CheckCircle2 size={16} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <span><strong>No Sale of Data:</strong> Your educational profile, lab code, and student records are never sold or rented to third-party advertisers.</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-            <CheckCircle2 size={16} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <span><strong>Assessment Security:</strong> Proctored CBT examination telemetry is encrypted and retained strictly for grade validation.</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-            <CheckCircle2 size={16} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <span><strong>Row-Level Security:</strong> Strict database isolation ensures other students cannot view your private coursework.</span>
-          </div>
-        </div>
+          {POLICY_POINTS.map((point) => (
+            <li key={point} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <CheckCircle2 size={16} color="var(--success)" aria-hidden="true" style={{ flexShrink: 0, marginTop: '3px' }} />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
 
         {/* Review Link */}
         <div style={{ marginBottom: '1.25rem', textAlign: 'center' }}>
@@ -190,7 +165,7 @@ export default function PrivacyPolicyPopup() {
               textDecoration: 'underline',
             }}
           >
-            <span>Read Complete Privacy Policy (11 Sections)</span>
+            <span>Read the full Privacy Policy</span>
             <ExternalLink size={14} />
           </Link>
         </div>
@@ -232,9 +207,7 @@ export default function PrivacyPolicyPopup() {
               userSelect: 'none',
             }}
           >
-            I have read and accept the{' '}
-            <strong style={{ color: 'var(--text-primary)' }}>ReactJav Privacy Policy</strong>. 
-            I understand that continued access to learning resources, coursework, and the campus intranet requires accepting these terms.
+            I have read and accept the <strong style={{ color: 'var(--text-primary)' }}>ReactJav Privacy Policy</strong>.
           </label>
         </div>
 
@@ -246,7 +219,7 @@ export default function PrivacyPolicyPopup() {
             style={{ color: 'var(--danger)', gap: '0.4rem' }}
           >
             <LogOut size={14} />
-            <span>Decline & Sign Out</span>
+            <span>No thanks, sign me out</span>
           </button>
 
           <button
@@ -262,11 +235,11 @@ export default function PrivacyPolicyPopup() {
             {isSubmitting ? (
               <>
                 <RefreshCw className="animate-spin" size={16} />
-                <span>Saving Acceptance...</span>
+                <span>Saving…</span>
               </>
             ) : (
               <>
-                <span>Accept & Continue</span>
+                <span>Accept and continue</span>
                 <ArrowRight size={16} />
               </>
             )}

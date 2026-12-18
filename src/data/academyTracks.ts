@@ -17,252 +17,237 @@ export interface AcademyTrack {
 }
 
 export const ACADEMY_TRACKS: AcademyTrack[] = [
-  // --- ZONE 01: FOUNDATION & EXPLORER ---
+  // --- ZONE 01: STARTING OUT ---
   {
     id: 'junior-dev-track',
     name: 'Junior Dev Track',
     sub: 'Ages 5–10',
     icon: '👶',
-    tags: ['Algorithmic Logic', 'Scratch Coding', 'Cyber Safety Basics'],
+    tags: ['Scratch', 'Games and stories', 'Staying safe online'],
     zone: 'zone-01',
-    zoneName: 'Foundation & Explorer',
-    tier: 'Foundation (Ages 5–10)',
-    description: 'Foundational computer science concepts taught through visual logic blocks, interactive storytelling, and kid-friendly digital safety.',
-    recommendedSchedule: '2x per week (45–60 mins recommended)',
-    overview: 'Designed specifically for younger minds to foster creative confidence and analytical thinking. Students learn how software works behind the screen through visual programming blocks, gamified puzzles, and safe internet habits.',
+    zoneName: 'Starting out',
+    tier: 'Ages 5–10',
+    description: 'A first taste of coding for young children. Learners snap together colourful blocks in Scratch to make stories and simple games.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Lessons are short, playful and hands-on. Your child learns how computers follow instructions, how to find and fix mistakes, and how to stay safe online.',
     syllabus: [
-      'Visual Coding Basics: Events, Triggers & Loops',
-      'Sprite Animation & Interactive Storytelling',
-      'Variables & Scoring Systems in Mini-Games',
-      'Algorithmic Sequences & Debugging Logic',
-      'Kid-Safe Digital Citizenship & Password Hygiene'
+      'Making things happen: events and loops',
+      'Moving characters and telling stories',
+      'Keeping score with variables',
+      'Finding and fixing mistakes',
+      'Staying safe online and choosing good passwords'
     ],
-    projects: ['Interactive Animated Storybook', 'Multi-Level Maze Arcade Game', 'Family Cyber Safety Shield'],
-    certification: 'ReactJav Certified Junior Developer',
-    prerequisites: ['Tablet or computer with browser access', 'No prior coding experience required']
+    projects: ['An animated story', 'A maze game with levels', 'A family guide to staying safe online'],
+    certification: 'ReactJav Junior Developer certificate',
+    prerequisites: ['A tablet or computer with a web browser', 'No coding experience needed']
   },
   {
     id: 'computational-logic',
-    name: 'Computational Logic',
-    sub: 'Foundational Thinking Systems',
+    name: 'Logic & Problem Solving',
+    sub: 'Ages 8–13',
     icon: '🧠',
-    tags: ['Sequencing Systems', 'Logical Loops', 'Problem Decomposition'],
+    tags: ['Step-by-step thinking', 'Loops and decisions', 'Puzzles'],
     zone: 'zone-01',
-    zoneName: 'Foundation & Explorer',
-    tier: 'Foundation & Explorer (Ages 8–13)',
-    description: 'Engineering foundational problem-solving through sequence architecture, conditional reasoning, and computational algorithms.',
-    recommendedSchedule: '2x per week (60 mins)',
-    overview: 'This track builds the core mental models behind high-level engineering: step-by-step decomposition, pattern recognition, and robust conditional logic before diving into complex text syntax.',
+    zoneName: 'Starting out',
+    tier: 'Ages 8–13',
+    description: 'Puzzles and small programs that teach how to break a problem into steps: the thinking behind all coding.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Before moving to typed code, learners practise the core ideas: putting steps in order, making decisions with if and else, repeating with loops and spotting patterns.',
     syllabus: [
-      'Core Sequence Architecture & Execution Flows',
-      'Boolean Logic, Truth Tables & Branching Conditions',
-      'Iterative Loops & Nested State Traversal',
-      'Modular Function Decomposition & Abstraction',
-      'Algorithmic Complexity & Optimization Thinking'
+      'Putting steps in the right order',
+      'Making decisions: true, false, if and else',
+      'Repeating things with loops',
+      'Breaking big problems into small ones',
+      'Finding faster ways to solve a problem'
     ],
-    projects: ['Algorithmic Logic Puzzle Engine', 'Automated Decision-Tree Matrix', 'Math & Code Simulation Suite'],
-    certification: 'ReactJav Certified Logic Explorer',
-    prerequisites: ['Laptop or desktop computer', 'Basic reading and numeracy skills']
+    projects: ['A logic puzzle game', 'A decision-tree quiz', 'A set of maths and code challenges'],
+    certification: 'ReactJav Logic & Problem Solving certificate',
+    prerequisites: ['A laptop or desktop computer', 'Able to read and do basic maths']
   },
   {
     id: 'python-engineering',
-    name: 'Python Engineering',
-    sub: 'Beginner → Advanced Architecture',
+    name: 'Python Programming',
+    sub: 'Ages 10 and up',
     icon: '🐍',
-    tags: ['Python Fundamentals', 'Algorithmic Thinking', 'AI Literacy'],
+    tags: ['Python basics', 'Real programs', 'AI tools'],
     zone: 'zone-01',
-    zoneName: 'Foundation & Explorer',
-    tier: 'Explorer & Builder (Ages 10–14+)',
-    description: 'Transitioning to text-based syntax and machine learning heuristics to master modern data tools, scripting, and automation.',
-    recommendedSchedule: '2x per week (60 mins)',
-    overview: 'Students transition into industry-standard Python programming, learning data structures, file processing, object-oriented design, and practical AI integrations to solve real-world problems.',
+    zoneName: 'Starting out',
+    tier: 'Ages 10 and up',
+    description: 'Learn to write real code in Python, from the basics up to small apps and simple AI tools.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Learners move from blocks to typed code. They write programs that work with text, numbers and files, and finish by building small, useful tools.',
     syllabus: [
-      'Python Syntax, Types, Dynamic Typing & Expressions',
-      'Data Structures: Lists, Dictionaries, Sets & Tuples',
-      'Object-Oriented Programming (OOP) & Modular Architecture',
-      'File I/O, Error Handling & API Consumption',
-      'AI Literacy, Prompt Chaining & Applied Heuristics'
+      'Python basics: values, variables and simple maths',
+      'Lists and dictionaries for storing data',
+      'Functions and classes for organising code',
+      'Reading files, handling errors and using web APIs',
+      'Using AI tools from Python'
     ],
-    projects: ['Personal AI Terminal Assistant', 'Interactive Data Analytics Dashboard', 'Automated Web Scraping Script'],
-    certification: 'ReactJav Certified Python Engineer',
-    prerequisites: ['Laptop with VS Code / Python installed', 'Basic typing ability']
+    projects: ['A helper program that runs in the terminal', 'A small data dashboard', 'A script that collects information from a website'],
+    certification: 'ReactJav Python Programming certificate',
+    prerequisites: ['A laptop with Python and VS Code (your tutor helps you install them)', 'Comfortable typing on a keyboard']
   },
   {
     id: 'build-your-own-track',
     name: 'Build Your Own Track',
-    sub: 'Bespoke Technical Tracks',
+    sub: 'All ages',
     icon: '🛠️',
-    tags: ['Bespoke Roadmap', 'Goal Alignment', 'Progress Milestones'],
+    tags: ['Your goals', 'Your pace', 'Your project'],
     zone: 'zone-01',
-    zoneName: 'Foundation & Explorer',
-    tier: 'All Tiers (Tailored for Individual Goals)',
-    description: 'Custom-tailored 1-on-1 curriculum designed around the student’s specific ambitions, school syllabus, competitions, or personal capstones.',
-    recommendedSchedule: 'Flexible (1x–3x per week)',
-    overview: 'Every student has a distinct pace and curiosity. Our academic leads curate a bespoke roadmap combining chosen domains—such as robotics, competitive programming, game development, or exam prep.',
+    zoneName: 'Starting out',
+    tier: 'All ages',
+    description: 'A plan made just for you: for school work, an exam, a competition or your own project idea.',
+    recommendedSchedule: 'Flexible: 1 to 3 one-hour lessons a week',
+    overview: 'Tell us what you want to achieve and your tutor plans the lessons around it, for example robotics, making games, competition practice or exam preparation.',
     syllabus: [
-      'Diagnostic Needs Assessment & Custom Goal Mapping',
-      'Tailored Modular Learning Milestones',
-      'Targeted Exam, Competition, or Capstone Coaching',
-      'Continuous Mentor Feedback & Project Refinement',
-      'Final Industry-Style Portfolio & Presentation'
+      'A first chat about your goals',
+      'A plan with clear milestones',
+      'Help with your exam, competition or project',
+      'Regular feedback from your tutor',
+      'A finished project you can show others'
     ],
-    projects: ['Personalized Dream Project', 'Competition / Olympiad Portfolio', 'Custom Capstone Presentation'],
-    certification: 'ReactJav Bespoke Engineering Diploma',
-    prerequisites: ['Device with camera/mic for screen sharing', 'Pre-consultation discovery session']
+    projects: ['Your own project idea', 'A competition portfolio', 'A final presentation'],
+    certification: 'ReactJav custom track certificate',
+    prerequisites: ['A device with a camera and microphone', 'A short first chat with us']
   },
 
-  // --- ZONE 02: BUILDER & PROFESSIONAL ---
+  // --- ZONE 02: BUILDING REAL PROJECTS ---
   {
     id: 'web-architecture',
-    name: 'Web Architecture',
-    sub: 'Frontend & Backend Systems',
+    name: 'Web Development',
+    sub: 'Ages 14 and up',
     icon: '🌐',
-    tags: ['HTML/CSS/JS', 'Personal Portfolios', 'Applied AI Projects'],
+    tags: ['HTML, CSS & JavaScript', 'React', 'Publish online'],
     zone: 'zone-02',
-    zoneName: 'Builder & Professional',
-    tier: 'Builder (Ages 14–18+)',
-    description: 'Constructing, styling, and deploying production-ready digital assets and modern web applications with React, modern CSS, and APIs.',
-    recommendedSchedule: '2x per week (60–75 mins)',
-    overview: 'From responsive flexbox and CSS variables to modern React component architecture and full-stack API integration, this track prepares students to ship real products on the live internet.',
+    zoneName: 'Building real projects',
+    tier: 'Ages 14 and up',
+    description: 'Build and publish your own websites and web apps with HTML, CSS, JavaScript and React.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Learners start with the building blocks of the web and work up to full web apps with a database and sign-in, then put them online for anyone to visit.',
     syllabus: [
-      'Modern Semantic HTML5 & Responsive Glassmorphism Design',
-      'Modern JavaScript ES6+: Async/Await, Closures & DOM',
-      'React Components, Hooks, State Management & Routing',
-      'REST APIs, Supabase Database Integration & Auth',
-      'Production Deployment, Vercel CI/CD & Lighthouse Performance'
+      'HTML and CSS: page structure, layout and style',
+      'JavaScript: making pages interactive',
+      'React: building apps from components',
+      'Saving data and adding sign-in with a database',
+      'Putting your site online'
     ],
-    projects: ['Production Developer Portfolio', 'Full-Stack SaaS Web Application', 'AI-Integrated Web Experience'],
-    certification: 'ReactJav Certified Web Architect',
-    prerequisites: ['Laptop with VS Code & modern browser', 'Comfort with text typing and basic logic']
+    projects: ['A personal portfolio website', 'A full web app with user accounts', 'A web app that uses AI'],
+    certification: 'ReactJav Web Development certificate',
+    prerequisites: ['A laptop with VS Code and a modern browser', 'Comfortable typing and using a computer']
   },
   {
     id: 'app-development',
     name: 'App Development',
-    sub: 'Concept to Production Launch',
+    sub: 'Ages 14 and up',
     icon: '📱',
-    tags: ['Product Architecture', 'Mobile UI Systems', 'Release Pipeline Basics'],
+    tags: ['React Native', 'Phone apps', 'From idea to launch'],
     zone: 'zone-02',
-    zoneName: 'Builder & Professional',
-    tier: 'Builder & Professional (Ages 14–18+)',
-    description: 'Engineering responsive cross-platform mobile experiences from wireframe concepts to native APIs and mobile release workflows.',
-    recommendedSchedule: '2x per week (60–75 mins)',
-    overview: 'Students build cross-platform mobile apps using React Native and modern mobile design conventions, learning navigation flows, local storage, touch gestures, and backend cloud syncing.',
+    zoneName: 'Building real projects',
+    tier: 'Ages 14 and up',
+    description: 'Design and build mobile apps for phones with React Native.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Learners plan an app, build its screens, connect it to the phone\'s features and save data online.',
     syllabus: [
-      'Mobile UX Paradigms & Touch Architecture',
-      'Cross-Platform Components & Layout Systems',
-      'Mobile Navigation Stacks & Global State Management',
-      'Device APIs: Camera, Geolocation & Local Notifications',
-      'Cloud Synchronization, Offline-First Data & App Store Prep'
+      'Designing for touch screens',
+      'Building screens and layouts',
+      'Moving between screens and sharing data',
+      'Using the camera, location and notifications',
+      'Saving data online and getting an app ready to release'
     ],
-    projects: ['Personal Productivity Mobile App', 'Social Pulse Feed with Cloud Sync', 'Cap-Stone Mobile MVP'],
-    certification: 'ReactJav Certified App Engineer',
-    prerequisites: ['Laptop capable of running simulators or physical testing device']
+    projects: ['A planner or to-do app', 'A simple social feed app', 'Your own app idea, from start to finish'],
+    certification: 'ReactJav App Development certificate',
+    prerequisites: ['A laptop that can run a phone simulator, or a phone to test on']
   },
   {
     id: 'digital-professional',
-    name: 'Digital Professional',
-    sub: 'Workforce Ready',
+    name: 'Working as a Developer',
+    sub: 'Ages 16 and up',
     icon: '💼',
-    tags: ['Workforce Readiness', 'Industry Communication', 'Tool Optimization'],
+    tags: ['Git & GitHub', 'Testing', 'Job ready'],
     zone: 'zone-02',
-    zoneName: 'Builder & Professional',
-    tier: 'Professional & College Prep (Ages 16+)',
-    description: 'High-leverage engineering workflows, Git collaboration, terminal mastery, and technical communication for corporate and startup readiness.',
-    recommendedSchedule: '2x per week (60 mins)',
-    overview: 'Bridge the gap between coding exercises and professional team engineering. Learn how top tech teams write clean code, manage branching strategies, conduct code reviews, and automate delivery.',
+    zoneName: 'Building real projects',
+    tier: 'Ages 16 and up',
+    description: 'The everyday skills developers use at work: Git, the terminal, testing and clear communication.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'This track bridges the gap between learning to code and working in a team. Learners practise the tools and habits used in real software jobs and prepare for interviews.',
     syllabus: [
-      'Advanced Git, Branching Strategies & PR Workflows',
-      'Command-Line Mastery, SSH, Environment Configs & Toolchains',
-      'Testing Methodologies: Unit Testing, TDD & CI/CD Pipelines',
-      'Technical Documentation, Readmes & System Architecture Diagrams',
-      'Engineering Interview Preparation & Technical Communication'
+      'Git and GitHub: branches and pull requests',
+      'Using the terminal and setting up your tools',
+      'Testing code and running automatic checks',
+      'Writing clear documentation',
+      'Preparing for developer job interviews'
     ],
-    projects: ['Open-Source Pull Request Contribution', 'Automated GitHub Actions CI/CD Pipeline', 'Full Tech Architecture Specification'],
-    certification: 'ReactJav Professional Engineering Badge',
-    prerequisites: ['Foundational coding experience in any language']
+    projects: ['A contribution to an open-source project', 'An automatic test-and-check workflow on GitHub', 'A written plan for a software project'],
+    certification: 'ReactJav Working as a Developer certificate',
+    prerequisites: ['Some coding experience in any language']
   },
   {
     id: 'digital-design',
     name: 'Digital Design',
-    sub: 'Creative & Interface Engineering',
+    sub: 'Ages 12 and up',
     icon: '🎨',
-    tags: ['UI/UX Fundamentals', 'Interface Engineering', 'Design Thinking'],
+    tags: ['Figma', 'Layout and colour', 'Prototypes'],
     zone: 'zone-02',
-    zoneName: 'Builder & Professional',
-    tier: 'Explorer to Builder (Ages 12–18+)',
-    description: 'Mastering user interface design, visual hierarchy, Figma component systems, interactive prototyping, and design-to-developer handoff.',
-    recommendedSchedule: '2x per week (60 mins)',
-    overview: 'Great code needs great design. Students learn the principles of human-centered design, color theory, typography scales, Figma auto-layout, design tokens, and usability testing.',
+    zoneName: 'Building real projects',
+    tier: 'Ages 12 and up',
+    description: 'Learn to design clear, attractive apps and websites in Figma.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Learners look at how people use apps, then practise layout, colour and text, build clickable prototypes and get designs ready for developers.',
     syllabus: [
-      'Design Thinking & User Empathy Mapping',
-      'Typography, Color Harmonies & Visual Contrast Architecture',
-      'Figma Masterclass: Auto-Layout, Components & Variants',
-      'Interactive Prototyping & Micro-Interaction Design',
-      'Design Systems, Accessibility (WCAG) & Developer Specs'
+      'Understanding the people who will use your design',
+      'Text, colour and layout',
+      'Figma: components and auto layout',
+      'Clickable prototypes and small animations',
+      'Design systems and accessibility'
     ],
-    projects: ['Comprehensive Multi-Screen App UI Kit', 'Interactive High-Fidelity Mobile Prototype', 'Brand Identity & Design System Guide'],
-    certification: 'ReactJav Certified UI/UX Specialist',
-    prerequisites: ['Computer with modern web browser and free Figma account']
+    projects: ['A set of app screens', 'A clickable phone app prototype', 'A brand and style guide'],
+    certification: 'ReactJav Digital Design certificate',
+    prerequisites: ['A computer with a web browser and a free Figma account']
   }
 ];
 
-export const TUTORING_PERKS = [
-  {
-    title: '100% 1-on-1 Attention',
-    description: 'No crowded classrooms. Your dedicated mentor devotes the entire session solely to your learner’s pace, questions, and goals.',
-    icon: 'Users'
-  },
-  {
-    title: 'Bespoke Pacing & Curriculum',
-    description: 'Fast-track through topics you grasp quickly, or take extra time on complex logic without feeling rushed or left behind.',
-    icon: 'Zap'
-  },
-  {
-    title: 'Real Projects, Not Just Quizzes',
-    description: 'Build live apps, deploy websites, and assemble portfolio-grade projects you can proudly show on GitHub and college apps.',
-    icon: 'FolderGit2'
-  },
-  {
-    title: 'Flexible International Scheduling',
-    description: 'Morning, evening, or weekend sessions designed to fit around school, exams, and international time zones.',
-    icon: 'CalendarClock'
-  }
-];
+/**
+ * The start of each built-in track's earlier description. A saved copy of a
+ * track (from the admin editor) that still has this text is shown with the
+ * current plain-language text instead; tracks an admin has rewritten are kept.
+ */
+const EARLIER_TRACK_DESCRIPTIONS: Record<string, string> = {
+  'junior-dev-track': 'Foundational computer science concepts taught through visual logic blocks',
+  'computational-logic': 'Engineering foundational problem-solving through sequence architecture',
+  'python-engineering': 'Transitioning to text-based syntax and machine learning heuristics',
+  'build-your-own-track': 'Custom-tailored 1-on-1 curriculum designed around the student',
+  'web-architecture': 'Constructing, styling, and deploying production-ready digital assets',
+  'app-development': 'Engineering responsive cross-platform mobile experiences',
+  'digital-professional': 'High-leverage engineering workflows, Git collaboration',
+  'digital-design': 'Mastering user interface design, visual hierarchy, Figma component systems',
+};
 
-export const TUTORING_METRICS = [
-  {
-    value: '100%',
-    label: 'Industry Aligned',
-    sub: 'Curriculum built for 2026+'
-  },
-  {
-    value: 'Ages 5–Adult',
-    label: 'Targeted Learning',
-    sub: 'Tiered Junior, Teen & Pro Paths'
-  },
-  {
-    value: '1-on-1 Live',
-    label: 'Direct Tutoring Delivery',
-    sub: 'Private Expert Mentorship'
-  },
-  {
-    value: 'Global',
-    label: 'Anywhere in the World',
-    sub: 'Live Zoom Screen-Pairing'
-  }
-];
+/** Swaps any saved track that still has the earlier built-in text for the current text. */
+export function withCurrentTrackText(tracks: AcademyTrack[]): AcademyTrack[] {
+  if (!Array.isArray(tracks)) return ACADEMY_TRACKS;
+  return tracks.map((track) => {
+    const earlier = EARLIER_TRACK_DESCRIPTIONS[track?.id];
+    if (!earlier || typeof track.description !== 'string' || !track.description.startsWith(earlier)) return track;
+    return ACADEMY_TRACKS.find((t) => t.id === track.id) || track;
+  });
+}
 
 export const TUTORING_WHATSAPP_NUMBER = '+3580465695068';
 export const TUTORING_WHATSAPP_DISPLAY = '+358 0465695068';
 
-export function getTutoringWhatsAppUrl(trackName?: string, customNumber?: string): string {
+/** A WhatsApp chat link to ReactJav with the message already typed in. */
+export function getWhatsAppUrl(message: string, customNumber?: string): string {
   const rawNumber = customNumber || TUTORING_WHATSAPP_NUMBER;
   let cleanNumber = rawNumber.trim().replace(/[\s\-()]/g, '');
   if (!cleanNumber.startsWith('+')) {
     cleanNumber = `+${cleanNumber}`;
   }
-  const message = trackName 
-    ? `Hello ReactJav Academy 👋, I'm interested in the ${trackName} 1-on-1 Direct Tutoring track. Please share the syllabus, schedule, and enrolment details.`
-    : `Hello ReactJav Academy 👋, I would like to book a 1-on-1 Direct Tutoring discovery session for our learner. Please share available tracks and times.`;
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function getTutoringWhatsAppUrl(trackName?: string, customNumber?: string): string {
+  const message = trackName
+    ? `Hello ReactJav 👋 I'm interested in 1-on-1 tutoring (${trackName}). Could you tell me more about lesson times and how to enrol?`
+    : `Hello ReactJav 👋 I'd like to know more about 1-on-1 tutoring. Which track would suit our learner, and when are lessons available?`;
+  return getWhatsAppUrl(message, customNumber);
 }
