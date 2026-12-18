@@ -1,29 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { AcademyTrack, ACADEMY_TRACKS, TUTORING_WHATSAPP_NUMBER } from '@/data/academyTracks';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { AlertCircle, CheckCircle2, Send } from 'lucide-react';
+import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import { LocalDataService } from '@/lib/supabase/client';
-import {
-  Sparkles,
-  ShieldCheck,
-  ShieldAlert,
-  CheckCircle2,
-  AlertCircle,
-  User,
-  Calendar,
-  Phone,
-  Mail,
-  BookOpen,
-  Send,
-  Lock,
-  ArrowRight,
-  Info,
-  Clock,
-  HeartHandshake,
-  Check
-} from 'lucide-react';
+import { useSiteData } from '@/components/common/SiteDataProvider';
 
 interface DirectTutoringEnrollmentFormProps {
   initialTrackId?: string;
@@ -32,149 +15,186 @@ interface DirectTutoringEnrollmentFormProps {
   onCloseModal?: () => void;
 }
 
+const FREQUENCIES = [
+  { value: '1 lesson a week', label: '1 lesson a week' },
+  { value: '2 lessons a week', label: '2 lessons a week', note: 'Recommended' },
+  { value: '3 lessons a week', label: '3 lessons a week' },
+];
+
+const TIMES = [
+  'Weekday afternoons (3pm – 6pm)',
+  'Weekday evenings (6pm – 9pm)',
+  'Weekend mornings (9am – 12pm)',
+  'Weekend afternoons (1pm – 5pm)',
+  'Any time – we’ll agree together',
+];
+
+const GOALS = [
+  'Learn something new',
+  'Help with school work or exams',
+  'Prepare for a coding competition',
+  'Build a particular project',
+  'Get ready for a job in tech',
+];
+
+const RELATIONSHIPS = [
+  { value: 'Mother', label: 'Mother' },
+  { value: 'Father', label: 'Father' },
+  { value: 'Legal Guardian', label: 'Legal guardian' },
+  { value: 'Other', label: 'Other family member' },
+] as const;
+
+type Relationship = (typeof RELATIONSHIPS)[number]['value'];
+
+/** The age group saved with the enrolment, worked out from the learner's age. */
+function ageTierFor(age: number): string {
+  if (age < 10) return 'Ages 5–9';
+  if (age < 14) return 'Ages 10–13';
+  if (age < 18) return 'Ages 14–17';
+  return 'Ages 18+';
+}
+
+const label: React.CSSProperties = { display: 'block', fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' };
+const hint: React.CSSProperties = { margin: '0.4rem 0 0', fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.5 };
+const twoColumns: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' };
+
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <fieldset style={{ border: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <legend style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', padding: 0, marginBottom: '1rem' }}>
+        <span aria-hidden="true" style={{ width: '1.75rem', height: '1.75rem', borderRadius: '50%', background: 'var(--primary-strong)', color: '#ffffff', fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+          {n}
+        </span>
+        {title}
+      </legend>
+      {children}
+    </fieldset>
+  );
+}
+
 export default function DirectTutoringEnrollmentForm({
   initialTrackId,
-  onSuccessRedirect,
-  isModal = false,
   onCloseModal,
 }: DirectTutoringEnrollmentFormProps) {
-  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const { tracks: siteTracks } = useSiteData();
+  const tracks = siteTracks?.length ? siteTracks : ACADEMY_TRACKS;
 
-  // Track selection
-  const [selectedTrackId, setSelectedTrackId] = useState<string>(
-    initialTrackId || ACADEMY_TRACKS[0].id
-  );
-
-  // Learner fields
+  const [selectedTrackId, setSelectedTrackId] = useState<string>(initialTrackId || tracks[0].id);
   const [learnerName, setLearnerName] = useState('');
-  const [age, setAge] = useState<number | ''>(12);
-  const [ageTier, setAgeTier] = useState('Ages 10–13 (Foundation)');
+  const [age, setAge] = useState<number | ''>('');
   const [learnerEmail, setLearnerEmail] = useState('');
   const [learnerPhone, setLearnerPhone] = useState('');
-
-  // Tutoring objective
-  const [objective, setObjective] = useState(
-    'Algorithmic & Computational Foundation (Creative & Logic Thinking)'
-  );
-
-  // Scheduling
-  const [frequency, setFrequency] = useState('2x per week (Recommended)');
-  const [preferredTime, setPreferredTime] = useState('Weekday Afternoons (3pm – 6pm)');
+  const [objective, setObjective] = useState(GOALS[0]);
+  const [frequency, setFrequency] = useState(FREQUENCIES[1].value);
+  const [preferredTime, setPreferredTime] = useState(TIMES[0]);
   const [notes, setNotes] = useState('');
 
-  // Parent / Guardian fields (for learners under 18)
   const [parentName, setParentName] = useState('');
   const [parentEmail, setParentEmail] = useState('');
   const [parentPhone, setParentPhone] = useState('');
-  const [parentRelationship, setParentRelationship] = useState<'Mother' | 'Father' | 'Legal Guardian' | 'Other'>('Mother');
+  const [parentRelationship, setParentRelationship] = useState<Relationship>('Mother');
   const [parentalConsentApproved, setParentalConsentApproved] = useState(false);
-  const [showConsentTermsModal, setShowConsentTermsModal] = useState(false);
 
-  // Validation & status
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGuest, setIsGuest] = useState(false);
+  // Where we will contact the family, once the request is sent
+  const [sentTo, setSentTo] = useState<string | null>(null);
 
   useEffect(() => {
-    if (initialTrackId) {
-      setSelectedTrackId(initialTrackId);
-    }
+    if (initialTrackId) setSelectedTrackId(initialTrackId);
   }, [initialTrackId]);
 
-  // Load current user default info if available
+  // Fill in the account's contact details. The learner's name is left empty,
+  // because a parent may be filling this in for their child.
   useEffect(() => {
     const user = LocalDataService.getCurrentUser();
+    setIsGuest(!user || user.id === 'guest');
     if (user && user.id !== 'guest') {
-      if (!learnerName && user.full_name) setLearnerName(user.full_name);
-      if (!learnerEmail && user.email) setLearnerEmail(user.email);
-      if (!learnerPhone && user.phone) setLearnerPhone(user.phone);
+      if (user.email) setLearnerEmail((v) => v || user.email);
+      if (user.phone) setLearnerPhone((v) => v || user.phone || '');
     }
   }, []);
 
-  // Synchronize age with age tier automatically
-  const handleAgeChange = (val: number | '') => {
-    setAge(val);
-    if (val === '') return;
-    if (val < 10) {
-      setAgeTier('Ages 5–9 (Junior Explorer)');
-    } else if (val >= 10 && val < 14) {
-      setAgeTier('Ages 10–13 (Foundation)');
-    } else if (val >= 14 && val < 18) {
-      setAgeTier('Ages 14–17 (Builder / High School)');
-    } else {
-      setAgeTier('Ages 18+ (University / Professional)');
-    }
-  };
+  const currentTrack = tracks.find((t) => t.id === selectedTrackId) || tracks[0];
+  const hasAge = typeof age === 'number' && age > 0;
+  const isMinor = hasAge ? (age as number) < 18 : false;
+  const ageTier = hasAge ? ageTierFor(age as number) : '';
 
-  const handleTierChange = (tier: string) => {
-    setAgeTier(tier);
-    if (tier.includes('5–9') && (age === '' || age < 5 || age >= 10)) {
-      setAge(8);
-    } else if (tier.includes('10–13') && (age === '' || age < 10 || age >= 14)) {
-      setAge(12);
-    } else if (tier.includes('14–17') && (age === '' || age < 14 || age >= 18)) {
-      setAge(15);
-    } else if (tier.includes('18+') && (age === '' || age < 18)) {
-      setAge(20);
-    }
-  };
+  const query = searchParams?.toString();
+  const backHere = encodeURIComponent(`${pathname || '/tutoring/enroll'}${query ? `?${query}` : ''}`);
 
-  const currentTrack =
-    ACADEMY_TRACKS.find((t) => t.id === selectedTrackId) || ACADEMY_TRACKS[0];
-
-  const isMinor = typeof age === 'number' ? age < 18 : ageTier !== 'Ages 18+ (University / Professional)';
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+
+    if (isGuest) {
+      setErrorMessage('Please sign in or create a free account first, so we can link the request to you.');
+      return;
+    }
 
     if (!learnerName.trim()) {
       setErrorMessage('Please enter the learner’s full name.');
       return;
     }
-
     if (age === '' || age < 4 || age > 90) {
-      setErrorMessage('Please specify a valid learner age between 4 and 90.');
+      setErrorMessage('Please enter the learner’s age (between 4 and 90).');
       return;
     }
-
-    // STRICT CHECK: IF CHILD IS LESS THAN 18, PARENTAL CONSENT IS MANDATORY
     if (isMinor) {
       if (!parentName.trim()) {
-        setErrorMessage('Please provide the parent or legal guardian full name.');
+        setErrorMessage('Please enter the parent or guardian’s name.');
         return;
       }
       if (!parentPhone.trim() && !parentEmail.trim()) {
-        setErrorMessage('Please provide the parent/guardian phone or email contact.');
+        setErrorMessage('Please enter a phone number or email address for the parent or guardian.');
         return;
       }
       if (!parentalConsentApproved) {
-        setErrorMessage(
-          'Parental consent approval is legally required for minors under 18 years of age. The parent or guardian must check and approve the consent agreement before registration can continue.'
-        );
+        setErrorMessage('Because the learner is under 18, the parent or guardian needs to tick the consent box.');
         return;
       }
-    } else {
-      // Adult student
-      if (!learnerPhone.trim() && !learnerEmail.trim()) {
-        setErrorMessage('Please provide your phone or email contact.');
-        return;
-      }
+    } else if (!learnerPhone.trim() && !learnerEmail.trim()) {
+      setErrorMessage('Please enter a phone number or email address so we can reach you.');
+      return;
     }
 
     setIsSubmitting(true);
 
     try {
-      const activeContact = isMinor
-        ? `${parentPhone} (${parentName} - ${parentRelationship})`
-        : learnerPhone || learnerEmail;
-
-      // 1. Prepare student contact and inquiry details
-      const inquiryId = 'inq_' + Date.now();
-      const studentEmail = learnerEmail.trim() || (isMinor ? parentEmail.trim() : `${learnerName.trim().toLowerCase().replace(/\s+/g, '.')}@student.reactjav.io`);
+      const studentEmail = learnerEmail.trim() || (isMinor ? parentEmail.trim() : '');
       const studentPhone = isMinor ? parentPhone.trim() : learnerPhone.trim();
 
-      const newInquiry = {
-        id: inquiryId,
+      // Send the request to the ReactJav team (no payment is taken)
+      const result = await LocalDataService.requestTutoring(selectedTrackId, currentTrack.name, {
+        learnerName: learnerName.trim(),
+        age: Number(age),
+        ageTier,
+        objective,
+        frequency,
+        preferredTime,
+        notes: notes.trim(),
+        phone: isMinor ? undefined : learnerPhone.trim(),
+        email: isMinor ? undefined : learnerEmail.trim(),
+        parentName: isMinor ? parentName.trim() : undefined,
+        parentEmail: isMinor ? parentEmail.trim() : undefined,
+        parentPhone: isMinor ? parentPhone.trim() : undefined,
+        parentRelationship: isMinor ? parentRelationship : undefined,
+        parentalConsent: isMinor ? parentalConsentApproved : true,
+      });
+      if (!result.success) {
+        setErrorMessage(result.message);
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Keep a copy of the request in this browser (one per learner name)
+      const existing = JSON.parse(localStorage.getItem('reactjav_tutoring_inquiries') || '[]');
+      const others = existing.filter((inq: any) => inq.learnerName?.toLowerCase().trim() !== learnerName.trim().toLowerCase());
+      others.unshift({
+        id: 'inq_' + Date.now(),
         trackId: selectedTrackId,
         trackName: currentTrack.name,
         learnerName: learnerName.trim(),
@@ -186,33 +206,20 @@ export default function DirectTutoringEnrollmentForm({
         frequency,
         preferredTime,
         parentName: isMinor ? parentName.trim() : 'Self (Adult)',
-        parentEmail: isMinor ? parentEmail.trim() : studentEmail,
-        parentPhone: isMinor ? parentPhone.trim() : studentPhone,
         parentRelationship: isMinor ? parentRelationship : 'Self',
         parentalConsentApproved: isMinor ? parentalConsentApproved : true,
-        parentalConsentAt: isMinor ? new Date().toISOString() : undefined,
-        contactInfo: activeContact,
         notes: notes.trim(),
-        status: 'enrolled',
+        status: 'requested',
         submittedAt: new Date().toISOString(),
-      };
+      });
+      localStorage.setItem('reactjav_tutoring_inquiries', JSON.stringify(others));
 
-      // Save inquiry in localStorage
-      const existingInquiries = JSON.parse(
-        localStorage.getItem('reactjav_tutoring_inquiries') || '[]'
-      );
-      const filteredInquiries = existingInquiries.filter(
-        (inq: any) => inq.learnerName?.toLowerCase().trim() !== learnerName.trim().toLowerCase()
-      );
-      filteredInquiries.unshift(newInquiry);
-      localStorage.setItem('reactjav_tutoring_inquiries', JSON.stringify(filteredInquiries));
-
-      // 2. Immediately register student profile in LocalDataService so they are listed in Tutoring Attendance Tracker
+      // Save the tutoring details on the learner's profile
       const currentUser = LocalDataService.getCurrentUser();
       LocalDataService.registerDirectTutoringEnrollment({
-        userId: currentUser && currentUser.id !== 'guest' ? currentUser.id : `tut_stud_${Date.now()}`,
+        userId: currentUser?.id,
         full_name: learnerName.trim(),
-        email: studentEmail,
+        email: studentEmail || undefined,
         phone: studentPhone,
         age: Number(age),
         age_tier: ageTier,
@@ -228,657 +235,248 @@ export default function DirectTutoringEnrollmentForm({
         notes: notes.trim(),
       });
 
-      // 3. Construct destination payment URL
-      const paymentUrl = `/subscribe?tutoringTrackId=${encodeURIComponent(
-        selectedTrackId
-      )}&learnerName=${encodeURIComponent(
-        learnerName.trim()
-      )}&age=${encodeURIComponent(String(age))}&ageTier=${encodeURIComponent(
-        ageTier
-      )}&frequency=${encodeURIComponent(
-        frequency
-      )}&parentName=${encodeURIComponent(
-        isMinor ? parentName.trim() : ''
-      )}&parentConsent=${encodeURIComponent(
-        String(isMinor ? parentalConsentApproved : true)
-      )}&objective=${encodeURIComponent(objective)}`;
-
-      if (onCloseModal) {
-        onCloseModal();
-      }
-
-      if (onSuccessRedirect) {
-        onSuccessRedirect(paymentUrl);
-        return;
-      }
-
-      // If user is guest/unauthenticated, redirect to signup first with return URL
-      if (!currentUser || currentUser.id === 'guest') {
-        router.push(`/auth?mode=signup&redirect=${encodeURIComponent(paymentUrl)}`);
-      } else {
-        router.push(paymentUrl);
-      }
+      onCloseModal?.();
+      setSentTo([studentPhone, studentEmail].filter(Boolean).join(' or '));
+      setIsSubmitting(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'An error occurred during submission';
-      setErrorMessage(msg);
+      setErrorMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
       setIsSubmitting(false);
     }
   };
 
+  if (sentTo !== null) {
+    return (
+      <div role="status" style={{ textAlign: 'center', padding: '1rem 0.5rem' }}>
+        <CheckCircle2 size={40} color="var(--accent-emerald)" aria-hidden="true" style={{ margin: '0 auto' }} />
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.75rem 0 0.5rem' }}>Thank you, your request is sent</h2>
+        <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 1.5rem' }}>
+          We’ll contact you{sentTo ? <> on <strong style={{ color: 'var(--text-primary)' }}>{sentTo}</strong></> : ''} to agree lesson
+          times for {learnerName.trim() || 'the learner'} ({currentTrack.name}) and to explain the fees.
+        </p>
+        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link href="/academy" className="btn btn-secondary">Back to 1-on-1 tutoring</Link>
+          <Link href="/dashboard" className="btn btn-primary">Go to my dashboard</Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      {/* Error Alert */}
-      {errorMessage && (
-        <div
-          style={{
-            background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
-            borderRadius: '0.85rem',
-            padding: '1rem 1.25rem',
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '0.75rem',
-            color: 'var(--danger)',
-            fontSize: '0.875rem',
-            lineHeight: 1.5,
-          }}
-        >
-          <AlertCircle size={20} color="var(--accent-rose)" style={{ flexShrink: 0, marginTop: '2px' }} />
-          <div>
-            <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.2rem' }}>
-              Action Required to Continue:
-            </strong>
-            <span>{errorMessage}</span>
+    <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '2.25rem' }}>
+      {isGuest && (
+        <div style={{ padding: '1rem 1.1rem', borderRadius: '0.85rem', border: '1px solid var(--border-accent)', background: 'color-mix(in srgb, var(--primary) 7%, transparent)', fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.55 }}>
+          <strong>Please sign in first.</strong> You need a free ReactJav account to send a request, so we can link it to you.
+          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
+            <Link href={`/auth?mode=signup&redirect=${backHere}`} className="btn btn-primary btn-sm">Create an account</Link>
+            <Link href={`/auth?mode=signin&redirect=${backHere}`} className="btn btn-secondary btn-sm">Sign in</Link>
           </div>
         </div>
       )}
 
-      {/* 1. Track Selector */}
-      <div
-        style={{
-          background: 'var(--bg-surface-elevated)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: '1rem',
-          padding: '1.25rem',
-        }}
-      >
-        <label
-          style={{
-            display: 'block',
-            fontSize: '0.85rem',
-            fontWeight: 700,
-            color: 'var(--text-primary)',
-            marginBottom: '0.5rem',
-          }}
-        >
-          Selected 1-on-1 Direct Tutoring Track
-        </label>
-        <select
-          value={selectedTrackId}
-          onChange={(e) => setSelectedTrackId(e.target.value)}
-          className="form-input"
-          style={{ cursor: 'pointer', fontWeight: 600, fontSize: '0.95rem' }}
-        >
-          {ACADEMY_TRACKS.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.icon} {t.name} — {t.tier} ({t.zoneName})
-            </option>
-          ))}
-        </select>
-        <p style={{ margin: '0.5rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-          {currentTrack.description}
-        </p>
-      </div>
+      <Step n={1} title="Choose a track">
+        <div>
+          <label htmlFor="tut-track" style={label}>Track</label>
+          <select id="tut-track" value={selectedTrackId} onChange={(e) => setSelectedTrackId(e.target.value)} className="form-input" style={{ cursor: 'pointer' }}>
+            {tracks.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name} ({t.tier})
+              </option>
+            ))}
+          </select>
+          <p style={hint}>{currentTrack.description}</p>
+        </div>
+      </Step>
 
-      {/* 2. Learner Identity & Age Categorization */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <h3
-          style={{
-            fontSize: '1rem',
-            fontWeight: 800,
-            color: 'var(--text-primary)',
-            margin: 0,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.45rem',
-          }}
-        >
-          <User size={18} color="var(--primary)" />
-          <span>Learner Information & Age Category</span>
-        </h3>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+      <Step n={2} title="About the learner">
+        <div style={twoColumns}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-              Learner Full Name *
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="e.g. David Somto Eze"
-              value={learnerName}
-              onChange={(e) => setLearnerName(e.target.value)}
-              className="form-input"
-            />
+            <label htmlFor="tut-name" style={label}>Learner’s full name</label>
+            <input id="tut-name" type="text" autoComplete="name" value={learnerName} onChange={(e) => setLearnerName(e.target.value)} className="form-input" />
           </div>
-
           <div>
-            <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-              Learner Age (Years) *
-            </label>
+            <label htmlFor="tut-age" style={label}>Learner’s age</label>
             <input
+              id="tut-age"
               type="number"
-              required
+              inputMode="numeric"
               min={4}
-              max={85}
-              placeholder="e.g. 11"
+              max={90}
               value={age}
-              onChange={(e) => handleAgeChange(e.target.value === '' ? '' : parseInt(e.target.value, 10))}
+              onChange={(e) => setAge(e.target.value === '' ? '' : parseInt(e.target.value, 10))}
               className="form-input"
-              style={{ fontWeight: 700, fontSize: '1rem' }}
             />
           </div>
-
-          <div>
-            <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-              Academic Development Tier
-            </label>
-            <select
-              value={ageTier}
-              onChange={(e) => handleTierChange(e.target.value)}
-              className="form-input"
-              style={{ cursor: 'pointer' }}
-            >
-              <option value="Ages 5–9 (Junior Explorer)">Ages 5–9 (Junior Explorer)</option>
-              <option value="Ages 10–13 (Foundation)">Ages 10–13 (Foundation)</option>
-              <option value="Ages 14–17 (Builder / High School)">Ages 14–17 (Builder / High School)</option>
-              <option value="Ages 18+ (University / Professional)">Ages 18+ (University / Professional)</option>
-            </select>
-          </div>
         </div>
-      </div>
-
-      {/* 3. Tutoring Objectives & Learning Focus */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-          Direct Tutoring Objective & Learning Focus
-        </label>
-        <select
-          value={objective}
-          onChange={(e) => setObjective(e.target.value)}
-          className="form-input"
-          style={{ cursor: 'pointer' }}
-        >
-          <option value="Algorithmic & Computational Foundation (Creative & Logic Thinking)">
-            Algorithmic & Computational Foundation (Creative & Logic Thinking)
-          </option>
-          <option value="School Curriculum Support & AP Computer Science Exam Prep">
-            School Curriculum Support & AP Computer Science Exam Prep
-          </option>
-          <option value="Creative Coding, Scratch & Interactive Game Development">
-            Creative Coding, Scratch & Interactive Game Development
-          </option>
-          <option value="Full-Stack Web & Software Engineering Project Building">
-            Full-Stack Web & Software Engineering Project Building
-          </option>
-          <option value="Coding Competitions, Olympiads & Hackathon Preparation">
-            Coding Competitions, Olympiads & Hackathon Preparation
-          </option>
-          <option value="Python AI, Data Science & Machine Learning Foundations">
-            Python AI, Data Science & Machine Learning Foundations
-          </option>
-          <option value="University Coursework Assistance & Architecture Pairing">
-            University Coursework Assistance & Architecture Pairing
-          </option>
-          <option value="Personalized Custom Mentorship (Tailored Schedule)">
-            Personalized Custom Mentorship (Tailored Schedule)
-          </option>
-        </select>
-      </div>
-
-      {/* 4. Tutoring Frequency & Schedule Timing */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-          Preferred Weekly Tutoring Frequency
-        </label>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.6rem' }}>
-          {[
-            '1x per week (Paced - 60 mins)',
-            '2x per week (Recommended)',
-            '3x per week (Intensive Mentorship)',
-          ].map((freq) => (
-            <button
-              key={freq}
-              type="button"
-              onClick={() => setFrequency(freq)}
-              style={{
-                padding: '0.75rem 0.85rem',
-                borderRadius: '0.75rem',
-                fontSize: '0.8rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                border: frequency === freq ? '2px solid var(--primary)' : '1px solid var(--border-subtle)',
-                background: frequency === freq ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'var(--bg-surface-elevated)',
-                color: frequency === freq ? 'var(--primary)' : 'var(--text-secondary)',
-                textAlign: 'center',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              {freq}
-            </button>
-          ))}
-        </div>
-
-        <div style={{ marginTop: '0.4rem' }}>
-          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
-            Preferred Time Slot:
-          </label>
-          <select
-            value={preferredTime}
-            onChange={(e) => setPreferredTime(e.target.value)}
-            className="form-input"
-            style={{ cursor: 'pointer' }}
-          >
-            <option value="Weekday Afternoons (3pm – 6pm)">Weekday Afternoons (3pm – 6pm)</option>
-            <option value="Weekday Evenings (6pm – 9pm)">Weekday Evenings (6pm – 9pm)</option>
-            <option value="Weekend Mornings (9am – 12pm)">Weekend Mornings (9am – 12pm)</option>
-            <option value="Weekend Afternoons (1pm – 5pm)">Weekend Afternoons (1pm – 5pm)</option>
-            <option value="Flexible / Coordinate with Faculty Mentor">Flexible / Coordinate with Faculty Mentor</option>
+        <div>
+          <label htmlFor="tut-goal" style={label}>Main goal</label>
+          <select id="tut-goal" value={objective} onChange={(e) => setObjective(e.target.value)} className="form-input" style={{ cursor: 'pointer' }}>
+            {GOALS.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </div>
-      </div>
+        <div>
+          <label htmlFor="tut-notes" style={label}>Anything else we should know? (optional)</label>
+          <textarea
+            id="tut-notes"
+            rows={3}
+            placeholder="For example: loves making games, has a school exam in June, has done some Scratch before"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            className="form-input"
+            style={{ resize: 'vertical' }}
+          />
+        </div>
+      </Step>
 
-      {/* 5. PARENTAL CONSENT & GUARDIAN SECTION (IF AGE < 18) */}
-      {isMinor ? (
-        <div
-          style={{
-            background: 'linear-gradient(135deg, color-mix(in srgb, var(--warning) 5%, transparent) 0%, var(--bg-surface-elevated) 100%)',
-            border: '2px solid color-mix(in srgb, var(--warning) 40%, transparent)',
-            borderRadius: '1.25rem',
-            padding: '1.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1.25rem',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-              <div
-                style={{
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '50%',
-                  background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--warning)',
-                }}
-              >
-                <HeartHandshake size={18} />
+      <Step n={3} title="Lessons">
+        <div>
+          <span id="tut-frequency-label" style={label}>How many lessons a week?</span>
+          <div role="radiogroup" aria-labelledby="tut-frequency-label" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: '0.6rem' }}>
+            {FREQUENCIES.map((f) => {
+              const active = frequency === f.value;
+              return (
+                <button
+                  key={f.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setFrequency(f.value)}
+                  style={{
+                    padding: '0.75rem',
+                    borderRadius: '0.75rem',
+                    fontSize: '0.9rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    border: active ? '2px solid var(--primary)' : '1px solid var(--border-subtle)',
+                    background: active ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'var(--bg-surface-elevated)',
+                    color: active ? 'var(--primary)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {f.label}
+                  {f.note && <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, marginTop: '0.15rem' }}>{f.note}</span>}
+                </button>
+              );
+            })}
+          </div>
+          {currentTrack.recommendedSchedule && <p style={hint}>Suggested for this track: {currentTrack.recommendedSchedule}.</p>}
+        </div>
+        <div>
+          <label htmlFor="tut-time" style={label}>Which times suit you best?</label>
+          <select id="tut-time" value={preferredTime} onChange={(e) => setPreferredTime(e.target.value)} className="form-input" style={{ cursor: 'pointer' }}>
+            {TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+          <p style={hint}>We’ll agree the exact times with you before the first lesson.</p>
+        </div>
+      </Step>
+
+      <Step n={4} title={isMinor ? 'Parent or guardian' : 'How can we reach you?'}>
+        {!hasAge && (
+          <p style={{ ...hint, marginTop: 0 }}>Enter the learner’s age above. If they are under 18, we’ll ask for a parent or guardian’s details here.</p>
+        )}
+
+        {hasAge && isMinor && (
+          <>
+            <p style={{ ...hint, marginTop: 0 }}>
+              The learner is under 18, so we need a parent or guardian’s details and their permission.
+            </p>
+            <div style={twoColumns}>
+              <div>
+                <label htmlFor="tut-parent-name" style={label}>Parent or guardian’s name</label>
+                <input id="tut-parent-name" type="text" autoComplete="name" value={parentName} onChange={(e) => setParentName(e.target.value)} className="form-input" />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  Parent / Guardian Authorization & Consent
-                </h4>
-                <span style={{ fontSize: '0.8125rem', color: 'var(--warning)', fontWeight: 600 }}>
-                  Mandatory for Minor Scholars (Age {age || 'under 18'})
-                </span>
+                <label htmlFor="tut-relationship" style={label}>Relationship to the learner</label>
+                <select id="tut-relationship" value={parentRelationship} onChange={(e) => setParentRelationship(e.target.value as Relationship)} className="form-input" style={{ cursor: 'pointer' }}>
+                  {RELATIONSHIPS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="tut-parent-phone" style={label}>Phone or WhatsApp number</label>
+                <input id="tut-parent-phone" type="tel" autoComplete="tel" value={parentPhone} onChange={(e) => setParentPhone(e.target.value)} className="form-input" />
+              </div>
+              <div>
+                <label htmlFor="tut-parent-email" style={label}>Email address</label>
+                <input id="tut-parent-email" type="email" autoComplete="email" value={parentEmail} onChange={(e) => setParentEmail(e.target.value)} className="form-input" />
               </div>
             </div>
-
-            <span
+            <p style={{ ...hint, marginTop: 0 }}>Give at least a phone number or an email address.</p>
+            <label
+              htmlFor="tut-consent"
               style={{
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                textTransform: 'uppercase',
-                padding: '0.25rem 0.65rem',
-                borderRadius: '9999px',
-                background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
-                color: 'var(--warning)',
-                border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
+                display: 'flex',
+                gap: '0.75rem',
+                alignItems: 'flex-start',
+                padding: '1rem 1.1rem',
+                borderRadius: '0.85rem',
+                border: parentalConsentApproved ? '1px solid color-mix(in srgb, var(--success) 45%, transparent)' : '1px solid var(--border-subtle)',
+                background: parentalConsentApproved ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'var(--bg-surface-elevated)',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                lineHeight: 1.55,
+                color: 'var(--text-primary)',
               }}
             >
-              Minor Protection Policy
-            </span>
-          </div>
-
-          <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-            Because the student is under 18 years old, a parent or legal guardian must provide contact details and approve the parental consent agreement before enrolment and tuition payment can proceed.
-          </p>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
-                Parent / Guardian Full Name *
-              </label>
               <input
-                type="text"
-                required={isMinor}
-                placeholder="e.g. Mrs. Ngozi Eze"
-                value={parentName}
-                onChange={(e) => setParentName(e.target.value)}
-                className="form-input"
-              />
-            </div>
-
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
-                Relationship to Learner *
-              </label>
-              <select
-                value={parentRelationship}
-                onChange={(e) => setParentRelationship(e.target.value as any)}
-                className="form-input"
-                style={{ cursor: 'pointer' }}
-              >
-                <option value="Mother">Mother</option>
-                <option value="Father">Father</option>
-                <option value="Legal Guardian">Legal Guardian</option>
-                <option value="Other">Other Family Representative</option>
-              </select>
-            </div>
-
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
-                Parent WhatsApp / Phone Number *
-              </label>
-              <input
-                type="text"
-                required={isMinor}
-                placeholder="+358 0465695068 or phone"
-                value={parentPhone}
-                onChange={(e) => setParentPhone(e.target.value)}
-                className="form-input"
-              />
-            </div>
-
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
-                Parent Email Address *
-              </label>
-              <input
-                type="email"
-                required={isMinor}
-                placeholder="parent@gmail.com"
-                value={parentEmail}
-                onChange={(e) => setParentEmail(e.target.value)}
-                className="form-input"
-              />
-            </div>
-          </div>
-
-          {/* Parental Consent Agreement Box */}
-          <div
-            style={{
-              background: parentalConsentApproved
-                ? 'color-mix(in srgb, var(--success) 8%, transparent)'
-                : 'var(--bg-surface)',
-              border: parentalConsentApproved
-                ? '1px solid color-mix(in srgb, var(--success) 40%, transparent)'
-                : '1px solid var(--border-subtle)',
-              borderRadius: '0.85rem',
-              padding: '1.25rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.75rem',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-              <input
+                id="tut-consent"
                 type="checkbox"
-                id="parental-consent-checkbox"
                 checked={parentalConsentApproved}
                 onChange={(e) => setParentalConsentApproved(e.target.checked)}
-                style={{
-                  width: '20px',
-                  height: '20px',
-                  accentColor: 'var(--accent-emerald)',
-                  cursor: 'pointer',
-                  marginTop: '2px',
-                  flexShrink: 0,
-                }}
+                style={{ width: '20px', height: '20px', marginTop: '2px', flexShrink: 0, accentColor: 'var(--accent-emerald)', cursor: 'pointer' }}
               />
-              <label
-                htmlFor="parental-consent-checkbox"
-                style={{
-                  fontSize: '0.85rem',
-                  lineHeight: 1.55,
-                  color: 'var(--text-primary)',
-                  cursor: 'pointer',
-                  fontWeight: 500,
-                }}
-              >
-                <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.25rem' }}>
-                  Parental Consent & Academic Mentorship Agreement
-                </strong>
-                I,{' '}
-                <strong style={{ color: 'var(--primary)' }}>{parentName || '[Parent / Guardian Name]'}</strong>, hereby
-                confirm that I am the {parentRelationship.toLowerCase()} / legal guardian of{' '}
-                <strong style={{ color: 'var(--success)' }}>{learnerName || '[Learner Name]'}</strong> (Age{' '}
-                {age || 'under 18'}). I grant full consent for my child to participate in 1-on-1 Direct Tutoring
-                sessions at ReactJav Academy, including real-time code pairing, screen sharing, and audio/video
-                interaction with certified faculty mentors under the ReactJav Minor Safety and Dual Sign-off Policy.
-              </label>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-subtle)' }}>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                * Consent is electronically timestamped and archived with the Bursar and Registrar.
+              <span>
+                I am {learnerName.trim() ? `${learnerName.trim()}’s` : 'the learner’s'} parent or legal guardian, and I agree to them taking part in
+                live online lessons with a ReactJav tutor, including video calls and screen sharing.
               </span>
-              <button
-                type="button"
-                onClick={() => setShowConsentTermsModal(true)}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: 'var(--primary)',
-                  fontSize: '0.8125rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  textDecoration: 'underline',
-                  padding: 0,
-                }}
-              >
-                View Full Minor Safety Terms
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : (
-        /* ADULT SCHOLAR CONTACT SECTION (AGE 18+) */
-        <div
-          style={{
-            background: 'var(--bg-surface-elevated)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '1rem',
-            padding: '1.25rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <ShieldCheck size={18} color="var(--accent-emerald)" />
-            <h4 style={{ margin: 0, fontSize: '0.925rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-              Scholar Direct Contact Information (Adult Self-Enrollment)
-            </h4>
-          </div>
+            </label>
+          </>
+        )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
-                Contact Phone / WhatsApp *
-              </label>
-              <input
-                type="text"
-                required={!isMinor}
-                placeholder="+358 0465695068"
-                value={learnerPhone}
-                onChange={(e) => setLearnerPhone(e.target.value)}
-                className="form-input"
-              />
+        {hasAge && !isMinor && (
+          <>
+            <div style={twoColumns}>
+              <div>
+                <label htmlFor="tut-phone" style={label}>Phone or WhatsApp number</label>
+                <input id="tut-phone" type="tel" autoComplete="tel" value={learnerPhone} onChange={(e) => setLearnerPhone(e.target.value)} className="form-input" />
+              </div>
+              <div>
+                <label htmlFor="tut-email" style={label}>Email address</label>
+                <input id="tut-email" type="email" autoComplete="email" value={learnerEmail} onChange={(e) => setLearnerEmail(e.target.value)} className="form-input" />
+              </div>
             </div>
+            <p style={{ ...hint, marginTop: 0 }}>Give at least a phone number or an email address.</p>
+          </>
+        )}
+      </Step>
 
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
-                Direct Email Address *
-              </label>
-              <input
-                type="email"
-                required={!isMinor}
-                placeholder="learner@example.com"
-                value={learnerEmail}
-                onChange={(e) => setLearnerEmail(e.target.value)}
-                className="form-input"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 6. Optional Goals & Notes */}
       <div>
-        <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-          Specific Goals, Hobbies or Project Ideas (Optional)
-        </label>
-        <textarea
-          rows={2}
-          placeholder="e.g. Preparing for USACO, wants to build 2D game in Python, needs help with school math & logic..."
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          className="form-input"
-          style={{ resize: 'vertical' }}
-        />
-      </div>
-
-      {/* 7. Action Button */}
-      <div>
-        <button
-          type="submit"
-          disabled={isSubmitting || (isMinor && !parentalConsentApproved)}
-          className="btn btn-primary"
-          style={{
-            width: '100%',
-            padding: '0.95rem 1.75rem',
-            fontSize: '1rem',
-            fontWeight: 800,
-            background: isMinor && !parentalConsentApproved
-              ? 'var(--border-strong)'
-              : 'var(--primary-strong)',
-            color: '#ffffff',
-            border: 'none',
-            borderRadius: '0.85rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '0.6rem',
-            cursor: isMinor && !parentalConsentApproved ? 'not-allowed' : 'pointer',
-            boxShadow: isMinor && !parentalConsentApproved
-              ? 'none'
-              : 'var(--shadow-md)',
-            transition: 'all 0.2s ease',
-          }}
-        >
-          {isSubmitting ? (
-            <span>Processing Enrolment...</span>
-          ) : isMinor && !parentalConsentApproved ? (
-            <>
-              <Lock size={18} />
-              <span>Parental Consent Required to Continue</span>
-            </>
-          ) : (
-            <>
-              <Send size={18} />
-              <span>Submit Enrolment & Proceed to Tuition Payment</span>
-              <ArrowRight size={18} />
-            </>
-          )}
+        {errorMessage && (
+          <div
+            role="alert"
+            style={{
+              display: 'flex',
+              gap: '0.6rem',
+              alignItems: 'flex-start',
+              padding: '0.85rem 1rem',
+              marginBottom: '1rem',
+              borderRadius: '0.75rem',
+              border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
+              background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+              color: 'var(--text-primary)',
+              fontSize: '0.9rem',
+              lineHeight: 1.5,
+            }}
+          >
+            <AlertCircle size={18} color="var(--danger)" style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+        <button type="submit" disabled={isSubmitting} className="btn btn-primary" style={{ width: '100%', gap: '0.5rem', padding: '0.9rem 1.5rem', fontSize: '1rem' }}>
+          {isSubmitting ? 'Sending…' : <><Send size={18} aria-hidden="true" /> Send request</>}
         </button>
-
-        <p style={{ margin: '0.75rem 0 0', textAlign: 'center', fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-          {isMinor
-            ? 'Parent approval verified. Submission securely redirects to tuition payment & intranet credentialing.'
-            : 'Submission securely redirects to tuition payment & intranet credentialing.'}
+        <p style={{ ...hint, textAlign: 'center', marginTop: '0.75rem' }}>
+          Nothing is paid now. We’ll contact you to agree lesson times and explain the fees.
         </p>
       </div>
-
-      {/* MINOR SAFETY & PARENTAL CONSENT MODAL */}
-      {showConsentTermsModal && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 300,
-            background: 'var(--bg-surface)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '1.5rem',
-          }}
-          onClick={() => setShowConsentTermsModal(false)}
-        >
-          <div
-            style={{
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-accent)',
-              borderRadius: '1.25rem',
-              maxWidth: '560px',
-              width: '100%',
-              padding: '2rem',
-              boxShadow: 'var(--shadow-lg)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1.25rem',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-              <ShieldCheck size={24} color="var(--accent-emerald)" />
-              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                ReactJav Minor Safety & Safeguarding Standards
-              </h3>
-            </div>
-
-            <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <p style={{ margin: 0 }}>
-                ReactJav Academy is dedicated to providing an encouraging, world-class, and safe online learning environment for young engineers:
-              </p>
-              <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                <li>
-                  <strong style={{ color: 'var(--text-primary)' }}>Faculty Vetting:</strong> All instructors pass identity checks, background screening, and specialized pedagogical training for kids and teens.
-                </li>
-                <li>
-                  <strong style={{ color: 'var(--text-primary)' }}>Dual Sign-Off Rule:</strong> Attendance and lesson minutes are verifiable only when both student and instructor acknowledge the ledger.
-                </li>
-                <li>
-                  <strong style={{ color: 'var(--text-primary)' }}>Parent Transparency:</strong> Parents can request session recordings, view attendance transcripts, and message instructors directly.
-                </li>
-                <li>
-                  <strong style={{ color: 'var(--text-primary)' }}>Data Privacy:</strong> Student projects and credentials are held under strict zero-commercial-disclosure student privacy protocols.
-                </li>
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setParentalConsentApproved(true);
-                setShowConsentTermsModal(false);
-              }}
-              className="btn btn-primary"
-              style={{
-                background: 'var(--primary-strong)',
-                padding: '0.75rem',
-                fontWeight: 700,
-              }}
-            >
-              I Understand & Approve Consent
-            </button>
-          </div>
-        </div>
-      )}
     </form>
   );
 }

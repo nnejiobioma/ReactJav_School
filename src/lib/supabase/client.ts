@@ -33,7 +33,7 @@ import {
   DEFAULT_ACTIVE_TUTORING_STUDENTS
 } from './mockData';
 import { DEFAULT_SITE_CONTENT, withSiteContentDefaults } from './defaultSiteContent';
-import { ACADEMY_TRACKS, AcademyTrack } from '@/data/academyTracks';
+import { ACADEMY_TRACKS, AcademyTrack, withCurrentTrackText } from '@/data/academyTracks';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { toValidUuid } from '@/lib/utils';
 import { finalTestPassLessonId } from '@/lib/finalTestPass';
@@ -945,9 +945,12 @@ export class LocalDataService {
         role: 'student',
         created_at: new Date().toISOString(),
       }),
-      full_name: details.full_name || existing?.full_name || 'Tutoring Scholar',
-      email: details.email || existing?.email || `${details.full_name.toLowerCase().replace(/\s+/g, '.')}@student.reactjav.io`,
-      phone: details.phone || existing?.phone,
+      // The account keeps its own name, email and phone: a parent may be asking
+      // for tutoring for their child, so the learner's name is kept separately
+      full_name: existing?.full_name || details.full_name || 'Tutoring Scholar',
+      email: existing?.email || details.email || `${details.full_name.toLowerCase().replace(/\s+/g, '.')}@student.reactjav.io`,
+      phone: existing?.phone || details.phone,
+      tutoring_learner_name: details.full_name,
       // Enrolment itself waits for payment and the registrar's approval
       tutoring_enrolled: existing?.tutoring_enrolled || false,
       tutoring_track_id: details.track_id,
@@ -1004,8 +1007,9 @@ export class LocalDataService {
   }): Promise<{ success: boolean; message: string; request?: IntranetAccessRequest }> {
     if (typeof window === 'undefined') return { success: false, message: 'Not available on the server.' };
     const user = this.getCurrentUser();
+    const isTutoring = payload.kind === 'tutoring';
     if (!user || user.id === 'guest') {
-      return { success: false, message: 'Please sign in before submitting your payment.' };
+      return { success: false, message: isTutoring ? 'Please sign in before sending your request.' : 'Please sign in before submitting your payment.' };
     }
     try {
       const res = await authedFetch('/api/admin/persist', {
@@ -1018,14 +1022,15 @@ export class LocalDataService {
         const message =
           res.status === 401
             ? 'Your session has expired. Please sign in again and resubmit.'
-            : body.error || 'We could not record your payment. Please try again.';
+            : body.error || (isTutoring ? 'We could not send your request. Please try again.' : 'We could not record your payment. Please try again.');
         return { success: false, message };
       }
       const request = body.request as IntranetAccessRequest;
       const requests = this.getIntranetRequests().filter((r) => r.id !== request.id);
       requests.unshift(request);
       this.saveIntranetRequests(requests);
-      if (user.subscription_status !== 'active') {
+      // A tutoring request involves no payment, so it leaves the course pass status alone
+      if (!isTutoring && user.subscription_status !== 'active') {
         this.setCurrentUser({
           ...user,
           subscription_status: 'pending_approval',
@@ -1036,11 +1041,13 @@ export class LocalDataService {
       window.dispatchEvent(new Event('storage'));
       return {
         success: true,
-        message: 'Payment submitted. The registrar will confirm your transfer and unlock access, usually within one working day.',
+        message: isTutoring
+          ? 'Request sent. We will contact you to agree lesson times.'
+          : 'Payment submitted. The registrar will confirm your transfer and unlock access, usually within one working day.',
         request,
       };
     } catch {
-      return { success: false, message: 'Network error: we could not record your payment. Please try again.' };
+      return { success: false, message: isTutoring ? 'Network error: we could not send your request. Please try again.' : 'Network error: we could not record your payment. Please try again.' };
     }
   }
 
@@ -1648,19 +1655,24 @@ export class LocalDataService {
     return CAMPUS_BULLETINS;
   }
 
-  static async processTutoringPayment(
-    _userId: string,
+  /**
+   * A signed-in learner (or their parent) asks for 1-on-1 tutoring. No payment
+   * is taken here: the request goes to the admin list, and we contact the
+   * family to agree lesson times and fees. Approving it enrols the learner.
+   */
+  static async requestTutoring(
     trackId: string,
     trackName: string,
-    amount: number,
-    paymentReference: string = `TUT-${Date.now()}`,
-    details?: {
+    details: {
       learnerName?: string;
       frequency?: string;
+      preferredTime?: string;
       notes?: string;
       age?: number;
       ageTier?: string;
       objective?: string;
+      phone?: string;
+      email?: string;
       parentName?: string;
       parentEmail?: string;
       parentPhone?: string;
@@ -1670,10 +1682,9 @@ export class LocalDataService {
   ): Promise<{ success: boolean; message: string }> {
     return this.submitAccessRequest({
       kind: 'tutoring',
-      amount,
-      payment_reference: paymentReference,
-      plan_id: 'annual',
-      plan_name: `1-on-1 Direct Tutoring (${trackName})`,
+      amount: 0,
+      payment_reference: '',
+      plan_name: `1-on-1 tutoring (${trackName})`,
       track_id: trackId,
       track_name: trackName,
       details,
@@ -2296,7 +2307,7 @@ export class LocalDataService {
     const stored = localStorage.getItem(STORAGE_KEYS.ACADEMY_TRACKS);
     if (stored) {
       try {
-        return JSON.parse(stored);
+        return withCurrentTrackText(JSON.parse(stored));
       } catch {
         // fallback
       }

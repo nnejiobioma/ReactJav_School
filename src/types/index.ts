@@ -104,6 +104,8 @@ export interface Profile {
   rejection_reason?: string;
   // Direct Tutoring & Track Study Records
   tutoring_enrolled?: boolean;
+  /** The learner's name when a parent or guardian asks for tutoring from their own account */
+  tutoring_learner_name?: string;
   tutoring_track_id?: string;
   tutoring_track_name?: string;
   tutoring_enrolled_at?: string;
@@ -422,6 +424,8 @@ export interface IntranetAccessRequest {
   kind?: 'programme' | 'tutoring' | 'subscription';
   track_id?: string;
   track_name?: string;
+  /** For a tutoring request: the learner, lesson and contact details from the form */
+  details?: Record<string, any>;
 }
 
 export interface IntranetBulletin {

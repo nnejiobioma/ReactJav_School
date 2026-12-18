@@ -908,6 +908,8 @@ select {
 [data-theme="light"] input[type="password"],
 [data-theme="light"] input[type="number"],
 [data-theme="light"] input[type="search"],
+[data-theme="light"] input[type="tel"],
+[data-theme="light"] input[type="url"],
 [data-theme="light"] textarea,
 [data-theme="light"] select {
   background-color: var(--bg-surface);

@@ -4,7 +4,7 @@ import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Check, Copy, ExternalLink, Mail, MessageSquare, Send } from 'lucide-react';
-import { getTutoringWhatsAppUrl, TUTORING_WHATSAPP_DISPLAY } from '@/data/academyTracks';
+import { getTutoringWhatsAppUrl, getWhatsAppUrl, TUTORING_WHATSAPP_DISPLAY } from '@/data/academyTracks';
 
 const EMAIL = 'reactjav@gmail.com';
 
@@ -66,7 +66,9 @@ export default function ContactPage() {
   }, []);
 
   const topicLabel = TOPICS.find((t) => t.value === form.topic)?.label || 'General question';
-  const whatsappUrl = getTutoringWhatsAppUrl(form.topic === 'tutoring' ? '1-on-1 tutoring' : 'General question');
+  const whatsappUrl = form.topic === 'tutoring'
+    ? getTutoringWhatsAppUrl()
+    : getWhatsAppUrl('Hello ReactJav 👋 I have a question.');
 
   const copyEmail = async () => {
     try {

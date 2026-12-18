@@ -382,6 +382,11 @@ export default function StudentDashboardPage() {
                   <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.2rem 0.6rem' }}>
                     1-on-1 Direct Tutoring Fellow
                   </span>
+                  {currentUser.tutoring_learner_name && currentUser.tutoring_learner_name !== currentUser.full_name && (
+                    <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+                      Learner: {currentUser.tutoring_learner_name}
+                    </span>
+                  )}
                   <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                     Cadence: {currentUser.tutoring_frequency || '2x per week'}
                   </span>

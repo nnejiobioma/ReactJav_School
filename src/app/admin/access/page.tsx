@@ -63,8 +63,11 @@ export default function AdminAccessPage() {
     showFeedback(res.success ? `Access approved for ${studentName}.` : `Could not approve: ${res.error}`);
   };
 
-  const handleReject = async (requestId: string, studentName: string) => {
-    const reason = prompt('Reason for rejecting (the student will see this):', 'We could not find this payment in our account.');
+  const handleReject = async (requestId: string, studentName: string, isTutoring = false) => {
+    const reason = prompt(
+      'Reason for rejecting (the student will see this):',
+      isTutoring ? 'We are not able to offer tutoring for this request at the moment.' : 'We could not find this payment in our account.'
+    );
     if (reason === null) return;
     const res = await LocalDataService.rejectIntranetAccess(requestId, reason);
     loadData();
@@ -407,8 +410,8 @@ export default function AdminAccessPage() {
             <thead>
               <tr style={{ background: 'var(--bg-surface-elevated)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 <th style={{ padding: '1rem 1.25rem' }}>Student Candidate</th>
-                <th style={{ padding: '1rem 1.25rem' }}>Tuition Tier</th>
-                <th style={{ padding: '1rem 1.25rem' }}>Payment Ref & Method</th>
+                <th style={{ padding: '1rem 1.25rem' }}>Request</th>
+                <th style={{ padding: '1rem 1.25rem' }}>Payment</th>
                 <th style={{ padding: '1rem 1.25rem' }}>Submission Date</th>
                 <th style={{ padding: '1rem 1.25rem' }}>Status</th>
                 <th style={{ padding: '1rem 1.25rem', textAlign: 'right' }}>Registrar Actions</th>
@@ -439,9 +442,13 @@ export default function AdminAccessPage() {
                   {/* Plan */}
                   <td style={{ padding: '1.25rem' }}>
                     <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{req.plan_name}</span>
-                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
-                      ${req.amount_paid} {req.kind === 'subscription' ? 'course pass' : 'tuition paid'}
-                    </span>
+                    {req.kind === 'tutoring' && !req.amount_paid ? (
+                      <TutoringRequestDetails details={req.details} />
+                    ) : (
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
+                        ${req.amount_paid} {req.kind === 'subscription' ? 'course pass' : 'tuition paid'}
+                      </span>
+                    )}
                     {req.expires_at && (
                       <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
                         {new Date(req.expires_at).getTime() > Date.now() ? 'Valid until' : 'Ended'}{' '}
@@ -452,12 +459,20 @@ export default function AdminAccessPage() {
 
                   {/* Payment Details */}
                   <td style={{ padding: '1.25rem' }}>
-                    <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--primary)', display: 'block' }}>
-                      {req.payment_reference}
-                    </span>
-                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
-                      {req.payment_method.replace('_', ' ')}
-                    </span>
+                    {req.kind === 'tutoring' && !req.amount_paid ? (
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+                        Tutoring request: no payment taken. Contact the family to agree times and fees.
+                      </span>
+                    ) : (
+                      <>
+                        <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--primary)', display: 'block' }}>
+                          {req.payment_reference}
+                        </span>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+                          {req.payment_method.replace('_', ' ')}
+                        </span>
+                      </>
+                    )}
                   </td>
 
                   {/* Date */}
@@ -508,7 +523,7 @@ export default function AdminAccessPage() {
                         </button>
 
                         <button
-                          onClick={() => handleReject(req.id, req.user_name)}
+                          onClick={() => handleReject(req.id, req.user_name, req.kind === 'tutoring' && !req.amount_paid)}
                           className="btn btn-secondary btn-sm"
                           style={{ padding: '0.35rem 0.6rem', fontSize: '0.8125rem', color: 'var(--accent-red)' }}
                         >
@@ -555,5 +570,29 @@ export default function AdminAccessPage() {
       )}
     </div>
     </AccessGuard>
+  );
+}
+
+/** The learner, lesson and contact details sent with a 1-on-1 tutoring request. */
+function TutoringRequestDetails({ details }: { details?: Record<string, any> }) {
+  if (!details) return null;
+  const rows: [string, unknown][] = [
+    ['Learner', [details.learnerName, details.age ? `age ${details.age}` : ''].filter(Boolean).join(', ')],
+    ['Lessons', [details.frequency, details.preferredTime].filter(Boolean).join(', ')],
+    ['Goal', details.objective],
+    ['Parent', [details.parentName, details.parentRelationship].filter(Boolean).join(', ')],
+    ['Phone', details.parentPhone || details.phone],
+    ['Email', details.parentEmail || details.email],
+    ['Notes', details.notes],
+  ];
+  return (
+    <dl style={{ margin: '0.4rem 0 0', fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.15rem 0.6rem', minWidth: '260px', maxWidth: '360px' }}>
+      {rows.filter(([, v]) => v).map(([k, v]) => (
+        <React.Fragment key={k}>
+          <dt style={{ color: 'var(--text-muted)' }}>{k}</dt>
+          <dd style={{ margin: 0, wordBreak: 'break-word' }}>{String(v)}</dd>
+        </React.Fragment>
+      ))}
+    </dl>
   );
 }

@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Profile details you choose to give:</strong> for example your phone number, country and state, education level, experience, career goal, preferred course track, an emergency contact and a profile picture.</li>
             <li><strong>Your learning:</strong> the courses you join, the lessons you complete, your quiz answers and scores, your final test attempts and results, your certificates, and notes you write in lessons.</li>
             <li><strong>Payments:</strong> the pass you choose and the reference and date of your bank transfer, so we can confirm it. We don’t collect card details.</li>
-            <li><strong>Tutoring:</strong> the learner’s age, track, goals and attendance. For learners under 18, also a parent or guardian’s name, email, phone number and relationship, and their consent.</li>
+            <li><strong>Tutoring requests:</strong> the learner’s name and age, the track, their goal, how many lessons a week and which times suit you, any notes you add, a phone number or email address to reach you, and later their attendance. For learners under 18, also a parent or guardian’s name, email, phone number and relationship, and their consent.</li>
             <li><strong>Messages:</strong> what you send us by email or WhatsApp, and what you post in live rooms or lesson Q&amp;A.</li>
           </ul>
         </Section>
