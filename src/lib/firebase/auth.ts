@@ -89,6 +89,19 @@ export function mapFirebaseUserToProfile(
   return profile;
 }
 
+/** Turns a sign-in error into a plain message, without technical provider text. */
+function plainAuthError(err: any, fallback: string): string {
+  const code: string = err?.code || '';
+  if (code === 'auth/network-request-failed') return 'We could not reach the sign-in service. Please check your internet connection and try again.';
+  if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a few minutes and try again.';
+  if (code === 'auth/invalid-email') return 'Please enter a valid email address.';
+  if (code === 'auth/user-disabled') return 'This account has been turned off. Please contact us.';
+  if (code === 'auth/popup-blocked') return 'Your browser blocked the Google window. Please allow pop-ups for this site and try again.';
+  const msg: string = err?.message || '';
+  if (!msg || /firebase|auth\//i.test(msg)) return fallback;
+  return msg;
+}
+
 /**
  * Register a new student account using Firebase Authentication.
  * Strictly enforces Privacy Policy and Terms of Service acceptance.
@@ -154,14 +167,14 @@ export async function signUpWithFirebase(
       return {
         success: true,
         user: profile,
-        message: 'Account created successfully with Firebase Authentication!',
+        message: 'Your account is ready.',
       };
     } catch (err: any) {
-      let message = err?.message || 'Firebase registration failed.';
+      let message = plainAuthError(err, 'We could not create your account. Please try again.');
       if (err?.code === 'auth/email-already-in-use') {
         message = 'This email is already registered. Please sign in instead.';
       } else if (err?.code === 'auth/weak-password') {
-        message = 'Password is too weak. Please use at least 6 characters.';
+        message = 'Please use a password with at least 6 characters.';
       } else if (err?.code === 'auth/invalid-email') {
         message = 'Invalid email address format.';
       }
@@ -196,7 +209,7 @@ export async function signUpWithFirebase(
   return {
     success: true,
     user: fallbackProfile,
-    message: 'Account created successfully! (Configure NEXT_PUBLIC_FIREBASE_* in .env.local for production Firebase Auth)',
+    message: 'Your account is ready.',
   };
 }
 
@@ -258,14 +271,14 @@ export async function signInWithFirebase(
       return {
         success: true,
         user: profile,
-        message: 'Signed in successfully with Firebase!',
+        message: 'You are signed in.',
       };
     } catch (err: any) {
-      let message = err?.message || 'Invalid email or password.';
+      let message = plainAuthError(err, 'The email or password is not right. Please try again.');
       if (err?.code === 'auth/user-not-found' || err?.code === 'auth/wrong-password' || err?.code === 'auth/invalid-credential') {
-        message = 'Invalid email or password. Please verify your credentials or register a new account.';
+        message = 'The email or password is not right. Please try again, or create an account.';
       } else if (err?.code === 'auth/too-many-requests') {
-        message = 'Access temporarily disabled due to many failed login attempts. Please reset your password or try again later.';
+        message = 'Too many attempts. Please wait a few minutes, or reset your password.';
       }
 
       return {
@@ -289,7 +302,7 @@ export async function signInWithFirebase(
 
   return {
     success: false,
-    error: 'Invalid email or password. Please verify your credentials or register a new account.',
+    error: 'The email or password is not right. Please try again, or create an account.',
   };
 }
 
@@ -304,7 +317,7 @@ export async function signInWithGoogleFirebase(
   if (!isFirebaseConfigured() || !auth || !googleProvider) {
     return {
       success: false,
-      error: 'Firebase is not yet configured. Please add your NEXT_PUBLIC_FIREBASE_* credentials in .env.local to enable Google Sign-In.',
+      error: 'Google sign-in is not available right now. Please use your email and password.',
     };
   }
 
@@ -362,12 +375,12 @@ export async function signInWithGoogleFirebase(
     if (err?.code === 'auth/popup-closed-by-user') {
       return {
         success: false,
-        error: 'Google sign-in popup was closed before completion.',
+        error: 'The Google window was closed before you finished signing in.',
       };
     }
     return {
       success: false,
-      error: err?.message || 'Google sign-in failed.',
+      error: plainAuthError(err, 'Google sign-in did not work. Please try again.'),
     };
   }
 }
@@ -402,12 +415,12 @@ export async function sendPasswordResetFirebase(email: string): Promise<Firebase
 
       return {
         success: true,
-        message: 'Password reset link sent to your email via Firebase.',
+        message: 'Password reset link sent. Check your email.',
       };
     } catch (err: any) {
-      let msg = err?.message || 'Failed to send password reset email.';
+      let msg = plainAuthError(err, 'We could not send the reset email. Please try again.');
       if (err?.code === 'auth/user-not-found') {
-        msg = 'No Firebase account found with this email. Please verify spelling or register a new account.';
+        msg = 'We could not find an account with this email. Please check the spelling, or create an account.';
       } else if (err?.code === 'auth/too-many-requests') {
         msg = 'Too many attempts. Please wait a few minutes before requesting another reset email.';
       } else if (err?.code === 'auth/invalid-email') {
@@ -443,13 +456,13 @@ export async function updatePasswordFirebase(
         message: 'Password reset successfully! You can now sign in with your new password.',
       };
     } catch (err: any) {
-      let msg = err?.message || 'Failed to reset password.';
+      let msg = plainAuthError(err, 'We could not change your password. Please try again.');
       if (err?.code === 'auth/expired-action-code') {
         msg = 'This password reset link has expired. Please request a new password reset link.';
       } else if (err?.code === 'auth/invalid-action-code') {
         msg = 'This password reset link is invalid or has already been used. Please request a new one.';
       } else if (err?.code === 'auth/weak-password') {
-        msg = 'Password is too weak. Please use at least 6 characters.';
+        msg = 'Please use a password with at least 6 characters.';
       }
       return {
         success: false,
@@ -474,7 +487,7 @@ export async function updatePasswordFirebase(
           }
           return {
             success: false,
-            error: reauthErr?.message || 'Re-authentication failed.',
+            error: plainAuthError(reauthErr, 'We could not confirm your current password. Please try again.'),
           };
         }
       }
@@ -482,7 +495,7 @@ export async function updatePasswordFirebase(
       await updatePassword(auth.currentUser, newPassword);
       return {
         success: true,
-        message: 'Password updated successfully in Firebase Auth!',
+        message: 'Your password is changed.',
       };
     } catch (err: any) {
       if (err?.code === 'auth/requires-recent-login') {
@@ -493,7 +506,7 @@ export async function updatePasswordFirebase(
       }
       return {
         success: false,
-        error: err?.message || 'Failed to update password.',
+        error: plainAuthError(err, 'We could not change your password. Please try again.'),
       };
     }
   }
@@ -526,13 +539,13 @@ export async function confirmPasswordResetFirebase(
         message: 'Password has been reset successfully! You can now log in.',
       };
     } catch (err: any) {
-      let msg = err?.message || 'Password reset failed.';
+      let msg = plainAuthError(err, 'We could not change your password. Please try again.');
       if (err?.code === 'auth/expired-action-code') {
         msg = 'The password reset link has expired. Please request a fresh reset link.';
       } else if (err?.code === 'auth/invalid-action-code') {
         msg = 'The password reset link is invalid or has already been used. Please request a fresh reset link.';
       } else if (err?.code === 'auth/weak-password') {
-        msg = 'Password is too weak. Please use at least 6 characters.';
+        msg = 'Please use a password with at least 6 characters.';
       }
       return {
         success: false,
@@ -557,7 +570,7 @@ export async function verifyPasswordResetCodeFirebase(
       const email = await verifyPasswordResetCode(auth, oobCode);
       return { success: true, email };
     } catch (err: any) {
-      let msg = err?.message || 'Invalid or expired reset code.';
+      let msg = plainAuthError(err, 'This reset link is not valid. Please ask for a new one.');
       if (err?.code === 'auth/expired-action-code') {
         msg = 'This password reset link has expired.';
       } else if (err?.code === 'auth/invalid-action-code') {
@@ -566,7 +579,7 @@ export async function verifyPasswordResetCodeFirebase(
       return { success: false, error: msg };
     }
   }
-  return { success: false, error: 'Firebase Auth is not configured.' };
+  return { success: false, error: 'This reset link cannot be checked right now. Please try again later.' };
 }
 
 /**

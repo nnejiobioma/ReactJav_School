@@ -1,36 +1,42 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import { 
-  GraduationCap, 
-  User, 
-  Phone, 
-  Globe, 
-  MapPin, 
-  BookOpen, 
-  Compass, 
-  Target, 
-  ShieldCheck, 
-  ArrowRight, 
-  Sparkles, 
-  CheckCircle2, 
-  RefreshCw,
-  Award,
-  AlertCircle,
-  HeartHandshake
-} from 'lucide-react';
+import { ArrowRight, RefreshCw } from 'lucide-react';
 import { Profile } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import DirectTutoringEnrollmentForm from '@/components/academy/DirectTutoringEnrollmentForm';
+import {
+  Field,
+  ProfileSelect,
+  Section,
+  Notice,
+  describedBy,
+  formStyles as s,
+} from '@/components/profile/ProfileFormParts';
+import {
+  CAREER_GOALS,
+  COUNTRY_SUGGESTIONS,
+  EDUCATION_LEVELS,
+  EXPERIENCE_LEVELS,
+  LEARNING_TRACKS,
+} from '@/lib/profileOptions';
+
+type Errors = Partial<Record<'fullName' | 'phone' | 'country' | 'state', string>>;
+
+const FIELD_ORDER: (keyof Errors)[] = ['fullName', 'phone', 'country', 'state'];
+const FIELD_IDS: Record<keyof Errors, string> = {
+  fullName: 'reg-name',
+  phone: 'reg-phone',
+  country: 'reg-country',
+  state: 'reg-state',
+};
 
 function OnboardingContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get('redirect') || searchParams.get('callbackUrl');
 
-  // Detect if user has a tutoring intent
   const isTutoringInitial = searchParams.get('mode') === 'tutoring' || (redirectUrl?.includes('tutoring') ?? false);
   const [enrollmentType, setEnrollmentType] = useState<'programme' | 'tutoring'>(
     isTutoringInitial ? 'tutoring' : 'programme'
@@ -39,63 +45,78 @@ function OnboardingContent() {
   let initialTutoringTrackId: string | undefined;
   if (redirectUrl) {
     const match = redirectUrl.match(/[?&]tutoringTrackId=([^&]+)/) || redirectUrl.match(/[?&]trackId=([^&]+)/);
-    if (match) {
-      initialTutoringTrackId = decodeURIComponent(match[1]);
-    }
+    if (match) initialTutoringTrackId = decodeURIComponent(match[1]);
   }
 
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [errors, setErrors] = useState<Errors>({});
   const [success, setSuccess] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  // Form fields for standard programmes
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [country, setCountry] = useState('Nigeria');
+  const [country, setCountry] = useState('');
   const [state, setState] = useState('');
-  const [educationLevel, setEducationLevel] = useState("Bachelor's Degree (B.Sc / B.Tech)");
-  const [preferredTrack, setPreferredTrack] = useState('Software Engineering');
-  const [experienceLevel, setExperienceLevel] = useState('Beginner (Zero / Limited Coding)');
-  const [careerGoal, setCareerGoal] = useState('Transition into Software Engineering / Land a Tech Job');
+  const [educationLevel, setEducationLevel] = useState('');
+  const [preferredTrack, setPreferredTrack] = useState('');
+  const [experienceLevel, setExperienceLevel] = useState('');
+  const [careerGoal, setCareerGoal] = useState('');
   const [emergencyContact, setEmergencyContact] = useState('');
 
   useEffect(() => {
     const user = LocalDataService.getCurrentUser();
     if (!user || user.id === 'guest') {
-      const authRedirect = redirectUrl 
+      const authRedirect = redirectUrl
         ? `/auth?mode=signup&redirect=${encodeURIComponent(redirectUrl)}`
         : '/auth?mode=signup&redirect=/onboarding';
       router.push(authRedirect);
       return;
     }
     setCurrentUser(user);
-    if (user.full_name) setFullName(user.full_name);
-    if (user.phone) setPhone(user.phone);
-    if (user.country) setCountry(user.country);
-    if (user.state) setState(user.state);
-    if (user.education_level) setEducationLevel(user.education_level);
-    if (user.preferred_track) setPreferredTrack(user.preferred_track);
-    if (user.experience_level) setExperienceLevel(user.experience_level);
-    if (user.career_goal) setCareerGoal(user.career_goal);
-    if (user.emergency_contact) setEmergencyContact(user.emergency_contact);
-
+    setFullName(user.full_name || '');
+    setPhone(user.phone || '');
+    setCountry(user.country || '');
+    setState(user.state || '');
+    setEducationLevel(user.education_level || '');
+    setPreferredTrack(user.preferred_track || '');
+    setExperienceLevel(user.experience_level || '');
+    setCareerGoal(user.career_goal || '');
+    setEmergencyContact(user.emergency_contact || '');
     setIsLoading(false);
   }, [redirectUrl, router]);
 
-  const handleSubmitProgramme = async (e: React.FormEvent) => {
+  const clearError = (key: keyof Errors) => {
+    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
+  const validate = (): Errors => {
+    const next: Errors = {};
+    if (!fullName.trim()) next.fullName = 'Please enter your full name.';
+    const digits = phone.replace(/\D/g, '');
+    if (!phone.trim()) next.phone = 'Please enter a phone number.';
+    else if (digits.length < 7) next.phone = 'This phone number looks too short.';
+    if (!country.trim()) next.country = 'Please enter your country.';
+    if (!state.trim()) next.state = 'Please enter your state or region.';
+    return next;
+  };
+
+  const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!fullName.trim() || !phone.trim() || !country.trim() || !state.trim()) {
-      setErrorMessage('Please complete all required fields including your contact phone, country, and state.');
+    const found = validate();
+    setErrors(found);
+    const firstBad = FIELD_ORDER.find((k) => found[k]);
+    if (firstBad) {
+      formRef.current?.querySelector<HTMLElement>(`#${FIELD_IDS[firstBad]}`)?.focus();
       return;
     }
-
     if (!currentUser) return;
-    setIsSubmitting(true);
 
+    setIsSubmitting(true);
     try {
       const res = LocalDataService.updateRegistrationDetails(currentUser.id, {
         full_name: fullName.trim(),
@@ -111,20 +132,13 @@ function OnboardingContent() {
 
       if (res.success) {
         setSuccess(true);
-        setTimeout(() => {
-          if (redirectUrl) {
-            router.push(redirectUrl);
-          } else {
-            router.push('/courses');
-          }
-        }, 1200);
+        setTimeout(() => router.push(redirectUrl || '/courses'), 900);
       } else {
-        setErrorMessage('Failed to save registration profile. Please try again.');
+        setErrorMessage('We could not save your details. Please try again.');
+        setIsSubmitting(false);
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Registration submission failed';
-      setErrorMessage(msg);
-    } finally {
+      setErrorMessage(err instanceof Error ? err.message : 'We could not save your details. Please try again.');
       setIsSubmitting(false);
     }
   };
@@ -132,460 +146,162 @@ function OnboardingContent() {
   if (isLoading) {
     return (
       <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-        <RefreshCw className="animate-spin" size={28} style={{ margin: '0 auto', color: 'var(--primary)' }} />
-        <p style={{ color: 'var(--text-secondary)', marginTop: '1rem' }}>Loading registration profile...</p>
+        <RefreshCw className="animate-spin" size={28} style={{ margin: '0 auto', color: 'var(--primary)' }} aria-hidden="true" />
+        <p style={{ color: 'var(--text-secondary)', marginTop: '1rem' }}>Loading…</p>
       </div>
     );
   }
 
+  const isTutoring = enrollmentType === 'tutoring';
+
   return (
-    <div className="container" style={{ padding: '3.5rem 1rem 6rem', maxWidth: '820px' }}>
-      {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.35rem 0.85rem',
-          borderRadius: '9999px',
-          background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
-          border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
-          color: 'var(--primary)',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          letterSpacing: '0.06em',
-          marginBottom: '0.75rem',
-        }}>
-          <Sparkles size={14} color="var(--primary)" />
-          <span>Step 1 of 2: Student Registration Profile</span>
-        </div>
-
-        <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
-          {enrollmentType === 'tutoring'
-            ? 'Direct Tutoring Enrolment Profile'
-            : 'Complete Your Student Registration'}
+    <div className={s.page}>
+      <header className={s.pageHeader}>
+        <span className={s.eyebrow}>{isTutoring ? 'Register for 1-on-1 tutoring' : 'Step 1 of 2: your details'}</span>
+        <h1 className={s.title}>
+          {isTutoring ? 'Ask for 1-on-1 tutoring' : `Welcome${fullName.trim() ? `, ${fullName.trim().split(' ')[0]}` : ''}! Tell us about yourself`}
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '580px', margin: '0 auto' }}>
-          {enrollmentType === 'tutoring'
-            ? 'Personalized 1-on-1 tutoring configuration for learners of all ages (Ages 5–17+ with parental consent for minors).'
-            : 'Please provide your academic background details. Once saved, you will proceed to the programmes catalog to choose your course.'}
+        <p className={s.lead}>
+          {isTutoring
+            ? 'Fill in the form and we will contact you to agree lesson times. Children under 18 need a parent or guardian to fill it in.'
+            : 'This takes about a minute. Next, you choose a course.'}
         </p>
-      </div>
+      </header>
 
-      {/* Track Category Mode Selector */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-        gap: '0.75rem',
-        marginBottom: '2rem',
-      }}>
+      <div className={s.switch} role="group" aria-label="What are you registering for?">
         <button
           type="button"
+          className={s.switchButton}
+          aria-pressed={!isTutoring}
           onClick={() => setEnrollmentType('programme')}
-          style={{
-            padding: '1rem 1.25rem',
-            borderRadius: '1rem',
-            border: enrollmentType === 'programme'
-              ? '2px solid var(--primary)'
-              : '1px solid var(--border-subtle)',
-            background: enrollmentType === 'programme'
-              ? 'color-mix(in srgb, var(--primary) 12%, transparent)'
-              : 'var(--bg-surface)',
-            color: enrollmentType === 'programme' ? 'var(--text-primary)' : 'var(--text-secondary)',
-            cursor: 'pointer',
-            textAlign: 'left',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            transition: 'all 0.2s ease',
-          }}
         >
-          <div style={{
-            width: '36px',
-            height: '36px',
-            borderRadius: '50%',
-            background: enrollmentType === 'programme' ? 'var(--primary-strong)' : 'color-mix(in srgb, var(--text-primary) 5%, transparent)',
-            color: '#ffffff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-          }}>
-            <GraduationCap size={18} />
-          </div>
-          <div>
-            <span style={{ display: 'block', fontSize: '0.9rem', fontWeight: 800 }}>
-              Academic Programmes
-            </span>
-            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-              Adult / Career / Full Curriculum Courses
-            </span>
-          </div>
+          Online courses
         </button>
-
         <button
           type="button"
+          className={s.switchButton}
+          aria-pressed={isTutoring}
           onClick={() => setEnrollmentType('tutoring')}
-          style={{
-            padding: '1rem 1.25rem',
-            borderRadius: '1rem',
-            border: enrollmentType === 'tutoring'
-              ? '2px solid var(--accent-emerald)'
-              : '1px solid var(--border-subtle)',
-            background: enrollmentType === 'tutoring'
-              ? 'color-mix(in srgb, var(--success) 12%, transparent)'
-              : 'var(--bg-surface)',
-            color: enrollmentType === 'tutoring' ? 'var(--text-primary)' : 'var(--text-secondary)',
-            cursor: 'pointer',
-            textAlign: 'left',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            transition: 'all 0.2s ease',
-          }}
         >
-          <div style={{
-            width: '36px',
-            height: '36px',
-            borderRadius: '50%',
-            background: enrollmentType === 'tutoring' ? 'var(--success-strong)' : 'color-mix(in srgb, var(--text-primary) 5%, transparent)',
-            color: '#ffffff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-          }}>
-            <Sparkles size={18} />
-          </div>
-          <div>
-            <span style={{ display: 'block', fontSize: '0.9rem', fontWeight: 800 }}>
-              1-on-1 Direct Tutoring
-            </span>
-            <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-              All Ages (5–17+), Minor Safety & Consent
-            </span>
-          </div>
+          1-on-1 tutoring
         </button>
       </div>
 
-      {/* Progress Milestone Indicator (for Programme Mode) */}
-      {enrollmentType === 'programme' && (
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '0.75rem',
-          marginBottom: '2rem',
-        }}>
-          <div style={{
-            background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--primary) 40%, transparent)',
-            borderRadius: '0.85rem',
-            padding: '0.85rem 1rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.65rem',
-          }}>
-            <div style={{
-              width: '1.75rem',
-              height: '1.75rem',
-              borderRadius: '50%',
-              background: 'var(--primary-strong)',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-            }}>
-              1
-            </div>
-            <div>
-              <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                Student Registration
-              </span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--primary)' }}>Current step</span>
-            </div>
-          </div>
-
-          <div style={{
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '0.85rem',
-            padding: '0.85rem 1rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.65rem',
-            opacity: 0.65,
-          }}>
-            <div style={{
-              width: '1.75rem',
-              height: '1.75rem',
-              borderRadius: '50%',
-              background: 'var(--bg-surface-elevated)',
-              border: '1px solid var(--border-subtle)',
-              color: 'var(--text-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-            }}>
-              2
-            </div>
-            <div>
-              <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
-                Programme & Tuition
-              </span>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Next: Select programme & pay</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* DIRECT TUTORING FORM VIEW */}
-      {enrollmentType === 'tutoring' ? (
-        <div className="glass-card" style={{ padding: 'clamp(1.5rem, 3vw, 2.5rem)', borderRadius: '1.5rem', border: '1px solid var(--border-accent)' }}>
+      {isTutoring ? (
+        <div className={s.card}>
           <DirectTutoringEnrollmentForm initialTrackId={initialTutoringTrackId} />
         </div>
       ) : (
-        /* PROGRAMMES FORM VIEW */
-        <div className="glass-card" style={{ padding: 'clamp(1.5rem, 3vw, 2.5rem)', borderRadius: '1.5rem', border: '1px solid var(--border-accent)' }}>
-          {errorMessage && (
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              padding: '0.85rem 1.25rem',
-              borderRadius: '0.75rem',
-              background: 'color-mix(in srgb, var(--danger) 12%, transparent)',
-              border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
-              color: 'var(--danger)',
-              fontSize: '0.86rem',
-              marginBottom: '1.5rem',
-            }}>
-              <AlertCircle size={18} style={{ flexShrink: 0 }} />
-              <span>{errorMessage}</span>
-            </div>
-          )}
+        <form ref={formRef} onSubmit={handleSubmit} noValidate className={s.card}>
+          {errorMessage && <Notice kind="error">{errorMessage}</Notice>}
+          {success && <Notice kind="success">Saved. Taking you to the courses…</Notice>}
 
-          {success && (
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              padding: '1rem 1.25rem',
-              borderRadius: '0.75rem',
-              background: 'color-mix(in srgb, var(--success) 15%, transparent)',
-              border: '1px solid color-mix(in srgb, var(--success) 40%, transparent)',
-              color: 'var(--success)',
-              fontSize: '0.9rem',
-              marginBottom: '1.5rem',
-            }}>
-              <CheckCircle2 size={20} style={{ flexShrink: 0 }} />
-              <span>Registration details saved successfully! Directing to programmes...</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmitProgramme} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <User size={18} color="var(--primary)" />
-                <span>1. Personal & Contact Details</span>
-              </h3>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
-                <div>
-                  <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                    Full Legal Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. David Eze"
-                    className="form-input"
-                  />
-                </div>
-
-                <div>
-                  <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                    Primary Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="e.g. +234 803 123 4567"
-                    className="form-input"
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
-                <div>
-                  <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                    Country of Residence *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={country}
-                    onChange={(e) => setCountry(e.target.value)}
-                    placeholder="e.g. Nigeria"
-                    className="form-input"
-                  />
-                </div>
-
-                <div>
-                  <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                    State / Province / Region *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={state}
-                    onChange={(e) => setState(e.target.value)}
-                    placeholder="e.g. Lagos State"
-                    className="form-input"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '1.5rem' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Compass size={18} color="var(--primary)" />
-                <span>2. Educational Background & Career Goal</span>
-              </h3>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
-                <div>
-                  <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                    Highest Education Attainment
-                  </label>
-                  <select
-                    value={educationLevel}
-                    onChange={(e) => setEducationLevel(e.target.value)}
-                    className="form-input"
-                    style={{ cursor: 'pointer' }}
-                  >
-                    <option value="High School / Secondary School">High School / Secondary School</option>
-                    <option value="Diploma / OND / HND">Diploma / OND / HND</option>
-                    <option value="Bachelor's Degree (B.Sc / B.Tech)">Bachelor&apos;s Degree (B.Sc / B.Tech)</option>
-                    <option value="Master's / Postgraduate">Master&apos;s / Postgraduate</option>
-                    <option value="Other Professional">Other Professional</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                    Coding & Tech Experience
-                  </label>
-                  <select
-                    value={experienceLevel}
-                    onChange={(e) => setExperienceLevel(e.target.value)}
-                    className="form-input"
-                    style={{ cursor: 'pointer' }}
-                  >
-                    <option value="Beginner (Zero / Limited Coding)">Beginner (Zero / Limited Coding)</option>
-                    <option value="Intermediate (Basic HTML/CSS/JS/Python)">Intermediate (Basic HTML/CSS/JS/Python)</option>
-                    <option value="Advanced (Software Engineer looking to specialize)">Advanced (Software Engineer looking to specialize)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
-                <div>
-                  <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                    Preferred Engineering Track
-                  </label>
-                  <select
-                    value={preferredTrack}
-                    onChange={(e) => setPreferredTrack(e.target.value)}
-                    className="form-input"
-                    style={{ cursor: 'pointer' }}
-                  >
-                    <option value="Software Engineering">Software Engineering (Full Stack)</option>
-                    <option value="Frontend Development">Frontend Development (React / Next.js)</option>
-                    <option value="Backend Development">Backend Engineering (Java / Node.js / SQL)</option>
-                    <option value="Python & AI Engineering">Python & AI Engineering</option>
-                    <option value="Cloud & DevOps">Cloud & DevOps Systems</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                    Primary Academic / Career Goal
-                  </label>
-                  <select
-                    value={careerGoal}
-                    onChange={(e) => setCareerGoal(e.target.value)}
-                    className="form-input"
-                    style={{ cursor: 'pointer' }}
-                  >
-                    <option value="Transition into Software Engineering / Land a Tech Job">Transition into Software Engineering / Land a Tech Job</option>
-                    <option value="Upskill for Career Promotion / Salary Increase">Upskill for Career Promotion / Salary Increase</option>
-                    <option value="Build a Startup / Software Product">Build a Startup / Software Product</option>
-                    <option value="Academic Certification & University Preparation">Academic Certification & University Preparation</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem' }}>
-                  Emergency Contact / Next of Kin (Phone or Name)
-                </label>
+          <Section title="About you" text="We use these to contact you about your courses.">
+            <div className={s.grid}>
+              <Field id="reg-name" label="Full name" required error={errors.fullName} hint="Shown on your certificates." full>
                 <input
+                  id="reg-name"
                   type="text"
+                  className="form-input"
+                  autoComplete="name"
+                  value={fullName}
+                  onChange={(e) => { setFullName(e.target.value); clearError('fullName'); }}
+                  placeholder="e.g. Ada Okafor"
+                  {...describedBy('reg-name', errors.fullName, 'Shown on your certificates.')}
+                />
+              </Field>
+
+              <Field id="reg-phone" label="Phone (WhatsApp if you have it)" required error={errors.phone} full>
+                <input
+                  id="reg-phone"
+                  type="tel"
+                  className="form-input"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  value={phone}
+                  onChange={(e) => { setPhone(e.target.value); clearError('phone'); }}
+                  placeholder="e.g. +234 803 123 4567"
+                  {...describedBy('reg-phone', errors.phone)}
+                />
+              </Field>
+
+              <Field id="reg-country" label="Country" required error={errors.country}>
+                <input
+                  id="reg-country"
+                  type="text"
+                  className="form-input"
+                  autoComplete="country-name"
+                  list="reg-country-list"
+                  value={country}
+                  onChange={(e) => { setCountry(e.target.value); clearError('country'); }}
+                  placeholder="e.g. Nigeria"
+                  {...describedBy('reg-country', errors.country)}
+                />
+                <datalist id="reg-country-list">
+                  {COUNTRY_SUGGESTIONS.map((c) => <option key={c} value={c} />)}
+                </datalist>
+              </Field>
+
+              <Field id="reg-state" label="State or region" required error={errors.state}>
+                <input
+                  id="reg-state"
+                  type="text"
+                  className="form-input"
+                  autoComplete="address-level1"
+                  value={state}
+                  onChange={(e) => { setState(e.target.value); clearError('state'); }}
+                  placeholder="e.g. Lagos"
+                  {...describedBy('reg-state', errors.state)}
+                />
+              </Field>
+            </div>
+          </Section>
+
+          <Section title="Your learning" text="Optional. It helps us suggest the right courses.">
+            <div className={s.grid}>
+              <Field id="reg-track" label="What do you want to learn?" optional>
+                <ProfileSelect id="reg-track" value={preferredTrack} onChange={setPreferredTrack} options={LEARNING_TRACKS} />
+              </Field>
+              <Field id="reg-experience" label="Coding experience" optional>
+                <ProfileSelect id="reg-experience" value={experienceLevel} onChange={setExperienceLevel} options={EXPERIENCE_LEVELS} />
+              </Field>
+              <Field id="reg-goal" label="Main goal" optional>
+                <ProfileSelect id="reg-goal" value={careerGoal} onChange={setCareerGoal} options={CAREER_GOALS} />
+              </Field>
+              <Field id="reg-education" label="Education" optional>
+                <ProfileSelect id="reg-education" value={educationLevel} onChange={setEducationLevel} options={EDUCATION_LEVELS} />
+              </Field>
+              <Field id="reg-emergency" label="Emergency contact" optional hint="A name and phone number." full>
+                <input
+                  id="reg-emergency"
+                  type="text"
+                  className="form-input"
                   value={emergencyContact}
                   onChange={(e) => setEmergencyContact(e.target.value)}
-                  placeholder="e.g. Jane Eze (Sister) - +234 802 000 0000"
-                  className="form-input"
+                  placeholder="e.g. Jane Okafor, +234 802 000 0000"
+                  {...describedBy('reg-emergency', null, 'A name and phone number.')}
                 />
-              </div>
+              </Field>
             </div>
+          </Section>
 
-            <div style={{
-              background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
-              border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
-              borderRadius: '0.75rem',
-              padding: '0.9rem 1.15rem',
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '0.75rem',
-              fontSize: '0.82rem',
-              color: 'var(--text-secondary)',
-              lineHeight: 1.5,
-            }}>
-              <ShieldCheck size={18} color="var(--primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
-              <span>
-                By submitting this registration, your student account profile will be created. Next, you will choose your programme on the catalog page and complete tuition payment to unlock lessons and campus intranet access.
-              </span>
-            </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary"
-              style={{ width: '100%', padding: '0.85rem', justifyContent: 'center', fontSize: '0.95rem' }}
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? (
+          <div className={s.actions}>
+            <span className={s.actionsNote}>You can change these later on your profile.</span>
+            <button type="submit" className="btn btn-primary" disabled={isSubmitting || success} style={{ gap: '0.5rem' }}>
+              {isSubmitting || success ? (
                 <>
-                  <RefreshCw className="animate-spin" size={18} />
-                  <span>Saving Registration Profile...</span>
+                  <RefreshCw className="animate-spin" size={16} aria-hidden="true" />
+                  <span>Saving…</span>
                 </>
               ) : (
                 <>
-                  <span>Save Profile & Proceed to Programmes</span>
-                  <ArrowRight size={18} />
+                  <span>Save and choose a course</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </>
               )}
             </button>
-          </form>
-        </div>
+          </div>
+        </form>
       )}
     </div>
   );
@@ -595,7 +311,7 @@ export default function StudentOnboardingPage() {
   return (
     <Suspense fallback={
       <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-        <RefreshCw className="animate-spin" size={28} style={{ margin: '0 auto', color: 'var(--primary)' }} />
+        <RefreshCw className="animate-spin" size={28} style={{ margin: '0 auto', color: 'var(--primary)' }} aria-hidden="true" />
       </div>
     }>
       <OnboardingContent />
