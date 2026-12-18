@@ -12,6 +12,246 @@ export interface AnswerKeyEntry {
 }
 
 export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "q_pya_pre_1": {
+    "correct_option_index": 0,
+    "explanation": "A decorator takes a function and returns a new one. Python 2 introduced them; Module 2 goes much further."
+  },
+  "q_pya_pre_2": {
+    "correct_option_index": 1,
+    "explanation": "Generators produce values one at a time, when asked. Covered in Python 2; used in Modules 2 and 6."
+  },
+  "q_pya_pre_3": {
+    "correct_option_index": 2,
+    "explanation": "A test asks for a fixture by naming it as a parameter. Covered in Python 2; used in Module 10."
+  },
+  "q_pya_pre_4": {
+    "correct_option_index": 3,
+    "explanation": "with uses a context manager. Covered in Python 2; Module 2 shows how to write your own."
+  },
+  "q_pya_pre_5": {
+    "correct_option_index": 0,
+    "explanation": "b = a makes a second name for the same list; it doesn’t copy it. Covered in Module 1."
+  },
+  "q_pya_pre_6": {
+    "correct_option_index": 1,
+    "explanation": "type is the default metaclass. Covered in Module 3."
+  },
+  "q_pya_pre_7": {
+    "correct_option_index": 2,
+    "explanation": "For CPU-heavy work, use processes; threads suit waiting for I/O. Covered in Module 5."
+  },
+  "q_pya_pre_8": {
+    "correct_option_index": 3,
+    "explanation": "The event loop runs other tasks while one waits. Covered in Module 6."
+  },
+  "q_pya_pre_9": {
+    "correct_option_index": 1,
+    "explanation": "A list is searched item by item, O(n); a set takes about the same time whatever its size, O(1). Covered in Module 7."
+  },
+  "q_pya_pre_10": {
+    "correct_option_index": 2,
+    "explanation": "NumPy applies the operation to every element at once. Covered in Module 8."
+  },
+  "q_pya_01": {
+    "correct_option_index": 0,
+    "explanation": "Assignment ties a second name to the same object."
+  },
+  "q_pya_02": {
+    "correct_option_index": 1,
+    "explanation": "The others are shallow: they share the inner objects."
+  },
+  "q_pya_03": {
+    "correct_option_index": 2,
+    "explanation": "Reference counting frees it immediately; gc is for cycles."
+  },
+  "q_pya_04": {
+    "correct_option_index": 3,
+    "explanation": "Python then tries the other object’s __radd__."
+  },
+  "q_pya_05": {
+    "correct_option_index": 0,
+    "explanation": "Defining __eq__ sets __hash__ to None."
+  },
+  "q_pya_06": {
+    "correct_option_index": 1,
+    "explanation": "retry(times=3) is called first, and its result decorates f."
+  },
+  "q_pya_07": {
+    "correct_option_index": 2,
+    "explanation": "Without it, the function reports itself as wrapper."
+  },
+  "q_pya_08": {
+    "correct_option_index": 3,
+    "explanation": "Exceptions from the block are raised at the yield."
+  },
+  "q_pya_09": {
+    "correct_option_index": 0,
+    "explanation": "property, functions, staticmethod and classmethod are all descriptors."
+  },
+  "q_pya_10": {
+    "correct_option_index": 1,
+    "explanation": "f = a(b(f)), so a is outermost."
+  },
+  "q_pya_11": {
+    "correct_option_index": 1,
+    "explanation": "__getattribute__ runs on every access; __getattr__ is the fallback."
+  },
+  "q_pya_12": {
+    "correct_option_index": 2,
+    "explanation": "Objects get smaller, and typos in attribute names are errors."
+  },
+  "q_pya_13": {
+    "correct_option_index": 3,
+    "explanation": "Keywords in the class line are passed to __init_subclass__."
+  },
+  "q_pya_14": {
+    "correct_option_index": 0,
+    "explanation": "The error comes when the object is created, not when the method is called."
+  },
+  "q_pya_15": {
+    "correct_option_index": 1,
+    "explanation": "ABCMeta and EnumType are metaclasses."
+  },
+  "q_pya_16": {
+    "correct_option_index": 0,
+    "explanation": "The checker works out T separately for each call."
+  },
+  "q_pya_17": {
+    "correct_option_index": 1,
+    "explanation": "Sequence[float] is read-only, so it accepts a list[int]."
+  },
+  "q_pya_18": {
+    "correct_option_index": 2,
+    "explanation": "Matching is structural: no inheritance is needed."
+  },
+  "q_pya_19": {
+    "correct_option_index": 3,
+    "explanation": "If any value can reach it, the checker reports its type."
+  },
+  "q_pya_20": {
+    "correct_option_index": 0,
+    "explanation": "Validate at the boundary; trust the types inside."
+  },
+  "q_pya_21": {
+    "correct_option_index": 1,
+    "explanation": "I/O-bound work benefits from concurrency; threads release the GIL while waiting."
+  },
+  "q_pya_22": {
+    "correct_option_index": 2,
+    "explanation": "Use processes, NumPy or free-threaded Python for CPU-bound work."
+  },
+  "q_pya_23": {
+    "correct_option_index": 3,
+    "explanation": "Read-modify-write steps on shared data can interleave and lose updates."
+  },
+  "q_pya_24": {
+    "correct_option_index": 0,
+    "explanation": "With spawn, workers import your main module."
+  },
+  "q_pya_25": {
+    "correct_option_index": 1,
+    "explanation": "Functions are pickled by name, so they must be defined at the top level."
+  },
+  "q_pya_26": {
+    "correct_option_index": 2,
+    "explanation": "It runs only when awaited or wrapped in a task."
+  },
+  "q_pya_27": {
+    "correct_option_index": 3,
+    "explanation": "That is cooperative multitasking."
+  },
+  "q_pya_28": {
+    "correct_option_index": 0,
+    "explanation": "Use gather or tasks for concurrency."
+  },
+  "q_pya_29": {
+    "correct_option_index": 1,
+    "explanation": "It blocks the event loop. Use await asyncio.sleep, or asyncio.to_thread for blocking calls."
+  },
+  "q_pya_30": {
+    "correct_option_index": 0,
+    "explanation": "It respects servers’ rate limits."
+  },
+  "q_pya_31": {
+    "correct_option_index": 1,
+    "explanation": "Other programs and the system add noise to timings."
+  },
+  "q_pya_32": {
+    "correct_option_index": 0,
+    "explanation": "cumtime includes the functions it calls."
+  },
+  "q_pya_33": {
+    "correct_option_index": 3,
+    "explanation": "Typical of a loop inside a loop over the same data."
+  },
+  "q_pya_34": {
+    "correct_option_index": 2,
+    "explanation": "join works out the size once and copies each piece once."
+  },
+  "q_pya_35": {
+    "correct_option_index": 1,
+    "explanation": "Stop and restart tracing to measure each part separately."
+  },
+  "q_pya_36": {
+    "correct_option_index": 3,
+    "explanation": "The axis you name is the one that disappears."
+  },
+  "q_pya_37": {
+    "correct_option_index": 2,
+    "explanation": "Use .copy() for an independent array."
+  },
+  "q_pya_38": {
+    "correct_option_index": 0,
+    "explanation": "Use & with brackets; and and or need a single True or False."
+  },
+  "q_pya_39": {
+    "correct_option_index": 3,
+    "explanation": "Use df.loc[df[\"x\"] > 5, \"y\"] = 0."
+  },
+  "q_pya_40": {
+    "correct_option_index": 2,
+    "explanation": "inner keeps matches only; outer keeps everything."
+  },
+  "q_pya_41": {
+    "correct_option_index": 3,
+    "explanation": "fig, ax = plt.subplots() gives a Figure and one Axes."
+  },
+  "q_pya_42": {
+    "correct_option_index": 2,
+    "explanation": "People compare bar lengths, so the lengths must be honest."
+  },
+  "q_pya_43": {
+    "correct_option_index": 0,
+    "explanation": "A model that only memorises its training data is overfitting."
+  },
+  "q_pya_44": {
+    "correct_option_index": 1,
+    "explanation": "Always saying \"clean\" would also be 95% accurate."
+  },
+  "q_pya_45": {
+    "correct_option_index": 2,
+    "explanation": "Otherwise information from the test data leaks into training."
+  },
+  "q_pya_46": {
+    "correct_option_index": 2,
+    "explanation": "Validation happens before your code, and the error explains what was wrong."
+  },
+  "q_pya_47": {
+    "correct_option_index": 0,
+    "explanation": "Without it, one test’s data leaks into the next."
+  },
+  "q_pya_48": {
+    "correct_option_index": 1,
+    "explanation": "Timing differences could reveal how much of a guess is right."
+  },
+  "q_pya_49": {
+    "correct_option_index": 3,
+    "explanation": "So every install, in CI and on the server, gets the same packages."
+  },
+  "q_pya_50": {
+    "correct_option_index": 3,
+    "explanation": "Docker reuses layers that haven’t changed."
+  },
   "q_pyi_pre_1": {
     "correct_option_index": 0,
     "explanation": "A list comprehension builds a new list from each item. Covered in Module 1."
@@ -4003,6 +4243,206 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
+  "pya_q_01": {
+    "correct_option_index": 0,
+    "explanation": "The tuple can’t change which objects it holds, but the list inside it is mutable."
+  },
+  "pya_q_02": {
+    "correct_option_index": 1,
+    "explanation": "Small ints are cached; larger ones usually aren’t. Use ==."
+  },
+  "pya_q_03": {
+    "correct_option_index": 2,
+    "explanation": "Both rows are the same list."
+  },
+  "pya_q_04": {
+    "correct_option_index": 3,
+    "explanation": "CPython reuses it if the source hasn’t changed."
+  },
+  "pya_q_05": {
+    "correct_option_index": 0,
+    "explanation": "This is the old sequence protocol, still supported."
+  },
+  "pya_q_06": {
+    "correct_option_index": 2,
+    "explanation": "Prefer contextlib.suppress(SpecificError)."
+  },
+  "pya_q_07": {
+    "correct_option_index": 3,
+    "explanation": "One descriptor is shared by every object of the class."
+  },
+  "pya_q_08": {
+    "correct_option_index": 0,
+    "explanation": "It tells the descriptor the attribute name it was given."
+  },
+  "pya_q_09": {
+    "correct_option_index": 1,
+    "explanation": "Each enter_context is cleaned up when the stack’s block ends."
+  },
+  "pya_q_10": {
+    "correct_option_index": 2,
+    "explanation": "Functions are non-data descriptors."
+  },
+  "pya_q_11": {
+    "correct_option_index": 1,
+    "explanation": "Without a default, getattr raises AttributeError."
+  },
+  "pya_q_12": {
+    "correct_option_index": 2,
+    "explanation": "Fixtures and request data are matched by parameter name."
+  },
+  "pya_q_13": {
+    "correct_option_index": 3,
+    "explanation": "The class must define __len__ itself."
+  },
+  "pya_q_14": {
+    "correct_option_index": 0,
+    "explanation": "This is what a class statement does behind the scenes."
+  },
+  "pya_q_15": {
+    "correct_option_index": 1,
+    "explanation": "A class decorator only affects the class it is written on."
+  },
+  "pya_q_16": {
+    "correct_option_index": 1,
+    "explanation": "Ask for the least you need."
+  },
+  "pya_q_17": {
+    "correct_option_index": 2,
+    "explanation": "A typo such as \"ofline\" is reported."
+  },
+  "pya_q_18": {
+    "correct_option_index": 3,
+    "explanation": "P captures all the parameters; R the return type."
+  },
+  "pya_q_19": {
+    "correct_option_index": 0,
+    "explanation": "json.loads returns Any. Use pydantic to validate."
+  },
+  "pya_q_20": {
+    "correct_option_index": 1,
+    "explanation": "Good for new code; add hints gradually to old code."
+  },
+  "pya_q_21": {
+    "correct_option_index": 2,
+    "explanation": "If you never call result(), the error is silently lost."
+  },
+  "pya_q_22": {
+    "correct_option_index": 3,
+    "explanation": "That is why threads help with I/O-bound work."
+  },
+  "pya_q_23": {
+    "correct_option_index": 0,
+    "explanation": "Many tiny jobs sent one at a time can be slower than a plain loop."
+  },
+  "pya_q_24": {
+    "correct_option_index": 1,
+    "explanation": "Use a sentinel such as None to tell consumers to stop."
+  },
+  "pya_q_25": {
+    "correct_option_index": 2,
+    "explanation": "as_completed gives futures in the order they finish."
+  },
+  "pya_q_26": {
+    "correct_option_index": 1,
+    "explanation": "The browser already has an event loop, and the sandbox allows top-level await."
+  },
+  "pya_q_27": {
+    "correct_option_index": 2,
+    "explanation": "Catch errors from a group with except*."
+  },
+  "pya_q_28": {
+    "correct_option_index": 3,
+    "explanation": "Otherwise the cancellation doesn’t complete."
+  },
+  "pya_q_29": {
+    "correct_option_index": 0,
+    "explanation": "Every task finishes, and failures are kept with their position."
+  },
+  "pya_q_30": {
+    "correct_option_index": 1,
+    "explanation": "await queue.put waits while the queue is full."
+  },
+  "pya_q_31": {
+    "correct_option_index": 0,
+    "explanation": "It has the highest resolution and never jumps."
+  },
+  "pya_q_32": {
+    "correct_option_index": 3,
+    "explanation": "A set finds the answer in O(1)."
+  },
+  "pya_q_33": {
+    "correct_option_index": 2,
+    "explanation": "Arguments must be hashable and results must not change."
+  },
+  "pya_q_34": {
+    "correct_option_index": 1,
+    "explanation": "Compare results with math.isclose, and check the rounding of printed values."
+  },
+  "pya_q_35": {
+    "correct_option_index": 2,
+    "explanation": "deque.popleft is O(1); the others move every item."
+  },
+  "pya_q_36": {
+    "correct_option_index": 3,
+    "explanation": "Each Python float in a list is a separate object."
+  },
+  "pya_q_37": {
+    "correct_option_index": 0,
+    "explanation": "keepdims=True or [:, np.newaxis] adds the axis."
+  },
+  "pya_q_38": {
+    "correct_option_index": 2,
+    "explanation": "NaN isn’t equal to anything, not even itself."
+  },
+  "pya_q_39": {
+    "correct_option_index": 3,
+    "explanation": "Useful for comparing each value with its own group."
+  },
+  "pya_q_40": {
+    "correct_option_index": 0,
+    "explanation": "loc uses labels, end included; iloc uses positions like Python slices."
+  },
+  "pya_q_41": {
+    "correct_option_index": 3,
+    "explanation": "Points along a rising diagonal mean they move together."
+  },
+  "pya_q_42": {
+    "correct_option_index": 2,
+    "explanation": "The file name’s extension chooses the format."
+  },
+  "pya_q_43": {
+    "correct_option_index": 0,
+    "explanation": "MAE is the mean absolute error, in the target’s units."
+  },
+  "pya_q_44": {
+    "correct_option_index": 3,
+    "explanation": "Ask of every feature: would I know it at prediction time?"
+  },
+  "pya_q_45": {
+    "correct_option_index": 1,
+    "explanation": "Use the elbow of the inertia, and common sense, to choose k."
+  },
+  "pya_q_46": {
+    "correct_option_index": 1,
+    "explanation": "401 means the client must authenticate."
+  },
+  "pya_q_47": {
+    "correct_option_index": 2,
+    "explanation": "Use ? placeholders so values can never change the SQL."
+  },
+  "pya_q_48": {
+    "correct_option_index": 0,
+    "explanation": "Only unpickle data you created yourself."
+  },
+  "pya_q_49": {
+    "correct_option_index": 3,
+    "explanation": "An index on the filtered columns turns a scan into a search."
+  },
+  "pya_q_50": {
+    "correct_option_index": 3,
+    "explanation": "For example docker run -e AIRWATCH_API_KEY=... or the host’s secret settings."
+  },
   "pyi_q_01": {
     "correct_option_index": 0,
     "explanation": "The filter keeps 0, 2 and 4, then each is squared."
