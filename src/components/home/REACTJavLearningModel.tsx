@@ -190,7 +190,7 @@ export default function REACTJavLearningModel({
           </div>
           <div>
             <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-              Enrolled in a REACTJav Programme?
+              Enrolled in a ReactJav Programme?
             </h4>
             <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', margin: 0 }}>
               Access the Campus Intranet for timed CBT certification exams, live virtual meeting rooms, and peer code sandboxes.

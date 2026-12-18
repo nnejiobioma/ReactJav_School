@@ -74,8 +74,8 @@ export default function HomePage({
       {/* 3. How it works */}
       <AdminEditableSection
         sectionKey="learning_model"
-        sectionTitle="REACTJav Learning Framework Pillars"
-        onEdit={() => setActiveEditModal({ key: 'learning_model', title: 'REACTJav Learning Framework Pillars' })}
+        sectionTitle="ReactJav Learning Framework Pillars"
+        onEdit={() => setActiveEditModal({ key: 'learning_model', title: 'ReactJav Learning Framework Pillars' })}
       >
         <REACTJavLearningModel content={siteContent.learning_model} />
       </AdminEditableSection>

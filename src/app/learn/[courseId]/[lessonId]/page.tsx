@@ -372,7 +372,7 @@ export default function CoursePlayerPage() {
       window.open(res.url, '_blank');
       return;
     }
-    const blobContent = `-- REACTJav Engineering Material: ${res.name}\n-- Type: ${res.type} (${res.size})\n-- Course: ${course.title}\n-- Module: ${currentLesson.title}\n\n${res.description || 'Supplementary reference material and engineering assets for this lesson.'}\n`;
+    const blobContent = `-- ReactJav Engineering Material: ${res.name}\n-- Type: ${res.type} (${res.size})\n-- Course: ${course.title}\n-- Module: ${currentLesson.title}\n\n${res.description || 'Supplementary reference material and engineering assets for this lesson.'}\n`;
     const blob = new Blob([blobContent], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

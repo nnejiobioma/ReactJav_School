@@ -14,8 +14,8 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     metric_1_label: 'AI Learners & Graduates Empowered',
     metric_2_value: '85%',
     metric_2_label: 'AI Career & Remote Placement Rate',
-    metric_3_value: '54+',
-    metric_3_label: 'Global AI Hubs & Partner Alliances',
+    metric_3_value: '18',
+    metric_3_label: 'Self-Paced AI & Python Courses',
     metric_4_value: '$0 Upfront',
     metric_4_label: 'Foundation-Backed Sponsorship Grants Available',
   },
@@ -64,8 +64,8 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     intranet_cta_text: 'Enter Campus Intranet',
   },
   learning_model: {
-    eyebrow: 'The REACTJav AI Framework',
-    title: 'How AI Skill Development Happens at REACTJav',
+    eyebrow: 'The ReactJav AI Framework',
+    title: 'How AI Skill Development Happens at ReactJav',
     subtitle: 'Built around hands-on prompt engineering, real-world RLHF annotation rubrics, and applied LLM workflows rather than passive theory.',
     pillars: [
       {
@@ -175,11 +175,11 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     cta_secondary_text: 'View Tuition & Sponsorships',
   },
   footer: {
-    brand_tagline: 'World-class AI skill development academy powered by REACTJav. Built to empower learners worldwide with practical mastery in AI Prompting, Data Annotation, AI Basics, and Large Language Models.',
+    brand_tagline: 'World-class AI skill development academy powered by ReactJav. Built to empower learners worldwide with practical mastery in AI Prompting, Data Annotation, AI Basics, and Large Language Models.',
     mission_badge: 'MASTER AI SKILLS',
-    copyright_text: '© 2026 REACTJav AI Academy. All rights reserved. • Global Quality, Accessible AI Education.',
+    copyright_text: '© 2026 ReactJav AI Academy. All rights reserved. • Global Quality, Accessible AI Education.',
     alliance_1: 'Global AI Education Partner',
-    alliance_2: '54 City Hubs (Lagos, Nairobi, Kigali, Helsinki...)',
+    alliance_2: 'Learn online, from anywhere',
     alliance_3: 'Enterprise Verified AI Credentials',
   },
   tutoring_hero: {
@@ -237,19 +237,39 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
 };
 
 
+/** Copies saved content, writing the brand name as "ReactJav" in every string. */
+function fixBrandSpelling(value: any): any {
+  if (typeof value === 'string') return value.replace(/REACTJav\b/g, 'ReactJav');
+  if (Array.isArray(value)) return value.map(fixBrandSpelling);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fixBrandSpelling(v)]));
+  }
+  return value;
+}
+
 /**
  * Fills any section missing from saved site content with its default, and
- * drops an outdated WhatsApp number. Used by both the server (page rendering)
- * and the browser (LocalDataService.getSiteContent) so they show the same text.
+ * drops outdated text: an old WhatsApp number, the "54 hubs" claim and the
+ * "REACTJav" spelling. Used by both the server (page rendering) and the
+ * browser (LocalDataService.getSiteContent) so they show the same text.
  */
 export function withSiteContentDefaults(saved: any): SiteContentConfig {
   if (!saved || typeof saved !== 'object') return DEFAULT_SITE_CONTENT;
-  const parsed = { ...saved };
+  const parsed = fixBrandSpelling(saved);
   for (const key of ['direct_tutoring', 'tutoring_hero', 'tutoring_bottom_cta'] as const) {
     if (parsed[key]?.whatsapp_number?.includes('35465695068')) {
       parsed[key] = { ...parsed[key] };
       delete parsed[key].whatsapp_number;
     }
+  }
+  if (parsed.hero?.metric_3_value === '54+') {
+    parsed.hero = { ...parsed.hero };
+    delete parsed.hero.metric_3_value;
+    delete parsed.hero.metric_3_label;
+  }
+  if (/54 City Hubs/i.test(parsed.footer?.alliance_2 || '')) {
+    parsed.footer = { ...parsed.footer };
+    delete parsed.footer.alliance_2;
   }
   const d = DEFAULT_SITE_CONTENT;
   return {

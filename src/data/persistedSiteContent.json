@@ -12,8 +12,8 @@
     "metric_1_label": "AI Learners & Graduates Empowered",
     "metric_2_value": "85%",
     "metric_2_label": "AI Career & Remote Placement Rate",
-    "metric_3_value": "54+",
-    "metric_3_label": "Global AI Hubs & Partner Alliances",
+    "metric_3_value": "18",
+    "metric_3_label": "Self-Paced AI & Python Courses",
     "metric_4_value": "$0 Upfront",
     "metric_4_label": "Foundation-Backed Sponsorship Grants Available"
   },
@@ -62,8 +62,8 @@
     "intranet_cta_text": "Enter Campus Intranet"
   },
   "learning_model": {
-    "eyebrow": "The REACTJav AI Framework",
-    "title": "How AI Skill Development Happens at REACTJav",
+    "eyebrow": "The ReactJav AI Framework",
+    "title": "How AI Skill Development Happens at ReactJav",
     "subtitle": "Built around hands-on prompt engineering, real-world RLHF annotation rubrics, and applied LLM workflows rather than passive theory.",
     "pillars": [
       {
@@ -173,11 +173,11 @@
     "cta_secondary_text": "View Tuition & Sponsorships"
   },
   "footer": {
-    "brand_tagline": "World-class AI skill development academy powered by REACTJav. Built to empower learners worldwide with practical mastery in AI Prompting, Data Annotation, AI Basics, and Large Language Models.",
+    "brand_tagline": "World-class AI skill development academy powered by ReactJav. Built to empower learners worldwide with practical mastery in AI Prompting, Data Annotation, AI Basics, and Large Language Models.",
     "mission_badge": "MASTER AI SKILLS",
-    "copyright_text": "© 2026 REACTJav AI Academy. All rights reserved. • Global Quality, Accessible AI Education.",
+    "copyright_text": "© 2026 ReactJav AI Academy. All rights reserved. • Global Quality, Accessible AI Education.",
     "alliance_1": "Global AI Education Partner",
-    "alliance_2": "54 City Hubs (Lagos, Nairobi, Kigali, Helsinki...)",
+    "alliance_2": "Learn online, from anywhere",
     "alliance_3": "Enterprise Verified AI Credentials"
   },
   "tutoring_hero": {
