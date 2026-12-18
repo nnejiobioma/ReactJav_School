@@ -372,6 +372,21 @@ export interface LiveChatMessage {
   is_announcement?: boolean;
 }
 
+/** A scheduled live class. Students join through the meeting link (Google Meet, Zoom, ...). */
+export interface LiveSession {
+  id: string;
+  title: string;
+  description?: string;
+  course_title?: string;
+  host_name?: string;
+  /** Start time, ISO 8601. */
+  starts_at: string;
+  duration_minutes: number;
+  /** https link to the meeting. Only signed-in students with intranet access receive it. */
+  meeting_url: string;
+  updated_at?: string;
+}
+
 export interface LiveRoom {
   id: string;
   title: string;

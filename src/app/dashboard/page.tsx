@@ -24,7 +24,6 @@ import {
   Timer,
   Building,
   Check,
-  Calendar,
   PlayCircle,
   User,
   Copy,
@@ -36,7 +35,6 @@ import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatDuration, formatTimeMMSS } from '@/lib/utils';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import StudentRecordModal from '@/components/student/StudentRecordModal';
-import TutoringAttendanceTracker from '@/components/attendance/TutoringAttendanceTracker';
 import AccessGuard from '@/components/auth/AccessGuard';
 
 export default function StudentDashboardPage() {
@@ -380,17 +378,18 @@ export default function StudentDashboardPage() {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
                   <span className="badge badge-emerald" style={{ fontSize: '0.8125rem', padding: '0.2rem 0.6rem' }}>
-                    1-on-1 Direct Tutoring Fellow
+                    1-on-1 tutoring
                   </span>
                   {currentUser.tutoring_learner_name && currentUser.tutoring_learner_name !== currentUser.full_name && (
                     <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                       Learner: {currentUser.tutoring_learner_name}
                     </span>
                   )}
-                  <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-                    Cadence: {currentUser.tutoring_frequency || '2x per week'}
-                  </span>
-                  <span style={{ color: 'var(--text-muted)' }}>•</span>
+                  {currentUser.tutoring_frequency && (
+                    <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+                      Lessons: {currentUser.tutoring_frequency}
+                    </span>
+                  )}
                   <span style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -400,12 +399,12 @@ export default function StudentDashboardPage() {
                     fontWeight: 700,
                   }}>
                     <ShieldCheck size={14} />
-                    <span>Campus Intranet Unrestricted Clearance</span>
+                    <span>Campus Intranet access</span>
                   </span>
                 </div>
 
                 <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                  Active Pathway: {tutoringTrack.name}
+                  Your track: {tutoringTrack.name}
                 </h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: '0.35rem 0 0', maxWidth: '720px', lineHeight: 1.5 }}>
                   {tutoringTrack.description}
@@ -425,16 +424,7 @@ export default function StudentDashboardPage() {
                   }}
                 >
                   <Video size={16} />
-                  <span>Join 1-on-1 Live Room</span>
-                </Link>
-
-                <Link
-                  href="/tutoring/attendance"
-                  className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.85rem', padding: '0.55rem 1.1rem', gap: '0.4rem' }}
-                >
-                  <Calendar size={16} color="var(--accent-emerald)" />
-                  <span>Attendance & Sign-Off</span>
+                  <span>Live sessions</span>
                 </Link>
 
                 <button
@@ -667,17 +657,17 @@ export default function StudentDashboardPage() {
                       width: '24px',
                       height: '24px',
                       borderRadius: '50%',
-                      background: idx === 0 ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'var(--bg-surface)',
-                      border: idx === 0 ? '1px solid var(--success)' : '1px solid var(--border-subtle)',
+                      background: 'var(--bg-surface)',
+                      border: '1px solid var(--border-subtle)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: idx === 0 ? 'var(--success)' : 'var(--text-muted)',
+                      color: 'var(--text-muted)',
                       fontSize: '0.75rem',
                       fontWeight: 700,
                       flexShrink: 0,
                     }}>
-                      {idx === 0 ? <Check size={14} /> : idx + 1}
+                      {idx + 1}
                     </div>
                     <span style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.4 }}>
                       {mod}
@@ -687,10 +677,6 @@ export default function StudentDashboardPage() {
               </div>
             </div>
 
-            {/* 1-on-1 Direct Tutoring Attendance Tracker (Dual Sign-off) */}
-            <div style={{ marginTop: '2rem' }}>
-              <TutoringAttendanceTracker initialRole="student" showHeaderBanner={false} />
-            </div>
           </div>
         );
       })()}
