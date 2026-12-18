@@ -46022,7 +46022,7 @@ When you pass, you'll receive your certificate of completion.
     average_rating: 0,
     reviews_count: 0,
     final_exam_id: 'cbt_python_beginner_16',
-    content_version: 1,
+    content_version: 2,
     instructor: DEFAULT_INSTRUCTOR_PROFILE,
     sections: [
       {
@@ -55738,7 +55738,7 @@ You can now write complete programs that take input, make decisions, repeat work
 - **Practise little and often.** Twenty minutes a day beats three hours once a week. Keep using the sandbox for quick experiments.
 - **Keep using your tools.** Commit to Git, use the debugger, read error messages, write tests.
 
-**Python 2: Intermediate**, the next course in this series, builds on everything here: **object-oriented programming** with classes, more powerful functions and data structures (\`collections\`, generators, decorators), proper testing with **pytest**, working with **APIs and JSON** over the web, and data analysis with **pandas**. **Python 3: Advanced** then covers professional topics such as concurrency, packaging and performance, and leads into the AI courses.
+**Python 2: Intermediate**, the next course in this series, builds on everything here: **object-oriented programming** with classes, more powerful functions and data structures (\`collections\`, generators, decorators), proper testing with **pytest**, turning a script into a proper **project** with a command-line interface, and working with **web APIs** and an **SQLite database**. **Python 3: Advanced** then covers professional topics such as concurrency, async and performance, data analysis with **NumPy and pandas**, and publishing your own packages, and leads into the AI courses.
 
 Congratulations on finishing the lessons. Take the final quiz, then the final test, and good luck!
 
@@ -55758,7 +55758,7 @@ Congratulations on finishing the lessons. Take the final quiz, then the final te
 - Any \`.py\` file is a module; import it by its name from the same folder. Give each module one job.
 - Code under \`if __name__ == "__main__":\` runs only when the file is run directly, not when it's imported.
 - The finished pennywise combines input checking, loops, decisions, dictionaries, functions, files, CSV, exceptions and modules.
-- Keep building small projects, reading code and practising little and often. Python 2 covers classes, testing, APIs and data analysis.`,
+- Keep building small projects, reading code and practising little and often. Python 2 covers classes, testing, projects, APIs and databases; Python 3 covers data analysis with pandas.`,
             lecture_notes: `#### Key points
 - Import forms: \`import math\`; \`from math import sqrt\`; \`import statistics as st\`. Avoid \`import *\`. Order: standard library, installed packages, your modules.
 - A file named like a module (such as \`random.py\`) hides the real module.
@@ -56349,6 +56349,15568 @@ Tuples can go in a set because they're immutable; dictionaries can't. \`sorted\`
                   'import date.today()',
                   'date.today()',
                   'datetime.today.date()',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'crs_python_intermediate_17',
+    instructor_id: 'usr_instructor_001',
+    title: 'Python 2: Intermediate',
+    slug: 'python-2-intermediate',
+    description: 'Go from writing Python programs that work to writing code that professionals would be happy to work on: clear, well organised, tested and easy to share. Write Pythonic code with comprehensions, unpacking, enumerate and zip, and check it automatically with Ruff. Write flexible functions with *args, **kwargs, lambdas, closures and decorators, and add type hints checked by Pyright. Design your own classes with properties, inheritance, composition, special methods, dataclasses and enums. Create your own exceptions, find bugs with the debugger, and record what programs do with logging. Test your code with pytest, using fixtures, parametrised tests, coverage and test-driven development. Process data lazily with iterators and generators, and use itertools, functools and collections. Work with JSON, CSV, pathlib, dates, time zones and regular expressions. Then turn a script into a proper project with pyproject.toml and uv, build a command-line tool with argparse, call a web API with httpx, and store data in SQLite. Every module has two lessons full of examples to try, a practice lab with Warm-up, Core and Challenge exercises and full solutions, and a quiz. A running example follows Kofi as he builds shelf, an app for his community library, from a list of books to a tested package with a command-line interface, a database and a web API. Starts with a quick check of what you already know and ends with a timed final test. The second course in a three-part Python series.',
+    category: 'Python Programming',
+    track: 'Python Programming',
+    level: 'Intermediate',
+    outcome_hook: 'Write clean, tested, well-structured Python, and build a real command-line app with classes, a database and a web API.',
+    duration_weeks: 10,
+    weekly_hours: '4-5 hrs/week',
+    skills: [
+      'Pythonic Code, PEP 8 & Ruff',
+      'Functions, Closures, Decorators & Type Hints',
+      'Classes, Properties, Dataclasses & Enums',
+      'Exceptions, the Debugger & Logging',
+      'Testing with pytest & TDD',
+      'Iterators, Generators & the Standard Library',
+      'JSON, CSV, Dates & Regular Expressions',
+      'uv Projects, argparse, httpx & SQLite',
+    ],
+    is_now_open: true,
+    is_popular: false,
+    cohort_date: 'Rolling Admissions',
+    price: 39.99,
+    thumbnail_url: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80',
+    is_published: true,
+    created_at: '2026-12-18T09:00:00Z',
+    enrollments_count: 0,
+    average_rating: 0,
+    reviews_count: 0,
+    final_exam_id: 'cbt_python_intermediate_17',
+    content_version: 1,
+    instructor: DEFAULT_INSTRUCTOR_PROFILE,
+    sections: [
+      {
+        id: 'sec_pyi_00',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Getting started',
+        position: 1,
+        lessons: [
+          {
+            id: 'les_pyi_00_00',
+            section_id: 'sec_pyi_00',
+            title: 'Start here: welcome and course guide',
+            type: 'article',
+            summary: 'Start here. This guide welcomes you to the course and explains how it works: what is in each module, how the lessons, practice labs and quizzes fit together, the running shelf project, a suggested ten-week study plan, what you need before you start, and exactly what you need to do to pass.',
+            implementation_tip: 'Keep one folder for the whole course, make it a Git repository, and commit each time something works. By the end you will have a record of everything you built.',
+            content: `### Welcome to Python 2: Intermediate
+
+Welcome to the second of three Python courses at ReactJav AI Academy. In Python 1 you learned to write complete programs: variables, decisions, loops, collections, functions, files and modules. This course takes you from writing programs that work to writing code that professionals would be happy to work on: clear, well organised, tested and easy to share.
+
+You'll write Pythonic code that uses the language well, and functions that are more flexible. You'll design your own classes and handle errors properly. You'll test your code automatically with pytest, and work with real data, dates and text patterns. Then you'll turn a script into a proper project with a command-line interface, and connect it to a web API and a database. These are the skills that every AI and data library assumes you have.
+
+Please read this guide before you start. It explains how the course works, what's in each module and exactly what you need to do to pass.
+
+#### 1. What you'll be able to do by the end
+
+- Write clear, idiomatic Python with comprehensions, unpacking, \`enumerate\` and \`zip\`, and check and format your code automatically with Ruff.
+- Write flexible functions with \`*args\`, \`**kwargs\`, keyword-only parameters, lambdas, closures and simple decorators, and add type hints.
+- Design your own classes with methods, properties, inheritance, composition, special methods, dataclasses and enums.
+- Create your own exceptions, find bugs with the debugger, and record what a program does with the \`logging\` module.
+- Test your code with pytest, using fixtures, parametrised tests and coverage reports, and write tests before the code.
+- Process data efficiently with iterators, generators, \`itertools\`, \`functools\` and \`collections\`.
+- Work with JSON, CSV, paths, dates, time zones and regular expressions.
+- Lay out a project with \`pyproject.toml\` and uv, and build command-line tools with \`argparse\`.
+- Call web APIs with httpx and store data in an SQLite database.
+
+#### 2. The course at a glance
+
+| | |
+|---|---|
+| **Level** | Intermediate. You should be comfortable with everything in Python 1: Beginner |
+| **Length** | About 10 weeks at 4 to 5 hours a week |
+| **Start date** | Rolling admissions: start whenever you like and go at your own pace |
+| **Modules** | Getting started, then 10 modules |
+| **Lessons** | This guide, a starting quiz, 20 teaching lessons, 10 practice labs and 10 module quizzes |
+| **Reading and practice time** | About 21 hours including labs and quizzes, plus your own practice |
+| **Final test** | 50 questions, 75 minutes, 70% to pass |
+| **Python version** | Python 3.12 or later |
+
+#### 3. How the course works
+
+The course is **self-paced and fully online**. Every module has the same shape:
+
+1. **Two teaching lessons.** Each explains one topic with short examples and diagrams. Every few paragraphs there's a **Try it** step: a small piece of code to type and run yourself. Each lesson ends with key points and a practical tip.
+2. **A practice lab.** About ten exercises in three levels: **Warm-up** (short and direct), **Core** (the main skills of the module) and **Challenge** (harder, often mixing in skills from earlier modules). Each exercise has a hint, and full solutions with explanations are at the end of the lab. Try each exercise properly before you look.
+3. **A quiz** of five questions.
+
+**A running example.** Throughout the course you'll follow Kofi, who runs the lending library at his local community centre. The library has a few hundred donated books and a paper notebook for loans, and the notebook keeps getting lost. Module by module, Kofi builds **shelf**, a library app. It starts as a list of books in Module 1. It grows into classes for books, members and loans, with its own errors, logging and a full set of tests. By Module 10 it's a proper Python package with a command-line interface, an SQLite database, and a web API that looks up a book's details from its ISBN. Amara from Python 1 is one of the library's members. You can build shelf alongside Kofi, or build something similar for a collection you care about: games, recipes, plants, tools.
+
+**Where you run your code.** You'll mostly work in **VS Code** on your own computer, because this course uses real developer tools: Ruff, pytest, uv, the debugger and the terminal. The **ReactJav sandbox** (Campus Intranet → IDE Sandbox → Python 3) is still handy for quick experiments with the language itself, such as comprehensions, classes, generators and regular expressions. Each lesson tells you when you need your own computer.
+
+Below each lesson you'll find tabs for **Notes** (key points and "Words to know"), **your own study notes**, and **Q&A**. When you finish a teaching lesson or lab, click **Mark complete**. Quizzes are marked complete automatically when you pass.
+
+#### 4. Module by module
+
+| Module | What you'll learn | Time |
+|---|---|---|
+| **Getting started** | This guide and a starting quiz | About 20 minutes |
+| **1. Writing Pythonic code** | Comprehensions, unpacking, enumerate and zip; PEP 8, Ruff and Python idioms | About 2 hours |
+| **2. Functions in depth** | Flexible parameters, lambdas and functions as values; closures, decorators and type hints | About 2 hours |
+| **3. Classes, part 1** | Classes, objects and methods; properties, class methods and static methods | About 2 hours |
+| **4. Classes, part 2** | Inheritance and composition; special methods, dataclasses and enums | About 2 hours |
+| **5. Errors, debugging and logging** | Exceptions in depth and your own exceptions; the debugger and the logging module | About 2 hours |
+| **6. Testing with pytest** | Writing and running tests; fixtures, parametrising, coverage and test-driven development | About 2 hours |
+| **7. Iterators and generators** | Iterators, generators and lazy evaluation; itertools, functools and collections | About 2 hours |
+| **8. Working with data** | JSON, CSV and pathlib; dates, time zones and regular expressions | About 2 hours |
+| **9. Projects and packages** | Project layout, pyproject.toml and uv; command-line tools with argparse | About 2 hours |
+| **10. Web APIs, databases and finishing shelf** | Calling web APIs with httpx; SQLite and the finished shelf | About 2 hours |
+
+#### 5. A suggested study plan
+
+| Week | Study and practice | About |
+|---|---|---|
+| **Week 1** | This guide, the starting quiz and Module 1: Pythonic code and Ruff | 4 hours |
+| **Week 2** | Module 2: functions in depth | 4 hours |
+| **Week 3** | Module 3: classes, part 1 | 4 hours |
+| **Week 4** | Module 4: classes, part 2 | 5 hours |
+| **Week 5** | Module 5: errors, debugging and logging | 4 hours |
+| **Week 6** | Module 6: testing with pytest | 5 hours |
+| **Week 7** | Module 7: iterators and generators | 4 hours |
+| **Week 8** | Module 8: working with data | 5 hours |
+| **Week 9** | Module 9: projects and packages | 4 hours |
+| **Week 10** | Module 10: web APIs and databases, finish shelf, then the final test | 5 hours |
+
+There are no deadlines, so take longer if you need to. At this level, practice matters even more than in Python 1. Many of the ideas here only really click once you've used them in your own code a few times.
+
+#### 6. Quizzes and the final test
+
+**The starting quiz** is not graded. It shows you what you already know, and whether you're ready for this course. Choose "I'm not sure" whenever you don't know an answer, rather than guessing. If most of the questions about Python 1 topics are new to you, take Python 1: Beginner first.
+
+**Module quizzes** come at the end of Modules 1 to 10:
+
+- Each has **5 questions**. You need **70%, which is 4 out of 5**, to pass.
+- After each answer you'll see whether you were right, with a short explanation.
+- If you don't pass, review the lessons and **retake the quiz**. There's no limit on retakes.
+
+**The final test** comes after Module 10:
+
+- **50 questions** covering all ten modules. Many show a few lines of code and ask what they print.
+- **75 minutes.** A timer shows the time left, and the test is **submitted automatically** when time runs out.
+- You can move back and forth between questions, and **flag** any question to come back to later.
+- You need **70%, which is at least 35 out of 50**, to pass.
+- Your results show every question with the correct answer and an explanation.
+- If you don't pass, review the topics you missed and retake the test.
+
+You'll find a **Take the final test** button at the end of the last lesson. It is also listed in the Timed CBT Exam Center.
+
+#### 7. What you need to do to pass
+
+To pass Python 2: Intermediate, you need to:
+
+1. **Complete every lesson and lab**, marking each one complete.
+2. **Pass all ten module quizzes** with at least 70%.
+3. **Pass the final test** with at least 70%.
+
+When every lesson is complete, your **certificate of completion** appears on your dashboard.
+
+#### 8. What you'll need
+
+- **Python 1: Beginner, or the same knowledge.** You should be able to write functions, use lists and dictionaries, read and write files, and handle errors with \`try\` and \`except\`. The starting quiz helps you check.
+- **A computer** running Windows, macOS or Linux, with **Python 3.12 or later**, **VS Code** with the Python extension, and **Git**. Python 1's Modules 1 and 2 show you how to install them.
+- **An internet connection** for installing packages and, in Module 10, for calling a web API.
+- **A free GitHub account**, to publish your finished project.
+
+Everything in the course is free to use. You'll install a few packages from PyPI, such as pytest, Ruff and httpx, and the lessons show you how.
+
+**A note on safety and privacy:** never paste passwords, API keys or other people's personal data into a lesson's Q&A, an AI assistant, your code or a public repository. shelf uses made-up members; keep it that way when you share your work. Module 10 shows you how to keep API keys out of your code.
+
+#### 9. Tips for success
+
+- **Type the code; don't copy and paste it.** Typing makes you notice every detail, and you'll remember far more.
+- **Use a virtual environment for every project.** Most "it works on my machine" problems come from mixing up environments. uv, from Python 1, makes this easy.
+- **Read the error message, then the docs.** At this level, the official Python documentation at docs.python.org becomes your best friend. Each lesson points you to the right page.
+- **Commit often.** Make a Git commit each time something works. If you break it, you can always go back.
+- **Try before you look.** Give each lab exercise a real try, even if your answer is wrong. Then compare with the solution.
+- **Revise before the final test.** Go through each lesson's Notes tab and redo any lab exercise you found hard.
+
+#### 10. Getting help
+
+- **Questions about a lesson or lab:** use the **Q&A** tab under the lesson. Include your code, the full error message, and your Python version (\`python --version\`).
+- **Problems with your account, access or payment:** use the **Contact** page.
+
+You're ready to begin. Start with the **starting quiz**. Enjoy the course!`,
+            lecture_notes: `#### Key points
+- Self-paced and online: Getting started plus 10 modules, each with two teaching lessons, a practice lab and a quiz, over about 10 weeks at 4 to 5 hours a week.
+- Intermediate level: you need the Python 1 skills. The course uses Python 3.12 or later.
+- You'll mostly work in VS Code on your own computer, using real tools: Ruff, pytest, uv, Git and the debugger. The ReactJav sandbox is handy for quick experiments.
+- A running example follows Kofi as he builds shelf, a library app with classes, tests, a command-line interface, a database and a web API.
+- Practice labs have Warm-up, Core and Challenge exercises, with hints and full solutions at the end.
+- The starting quiz is not graded. Module quizzes have 5 questions and need 70% (4 out of 5). You can retake them.
+- The final test has 50 questions, a 75-minute timer and a 70% pass mark (at least 35 correct).
+- To pass: complete every lesson and lab, pass every module quiz and pass the final test.
+
+#### Your checklist
+- Read this guide and take the starting quiz.
+- Check you have Python 3.12 or later, VS Code and Git installed.
+- Work through Modules 1 to 10, doing every Try it step and every lab.
+- Pass each module quiz (70%).
+- Finish shelf, then pass the final test (70%).`,
+            duration_seconds: 600,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_00_01',
+            section_id: 'sec_pyi_00',
+            title: 'Starting quiz: what do you already know?',
+            type: 'quiz',
+            summary: 'This quick check is not graded. It shows what you already know before you start, and whether you are ready for this course. Choose "I’m not sure" whenever you are unsure, and read each explanation to see which module covers that topic.',
+            duration_seconds: 600,
+            position: 2,
+            is_free_preview: true,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_pre_1',
+                lesson_id: 'les_pyi_00_01',
+                question: 'What does [n * 2 for n in range(3)] give?',
+                options: [
+                  '[0, 2, 4]',
+                  '[2, 4, 6]',
+                  '[0, 1, 2, 0, 1, 2]',
+                  '[(0, 0), (1, 2), (2, 4)]',
+                  'I’m not sure',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_pre_2',
+                lesson_id: 'les_pyi_00_01',
+                question: 'In def total(*args):, what is args?',
+                options: [
+                  'A list of keyword arguments',
+                  'A tuple of the extra positional arguments',
+                  'The number of arguments that were passed in',
+                  'A dictionary of every argument by its name',
+                  'I’m not sure',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_pre_3',
+                lesson_id: 'les_pyi_00_01',
+                question: 'In a class, what is self?',
+                options: [
+                  'The class itself, shared by every object made from it',
+                  'A keyword that marks an attribute as private',
+                  'The object that the method was called on',
+                  'A copy of the object, made each time a method runs',
+                  'I’m not sure',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_pre_4',
+                lesson_id: 'les_pyi_00_01',
+                question: 'What does @dataclass do for a class?',
+                options: [
+                  'It stores every object of the class in a hidden database',
+                  'It makes every attribute of the class read-only',
+                  'It checks the type of every value at run time',
+                  'It writes __init__, __repr__ and __eq__ from the fields',
+                  'I’m not sure',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_pre_5',
+                lesson_id: 'les_pyi_00_01',
+                question: 'What does raise do?',
+                options: [
+                  'Signals an error that the caller can catch',
+                  'Increases a number by exactly one, like += 1',
+                  'Stops the program without any message',
+                  'Moves an item up a position in a list',
+                  'I’m not sure',
+                ],
+                position: 5,
+              },
+              {
+                id: 'q_pyi_pre_6',
+                lesson_id: 'les_pyi_00_01',
+                question: 'What is an automated test?',
+                options: [
+                  'A quiz that the user answers before running a program',
+                  'Code that runs your code and checks the results',
+                  'A tool that rewrites code to make it run faster',
+                  'A copy of the program that runs on a test server',
+                  'I’m not sure',
+                ],
+                position: 6,
+              },
+              {
+                id: 'q_pyi_pre_7',
+                lesson_id: 'les_pyi_00_01',
+                question: 'What is special about a generator?',
+                options: [
+                  'It runs on several processors at the same time',
+                  'It writes new Python code for you automatically',
+                  'It produces values one at a time, only when needed',
+                  'It stores every value that it makes in a hidden list',
+                  'I’m not sure',
+                ],
+                position: 7,
+              },
+              {
+                id: 'q_pyi_pre_8',
+                lesson_id: 'les_pyi_00_01',
+                question: 'Which format is most used by web APIs to send data?',
+                options: [
+                  'CSV, with one row per line of text',
+                  'Plain text with one value on each line',
+                  'Python code that the receiving program runs with eval',
+                  'JSON, with objects, arrays, strings and numbers',
+                  'I’m not sure',
+                ],
+                position: 8,
+              },
+              {
+                id: 'q_pyi_pre_9',
+                lesson_id: 'les_pyi_00_01',
+                question: 'What is pyproject.toml?',
+                options: [
+                  'The file that describes a Python project and its dependencies',
+                  'A list of the bugs that have been found in a project so far',
+                  'A program that converts Python source code into the TOML format',
+                  'The folder where a project keeps its tests',
+                  'I’m not sure',
+                ],
+                position: 9,
+              },
+              {
+                id: 'q_pyi_pre_10',
+                lesson_id: 'les_pyi_00_01',
+                question: 'Why use placeholders such as ? in SQL instead of f-strings?',
+                options: [
+                  'They make the database run queries much faster',
+                  'They stop user input from changing the SQL command',
+                  'They are the only way to write numbers in SQL',
+                  'They let one query change several databases at once',
+                  'I’m not sure',
+                ],
+                position: 10,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_01',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 1: Writing Pythonic code',
+        position: 2,
+        lessons: [
+          {
+            id: 'les_pyi_01_01',
+            section_id: 'sec_pyi_01',
+            title: '1.1 Comprehensions, unpacking, enumerate and zip',
+            type: 'article',
+            summary: 'Write list, dictionary and set comprehensions, with filters and conditional values, and use generator expressions with sum, min, max, any and all. Unpack sequences with starred names and nested patterns, number items with enumerate, pair them with zip, and merge lists and dictionaries. Then Kofi starts shelf, his community library app.',
+            implementation_tip: 'If a comprehension no longer fits comfortably on one or two lines, turn it back into a for loop. Clear beats clever.',
+            content: `### Comprehensions, unpacking, enumerate and zip
+
+Experienced Python programmers often call code **Pythonic** when it uses the language the way it was designed to be used. Pythonic code is usually shorter than the alternative, but that isn't the point: it's **clearer**. A comprehension says "make a list of these", where a loop says "make an empty list, then go round, then append". In this lesson you'll build on the list comprehensions and \`zip\` from Python 1. You'll learn dictionary and set comprehensions, generator expressions, every kind of unpacking, and the full power of \`enumerate\` and \`zip\`. Along the way, Kofi starts **shelf**, the app for his community library.
+
+You can try everything in this lesson in VS Code or in the ReactJav sandbox.
+
+#### 1. Meet Kofi's library
+
+Kofi runs the lending library at his community centre. To start, he types a few of the books into a list of tuples: title, author and the year each book was first published.
+
+\`\`\`python
+books = [
+    ("Things Fall Apart", "Chinua Achebe", 1958),
+    ("Pride and Prejudice", "Jane Austen", 1813),
+    ("The Hobbit", "J. R. R. Tolkien", 1937),
+    ("Beloved", "Toni Morrison", 1987),
+    ("Half of a Yellow Sun", "Chimamanda Ngozi Adichie", 2006),
+    ("The Hunger Games", "Suzanne Collins", 2008),
+]
+print(len(books), "books")
+\`\`\`
+
+\`\`\`text
+6 books
+\`\`\`
+
+The examples in this lesson all use this \`books\` list. Type it once into a file or the sandbox, and keep adding the examples underneath.
+
+#### 2. List comprehensions, a quick review
+
+In Python 1 you met the **list comprehension**: a short way to build a new list from an existing one. Here is a list of every title:
+
+![How a list comprehension maps onto a for loop. The comprehension that builds a list of title.upper() for title, author, year in books if year < 1950 has three parts, inside square brackets. The expression title.upper() says what to put in the new list. The for clause, for title, author, year in books, says what to loop over. The if clause, if year < 1950, says which items to keep. The same parts appear in the equivalent loop: an empty list, the for line, the if line, and append with the expression.](/lesson-images/python-2-intermediate/comprehension-parts.svg)
+
+\`\`\`python
+titles = [title for title, author, year in books]
+print(titles)
+\`\`\`
+
+\`\`\`text
+['Things Fall Apart', 'Pride and Prejudice', 'The Hobbit', 'Beloved', 'Half of a Yellow Sun', 'The Hunger Games']
+\`\`\`
+
+Read it from the middle: "for each title, author and year in books, take the title". Add an \`if\` at the end to keep only some items:
+
+\`\`\`python
+old = [title.upper() for title, author, year in books if year < 1950]
+print(old)
+\`\`\`
+
+\`\`\`text
+['PRIDE AND PREJUDICE', 'THE HOBBIT']
+\`\`\`
+
+This does exactly the same as the loop below, in one line that says what it makes:
+
+\`\`\`python
+old = []
+for title, author, year in books:
+    if year < 1950:
+        old.append(title.upper())
+print(old)
+\`\`\`
+
+\`\`\`text
+['PRIDE AND PREJUDICE', 'THE HOBBIT']
+\`\`\`
+
+**Try it:** make a list of every author's surname. *Hint:* \`author.split()[-1]\`.
+
+#### 3. Choosing a value: if and else inside a comprehension
+
+The \`if\` at the end of a comprehension **filters**: it decides which items to keep. To keep every item but choose between two values, put a **conditional expression** at the front instead. A conditional expression is \`a if condition else b\`, and it works anywhere in Python:
+
+\`\`\`python
+year = 1958
+age = "classic" if year < 1970 else "modern"
+print(age)
+\`\`\`
+
+\`\`\`text
+classic
+\`\`\`
+
+Inside a comprehension:
+
+\`\`\`python
+labels = ["classic" if year < 1970 else "modern" for title, author, year in books]
+print(labels)
+\`\`\`
+
+\`\`\`text
+['classic', 'classic', 'classic', 'modern', 'modern', 'modern']
+\`\`\`
+
+Remember the difference by where it goes. \`if\` **at the end** filters, so the new list may be shorter. \`if ... else\` **at the front** chooses a value, so the new list is always the same length. You can't put a plain \`if\` at the front, or an \`else\` at the end.
+
+#### 4. Dictionary and set comprehensions
+
+Use curly brackets with \`key: value\` to build a **dictionary**:
+
+\`\`\`python
+year_of = {title: year for title, author, year in books}
+print(year_of["The Hobbit"])
+print(len(year_of))
+\`\`\`
+
+\`\`\`text
+1937
+6
+\`\`\`
+
+Use curly brackets with a single expression to build a **set**, which drops duplicates:
+
+\`\`\`python
+centuries = {year // 100 + 1 for title, author, year in books}
+print(sorted(centuries))
+\`\`\`
+
+\`\`\`text
+[19, 20, 21]
+\`\`\`
+
+A common job is to turn a dictionary round, or to transform its values:
+
+\`\`\`python
+prices = {"Beloved": 8.99, "The Hobbit": 7.5, "Things Fall Apart": 6.25}
+with_vat = {title: round(price * 1.2, 2) for title, price in prices.items()}
+print(with_vat)
+cheap = {title for title, price in prices.items() if price < 8}
+print(sorted(cheap))
+\`\`\`
+
+\`\`\`text
+{'Beloved': 10.79, 'The Hobbit': 9.0, 'Things Fall Apart': 7.5}
+['The Hobbit', 'Things Fall Apart']
+\`\`\`
+
+There's no "tuple comprehension". Round brackets make a **generator expression** instead, which comes next.
+
+#### 5. Generator expressions
+
+Often you build a list only to pass it straight to a function such as \`sum\`, \`max\`, \`any\` or \`all\`. Leave out the square brackets, and Python hands the values over one at a time without ever building the list. This is a **generator expression**:
+
+\`\`\`python
+total_pages = sum(pages for pages in [209, 432, 310, 324])
+print(total_pages)
+oldest = min(year for title, author, year in books)
+print(oldest)
+\`\`\`
+
+\`\`\`text
+1275
+1813
+\`\`\`
+
+Generator expressions save memory, which matters with millions of items, and they read naturally. Module 7 explains how they work.
+
+\`any\` and \`all\` are especially useful with them. \`any\` is \`True\` if at least one value is true; \`all\` is \`True\` if every value is true:
+
+\`\`\`python
+print(any(year > 2000 for title, author, year in books))
+print(all(year > 1900 for title, author, year in books))
+print(all(len(title) > 0 for title, author, year in books))
+\`\`\`
+
+\`\`\`text
+True
+False
+True
+\`\`\`
+
+\`max\` and \`min\` also take a \`key\`, a function that says what to compare, as \`sorted\` does. To find the longest title:
+
+\`\`\`python
+longest = max(books, key=lambda book: len(book[0]))
+print(longest[0])
+\`\`\`
+
+\`\`\`text
+Half of a Yellow Sun
+\`\`\`
+
+\`lambda book: len(book[0])\` is a small function written inline. You'll learn about lambdas properly in Module 2.
+
+#### 6. Nested comprehensions, and when to stop
+
+A comprehension can have more than one \`for\`. They run in the same order as nested loops would, outer first:
+
+\`\`\`python
+shelves = [["Beloved", "The Hobbit"], ["Things Fall Apart"], ["Pride and Prejudice", "The Hunger Games"]]
+all_books = [title for shelf in shelves for title in shelf]
+print(all_books)
+\`\`\`
+
+\`\`\`text
+['Beloved', 'The Hobbit', 'Things Fall Apart', 'Pride and Prejudice', 'The Hunger Games']
+\`\`\`
+
+That **flattens** a list of lists into one list. Read it as the loops it replaces: \`for shelf in shelves:\`, then \`for title in shelf:\`, then keep \`title\`.
+
+A comprehension can also make a nested list, such as a small grid:
+
+\`\`\`python
+grid = [[row * col for col in range(1, 4)] for row in range(1, 4)]
+print(grid)
+\`\`\`
+
+\`\`\`text
+[[1, 2, 3], [2, 4, 6], [3, 6, 9]]
+\`\`\`
+
+**When to stop.** Comprehensions are for building a collection simply. If yours needs two \`for\` clauses **and** a condition, or you have to read it three times to understand it, write a normal loop instead. Readable beats clever, every time.
+
+#### 7. Unpacking in depth
+
+**Unpacking** assigns the items of a sequence to several names at once. You've used it with tuples in \`for\` loops. It works with any sequence of the right length:
+
+\`\`\`python
+title, author, year = books[0]
+print(author)
+first, second = "AB"
+print(first, second)
+\`\`\`
+
+\`\`\`text
+Chinua Achebe
+A B
+\`\`\`
+
+**Swapping** two values needs no temporary variable:
+
+\`\`\`python
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+\`\`\`
+
+\`\`\`text
+2 1
+\`\`\`
+
+**Star unpacking** collects "everything else" into a list. The starred name can go at the start, middle or end:
+
+\`\`\`python
+first, *rest = [3, 1, 4, 1, 5]
+print(first, rest)
+*start, last = [3, 1, 4, 1, 5]
+print(start, last)
+head, *middle, tail = "pennywise"
+print(head, middle, tail)
+\`\`\`
+
+\`\`\`text
+3 [1, 4, 1, 5]
+[3, 1, 4, 1] 5
+p ['e', 'n', 'n', 'y', 'w', 'i', 's'] e
+\`\`\`
+
+**Ignoring values** with \`_\`. By convention, \`_\` names a value you don't need. That tells readers you left it out on purpose:
+
+\`\`\`python
+for title, _, year in books[:2]:
+    print(title, year)
+\`\`\`
+
+\`\`\`text
+Things Fall Apart 1958
+Pride and Prejudice 1813
+\`\`\`
+
+**Nested unpacking** matches the shape of the data:
+
+\`\`\`python
+loan = ("Beloved", ("Amara", 7))
+title, (member, days) = loan
+print(f"{member} has had {title} for {days} days")
+\`\`\`
+
+\`\`\`text
+Amara has had Beloved for 7 days
+\`\`\`
+
+If the number of names doesn't match, Python tells you:
+
+\`\`\`python
+title, author = books[0]
+\`\`\`
+
+\`\`\`text
+Traceback (most recent call last):
+  File "main.py", line 1, in <module>
+    title, author = books[0]
+    ^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2, got 3)
+\`\`\`
+
+Python 3.12 and 3.13 leave out the ", got 3" part. Each new Python version makes its error messages a little more helpful, so yours may differ slightly from the ones in this course.
+
+#### 8. enumerate and zip in depth
+
+**\`enumerate\`** gives you each item with its position. Pass \`start=1\` for numbering that people read:
+
+\`\`\`python
+for number, (title, author, year) in enumerate(books[:3], start=1):
+    print(f"{number}. {title} ({year})")
+\`\`\`
+
+\`\`\`text
+1. Things Fall Apart (1958)
+2. Pride and Prejudice (1813)
+3. The Hobbit (1937)
+\`\`\`
+
+Notice the brackets in \`number, (title, author, year)\`: \`enumerate\` gives pairs of (position, item), and each item is itself a tuple. That's nested unpacking again.
+
+**\`zip\`** walks through several sequences side by side. By default it stops at the **shortest**, silently:
+
+\`\`\`python
+titles = ["Beloved", "The Hobbit", "Things Fall Apart"]
+copies = [2, 1]
+print(list(zip(titles, copies)))
+\`\`\`
+
+\`\`\`text
+[('Beloved', 2), ('The Hobbit', 1)]
+\`\`\`
+
+A missing value is usually a bug, so since Python 3.10 you can ask \`zip\` to check that the lengths match, with \`strict=True\`:
+
+\`\`\`python
+print(list(zip(titles, copies, strict=True)))
+\`\`\`
+
+\`\`\`text
+Traceback (most recent call last):
+  File "main.py", line 1, in <module>
+    print(list(zip(titles, copies, strict=True)))
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is shorter than argument 1
+\`\`\`
+
+Two handy patterns: \`dict(zip(keys, values))\` builds a dictionary, and \`zip(*pairs)\` "unzips" a list of pairs back into separate sequences:
+
+\`\`\`python
+copies = [2, 1, 3]
+stock = dict(zip(titles, copies, strict=True))
+print(stock)
+names, counts = zip(*stock.items())
+print(names)
+print(counts)
+\`\`\`
+
+\`\`\`text
+{'Beloved': 2, 'The Hobbit': 1, 'Things Fall Apart': 3}
+('Beloved', 'The Hobbit', 'Things Fall Apart')
+(2, 1, 3)
+\`\`\`
+
+The \`*\` in \`zip(*stock.items())\` unpacks the pairs into separate arguments, so it's the same as \`zip(("Beloved", 2), ("The Hobbit", 1), ("Things Fall Apart", 3))\`.
+
+#### 9. Unpacking into new lists and dictionaries
+
+A \`*\` inside square brackets unpacks a sequence into a new list, and \`**\` inside curly brackets unpacks a dictionary into a new dictionary. When a key appears twice, the later value wins:
+
+\`\`\`python
+fiction = ["Beloved", "The Hobbit"]
+history = ["SPQR"]
+everything = [*fiction, *history, "Atlas"]
+print(everything)
+
+defaults = {"loan_days": 14, "max_loans": 3}
+kofi_settings = {"max_loans": 5}
+settings = {**defaults, **kofi_settings}
+print(settings)
+print(defaults | kofi_settings)
+\`\`\`
+
+\`\`\`text
+['Beloved', 'The Hobbit', 'SPQR', 'Atlas']
+{'loan_days': 14, 'max_loans': 5}
+{'loan_days': 14, 'max_loans': 5}
+\`\`\`
+
+The \`|\` operator (Python 3.9 and later) merges two dictionaries in the same way. Both leave \`defaults\` unchanged.
+
+#### 10. shelf version 1
+
+Kofi puts these ideas together in the first version of shelf: a numbered catalogue, a search, and a few statistics.
+
+\`\`\`python
+# shelf version 1: a catalogue of books
+books = [
+    ("Things Fall Apart", "Chinua Achebe", 1958),
+    ("Pride and Prejudice", "Jane Austen", 1813),
+    ("The Hobbit", "J. R. R. Tolkien", 1937),
+    ("Beloved", "Toni Morrison", 1987),
+    ("Half of a Yellow Sun", "Chimamanda Ngozi Adichie", 2006),
+    ("The Hunger Games", "Suzanne Collins", 2008),
+]
+
+print("CATALOGUE")
+for number, (title, author, year) in enumerate(sorted(books), start=1):
+    print(f"{number:>2}. {title:<22}{author:<26}{year}")
+
+word = "the"
+found = [title for title, _, _ in books if word in title.lower()]
+print(f"\\nTitles containing {word!r}: {', '.join(found)}")
+
+by_decade = {}
+for _, _, year in books:
+    decade = year // 10 * 10
+    by_decade[decade] = by_decade.get(decade, 0) + 1
+print("Decades:", dict(sorted(by_decade.items())))
+print("Newest:", max(books, key=lambda book: book[2])[0])
+print("Any before 1900?", any(year < 1900 for _, _, year in books))
+\`\`\`
+
+\`\`\`text
+CATALOGUE
+ 1. Beloved               Toni Morrison             1987
+ 2. Half of a Yellow Sun  Chimamanda Ngozi Adichie  2006
+ 3. Pride and Prejudice   Jane Austen               1813
+ 4. The Hobbit            J. R. R. Tolkien          1937
+ 5. The Hunger Games      Suzanne Collins           2008
+ 6. Things Fall Apart     Chinua Achebe             1958
+
+Titles containing 'the': The Hobbit, The Hunger Games
+Decades: {1810: 1, 1930: 1, 1950: 1, 1980: 1, 2000: 2}
+Newest: The Hunger Games
+Any before 1900? True
+\`\`\`
+
+\`sorted(books)\` sorts the tuples by their first item, the title. \`{word!r}\` in the f-string shows the value with its quotes, as \`repr\` would. Searching for plain text has a catch: \`"the" in title.lower()\` would also match a title such as "Feathers" or "Other Worlds", because it finds the letters anywhere. Module 8's regular expressions can match whole words only.
+
+#### Your turn
+
+1. Make a dictionary that maps each author to the number of words in their book's title.
+2. Make a set of the first letters of all the titles. How many different letters are there?
+3. Use \`any\` to check whether any author's name has more than three words.
+4. Use star unpacking to split \`"Chimamanda Ngozi Adichie".split()\` into a first name and a list of the other names.
+5. Given \`titles = ["A", "B", "C"]\` and \`shelves = [1, 2]\`, predict what \`list(zip(titles, shelves))\` gives, and what happens with \`strict=True\`. Then check.
+
+#### Key points
+
+- Comprehensions: \`[expr for x in items if cond]\` for lists, \`{k: v for ...}\` for dictionaries, \`{expr for ...}\` for sets.
+- \`if\` at the end filters; \`a if cond else b\` at the front chooses a value for every item.
+- A generator expression, \`sum(x for x in items)\`, passes values one at a time without building a list. Use it with \`sum\`, \`min\`, \`max\`, \`any\` and \`all\`.
+- Multiple \`for\` clauses run like nested loops, outer first. If a comprehension gets hard to read, use a loop.
+- Unpacking: \`a, b = b, a\` swaps; \`first, *rest = items\` collects the rest; \`_\` marks values you don't need; nested unpacking matches the data's shape.
+- \`enumerate(items, start=1)\` numbers items. \`zip(a, b, strict=True)\` checks the lengths match. \`dict(zip(keys, values))\` builds a dictionary, and \`zip(*pairs)\` unzips.
+- \`[*a, *b]\` joins sequences into a new list; \`{**d1, **d2}\` and \`d1 | d2\` merge dictionaries, with later values winning.`,
+            lecture_notes: `#### Key points
+- List: \`[expr for x in items if cond]\`. Dictionary: \`{k: v for k, v in d.items()}\`. Set: \`{expr for x in items}\`.
+- Filter with \`if\` at the end. Choose a value with \`a if cond else b\` at the front.
+- Generator expressions feed values one at a time: \`sum(...)\`, \`min(...)\`, \`max(..., key=...)\`, \`any(...)\`, \`all(...)\`.
+- \`[x for row in grid for x in row]\` flattens: the \`for\` clauses run outer first.
+- Unpacking: swap with \`a, b = b, a\`; \`first, *rest = seq\`; \`_\` for unused values; \`title, (member, days) = loan\`.
+- Wrong number of names: \`ValueError: too many values to unpack\` (or not enough).
+- \`enumerate(seq, start=1)\`; \`zip(..., strict=True)\` raises ValueError when lengths differ; \`dict(zip(k, v))\`; \`zip(*pairs)\` unzips.
+- \`[*a, *b]\`, \`{**d1, **d2}\`, \`d1 | d2\`: later keys win, originals unchanged.
+
+#### Words to know
+- **Pythonic:** using Python's features in the way they're designed to be used, so code is clear and natural.
+- **Comprehension:** a short expression that builds a list, dictionary or set from another collection.
+- **Conditional expression:** \`a if condition else b\`, which gives one of two values.
+- **Generator expression:** a comprehension in round brackets that produces values one at a time.
+- **Unpacking:** assigning the items of a sequence to several names at once.
+- **Star unpacking:** using \`*name\` to collect the remaining items into a list.
+- **Flatten:** turn a list of lists into a single list.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_01_02',
+            section_id: 'sec_pyi_01',
+            title: '1.2 PEP 8, Ruff and Python idioms',
+            type: 'article',
+            summary: 'Learn the PEP 8 style guide, then let Ruff check and format your code automatically: read its messages, fix problems with --fix, choose rule families in pyproject.toml and set it up in VS Code. Then learn the idioms experienced programmers use: truthiness, is None, chained comparisons, EAFP and dict.get, join, and the walrus operator.',
+            implementation_tip: 'Turn on format on save in VS Code with the Ruff extension. You will never argue about layout again, and your diffs will only show real changes.',
+            content: `### PEP 8, Ruff and Python idioms
+
+Code is read far more often than it's written: by your teammates, by reviewers, and by you in six months' time. That's why the Python community agrees on a common **style**, so that any Python code looks familiar to any Python programmer. In this lesson you'll learn the main rules of PEP 8, Python's official style guide. You'll let a tool called **Ruff** check and format your code automatically. Then you'll learn the **idioms**, the small habits that make code Pythonic. You'll finish by tidying shelf.
+
+You'll need VS Code and a terminal on your own computer for the Ruff sections. The idioms work anywhere, including the ReactJav sandbox.
+
+#### 1. PEP 8 in a nutshell
+
+**PEP 8** is a document, one of the Python Enhancement Proposals, that describes how Python code should be laid out. You don't need to memorise it, because tools apply most of it for you, but you should know the main rules:
+
+| What | The rule | Example |
+|---|---|---|
+| Indentation | 4 spaces per level, never tabs | \`····return total\` |
+| Variables and functions | snake_case, lower case with underscores | \`loan_days\`, \`count_overdue()\` |
+| Classes | CapWords, each word capitalised | \`Book\`, \`LibraryMember\` |
+| Constants | UPPER_CASE, at the top of the module | \`MAX_LOANS = 3\` |
+| "Private" names | a leading underscore | \`_cache\` |
+| Spaces | around \`=\` and operators; after commas; none inside brackets | \`total = price * 2\` |
+| Keyword arguments | no spaces around \`=\` | \`round(x, ndigits=2)\` |
+| Blank lines | two around top-level functions and classes; one between methods | |
+| Imports | at the top, one module per line: standard library, then third-party, then your own | \`import json\` |
+| Line length | PEP 8 says 79 characters; most projects now allow 88 | |
+
+Here's a function that breaks almost every rule. It works, but it's hard to read:
+
+\`\`\`python
+import os, sys
+import json
+def CountOld(Books,cutoff = 1950) :
+    count=0
+    for i in range(len(Books)):
+        if Books[i][2]<cutoff :
+            count=count+1
+    if count == None:
+        return 0
+    return count
+books=[("Beloved","Toni Morrison",1987),("The Hobbit","J. R. R. Tolkien",1937)]
+print(CountOld(books))
+\`\`\`
+
+\`\`\`text
+1
+\`\`\`
+
+Fixing all this by hand would be tedious. That's what Ruff is for.
+
+#### 2. The Zen of Python
+
+Type \`import this\` at the Python prompt and you'll see **The Zen of Python**, nineteen short lines about how Python code should feel. A few of them come up again and again in this course:
+
+\`\`\`text
+Beautiful is better than ugly.
+Explicit is better than implicit.
+Simple is better than complex.
+Flat is better than nested.
+Readability counts.
+Errors should never pass silently.
+There should be one-- and preferably only one --obvious way to do it.
+\`\`\`
+
+When two ways of writing something both work, these lines usually tell you which to choose.
+
+#### 3. Ruff: a linter and a formatter
+
+**Ruff** is a fast tool, written in Rust, that does two jobs:
+
+- **\`ruff check\`** is a **linter**. It reads your code without running it and reports likely bugs and style problems, such as unused imports, undefined names or comparisons with \`== None\`. Many problems it can fix for you.
+- **\`ruff format\`** is a **formatter**. It rewrites the layout of your code (spaces, line breaks, quotes, blank lines) into one consistent style, without changing what the code does.
+
+![The Ruff workflow. You write code in your editor. ruff check reads it and lists problems by file, line and column, with a rule code such as F401 for an unused import. ruff check --fix repairs the problems that are safe to fix, and you fix the rest by hand. ruff format then rewrites the layout: spacing, quotes, blank lines and line breaks. The result is tidy code that you commit with Git. The VS Code Ruff extension does the same each time you save.](/lesson-images/python-2-intermediate/ruff-workflow.svg)
+
+**Installing Ruff.** Install it into your project's environment like any other package. With uv (from Python 1, lesson 2.1), add it as a **development dependency**: a tool you need while writing the code, but not to run it:
+
+\`\`\`bash
+uv add --dev ruff
+\`\`\`
+
+Or, with an activated virtual environment and pip:
+
+\`\`\`bash
+python -m pip install ruff
+\`\`\`
+
+**Checking.** Save the messy code above as \`messy.py\` and run \`ruff check\` on it. Adding \`--output-format concise\` gives one line per problem:
+
+\`\`\`bash
+ruff check --output-format concise messy.py
+\`\`\`
+
+\`\`\`text
+messy.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+messy.py:1:8: F401 [*] \`os\` imported but unused
+messy.py:1:12: F401 [*] \`sys\` imported but unused
+messy.py:2:8: F401 [*] \`json\` imported but unused
+Found 4 errors.
+[*] 4 fixable with \`--fix\`.
+\`\`\`
+
+Each line gives the file, line and column, a **rule code**, and a message. The letter at the start of the code says which family of rules it comes from: \`F\` rules (from a tool called Pyflakes) catch likely bugs, \`E\` and \`W\` rules come from PEP 8, and \`I\` rules sort imports. A \`[*]\` means Ruff can fix it automatically. Without the \`concise\` option, Ruff also shows each problem in context, with the fix it would make.
+
+**Choosing more rules.** By default Ruff checks only a small, safe set of rules. You choose more in your project's \`pyproject.toml\` file (Module 9 covers this file in full):
+
+\`\`\`toml
+[tool.ruff.lint]
+extend-select = ["N", "UP", "B", "SIM", "E711"]
+\`\`\`
+
+\`N\` checks names against PEP 8, \`UP\` suggests newer Python syntax, \`B\` (from a tool called flake8-bugbear) finds common bugs, and \`SIM\` suggests simpler code. Run the check again:
+
+\`\`\`text
+messy.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+messy.py:1:8: F401 [*] \`os\` imported but unused
+messy.py:1:12: F401 [*] \`sys\` imported but unused
+messy.py:2:8: F401 [*] \`json\` imported but unused
+messy.py:3:5: N802 Function name \`CountOld\` should be lowercase
+messy.py:3:14: N803 Argument name \`Books\` should be lowercase
+messy.py:8:17: E711 Comparison to \`None\` should be \`cond is None\`
+Found 7 errors.
+[*] 4 fixable with \`--fix\` (1 unsafe fix available with \`--fix --unsafe-fixes\`).
+\`\`\`
+
+To look up any rule, run \`ruff rule N802\`, or search for the code on the Ruff website.
+
+**Fixing.** \`ruff check --fix\` applies the safe fixes:
+
+\`\`\`bash
+ruff check --fix --output-format concise messy.py
+\`\`\`
+
+\`\`\`text
+messy.py:1:5: N802 Function name \`CountOld\` should be lowercase
+messy.py:1:14: N803 Argument name \`Books\` should be lowercase
+messy.py:6:17: E711 Comparison to \`None\` should be \`cond is None\`
+Found 6 errors (3 fixed, 3 remaining).
+1 unsafe fix available with \`--fix --unsafe-fixes\`.
+\`\`\`
+
+The unused imports are gone. Renaming a function is left to you, because other code may call it by its old name. An **unsafe fix** is one that might change what the code does, so Ruff only applies it if you ask with \`--unsafe-fixes\`. Read those fixes before you accept them.
+
+**Formatting.** Now let Ruff lay the code out:
+
+\`\`\`bash
+ruff format messy.py
+\`\`\`
+
+\`\`\`text
+1 file reformatted
+\`\`\`
+
+\`\`\`python
+def CountOld(Books, cutoff=1950):
+    count = 0
+    for i in range(len(Books)):
+        if Books[i][2] < cutoff:
+            count = count + 1
+    if count == None:
+        return 0
+    return count
+
+
+books = [("Beloved", "Toni Morrison", 1987), ("The Hobbit", "J. R. R. Tolkien", 1937)]
+print(CountOld(books))
+\`\`\`
+
+Spaces around operators, none around keyword \`=\`, two blank lines after the function: all PEP 8, applied in a fraction of a second. The formatter only changes layout. The names and the \`== None\` are still there for you to fix, and the idioms below show you a better way to write the loop.
+
+**In VS Code.** Install the **Ruff** extension (by Astral). It underlines problems as you type. To format and fix every time you save, add this to your VS Code settings (\`settings.json\`):
+
+\`\`\`json
+"[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    }
+}
+\`\`\`
+
+\`charliermarsh.ruff\` is the extension's ID, as the Extensions view lists it. Once this is set, you rarely think about layout again. Teams also run \`ruff check\` and \`ruff format --check\` automatically before code is merged, as you'll see in Python 3.
+
+#### 4. Idioms: write what you mean
+
+Tools fix layout. **Idioms** are about choosing the clearest way to say something. Here are the ones you'll use every day.
+
+**Loop over items, not indexes.** \`for i in range(len(books))\` followed by \`books[i]\` is the most common sign of code translated from another language. Loop over the items directly, and use \`enumerate\` if you also need the position:
+
+\`\`\`python
+books = [("Beloved", "Toni Morrison", 1987), ("The Hobbit", "J. R. R. Tolkien", 1937)]
+
+def count_old(books, cutoff=1950):
+    return sum(1 for _, _, year in books if year < cutoff)
+
+print(count_old(books))
+\`\`\`
+
+\`\`\`text
+1
+\`\`\`
+
+That's the messy \`CountOld\` rewritten: a PEP 8 name, a loop over the items themselves, and a generator expression. Five lines became one.
+
+**Truthiness.** Empty collections, empty strings, \`0\` and \`None\` all count as false; everything else counts as true. So test emptiness directly:
+
+\`\`\`python
+waiting_list = []
+if not waiting_list:
+    print("Nobody is waiting")
+name = ""
+print(name or "(no name)")
+\`\`\`
+
+\`\`\`text
+Nobody is waiting
+(no name)
+\`\`\`
+
+\`if not waiting_list:\` reads better than \`if len(waiting_list) == 0:\`. And \`name or "(no name)"\` gives \`name\` if it's truthy, otherwise the fallback.
+
+**Use \`is\` for \`None\`.** \`None\` is a single object, so compare with \`is None\` and \`is not None\`, never \`==\`. Use \`==\` to compare values:
+
+\`\`\`python
+due = None
+if due is None:
+    print("No due date")
+\`\`\`
+
+\`\`\`text
+No due date
+\`\`\`
+
+**Chained comparisons and \`in\`.** Write \`if 1 <= copies <= 5:\` rather than \`if copies >= 1 and copies <= 5:\`. Write \`if genre in ("crime", "horror", "thriller"):\` rather than three \`==\` tests joined with \`or\`. \`str.startswith\` and \`str.endswith\` also accept a tuple:
+
+\`\`\`python
+filename = "loans.csv"
+print(filename.endswith((".csv", ".txt")))
+\`\`\`
+
+\`\`\`text
+True
+\`\`\`
+
+**Ask forgiveness, not permission.** Python programmers often just try something and handle the error if it fails. This style is called **EAFP**, "easier to ask forgiveness than permission". The alternative, **LBYL**, "look before you leap", checks first:
+
+\`\`\`python
+stock = {"Beloved": 2, "The Hobbit": 1}
+
+# LBYL: check first
+if "Dune" in stock:
+    copies = stock["Dune"]
+else:
+    copies = 0
+
+# EAFP: try, and handle the failure
+try:
+    copies = stock["Dune"]
+except KeyError:
+    copies = 0
+
+# For a dictionary, get does it in one step
+copies = stock.get("Dune", 0)
+print(copies)
+\`\`\`
+
+\`\`\`text
+0
+\`\`\`
+
+Both styles are fine. EAFP shines when checking first is unreliable or expensive, as with files: a file can disappear between your check and your \`open\`. For dictionaries, \`get\` is usually best.
+
+**Build strings with \`join\`.** Adding to a string in a loop creates a new string every time. Collect the parts in a list or generator and join them once:
+
+\`\`\`python
+titles = ["Beloved", "The Hobbit", "Things Fall Apart"]
+print(" | ".join(titles))
+print(", ".join(t.upper() for t in titles))
+\`\`\`
+
+\`\`\`text
+Beloved | The Hobbit | Things Fall Apart
+BELOVED, THE HOBBIT, THINGS FALL APART
+\`\`\`
+
+**Debug with \`=\` in f-strings.** Put \`=\` after an expression in an f-string, and Python prints the expression as well as its value. It's perfect for quick debugging:
+
+\`\`\`python
+copies = 3
+loan_days = 14
+print(f"{copies=}, {loan_days * 2=}")
+\`\`\`
+
+\`\`\`text
+copies=3, loan_days * 2=28
+\`\`\`
+
+**Readable numbers.** Underscores in number literals are ignored by Python, but make big numbers readable: \`1_000_000\`. Format them for people with \`,\` or \`_\` in an f-string:
+
+\`\`\`python
+visitors = 1_250_000
+print(f"{visitors:,} visitors")
+\`\`\`
+
+\`\`\`text
+1,250,000 visitors
+\`\`\`
+
+**The walrus operator.** \`:=\` assigns a value **and** gives it back, in the middle of an expression. Its proper name is the **assignment expression**, but everyone calls it the walrus, because \`:=\` looks like one on its side. It's handy in a \`while\` loop that reads until something is empty:
+
+\`\`\`python
+titles = []
+while (title := input("Title (blank to stop): ")):
+    titles.append(title)
+print(titles)
+\`\`\`
+
+\`\`\`text
+Title (blank to stop): Beloved
+Title (blank to stop): The Hobbit
+Title (blank to stop): 
+['Beloved', 'The Hobbit']
+\`\`\`
+
+Without it, you'd need \`input\` twice, or a \`while True\` loop with a \`break\`. Use the walrus sparingly: if it makes a line hard to read, assign on a separate line instead.
+
+**Try it:** rewrite \`if len(name) > 0 and name != None:\` in one short, Pythonic condition. *Hint:* what is the truth value of \`None\` and of \`""\`?
+
+#### 5. shelf version 2: tidy code
+
+Kofi's first version works, but he wants code he can share with the volunteers who help at the library. He sets up a project, adds Ruff, and moves the logic into well-named functions:
+
+\`\`\`bash
+uv init shelf
+cd shelf
+uv add --dev ruff
+\`\`\`
+
+\`\`\`python
+"""shelf version 2: a catalogue of books, tidied up."""
+
+BOOKS = [
+    ("Things Fall Apart", "Chinua Achebe", 1958),
+    ("Pride and Prejudice", "Jane Austen", 1813),
+    ("The Hobbit", "J. R. R. Tolkien", 1937),
+    ("Beloved", "Toni Morrison", 1987),
+    ("Half of a Yellow Sun", "Chimamanda Ngozi Adichie", 2006),
+    ("The Hunger Games", "Suzanne Collins", 2008),
+]
+
+
+def catalogue_lines(books):
+    """Return the catalogue as a list of numbered lines, sorted by title."""
+    return [
+        f"{number:>2}. {title:<22}{author:<26}{year}"
+        for number, (title, author, year) in enumerate(sorted(books), start=1)
+    ]
+
+
+def search(books, word):
+    """Return the titles that contain word, ignoring case."""
+    word = word.lower()
+    return [title for title, _, _ in books if word in title.lower()]
+
+
+def authors_by_century(books):
+    """Return a dictionary of century -> sorted list of authors."""
+    centuries = {}
+    for _, author, year in books:
+        centuries.setdefault(year // 100 + 1, []).append(author)
+    return {century: sorted(names) for century, names in sorted(centuries.items())}
+
+
+print("\\n".join(catalogue_lines(BOOKS)))
+print("Search 'the':", search(BOOKS, "the"))
+for century, authors in authors_by_century(BOOKS).items():
+    print(f"Century {century}: {', '.join(authors)}")
+\`\`\`
+
+\`\`\`text
+ 1. Beloved               Toni Morrison             1987
+ 2. Half of a Yellow Sun  Chimamanda Ngozi Adichie  2006
+ 3. Pride and Prejudice   Jane Austen               1813
+ 4. The Hobbit            J. R. R. Tolkien          1937
+ 5. The Hunger Games      Suzanne Collins           2008
+ 6. Things Fall Apart     Chinua Achebe             1958
+Search 'the': ['The Hobbit', 'The Hunger Games']
+Century 19: Jane Austen
+Century 20: Chinua Achebe, J. R. R. Tolkien, Toni Morrison
+Century 21: Chimamanda Ngozi Adichie, Suzanne Collins
+\`\`\`
+
+A few things to notice:
+
+- \`BOOKS\` is in UPPER_CASE, because it's a constant: data that the program doesn't change.
+- Each function has a docstring, and returns data rather than printing it, so it's easy to test, as you'll do in Module 6.
+- \`setdefault(key, [])\` gives the list for a key, creating an empty one first if the key is missing. Then \`.append\` adds to it. It's a common idiom for grouping, and Module 7 shows an even neater way with \`defaultdict\`.
+- \`ruff check\` and \`ruff format\` report nothing, so this is how the file should look.
+
+Kofi saves this as \`main.py\` in his project and makes his first commit with Git.
+
+#### Your turn
+
+1. Install Ruff in a project, save the messy example as \`messy.py\`, and run \`ruff check\`, \`ruff check --fix\` and \`ruff format\`. Then fix the remaining problems by hand, until \`ruff check\` reports none.
+2. Add \`extend-select = ["N", "UP", "B", "SIM"]\` to the project's \`pyproject.toml\`, run Ruff on one of your Python 1 programs, and look up any rule you don't recognise with \`ruff rule\`.
+3. Rewrite \`if x == True:\` and \`if len(items) != 0:\` in Pythonic style.
+4. Use a walrus in a \`while\` loop that asks for numbers until the user types a blank line, then prints their total.
+5. Use \`f"{expr=}"\` to print the values of three variables in one line while debugging.
+
+#### Key points
+
+- PEP 8: 4-space indents; snake_case for variables and functions; CapWords for classes; UPPER_CASE for constants; spaces around operators; imports at the top.
+- The Zen of Python (\`import this\`): readability counts, and explicit beats implicit.
+- \`ruff check\` lints: it reports likely bugs and style problems with a rule code. \`--fix\` applies safe fixes. \`ruff format\` rewrites the layout only.
+- Choose extra rules in \`pyproject.toml\` with \`extend-select\`. Look up a rule with \`ruff rule CODE\`.
+- The VS Code Ruff extension can format and fix on every save.
+- Idioms: loop over items, not indexes; test emptiness with truthiness; use \`is None\`; chain comparisons; use \`in\` with a tuple; join strings; \`f"{x=}"\` for debugging; \`1_000_000\` for readable numbers.
+- EAFP (try it and handle the error) and LBYL (check first) are both fine; for dictionaries, use \`get\`.
+- The walrus \`:=\` assigns inside an expression. Use it sparingly.`,
+            lecture_notes: `#### Key points
+- PEP 8: 4 spaces; \`snake_case\` functions and variables; \`CapWords\` classes; \`UPPER_CASE\` constants; \`_private\`; 2 blank lines around top-level definitions; imports at the top.
+- \`ruff check\` (linter) finds problems: \`file:line:col: CODE message\`; \`[*]\` means fixable. \`ruff check --fix\`; unsafe fixes need \`--unsafe-fixes\`.
+- \`ruff format\` (formatter) changes layout only, never behaviour.
+- Rule families: F (Pyflakes: likely bugs), E/W (PEP 8), I (imports), N (names), UP (newer syntax), B (bugbear), SIM (simplify). Choose with \`[tool.ruff.lint] extend-select\` in \`pyproject.toml\`.
+- Install as a dev dependency: \`uv add --dev ruff\`. VS Code: the Ruff extension, format on save.
+- \`for item in items\`, not \`for i in range(len(items))\`.
+- Falsy: \`0\`, \`""\`, \`[]\`, \`{}\`, \`None\`. \`if not items:\`; \`name or "default"\`.
+- \`is None\` / \`is not None\`. \`1 <= n <= 5\`. \`x in ("a", "b")\`. \`s.endswith((".csv", ".txt"))\`.
+- EAFP: \`try\` / \`except KeyError\`. LBYL: \`if key in d\`. Best for dictionaries: \`d.get(key, default)\`.
+- \`", ".join(parts)\`; \`f"{x=}"\`; \`1_000_000\`; \`f"{n:,}"\`.
+- Walrus: \`while (line := input()):\`.
+
+#### Words to know
+- **PEP 8:** Python's official style guide.
+- **Linter:** a tool that reads code without running it and reports likely bugs and style problems.
+- **Formatter:** a tool that rewrites the layout of code in one consistent style.
+- **Rule code:** an identifier such as F401 that names the problem a linter found.
+- **Development dependency:** a package you need while developing, such as Ruff or pytest, but not to run the program.
+- **Idiom:** the natural, conventional way to express something in a language.
+- **Truthiness:** whether a value counts as true or false in a condition.
+- **EAFP / LBYL:** "easier to ask forgiveness than permission" (try, then handle the error) and "look before you leap" (check first).
+- **Walrus operator:** \`:=\`, which assigns a value inside an expression.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_01_03',
+            section_id: 'sec_pyi_01',
+            title: '1.3 Practice lab: Pythonic code',
+            type: 'article',
+            summary: 'Eleven exercises to make code more Pythonic: turn loops into comprehensions, predict unpacking, number and invert collections, clean up a script with Ruff, give code an idiom makeover, count words, remove duplicates in order and report shelf’s availability. Hints and full solutions are at the end.',
+            implementation_tip: 'Run ruff check on your solutions too. It often spots something you missed, and its rule codes are worth looking up.',
+            content: `### Practice lab: Pythonic code
+
+This lab practises the skills from Module 1: comprehensions, generator expressions, unpacking, \`enumerate\` and \`zip\`, Ruff, and the everyday idioms. Many exercises give you working code that isn't Pythonic and ask you to rewrite it. The goal isn't the shortest code: it's code that says clearly what it does.
+
+Do the exercises in VS Code, with the Ruff extension switched on, or in the ReactJav sandbox. Exercise 4 needs Ruff, so do that one in VS Code. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Loops to comprehensions.** Rewrite each loop as a single comprehension, and check that it gives the same result.
+
+\`\`\`python
+words = ["shelf", "loan", "book", "member", "fine"]
+
+lengths = {}
+for w in words:
+    lengths[w] = len(w)
+
+short = []
+for w in words:
+    if len(w) <= 4:
+        short.append(w.upper())
+
+letters = set()
+for w in words:
+    for ch in w:
+        letters.add(ch)
+\`\`\`
+
+*Hint:* the third one has two \`for\` clauses, outer loop first.
+
+**Exercise 2: Predict the unpacking.** Predict what each line prints, then run it.
+
+\`\`\`python
+a, *b = [10, 20, 30]
+print(a, b)
+*c, d = "book"
+print(c, d)
+x, y = 1, 2
+x, y = y, x + y
+print(x, y)
+(p, q), r = ["AB", "C"]
+print(p, q, r)
+\`\`\`
+
+*Hint:* in \`x, y = y, x + y\`, the whole right-hand side is worked out before anything is assigned.
+
+**Exercise 3: A numbered members list.** Use \`enumerate\` and \`zip\` to print the members and the year each one joined, numbered from 1. Use \`strict=True\`.
+
+\`\`\`python
+members = ["Amara", "Sam", "Priya"]
+joined = [2024, 2025, 2023]
+\`\`\`
+
+\`\`\`text
+1. Amara (joined 2024)
+2. Sam (joined 2025)
+3. Priya (joined 2023)
+\`\`\`
+
+Then add a fourth member without a fourth year, and read the error.
+
+*Hint:* \`for n, (name, year) in enumerate(zip(...), start=1):\`.
+
+#### Core
+
+**Exercise 4: Clean it up with Ruff.** Save this as \`tidy.py\`, run \`ruff check --output-format concise tidy.py\`, then \`ruff check --fix\` and \`ruff format\`. Finally fix the rest by hand and make the code Pythonic. It should still print \`2 old books: Pride and Prejudice, The Hobbit\`.
+
+\`\`\`python
+import sys
+def oldBooks(BookList,Year) :
+  result=[]
+  for i in range(0,len(BookList)) :
+      if BookList[i][1]<Year : result.append(BookList[i][0])
+  return result
+books=[["Beloved",1987],["Pride and Prejudice",1813],["The Hobbit",1937]]
+old=oldBooks(books,1950)
+if len(old)!=0 :
+  text=""
+  for t in old :
+    text=text+t+", "
+  print(str(len(old))+" old books: "+text[:-2])
+\`\`\`
+
+*Hint:* Ruff fixes the import and the layout. The names, the loop over indexes, the \`len(old) != 0\` and the string building are yours to fix.
+
+**Exercise 5: Library statistics.** Using generator expressions with \`sum\`, \`any\`, \`all\`, \`min\` and \`max\`, answer each question about this list of (title, author, copies) tuples in one line each:
+
+\`\`\`python
+stock = [
+    ("Beloved", "Toni Morrison", 2),
+    ("The Hobbit", "J. R. R. Tolkien", 1),
+    ("Things Fall Apart", "Chinua Achebe", 3),
+    ("Purple Hibiscus", "Chimamanda Ngozi Adichie", 0),
+]
+\`\`\`
+
+1. How many copies are there in total?
+2. Is any book out of stock?
+3. Does every book have at least one copy?
+4. Which title has the most copies?
+5. Which author has the shortest name?
+
+\`\`\`text
+Total copies: 6
+Any out of stock? True
+All in stock? False
+Most copies: Things Fall Apart
+Shortest author name: Toni Morrison
+\`\`\`
+
+*Hint:* \`max(stock, key=lambda s: s[2])\` gives the whole tuple; take \`[0]\` for the title.
+
+**Exercise 6: Invert a dictionary.** Kofi groups titles by genre. Use one dictionary comprehension to build the reverse: a dictionary from each title to its genre.
+
+\`\`\`python
+genres = {
+    "fantasy": ["The Hobbit", "Akata Witch"],
+    "classic": ["Pride and Prejudice", "Things Fall Apart"],
+    "dystopia": ["The Hunger Games"],
+}
+\`\`\`
+
+\`\`\`text
+{'The Hobbit': 'fantasy', 'Akata Witch': 'fantasy', 'Pride and Prejudice': 'classic', 'Things Fall Apart': 'classic', 'The Hunger Games': 'dystopia'}
+\`\`\`
+
+*Hint:* two \`for\` clauses: one over \`genres.items()\`, then one over each list of titles.
+
+**Exercise 7: Turn a table round.** A **transpose** swaps rows and columns. Use \`zip(*rows)\` to turn this table of loans per weekday (one row per week) into one tuple per weekday, then print each weekday's total.
+
+\`\`\`python
+weeks = [
+    [3, 5, 2, 6, 4],
+    [4, 4, 3, 7, 5],
+    [2, 6, 1, 5, 3],
+]
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+\`\`\`
+
+\`\`\`text
+Mon: 9
+Tue: 15
+Wed: 6
+Thu: 18
+Fri: 12
+\`\`\`
+
+*Hint:* \`zip(*weeks)\` gives \`(3, 4, 2)\`, then \`(5, 4, 6)\`, and so on.
+
+**Exercise 8: Idiom makeover.** This function works, but it isn't Pythonic. Rewrite it using the idioms from lesson 1.2, and check it gives the same results.
+
+\`\`\`python
+def describe(name, loans):
+    if name == None or len(name) == 0:
+        name = "Unknown"
+    if len(loans) == 0:
+        return name + " has no loans"
+    text = ""
+    for i in range(len(loans)):
+        text = text + loans[i]
+        if i != len(loans) - 1:
+            text = text + "; "
+    return name + " has " + str(len(loans)) + " loan(s): " + text
+\`\`\`
+
+\`\`\`text
+Amara has 2 loan(s): Beloved; The Hobbit
+Unknown has no loans
+\`\`\`
+
+(for \`describe("Amara", ["Beloved", "The Hobbit"])\` and \`describe(None, [])\`)
+
+*Hint:* \`name or "Unknown"\` handles both \`None\` and \`""\`.
+
+#### Challenge
+
+**Exercise 9: The most common words.** Find the three most common words in this passage, ignoring case and punctuation. Use a comprehension to clean the words, and \`sorted\` with a \`key\` to rank them.
+
+\`\`\`python
+passage = """The library opens at nine. The library closes at five,
+but the reading room stays open late. Books are free; the room is free."""
+\`\`\`
+
+\`\`\`text
+the: 4
+library: 2
+at: 2
+\`\`\`
+
+*Hint:* \`word.strip(".,;").lower()\` cleans one word. When counts tie, \`sorted\` keeps the words in the order they were first seen.
+
+**Exercise 10: Remove duplicates, keep the order.** Kofi has tags from several volunteers. Flatten the lists into one list with no duplicates, keeping the order in which each tag first appears.
+
+\`\`\`python
+tags = [["fiction", "african"], ["classic", "fiction"], ["african", "nigeria", "classic"]]
+\`\`\`
+
+\`\`\`text
+['fiction', 'african', 'classic', 'nigeria']
+\`\`\`
+
+Why doesn't \`list(set(...))\` work here?
+
+*Hint:* dictionaries remember the order in which keys were added. Look up \`dict.fromkeys\`.
+
+**Exercise 11: shelf availability.** \`stock\` says how many copies the library owns of each book, and \`loans\` lists the books that are out, one entry per copy, with the member who has it. Print an availability table, sorted by title, and then the members who have more than one book.
+
+\`\`\`python
+stock = {"Beloved": 2, "The Hobbit": 1, "Things Fall Apart": 3, "Purple Hibiscus": 1}
+loans = [
+    ("The Hobbit", "Amara"),
+    ("Beloved", "Sam"),
+    ("Things Fall Apart", "Amara"),
+    ("Beloved", "Priya"),
+]
+\`\`\`
+
+\`\`\`text
+Beloved              0 of 2 available
+Purple Hibiscus      1 of 1 available
+The Hobbit           0 of 1 available
+Things Fall Apart    2 of 3 available
+Members with more than one book: Amara
+\`\`\`
+
+*Hint:* count how many copies of each title are out with a dictionary comprehension over \`stock\` and a \`sum(...)\` over \`loans\`. For the members, a set comprehension with \`members.count(name)\` works for a list this small.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+words = ["shelf", "loan", "book", "member", "fine"]
+
+lengths = {w: len(w) for w in words}
+short = [w.upper() for w in words if len(w) <= 4]
+letters = {ch for w in words for ch in w}
+
+print(lengths)
+print(short)
+print(sorted(letters))
+\`\`\`
+
+\`\`\`text
+{'shelf': 5, 'loan': 4, 'book': 4, 'member': 6, 'fine': 4}
+['LOAN', 'BOOK', 'FINE']
+['a', 'b', 'e', 'f', 'h', 'i', 'k', 'l', 'm', 'n', 'o', 'r', 's']
+\`\`\`
+
+Each comprehension says in one line what it builds. The set is printed sorted, because a set has no fixed order.
+
+**Exercise 2**
+
+\`\`\`python
+a, *b = [10, 20, 30]
+print(a, b)
+*c, d = "book"
+print(c, d)
+x, y = 1, 2
+x, y = y, x + y
+print(x, y)
+(p, q), r = ["AB", "C"]
+print(p, q, r)
+\`\`\`
+
+\`\`\`text
+10 [20, 30]
+['b', 'o', 'o'] k
+2 3
+A B C
+\`\`\`
+
+A starred name always becomes a list, even when it unpacks a string. In \`x, y = y, x + y\`, Python first works out the tuple \`(2, 3)\` from the old values, then assigns it. That's why the swap trick works. \`(p, q), r\` matches the shape of the data: the first item, \`"AB"\`, is unpacked into \`p\` and \`q\`.
+
+**Exercise 3**
+
+\`\`\`python
+members = ["Amara", "Sam", "Priya"]
+joined = [2024, 2025, 2023]
+for n, (name, year) in enumerate(zip(members, joined, strict=True), start=1):
+    print(f"{n}. {name} (joined {year})")
+\`\`\`
+
+\`\`\`text
+1. Amara (joined 2024)
+2. Sam (joined 2025)
+3. Priya (joined 2023)
+\`\`\`
+
+With a fourth member and only three years, the loop prints the first three lines and then stops with \`ValueError: zip() argument 2 is shorter than argument 1\`. Without \`strict=True\`, the fourth member would quietly disappear from the list, which is much harder to notice.
+
+**Exercise 4**
+
+\`ruff check\` reports the unused \`sys\` import, the import block, and the unnecessary \`0\` in \`range(0, len(BookList))\` (rule PIE808). \`--fix\` fixes all three. \`ruff format\` fixes the indentation, spacing and the \`if\` squashed onto one line. A Pythonic version:
+
+\`\`\`python
+def old_books(books, year):
+    """Return the titles of books published before year."""
+    return [title for title, published in books if published < year]
+
+
+books = [["Beloved", 1987], ["Pride and Prejudice", 1813], ["The Hobbit", 1937]]
+old = old_books(books, 1950)
+if old:
+    print(f"{len(old)} old books: {', '.join(old)}")
+\`\`\`
+
+\`\`\`text
+2 old books: Pride and Prejudice, The Hobbit
+\`\`\`
+
+The function has a snake_case name and parameters, loops over the items themselves and returns a comprehension. \`if old:\` replaces \`len(old) != 0\`, and \`join\` with an f-string replaces the string building and the \`[:-2]\` trick that chopped off the last comma.
+
+**Exercise 5**
+
+\`\`\`python
+stock = [
+    ("Beloved", "Toni Morrison", 2),
+    ("The Hobbit", "J. R. R. Tolkien", 1),
+    ("Things Fall Apart", "Chinua Achebe", 3),
+    ("Purple Hibiscus", "Chimamanda Ngozi Adichie", 0),
+]
+print("Total copies:", sum(copies for _, _, copies in stock))
+print("Any out of stock?", any(copies == 0 for _, _, copies in stock))
+print("All in stock?", all(copies > 0 for _, _, copies in stock))
+print("Most copies:", max(stock, key=lambda s: s[2])[0])
+print("Shortest author name:", min((author for _, author, _ in stock), key=len))
+\`\`\`
+
+\`\`\`text
+Total copies: 6
+Any out of stock? True
+All in stock? False
+Most copies: Things Fall Apart
+Shortest author name: Toni Morrison
+\`\`\`
+
+When a generator expression is the only argument, it needs no extra brackets: \`sum(copies for ...)\`. When there's another argument, such as \`key=len\`, it must have its own brackets. "Toni Morrison" and "Chinua Achebe" are both 13 characters long; \`min\` returns the first one it finds.
+
+**Exercise 6**
+
+\`\`\`python
+genres = {
+    "fantasy": ["The Hobbit", "Akata Witch"],
+    "classic": ["Pride and Prejudice", "Things Fall Apart"],
+    "dystopia": ["The Hunger Games"],
+}
+genre_of = {title: genre for genre, titles in genres.items() for title in titles}
+print(genre_of)
+\`\`\`
+
+\`\`\`text
+{'The Hobbit': 'fantasy', 'Akata Witch': 'fantasy', 'Pride and Prejudice': 'classic', 'Things Fall Apart': 'classic', 'The Hunger Games': 'dystopia'}
+\`\`\`
+
+Read it as two nested loops: for each genre and its list of titles, then for each title in that list, add \`title: genre\`. Inverting a dictionary like this only works cleanly when each title is in one genre. If a title appeared twice, the last genre would win.
+
+**Exercise 7**
+
+\`\`\`python
+weeks = [
+    [3, 5, 2, 6, 4],
+    [4, 4, 3, 7, 5],
+    [2, 6, 1, 5, 3],
+]
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+for day, counts in zip(days, zip(*weeks), strict=True):
+    print(f"{day}: {sum(counts)}")
+\`\`\`
+
+\`\`\`text
+Mon: 9
+Tue: 15
+Wed: 6
+Thu: 18
+Fri: 12
+\`\`\`
+
+\`zip(*weeks)\` unpacks the three rows as three arguments to \`zip\`, so it pairs up the first items of every row, then the second items, and so on. That's a transpose. The outer \`zip\` then pairs each weekday name with its column.
+
+**Exercise 8**
+
+\`\`\`python
+def describe(name, loans):
+    """Describe a member's loans in one line."""
+    name = name or "Unknown"
+    if not loans:
+        return f"{name} has no loans"
+    return f"{name} has {len(loans)} loan(s): {'; '.join(loans)}"
+
+
+print(describe("Amara", ["Beloved", "The Hobbit"]))
+print(describe(None, []))
+\`\`\`
+
+\`\`\`text
+Amara has 2 loan(s): Beloved; The Hobbit
+Unknown has no loans
+\`\`\`
+
+\`name or "Unknown"\` covers both \`None\` and the empty string, because both are falsy. \`if not loans:\` tests for an empty list, and \`"; ".join(loans)\` puts the separator only **between** items, so there's no need to check for the last one.
+
+**Exercise 9**
+
+\`\`\`python
+passage = """The library opens at nine. The library closes at five,
+but the reading room stays open late. Books are free; the room is free."""
+
+words = [word.strip(".,;").lower() for word in passage.split()]
+counts = {word: words.count(word) for word in words}
+top = sorted(counts.items(), key=lambda item: item[1], reverse=True)[:3]
+for word, count in top:
+    print(f"{word}: {count}")
+\`\`\`
+
+\`\`\`text
+the: 4
+library: 2
+at: 2
+\`\`\`
+
+\`split()\` with no argument splits on any whitespace, including the line break. \`words.count(word)\` counts each word, which is fine for a short passage (Module 7's \`Counter\` does it much faster for long texts). \`sorted\` is **stable**: items with equal keys stay in their original order, so "library" comes before "at", and both come before "room" and "free".
+
+**Exercise 10**
+
+\`\`\`python
+tags = [["fiction", "african"], ["classic", "fiction"], ["african", "nigeria", "classic"]]
+unique = list(dict.fromkeys(tag for group in tags for tag in group))
+print(unique)
+\`\`\`
+
+\`\`\`text
+['fiction', 'african', 'classic', 'nigeria']
+\`\`\`
+
+\`dict.fromkeys(items)\` builds a dictionary with each item as a key (and \`None\` as each value). Keys are unique, and dictionaries remember the order in which keys were first added, so turning the keys back into a list removes duplicates **and** keeps the order. \`list(set(...))\` also removes duplicates, but a set has no order, so the tags could come out in any order.
+
+**Exercise 11**
+
+\`\`\`python
+stock = {"Beloved": 2, "The Hobbit": 1, "Things Fall Apart": 3, "Purple Hibiscus": 1}
+loans = [
+    ("The Hobbit", "Amara"),
+    ("Beloved", "Sam"),
+    ("Things Fall Apart", "Amara"),
+    ("Beloved", "Priya"),
+]
+
+out = {title: sum(1 for t, _ in loans if t == title) for title in stock}
+for title, copies in sorted(stock.items()):
+    print(f"{title:<20}{copies - out[title]:>2} of {copies} available")
+
+members = [member for _, member in loans]
+busy = {name for name in members if members.count(name) > 1}
+print("Members with more than one book:", ", ".join(sorted(busy)))
+\`\`\`
+
+\`\`\`text
+Beloved              0 of 2 available
+Purple Hibiscus      1 of 1 available
+The Hobbit           0 of 1 available
+Things Fall Apart    2 of 3 available
+Members with more than one book: Amara
+\`\`\`
+
+\`out\` counts the copies of each title that are on loan, including titles with none out (their count is 0). \`sorted(stock.items())\` sorts the pairs by title. The set comprehension collects each busy member only once, even though Amara appears in \`members\` twice. Counting inside a loop like this gets slow for big lists; Module 7's \`Counter\` counts everything in one pass.`,
+            lecture_notes: `#### Key points
+- Translate a loop that builds a collection into a comprehension of the same kind: list, dictionary or set.
+- A starred name always collects a list. In \`x, y = y, x + y\`, the right-hand side is worked out first.
+- \`zip(..., strict=True)\` turns a silent missing value into a clear error.
+- Ruff fixes imports and layout; renaming and Pythonic rewrites are up to you.
+- A generator expression needs its own brackets when it isn't the only argument: \`min((a for ...), key=len)\`.
+- Invert a dictionary of lists with two \`for\` clauses. Transpose a table with \`zip(*rows)\`.
+- \`name or "default"\`, \`if not items:\` and \`sep.join(items)\` replace several lines of checks.
+- \`sorted\` is stable: equal items keep their original order.
+- \`list(dict.fromkeys(items))\` removes duplicates and keeps the order; a set doesn't keep order.
+
+#### Words to know
+- **Transpose:** swap the rows and columns of a table.
+- **Stable sort:** a sort that keeps items with equal keys in their original order.
+- **Falsy:** a value that counts as false in a condition, such as \`0\`, \`""\`, \`[]\` or \`None\`.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: true,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_01_04',
+            section_id: 'sec_pyi_01',
+            title: '1.4 Module 1 quiz',
+            type: 'quiz',
+            summary: 'Five questions on Pythonic code, PEP 8 and Ruff. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_01',
+                lesson_id: 'les_pyi_01_04',
+                question: 'What does {w: len(w) for w in ["ab", "cde"]} give?',
+                options: [
+                  '{"ab": 2, "cde": 3}',
+                  '{2: "ab", 3: "cde"}',
+                  '[("ab", 2), ("cde", 3)]',
+                  '{"ab", 2, "cde", 3}',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_02',
+                lesson_id: 'les_pyi_01_04',
+                question: 'What is rest after first, *rest = [1, 2, 3, 4]?',
+                options: [
+                  '4',
+                  '[2, 3, 4]',
+                  '(2, 3, 4)',
+                  '[1, 2, 3]',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_03',
+                lesson_id: 'les_pyi_01_04',
+                question: 'What does zip(a, b, strict=True) do if a and b have different lengths?',
+                options: [
+                  'It stops at the end of the shorter one',
+                  'It fills the gaps in the shorter one with None',
+                  'It raises a ValueError',
+                  'It repeats the shorter one from the start again',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_04',
+                lesson_id: 'les_pyi_01_04',
+                question: 'What is the difference between ruff check and ruff format?',
+                options: [
+                  'check runs the tests; format prints a coverage report',
+                  'check installs Ruff; format updates it to the newest version',
+                  'They are two names for exactly the same command',
+                  'check finds likely problems; format only changes the layout',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_05',
+                lesson_id: 'les_pyi_01_04',
+                question: 'Which is the Pythonic way to test whether a list called items is empty?',
+                options: [
+                  'if not items:',
+                  'if len(items) == 0 == True:',
+                  'if items == None:',
+                  'if items.empty():',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_02',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 2: Functions in depth',
+        position: 3,
+        lessons: [
+          {
+            id: 'les_pyi_02_01',
+            section_id: 'sec_pyi_02',
+            title: '2.1 Flexible parameters, lambdas and functions as values',
+            type: 'article',
+            summary: 'Write functions that accept any number of arguments with `*args` and `**kwargs`, use keyword-only and positional-only parameters, and unpack arguments when calling. Treat functions as values: store them in variables and dictionaries, pass them to sorted, max, map and filter, and write short lambdas and multi-level sort keys.',
+            implementation_tip: 'Make settings keyword-only with a bare * in the parameter list. Calls such as report(books, sort="title") explain themselves, and nobody can pass the arguments in the wrong order.',
+            content: `### Flexible parameters, lambdas and functions as values
+
+In Python 1 you wrote functions with ordinary parameters and default values. Real code often needs more flexibility. \`print\` takes any number of arguments. \`sorted\` takes a \`key\` that has to be named. Libraries such as pandas and httpx accept dozens of optional settings. In this lesson you'll learn every kind of parameter Python offers, and how to unpack arguments into a call. Then you'll treat functions as values: store them, pass them to other functions, and write small ones inline with \`lambda\`.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. A quick review
+
+A function's **parameters** receive the **arguments** you pass when you call it. You can pass arguments by position, or by name as **keyword arguments**, and a parameter with a **default** can be left out:
+
+\`\`\`python
+def lend(title, member, days=14):
+    return f"{member} borrows {title} for {days} days"
+
+print(lend("Beloved", "Amara"))
+print(lend("Beloved", "Amara", 7))
+print(lend(member="Sam", title="The Hobbit"))
+\`\`\`
+
+\`\`\`text
+Amara borrows Beloved for 14 days
+Amara borrows Beloved for 7 days
+Sam borrows The Hobbit for 14 days
+\`\`\`
+
+Keyword arguments can come in any order, and they make calls easier to read: \`days=7\` says what the 7 means. Remember the trap from Python 1, too: never use a mutable value such as \`[]\` as a default, because one list is shared by every call. Use \`None\` and create the list inside the function.
+
+#### 2. Any number of positional arguments: *args
+
+A parameter with a \`*\` in front collects **any number** of positional arguments into a tuple. By convention it's called \`args\`, but any name works:
+
+\`\`\`python
+def total(*amounts):
+    print("amounts is", amounts)
+    return sum(amounts)
+
+print(total(2.5, 1.0, 4.75))
+print(total())
+\`\`\`
+
+\`\`\`text
+amounts is (2.5, 1.0, 4.75)
+8.25
+amounts is ()
+0
+\`\`\`
+
+You can put ordinary parameters before it. They take the first arguments, and \`*args\` collects whatever is left:
+
+\`\`\`python
+def shelf_label(section, *titles):
+    return f"{section}: " + ", ".join(titles)
+
+print(shelf_label("Fantasy", "The Hobbit", "Akata Witch"))
+\`\`\`
+
+\`\`\`text
+Fantasy: The Hobbit, Akata Witch
+\`\`\`
+
+#### 3. Any number of keyword arguments: **kwargs
+
+Two stars collect any number of **keyword** arguments into a dictionary. By convention it's called \`kwargs\`:
+
+\`\`\`python
+def add_book(title, **details):
+    book = {"title": title}
+    book.update(details)
+    return book
+
+print(add_book("Beloved", author="Toni Morrison", year=1987))
+print(add_book("Atlas"))
+\`\`\`
+
+\`\`\`text
+{'title': 'Beloved', 'author': 'Toni Morrison', 'year': 1987}
+{'title': 'Atlas'}
+\`\`\`
+
+\`**kwargs\` is useful when a function passes settings on to another function, or accepts optional extras. Don't overuse it, though. A function whose parameters are all hidden in \`**kwargs\` is hard to call correctly: your editor can't suggest the names, and a typing mistake such as \`autor=\` raises no error.
+
+#### 4. Keyword-only and positional-only parameters
+
+Look at this call: \`lend("Beloved", "Amara", 7, True)\`. What do the \`7\` and the \`True\` mean? You can't tell without reading the function. You can **force** callers to name an argument by putting it after a lone \`*\`:
+
+\`\`\`python
+def lend(title, member, *, days=14, renewable=True):
+    note = "renewable" if renewable else "not renewable"
+    return f"{member} borrows {title} for {days} days ({note})"
+
+print(lend("Beloved", "Amara", days=7, renewable=False))
+print(lend("Beloved", "Amara", 7))
+\`\`\`
+
+\`\`\`text
+Amara borrows Beloved for 7 days (not renewable)
+Traceback (most recent call last):
+  File "main.py", line 6, in <module>
+    print(lend("Beloved", "Amara", 7))
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: lend() takes 2 positional arguments but 3 were given
+\`\`\`
+
+Parameters after the \`*\` are **keyword-only**. Use them for settings, especially true-or-false flags, so that every call says what it means. \`sorted(items, key=len, reverse=True)\` works this way: \`key\` and \`reverse\` are keyword-only.
+
+The opposite is a lone \`/\`. Parameters **before** it are **positional-only**: callers can't pass them by name. You'll see \`/\` in the documentation of many built-in functions, such as \`len(obj, /)\`. In your own code it's mostly useful when a parameter name is an internal detail that you might want to rename later.
+
+Here's every kind of parameter in one definition, in the only order Python allows:
+
+![The kinds of parameter in a Python function, in the order Python requires: def f(a, /, b, c=2, *args, d, e=5, **kwargs). a comes before the slash, so it is positional-only. b and c can be passed by position or by keyword, and c has a default. *args collects any extra positional arguments into a tuple. d and e come after *args, so they are keyword-only, and e has a default. **kwargs collects any extra keyword arguments into a dictionary. A lone * can replace *args to make keyword-only parameters without collecting extras.](/lesson-images/python-2-intermediate/parameter-kinds.svg)
+
+\`\`\`python
+def f(a, /, b, c=2, *args, d, e=5, **kwargs):
+    print(a, b, c, args, d, e, kwargs)
+
+f(1, 2, 3, 4, 5, d=6, z=7)
+f(1, b=2, d=3)
+\`\`\`
+
+\`\`\`text
+1 2 3 (4, 5) 6 5 {'z': 7}
+1 2 2 () 3 5 {}
+\`\`\`
+
+You'll rarely need all of them at once. The everyday combination is ordinary parameters, then a \`*\`, then keyword-only settings with defaults.
+
+#### 5. Unpacking arguments into a call
+
+The stars also work the other way round. In a **call**, \`*\` unpacks a sequence into separate positional arguments, and \`**\` unpacks a dictionary into keyword arguments:
+
+\`\`\`python
+def lend(title, member, *, days=14):
+    return f"{member} borrows {title} for {days} days"
+
+loan = ("The Hobbit", "Priya")
+options = {"days": 21}
+print(lend(*loan, **options))
+
+numbers = [3, 1, 4]
+print(*numbers)
+print(*numbers, sep=" < ")
+\`\`\`
+
+\`\`\`text
+Priya borrows The Hobbit for 21 days
+3 1 4
+3 < 1 < 4
+\`\`\`
+
+\`lend(*loan, **options)\` is the same as \`lend("The Hobbit", "Priya", days=21)\`. This is very handy when the arguments come from a file or a settings dictionary. \`print(*numbers)\` passes each item as a separate argument, so \`print\` puts spaces between them.
+
+**Try it:** write \`average(*numbers)\` that returns the average of any number of arguments, or \`None\` when there are none. Then call it with a list, using \`*\`.
+
+#### 6. Functions are values
+
+In Python, a function is an **object**, just like a number or a list. The name in \`def\` is simply a variable that refers to it. Leave off the brackets, and you're talking about the function itself rather than calling it:
+
+\`\`\`python
+def shout(text):
+    return text.upper() + "!"
+
+yell = shout
+print(yell("overdue"))
+print(yell.__name__)
+print(type(shout).__name__)
+\`\`\`
+
+\`\`\`text
+OVERDUE!
+shout
+function
+\`\`\`
+
+\`yell\` and \`shout\` are two names for the same function object, which still knows its original name. If you \`print(shout)\` itself, you'll see something like \`<function shout at 0x7f3a...>\`: the number is a memory address, and it changes every time you run the program. Because functions are values, you can:
+
+- **store** them in lists and dictionaries;
+- **pass** them as arguments to other functions;
+- **return** them from functions (in lesson 2.2).
+
+A function that takes or returns another function is called a **higher-order function**. You've already used some: \`sorted\`, \`max\` and \`min\` take a function as their \`key\`.
+
+**Passing a function in.** Here, \`apply_to_all\` doesn't know or care what the function does:
+
+\`\`\`python
+def apply_to_all(func, items):
+    return [func(item) for item in items]
+
+titles = ["beloved", "the hobbit"]
+print(apply_to_all(str.title, titles))
+print(apply_to_all(len, titles))
+\`\`\`
+
+\`\`\`text
+['Beloved', 'The Hobbit']
+[7, 10]
+\`\`\`
+
+\`str.title\` is the \`title\` method of strings, used as a plain function: \`str.title("beloved")\` is the same as \`"beloved".title()\`.
+
+**A dispatch table.** A dictionary of functions can replace a long \`if\`/\`elif\` chain. Each key maps to the function that handles it:
+
+\`\`\`python
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+operations = {"+": add, "-": subtract, "max": max}
+for symbol in ["+", "-", "max"]:
+    print(symbol, operations[symbol](10, 4))
+\`\`\`
+
+\`\`\`text
++ 14
+- 6
+max 10
+\`\`\`
+
+\`operations[symbol]\` looks up the function, and \`(10, 4)\` calls it. To add an operation, you add one entry to the dictionary rather than another \`elif\`.
+
+#### 7. lambda: small functions inline
+
+Sometimes you need a tiny function only once, usually as a \`key\`. Writing a full \`def\` for it is clumsy. A **lambda** is a function written as a single expression, with no name:
+
+\`\`\`python
+books = [
+    ("Things Fall Apart", "Chinua Achebe", 1958),
+    ("Beloved", "Toni Morrison", 1987),
+    ("The Hobbit", "J. R. R. Tolkien", 1937),
+    ("Half of a Yellow Sun", "Chimamanda Ngozi Adichie", 2006),
+]
+by_year = sorted(books, key=lambda book: book[2])
+print([title for title, _, _ in by_year])
+\`\`\`
+
+\`\`\`text
+['The Hobbit', 'Things Fall Apart', 'Beloved', 'Half of a Yellow Sun']
+\`\`\`
+
+\`lambda book: book[2]\` means "a function that takes \`book\` and returns \`book[2]\`". It's exactly the same as:
+
+\`\`\`python
+def year_of(book):
+    return book[2]
+\`\`\`
+
+A lambda can only contain one expression, which is returned automatically. It can't contain statements such as \`if\` blocks, loops or assignments (a conditional expression is fine).
+
+**Sorting by more than one thing.** Return a tuple from the \`key\`. Tuples compare item by item, so this sorts by the author's surname, then by year:
+
+\`\`\`python
+by_surname = sorted(books, key=lambda book: (book[1].split()[-1], book[2]))
+for title, author, year in by_surname:
+    print(f"{author.split()[-1]:<10}{title}")
+\`\`\`
+
+\`\`\`text
+Achebe    Things Fall Apart
+Adichie   Half of a Yellow Sun
+Morrison  Beloved
+Tolkien   The Hobbit
+\`\`\`
+
+To sort numbers in reverse within a tuple key, negate them: \`key=lambda b: (-b[2], b[0])\` sorts the newest books first, then by title.
+
+**When not to use lambda.** Don't assign a lambda to a name, as in \`year_of = lambda book: book[2]\`. Use \`def\` instead: it gives the function a proper name in error messages, and room for a docstring. Ruff reports this as rule E731. Use lambdas only for short, throwaway functions passed straight to another function.
+
+#### 8. map, filter and comprehensions
+
+Two older built-in functions apply a function to every item. **\`map(func, items)\`** gives \`func(item)\` for each item, and **\`filter(func, items)\`** keeps the items for which \`func(item)\` is true. Both give their results lazily, so wrap them in \`list\` to see them:
+
+\`\`\`python
+years = [1958, 1987, 1937, 2006]
+print(list(map(str, years)))
+print(list(filter(lambda y: y > 1950, years)))
+print([str(y) for y in years])
+print([y for y in years if y > 1950])
+\`\`\`
+
+\`\`\`text
+['1958', '1987', '1937', '2006']
+[1958, 1987, 2006]
+['1958', '1987', '1937', '2006']
+[1958, 1987, 2006]
+\`\`\`
+
+The comprehensions give the same results, and most Python programmers find them clearer, especially when you'd need a lambda. \`map\` is neat when you already have a named function: \`map(str, years)\` or \`map(str.strip, lines)\`. You'll meet both in other people's code, so it's worth knowing them.
+
+**\`operator\` functions.** The standard library's \`operator\` module has ready-made functions for common keys. \`itemgetter(2)\` is the same as \`lambda x: x[2]\`, and can also take several positions:
+
+\`\`\`python
+from operator import itemgetter
+
+newest_first = sorted(books, key=itemgetter(2), reverse=True)
+print(newest_first[0][0])
+print([book[1] for book in sorted(books, key=itemgetter(1, 2))])
+\`\`\`
+
+\`\`\`text
+Half of a Yellow Sun
+['Chimamanda Ngozi Adichie', 'Chinua Achebe', 'J. R. R. Tolkien', 'Toni Morrison']
+\`\`\`
+
+\`itemgetter(1, 2)\` sorts by author, then by year. But look at the order: Adichie comes before Achebe, because the key is the author's **whole name**, so the books are sorted by first name. "Chim" comes before "Chin". To sort by surname you need a key that works the surname out, such as the lambda in section 7. A ready-made key is only right if it compares the thing you actually mean.
+
+#### 9. shelf version 3: a menu of functions
+
+Kofi wants volunteers to be able to list the catalogue sorted in different ways. Each sort order is a function in a dictionary, so adding a new order is a one-line change:
+
+\`\`\`python
+# shelf version 3: sort orders as functions
+BOOKS = [
+    ("Things Fall Apart", "Chinua Achebe", 1958),
+    ("Pride and Prejudice", "Jane Austen", 1813),
+    ("The Hobbit", "J. R. R. Tolkien", 1937),
+    ("Beloved", "Toni Morrison", 1987),
+    ("Half of a Yellow Sun", "Chimamanda Ngozi Adichie", 2006),
+]
+
+
+def surname(book):
+    """Return the surname of a book's author."""
+    return book[1].split()[-1]
+
+
+SORT_ORDERS = {
+    "title": lambda book: book[0],
+    "author": lambda book: (surname(book), book[0]),
+    "newest": lambda book: -book[2],
+}
+
+
+def catalogue(books, *, order="title", limit=None):
+    """Return catalogue lines in the given order, at most limit of them."""
+    ranked = sorted(books, key=SORT_ORDERS[order])
+    return [f"{title} ({author}, {year})" for title, author, year in ranked[:limit]]
+
+
+for order in SORT_ORDERS:
+    print(f"By {order}:")
+    print(*catalogue(BOOKS, order=order, limit=3), sep="\\n")
+\`\`\`
+
+\`\`\`text
+By title:
+Beloved (Toni Morrison, 1987)
+Half of a Yellow Sun (Chimamanda Ngozi Adichie, 2006)
+Pride and Prejudice (Jane Austen, 1813)
+By author:
+Things Fall Apart (Chinua Achebe, 1958)
+Half of a Yellow Sun (Chimamanda Ngozi Adichie, 2006)
+Pride and Prejudice (Jane Austen, 1813)
+By newest:
+Half of a Yellow Sun (Chimamanda Ngozi Adichie, 2006)
+Beloved (Toni Morrison, 1987)
+Things Fall Apart (Chinua Achebe, 1958)
+\`\`\`
+
+Notice the details:
+
+- \`order\` and \`limit\` are **keyword-only**, so a call always says \`order="newest"\`, never just \`"newest"\`.
+- \`ranked[:limit]\` with \`limit=None\` gives the whole list, because a slice with \`None\` as its end goes to the end.
+- The lambdas here are fine: each is short and stored in a dictionary, not given its own name.
+- \`print(*lines, sep="\\n")\` prints one item per line.
+
+#### Your turn
+
+1. Write \`describe(title, *authors)\` that returns, for example, \`"Good Omens by Neil Gaiman and Terry Pratchett"\`.
+2. Write \`make_member(name, **details)\` that returns a dictionary, and call it with details unpacked from another dictionary using \`**\`.
+3. Make the \`limit\` and \`order\` parameters of a function of your own keyword-only, then try calling it with positional arguments and read the error.
+4. Sort a list of (name, score) tuples by score, highest first, and by name when scores tie, using one \`key\`.
+5. Build a dispatch table of three text functions (\`str.upper\`, \`str.lower\`, \`str.title\`) and apply each to a title.
+
+#### Key points
+
+- \`*args\` collects extra positional arguments into a tuple; \`**kwargs\` collects extra keyword arguments into a dictionary.
+- Parameters after \`*\` or \`*args\` are keyword-only, so calls must name them. Use this for settings and true-or-false flags.
+- Parameters before \`/\` are positional-only. The full order is: positional-only, \`/\`, normal, \`*args\` or \`*\`, keyword-only, \`**kwargs\`.
+- In a call, \`*seq\` unpacks a sequence into positional arguments and \`**d\` unpacks a dictionary into keyword arguments.
+- Functions are objects: you can store them, pass them and return them. A dictionary of functions makes a dispatch table.
+- \`lambda args: expression\` makes a small, nameless function. Use it for \`key\` arguments, never assign it to a name.
+- A tuple key sorts by several things in turn. Negate a number to reverse that part.
+- \`map\` and \`filter\` apply a function to every item; comprehensions usually read better. \`operator.itemgetter\` makes ready-made keys.`,
+            lecture_notes: `#### Key points
+- \`def f(*args)\`: extras → tuple. \`def f(**kwargs)\`: extra keywords → dict.
+- \`def f(a, b, *, flag=False)\`: \`flag\` is keyword-only. Passing it by position → TypeError.
+- \`def f(a, /, b)\`: \`a\` is positional-only. Order: \`a, /, b, c=2, *args, d, e=5, **kwargs\`.
+- Calls: \`f(*seq)\` and \`f(**d)\` unpack arguments. \`print(*items, sep="\\n")\`.
+- Functions are values: \`yell = shout\`; \`{"+": add}[symbol](10, 4)\` (dispatch table).
+- Higher-order functions take or return functions: \`sorted\`, \`max\`, \`map\`, \`filter\`.
+- \`lambda book: book[2]\` = a one-expression function. Don't assign lambdas to names (E731); use \`def\`.
+- Multi-level sort: \`key=lambda b: (surname(b), b[0])\`. Reverse one part: \`-b[2]\`.
+- \`list(map(str, xs))\`, \`list(filter(pred, xs))\` ≈ comprehensions. \`operator.itemgetter(2)\`.
+
+#### Words to know
+- **Keyword argument:** an argument passed by name, such as \`days=7\`.
+- **Keyword-only parameter:** a parameter that can only be given by name, because it comes after \`*\` or \`*args\`.
+- **Positional-only parameter:** a parameter that can only be given by position, because it comes before \`/\`.
+- **Higher-order function:** a function that takes another function as an argument or returns one.
+- **Dispatch table:** a dictionary that maps keys to the functions that handle them.
+- **Lambda:** a small function written as a single expression, with no name.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_02_02',
+            section_id: 'sec_pyi_02',
+            title: '2.2 Closures, decorators and type hints',
+            type: 'article',
+            summary: 'Learn how Python finds names (LEGB), then write closures that remember values and use nonlocal. Build decorators that wrap functions, using functools.wraps, and meet the standard ones. Then add type hints to functions and collections, and check them with Pyright in VS Code.',
+            implementation_tip: 'Always use functools.wraps in your decorators. Without it, every decorated function reports its name as "wrapper", which makes tracebacks and logs confusing.',
+            content: `### Closures, decorators and type hints
+
+In lesson 2.1 you passed functions into other functions. Now you'll go one step further: functions that **make** and **return** new functions. That idea, the **closure**, leads straight to **decorators**: the \`@\` lines you'll see above functions in almost every modern Python library, from pytest to FastAPI. In the second half of the lesson you'll add **type hints** to your functions. They tell readers and tools what kinds of values a function expects and returns, and let a type checker catch mistakes before you run anything.
+
+The closure and decorator examples run anywhere. For type checking, you'll need VS Code on your own computer.
+
+#### 1. Functions inside functions
+
+You can define a function inside another function. The inner function only exists while the outer one runs, and it can read the outer function's variables:
+
+\`\`\`python
+def overdue_report(loans, today):
+    def days_late(due):
+        return max(0, today - due)
+
+    for title, due in loans:
+        print(f"{title}: {days_late(due)} days late")
+
+overdue_report([("Beloved", 10), ("The Hobbit", 14)], today=12)
+\`\`\`
+
+\`\`\`text
+Beloved: 2 days late
+The Hobbit: 0 days late
+\`\`\`
+
+\`days_late\` uses \`today\`, which isn't one of its own parameters. When Python looks up a name, it searches four places in order, known as the **LEGB rule**:
+
+1. **L**ocal: the current function's own variables.
+2. **E**nclosing: the variables of any function it's inside.
+3. **G**lobal: the module's top-level variables.
+4. **B**uilt-in: names such as \`print\`, \`len\` and \`max\`.
+
+\`today\` isn't local to \`days_late\`, so Python finds it in the enclosing function. (The \`today\` values here are day numbers; Module 8 uses real dates.)
+
+#### 2. Closures: functions that remember
+
+Now return the inner function instead of calling it:
+
+\`\`\`python
+def make_fee_policy(rate, cap):
+    def fee(days_late):
+        return min(days_late * rate, cap)
+    return fee
+
+adult_fee = make_fee_policy(rate=0.20, cap=5.00)
+junior_fee = make_fee_policy(rate=0.05, cap=1.00)
+print(adult_fee(3), adult_fee(40))
+print(junior_fee(3), junior_fee(40))
+\`\`\`
+
+\`\`\`text
+0.6000000000000001 5.0
+0.15000000000000002 1.0
+\`\`\`
+
+(Those long decimals are the floating-point rounding you met in Python 1. Real money code rounds, or uses the \`decimal\` module.)
+
+\`make_fee_policy\` has finished running, yet \`adult_fee\` still knows its \`rate\` and \`cap\`. A function that remembers variables from the place where it was created is a **closure**. Each call to \`make_fee_policy\` creates a new \`fee\` function with its own remembered values, so \`adult_fee\` and \`junior_fee\` have different rates.
+
+![A closure keeps variables alive. Calling make_fee_policy(rate=0.20, cap=5.00) runs the outer function, which defines fee and returns it. The outer function then finishes, but the returned fee function carries its enclosing variables with it: rate = 0.20 and cap = 5.00. A second call, make_fee_policy(rate=0.05, cap=1.00), creates a separate fee function with its own rate = 0.05 and cap = 1.00. Calling adult_fee(3) uses the first set of values and gives 0.6.](/lesson-images/python-2-intermediate/closure.svg)
+
+Closures are a neat way to make **configured** functions: write the general rule once, then create specific versions of it. In Module 3 you'll see that classes can do the same job, and when to choose each.
+
+#### 3. Changing an enclosing variable: nonlocal
+
+An inner function can **read** an enclosing variable, but if it **assigns** to it, Python makes a new local variable instead:
+
+\`\`\`python
+def make_ticket_counter():
+    number = 0
+    def next_ticket():
+        number += 1
+        return number
+    return next_ticket
+
+next_ticket = make_ticket_counter()
+next_ticket()
+\`\`\`
+
+\`\`\`text
+Traceback (most recent call last):
+  File "main.py", line 9, in <module>
+    next_ticket()
+    ~~~~~~~~~~~^^
+  File "main.py", line 4, in next_ticket
+    number += 1
+    ^^^^^^
+UnboundLocalError: cannot access local variable 'number' where it is not associated with a value
+\`\`\`
+
+\`number += 1\` assigns to \`number\`, so Python treats \`number\` as local to \`next_ticket\`, and the local one has no value yet. Declare it **\`nonlocal\`** to say "I mean the enclosing variable":
+
+\`\`\`python
+def make_ticket_counter(start=1):
+    number = start - 1
+    def next_ticket():
+        nonlocal number
+        number += 1
+        return f"T{number:03}"
+    return next_ticket
+
+next_ticket = make_ticket_counter()
+print(next_ticket(), next_ticket(), next_ticket())
+\`\`\`
+
+\`\`\`text
+T001 T002 T003
+\`\`\`
+
+Each counter keeps its own \`number\` between calls, without any global variable. (\`global\` does the same for module-level variables, but global variables that functions change are hard to follow, so avoid them.)
+
+#### 4. Decorators
+
+A **decorator** is a function that takes a function and returns a new function, usually one that does something extra around the original. Here's one that announces each call:
+
+\`\`\`python
+def announce(func):
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__name__} with {args} {kwargs}")
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} returned {result!r}")
+        return result
+    return wrapper
+
+def lend(title, member, days=14):
+    return f"{member} has {title} for {days} days"
+
+lend = announce(lend)
+lend("Beloved", "Amara", days=7)
+\`\`\`
+
+\`\`\`text
+Calling lend with ('Beloved', 'Amara') {'days': 7}
+lend returned 'Amara has Beloved for 7 days'
+\`\`\`
+
+Look at the pieces:
+
+- \`wrapper\` takes \`*args, **kwargs\`, so it accepts **any** arguments, and passes them all on to the original function unchanged. That's the pattern from lesson 2.1, and it means \`announce\` works with any function.
+- \`wrapper\` is a closure: it remembers \`func\`.
+- \`lend = announce(lend)\` replaces \`lend\` with the wrapper. Every call now goes through the wrapper, which calls the original.
+
+Python has a special syntax for that last line. Write \`@announce\` on the line above \`def\`:
+
+\`\`\`python
+@announce
+def renew(title, days=14):
+    return f"{title} renewed for {days} days"
+
+renew("The Hobbit")
+\`\`\`
+
+\`\`\`text
+Calling renew with ('The Hobbit',) {}
+renew returned 'The Hobbit renewed for 14 days'
+\`\`\`
+
+\`@announce\` above \`def renew\` means exactly \`renew = announce(renew)\`, straight after the definition. That's all a decorator is.
+
+![How a decorator wraps a function. Writing @announce above def renew is the same as renew = announce(renew). announce receives the original renew function and returns a new function called wrapper. When you call renew("The Hobbit"), you are really calling wrapper. The wrapper runs its extra code before (printing the call), calls the original renew with the same arguments, runs its extra code after (printing the result), and returns the original's result to the caller.](/lesson-images/python-2-intermediate/decorator.svg)
+
+#### 5. functools.wraps
+
+There's one problem. After decorating, the function's name and docstring belong to the wrapper:
+
+\`\`\`python
+@announce
+def due_date(days):
+    """Return a message about when a book is due."""
+    return f"Due in {days} days"
+
+print(due_date.__name__)
+print(due_date.__doc__)
+\`\`\`
+
+\`\`\`text
+wrapper
+None
+\`\`\`
+
+Debuggers, error messages, \`help()\` and testing tools would all show the wrong name. The fix is another decorator, **\`functools.wraps\`**, which copies the original's name, docstring and other details onto the wrapper. Always use it when you write a decorator:
+
+\`\`\`python
+import functools
+
+def announce(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+@announce
+def due_date(days):
+    """Return a message about when a book is due."""
+    return f"Due in {days} days"
+
+print(due_date.__name__)
+print(due_date.__doc__)
+print(due_date(14))
+\`\`\`
+
+\`\`\`text
+due_date
+Return a message about when a book is due.
+Calling due_date
+Due in 14 days
+\`\`\`
+
+#### 6. Decorators you'll use
+
+Here's a useful decorator of your own: one that counts how often a function is called. The count is stored as an attribute on the wrapper function, which works because functions are objects:
+
+\`\`\`python
+import functools
+
+def count_calls(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        wrapper.calls += 1
+        return func(*args, **kwargs)
+    wrapper.calls = 0
+    return wrapper
+
+@count_calls
+def search(word):
+    return word.lower()
+
+for word in ["Beloved", "Hobbit", "Achebe"]:
+    search(word)
+print(search.calls)
+\`\`\`
+
+\`\`\`text
+3
+\`\`\`
+
+And here are decorators from the standard library that you'll meet often:
+
+- **\`@functools.cache\`** remembers the result for each set of arguments, so a slow calculation runs only once per input. Module 7 uses it.
+- **\`@property\`**, **\`@classmethod\`** and **\`@staticmethod\`** change how methods in a class behave. They're the subject of lesson 3.2.
+- **\`@dataclass\`** writes the boring parts of a class for you. It comes in lesson 4.2.
+
+Libraries use decorators everywhere: \`@pytest.fixture\` in Module 6, and \`@app.get("/books")\` to define a web page in FastAPI, which you'll use in Python 3. Decorators that take their own arguments, like \`@app.get("/books")\`, need one more layer of functions. Python 3 shows you how to write them.
+
+**Try it:** write a decorator \`shout\` that makes any function which returns a string return it in upper case. Use \`functools.wraps\`, and test it on a function that returns a greeting.
+
+#### 7. Type hints
+
+So far, nothing in a function's definition says what kinds of values it expects. Does \`late_fee(days_late, rate)\` want a whole number of days? A string? A date? **Type hints**, also called **type annotations**, say so:
+
+\`\`\`python
+def late_fee(days_late: int, rate: float = 0.2) -> float:
+    return days_late * rate
+
+print(late_fee(3))
+\`\`\`
+
+\`\`\`text
+0.6000000000000001
+\`\`\`
+
+- \`days_late: int\` says the parameter should be an \`int\`.
+- \`rate: float = 0.2\` gives the type and then the default. Note the spaces around \`=\` when there's a type hint.
+- \`-> float\` says what the function returns. A function that returns nothing is marked \`-> None\`.
+
+You can annotate variables too, though you rarely need to, because tools work out the type from the value:
+
+\`\`\`python
+max_loans: int = 3
+waiting: list[str] = []
+\`\`\`
+
+**Types for collections.** Put the type of the items in square brackets:
+
+| Hint | Means |
+|---|---|
+| \`list[str]\` | a list of strings |
+| \`dict[str, int]\` | a dictionary with string keys and int values |
+| \`set[int]\` | a set of ints |
+| \`tuple[str, str, int]\` | a tuple of exactly a string, a string and an int |
+| \`tuple[int, ...]\` | a tuple of any number of ints |
+| \`str \\| None\` | a string, or \`None\` |
+| \`int \\| float\` | an int or a float |
+| \`Callable[[int], float]\` | a function that takes an int and returns a float |
+
+\`Callable\` comes from \`collections.abc\`: \`from collections.abc import Callable\`. The \`|\` for "or" works from Python 3.10. In older code you'll see \`Optional[str]\` and \`Union[int, float]\` from the \`typing\` module, which mean the same.
+
+**Type aliases.** When a type is long, or used in many places, give it a name with the \`type\` statement (Python 3.12 and later):
+
+\`\`\`python
+type Book = tuple[str, str, int]
+
+def titles(books: list[Book]) -> list[str]:
+    return [title for title, _, _ in books]
+
+print(titles([("Beloved", "Toni Morrison", 1987)]))
+\`\`\`
+
+\`\`\`text
+['Beloved']
+\`\`\`
+
+#### 8. Hints are not checked when the program runs
+
+This surprises many people: **Python ignores type hints when it runs your code**. They're notes for people and tools, not rules:
+
+\`\`\`python
+def late_fee(days_late: int, rate: float = 0.2) -> float:
+    return days_late * rate
+
+print(late_fee("3", rate=2))
+\`\`\`
+
+\`\`\`text
+33
+\`\`\`
+
+\`"3" * 2\` is \`"33"\`, string repetition, so the wrong argument type produced a wrong answer instead of an error. That's exactly the kind of bug a **type checker** catches. A type checker reads your code, without running it, and compares every call with the hints.
+
+**Pyright in VS Code.** The Python extension for VS Code includes **Pylance**, which is built on a type checker called **Pyright**. Turn its checking on in your settings:
+
+\`\`\`json
+"python.analysis.typeCheckingMode": "standard"
+\`\`\`
+
+Now the bad call is underlined in red as you type, with the message:
+
+\`\`\`text
+Argument of type "Literal['3']" cannot be assigned to parameter "days_late" of type "int" in function "late_fee"
+\`\`\`
+
+\`Literal['3']\` means "the exact string '3'": Pyright tracks values as precisely as it can.
+
+**From the terminal.** To check a whole project, for example before committing, install Pyright as a development dependency and run it:
+
+\`\`\`bash
+uv add --dev pyright
+uv run pyright fees.py
+\`\`\`
+
+\`\`\`text
+/home/kofi/shelf/fees.py
+  /home/kofi/shelf/fees.py:5:16 - error: Argument of type "Literal['3']" cannot be assigned to parameter "days_late" of type "int" in function "late_fee"
+    "Literal['3']" is not assignable to "int" (reportArgumentType)
+1 error, 0 warnings, 0 informations
+\`\`\`
+
+It shows the full path of the file, then the line and column (5:16), the problem, and the name of the rule in brackets.
+
+The first time you run it, Pyright downloads a few extra files it needs, which takes a moment. **mypy** is the other popular type checker. It works in much the same way, and many projects use it instead.
+
+**How much should you annotate?** A good habit is to add hints to the parameters and return value of every function you write, and let the tools work out the types inside. Hints make code easier to read, let VS Code suggest the right methods as you type, and catch a whole family of bugs for free. You don't have to annotate quick scripts or Try it exercises, and you can add hints to existing code a little at a time.
+
+#### 9. shelf version 4: typed functions
+
+Kofi adds type hints to shelf, and a fee policy made with a closure. He uses a type alias for a book, and \`Callable\` for the fee function:
+
+\`\`\`python
+"""shelf version 4: type hints and a fee policy."""
+
+from collections.abc import Callable
+
+type Book = tuple[str, str, int]
+type FeePolicy = Callable[[int], float]
+
+BOOKS: list[Book] = [
+    ("Things Fall Apart", "Chinua Achebe", 1958),
+    ("Beloved", "Toni Morrison", 1987),
+    ("The Hobbit", "J. R. R. Tolkien", 1937),
+]
+
+
+def make_fee_policy(rate: float, cap: float) -> FeePolicy:
+    """Return a function that works out the fee for a number of days late."""
+
+    def fee(days_late: int) -> float:
+        return round(min(max(days_late, 0) * rate, cap), 2)
+
+    return fee
+
+
+def find(books: list[Book], title: str) -> Book | None:
+    """Return the book with this title, or None if there isn't one."""
+    for book in books:
+        if book[0].lower() == title.lower():
+            return book
+    return None
+
+
+adult_fee = make_fee_policy(rate=0.20, cap=5.00)
+for days in (0, 3, 40):
+    print(f"{days} days late: {adult_fee(days):.2f}")
+
+book = find(BOOKS, "beloved")
+if book is not None:
+    title, author, year = book
+    print(f"Found: {title} by {author} ({year})")
+print(find(BOOKS, "Dune"))
+\`\`\`
+
+\`\`\`text
+0 days late: 0.00
+3 days late: 0.60
+40 days late: 5.00
+Found: Beloved by Toni Morrison (1987)
+None
+\`\`\`
+
+Because \`find\` returns \`Book | None\`, a type checker insists that you check for \`None\` before you unpack the result. If Kofi deleted the \`if book is not None:\` line, Pyright would report \`"None" is not iterable\` on the unpacking line: a crash waiting to happen when someone searches for a book the library doesn't have.
+
+#### Your turn
+
+1. Write \`make_multiplier(n)\` that returns a function which multiplies its argument by \`n\`. Make \`double\` and \`triple\` with it.
+2. Write a counter with \`nonlocal\` that counts down from a starting number and returns \`"Lift off!"\` when it reaches zero.
+3. Write a decorator \`twice\` that calls the decorated function two times. Use \`functools.wraps\`.
+4. Add type hints to three functions from your Python 1 projects. Turn on type checking in VS Code and fix anything it reports.
+5. Write a function with the hint \`-> str | None\` and call it in a way that makes Pyright complain. Then fix the call.
+
+#### Key points
+
+- Inner functions can read variables of the functions they're inside. Names are looked up Local, Enclosing, Global, then Built-in (LEGB).
+- A closure is an inner function that remembers the enclosing variables after the outer function has finished. Use closures to make configured functions.
+- Assigning to an enclosing variable needs \`nonlocal\`. Without it you get an \`UnboundLocalError\`.
+- A decorator takes a function and returns a new one. \`@deco\` above \`def f\` means \`f = deco(f)\`.
+- A wrapper takes \`*args, **kwargs\` and passes them on, so the decorator works with any function. Always use \`@functools.wraps(func)\`.
+- Type hints: \`def f(x: int, y: float = 0.2) -> float:\`. Collections: \`list[str]\`, \`dict[str, int]\`, \`tuple[str, int]\`. Or: \`str | None\`. Functions: \`Callable[[int], float]\`. Aliases: \`type Book = ...\`.
+- Python doesn't enforce hints when it runs. A type checker such as Pyright (in VS Code's Pylance) or mypy checks them without running the code.`,
+            lecture_notes: `#### Key points
+- LEGB: Local → Enclosing → Global → Built-in.
+- Closure: \`def outer(rate): def inner(x): return x * rate; return inner\`. The returned function remembers \`rate\`.
+- \`nonlocal name\` to assign to an enclosing variable (else \`UnboundLocalError\`). Avoid \`global\`.
+- Decorator: \`def deco(func): @functools.wraps(func) def wrapper(*args, **kwargs): ...; return func(*args, **kwargs); return wrapper\`.
+- \`@deco\` ≡ \`f = deco(f)\`. Without \`wraps\`, \`f.__name__\` becomes \`"wrapper"\` and the docstring is lost.
+- Standard decorators: \`@functools.cache\`, \`@property\`, \`@classmethod\`, \`@staticmethod\`, \`@dataclass\`.
+- Hints: \`x: int\`, \`y: float = 0.2\`, \`-> float\`, \`-> None\`. \`list[str]\`, \`dict[str, int]\`, \`tuple[str, str, int]\`, \`tuple[int, ...]\`, \`str | None\`, \`Callable[[int], float]\` (from \`collections.abc\`).
+- \`type Book = tuple[str, str, int]\` (Python 3.12+).
+- Hints are not enforced at run time: \`late_fee("3", rate=2)\` gives \`"33"\`.
+- Pyright: Pylance's \`"python.analysis.typeCheckingMode": "standard"\`, or \`uv run pyright\`. mypy is the alternative.
+
+#### Words to know
+- **LEGB rule:** the order Python looks up names: Local, Enclosing, Global, Built-in.
+- **Closure:** an inner function that remembers variables from the function it was created in.
+- **nonlocal:** a statement that lets an inner function assign to a variable of an enclosing function.
+- **Decorator:** a function that takes a function and returns a new function, applied with \`@\`.
+- **Wrapper:** the new function a decorator returns, which calls the original.
+- **Type hint (annotation):** a note in the code saying what type a variable, parameter or return value should be.
+- **Type checker:** a tool such as Pyright or mypy that checks type hints without running the code.
+- **Type alias:** a name for a type, such as \`Book\` for \`tuple[str, str, int]\`.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_02_03',
+            section_id: 'sec_pyi_02',
+            title: '2.3 Practice lab: functions in depth',
+            type: 'article',
+            summary: 'Eleven exercises on flexible functions: an average of anything, which calls work, ranking members, keyword-only settings, a command table, a validator factory, a running total, a checking decorator, your own cache, a bug the type checker finds and a pipeline of functions.',
+            implementation_tip: 'When a decorator confuses you, write out the long form, f = deco(f), and trace what each function returns.',
+            content: `### Practice lab: functions in depth
+
+This lab practises the skills from Module 2: flexible parameters, unpacking arguments, functions as values, lambdas, closures, \`nonlocal\`, decorators and type hints. Add type hints to every function you write in this lab, and keep the VS Code type checker on, so you get used to working with them.
+
+Do the exercises in VS Code. Exercise 10 needs the type checker, but you can do the rest in the ReactJav sandbox if you prefer. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: An average of anything.** Write \`average(*numbers)\` that returns the average of its arguments, or \`None\` when it's called with none. Call it with three numbers, with none, and with a list of numbers unpacked with \`*\`.
+
+\`\`\`text
+2.0
+None
+15.5
+\`\`\`
+
+(for \`average(1, 2, 3)\`, \`average()\` and the list \`[12, 19]\`)
+
+*Hint:* \`numbers\` is a tuple. An empty tuple is falsy.
+
+**Exercise 2: Which calls work?** Here's a function with several kinds of parameter. For each call, predict what it prints, or which error it raises. Then run them one at a time.
+
+\`\`\`python
+def f(a, b=2, *args, c, **kwargs):
+    print(a, b, args, c, kwargs)
+
+f(1, c=3)
+f(1, 2, 3, 4, c=5)
+f(1, c=3, d=4)
+f(1, 2, 3)
+f(c=3)
+\`\`\`
+
+*Hint:* \`c\` comes after \`*args\`, so it's keyword-only, and it has no default.
+
+**Exercise 3: Rank the members.** Sort these members by number of loans, most first, and by name when the number of loans is the same. Use one \`sorted\` call with a \`lambda\`.
+
+\`\`\`python
+members = [("Sam", 2), ("Amara", 5), ("Priya", 2), ("Tom", 0), ("Ola", 5)]
+\`\`\`
+
+\`\`\`text
+[('Amara', 5), ('Ola', 5), ('Priya', 2), ('Sam', 2), ('Tom', 0)]
+\`\`\`
+
+*Hint:* negate the number of loans in a tuple key.
+
+#### Core
+
+**Exercise 4: Make the settings keyword-only.** This function works, but a call such as \`search(BOOKS, "the", False, 1)\` is impossible to read. Change it so that \`match_case\` and \`limit\` must be passed by name, with defaults of \`False\` and \`None\`. Add type hints.
+
+\`\`\`python
+def search(books, word, match_case, limit):
+    if not match_case:
+        word = word.lower()
+    found = [b for b in books if word in (b if match_case else b.lower())]
+    return found[:limit]
+\`\`\`
+
+\`\`\`text
+['The Hobbit', 'The Hunger Games', 'Atlas of the Sky']
+['The Hobbit']
+[]
+\`\`\`
+
+(for \`BOOKS = ["The Hobbit", "Beloved", "The Hunger Games", "Atlas of the Sky"]\` and the calls \`search(BOOKS, "the")\`, \`search(BOOKS, "the", limit=1)\` and \`search(BOOKS, "THE", match_case=True)\`)
+
+*Hint:* a lone \`*\` in the parameter list.
+
+**Exercise 5: A command table.** Write a small program that manages a list of titles with commands typed by the user. Use a dispatch table: a dictionary that maps each command (\`add\`, \`list\`, \`count\`) to a function. The \`quit\` command ends the loop, and an unknown command prints a helpful message.
+
+\`\`\`text
+Command: add
+  Title: Beloved
+Command: add
+  Title: The Hobbit
+Command: count
+  2 titles
+Command: list
+  Beloved
+  The Hobbit
+Command: shelve
+  Unknown command. Try: add, list, count, quit
+Command: quit
+\`\`\`
+
+*Hint:* every function in the table should take the list of titles as its only argument, so you can call any of them the same way: \`COMMANDS[command](titles)\`.
+
+**Exercise 6: A validator factory.** Write \`make_length_check(low, high)\` that returns a function. The returned function takes a string and returns \`True\` if its length is from \`low\` to \`high\`. Use it to make a check for titles (1 to 60 characters) and one for member codes (exactly 6 characters).
+
+\`\`\`text
+True False
+True False
+\`\`\`
+
+(for the title checks on \`"Beloved"\` and \`""\`, then the code checks on \`"AM0042"\` and \`"AM42"\`)
+
+*Hint:* the inner function uses \`low\` and \`high\` from the enclosing function.
+
+**Exercise 7: A running total.** Write \`make_till()\` that returns a function. Each call to the returned function adds an amount to a running total and returns the new total. Two tills must keep separate totals.
+
+\`\`\`text
+1.5
+4.0
+10.0
+1.5
+\`\`\`
+
+(for \`till(1.5)\`, \`till(2.5)\`, \`other(10)\`, then \`till(-2.5)\`)
+
+*Hint:* \`nonlocal\`.
+
+**Exercise 8: A checking decorator.** Write a decorator \`positive_numbers\` that raises a \`ValueError\` if any positional argument that is a number is negative, before the function runs. Apply it to \`late_fee(days_late, rate)\`.
+
+\`\`\`text
+0.6000000000000001
+Traceback (most recent call last):
+  ...
+ValueError: late_fee: argument -3 must not be negative
+\`\`\`
+
+*Hint:* \`isinstance(arg, (int, float))\` tests whether \`arg\` is a number.
+
+#### Challenge
+
+**Exercise 9: Write your own cache.** Write a decorator \`remember\` that stores each result in a dictionary, keyed by the arguments, and returns the stored result instead of calling the function again. Test it on this deliberately slow function, which counts how many times it really runs:
+
+\`\`\`python
+runs = 0
+
+def fib(n):
+    global runs
+    runs += 1
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+\`\`\`
+
+Without a cache, \`fib(25)\` runs 242,785 times. With your decorator, how many times does it run? Then try the same with \`@functools.cache\`.
+
+*Hint:* \`args\` is a tuple, and tuples of numbers can be dictionary keys.
+
+**Exercise 10: Let the type checker find the bug.** Add type hints to these two functions. Then turn on type checking in VS Code and read what it reports about the last line. What would happen when this code runs with a member who isn't in the list? Fix it.
+
+\`\`\`python
+def find_member(members, code):
+    for name, member_code in members:
+        if member_code == code:
+            return name
+    return None
+
+
+def greeting(name):
+    return "Welcome back, " + name.upper()
+
+
+MEMBERS = [("Amara", "AM0042"), ("Sam", "SA0007")]
+print(greeting(find_member(MEMBERS, "ZZ0000")))
+\`\`\`
+
+*Hint:* \`find_member\` can return \`None\`. What does \`greeting\` do with \`None\`?
+
+**Exercise 11: A pipeline of functions.** Write \`compose(*funcs)\` that returns a single function which passes its argument through each function in turn, from left to right. Use it to build \`clean_title\`, which strips spaces, squashes repeated spaces into one, and puts the title in title case.
+
+\`\`\`text
+'Things Fall Apart'
+'The Hunger Games'
+\`\`\`
+
+(for \`clean_title("  things   fall apart ")\` and \`clean_title("THE HUNGER GAMES")\`)
+
+*Hint:* \`" ".join(text.split())\` squashes repeated spaces. Inside the composed function, loop over \`funcs\` and keep replacing the value.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+def average(*numbers: float) -> float | None:
+    """Return the average of the arguments, or None if there are none."""
+    if not numbers:
+        return None
+    return sum(numbers) / len(numbers)
+
+
+print(average(1, 2, 3))
+print(average())
+print(average(*[12, 19]))
+\`\`\`
+
+\`\`\`text
+2.0
+None
+15.5
+\`\`\`
+
+The hint on \`*numbers\` gives the type of **each** argument, so \`*numbers: float\` means "any number of floats". Inside the function, \`numbers\` is a tuple. \`average(*[12, 19])\` unpacks the list into two separate arguments; \`average([12, 19])\` would pass one list instead, and \`sum\` would fail.
+
+**Exercise 2**
+
+\`\`\`python
+def f(a, b=2, *args, c, **kwargs):
+    print(a, b, args, c, kwargs)
+
+f(1, c=3)
+f(1, 2, 3, 4, c=5)
+f(1, c=3, d=4)
+\`\`\`
+
+\`\`\`text
+1 2 () 3 {}
+1 2 (3, 4) 5 {}
+1 2 () 3 {'d': 4}
+\`\`\`
+
+The last two calls fail. \`f(1, 2, 3)\` raises \`TypeError: f() missing 1 required keyword-only argument: 'c'\`, because the \`3\` goes into \`args\`, not \`c\`. A keyword-only parameter without a default **must** be named. \`f(c=3)\` raises \`TypeError: f() missing 1 required positional argument: 'a'\`.
+
+**Exercise 3**
+
+\`\`\`python
+members = [("Sam", 2), ("Amara", 5), ("Priya", 2), ("Tom", 0), ("Ola", 5)]
+ranked = sorted(members, key=lambda m: (-m[1], m[0]))
+print(ranked)
+\`\`\`
+
+\`\`\`text
+[('Amara', 5), ('Ola', 5), ('Priya', 2), ('Sam', 2), ('Tom', 0)]
+\`\`\`
+
+Tuples compare item by item. \`-m[1]\` puts the biggest number of loans first; when two are equal, \`m[0]\` sorts by name, A to Z. You can't use \`reverse=True\` here, because that would also reverse the names.
+
+**Exercise 4**
+
+\`\`\`python
+def search(
+    books: list[str], word: str, *, match_case: bool = False, limit: int | None = None
+) -> list[str]:
+    """Return the titles containing word, at most limit of them."""
+    if not match_case:
+        word = word.lower()
+    found = [b for b in books if word in (b if match_case else b.lower())]
+    return found[:limit]
+
+
+BOOKS = ["The Hobbit", "Beloved", "The Hunger Games", "Atlas of the Sky"]
+print(search(BOOKS, "the"))
+print(search(BOOKS, "the", limit=1))
+print(search(BOOKS, "THE", match_case=True))
+\`\`\`
+
+\`\`\`text
+['The Hobbit', 'The Hunger Games', 'Atlas of the Sky']
+['The Hobbit']
+[]
+\`\`\`
+
+Now \`search(BOOKS, "the", False, 1)\` raises a \`TypeError\`, and every call has to say what its settings mean. When a definition is too long for one line, Ruff's formatter splits it as shown. \`limit: int | None = None\` says the limit is either a whole number or \`None\`, meaning no limit.
+
+**Exercise 5**
+
+\`\`\`python
+def add(titles: list[str]) -> None:
+    titles.append(input("  Title: ").strip())
+
+
+def show(titles: list[str]) -> None:
+    for title in titles:
+        print(" ", title)
+
+
+def count(titles: list[str]) -> None:
+    print(f"  {len(titles)} titles")
+
+
+COMMANDS = {"add": add, "list": show, "count": count}
+
+titles: list[str] = []
+while (command := input("Command: ").strip().lower()) != "quit":
+    if command in COMMANDS:
+        COMMANDS[command](titles)
+    else:
+        print("  Unknown command. Try:", ", ".join([*COMMANDS, "quit"]))
+\`\`\`
+
+\`\`\`text
+Command: add
+  Title: Beloved
+Command: add
+  Title: The Hobbit
+Command: count
+  2 titles
+Command: list
+  Beloved
+  The Hobbit
+Command: shelve
+  Unknown command. Try: add, list, count, quit
+Command: quit
+\`\`\`
+
+The function for \`list\` is called \`show\`, so it doesn't hide Python's built-in \`list\`. Because all three functions take the same argument, the loop calls any of them in the same way. \`[*COMMANDS, "quit"]\` unpacks the dictionary's keys into a new list, so the help message always matches the table. The walrus reads the command and tests it in one line.
+
+**Exercise 6**
+
+\`\`\`python
+from collections.abc import Callable
+
+
+def make_length_check(low: int, high: int) -> Callable[[str], bool]:
+    """Return a function that checks a string's length is from low to high."""
+
+    def check(text: str) -> bool:
+        return low <= len(text) <= high
+
+    return check
+
+
+title_ok = make_length_check(1, 60)
+code_ok = make_length_check(6, 6)
+print(title_ok("Beloved"), title_ok(""))
+print(code_ok("AM0042"), code_ok("AM42"))
+\`\`\`
+
+\`\`\`text
+True False
+True False
+\`\`\`
+
+Each call to \`make_length_check\` creates a new \`check\` function that remembers its own \`low\` and \`high\`. \`Callable[[str], bool]\` in the return hint means "a function that takes a string and returns a bool".
+
+**Exercise 7**
+
+\`\`\`python
+from collections.abc import Callable
+
+
+def make_till() -> Callable[[float], float]:
+    """Return a function that adds amounts to a running total."""
+    total = 0.0
+
+    def add(amount: float) -> float:
+        nonlocal total
+        total += amount
+        return total
+
+    return add
+
+
+till = make_till()
+other = make_till()
+print(till(1.5))
+print(till(2.5))
+print(other(10))
+print(till(-2.5))
+\`\`\`
+
+\`\`\`text
+1.5
+4.0
+10.0
+1.5
+\`\`\`
+
+\`nonlocal total\` lets \`add\` change the enclosing \`total\`. Without it, \`total += amount\` would raise an \`UnboundLocalError\`. Each till has its own \`total\`, so \`other(10)\` doesn't affect \`till\`.
+
+**Exercise 8**
+
+\`\`\`python
+import functools
+
+
+def positive_numbers(func):
+    """Raise ValueError if any positional number argument is negative."""
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        for arg in args:
+            if isinstance(arg, (int, float)) and arg < 0:
+                raise ValueError(f"{func.__name__}: argument {arg} must not be negative")
+        return func(*args, **kwargs)
+
+    return wrapper
+
+
+@positive_numbers
+def late_fee(days_late: int, rate: float) -> float:
+    return days_late * rate
+
+
+print(late_fee(3, 0.2))
+print(late_fee(-3, 0.2))
+\`\`\`
+
+\`\`\`text
+0.6000000000000001
+Traceback (most recent call last):
+  File "main.py", line 23, in <module>
+    print(late_fee(-3, 0.2))
+          ~~~~~~~~^^^^^^^^^
+  File "main.py", line 10, in wrapper
+    raise ValueError(f"{func.__name__}: argument {arg} must not be negative")
+ValueError: late_fee: argument -3 must not be negative
+\`\`\`
+
+The check runs **before** the original function, so a bad call never reaches it. Thanks to \`functools.wraps\`, \`func.__name__\` in the message is the real name, \`late_fee\`. Notice the traceback includes \`wrapper\`: decorated functions always add a line like this.
+
+**Exercise 9**
+
+\`\`\`python
+import functools
+
+
+def remember(func):
+    """Cache each result, keyed by the positional arguments."""
+    results = {}
+
+    @functools.wraps(func)
+    def wrapper(*args):
+        if args not in results:
+            results[args] = func(*args)
+        return results[args]
+
+    return wrapper
+
+
+runs = 0
+
+
+@remember
+def fib(n):
+    global runs
+    runs += 1
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+
+print(fib(25), "after", runs, "runs")
+
+runs = 0
+
+
+@functools.cache
+def fib2(n):
+    global runs
+    runs += 1
+    return n if n < 2 else fib2(n - 1) + fib2(n - 2)
+
+
+print(fib2(25), "after", runs, "runs")
+\`\`\`
+
+\`\`\`text
+75025 after 26 runs
+75025 after 26 runs
+\`\`\`
+
+With the cache, each value from \`fib(0)\` to \`fib(25)\` is worked out once: 26 runs instead of 242,785. That's the power of caching a function that calls itself with the same arguments over and over. The recursive calls inside \`fib\` use the name \`fib\`, which now refers to the wrapper, so they hit the cache too. \`functools.cache\` does the same job, also handles keyword arguments, and is well tested, so use it in real code. (This exercise needs \`global runs\` only to count the runs; it's not a pattern to copy.)
+
+**Exercise 10**
+
+\`\`\`python
+def find_member(members: list[tuple[str, str]], code: str) -> str | None:
+    """Return the name of the member with this code, or None."""
+    for name, member_code in members:
+        if member_code == code:
+            return name
+    return None
+
+
+def greeting(name: str) -> str:
+    return "Welcome back, " + name.upper()
+
+
+MEMBERS = [("Amara", "AM0042"), ("Sam", "SA0007")]
+name = find_member(MEMBERS, "ZZ0000")
+if name is None:
+    print("No member with that code")
+else:
+    print(greeting(name))
+\`\`\`
+
+\`\`\`text
+No member with that code
+\`\`\`
+
+With the hints in place, VS Code underlines the original last line, \`greeting(find_member(MEMBERS, "ZZ0000"))\`, with a message that \`str | None\` can't be assigned to the parameter \`name\` of type \`str\`. When it runs with an unknown code, \`find_member\` returns \`None\`, and \`None.upper()\` raises \`AttributeError: 'NoneType' object has no attribute 'upper'\`. The type checker found that crash without running anything. The fix handles the \`None\` case first; after the check, the type checker knows \`name\` must be a \`str\`.
+
+**Exercise 11**
+
+\`\`\`python
+from collections.abc import Callable
+
+
+def compose(*funcs: Callable[[str], str]) -> Callable[[str], str]:
+    """Return a function that applies funcs in order, left to right."""
+
+    def pipeline(value: str) -> str:
+        for func in funcs:
+            value = func(value)
+        return value
+
+    return pipeline
+
+
+def squash_spaces(text: str) -> str:
+    return " ".join(text.split())
+
+
+clean_title = compose(str.strip, squash_spaces, str.title)
+print(repr(clean_title("  things   fall apart ")))
+print(repr(clean_title("THE HUNGER GAMES")))
+\`\`\`
+
+\`\`\`text
+'Things Fall Apart'
+'The Hunger Games'
+\`\`\`
+
+\`compose\` collects any number of functions with \`*funcs\` and returns a closure that remembers them. Built-in methods such as \`str.strip\` and your own functions mix freely, because all of them are just functions from a string to a string. (\`squash_spaces\` already strips the ends, so \`str.strip\` isn't strictly needed. It's there to show three steps in a row.) \`repr\` shows the quotes, so you can see that no stray spaces are left.`,
+            lecture_notes: `#### Key points
+- \`*numbers: float\` hints each extra argument; \`numbers\` itself is a tuple. Unpack a list into a call with \`*\`.
+- A keyword-only parameter with no default must be named in every call.
+- Sort descending on one part of a tuple key by negating it; \`reverse=True\` would reverse every part.
+- A lone \`*\` makes the parameters after it keyword-only: use it for settings such as \`match_case\` and \`limit\`.
+- Dispatch tables work best when every function takes the same arguments.
+- Factories return configured closures; \`nonlocal\` lets them keep changing state.
+- A checking decorator runs before the original function, so bad calls never reach it.
+- Caching turns repeated recursive calls into a single call per input. In real code, use \`functools.cache\`.
+- Hints plus a type checker catch \`None\` slipping into code that expects a value. Check for \`None\` first.
+- \`compose(*funcs)\` chains functions; mix built-in methods like \`str.strip\` with your own.
+
+#### Words to know
+- **Factory function:** a function that creates and returns another function or object.
+- **Cache (memoise):** store results so that the same calculation isn't repeated.
+- **Recursion:** a function calling itself, as \`fib\` does.
+- **Pipeline:** a series of steps where each one's output is the next one's input.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_02_04',
+            section_id: 'sec_pyi_02',
+            title: '2.4 Module 2 quiz',
+            type: 'quiz',
+            summary: 'Five questions on functions in depth. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_06',
+                lesson_id: 'les_pyi_02_04',
+                question: 'In def report(books, *, sort="title"):, how must sort be passed?',
+                options: [
+                  'As the first argument, before books',
+                  'By keyword, such as sort="year"',
+                  'Only as a positional argument after books',
+                  'It can never be changed from "title"',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_07',
+                lesson_id: 'les_pyi_02_04',
+                question: 'What does sorted(books, key=lambda b: b[2]) sort by?',
+                options: [
+                  'The first item of each book',
+                  'The length of each book',
+                  'The third item of each book',
+                  'The order books were added',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_08',
+                lesson_id: 'les_pyi_02_04',
+                question: 'What is a closure?',
+                options: [
+                  'A function that closes files when it finishes running',
+                  'A class that has no methods of its own and only attributes',
+                  'The last line of a function, which returns the value',
+                  'An inner function that remembers values from the outer one',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_09',
+                lesson_id: 'les_pyi_02_04',
+                question: 'What does @timed above def f(): mean?',
+                options: [
+                  'f = timed(f)',
+                  'timed = f(timed)',
+                  'f is called whenever timed is',
+                  'f runs only once, then is deleted',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_10',
+                lesson_id: 'les_pyi_02_04',
+                question: 'What happens when you call late_fee("3", rate=2) on def late_fee(days: int, rate: int) -> int: return days * rate?',
+                options: [
+                  'Python raises a TypeError, because "3" isn’t an int as the hint says',
+                  'It returns "33", because hints aren’t checked when the code runs',
+                  'Python converts "3" to the number 3 and returns 6',
+                  'Pyright stops the program before the call can ever run at all',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_03',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 3: Classes, part 1',
+        position: 4,
+        lessons: [
+          {
+            id: 'les_pyi_03_01',
+            section_id: 'sec_pyi_03',
+            title: '3.1 Classes, objects and methods',
+            type: 'article',
+            summary: 'Define your own classes, create objects, and set their attributes in __init__. Write methods that use self, give objects a helpful __repr__, and learn the difference between class attributes and instance attributes. Understand that variables are names for objects, then give shelf Book and Member classes.',
+            implementation_tip: 'Always write a __repr__. When something goes wrong, printing an object that says Book(\'Beloved\', copies=2) is far more useful than <Book object at 0x...>.',
+            content: `### Classes, objects and methods
+
+So far, Kofi has stored each book as a tuple: \`("Beloved", "Toni Morrison", 1987)\`. That's fine for three values. But a library book has more than that: an ISBN, a number of copies, how many are on loan. Code full of \`book[3]\` and \`book[4]\` is hard to read and easy to get wrong. And the code that lends a book lives somewhere else entirely. A **class** solves both problems. It bundles the data about a thing together with the functions that work on it. In this lesson you'll define your own classes, create objects from them, and give them methods. Then Kofi turns books and members into proper objects.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Classes and objects
+
+You've been using objects all along. \`"beloved"\` is an object of the class \`str\`, and \`.upper()\` is one of its methods. \`[1, 2]\` is an object of the class \`list\`. A **class** is a blueprint for a kind of object. An **object**, also called an **instance**, is one particular thing made from that blueprint:
+
+\`\`\`python
+title = "beloved"
+print(type(title).__name__)
+print(title.upper())
+print(isinstance(title, str))
+\`\`\`
+
+\`\`\`text
+str
+BELOVED
+True
+\`\`\`
+
+Each object carries its own **data** (the string's characters) and shares its class's **behaviour** (methods such as \`upper\`). Writing your own class lets you create new kinds of object that fit your problem, such as books, members and loans.
+
+#### 2. Your first class
+
+Here's a class for a library book:
+
+\`\`\`python
+class Book:
+    """A book in the library."""
+
+    def __init__(self, title, author, year):
+        self.title = title
+        self.author = author
+        self.year = year
+
+
+beloved = Book("Beloved", "Toni Morrison", 1987)
+hobbit = Book("The Hobbit", "J. R. R. Tolkien", 1937)
+print(beloved.title)
+print(hobbit.author, hobbit.year)
+\`\`\`
+
+\`\`\`text
+Beloved
+J. R. R. Tolkien 1937
+\`\`\`
+
+Line by line:
+
+- **\`class Book:\`** starts the class. Class names use CapWords, following PEP 8.
+- **\`__init__\`** (said "dunder init", short for "double underscore") is the **initialiser**. Python calls it automatically when you create an object, and passes along the arguments you gave.
+- **\`self\`** is the new object being set up. Python passes it in for you as the first argument.
+- **\`self.title = title\`** creates an **attribute** called \`title\` on this object and stores the value in it. Attributes are the object's own variables.
+- **\`Book("Beloved", "Toni Morrison", 1987)\`** creates a new \`Book\` object, runs \`__init__\` on it, and gives it back.
+
+\`beloved\` and \`hobbit\` are two separate objects made from one class. Each has its own \`title\`, \`author\` and \`year\`:
+
+![One class, many objects. The class Book is the blueprint: it defines __init__, which sets title, author and year, and methods such as describe. Calling Book("Beloved", "Toni Morrison", 1987) creates one object with its own attributes: title "Beloved", author "Toni Morrison", year 1987. Calling Book("The Hobbit", "J. R. R. Tolkien", 1937) creates a second, separate object with its own values. Both objects share the methods defined in the class.](/lesson-images/python-2-intermediate/class-objects.svg)
+
+You read an attribute with a dot: \`beloved.title\`. You can also change it, as with any variable:
+
+\`\`\`python
+beloved.year = 1988
+print(beloved.year, hobbit.year)
+\`\`\`
+
+\`\`\`text
+1988 1937
+\`\`\`
+
+Changing \`beloved\` doesn't affect \`hobbit\`. Each object's attributes belong to that object.
+
+#### 3. Methods
+
+A **method** is a function defined inside a class. Its first parameter is always \`self\`, the object the method is called on:
+
+\`\`\`python
+class Book:
+    """A book in the library, with some copies that can be lent."""
+
+    def __init__(self, title, author, year, copies=1):
+        self.title = title
+        self.author = author
+        self.year = year
+        self.copies = copies
+        self.on_loan = 0
+
+    def describe(self):
+        return f"{self.title} by {self.author} ({self.year})"
+
+    def available(self):
+        return self.copies - self.on_loan
+
+    def lend(self):
+        if self.available() == 0:
+            return False
+        self.on_loan += 1
+        return True
+
+    def give_back(self):
+        if self.on_loan > 0:
+            self.on_loan -= 1
+
+
+hobbit = Book("The Hobbit", "J. R. R. Tolkien", 1937, copies=2)
+print(hobbit.describe())
+print(hobbit.lend(), hobbit.lend(), hobbit.lend())
+print("Available:", hobbit.available())
+hobbit.give_back()
+print("Available:", hobbit.available())
+\`\`\`
+
+\`\`\`text
+The Hobbit by J. R. R. Tolkien (1937)
+True True False
+Available: 0
+Available: 1
+\`\`\`
+
+When you call \`hobbit.lend()\`, Python passes \`hobbit\` as \`self\`. In fact \`hobbit.lend()\` is just a convenient way of writing \`Book.lend(hobbit)\`. That's why a method needs \`self\`: it's how the method knows **which** book to work on. Inside a method, \`self.available()\` calls another method of the same object.
+
+Notice that \`on_loan\` isn't a parameter. \`__init__\` can set up any attributes the object needs, with starting values. The object then keeps track of its own state: \`lend\` and \`give_back\` change \`on_loan\`, and \`available\` works out the answer from the current state.
+
+**Forgetting \`self\`** is the most common mistake with classes. Leave it out of a method's definition, and calling the method gives an error:
+
+\`\`\`python
+class Shelf:
+    def label():
+        return "Fiction"
+
+
+print(Shelf().label())
+\`\`\`
+
+\`\`\`text
+Traceback (most recent call last):
+  File "main.py", line 6, in <module>
+    print(Shelf().label())
+          ~~~~~~~~~~~~~^^
+TypeError: Shelf.label() takes 0 positional arguments but 1 was given
+\`\`\`
+
+"1 was given": the object itself was passed as \`self\`, but the method had no parameter to receive it. Forgetting \`self.\` inside a method is the other common mistake: \`title\` on its own is a local variable, while \`self.title\` is the attribute.
+
+**Try it:** add a method \`is_classic(self)\` that returns \`True\` for books published more than 50 years ago (use 2026 as the current year for now), and test it on two books.
+
+#### 4. Showing an object: __repr__
+
+Print an object of your own class, and you'll get something unhelpful:
+
+\`\`\`python
+class Member:
+    def __init__(self, name, code):
+        self.name = name
+        self.code = code
+
+
+print(Member("Amara", "AM0042"))
+\`\`\`
+
+\`\`\`text
+<__main__.Member object at 0x0000021D4C8A1D30>
+\`\`\`
+
+That's the class name and a memory address, which changes each run. Tell Python how to show your objects by defining **\`__repr__\`**, a special method that returns a string. A good \`__repr__\` looks like the code that would create the object:
+
+\`\`\`python
+class Member:
+    def __init__(self, name, code):
+        self.name = name
+        self.code = code
+
+    def __repr__(self):
+        return f"Member({self.name!r}, {self.code!r})"
+
+
+amara = Member("Amara", "AM0042")
+print(amara)
+print([amara, Member("Sam", "SA0007")])
+\`\`\`
+
+\`\`\`text
+Member('Amara', 'AM0042')
+[Member('Amara', 'AM0042'), Member('Sam', 'SA0007')]
+\`\`\`
+
+\`print\`, the Python prompt, lists, the debugger and error messages all use \`__repr__\`, so it makes your objects far easier to work with. \`!r\` shows each value with its quotes. Methods with double underscores, such as \`__init__\` and \`__repr__\`, are **special methods**: Python calls them for you at particular moments. Lesson 4.2 covers many more, including \`__str__\`, for a friendlier version for users.
+
+#### 5. Class attributes
+
+Attributes set on \`self\` belong to one object. Variables defined directly in the class body are **class attributes**: one value, shared by every object of the class:
+
+\`\`\`python
+class Book:
+    loan_days = 14  # a class attribute: the same for every book
+
+    def __init__(self, title):
+        self.title = title  # an instance attribute: one per book
+
+
+beloved = Book("Beloved")
+atlas = Book("Atlas")
+print(beloved.loan_days, atlas.loan_days, Book.loan_days)
+Book.loan_days = 21
+print(beloved.loan_days, atlas.loan_days)
+\`\`\`
+
+\`\`\`text
+14 14 14
+21 21
+\`\`\`
+
+When Python looks up \`beloved.loan_days\`, it checks the object's own attributes first, and then the class. So changing \`Book.loan_days\` changes it for every book. Use class attributes for constants and settings that every object shares.
+
+**The trap.** Assigning to a class attribute **through an object** creates a new instance attribute that hides the class one, for that object only:
+
+\`\`\`python
+atlas.loan_days = 7
+print(beloved.loan_days, atlas.loan_days, Book.loan_days)
+\`\`\`
+
+\`\`\`text
+21 7 21
+\`\`\`
+
+And never use a mutable value, such as a list, as a class attribute when you mean each object to have its own. It's the mutable-default trap from Python 1 again: one list, shared by every object. Create lists and dictionaries in \`__init__\` instead, with \`self.loans = []\`.
+
+#### 6. Objects are references
+
+Assigning an object to a new name doesn't copy it. Both names refer to the **same** object, exactly as with lists in Python 1:
+
+\`\`\`python
+class Book:
+    def __init__(self, title):
+        self.title = title
+        self.on_loan = 0
+
+
+a = Book("Beloved")
+b = a
+b.on_loan += 1
+print(a.on_loan)
+print(a is b)
+c = Book("Beloved")
+print(a is c, a == c)
+\`\`\`
+
+\`\`\`text
+1
+True
+False False
+\`\`\`
+
+\`a is c\` is \`False\`, because \`c\` is a different object, even though it has the same title. And \`a == c\` is also \`False\`: by default, \`==\` on your own objects means "the same object", like \`is\`. Lesson 4.2 shows how to define what "equal" means for your class with \`__eq__\`.
+
+#### 7. Objects working together
+
+Objects can hold other objects. A member can keep a list of the books they've borrowed, and a method can work with another object passed in as an argument:
+
+\`\`\`python
+class Book:
+    def __init__(self, title, copies=1):
+        self.title = title
+        self.copies = copies
+        self.on_loan = 0
+
+    def available(self):
+        return self.copies - self.on_loan
+
+
+class Member:
+    max_loans = 3
+
+    def __init__(self, name):
+        self.name = name
+        self.books = []
+
+    def borrow(self, book):
+        if len(self.books) >= self.max_loans:
+            return f"{self.name} already has {self.max_loans} books"
+        if book.available() == 0:
+            return f"{book.title} is not available"
+        book.on_loan += 1
+        self.books.append(book)
+        return f"{self.name} borrows {book.title}"
+
+
+hobbit = Book("The Hobbit")
+amara = Member("Amara")
+sam = Member("Sam")
+print(amara.borrow(hobbit))
+print(sam.borrow(hobbit))
+print([b.title for b in amara.books], hobbit.available())
+\`\`\`
+
+\`\`\`text
+Amara borrows The Hobbit
+The Hobbit is not available
+['The Hobbit'] 0
+\`\`\`
+
+The \`Member\` asks the \`Book\` whether it's available, and updates both objects. \`self.max_loans\` reads the class attribute, so the limit is in one place. This is the heart of **object-oriented programming**: each object looks after its own data, and objects cooperate by calling each other's methods.
+
+#### 8. shelf version 5: books and members
+
+Kofi rewrites shelf with classes and type hints. Books know how many copies are available; members know what they've borrowed; and lending and returning go through methods that keep both sides in step:
+
+\`\`\`python
+"""shelf version 5: Book and Member classes."""
+
+
+class Book:
+    """A book in the library, with one or more copies."""
+
+    def __init__(self, isbn: str, title: str, author: str, copies: int = 1) -> None:
+        self.isbn = isbn
+        self.title = title
+        self.author = author
+        self.copies = copies
+        self.on_loan = 0
+
+    def __repr__(self) -> str:
+        return f"Book({self.isbn!r}, {self.title!r}, {self.author!r}, copies={self.copies})"
+
+    def available(self) -> int:
+        return self.copies - self.on_loan
+
+
+class Member:
+    """A library member, who can borrow up to max_loans books."""
+
+    max_loans = 3
+
+    def __init__(self, code: str, name: str) -> None:
+        self.code = code
+        self.name = name
+        self.books: list[Book] = []
+
+    def __repr__(self) -> str:
+        return f"Member({self.code!r}, {self.name!r})"
+
+    def borrow(self, book: Book) -> bool:
+        """Borrow book if possible; return True if it worked."""
+        if len(self.books) >= self.max_loans or book.available() == 0:
+            return False
+        book.on_loan += 1
+        self.books.append(book)
+        return True
+
+    def give_back(self, book: Book) -> bool:
+        """Return book if this member has it; return True if it worked."""
+        if book not in self.books:
+            return False
+        self.books.remove(book)
+        book.on_loan -= 1
+        return True
+
+
+catalogue = [
+    Book("9780385474542", "Things Fall Apart", "Chinua Achebe", copies=2),
+    Book("9781400033416", "Beloved", "Toni Morrison"),
+    Book("9780547928227", "The Hobbit", "J. R. R. Tolkien"),
+]
+amara = Member("AM0042", "Amara")
+sam = Member("SA0007", "Sam")
+
+print(amara.borrow(catalogue[1]), sam.borrow(catalogue[1]))
+print(sam.borrow(catalogue[0]), sam.give_back(catalogue[2]))
+for book in catalogue:
+    print(f"{book.title:<18}{book.available()} of {book.copies} available")
+print(amara.books)
+\`\`\`
+
+\`\`\`text
+True False
+True False
+Things Fall Apart 1 of 2 available
+Beloved           0 of 1 available
+The Hobbit        1 of 1 available
+[Book('9781400033416', 'Beloved', 'Toni Morrison', copies=1)]
+\`\`\`
+
+Sam can't borrow Beloved, because Amara has the only copy, and can't return The Hobbit, because he never borrowed it. Notice the hint \`self.books: list[Book] = []\`: an empty list gives a type checker no clue about what will go in it, so the hint says it.
+
+There's still a weakness. Nothing stops someone writing \`book.copies = -5\`, or creating a book with an empty title. Lesson 3.2 shows how to protect an object's data with **properties**.
+
+#### Your turn
+
+1. Write a class \`Rectangle\` with \`width\` and \`height\` attributes and methods \`area\` and \`perimeter\`. Create two rectangles and print their areas.
+2. Add a \`__repr__\` to \`Rectangle\`, so that printing one shows \`Rectangle(3, 4)\`.
+3. Write a class \`Counter\` with a method \`increment\` and a method \`reset\`. Create two counters and show they count separately.
+4. Add a class attribute \`fine_per_day = 0.2\` to \`Member\`, and a method \`fine(days_late)\` that uses it.
+5. Add a method \`report(self)\` to shelf's \`Member\` that returns a line such as \`"Amara (AM0042) has 1 book: Beloved"\`.
+
+#### Key points
+
+- A class is a blueprint; an object (instance) is one thing made from it. \`type(x)\` and \`isinstance(x, C)\` tell you an object's class.
+- \`__init__(self, ...)\` sets up a new object. \`self.name = value\` creates an instance attribute.
+- A method is a function in a class. Its first parameter is \`self\`, the object it's called on: \`obj.method()\` means \`Class.method(obj)\`.
+- \`__repr__\` returns a string that shows the object, ideally like the code that creates it. \`print\`, lists and the debugger use it.
+- Class attributes, defined in the class body, are shared by every object. Instance attributes belong to one object.
+- Assigning through an object creates an instance attribute. Create mutable attributes in \`__init__\`, never as class attributes.
+- Names refer to objects; assignment doesn't copy. By default, \`==\` on your own objects is the same as \`is\`.
+- Objects can hold and work with other objects. Each object looks after its own data.`,
+            lecture_notes: `#### Key points
+- \`class Book:\` (CapWords). \`Book(...)\` creates an instance and calls \`__init__\`.
+- \`def __init__(self, title): self.title = title\` sets instance attributes.
+- Methods: \`def available(self): return self.copies - self.on_loan\`. \`obj.m()\` ≡ \`Class.m(obj)\`.
+- Forgetting \`self\` in a method definition → \`TypeError: ... takes 0 positional arguments but 1 was given\`.
+- \`__repr__\` → \`f"Book({self.title!r})"\`. Without it: \`<__main__.Book object at 0x...>\`.
+- Class attribute: \`loan_days = 14\` in the class body, shared. Lookup: instance first, then class.
+- \`obj.attr = x\` creates an instance attribute that hides the class attribute for that object.
+- Mutable state (\`self.books = []\`) belongs in \`__init__\`.
+- \`b = a\` → same object; \`a is b\`. Default \`==\` compares identity.
+- Hint empty collections: \`self.books: list[Book] = []\`.
+
+#### Words to know
+- **Class:** a blueprint that defines the data and behaviour of a kind of object.
+- **Object (instance):** one particular thing created from a class.
+- **Attribute:** a value stored on an object (instance attribute) or a class (class attribute).
+- **Method:** a function defined in a class, called on an object.
+- **self:** the conventional name for the object a method is called on.
+- **Initialiser:** \`__init__\`, the method that sets up a new object.
+- **Special method:** a method with double underscores, such as \`__init__\` or \`__repr__\`, that Python calls automatically.
+- **Object-oriented programming (OOP):** organising a program as objects that hold data and cooperate through methods.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_03_02',
+            section_id: 'sec_pyi_03',
+            title: '3.2 Properties, class methods and static methods',
+            type: 'article',
+            summary: 'Mark attributes as internal, and use properties to check values when they are set or to work out values on request. Write class methods as alternative constructors and static methods for helpers, and make shelf’s Book keep itself valid, including a real ISBN-13 check digit.',
+            implementation_tip: 'Set attributes through their properties in __init__ too (self.copies = copies). Then every new object is checked by the same code as later changes.',
+            content: `### Properties, class methods and static methods
+
+At the end of lesson 3.1, shelf had a weakness: any code could set \`book.copies = -5\`, and the object would happily store it. A good class protects its own data, so that its objects are always in a sensible state. In this lesson you'll learn Python's approach to "private" data, then use **properties** to check values as they're set and to work out values on demand. You'll also meet two other kinds of method: **class methods**, which give a class extra ways to create objects, and **static methods**, for helpers that belong with the class. Kofi uses all three to make shelf's books trustworthy.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Private by agreement
+
+Many languages let a class mark its data as private, so that no other code can touch it. Python doesn't. Its approach is often summed up as "we're all consenting adults here": instead of locks, it uses a **naming convention**. A name that starts with **one underscore** means "internal: please don't use this from outside the class":
+
+\`\`\`python
+class Book:
+    def __init__(self, title, copies):
+        self.title = title
+        self._copies = copies  # internal: change it through methods
+
+
+book = Book("Beloved", 2)
+print(book._copies)
+\`\`\`
+
+\`\`\`text
+2
+\`\`\`
+
+Python still lets you read \`book._copies\`, but the underscore warns you that you're reaching into the object's internals. Its author might rename or remove that attribute at any time. Tools respect the convention too: VS Code doesn't suggest \`_\` names from outside, and linters can flag their use.
+
+You'll also see names with **two** leading underscores, such as \`self.__copies\`. Python changes ("mangles") these names to include the class name, \`_Book__copies\`, so a subclass can't clash with them by accident. That's their only purpose. One underscore is what you normally want.
+
+#### 2. Properties: checking values as they're set
+
+Suppose Kofi wants \`copies\` to stay a plain attribute that code reads and sets as usual, \`book.copies = 3\`, but never to accept a negative number. You might think you need \`get_copies()\` and \`set_copies()\` methods. In Python, you don't. A **property** looks like an attribute from the outside, but runs a method when it's read or set:
+
+\`\`\`python
+class Book:
+    def __init__(self, title, copies=1):
+        self.title = title
+        self.copies = copies  # this runs the setter below
+
+    @property
+    def copies(self):
+        """The number of copies the library owns."""
+        return self._copies
+
+    @copies.setter
+    def copies(self, value):
+        if value < 0:
+            raise ValueError(f"copies must not be negative, not {value}")
+        self._copies = value
+
+
+book = Book("Beloved", 2)
+print(book.copies)
+book.copies = 3
+print(book.copies)
+book.copies = -5
+\`\`\`
+
+\`\`\`text
+2
+3
+Traceback (most recent call last):
+  File "main.py", line 23, in <module>
+    book.copies = -5
+    ^^^^^^^^^^^
+  File "main.py", line 15, in copies
+    raise ValueError(f"copies must not be negative, not {value}")
+ValueError: copies must not be negative, not -5
+\`\`\`
+
+How it works:
+
+- **\`@property\`** above a method named \`copies\` makes \`book.copies\` call that method, the **getter**. It returns the real value, stored in \`self._copies\`.
+- **\`@copies.setter\`** above a second method with the same name makes \`book.copies = value\` call it, the **setter**. It checks the value, then stores it.
+- In \`__init__\`, \`self.copies = copies\` goes through the setter too, so even a brand-new book is checked: \`Book("Beloved", -1)\` raises the same error.
+
+![How a property works. Code outside the class uses book.copies like an ordinary attribute. Reading book.copies calls the getter method, which returns the stored value self._copies. Writing book.copies = 3 calls the setter method, which checks the value first: a negative number raises ValueError, and a valid one is stored in self._copies. The underscore attribute holds the real data; the property is the checked doorway to it.](/lesson-images/python-2-intermediate/property.svg)
+
+The great advantage is that you can **start** with a plain attribute, and turn it into a property later when you need a check. Code that uses the class doesn't change at all: \`book.copies = 3\` works the same either way. That's why Python programmers don't write getter and setter methods "just in case".
+
+#### 3. Read-only and computed properties
+
+A property with no setter is **read-only**. Trying to set it raises an \`AttributeError\`. That's perfect for values the class works out itself, such as the number of copies available:
+
+\`\`\`python
+class Book:
+    def __init__(self, title, copies=1):
+        self.title = title
+        self.copies = copies
+        self._on_loan = 0
+
+    @property
+    def on_loan(self):
+        return self._on_loan
+
+    @property
+    def available(self):
+        return self.copies - self._on_loan
+
+    def lend(self):
+        if self.available == 0:
+            raise ValueError(f"no copies of {self.title} are available")
+        self._on_loan += 1
+
+
+book = Book("The Hobbit", copies=2)
+book.lend()
+print(book.on_loan, book.available)
+book.available = 10
+\`\`\`
+
+\`\`\`text
+1 1
+Traceback (most recent call last):
+  File "main.py", line 23, in <module>
+    book.available = 10
+    ^^^^^^^^^^^^^^
+AttributeError: property 'available' of 'Book' object has no setter
+\`\`\`
+
+Compare \`book.available\` with lesson 3.1's \`book.available()\`. As a property it reads like the fact it is, rather than an action. Use a property for a cheap value that describes the object; use a method for an action, or for slow work that the caller should know is happening.
+
+Now \`on_loan\` can only change through \`lend\`, which checks there's a copy to lend. The object can't get into an impossible state, such as more copies on loan than it owns. That's what **encapsulation** means: an object controls access to its own data, so it always stays valid.
+
+**Try it:** add a read-only property \`is_out\` to this \`Book\` that is \`True\` when every copy is on loan.
+
+#### 4. Class methods: other ways to create objects
+
+Kofi's catalogue comes from a spreadsheet, one book per line, like \`9781400033416;Beloved;Toni Morrison;2\`. He could split each line and call \`Book(...)\` everywhere he reads the file. It's neater for the class itself to know how to build a book from a line. That's a job for a **class method**:
+
+\`\`\`python
+class Book:
+    def __init__(self, isbn, title, author, copies=1):
+        self.isbn = isbn
+        self.title = title
+        self.author = author
+        self.copies = copies
+
+    def __repr__(self):
+        return f"Book({self.isbn!r}, {self.title!r}, {self.author!r}, copies={self.copies})"
+
+    @classmethod
+    def from_line(cls, line):
+        """Create a Book from a line such as '9781400033416;Beloved;Toni Morrison;2'."""
+        isbn, title, author, copies = line.strip().split(";")
+        return cls(isbn, title, author, int(copies))
+
+
+print(Book.from_line("9781400033416;Beloved;Toni Morrison;2\\n"))
+\`\`\`
+
+\`\`\`text
+Book('9781400033416', 'Beloved', 'Toni Morrison', copies=2)
+\`\`\`
+
+- **\`@classmethod\`** makes the method receive the **class** as its first argument instead of an object. By convention it's called **\`cls\`**.
+- You call it on the class: \`Book.from_line(...)\`. You don't need an object first.
+- \`cls(...)\` creates a new object of the class. Using \`cls\` rather than \`Book\` means it also creates the right kind of object for subclasses, which you'll meet in lesson 4.1.
+
+A class method used like this is called an **alternative constructor**. The standard library has many of them: \`dict.fromkeys(...)\` from lab 1.3, \`int.from_bytes(...)\`, and, in Module 8, \`datetime.fromisoformat(...)\`. Their names usually start with \`from_\`.
+
+#### 5. Static methods: helpers that belong with the class
+
+Sometimes a function is closely related to a class, but needs neither an object nor the class. Checking whether a string is a valid ISBN is a good example. Mark it with **\`@staticmethod\`**, and it gets no automatic first argument at all:
+
+\`\`\`python
+class Book:
+    @staticmethod
+    def valid_isbn(isbn):
+        """Return True if isbn is a valid 13-digit ISBN."""
+        if len(isbn) != 13 or not isbn.isdigit():
+            return False
+        total = sum(int(d) * (1 if i % 2 == 0 else 3) for i, d in enumerate(isbn))
+        return total % 10 == 0
+
+
+print(Book.valid_isbn("9781400033416"))
+print(Book.valid_isbn("9781400033417"))
+print(Book.valid_isbn("978-1400033416"))
+\`\`\`
+
+\`\`\`text
+True
+False
+False
+\`\`\`
+
+An ISBN-13's last digit is a **check digit**: multiply the digits alternately by 1 and 3, add them up, and the total must be a multiple of 10. One wrong digit, such as the final 7 in the second example, breaks the check. That catches typing mistakes.
+
+A static method is really just a function kept inside the class's namespace. Use one when the function only makes sense alongside the class, and you want to call it as \`Book.valid_isbn(...)\`. If it's useful more widely, a plain function in the same module is just as good.
+
+#### 6. The three kinds of method
+
+| | Instance method | Class method | Static method |
+|---|---|---|---|
+| Decorator | none | \`@classmethod\` | \`@staticmethod\` |
+| First parameter | \`self\`, the object | \`cls\`, the class | none |
+| Called on | an object: \`book.lend()\` | the class: \`Book.from_line(...)\` | either: \`Book.valid_isbn(...)\` |
+| Typical use | most methods: work with one object's data | alternative constructors | helpers that belong with the class |
+
+#### 7. Closure or class?
+
+In lesson 2.2, a closure made a configured fee function. A class can do the same job:
+
+\`\`\`python
+class FeePolicy:
+    def __init__(self, rate, cap):
+        self.rate = rate
+        self.cap = cap
+
+    def fee(self, days_late):
+        return round(min(days_late * self.rate, self.cap), 2)
+
+
+adult = FeePolicy(rate=0.20, cap=5.00)
+print(adult.fee(3), adult.fee(40))
+print(adult.rate)
+\`\`\`
+
+\`\`\`text
+0.6 5.0
+0.2
+\`\`\`
+
+Which is better? A closure is lighter when you need **one** behaviour with a few settings. A class wins when there's more than one method, when other code needs to read the settings (\`adult.rate\`), or when the state changes over time in ways you want to inspect. As a rule of thumb: start with a function, and reach for a class when you find yourself passing the same group of data around between several functions.
+
+#### 8. shelf version 6: books that check themselves
+
+Kofi combines everything: validated attributes, a computed property, an alternative constructor and an ISBN check. Lending now **raises errors** instead of returning \`False\`. An error is hard to ignore by accident, and it says what went wrong:
+
+\`\`\`python
+"""shelf version 6: a Book class that keeps itself valid."""
+
+
+class Book:
+    """A book in the library, with one or more copies."""
+
+    def __init__(self, isbn: str, title: str, author: str, copies: int = 1) -> None:
+        if not Book.valid_isbn(isbn):
+            raise ValueError(f"invalid ISBN: {isbn!r}")
+        if not title.strip():
+            raise ValueError("title must not be empty")
+        self.isbn = isbn
+        self.title = title.strip()
+        self.author = author.strip()
+        self._on_loan = 0
+        self.copies = copies
+
+    def __repr__(self) -> str:
+        return f"Book({self.isbn!r}, {self.title!r}, {self.author!r}, copies={self.copies})"
+
+    @property
+    def copies(self) -> int:
+        return self._copies
+
+    @copies.setter
+    def copies(self, value: int) -> None:
+        if value < self._on_loan:
+            raise ValueError(f"{self.title} has {self._on_loan} copies on loan")
+        self._copies = value
+
+    @property
+    def available(self) -> int:
+        return self._copies - self._on_loan
+
+    def lend(self) -> None:
+        if self.available == 0:
+            raise ValueError(f"no copies of {self.title} are available")
+        self._on_loan += 1
+
+    def give_back(self) -> None:
+        if self._on_loan == 0:
+            raise ValueError(f"no copies of {self.title} are on loan")
+        self._on_loan -= 1
+
+    @classmethod
+    def from_line(cls, line: str) -> "Book":
+        """Create a Book from a line: isbn;title;author;copies."""
+        isbn, title, author, copies = line.strip().split(";")
+        return cls(isbn, title, author, int(copies))
+
+    @staticmethod
+    def valid_isbn(isbn: str) -> bool:
+        """Return True if isbn is a valid 13-digit ISBN."""
+        if len(isbn) != 13 or not isbn.isdigit():
+            return False
+        total = sum(int(d) * (1 if i % 2 == 0 else 3) for i, d in enumerate(isbn))
+        return total % 10 == 0
+
+
+lines = [
+    "9780385474542;Things Fall Apart;Chinua Achebe;2",
+    "9781400033416;Beloved;Toni Morrison;1",
+    "9780547928228;The Hobbit;J. R. R. Tolkien;1",
+]
+catalogue = []
+for line in lines:
+    try:
+        catalogue.append(Book.from_line(line))
+    except ValueError as error:
+        print("Skipped:", error)
+
+beloved = catalogue[1]
+beloved.lend()
+print(f"{beloved.title}: {beloved.available} available")
+for action in (beloved.lend, lambda: setattr(beloved, "copies", 0)):
+    try:
+        action()
+    except ValueError as error:
+        print("Refused:", error)
+print(catalogue)
+\`\`\`
+
+\`\`\`text
+Skipped: invalid ISBN: '9780547928228'
+Beloved: 0 available
+Refused: no copies of Beloved are available
+Refused: Beloved has 1 copies on loan
+[Book('9780385474542', 'Things Fall Apart', 'Chinua Achebe', copies=2), Book('9781400033416', 'Beloved', 'Toni Morrison', copies=1)]
+\`\`\`
+
+Some details worth noticing:
+
+- \`self._on_loan = 0\` is set **before** \`self.copies = copies\`, because the setter compares the new value with \`_on_loan\`. Order matters in \`__init__\`.
+- The setter now refuses to set \`copies\` below the number on loan. If Kofi gives a copy away while it's out, shelf tells him.
+- The return hint \`-> "Book"\` is in quotes, because the name \`Book\` isn't fully defined yet while Python is still reading the class body. (Python 3.14 handles this without quotes, but the quotes work everywhere.)
+- The typing mistake in The Hobbit's ISBN (a final 8 instead of 7) is caught as the file is read, rather than causing confusion later.
+- \`setattr(beloved, "copies", 0)\` sets an attribute by name. It's used here only to make the assignment fit in a lambda; normally you'd just write \`beloved.copies = 0\`.
+
+Raising \`ValueError\` for every kind of problem works, but callers can't easily tell "no copies left" from "bad ISBN". Module 5 gives shelf its own exception classes, so that each problem has its own name.
+
+#### Your turn
+
+1. Add a property \`title\` to a class of your own, with a setter that strips spaces and refuses an empty title.
+2. Write a \`Temperature\` class that stores degrees Celsius, with a read-only property \`fahrenheit\`. Then add a setter for \`fahrenheit\` that converts and stores Celsius.
+3. Give a \`Member\` class a class method \`from_dict(cls, data)\` that creates a member from a dictionary such as \`{"code": "AM0042", "name": "Amara"}\`.
+4. Add a static method \`valid_code(code)\` to \`Member\` that checks the code is two capital letters followed by four digits.
+5. Try to break shelf version 6: create a book with copies set to -1, set \`copies\` below the number on loan, and give back a book that isn't on loan. Read each error.
+
+#### Key points
+
+- Python has no truly private attributes. A leading underscore, \`_name\`, means "internal, don't use from outside". Two underscores trigger name mangling, which you rarely need.
+- A property looks like an attribute but runs methods: \`@property\` for the getter, \`@name.setter\` for the setter. Store the real value in an underscore attribute.
+- Setters can check values and raise \`ValueError\`. Assigning through the property in \`__init__\` checks new objects too.
+- A property with no setter is read-only. Use read-only properties for values the object works out itself.
+- Encapsulation: an object controls changes to its own data, so it always stays valid.
+- \`@classmethod\` methods receive the class as \`cls\`. Use them as alternative constructors, such as \`from_line\`, and create the object with \`cls(...)\`.
+- \`@staticmethod\` methods receive no automatic argument. Use them for helpers that belong with the class.
+- Start with plain attributes; turn one into a property later when you need a check. The calling code doesn't change.`,
+            lecture_notes: `#### Key points
+- \`_name\`: internal by convention. \`__name\`: mangled to \`_Class__name\`.
+- Property: \`@property def copies(self): return self._copies\` + \`@copies.setter def copies(self, value): ...; self._copies = value\`.
+- \`self.copies = copies\` in \`__init__\` runs the setter, so new objects are checked.
+- No setter → read-only → \`AttributeError: property 'x' of 'C' object has no setter\`.
+- Property for a cheap fact (\`book.available\`); method for an action (\`book.lend()\`).
+- Order in \`__init__\` matters when a setter depends on another attribute.
+- \`@classmethod def from_line(cls, line): ...; return cls(...)\`. Call: \`Book.from_line(...)\`.
+- \`@staticmethod def valid_isbn(isbn): ...\` (no \`self\`, no \`cls\`).
+- ISBN-13 check digit: weights 1, 3, 1, 3, ...; total % 10 == 0.
+- Forward reference in a hint: \`-> "Book"\` (quotes) inside the class body.
+- Closure for one configured behaviour; class for several methods or inspectable state.
+
+#### Words to know
+- **Encapsulation:** keeping an object's data behind its methods and properties, so it always stays valid.
+- **Property:** an attribute whose reading and setting run methods (a getter and a setter).
+- **Getter / setter:** the methods that run when a property is read or set.
+- **Read-only property:** a property with no setter.
+- **Class method:** a method that receives the class (\`cls\`) instead of an object.
+- **Alternative constructor:** a class method, usually named \`from_...\`, that creates objects in another way.
+- **Static method:** a method that receives no automatic first argument.
+- **Check digit:** a digit calculated from the others, used to catch typing mistakes.
+- **Name mangling:** Python's renaming of \`__name\` attributes to \`_Class__name\`.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_03_03',
+            section_id: 'sec_pyi_03',
+            title: '3.3 Practice lab: classes',
+            type: 'article',
+            summary: 'Ten exercises on classes: a rectangle, class or instance attributes, a fines account, a temperature with properties, members that check themselves, finding the bugs, a reading list, counting objects, money in pence and a small library.',
+            implementation_tip: 'If a method doesn’t use self, ask whether it belongs in the class at all. It might be a static method, or a plain function.',
+            content: `### Practice lab: classes
+
+This lab practises the skills from Module 3: defining classes, \`__init__\` and \`self\`, methods, \`__repr__\`, class and instance attributes, properties, class methods and static methods. For every class, write a \`__repr__\` first. It makes every later test easier to read. Add type hints as you go.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: A rectangle.** Write a class \`Rectangle\` with \`width\` and \`height\`, methods \`area()\` and \`perimeter()\`, and a \`__repr__\`. Print a rectangle, its area and its perimeter.
+
+\`\`\`text
+Rectangle(3, 4.5)
+13.5 15.0
+\`\`\`
+
+*Hint:* the perimeter is \`2 * (width + height)\`.
+
+**Exercise 2: Class or instance?** Predict each line of output, then run it and explain any surprises.
+
+\`\`\`python
+class Shelf:
+    capacity = 30
+    labels = []
+
+    def __init__(self, name):
+        self.name = name
+
+a = Shelf("Fiction")
+b = Shelf("History")
+a.capacity = 40
+a.labels.append("A-F")
+print(a.capacity, b.capacity, Shelf.capacity)
+print(b.labels)
+\`\`\`
+
+*Hint:* one of these assignments creates a new attribute; the other changes an existing object.
+
+**Exercise 3: A fines account.** Write a class \`FinesAccount\` for a member's unpaid fines. \`add(amount)\` adds a fine, \`pay(amount)\` pays some off, and \`balance\` is a **read-only property**. Paying more than is owed raises a \`ValueError\`. Store amounts in pence (whole numbers) to avoid floating-point problems.
+
+\`\`\`text
+FinesAccount(balance=120)
+40
+Refused: can't pay 100p: only 40p is owed
+\`\`\`
+
+(for adding 60p and 60p, paying 80p, then trying to pay 100p)
+
+*Hint:* store the real value in \`self._balance\`.
+
+#### Core
+
+**Exercise 4: A temperature.** Write a class \`Temperature\` that stores degrees Celsius. Make \`celsius\` a property whose setter refuses anything below absolute zero, -273.15. Add a \`fahrenheit\` property with both a getter and a setter: setting it converts the value and stores it as Celsius.
+
+\`\`\`text
+20.0 68.0
+37.0 98.6
+Refused: -300 is below absolute zero
+\`\`\`
+
+*Hint:* the \`fahrenheit\` setter can simply assign to \`self.celsius\`, so the check happens in one place.
+
+**Exercise 5: Members that check themselves.** Write a \`Member\` class with \`code\` and \`name\`. Add:
+
+- a static method \`valid_code(code)\` that returns \`True\` for two capital letters followed by four digits, such as \`"AM0042"\`;
+- a check in \`__init__\` that raises \`ValueError\` for a bad code;
+- a class method \`from_dict(data)\` that creates a member from a dictionary.
+
+\`\`\`text
+Member('AM0042', 'Amara')
+True False False
+Refused: invalid member code: 'am42'
+\`\`\`
+
+*Hint:* \`code[:2].isalpha() and code[:2].isupper() and code[2:].isdigit()\`.
+
+**Exercise 6: Find the bugs.** This class has two bugs. Predict what goes wrong, run it, then fix it.
+
+\`\`\`python
+class ReadingList:
+    books = []
+
+    def __init__(self, owner):
+        self.owner = owner
+
+    def add(title):
+        self.books.append(title)
+
+
+amara = ReadingList("Amara")
+sam = ReadingList("Sam")
+amara.add("Beloved")
+sam.add("The Hobbit")
+print(amara.books)
+\`\`\`
+
+*Hint:* run it once to find the first bug. After you fix that, look at what \`amara.books\` prints.
+
+**Exercise 7: A reading list.** Build a proper \`ReadingList\` class. It holds (title, pages) pairs, with methods \`add(title, pages)\` and \`remove(title)\`, a read-only property \`total_pages\`, a method \`longest()\` that returns the title of the longest book, and a \`__repr__\`.
+
+\`\`\`text
+ReadingList('Amara', 3 books)
+1066
+The Hunger Games
+ReadingList('Amara', 2 books)
+\`\`\`
+
+(after adding Beloved 324, The Hobbit 310 and The Hunger Games 432, then removing The Hobbit)
+
+*Hint:* \`max(self._books, key=lambda b: b[1])\`.
+
+**Exercise 8: Counting objects.** Give a class \`Book\` a class attribute \`created = 0\` that counts how many books have been created. Increase it in \`__init__\`, and add a class method \`how_many()\` that returns it.
+
+\`\`\`text
+0
+3
+\`\`\`
+
+*Hint:* increase \`Book.created\`, not \`self.created\`. Why?
+
+#### Challenge
+
+**Exercise 9: Money in pence.** Write a class \`Money\` that stores an amount as a whole number of pence. Add a class method \`from_string(text)\` that accepts text such as \`"£12.50"\`, \`"12.5"\` or \`"7"\`, a property \`pounds\` that returns the amount as a float, a method \`add(other)\` that returns a new \`Money\`, and a \`__repr__\` that shows \`Money('£12.50')\`.
+
+\`\`\`text
+Money('£12.50')
+Money('£7.00')
+Money('£19.50') 19.5
+\`\`\`
+
+*Hint:* to avoid floating-point surprises, split the text on \`"."\`, and turn the pounds and the pence into whole numbers separately. Pad the pence on the right: "5" means 50p, not 5p.
+
+**Exercise 10: A small library.** Write a \`Library\` class that holds books and members in dictionaries keyed by ISBN and member code. Use simple \`Book\` and \`Member\` classes of your own, with a \`copies\` count on each book and a list of borrowed books on each member. Give \`Library\` these methods:
+
+- \`add_book(book)\` and \`join(member)\`;
+- \`lend(isbn, code)\`, which raises \`ValueError\` for an unknown book or member, or when no copies are left;
+- \`give_back(isbn, code)\`;
+- \`report()\`, which returns a list of lines.
+
+\`\`\`text
+Refused: no copies of Beloved left
+Refused: unknown member: 'ZZ0000'
+Beloved             0 of 1 available
+The Hobbit          1 of 2 available
+Amara: Beloved, The Hobbit
+Sam: none
+\`\`\`
+
+(for two books, Beloved with 1 copy and The Hobbit with 2, and two members; Amara borrows both books, Sam tries to borrow Beloved, and someone tries to lend with the code \`ZZ0000\`)
+
+*Hint:* \`lend\` looks things up with \`self.books.get(isbn)\` and raises an error if the result is \`None\`.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+class Rectangle:
+    def __init__(self, width: float, height: float) -> None:
+        self.width = width
+        self.height = height
+
+    def __repr__(self) -> str:
+        return f"Rectangle({self.width}, {self.height})"
+
+    def area(self) -> float:
+        return self.width * self.height
+
+    def perimeter(self) -> float:
+        return 2 * (self.width + self.height)
+
+
+r = Rectangle(3, 4.5)
+print(r)
+print(r.area(), r.perimeter())
+\`\`\`
+
+\`\`\`text
+Rectangle(3, 4.5)
+13.5 15.0
+\`\`\`
+
+\`area\` and \`perimeter\` could also be read-only properties, \`r.area\`, since they're cheap facts about the rectangle. Either is reasonable; what matters is being consistent within a class.
+
+**Exercise 2**
+
+\`\`\`python
+class Shelf:
+    capacity = 30
+    labels = []
+
+    def __init__(self, name):
+        self.name = name
+
+a = Shelf("Fiction")
+b = Shelf("History")
+a.capacity = 40
+a.labels.append("A-F")
+print(a.capacity, b.capacity, Shelf.capacity)
+print(b.labels)
+\`\`\`
+
+\`\`\`text
+40 30 30
+['A-F']
+\`\`\`
+
+\`a.capacity = 40\` **assigns**, so it creates a new instance attribute on \`a\` only. \`b\` and the class still see 30. \`a.labels.append(...)\` doesn't assign anything: it looks up \`labels\`, finds the class's single list, and changes that list. So \`b.labels\` shows the change too. The fix is to create \`self.labels = []\` in \`__init__\`.
+
+**Exercise 3**
+
+\`\`\`python
+class FinesAccount:
+    """Unpaid fines for one member, in pence."""
+
+    def __init__(self) -> None:
+        self._balance = 0
+
+    def __repr__(self) -> str:
+        return f"FinesAccount(balance={self._balance})"
+
+    @property
+    def balance(self) -> int:
+        return self._balance
+
+    def add(self, pence: int) -> None:
+        self._balance += pence
+
+    def pay(self, pence: int) -> None:
+        if pence > self._balance:
+            raise ValueError(f"can't pay {pence}p: only {self._balance}p is owed")
+        self._balance -= pence
+
+
+account = FinesAccount()
+account.add(60)
+account.add(60)
+print(account)
+account.pay(80)
+print(account.balance)
+try:
+    account.pay(100)
+except ValueError as error:
+    print("Refused:", error)
+\`\`\`
+
+\`\`\`text
+FinesAccount(balance=120)
+40
+Refused: can't pay 100p: only 40p is owed
+\`\`\`
+
+Because \`balance\` has no setter, \`account.balance = 0\` raises an \`AttributeError\`. The only ways to change it are \`add\` and \`pay\`, and \`pay\` can't take the balance below zero. Whole pence avoid rounding problems such as \`0.1 + 0.2\`.
+
+**Exercise 4**
+
+\`\`\`python
+class Temperature:
+    def __init__(self, celsius: float) -> None:
+        self.celsius = celsius
+
+    @property
+    def celsius(self) -> float:
+        return self._celsius
+
+    @celsius.setter
+    def celsius(self, value: float) -> None:
+        if value < -273.15:
+            raise ValueError(f"{value} is below absolute zero")
+        self._celsius = value
+
+    @property
+    def fahrenheit(self) -> float:
+        return round(self._celsius * 9 / 5 + 32, 2)
+
+    @fahrenheit.setter
+    def fahrenheit(self, value: float) -> None:
+        self.celsius = round((value - 32) * 5 / 9, 2)
+
+
+t = Temperature(20.0)
+print(t.celsius, t.fahrenheit)
+t.fahrenheit = 98.6
+print(t.celsius, t.fahrenheit)
+try:
+    t.celsius = -300
+except ValueError as error:
+    print("Refused:", error)
+\`\`\`
+
+\`\`\`text
+20.0 68.0
+37.0 98.6
+Refused: -300 is below absolute zero
+\`\`\`
+
+The \`fahrenheit\` setter converts and assigns to \`self.celsius\`, which goes through the Celsius setter, so the absolute-zero check lives in exactly one place. Only Celsius is stored; Fahrenheit is always worked out from it, so the two can never disagree.
+
+**Exercise 5**
+
+\`\`\`python
+class Member:
+    def __init__(self, code: str, name: str) -> None:
+        if not Member.valid_code(code):
+            raise ValueError(f"invalid member code: {code!r}")
+        self.code = code
+        self.name = name
+
+    def __repr__(self) -> str:
+        return f"Member({self.code!r}, {self.name!r})"
+
+    @staticmethod
+    def valid_code(code: str) -> bool:
+        """Return True for two capital letters then four digits, such as 'AM0042'."""
+        return (
+            len(code) == 6
+            and code[:2].isalpha()
+            and code[:2].isupper()
+            and code[2:].isdigit()
+        )
+
+    @classmethod
+    def from_dict(cls, data: dict[str, str]) -> "Member":
+        return cls(data["code"], data["name"])
+
+
+print(Member.from_dict({"code": "AM0042", "name": "Amara"}))
+print(Member.valid_code("SA0007"), Member.valid_code("S0007"), Member.valid_code("sa0007"))
+try:
+    Member("am42", "Sam")
+except ValueError as error:
+    print("Refused:", error)
+\`\`\`
+
+\`\`\`text
+Member('AM0042', 'Amara')
+True False False
+Refused: invalid member code: 'am42'
+\`\`\`
+
+The long condition is wrapped in brackets so it can be split over several lines, which is how Ruff's formatter lays out long expressions. Module 8 shows a much shorter way to check patterns like this, with a regular expression.
+
+**Exercise 6**
+
+The first run fails with \`TypeError: ReadingList.add() takes 1 positional argument but 2 were given\`: \`add\` is missing \`self\`. After adding \`self\`, the second bug shows: \`print(amara.books)\` gives \`['Beloved', 'The Hobbit']\`, because \`books\` is a class attribute, one list shared by every reading list. The fixed class:
+
+\`\`\`python
+class ReadingList:
+    def __init__(self, owner):
+        self.owner = owner
+        self.books = []
+
+    def add(self, title):
+        self.books.append(title)
+
+
+amara = ReadingList("Amara")
+sam = ReadingList("Sam")
+amara.add("Beloved")
+sam.add("The Hobbit")
+print(amara.books, sam.books)
+\`\`\`
+
+\`\`\`text
+['Beloved'] ['The Hobbit']
+\`\`\`
+
+**Exercise 7**
+
+\`\`\`python
+class ReadingList:
+    def __init__(self, owner: str) -> None:
+        self.owner = owner
+        self._books: list[tuple[str, int]] = []
+
+    def __repr__(self) -> str:
+        return f"ReadingList({self.owner!r}, {len(self._books)} books)"
+
+    def add(self, title: str, pages: int) -> None:
+        self._books.append((title, pages))
+
+    def remove(self, title: str) -> None:
+        self._books = [b for b in self._books if b[0] != title]
+
+    @property
+    def total_pages(self) -> int:
+        return sum(pages for _, pages in self._books)
+
+    def longest(self) -> str | None:
+        if not self._books:
+            return None
+        return max(self._books, key=lambda b: b[1])[0]
+
+
+reading = ReadingList("Amara")
+reading.add("Beloved", 324)
+reading.add("The Hobbit", 310)
+reading.add("The Hunger Games", 432)
+print(reading)
+print(reading.total_pages)
+print(reading.longest())
+reading.remove("The Hobbit")
+print(reading)
+\`\`\`
+
+\`\`\`text
+ReadingList('Amara', 3 books)
+1066
+The Hunger Games
+ReadingList('Amara', 2 books)
+\`\`\`
+
+\`remove\` rebuilds the list without the matching title, which also works if the title isn't there. \`longest\` returns \`None\` for an empty list instead of letting \`max\` raise an error, and its hint, \`str | None\`, warns callers to check.
+
+**Exercise 8**
+
+\`\`\`python
+class Book:
+    created = 0
+
+    def __init__(self, title: str) -> None:
+        self.title = title
+        Book.created += 1
+
+    @classmethod
+    def how_many(cls) -> int:
+        return cls.created
+
+
+print(Book.how_many())
+books = [Book("Beloved"), Book("The Hobbit"), Book("Atlas")]
+print(Book.how_many())
+\`\`\`
+
+\`\`\`text
+0
+3
+\`\`\`
+
+\`self.created += 1\` would read the class's value, add 1, and then **assign** the result to a new instance attribute on that book. The class's count would stay at 0. \`Book.created += 1\` changes the class attribute itself.
+
+**Exercise 9**
+
+\`\`\`python
+class Money:
+    """An amount of money, stored as whole pence."""
+
+    def __init__(self, pence: int) -> None:
+        self._pence = pence
+
+    def __repr__(self) -> str:
+        return f"Money('£{self._pence // 100}.{self._pence % 100:02}')"
+
+    @classmethod
+    def from_string(cls, text: str) -> "Money":
+        """Create Money from text such as '£12.50', '12.5' or '7'."""
+        pounds, _, pence = text.strip().lstrip("£").partition(".")
+        return cls(int(pounds) * 100 + int(pence.ljust(2, "0")[:2]))
+
+    @property
+    def pounds(self) -> float:
+        return self._pence / 100
+
+    def add(self, other: "Money") -> "Money":
+        return Money(self._pence + other._pence)
+
+
+a = Money.from_string("£12.50")
+b = Money.from_string("7")
+print(a)
+print(b)
+total = a.add(b)
+print(total, total.pounds)
+\`\`\`
+
+\`\`\`text
+Money('£12.50')
+Money('£7.00')
+Money('£19.50') 19.5
+\`\`\`
+
+\`partition(".")\` splits the text at the first dot into three parts, and gives empty strings when there's no dot, so \`"7"\` becomes \`("7", "", "")\`. \`pence.ljust(2, "0")\` pads the pence on the right, so \`"5"\` becomes \`"50"\` and \`""\` becomes \`"00"\`. No floats are involved until you ask for \`pounds\`. \`add\` returns a **new** object instead of changing \`self\`, like adding two numbers does. Inside \`Money\`, reading \`other._pence\` is fine: the underscore means "internal to the class", and this code is inside the class. Lesson 4.2 shows how to make \`a + b\` work directly.
+
+**Exercise 10**
+
+\`\`\`python
+class Book:
+    def __init__(self, isbn: str, title: str, copies: int = 1) -> None:
+        self.isbn = isbn
+        self.title = title
+        self.copies = copies
+
+
+class Member:
+    def __init__(self, code: str, name: str) -> None:
+        self.code = code
+        self.name = name
+        self.books: list[Book] = []
+
+
+class Library:
+    def __init__(self) -> None:
+        self.books: dict[str, Book] = {}
+        self.members: dict[str, Member] = {}
+
+    def add_book(self, book: Book) -> None:
+        self.books[book.isbn] = book
+
+    def join(self, member: Member) -> None:
+        self.members[member.code] = member
+
+    def _find(self, isbn: str, code: str) -> tuple[Book, Member]:
+        book = self.books.get(isbn)
+        if book is None:
+            raise ValueError(f"unknown ISBN: {isbn!r}")
+        member = self.members.get(code)
+        if member is None:
+            raise ValueError(f"unknown member: {code!r}")
+        return book, member
+
+    def lend(self, isbn: str, code: str) -> None:
+        book, member = self._find(isbn, code)
+        if book.copies == 0:
+            raise ValueError(f"no copies of {book.title} left")
+        book.copies -= 1
+        member.books.append(book)
+
+    def give_back(self, isbn: str, code: str) -> None:
+        book, member = self._find(isbn, code)
+        member.books.remove(book)
+        book.copies += 1
+
+    def report(self) -> list[str]:
+        lines = []
+        for book in self.books.values():
+            out = sum(m.books.count(book) for m in self.members.values())
+            lines.append(f"{book.title:<20}{book.copies} of {book.copies + out} available")
+        for m in self.members.values():
+            titles = ", ".join(b.title for b in m.books) or "none"
+            lines.append(f"{m.name}: {titles}")
+        return lines
+
+
+library = Library()
+library.add_book(Book("9781400033416", "Beloved"))
+library.add_book(Book("9780547928227", "The Hobbit", copies=2))
+library.join(Member("AM0042", "Amara"))
+library.join(Member("SA0007", "Sam"))
+library.lend("9781400033416", "AM0042")
+library.lend("9780547928227", "AM0042")
+for isbn, code in [("9781400033416", "SA0007"), ("9780547928227", "ZZ0000")]:
+    try:
+        library.lend(isbn, code)
+    except ValueError as error:
+        print("Refused:", error)
+print(*library.report(), sep="\\n")
+\`\`\`
+
+\`\`\`text
+Refused: no copies of Beloved left
+Refused: unknown member: 'ZZ0000'
+Beloved             0 of 1 available
+The Hobbit          1 of 2 available
+Amara: Beloved, The Hobbit
+Sam: none
+\`\`\`
+
+\`_find\` is an internal helper (note the underscore) that both \`lend\` and \`give_back\` use, so the "unknown book or member" checks are written once. It returns a tuple, which the callers unpack. In this simple design, \`copies\` counts the copies on the shelf, so \`report\` adds back the ones out on loan. In lesson 3.2's version, the book kept track of both numbers itself, which is cleaner. Deciding which object is responsible for which data is the main design question in object-oriented code.`,
+            lecture_notes: `#### Key points
+- Write \`__repr__\` first: every test and debugging session becomes easier to read.
+- Assigning through an object creates an instance attribute; calling a method on a shared class attribute (such as \`.append\`) changes it for everyone.
+- Store money in whole pence (or use \`decimal\`) to avoid floating-point surprises.
+- Let one setter hold each check, and route other setters through it.
+- Validate in \`__init__\` so invalid objects can't be created at all.
+- Counting instances: change \`ClassName.count\`, not \`self.count\`.
+- Methods that combine two objects of the same class can return a new object, as numbers do.
+- A helper such as \`_find\` keeps repeated lookups and checks in one place.
+- Decide which object is responsible for each piece of data; that's the core of class design.
+
+#### Words to know
+- **Invariant:** a rule that must always hold for an object, such as "the balance is never negative".
+- **Validation:** checking that values are acceptable before storing them.
+- **Responsibility:** the data and behaviour that a particular class looks after.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_03_04',
+            section_id: 'sec_pyi_03',
+            title: '3.4 Module 3 quiz',
+            type: 'quiz',
+            summary: 'Five questions on classes, properties and class methods. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_11',
+                lesson_id: 'les_pyi_03_04',
+                question: 'When is __init__ called?',
+                options: [
+                  'When an object is printed',
+                  'Each time any method is called',
+                  'When the class is defined',
+                  'When a new object is created',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_12',
+                lesson_id: 'les_pyi_03_04',
+                question: 'loan_days = 14 is written in the class body of Book. What is it?',
+                options: [
+                  'A class attribute shared by every Book',
+                  'A local variable of the __init__ method',
+                  'An instance attribute that each Book copies',
+                  'A constant that can’t be changed anywhere',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_13',
+                lesson_id: 'les_pyi_03_04',
+                question: 'What is a property for?',
+                options: [
+                  'Making a method run faster by caching it',
+                  'Running code when an attribute is read or set',
+                  'Stopping a class from having subclasses',
+                  'Deleting attributes that are no longer needed',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_14',
+                lesson_id: 'les_pyi_03_04',
+                question: 'What does a class method receive as its first argument?',
+                options: [
+                  'The object, as self',
+                  'Nothing at all',
+                  'The class, as cls',
+                  'The module the class is in',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_15',
+                lesson_id: 'les_pyi_03_04',
+                question: 'b = a, where a is a Book. What is true?',
+                options: [
+                  'b is a copy, so changing b doesn’t change a',
+                  'b is None until b is given its own __init__',
+                  'b is a new Book with the same title as a',
+                  'a and b are two names for the same object',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_04',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 4: Classes, part 2',
+        position: 5,
+        lessons: [
+          {
+            id: 'les_pyi_04_01',
+            section_id: 'sec_pyi_04',
+            title: '4.1 Inheritance and composition',
+            type: 'article',
+            summary: 'Create subclasses that inherit from a parent class, override and extend methods with super(), and see how the method resolution order works. Use polymorphism and duck typing, define abstract base classes, and learn when composition ("has a") is a better design than inheritance ("is a").',
+            implementation_tip: 'Before you inherit, say the sentence out loud: "a Game is an Item" sounds right; "a Library is a list" doesn’t. If it sounds wrong, use composition.',
+            content: `### Inheritance and composition
+
+The library has started lending more than books. A volunteer donated some audiobooks on USB sticks, and the centre has a few board games. They all have a title, a number of copies and a way to be lent. But audiobooks can only be borrowed for 7 days, and games are described differently. Copying the whole \`Book\` class twice and changing a few lines would work, until someone fixes a bug in one copy and forgets the others. This lesson shows two ways to share code between classes. **Inheritance** builds a new class as a special kind of an existing one. **Composition** builds a class out of other objects. You'll learn when to use each, and how abstract base classes set rules for a family of classes.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Inheritance: a special kind of thing
+
+Put a class name in brackets after a new class's name, and the new class **inherits** everything from it:
+
+\`\`\`python
+class Item:
+    loan_days = 14
+
+    def __init__(self, title, copies=1):
+        self.title = title
+        self.copies = copies
+
+    def describe(self):
+        return f"{self.title} ({self.copies} copies, {self.loan_days}-day loan)"
+
+
+class Game(Item):
+    pass
+
+
+chess = Game("Chess", copies=2)
+print(chess.describe())
+print(isinstance(chess, Game), isinstance(chess, Item))
+print(issubclass(Game, Item))
+\`\`\`
+
+\`\`\`text
+Chess (2 copies, 14-day loan)
+True True
+True
+\`\`\`
+
+\`Game\` is a **subclass** (or **child class**) of \`Item\`, and \`Item\` is the **superclass** (or **parent class**, or **base class**). \`Game\` has no code of its own (\`pass\` means "nothing here"), yet it has \`__init__\`, \`describe\` and \`loan_days\`, all inherited from \`Item\`. A \`Game\` object is also an \`Item\`, so \`isinstance(chess, Item)\` is \`True\`.
+
+Inheritance describes an **"is a"** relationship: a game **is a** library item. Use it only when that sentence is true.
+
+#### 2. Overriding: doing things differently
+
+A subclass can **override** anything it inherits, by defining something with the same name. Python looks for a name on the object first, then its class, then the parent class, and so on up. The first match wins:
+
+\`\`\`python
+class Audiobook(Item):
+    loan_days = 7
+
+    def describe(self):
+        return "Audiobook: " + super().describe()
+
+
+talk = Audiobook("Things Fall Apart")
+print(talk.describe())
+print(Item("Beloved").describe())
+\`\`\`
+
+\`\`\`text
+Audiobook: Things Fall Apart (1 copies, 7-day loan)
+Beloved (1 copies, 14-day loan)
+\`\`\`
+
+Two things happened:
+
+- \`loan_days = 7\` overrides the class attribute. \`Item.describe\` uses \`self.loan_days\`, and for an audiobook, \`self\` is an \`Audiobook\`, so it finds 7. Notice that the parent's method automatically used the child's value.
+- \`describe\` is overridden, but the new version calls **\`super().describe()\`**, the parent's version, and adds to its result. \`super()\` means "the parent class, for this object". Extending the parent's behaviour like this, rather than copying it, keeps the shared part in one place.
+
+#### 3. Extending __init__ with super()
+
+Most subclasses need extra attributes. Override \`__init__\`, and call \`super().__init__(...)\` to let the parent set up its own part first:
+
+\`\`\`python
+class Audiobook(Item):
+    loan_days = 7
+
+    def __init__(self, title, narrator, hours, copies=1):
+        super().__init__(title, copies)
+        self.narrator = narrator
+        self.hours = hours
+
+    def describe(self):
+        return f"{super().describe()}, read by {self.narrator}, {self.hours} hours"
+
+
+talk = Audiobook("Beloved", "Toni Morrison", 11.5)
+print(talk.describe())
+print(talk.title, talk.copies)
+\`\`\`
+
+\`\`\`text
+Beloved (1 copies, 7-day loan), read by Toni Morrison, 11.5 hours
+Beloved 1
+\`\`\`
+
+If you forget \`super().__init__(...)\`, the parent's \`__init__\` never runs, and the object has no \`title\` or \`copies\`. The error appears later, as an \`AttributeError\`, far from the real mistake. So whenever a subclass defines \`__init__\`, its first line is almost always a call to \`super().__init__\`.
+
+#### 4. Family trees and the MRO
+
+Every class in Python ultimately inherits from a built-in class called **\`object\`**. That's where default methods such as \`__repr__\` and \`__eq__\` come from. The order in which Python searches the classes for a name is the **method resolution order** (MRO). You can see it:
+
+\`\`\`python
+print([cls.__name__ for cls in Audiobook.__mro__])
+\`\`\`
+
+\`\`\`text
+['Audiobook', 'Item', 'object']
+\`\`\`
+
+![A family of library item classes. At the top is object, which every Python class inherits from. Below it is Item, the base class, which defines title, copies, loan_days = 14 and describe(). Three subclasses inherit from Item: Book adds author; Audiobook adds narrator and hours and overrides loan_days with 7; Game adds players and overrides describe(). Looking up talk.loan_days on an Audiobook searches Audiobook first, finds 7, and stops. Looking up talk.copies isn't found in Audiobook, so the search continues up to Item.](/lesson-images/python-2-intermediate/inheritance-tree.svg)
+
+Python also allows a class to have more than one parent, \`class C(A, B):\`, called **multiple inheritance**. It's occasionally useful for small "mixin" classes that add one feature, but it makes code much harder to follow, so avoid it until you have a clear need. Deep family trees, more than two or three levels, are a warning sign too.
+
+#### 5. Polymorphism and duck typing
+
+Here's the real payoff. Code that works with \`Item\` objects works with **any** subclass, and each object uses its own version of each method:
+
+\`\`\`python
+class Game(Item):
+    def __init__(self, title, players, copies=1):
+        super().__init__(title, copies)
+        self.players = players
+
+    def describe(self):
+        return f"Game: {self.title} for {self.players} players"
+
+
+items = [Item("Beloved"), Audiobook("Atlas", "Kofi Mensah", 6), Game("Chess", "2")]
+for item in items:
+    print(item.describe())
+\`\`\`
+
+\`\`\`text
+Beloved (1 copies, 14-day loan)
+Atlas (1 copies, 7-day loan), read by Kofi Mensah, 6 hours
+Game: Chess for 2 players
+\`\`\`
+
+The loop calls \`describe()\` without knowing or checking what kind of item each one is. One piece of code, many forms of behaviour: that's **polymorphism**. To add a new kind of item, you write a new subclass, and the loop doesn't change at all.
+
+Python takes this further. The loop doesn't actually need the objects to be \`Item\`s: **any** object with a \`describe\` method would do. This is called **duck typing**, from the saying "if it walks like a duck and quacks like a duck, it's a duck". Python cares about what an object can **do**, not what class it is. You've relied on it already: \`for\` works with lists, strings, dictionaries and files, because they can all be looped over.
+
+#### 6. Abstract base classes: setting the rules
+
+Kofi wants every kind of item to say how long it can be borrowed, and to describe itself. But a plain \`Item\` shouldn't exist on its own: every real item is a book, an audiobook or a game. An **abstract base class** (ABC) expresses this. It's a class that can't be used directly, and that lists methods every subclass **must** provide:
+
+\`\`\`python
+from abc import ABC, abstractmethod
+
+
+class Item(ABC):
+    def __init__(self, title, copies=1):
+        self.title = title
+        self.copies = copies
+
+    @abstractmethod
+    def describe(self):
+        """Return a one-line description of the item."""
+
+
+class Game(Item):
+    def describe(self):
+        return f"Game: {self.title}"
+
+
+print(Game("Chess").describe())
+Item("Mystery")
+\`\`\`
+
+\`\`\`text
+Game: Chess
+Traceback (most recent call last):
+  File "main.py", line 20, in <module>
+    Item("Mystery")
+    ~~~~^^^^^^^^^^^
+TypeError: Can't instantiate abstract class Item without an implementation for abstract method 'describe'
+\`\`\`
+
+- Inheriting from **\`ABC\`** marks the class as abstract.
+- **\`@abstractmethod\`** marks a method that subclasses must override. Its body is usually just a docstring.
+- Python refuses to create an object from a class that still has abstract methods. That applies to \`Item\` itself, **and** to any subclass that forgets to implement \`describe\`. You find out as soon as you create the object, not later when the method is called.
+
+ABCs make a family of classes **self-documenting**: to add a new kind of item, read the base class and implement every abstract method. You'll meet ABCs in the standard library too: \`collections.abc\` has ones such as \`Sequence\` and \`Mapping\`, which describe what it means to behave like a list or a dictionary.
+
+#### 7. Composition: "has a"
+
+Inheritance isn't the only way to reuse code, and often it isn't the best. Think about a **loan**. A loan isn't a kind of book, and it isn't a kind of member. A loan **has** a book, **has** a member, and has a due date. Building a class from other objects like this is called **composition**:
+
+\`\`\`python
+class Member:
+    def __init__(self, name):
+        self.name = name
+
+
+class Loan:
+    def __init__(self, item, member, day):
+        self.item = item
+        self.member = member
+        self.due = day + item.loan_days
+
+    def days_late(self, today):
+        return max(0, today - self.due)
+
+    def describe(self):
+        return f"{self.item.title} with {self.member.name}, due day {self.due}"
+
+
+amara = Member("Amara")
+loan = Loan(Audiobook("Atlas", "Kofi Mensah", 6), amara, day=100)
+print(loan.describe())
+print(loan.days_late(today=110))
+\`\`\`
+
+\`\`\`text
+Atlas with Amara, due day 107
+3
+\`\`\`
+
+\`Loan\` doesn't inherit anything. It holds an item and a member, and **delegates** to them: it asks the item for its \`loan_days\` and \`title\`, and the member for its \`name\`. Because it works through the item's attributes, a loan of an audiobook automatically gets the 7-day period.
+
+![Inheritance compared with composition. Inheritance is an "is a" relationship: an Audiobook is an Item, so the Audiobook class inherits from Item and gets all its attributes and methods. Composition is a "has a" relationship: a Loan has an item, has a member and has a due date, so the Loan class holds those objects as attributes and calls their methods when it needs them. Prefer composition unless the "is a" sentence is clearly true.](/lesson-images/python-2-intermediate/inheritance-composition.svg)
+
+**Choosing between them.** Say the relationship out loud:
+
+- "An audiobook **is a** library item." That's true, so inheritance fits.
+- "A library **is a** list of books." That's not really true: a library **has** books, members and loans. So \`class Library(list)\` would be a mistake. It would give the library \`sort\`, \`pop\` and dozens of list methods that make no sense for it. \`Library\` should hold a list (or a dictionary) as an attribute instead.
+
+A common piece of advice is **"favour composition over inheritance"**. Composition keeps classes small and independent, and you can swap a part without touching the rest. Use inheritance for genuine "is a" families that share behaviour, like the items here, and keep the family tree shallow.
+
+#### 8. shelf version 7: items and loans
+
+Kofi reorganises shelf around an abstract \`Item\` with three kinds of item, and a \`Loan\` class built by composition. Day numbers stand in for dates until Module 8:
+
+\`\`\`python
+"""shelf version 7: kinds of item, and loans."""
+
+from abc import ABC, abstractmethod
+
+
+class Item(ABC):
+    """Anything the library lends."""
+
+    loan_days = 14
+
+    def __init__(self, title: str, copies: int = 1) -> None:
+        self.title = title
+        self.copies = copies
+
+    @abstractmethod
+    def describe(self) -> str:
+        """Return a one-line description for the catalogue."""
+
+
+class Book(Item):
+    def __init__(self, title: str, author: str, copies: int = 1) -> None:
+        super().__init__(title, copies)
+        self.author = author
+
+    def describe(self) -> str:
+        return f"{self.title} by {self.author}"
+
+
+class Audiobook(Book):
+    loan_days = 7
+
+    def __init__(self, title: str, author: str, hours: float, copies: int = 1) -> None:
+        super().__init__(title, author, copies)
+        self.hours = hours
+
+    def describe(self) -> str:
+        return f"{super().describe()} (audiobook, {self.hours} hours)"
+
+
+class Game(Item):
+    loan_days = 21
+
+    def __init__(self, title: str, players: str, copies: int = 1) -> None:
+        super().__init__(title, copies)
+        self.players = players
+
+    def describe(self) -> str:
+        return f"{self.title} (game, {self.players} players)"
+
+
+class Loan:
+    """One copy of an item, lent to one member."""
+
+    fine_per_day = 0.20
+
+    def __init__(self, item: Item, member: str, day: int) -> None:
+        self.item = item
+        self.member = member
+        self.due = day + item.loan_days
+
+    def fine(self, today: int) -> float:
+        return round(max(0, today - self.due) * self.fine_per_day, 2)
+
+
+catalogue: list[Item] = [
+    Book("Things Fall Apart", "Chinua Achebe", copies=2),
+    Audiobook("Beloved", "Toni Morrison", hours=11.5),
+    Game("Oware", "2"),
+]
+for item in catalogue:
+    print(f"{item.describe():<46}{item.loan_days:>3} days")
+
+loans = [Loan(item, "Amara", day=100) for item in catalogue]
+today = 118
+for loan in loans:
+    print(f"{loan.item.title:<18} due day {loan.due}, fine {loan.fine(today):.2f}")
+\`\`\`
+
+\`\`\`text
+Things Fall Apart by Chinua Achebe             14 days
+Beloved by Toni Morrison (audiobook, 11.5 hours)  7 days
+Oware (game, 2 players)                        21 days
+Things Fall Apart  due day 114, fine 0.80
+Beloved            due day 107, fine 2.20
+Oware              due day 121, fine 0.00
+\`\`\`
+
+Notice the details:
+
+- \`Audiobook\` inherits from \`Book\`, because an audiobook **is a** book with an author. Its \`describe\` builds on \`Book.describe\` with \`super()\`.
+- The audiobook's description is longer than 46 characters, so it pushes its loan period out of line. Formatting widths are minimums, not limits. Real code would shorten or wrap long text.
+- \`catalogue: list[Item]\` says the list can hold any kind of item, and a type checker accepts books, audiobooks and games in it.
+- \`Loan\` works with any \`Item\`, and gets the right loan period from each one. It doesn't need an \`if\` for each kind of item. That's polymorphism doing its job.
+
+#### Your turn
+
+1. Add a \`Magazine\` subclass of \`Item\` with an \`issue\` attribute and a 3-day loan period. Check that \`Loan\` gives it the right due date without any changes to \`Loan\`.
+2. Remove the \`describe\` method from \`Game\` and try to create a game. Read the error.
+3. Print \`[c.__name__ for c in Audiobook.__mro__]\` for shelf version 7's \`Audiobook\`.
+4. Write a class \`Shelf\` that **has** a list of items (composition), with methods \`add\`, \`count\` and \`titles\`. Why would \`class Shelf(list)\` be a worse design?
+5. Write a function \`total_loan_days(items)\` that works with any objects that have a \`loan_days\` attribute, including ones that aren't \`Item\`s. Which idea from this lesson does it use?
+
+#### Key points
+
+- \`class Child(Parent):\` inherits all of the parent's attributes and methods. Inheritance means "is a".
+- A subclass can override attributes and methods. \`super().method()\` calls the parent's version, so you extend it instead of copying it.
+- A subclass's \`__init__\` should start with \`super().__init__(...)\`, so the parent sets up its part.
+- Every class inherits from \`object\`. Python searches for names in the method resolution order: the object, its class, the parents, then \`object\`.
+- Polymorphism: code written for a base class works with every subclass, each using its own methods. Duck typing: Python cares what an object can do, not what class it is.
+- An abstract base class (\`ABC\` with \`@abstractmethod\`) can't be instantiated, and forces subclasses to implement the abstract methods.
+- Composition means "has a": a class holds other objects and delegates to them. Favour composition, and keep inheritance trees shallow.`,
+            lecture_notes: `#### Key points
+- \`class Game(Item):\` → \`Game\` inherits everything; \`isinstance(g, Item)\` is \`True\`; \`issubclass(Game, Item)\`.
+- Override by redefining a name. A parent method using \`self.loan_days\` sees the child's value.
+- \`super().describe()\` / \`super().__init__(title, copies)\`: extend, don't copy.
+- Forgetting \`super().__init__\` → missing attributes → \`AttributeError\` later.
+- MRO: \`Cls.__mro__\`; every class ends at \`object\`. Avoid deep trees and multiple inheritance.
+- Polymorphism: one loop, \`item.describe()\`, each class's own version. Duck typing: any object with the method works.
+- \`from abc import ABC, abstractmethod\`; abstract class → \`TypeError: Can't instantiate abstract class ...\`.
+- Composition ("has a"): \`Loan\` holds \`item\` and \`member\` and delegates. Favour composition over inheritance.
+- \`class Library(list)\` is a design smell: a library has items; it isn't a list.
+
+#### Words to know
+- **Inheritance:** creating a class that gets the attributes and methods of an existing class.
+- **Subclass / superclass:** the child class, and the parent (base) class it inherits from.
+- **Override:** redefine an inherited method or attribute in a subclass.
+- **super():** gives access to the parent class's version of a method.
+- **Method resolution order (MRO):** the order Python searches classes for a name.
+- **Polymorphism:** the same code working with objects of different classes, each behaving in its own way.
+- **Duck typing:** using an object according to what it can do, not what class it is.
+- **Abstract base class (ABC):** a class that can't be instantiated and lists methods its subclasses must provide.
+- **Composition:** building a class out of other objects that it holds as attributes.
+- **Delegation:** passing work on to an object you hold.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_04_02',
+            section_id: 'sec_pyi_04',
+            title: '4.2 Special methods, dataclasses and enums',
+            type: 'article',
+            summary: 'Make your classes behave like built-in types with special methods: __str__, __eq__ and __hash__, ordering, len, in, iteration and +. Then let dataclasses write most of that for you, with defaults, validation, ordering and frozen objects, and use enums for fixed sets of values.',
+            implementation_tip: 'Reach for a dataclass first whenever a class mainly holds data. Write the special methods by hand only when you need behaviour a dataclass can’t give you.',
+            content: `### Special methods, dataclasses and enums
+
+Python's built-in types fit into the language seamlessly. You can compare two strings with \`==\`, sort a list of numbers, ask \`len\` of a list, loop over a dictionary, and add two numbers with \`+\`. In this lesson you'll make your own classes fit in just as well, by writing **special methods**. Then you'll meet two tools that save a great deal of typing. **Dataclasses** write the routine parts of a class for you. **Enums** give a fixed set of named values, such as the status of a loan. Kofi uses both to give shelf its final shape for this module.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Special methods: how Python's syntax works
+
+Every piece of Python syntax is a call to a special method in disguise. \`len(x)\` calls \`x.__len__()\`. \`a == b\` calls \`a.__eq__(b)\`. \`a + b\` calls \`a.__add__(b)\`. \`str(x)\` calls \`x.__str__()\`. When you define these methods in your own class, your objects work with the same syntax:
+
+| You write | Python calls | Lets you |
+|---|---|---|
+| \`repr(x)\`, the prompt, lists | \`x.__repr__()\` | show an object for developers |
+| \`str(x)\`, \`print(x)\`, f-strings | \`x.__str__()\` | show an object for users |
+| \`a == b\` | \`a.__eq__(b)\` | define equality |
+| \`hash(x)\`, sets, dictionary keys | \`x.__hash__()\` | use objects in sets and as keys |
+| \`a < b\`, \`sorted\` | \`a.__lt__(b)\` | define ordering |
+| \`len(x)\` | \`x.__len__()\` | give a size |
+| \`item in x\` | \`x.__contains__(item)\` | test membership |
+| \`for item in x\` | \`x.__iter__()\` | loop over an object |
+| \`x[key]\` | \`x.__getitem__(key)\` | index or look up |
+| \`a + b\` | \`a.__add__(b)\` | add objects |
+| \`if x:\` | \`x.__bool__()\`, or \`__len__\` | define truthiness |
+
+You never call these methods directly. You define them, and Python calls them at the right moment.
+
+#### 2. __str__ and __repr__
+
+\`__repr__\` (from lesson 3.1) is for developers: unambiguous, ideally like the code that creates the object. **\`__str__\`** is for users: friendly and readable. \`print\` and f-strings use \`__str__\`, and fall back to \`__repr__\` if there isn't one:
+
+\`\`\`python
+class Member:
+    def __init__(self, code, name):
+        self.code = code
+        self.name = name
+
+    def __repr__(self):
+        return f"Member({self.code!r}, {self.name!r})"
+
+    def __str__(self):
+        return f"{self.name} ({self.code})"
+
+
+amara = Member("AM0042", "Amara")
+print(amara)
+print(f"Welcome, {amara}!")
+print([amara])
+print(repr(amara))
+\`\`\`
+
+\`\`\`text
+Amara (AM0042)
+Welcome, Amara (AM0042)!
+[Member('AM0042', 'Amara')]
+Member('AM0042', 'Amara')
+\`\`\`
+
+A list shows its items with \`__repr__\`, even when you \`print\` the list, because the list's own \`__str__\` uses \`repr\` for each item. Always write \`__repr__\`; add \`__str__\` when users will see the object.
+
+#### 3. Equality and hashing
+
+By default, \`==\` between your own objects means "the same object". But two \`Book\` objects with the same ISBN describe the same book. Define **\`__eq__\`** to say what "equal" means for your class:
+
+\`\`\`python
+class Book:
+    def __init__(self, isbn, title):
+        self.isbn = isbn
+        self.title = title
+
+    def __repr__(self):
+        return f"Book({self.isbn!r}, {self.title!r})"
+
+    def __eq__(self, other):
+        if not isinstance(other, Book):
+            return NotImplemented
+        return self.isbn == other.isbn
+
+    def __hash__(self):
+        return hash(self.isbn)
+
+
+a = Book("9781400033416", "Beloved")
+b = Book("9781400033416", "Beloved (Vintage)")
+print(a == b, a is b)
+print(a == "Beloved")
+print(len({a, b}))
+\`\`\`
+
+\`\`\`text
+True False
+False
+1
+\`\`\`
+
+- **\`return NotImplemented\`** (a special value, not an error) tells Python "I don't know how to compare with that". Python then tries the other object's \`__eq__\`, and if that fails too, \`==\` gives \`False\`. That's why comparing a book with a string gives \`False\` rather than crashing.
+- **\`__hash__\`** is needed for sets and dictionary keys. Python uses an object's **hash**, a number worked out from it, to find it quickly. The rule: objects that are equal **must** have the same hash. Hashing the ISBN, the same thing \`__eq__\` compares, keeps that rule.
+
+If you define \`__eq__\` without \`__hash__\`, Python makes your objects **unhashable**, because the default hash would break the rule. You'd get \`TypeError: unhashable type: 'Book'\` as soon as you put one in a set. Only make objects hashable if the attributes used for equality never change after the object is created.
+
+#### 4. Ordering
+
+Define **\`__lt__\`** (less than) and objects can be sorted, and used with \`min\` and \`max\`. The **\`functools.total_ordering\`** decorator then fills in \`<=\`, \`>\` and \`>=\` from \`__lt__\` and \`__eq__\`:
+
+\`\`\`python
+import functools
+
+
+@functools.total_ordering
+class Edition:
+    def __init__(self, title, year):
+        self.title = title
+        self.year = year
+
+    def __repr__(self):
+        return f"Edition({self.title!r}, {self.year})"
+
+    def __eq__(self, other):
+        if not isinstance(other, Edition):
+            return NotImplemented
+        return (self.year, self.title) == (other.year, other.title)
+
+    def __lt__(self, other):
+        if not isinstance(other, Edition):
+            return NotImplemented
+        return (self.year, self.title) < (other.year, other.title)
+
+
+editions = [Edition("Beloved", 1987), Edition("Atlas", 2026), Edition("The Hobbit", 1937)]
+print(sorted(editions))
+print(min(editions).title, Edition("A", 2000) >= Edition("B", 1999))
+\`\`\`
+
+\`\`\`text
+[Edition('The Hobbit', 1937), Edition('Beloved', 1987), Edition('Atlas', 2026)]
+The Hobbit True
+\`\`\`
+
+Comparing tuples of attributes is a neat trick: tuples compare item by item, so this orders by year, then by title.
+
+#### 5. Behaving like a container
+
+A class that holds a collection can act like one. Here's a catalogue that supports \`len\`, \`in\`, \`for\` and \`[...]\`:
+
+\`\`\`python
+class Catalogue:
+    def __init__(self):
+        self._books = {}
+
+    def add(self, isbn, title):
+        self._books[isbn] = title
+
+    def __len__(self):
+        return len(self._books)
+
+    def __contains__(self, isbn):
+        return isbn in self._books
+
+    def __iter__(self):
+        return iter(sorted(self._books.values()))
+
+    def __getitem__(self, isbn):
+        return self._books[isbn]
+
+
+cat = Catalogue()
+cat.add("9781400033416", "Beloved")
+cat.add("9780547928227", "The Hobbit")
+print(len(cat), "9780547928227" in cat)
+print(cat["9781400033416"])
+for title in cat:
+    print("-", title)
+print(bool(Catalogue()))
+\`\`\`
+
+\`\`\`text
+2 True
+Beloved
+- Beloved
+- The Hobbit
+False
+\`\`\`
+
+\`__iter__\` must return an **iterator**. The easiest way is to call \`iter()\` on a collection, as here. Module 7 explains iterators properly, and shows an even simpler way to write \`__iter__\`. Notice the last line: an empty catalogue is falsy, because Python uses \`__len__\` for truthiness when there's no \`__bool__\`.
+
+These methods delegate to the dictionary inside, so this is composition again. The catalogue chooses which dictionary features to offer, and adds its own rules, such as iterating in title order.
+
+#### 6. Arithmetic
+
+**\`__add__\`** makes \`+\` work. It should return a **new** object, like \`+\` on numbers does. Here's a simplified version of lab 3.3's \`Money\`:
+
+\`\`\`python
+class Money:
+    def __init__(self, pence):
+        self.pence = pence
+
+    def __repr__(self):
+        return f"Money({self.pence})"
+
+    def __str__(self):
+        return f"£{self.pence / 100:.2f}"
+
+    def __add__(self, other):
+        if not isinstance(other, Money):
+            return NotImplemented
+        return Money(self.pence + other.pence)
+
+
+fines = [Money(60), Money(140), Money(20)]
+print(fines[0] + fines[1])
+print(sum(fines, start=Money(0)))
+\`\`\`
+
+\`\`\`text
+£2.00
+£2.20
+\`\`\`
+
+\`sum\` starts from 0 by default, and \`0 + Money(60)\` doesn't work, so \`start=Money(0)\` gives it a \`Money\` to start from. Others work the same way: \`__sub__\` for \`-\`, \`__mul__\` for \`*\`, and so on. Only define operators that have an obvious meaning for your class. Adding two amounts of money makes sense; adding two members doesn't.
+
+**Try it:** add \`__eq__\` and \`__lt__\` to \`Money\`, and sort a list of amounts.
+
+#### 7. Dataclasses
+
+Look back at the classes in this module. Many have an \`__init__\` that just copies its parameters onto \`self\`, a \`__repr__\` that lists them, and an \`__eq__\` that compares them. It's routine code, and easy to get wrong when you add an attribute and forget to update all three. The **\`@dataclass\`** decorator writes them for you, from **annotated** class attributes:
+
+\`\`\`python
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Member:
+    code: str
+    name: str
+    max_loans: int = 3
+    books: list[str] = field(default_factory=list)
+
+
+amara = Member("AM0042", "Amara")
+sam = Member("SA0007", "Sam", max_loans=5)
+amara.books.append("Beloved")
+print(amara)
+print(sam)
+print(amara == Member("AM0042", "Amara", books=["Beloved"]))
+\`\`\`
+
+\`\`\`text
+Member(code='AM0042', name='Amara', max_loans=3, books=['Beloved'])
+Member(code='SA0007', name='Sam', max_loans=5, books=[])
+True
+\`\`\`
+
+![What @dataclass writes for you. You write a class with annotated fields: code: str, name: str, max_loans: int = 3, and books with field(default_factory=list). The decorator generates __init__, which takes code, name, max_loans and books and stores them on self, creating a new empty list for books each time; __repr__, which shows Member(code=..., name=..., max_loans=..., books=...); and __eq__, which compares all the fields in order. Options add more: order=True adds sorting methods, and frozen=True makes the fields read-only and adds __hash__.](/lesson-images/python-2-intermediate/dataclass.svg)
+
+- Each **annotated** line in the class body becomes a **field**: a parameter of \`__init__\`, an attribute, part of the \`__repr__\`, and part of \`__eq__\`.
+- Fields with defaults must come after fields without, just like function parameters.
+- **\`field(default_factory=list)\`** gives each object its **own** new list. A plain \`= []\` default is refused by dataclasses, which saves you from the shared-list trap.
+- A dataclass is still a normal class. You can add methods, properties and class methods as usual.
+
+**Checking values: \`__post_init__\`.** The generated \`__init__\` calls a method called \`__post_init__\` at the end, if you define one. That's the place for validation:
+
+\`\`\`python
+@dataclass
+class Book:
+    isbn: str
+    title: str
+    copies: int = 1
+
+    def __post_init__(self):
+        if self.copies < 0:
+            raise ValueError("copies must not be negative")
+        self.title = self.title.strip()
+
+
+print(Book("9781400033416", "  Beloved "))
+Book("9781400033416", "Beloved", copies=-1)
+\`\`\`
+
+\`\`\`text
+Book(isbn='9781400033416', title='Beloved', copies=1)
+Traceback (most recent call last):
+  File "main.py", line 13, in <module>
+    Book("9781400033416", "Beloved", copies=-1)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in __init__
+  File "main.py", line 9, in __post_init__
+    raise ValueError("copies must not be negative")
+ValueError: copies must not be negative
+\`\`\`
+
+The line \`File "<string>"\` is the generated \`__init__\`: it has no source file, because the decorator wrote it.
+
+**Options.** \`@dataclass\` takes keyword arguments that generate more:
+
+- **\`order=True\`** adds \`<\`, \`<=\`, \`>\` and \`>=\`, comparing the fields in order, as tuples.
+- **\`frozen=True\`** makes the fields read-only after creation, and adds \`__hash__\`, so objects can go in sets and be dictionary keys. Frozen dataclasses are great for small values that should never change, such as an ISBN or a date range.
+
+\`\`\`python
+@dataclass(frozen=True, order=True)
+class Edition:
+    year: int
+    title: str
+
+
+editions = {Edition(1987, "Beloved"), Edition(1937, "The Hobbit"), Edition(1987, "Beloved")}
+print(sorted(editions))
+first = min(editions)
+first.year = 1900
+\`\`\`
+
+\`\`\`text
+[Edition(year=1937, title='The Hobbit'), Edition(year=1987, title='Beloved')]
+Traceback (most recent call last):
+  File "main.py", line 9, in <module>
+    first.year = 1900
+    ^^^^^^^^^^
+  File "<string>", line 32, in __setattr__
+dataclasses.FrozenInstanceError: cannot assign to field 'year'
+\`\`\`
+
+The set dropped the duplicate edition, because equal frozen dataclasses have equal hashes. Use dataclasses for any class that is mainly about holding data, which is most of them. Write the methods by hand only when you need something the decorator can't generate.
+
+#### 8. Enums: a fixed set of choices
+
+A loan is either **out**, **returned** or **overdue**. You could store that as a string, \`status = "out"\`, but then nothing stops a typing mistake such as \`"retruned"\`, and nothing lists the allowed values. An **enum** (short for enumeration) defines a fixed set of named values:
+
+\`\`\`python
+from enum import Enum, auto
+
+
+class Status(Enum):
+    OUT = auto()
+    RETURNED = auto()
+    OVERDUE = auto()
+
+
+status = Status.OUT
+print(status)
+print(status.name, status is Status.OUT)
+print([s.name for s in Status])
+print(Status["RETURNED"])
+\`\`\`
+
+\`\`\`text
+Status.OUT
+OUT True
+['OUT', 'RETURNED', 'OVERDUE']
+Status.RETURNED
+\`\`\`
+
+- Each member, such as \`Status.OUT\`, is a unique object. Compare members with \`is\` (or \`==\`).
+- \`auto()\` gives each member a value automatically. When the values don't matter, use \`auto\`.
+- You can loop over an enum, and look members up by name with \`Status["RETURNED"]\`.
+- A typing mistake fails loudly: \`Status.RETRUNED\` raises an \`AttributeError\`, and VS Code underlines it before you even run the code.
+
+When the values matter, for example because they're saved in a file, give them explicitly. A **\`StrEnum\`** has string values, and its members behave like strings too:
+
+\`\`\`python
+from enum import StrEnum
+
+
+class Genre(StrEnum):
+    FICTION = "fiction"
+    HISTORY = "history"
+    SCIENCE = "science"
+
+
+print(Genre("history"), Genre.FICTION == "fiction")
+print(f"Shelf: {Genre.SCIENCE.upper()}")
+Genre("poetry")
+\`\`\`
+
+\`\`\`text
+history True
+Shelf: SCIENCE
+Traceback (most recent call last):
+  File "main.py", line 12, in <module>
+    Genre("poetry")
+    ~~~~~^^^^^^^^^^
+ValueError: 'poetry' is not a valid Genre
+\`\`\`
+
+\`Genre("history")\` turns a string from a file or a form into an enum member, and refuses any value that isn't allowed. That's a free validation check.
+
+#### 9. shelf version 8: dataclasses and enums
+
+Kofi rewrites shelf's core with dataclasses and an enum. The classes are shorter, and each one says clearly what data it holds:
+
+\`\`\`python
+"""shelf version 8: dataclasses and enums."""
+
+from dataclasses import dataclass, field
+from enum import Enum, auto
+
+
+class Status(Enum):
+    OUT = auto()
+    RETURNED = auto()
+
+
+@dataclass(frozen=True)
+class Book:
+    isbn: str
+    title: str
+    author: str
+
+    def __str__(self) -> str:
+        return f"{self.title} by {self.author}"
+
+
+@dataclass
+class Member:
+    code: str
+    name: str
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.code})"
+
+
+@dataclass
+class Loan:
+    book: Book
+    member: Member
+    due: int
+    status: Status = Status.OUT
+
+    def give_back(self) -> None:
+        if self.status is Status.RETURNED:
+            raise ValueError(f"{self.book.title} was already returned")
+        self.status = Status.RETURNED
+
+
+@dataclass
+class Library:
+    loans: list[Loan] = field(default_factory=list)
+
+    def lend(self, book: Book, member: Member, today: int, days: int = 14) -> Loan:
+        loan = Loan(book, member, due=today + days)
+        self.loans.append(loan)
+        return loan
+
+    def out(self) -> list[Loan]:
+        return [loan for loan in self.loans if loan.status is Status.OUT]
+
+
+beloved = Book("9781400033416", "Beloved", "Toni Morrison")
+hobbit = Book("9780547928227", "The Hobbit", "J. R. R. Tolkien")
+amara = Member("AM0042", "Amara")
+
+library = Library()
+first = library.lend(beloved, amara, today=100)
+library.lend(hobbit, amara, today=101)
+first.give_back()
+for loan in library.out():
+    print(f"{loan.book} is out with {loan.member}, due day {loan.due}")
+print(first)
+print(beloved in {beloved, hobbit})
+\`\`\`
+
+\`\`\`text
+The Hobbit by J. R. R. Tolkien is out with Amara (AM0042), due day 115
+Loan(book=Book(isbn='9781400033416', title='Beloved', author='Toni Morrison'), member=Member(code='AM0042', name='Amara'), due=114, status=<Status.RETURNED: 2>)
+True
+\`\`\`
+
+- \`Book\` is **frozen**: a book's ISBN, title and author never change, so books can go in sets and be dictionary keys.
+- \`Member\` and \`Loan\` aren't frozen, because a loan's status changes.
+- The generated \`__repr__\` of \`Loan\` includes the \`__repr__\` of everything inside it, which is long but very useful when debugging. \`<Status.RETURNED: 2>\` is how an enum member shows its value.
+- \`Library\` is a dataclass with one field and two methods. Dataclasses mix freely with hand-written methods.
+
+shelf now has a clean data model. Module 5 adds proper error handling and logging to it, and Module 6 tests it.
+
+#### Your turn
+
+1. Add \`__str__\` to a class of your own, and print an object with \`print\`, in an f-string and inside a list. Which method does each use?
+2. Give lab 3.3's \`Money\` class \`__eq__\`, \`__lt__\` (with \`total_ordering\`) and \`__add__\`, and sort and add up a list of amounts.
+3. Rewrite lab 3.3's \`Rectangle\` as a dataclass with \`order=True\`, and sort some rectangles. What are they sorted by?
+4. Make a frozen dataclass \`Point\` with \`x\` and \`y\`, put some points in a set, then try to change one.
+5. Write an enum \`Day\` for the days the library is open, and a function that takes a \`Day\` and returns the opening hours.
+
+#### Key points
+
+- Special methods connect your classes to Python's syntax: \`__len__\` for \`len\`, \`__eq__\` for \`==\`, \`__lt__\` for \`<\` and sorting, \`__contains__\` for \`in\`, \`__iter__\` for \`for\`, \`__getitem__\` for \`[]\`, \`__add__\` for \`+\`.
+- \`__repr__\` is for developers; \`__str__\` is for users, and is used by \`print\` and f-strings.
+- In \`__eq__\` and other operators, return \`NotImplemented\` for types you don't handle.
+- Equal objects must have equal hashes. Define \`__hash__\` from the same attributes as \`__eq__\`, and only for objects that don't change.
+- \`@functools.total_ordering\` fills in the other comparisons from \`__eq__\` and \`__lt__\`.
+- \`@dataclass\` generates \`__init__\`, \`__repr__\` and \`__eq__\` from annotated fields. Use \`field(default_factory=list)\` for mutable defaults and \`__post_init__\` for checks. \`order=True\` adds ordering; \`frozen=True\` makes objects read-only and hashable.
+- An \`Enum\` is a fixed set of named members: compare with \`is\`, loop over them, look them up by name or value. \`StrEnum\` members are also strings.`,
+            lecture_notes: `#### Key points
+- \`print\`/f-strings → \`__str__\` (falls back to \`__repr__\`). Lists show items with \`__repr__\`.
+- \`__eq__(self, other)\`: \`if not isinstance(other, Book): return NotImplemented\`.
+- \`__eq__\` without \`__hash__\` → unhashable. Hash the same attributes that \`__eq__\` compares.
+- \`@functools.total_ordering\` + \`__eq__\` + \`__lt__\` → all comparisons. Compare tuples: \`(self.year, self.title) < (...)\`.
+- Containers: \`__len__\`, \`__contains__\`, \`__iter__\` (return \`iter(...)\`), \`__getitem__\`. Empty \`__len__\` → falsy.
+- \`__add__\` returns a new object. \`sum(items, start=Money(0))\`.
+- \`@dataclass\`: fields are annotated class attributes; defaults last; \`field(default_factory=list)\`; \`__post_init__\` for validation.
+- \`@dataclass(order=True)\` sorts by fields in order; \`@dataclass(frozen=True)\` → \`FrozenInstanceError\` on assignment, hashable.
+- \`class Status(Enum): OUT = auto()\`. \`Status.OUT.name\`, \`.value\`, \`Status["OUT"]\`, \`for s in Status\`, \`is\`.
+- \`StrEnum\`: \`Genre("history")\`; invalid value → \`ValueError: 'poetry' is not a valid Genre\`.
+
+#### Words to know
+- **Special method (dunder method):** a method with double underscores that Python calls for built-in syntax.
+- **NotImplemented:** a special value an operator method returns to say it can't handle the other type.
+- **Hash:** a number worked out from an object, used to find it quickly in sets and dictionaries.
+- **Hashable:** able to be put in a set or used as a dictionary key.
+- **Dataclass:** a class whose routine methods are generated by the \`@dataclass\` decorator.
+- **Field:** one annotated attribute of a dataclass.
+- **Frozen:** a dataclass whose fields can't be changed after creation.
+- **Enum (enumeration):** a fixed set of named values.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_04_03',
+            section_id: 'sec_pyi_04',
+            title: '4.3 Practice lab: inheritance, special methods, dataclasses and enums',
+            type: 'article',
+            summary: 'Eleven exercises: a family of shapes, which method answers, opening days, the same member twice, turning a class into a dataclass, a shelf that acts like a list, money as a frozen dataclass, loans with a status, vectors, ways to send a reminder and fixing a design.',
+            implementation_tip: 'If __eq__ is defined, think about __hash__ at once. An object that compares by value but hashes by identity breaks sets and dictionaries.',
+            content: `### Practice lab: inheritance, special methods, dataclasses and enums
+
+This lab practises the skills from Module 4: inheritance and \`super()\`, abstract base classes, composition, special methods, dataclasses and enums. Before you write each class, say its relationships out loud: "a circle **is a** shape" suggests inheritance, and "a loan **has a** book" suggests composition.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: A family of shapes.** Write an abstract base class \`Shape\` with an abstract method \`area()\` and an ordinary method \`describe()\` that returns, for example, \`"Circle with area 12.57"\`. Write subclasses \`Circle\` and \`Square\`. Then print the description of each shape in a list, and the total area.
+
+\`\`\`text
+Circle with area 12.57
+Square with area 9.00
+Circle with area 3.14
+Total area: 24.71
+\`\`\`
+
+(for a circle of radius 2, a square of side 3 and a circle of radius 1)
+
+*Hint:* \`describe\` can use \`type(self).__name__\` to get the class name, and \`self.area()\` to get the subclass's area. Use \`math.pi\`.
+
+**Exercise 2: Who answers?** Predict the output, then run it.
+
+\`\`\`python
+class Item:
+    loan_days = 14
+
+    def due(self, day):
+        return day + self.loan_days
+
+    def label(self):
+        return "item"
+
+
+class Dvd(Item):
+    loan_days = 3
+
+    def label(self):
+        return "DVD, not an " + super().label()
+
+
+d = Dvd()
+print(d.due(100), d.label())
+print(Item().due(100))
+\`\`\`
+
+*Hint:* \`due\` is only defined in \`Item\`. Which \`loan_days\` does \`self.loan_days\` find for a \`Dvd\`?
+
+**Exercise 3: Opening days.** Write an enum \`Day\` with the seven days of the week. The library is open on weekdays and Saturday. Write a function \`is_open(day)\` and print each day with "open" or "closed".
+
+\`\`\`text
+MONDAY open
+TUESDAY open
+WEDNESDAY open
+THURSDAY open
+FRIDAY open
+SATURDAY open
+SUNDAY closed
+\`\`\`
+
+*Hint:* \`day is not Day.SUNDAY\`, or \`day in {...}\`.
+
+#### Core
+
+**Exercise 4: The same member twice.** Members sometimes get added to the list twice, once from a paper form and once from the website. Give this class \`__eq__\` and \`__hash__\`, so that two members with the same code are equal, then remove the duplicates with a set.
+
+\`\`\`python
+class Member:
+    def __init__(self, code, name):
+        self.code = code
+        self.name = name
+
+    def __repr__(self):
+        return f"Member({self.code!r}, {self.name!r})"
+
+
+members = [Member("AM0042", "Amara"), Member("SA0007", "Sam"), Member("AM0042", "Amara O.")]
+\`\`\`
+
+\`\`\`text
+2
+True
+\`\`\`
+
+(for \`len(set(members))\` and \`members[0] == members[2]\`)
+
+*Hint:* compare and hash the \`code\` only.
+
+**Exercise 5: From class to dataclass.** Rewrite this class as a dataclass, keep its check, and make the objects sortable by year, then title. Sort the three editions.
+
+\`\`\`python
+class Edition:
+    def __init__(self, year, title, pages=0):
+        if pages < 0:
+            raise ValueError("pages must not be negative")
+        self.year = year
+        self.title = title
+        self.pages = pages
+
+    def __repr__(self):
+        return f"Edition(year={self.year!r}, title={self.title!r}, pages={self.pages!r})"
+
+    def __eq__(self, other):
+        return (self.year, self.title, self.pages) == (other.year, other.title, other.pages)
+\`\`\`
+
+\`\`\`text
+[Edition(year=1937, title='The Hobbit', pages=310), Edition(year=1987, title='Beloved', pages=0), Edition(year=1987, title='Beloved', pages=324)]
+\`\`\`
+
+(for \`Edition(1987, "Beloved", 324)\`, \`Edition(1937, "The Hobbit", 310)\` and \`Edition(1987, "Beloved")\`)
+
+*Hint:* \`order=True\` compares the fields in the order they're defined, so put \`year\` first.
+
+**Exercise 6: A shelf that acts like a list.** Write a class \`Shelf\` that holds titles in a list, with an \`add\` method. Make it work with \`len\`, \`in\`, \`for\`, indexing and \`if\`:
+
+\`\`\`text
+3
+True False
+Beloved
+Things Fall Apart
+- Beloved
+- The Hobbit
+- Things Fall Apart
+Empty shelf
+\`\`\`
+
+(for a shelf with Beloved, The Hobbit and Things Fall Apart: \`len\`, \`in\` tests for The Hobbit and Atlas, \`shelf[0]\`, \`shelf[-1]\`, a \`for\` loop, and \`if not Shelf():\`)
+
+*Hint:* \`__getitem__(self, index)\` can simply return \`self._titles[index]\`. Negative indexes then work for free.
+
+**Exercise 7: Money as a frozen dataclass.** Write \`Money\` as a frozen dataclass with one field, \`pence\`, and \`order=True\`. Add \`__add__\`, \`__sub__\` and a \`__str__\` that shows pounds. Then add up a list of fines with \`sum\`, and find the largest.
+
+\`\`\`text
+£2.20
+£0.40
+£1.40
+\`\`\`
+
+(for fines of 60p, 140p and 20p: the total, 60p minus 20p, and the largest)
+
+*Hint:* \`sum(fines, start=Money(0))\`. \`order=True\` makes \`max\` work.
+
+**Exercise 8: Loans with a status.** Write a \`StrEnum\` called \`Status\` with \`OUT\`, \`RETURNED\` and \`LOST\`, whose values are lower-case strings. Write a dataclass \`Loan\` with a title, a member name and a status that defaults to \`OUT\`. Read the loans below from text lines, turning the status text into a \`Status\`, and print the loans that aren't returned. A line with an unknown status should be reported, not crash the program.
+
+\`\`\`python
+lines = ["Beloved,Amara,out", "The Hobbit,Sam,returned", "Atlas,Priya,lost", "Oware,Tom,borrowed"]
+\`\`\`
+
+\`\`\`text
+Skipped 'Oware,Tom,borrowed': 'borrowed' is not a valid Status
+Beloved (Amara): out
+Atlas (Priya): lost
+\`\`\`
+
+*Hint:* \`Status(text)\` raises \`ValueError\` for an unknown value.
+
+#### Challenge
+
+**Exercise 9: Vectors.** Write a frozen dataclass \`Vector\` with \`x\` and \`y\`. Support \`v + w\`, \`v * 3\` and \`3 * v\`, and \`abs(v)\` for the length. Check \`Vector(3, 4)\` has length 5.
+
+\`\`\`text
+Vector(x=4, y=6)
+Vector(x=3, y=6)
+Vector(x=3, y=6)
+5.0
+\`\`\`
+
+(for \`Vector(1, 2) + Vector(3, 4)\`, \`Vector(1, 2) * 3\`, \`3 * Vector(1, 2)\` and \`abs(Vector(3, 4))\`)
+
+*Hint:* \`v * 3\` calls \`v.__mul__(3)\`. \`3 * v\` first tries \`int.__mul__\`, which returns \`NotImplemented\`, so Python then calls \`v.__rmul__(3)\`. Use \`math.hypot\` for the length.
+
+**Exercise 10: Ways to send a reminder.** Members can choose how they get reminders about due books. Write an abstract base class \`Notifier\` with an abstract method \`send(name, message)\`. Write two subclasses that just print what they'd send: \`EmailNotifier\` and \`SmsNotifier\`. Then write a class \`Reminders\` that **has** a list of notifiers (composition) and a method \`remind(name, title)\` that sends a message through every notifier.
+
+\`\`\`text
+Email to Amara: 'Beloved' is due back tomorrow.
+SMS to Amara: Beloved due tomorrow
+\`\`\`
+
+*Hint:* each notifier can format the message its own way. \`Reminders\` doesn't care which kinds of notifier it holds.
+
+**Exercise 11: Fix the design.** A volunteer wrote this. It works, but \`shelf.sort()\`, \`shelf.pop()\` and dozens of other list methods now make no sense, and nothing stops \`shelf.append(42)\`. Rewrite it using composition, keeping \`add\` and \`titles\` working, and adding \`len\`.
+
+\`\`\`python
+class Shelf(list):
+    def __init__(self, name):
+        super().__init__()
+        self.name = name
+
+    def add(self, title):
+        self.append(title)
+
+    def titles(self):
+        return ", ".join(self)
+\`\`\`
+
+\`\`\`text
+Fiction: Beloved, The Hobbit (2)
+Refused: a title must be a non-empty string, not 42
+\`\`\`
+
+*Hint:* the new \`Shelf\` holds a list in \`self._titles\`, and only offers the methods it means to.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+import math
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self) -> float:
+        """Return the shape's area."""
+
+    def describe(self) -> str:
+        return f"{type(self).__name__} with area {self.area():.2f}"
+
+
+class Circle(Shape):
+    def __init__(self, radius: float) -> None:
+        self.radius = radius
+
+    def area(self) -> float:
+        return math.pi * self.radius**2
+
+
+class Square(Shape):
+    def __init__(self, side: float) -> None:
+        self.side = side
+
+    def area(self) -> float:
+        return self.side**2
+
+
+shapes = [Circle(2), Square(3), Circle(1)]
+for shape in shapes:
+    print(shape.describe())
+print(f"Total area: {sum(s.area() for s in shapes):.2f}")
+\`\`\`
+
+\`\`\`text
+Circle with area 12.57
+Square with area 9.00
+Circle with area 3.14
+Total area: 24.71
+\`\`\`
+
+\`describe\` is written once, in the base class, but calls \`self.area()\`, which each subclass provides. \`type(self).__name__\` gives the actual class of the object, so the same method prints "Circle" or "Square".
+
+**Exercise 2**
+
+\`\`\`python
+class Item:
+    loan_days = 14
+
+    def due(self, day):
+        return day + self.loan_days
+
+    def label(self):
+        return "item"
+
+
+class Dvd(Item):
+    loan_days = 3
+
+    def label(self):
+        return "DVD, not an " + super().label()
+
+
+d = Dvd()
+print(d.due(100), d.label())
+print(Item().due(100))
+\`\`\`
+
+\`\`\`text
+103 DVD, not an item
+114
+\`\`\`
+
+\`due\` runs \`Item\`'s code, but \`self\` is the \`Dvd\`, so \`self.loan_days\` finds \`Dvd.loan_days\`, 3. Parent methods automatically use the child's overrides. That's what makes inheritance useful, and occasionally surprising.
+
+**Exercise 3**
+
+\`\`\`python
+from enum import Enum, auto
+
+
+class Day(Enum):
+    MONDAY = auto()
+    TUESDAY = auto()
+    WEDNESDAY = auto()
+    THURSDAY = auto()
+    FRIDAY = auto()
+    SATURDAY = auto()
+    SUNDAY = auto()
+
+
+def is_open(day: Day) -> bool:
+    return day is not Day.SUNDAY
+
+
+for day in Day:
+    print(day.name, "open" if is_open(day) else "closed")
+\`\`\`
+
+\`\`\`text
+MONDAY open
+TUESDAY open
+WEDNESDAY open
+THURSDAY open
+FRIDAY open
+SATURDAY open
+SUNDAY closed
+\`\`\`
+
+Looping over an enum gives its members in the order they were defined. If the opening days changed often, a set such as \`OPEN_DAYS = {Day.MONDAY, ...}\` and \`day in OPEN_DAYS\` would be easier to update.
+
+**Exercise 4**
+
+\`\`\`python
+class Member:
+    def __init__(self, code, name):
+        self.code = code
+        self.name = name
+
+    def __repr__(self):
+        return f"Member({self.code!r}, {self.name!r})"
+
+    def __eq__(self, other):
+        if not isinstance(other, Member):
+            return NotImplemented
+        return self.code == other.code
+
+    def __hash__(self):
+        return hash(self.code)
+
+
+members = [Member("AM0042", "Amara"), Member("SA0007", "Sam"), Member("AM0042", "Amara O.")]
+print(len(set(members)))
+print(members[0] == members[2])
+\`\`\`
+
+\`\`\`text
+2
+True
+\`\`\`
+
+The set keeps one of the two Amara records: whichever it met first. Deciding which record to keep (the newest? the one with the full name?) is a real-world question that equality alone can't answer. Notice that \`__eq__\` and \`__hash__\` both use only \`code\`, so equal members always have equal hashes.
+
+**Exercise 5**
+
+\`\`\`python
+from dataclasses import dataclass
+
+
+@dataclass(order=True)
+class Edition:
+    year: int
+    title: str
+    pages: int = 0
+
+    def __post_init__(self) -> None:
+        if self.pages < 0:
+            raise ValueError("pages must not be negative")
+
+
+editions = [Edition(1987, "Beloved", 324), Edition(1937, "The Hobbit", 310), Edition(1987, "Beloved")]
+print(sorted(editions))
+\`\`\`
+
+\`\`\`text
+[Edition(year=1937, title='The Hobbit', pages=310), Edition(year=1987, title='Beloved', pages=0), Edition(year=1987, title='Beloved', pages=324)]
+\`\`\`
+
+Fifteen lines became eight, with ordering added. \`order=True\` compares the fields as tuples, \`(year, title, pages)\`, so the two Beloved editions are ordered by pages. The hand-written \`__eq__\` also had a hidden bug: comparing an \`Edition\` with anything else crashed with an \`AttributeError\`, while the generated one returns \`NotImplemented\` properly.
+
+**Exercise 6**
+
+\`\`\`python
+class Shelf:
+    def __init__(self) -> None:
+        self._titles: list[str] = []
+
+    def add(self, title: str) -> None:
+        self._titles.append(title)
+
+    def __len__(self) -> int:
+        return len(self._titles)
+
+    def __contains__(self, title: str) -> bool:
+        return title in self._titles
+
+    def __iter__(self):
+        return iter(self._titles)
+
+    def __getitem__(self, index: int) -> str:
+        return self._titles[index]
+
+
+shelf = Shelf()
+for title in ["Beloved", "The Hobbit", "Things Fall Apart"]:
+    shelf.add(title)
+print(len(shelf))
+print("The Hobbit" in shelf, "Atlas" in shelf)
+print(shelf[0])
+print(shelf[-1])
+for title in shelf:
+    print("-", title)
+if not Shelf():
+    print("Empty shelf")
+\`\`\`
+
+\`\`\`text
+3
+True False
+Beloved
+Things Fall Apart
+- Beloved
+- The Hobbit
+- Things Fall Apart
+Empty shelf
+\`\`\`
+
+Every method delegates to the list inside. \`__getitem__\` passes the index straight on, so negative indexes work, and slices do too: \`shelf[0:2]\` gives a list of two titles. \`if not Shelf():\` works because \`__len__\` returns 0 and there's no \`__bool__\`.
+
+**Exercise 7**
+
+\`\`\`python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, order=True)
+class Money:
+    pence: int
+
+    def __str__(self) -> str:
+        return f"£{self.pence / 100:.2f}"
+
+    def __add__(self, other: "Money") -> "Money":
+        if not isinstance(other, Money):
+            return NotImplemented
+        return Money(self.pence + other.pence)
+
+    def __sub__(self, other: "Money") -> "Money":
+        if not isinstance(other, Money):
+            return NotImplemented
+        return Money(self.pence - other.pence)
+
+
+fines = [Money(60), Money(140), Money(20)]
+print(sum(fines, start=Money(0)))
+print(fines[0] - fines[2])
+print(max(fines))
+\`\`\`
+
+\`\`\`text
+£2.20
+£0.40
+£1.40
+\`\`\`
+
+Being frozen fits money well: an amount never changes, and arithmetic creates new amounts. \`order=True\` compares the single field, \`pence\`, so \`max\` and \`sorted\` work.
+
+**Exercise 8**
+
+\`\`\`python
+from dataclasses import dataclass
+from enum import StrEnum
+
+
+class Status(StrEnum):
+    OUT = "out"
+    RETURNED = "returned"
+    LOST = "lost"
+
+
+@dataclass
+class Loan:
+    title: str
+    member: str
+    status: Status = Status.OUT
+
+
+lines = ["Beloved,Amara,out", "The Hobbit,Sam,returned", "Atlas,Priya,lost", "Oware,Tom,borrowed"]
+loans = []
+for line in lines:
+    title, member, status = line.split(",")
+    try:
+        loans.append(Loan(title, member, Status(status)))
+    except ValueError as error:
+        print(f"Skipped {line!r}: {error}")
+
+for loan in loans:
+    if loan.status is not Status.RETURNED:
+        print(f"{loan.title} ({loan.member}): {loan.status}")
+\`\`\`
+
+\`\`\`text
+Skipped 'Oware,Tom,borrowed': 'borrowed' is not a valid Status
+Beloved (Amara): out
+Atlas (Priya): lost
+\`\`\`
+
+\`Status(status)\` converts text from a file into an enum member, and refuses anything else, so bad data is caught as it's read. Because \`Status\` is a \`StrEnum\`, printing a member shows its plain value, \`out\`, not \`Status.OUT\`.
+
+**Exercise 9**
+
+\`\`\`python
+import math
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Vector:
+    x: float
+    y: float
+
+    def __add__(self, other: "Vector") -> "Vector":
+        if not isinstance(other, Vector):
+            return NotImplemented
+        return Vector(self.x + other.x, self.y + other.y)
+
+    def __mul__(self, n: float) -> "Vector":
+        if not isinstance(n, (int, float)):
+            return NotImplemented
+        return Vector(self.x * n, self.y * n)
+
+    __rmul__ = __mul__
+
+    def __abs__(self) -> float:
+        return math.hypot(self.x, self.y)
+
+
+print(Vector(1, 2) + Vector(3, 4))
+print(Vector(1, 2) * 3)
+print(3 * Vector(1, 2))
+print(abs(Vector(3, 4)))
+\`\`\`
+
+\`\`\`text
+Vector(x=4, y=6)
+Vector(x=3, y=6)
+Vector(x=3, y=6)
+5.0
+\`\`\`
+
+For \`3 * v\`, Python first asks the int: \`(3).__mul__(v)\`. The int doesn't know vectors, so it returns \`NotImplemented\`, and Python then tries the **reflected** method on the right-hand object, \`v.__rmul__(3)\`. Multiplying by a number works the same in either order, so \`__rmul__ = __mul__\` simply reuses the method under a second name. \`math.hypot(x, y)\` is the length of the hypotenuse, the square root of x² + y².
+
+**Exercise 10**
+
+\`\`\`python
+from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, name: str, message: str) -> None:
+        """Send message to the member called name."""
+
+
+class EmailNotifier(Notifier):
+    def send(self, name: str, message: str) -> None:
+        print(f"Email to {name}: {message}")
+
+
+class SmsNotifier(Notifier):
+    def send(self, name: str, message: str) -> None:
+        short = message.replace("'", "").replace(" is due back ", " due ").rstrip(".")
+        print(f"SMS to {name}: {short}")
+
+
+class Reminders:
+    def __init__(self, notifiers: list[Notifier]) -> None:
+        self.notifiers = notifiers
+
+    def remind(self, name: str, title: str) -> None:
+        for notifier in self.notifiers:
+            notifier.send(name, f"'{title}' is due back tomorrow.")
+
+
+reminders = Reminders([EmailNotifier(), SmsNotifier()])
+reminders.remind("Amara", "Beloved")
+\`\`\`
+
+\`\`\`text
+Email to Amara: 'Beloved' is due back tomorrow.
+SMS to Amara: Beloved due tomorrow
+\`\`\`
+
+This combines both ideas. Each notifier **is a** \`Notifier\` (inheritance), and the abstract method guarantees it can \`send\`. \`Reminders\` **has** notifiers (composition), and treats them all the same way (polymorphism). Adding a push notification later means writing one new subclass; \`Reminders\` doesn't change. In a real program, the \`send\` methods would call an email or SMS service instead of printing.
+
+**Exercise 11**
+
+\`\`\`python
+class Shelf:
+    def __init__(self, name: str) -> None:
+        self.name = name
+        self._titles: list[str] = []
+
+    def add(self, title: str) -> None:
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError(f"a title must be a non-empty string, not {title!r}")
+        self._titles.append(title.strip())
+
+    def titles(self) -> str:
+        return ", ".join(self._titles)
+
+    def __len__(self) -> int:
+        return len(self._titles)
+
+
+shelf = Shelf("Fiction")
+shelf.add("Beloved")
+shelf.add("The Hobbit")
+print(f"{shelf.name}: {shelf.titles()} ({len(shelf)})")
+try:
+    shelf.add(42)
+except ValueError as error:
+    print("Refused:", error)
+\`\`\`
+
+\`\`\`text
+Fiction: Beloved, The Hobbit (2)
+Refused: a title must be a non-empty string, not 42
+\`\`\`
+
+The new \`Shelf\` **has** a list instead of **being** one. It offers exactly the operations that make sense for a shelf, checks what goes in, and could switch to storing titles in a dictionary or a database without any change to the code that uses it. (A type checker would also flag \`shelf.add(42)\`, because of the \`str\` hint. The run-time check matters when titles come from a file or a form.)`,
+            lecture_notes: `#### Key points
+- A base class method can call methods that only subclasses define: \`self.area()\` in \`Shape.describe\`.
+- \`type(self).__name__\` gives the actual class name of an object.
+- Parent methods see the child's overridden attributes through \`self\`.
+- Enums loop in definition order. Use a set of members for "one of these".
+- \`__eq__\` and \`__hash__\` must use the same attributes. Deduplicate with \`set(...)\`.
+- \`@dataclass(order=True)\` compares fields as a tuple, in definition order. Generated \`__eq__\` returns \`NotImplemented\` properly.
+- Container classes delegate \`__len__\`, \`__contains__\`, \`__iter__\` and \`__getitem__\` to the collection inside; negative indexes and slices then work.
+- Frozen dataclasses suit values like money and vectors; arithmetic returns new objects.
+- \`Status(text)\` validates text from files; a \`StrEnum\` prints as its plain value.
+- \`3 * v\` uses \`v.__rmul__(3)\` after \`int.__mul__\` returns \`NotImplemented\`.
+- Abstract base classes plus composition: many kinds of notifier, one \`Reminders\` class that uses them all.
+- Replace "is a list" designs with "has a list" designs.
+
+#### Words to know
+- **Reflected method:** a method such as \`__rmul__\` that Python calls on the right-hand object when the left-hand one can't handle an operator.
+- **Deduplicate:** remove repeated items from a collection.
+- **Plug-in design:** a design where new kinds of object can be added without changing the code that uses them.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_04_04',
+            section_id: 'sec_pyi_04',
+            title: '4.4 Module 4 quiz',
+            type: 'quiz',
+            summary: 'Five questions on inheritance, special methods, dataclasses and enums. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_16',
+                lesson_id: 'les_pyi_04_04',
+                question: 'What does super().__init__(title) do in a subclass’s __init__?',
+                options: [
+                  'Creates a second, separate object of the parent class',
+                  'Runs the parent class’s __init__ on this object',
+                  'Deletes the attributes that the parent class set',
+                  'Makes the subclass stop inheriting from its parent',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_17',
+                lesson_id: 'les_pyi_04_04',
+                question: 'Which is the best example of composition?',
+                options: [
+                  'class Game(Item): with extra attributes',
+                  'class Library(list): that adds a lend method',
+                  'A Loan that holds an item and a member',
+                  'class Member(Book): so members can be lent',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_18',
+                lesson_id: 'les_pyi_04_04',
+                question: 'What should __eq__ return when the other object is a different type?',
+                options: [
+                  'False, always',
+                  'None, so Python ignores the comparison',
+                  'A TypeError raised straight away',
+                  'NotImplemented',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_19',
+                lesson_id: 'les_pyi_04_04',
+                question: 'Why use field(default_factory=list) in a dataclass instead of = []?',
+                options: [
+                  'So every object gets its own new list',
+                  'So the list can only hold strings',
+                  'So the list is always sorted automatically',
+                  'So the field is left out of __repr__',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_20',
+                lesson_id: 'les_pyi_04_04',
+                question: 'What happens when you assign to a field of a @dataclass(frozen=True) object?',
+                options: [
+                  'The new value is quietly ignored',
+                  'A FrozenInstanceError is raised',
+                  'A copy is made with the new value',
+                  'The class becomes unfrozen',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_05',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 5: Errors, debugging and logging',
+        position: 6,
+        lessons: [
+          {
+            id: 'les_pyi_05_01',
+            section_id: 'sec_pyi_05',
+            title: '5.1 Exceptions in depth and your own exceptions',
+            type: 'article',
+            summary: 'Explore the exception hierarchy and catch exactly what you mean to. Use else and finally, re-raise and chain exceptions with raise from, and add notes. Then design shelf’s own family of exceptions, give them useful data, and learn where to catch errors and where to let them travel.',
+            implementation_tip: 'Keep each try block as small as possible: just the line that can fail. A large try block catches errors from lines you never meant to protect.',
+            content: `### Exceptions in depth and your own exceptions
+
+In Python 1 you caught errors with \`try\` and \`except\`, and raised your own with \`raise ValueError(...)\`. That's enough for small scripts. In a bigger program, errors need more care. Which errors should you catch, and where? How do you make sure a file is closed, or a record saved, even when something fails? And how does code that calls shelf know the difference between "that book is out" and "that member doesn't exist"? In this lesson you'll learn how Python's exceptions are organised, the full \`try\` statement, how to raise and re-raise errors properly, and how to design **your own exception classes**.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Exceptions are objects, in a family tree
+
+When something goes wrong, Python creates an **exception** object and **raises** it. The exception travels back up through the functions that were called, until a matching \`except\` catches it. If nothing catches it, the program stops and prints a traceback.
+
+Every exception is an object of a class, and those classes form a family tree, using the inheritance you learned in Module 4:
+
+![Part of Python's exception hierarchy. BaseException is at the top. Below it are SystemExit, KeyboardInterrupt and Exception. Exception is the parent of the errors programs normally handle: ArithmeticError (with ZeroDivisionError below it), LookupError (with KeyError and IndexError), OSError (with FileNotFoundError and PermissionError), ValueError, TypeError and AttributeError. Your own exceptions, such as ShelfError, should inherit from Exception. An except clause for a class also catches all the classes below it.](/lesson-images/python-2-intermediate/exception-hierarchy.svg)
+
+Because of inheritance, an \`except\` clause catches the class you name **and every class below it**:
+
+\`\`\`python
+stock = {"Beloved": 2}
+for key in ["Beloved", "Dune"]:
+    try:
+        print(stock[key])
+    except LookupError as error:
+        print(type(error).__name__, error)
+\`\`\`
+
+\`\`\`text
+2
+KeyError 'Dune'
+\`\`\`
+
+\`KeyError\` is a kind of \`LookupError\`, so \`except LookupError\` catches it. \`as error\` gives you the exception object, so you can read its message or its type. You can check the family tree yourself with \`issubclass\`:
+
+\`\`\`python
+print(issubclass(KeyError, LookupError), issubclass(FileNotFoundError, OSError))
+print([cls.__name__ for cls in ZeroDivisionError.__mro__])
+\`\`\`
+
+\`\`\`text
+True True
+['ZeroDivisionError', 'ArithmeticError', 'Exception', 'BaseException', 'object']
+\`\`\`
+
+At the top is \`BaseException\`. Directly below it sit a few special exceptions that aren't errors, such as \`KeyboardInterrupt\` (raised when you press Ctrl+C) and \`SystemExit\` (raised by \`sys.exit()\`). Below \`Exception\` are all the ordinary errors. That's why you catch \`Exception\` at most, never \`BaseException\`, and why a **bare \`except:\`** is a bad idea: it catches everything, including Ctrl+C, so you can't even stop the program.
+
+#### 2. Several except clauses
+
+A \`try\` can have several \`except\` clauses. Python checks them **in order** and runs the first one that matches. So put specific exceptions before general ones:
+
+\`\`\`python
+def read_copies(text):
+    try:
+        copies = int(text)
+        return 10 // copies
+    except ValueError:
+        return "not a whole number"
+    except ZeroDivisionError:
+        return "copies can't be zero"
+    except (TypeError, AttributeError) as error:
+        return f"wrong kind of value: {error}"
+
+
+for value in ["5", "five", "0", None]:
+    print(repr(value), "->", read_copies(value))
+\`\`\`
+
+\`\`\`text
+'5' -> 2
+'five' -> not a whole number
+'0' -> copies can't be zero
+None -> wrong kind of value: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+\`\`\`
+
+A **tuple** of exception classes catches any of them. If you put \`except ArithmeticError\` first, it would catch the \`ZeroDivisionError\` too, and the more specific clause after it would never run.
+
+#### 3. else and finally
+
+The full \`try\` statement has two more optional parts:
+
+\`\`\`python
+def load_count(path):
+    print(f"Opening {path}")
+    try:
+        f = open(path, encoding="utf-8")
+    except FileNotFoundError:
+        print("  No such file; starting from 0")
+        return 0
+    else:
+        print("  Opened it")
+        with f:
+            return int(f.read())
+    finally:
+        print("  Finished with", path)
+
+
+with open("count.txt", "w", encoding="utf-8") as f:
+    f.write("42")
+print(load_count("count.txt"))
+print(load_count("missing.txt"))
+\`\`\`
+
+\`\`\`text
+Opening count.txt
+  Opened it
+  Finished with count.txt
+42
+Opening missing.txt
+  No such file; starting from 0
+  Finished with missing.txt
+0
+\`\`\`
+
+- **\`else\`** runs only if the \`try\` block raised **no** exception. Code there isn't protected by the \`except\` clauses, which is the point: keep the \`try\` block to the single line that might fail, and put the follow-up work in \`else\`. Here, a \`ValueError\` from \`int(...)\` won't be mistaken for a missing file.
+- **\`finally\`** runs **always**: after success, after an exception is caught, after an uncaught exception, and even after a \`return\`. Use it for clean-up that must happen whatever went wrong.
+
+\`with\` is the everyday way to get the same guarantee for files and other resources: the file is closed when the block ends, however it ends. Prefer \`with\` when there is one; use \`finally\` for clean-up that has no \`with\` form.
+
+#### 4. Raising and re-raising
+
+Raise an exception when your function **can't do its job**, with a message that says why:
+
+\`\`\`python
+def set_loan_days(days):
+    if not isinstance(days, int):
+        raise TypeError(f"days must be an int, not {type(days).__name__}")
+    if days <= 0:
+        raise ValueError(f"days must be positive, not {days}")
+    return days
+\`\`\`
+
+Use \`TypeError\` for a value of the wrong type and \`ValueError\` for a value of the right type that isn't acceptable. Those two cover most checks in ordinary code.
+
+**Re-raising.** Sometimes you want to do something when an error happens, such as record it, but still let it continue up to the caller. A bare \`raise\` inside an \`except\` block re-raises the same exception, with its traceback intact:
+
+\`\`\`python
+def lend(title, stock):
+    try:
+        stock[title] -= 1
+    except KeyError:
+        print(f"Audit: someone tried to lend {title!r}")
+        raise
+
+
+try:
+    lend("Dune", {"Beloved": 2})
+except KeyError as error:
+    print("Caller saw:", repr(error))
+\`\`\`
+
+\`\`\`text
+Audit: someone tried to lend 'Dune'
+Caller saw: KeyError('Dune')
+\`\`\`
+
+**Translating errors with \`raise ... from\`.** Often a low-level error should become one that makes sense to the caller. A \`KeyError\` from a dictionary is an internal detail; "no such book" is what actually went wrong. \`raise NewError(...) from error\` raises the new exception and records the original as its **cause**:
+
+\`\`\`python
+def find_book(isbn, books):
+    try:
+        return books[isbn]
+    except KeyError as error:
+        raise LookupError(f"no book with ISBN {isbn}") from error
+
+
+find_book("9780000000000", {})
+\`\`\`
+
+\`\`\`text
+Traceback (most recent call last):
+  File "main.py", line 3, in find_book
+    return books[isbn]
+           ~~~~~^^^^^^
+KeyError: '9780000000000'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "main.py", line 8, in <module>
+    find_book("9780000000000", {})
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "main.py", line 5, in find_book
+    raise LookupError(f"no book with ISBN {isbn}") from error
+LookupError: no book with ISBN 9780000000000
+\`\`\`
+
+The traceback shows both: the original problem first, then the error your function raised, linked by "The above exception was the direct cause of the following exception". Read tracebacks like this from the **bottom** up: the last error is what your code reported, and the one above explains how it happened. Nothing is hidden, which makes debugging much easier.
+
+**Adding a note.** Since Python 3.11, you can attach extra information to an exception with \`add_note\`, and it appears at the end of the traceback:
+
+\`\`\`python
+try:
+    int("twelve")
+except ValueError as error:
+    error.add_note("while reading line 3 of books.csv")
+    print(error.__notes__)
+\`\`\`
+
+\`\`\`text
+['while reading line 3 of books.csv']
+\`\`\`
+
+#### 5. Your own exceptions
+
+Look back at shelf version 6: every problem raised \`ValueError\`. Code that calls shelf can't tell "this book is out" from "that ISBN is invalid" without reading the message text, which is fragile. The answer is to define **your own exception classes**. It takes one line each:
+
+\`\`\`python
+class ShelfError(Exception):
+    """Base class for all of shelf's errors."""
+
+
+class NotAvailableError(ShelfError):
+    """No copies of the item are available."""
+
+
+class UnknownMemberError(ShelfError):
+    """There's no member with that code."""
+
+
+try:
+    raise NotAvailableError("no copies of Beloved are available")
+except ShelfError as error:
+    print(type(error).__name__, "->", error)
+\`\`\`
+
+\`\`\`text
+NotAvailableError -> no copies of Beloved are available
+\`\`\`
+
+A custom exception is a class that inherits from \`Exception\` (or from one of its subclasses). A docstring is all it needs in its body. A few design rules make them work well:
+
+- **One base class for your program or package**, such as \`ShelfError\`. Callers can catch every shelf problem with \`except ShelfError\`, or a specific one when they care.
+- **Names end in \`Error\`**, following Python's own style.
+- **Inherit from a built-in exception when it fits.** If your error is also a kind of lookup failure, \`class UnknownMemberError(ShelfError, LookupError)\` lets code that already catches \`LookupError\` keep working. This is one of the few good uses of multiple inheritance.
+
+**Exceptions with data.** An exception is an object, so it can carry useful attributes. Pass the message to \`super().__init__\`, so it still works as a normal exception:
+
+\`\`\`python
+class LoanLimitError(ShelfError):
+    """The member already has the maximum number of loans."""
+
+    def __init__(self, member, limit):
+        super().__init__(f"{member} already has {limit} books on loan")
+        self.member = member
+        self.limit = limit
+
+
+try:
+    raise LoanLimitError("Amara", 3)
+except LoanLimitError as error:
+    print(error)
+    print(f"Ask {error.member} to return one of their {error.limit} books first.")
+\`\`\`
+
+\`\`\`text
+Amara already has 3 books on loan
+Ask Amara to return one of their 3 books first.
+\`\`\`
+
+The code that catches the error can use \`error.member\` and \`error.limit\` directly, instead of picking them out of the message.
+
+#### 6. Where to catch exceptions
+
+Knowing **where** to handle an error matters as much as knowing how. Some guidelines:
+
+- **Catch only what you can deal with.** If a function can't do anything sensible about an error, let it pass up to its caller. Catching it and carrying on as if nothing happened hides bugs. Remember the Zen of Python: "Errors should never pass silently."
+- **Catch specific exceptions.** \`except FileNotFoundError\` says exactly what you expect. \`except Exception\` catches typing mistakes in your own code too.
+- **Handle errors at the boundary.** The code that talks to the user (a menu, a command-line tool, a web page) is usually the right place to catch errors and turn them into friendly messages. The code underneath raises clear exceptions and leaves the decision to the caller.
+- **Keep \`try\` blocks small.** Put only the line that can fail inside \`try\`, and the rest in \`else\` or after the statement.
+
+This bad pattern is worth recognising, because it's common:
+
+\`\`\`python
+def lend_badly(stock, title):
+    try:
+        stock[title] -= 1
+    except Exception:
+        pass
+\`\`\`
+
+If \`title\` is missing, or \`stock\` isn't a dictionary, or there's a typing mistake inside the \`try\`, this function silently does nothing. The bug surfaces much later, somewhere else, with no clue where it came from. Linters flag \`except Exception: pass\`; Ruff's rule for it is S110.
+
+**Try it:** call \`int(input(...))\` in a loop that keeps asking until the user types a whole number. Catch only \`ValueError\`. What happens if you press Ctrl+C while it's waiting?
+
+#### 7. Ignoring an error on purpose
+
+Occasionally ignoring a specific error really is right, for example deleting a temporary file that may not exist. \`contextlib.suppress\` says so clearly, in one line:
+
+\`\`\`python
+import contextlib
+import os
+
+with contextlib.suppress(FileNotFoundError):
+    os.remove("old-report.txt")
+print("Carried on")
+\`\`\`
+
+\`\`\`text
+Carried on
+\`\`\`
+
+It's the same as \`try: ... except FileNotFoundError: pass\`, but it states the intention, and names the one error that's expected.
+
+#### 8. shelf version 9: shelf's own exceptions
+
+Kofi gives shelf a family of exceptions. The \`Library\` class raises them; the code that talks to the user catches them and shows a message. Notice how the two jobs are now cleanly separated:
+
+\`\`\`python
+"""shelf version 9: shelf's own exceptions."""
+
+from dataclasses import dataclass, field
+
+
+class ShelfError(Exception):
+    """Base class for all shelf errors."""
+
+
+class UnknownItemError(ShelfError, LookupError):
+    """There's no item with that ISBN."""
+
+
+class UnknownMemberError(ShelfError, LookupError):
+    """There's no member with that code."""
+
+
+class NotAvailableError(ShelfError):
+    """No copies of the item are available."""
+
+
+class LoanLimitError(ShelfError):
+    """The member already has the maximum number of loans."""
+
+    def __init__(self, name: str, limit: int) -> None:
+        super().__init__(f"{name} already has {limit} books on loan")
+        self.name = name
+        self.limit = limit
+
+
+@dataclass
+class Book:
+    isbn: str
+    title: str
+    copies: int = 1
+    on_loan: int = 0
+
+
+@dataclass
+class Member:
+    code: str
+    name: str
+    books: list[Book] = field(default_factory=list)
+
+
+@dataclass
+class Library:
+    max_loans: int = 2
+    books: dict[str, Book] = field(default_factory=dict)
+    members: dict[str, Member] = field(default_factory=dict)
+
+    def lend(self, isbn: str, code: str) -> Book:
+        try:
+            book = self.books[isbn]
+        except KeyError:
+            raise UnknownItemError(f"no item with ISBN {isbn}") from None
+        member = self.members.get(code)
+        if member is None:
+            raise UnknownMemberError(f"no member with code {code}")
+        if len(member.books) >= self.max_loans:
+            raise LoanLimitError(member.name, self.max_loans)
+        if book.on_loan >= book.copies:
+            raise NotAvailableError(f"no copies of {book.title} are available")
+        book.on_loan += 1
+        member.books.append(book)
+        return book
+
+
+library = Library()
+for book in [Book("9781400033416", "Beloved"), Book("9780547928227", "The Hobbit", copies=2)]:
+    library.books[book.isbn] = book
+library.members["AM0042"] = Member("AM0042", "Amara")
+library.members["SA0007"] = Member("SA0007", "Sam")
+
+requests = [
+    ("9781400033416", "AM0042"),
+    ("9781400033416", "SA0007"),
+    ("9780547928227", "AM0042"),
+    ("9780547928227", "AM0042"),
+    ("9780000000000", "SA0007"),
+    ("9780547928227", "ZZ0000"),
+]
+for isbn, code in requests:
+    try:
+        book = library.lend(isbn, code)
+    except LoanLimitError as error:
+        print(f"Sorry: {error}. Return one to borrow more.")
+    except ShelfError as error:
+        print(f"Sorry: {error}.")
+    else:
+        print(f"OK: {book.title} lent to {code}.")
+\`\`\`
+
+\`\`\`text
+OK: Beloved lent to AM0042.
+Sorry: no copies of Beloved are available.
+OK: The Hobbit lent to AM0042.
+Sorry: Amara already has 2 books on loan. Return one to borrow more.
+Sorry: no item with ISBN 9780000000000.
+Sorry: no member with code ZZ0000.
+\`\`\`
+
+Some details:
+
+- **\`raise ... from None\`** turns the \`KeyError\` into an \`UnknownItemError\` and hides the original, because the dictionary lookup is an internal detail that the caller doesn't need to see. Use \`from error\` when the original is useful for debugging, and \`from None\` when it isn't.
+- The user-facing loop catches \`LoanLimitError\` first, to add specific advice, and every other \`ShelfError\` with a general message. Any **other** exception, such as a bug in \`lend\`, isn't caught, so it isn't hidden.
+- \`else\` runs only when \`lend\` succeeded, keeping the \`try\` block to the one call that can fail.
+
+#### Your turn
+
+1. Write \`safe_divide(a, b)\` with separate \`except\` clauses for \`ZeroDivisionError\` and \`TypeError\`, and a \`finally\` that prints "done". Call it three ways.
+2. Rewrite a function that reads a number from a file so that the \`try\` contains only the \`open\` call, and the rest goes in \`else\`.
+3. Create a small exception family for a program of your own: a base class and two specific errors, one of which carries extra data as attributes.
+4. Use \`raise ... from error\` to turn a \`ValueError\` from \`int()\` into your own exception, and read the traceback. Then try \`from None\` and compare.
+5. Find a \`try\` block in your Python 1 code that catches \`Exception\` or uses a bare \`except\`, and narrow it to the exceptions you actually expect.
+
+#### Key points
+
+- Exceptions are objects in a class hierarchy. \`except Parent\` also catches every subclass. Catch \`Exception\` at most; never use a bare \`except:\`.
+- Several \`except\` clauses are checked in order: put specific ones first. A tuple catches any of several types.
+- \`else\` runs when the \`try\` block raised nothing; \`finally\` always runs. Keep the \`try\` block to the line that can fail. Prefer \`with\` for resources.
+- Raise \`TypeError\` for the wrong type and \`ValueError\` for an unacceptable value. A bare \`raise\` re-raises the current exception.
+- \`raise New(...) from error\` links the original as the cause; \`from None\` hides it. \`add_note\` adds context.
+- Custom exceptions: a base class such as \`ShelfError(Exception)\`, specific subclasses ending in \`Error\`, extra data as attributes, and the message passed to \`super().__init__\`.
+- Catch only what you can handle, at the boundary where you talk to the user. Never silence errors with \`except Exception: pass\`; use \`contextlib.suppress(SpecificError)\` when ignoring one really is right.`,
+            lecture_notes: `#### Key points
+- Hierarchy: \`BaseException\` → \`Exception\` → \`LookupError\` → \`KeyError\`/\`IndexError\`; \`OSError\` → \`FileNotFoundError\`; \`ArithmeticError\` → \`ZeroDivisionError\`.
+- \`KeyboardInterrupt\` and \`SystemExit\` aren't \`Exception\`s: a bare \`except:\` catches them.
+- \`except (TypeError, AttributeError) as error:\`; order: specific first.
+- \`try\` / \`except\` / \`else\` (no exception) / \`finally\` (always, even after \`return\`).
+- \`raise\` alone re-raises. \`raise X(...) from error\` → "direct cause" chain. \`from None\` hides the original.
+- \`error.add_note("...")\` (3.11+).
+- \`class ShelfError(Exception): """..."""\`; \`class UnknownMemberError(ShelfError, LookupError)\`.
+- Data on exceptions: \`super().__init__(message)\`, then \`self.name = name\`.
+- Catch at the boundary; keep \`try\` small; never \`except Exception: pass\` (Ruff S110). \`contextlib.suppress(FileNotFoundError)\`.
+
+#### Words to know
+- **Exception:** an object that represents an error, raised to signal that something went wrong.
+- **Exception hierarchy:** the family tree of exception classes; catching a class catches its subclasses.
+- **Re-raise:** raise the current exception again so that it continues up to the caller.
+- **Exception chaining:** linking a new exception to the one that caused it with \`raise ... from\`.
+- **Custom exception:** an exception class you define, usually inheriting from \`Exception\`.
+- **Boundary:** the part of a program that talks to the outside world, such as the user interface, where errors are turned into messages.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_05_02',
+            section_id: 'sec_pyi_05',
+            title: '5.2 The debugger and the logging module',
+            type: 'article',
+            summary: 'Follow a method for finding bugs, then use the VS Code debugger: breakpoints, stepping, conditional breakpoints, logpoints and the Debug Console. Meet pdb and breakpoint() for the terminal. Then replace print with the logging module: levels, formats, log files and logging exceptions with their tracebacks.',
+            implementation_tip: 'When a bug surprises you, write down what you expect a variable to be before you look at it in the debugger. The gap between the two is where the bug lives.',
+            content: `### The debugger and the logging module
+
+Every programmer writes bugs. What separates experienced programmers is how quickly they find them. In this lesson you'll learn a reliable method for hunting bugs, and the tools that make it fast. First the **VS Code debugger**: beyond the basics from Python 1, you'll use conditional breakpoints, logpoints, the call stack and exception breakpoints. Next **pdb**, the debugger built into Python, for when you have no editor. Then **logging**: the professional replacement for \`print\`, which records what your program does while it runs, so you can find out afterwards what went wrong.
+
+You'll need VS Code on your own computer for the debugger sections. The pdb and logging examples also run in a terminal.
+
+#### 1. A method for finding bugs
+
+Random changes ("let me try this...") waste hours. Work through these steps instead:
+
+1. **Reproduce it.** Find the smallest input that shows the bug, every time. A bug you can trigger on demand is half fixed.
+2. **Read the evidence.** If there's a traceback, read it from the bottom up: the error type, the message, then the lines that led there. If there's no error, just a wrong answer, write down what you expected and what you got.
+3. **Form a hypothesis.** "I think \`late\` is negative because the subtraction is the wrong way round."
+4. **Test the hypothesis**, by looking at the actual values with the debugger, \`print\` or a log. Don't change any code yet.
+5. **Fix it**, and check that the original input now works.
+6. **Stop it coming back.** Add a test for this case (Module 6 shows you how).
+
+Here's a bug to practise on. A book due back on day 114 was returned on day 118, four days late, so at 20p a day the fine should be 0.80. It prints 0.0:
+
+\`\`\`python
+def days_late(due, returned):
+    return due - returned
+
+
+def fine(due, returned, rate=0.20):
+    late = days_late(due, returned)
+    if late > 0:
+        return round(late * rate, 2)
+    return 0.0
+
+
+print(fine(due=114, returned=118))
+\`\`\`
+
+\`\`\`text
+0.0
+\`\`\`
+
+No traceback: just a wrong answer. These are the bugs where a debugger shines.
+
+#### 2. The VS Code debugger in depth
+
+You met the basics in Python 1: click in the margin to set a **breakpoint** (a red dot), press **F5** and choose **Python Debugger: Current File**, then step through with **F10** (Step Over) while watching the **Variables** panel. Set a breakpoint on the \`late = ...\` line, start debugging, and press F10 once. The Variables panel shows \`due = 114\`, \`returned = 118\` and \`late = -4\`. Hypothesis confirmed: the subtraction is the wrong way round.
+
+![The VS Code debugger while paused. On the left, the Run and Debug view shows four panels: Variables, listing the local values due = 114, returned = 118 and late = -4; Watch, where you can type an expression such as late * rate to see its value; Call Stack, showing that fine was called from the module's top level; and Breakpoints, with options to pause on raised or uncaught exceptions. In the editor, a red dot marks the breakpoint and a yellow arrow shows the line about to run. The debug toolbar at the top has Continue (F5), Step Over (F10), Step Into (F11), Step Out (Shift+F11), Restart and Stop.](/lesson-images/python-2-intermediate/vscode-debugger.svg)
+
+The debugger can do much more:
+
+- **Step Into (F11)** goes inside a function call on the current line, so you can follow \`days_late\` line by line. **Step Out (Shift+F11)** runs the rest of the current function and pauses back in the caller.
+- **The Call Stack panel** lists the chain of calls that led to the current line, newest at the top. Click any entry to see that function's variables. It's the same information as a traceback, but live.
+- **The Watch panel** shows the value of any expression you type, such as \`late * rate\` or \`len(member.books)\`, updating as you step.
+- **The Debug Console** (at the bottom) lets you type any Python expression while paused, and see its value straight away. You can even call functions: try \`days_late(118, 114)\`.
+- **Conditional breakpoints.** Right-click a breakpoint and choose **Edit Condition**. Type an expression such as \`late < 0\`, and the debugger only pauses when it's true. This is how you find the one bad record among ten thousand without pressing F10 ten thousand times.
+- **Logpoints.** Right-click in the margin and choose **Add Logpoint**. Instead of pausing, it prints a message to the Debug Console, such as \`late is {late}\`, each time the line runs. It's like adding a \`print\`, without changing your code.
+- **Exception breakpoints.** In the Breakpoints panel, tick **Uncaught Exceptions** (or **Raised Exceptions**). The debugger then pauses at the exact line where an exception happens, with every variable still there to inspect, instead of just printing a traceback.
+
+To pass command-line arguments or set the working folder when debugging, choose **Run → Add Configuration** to create a \`launch.json\` file. You'll use that in Module 9, when shelf gets a command-line interface.
+
+**Try it:** debug the fine example. Use Step Into to follow the call into \`days_late\`, watch \`due - returned\` in the Watch panel, and then fix the bug.
+
+#### 3. pdb: the debugger in your terminal
+
+Sometimes there's no VS Code: a program running on a server, in a notebook, or on a friend's computer. Python has a debugger built in, called **pdb**. Add a call to the built-in function **\`breakpoint()\`** where you want to pause:
+
+\`\`\`python
+def fine(due, returned, rate=0.20):
+    breakpoint()
+    late = days_late(due, returned)
+    ...
+\`\`\`
+
+Run the program normally, and it stops there with a \`(Pdb)\` prompt. You type short commands to look around. Here's a session:
+
+\`\`\`text
+> /home/kofi/shelf/fines.py(6)fine()
+-> breakpoint()
+(Pdb) p due, returned
+(114, 118)
+(Pdb) n
+> /home/kofi/shelf/fines.py(7)fine()
+-> late = days_late(due, returned)
+(Pdb) s
+--Call--
+> /home/kofi/shelf/fines.py(1)days_late()
+-> def days_late(due, returned):
+(Pdb) n
+> /home/kofi/shelf/fines.py(2)days_late()
+-> return due - returned
+(Pdb) n
+--Return--
+> /home/kofi/shelf/fines.py(2)days_late()->-4
+-> return due - returned
+(Pdb) c
+0.0
+\`\`\`
+
+Each pause shows the file, the line number and the function, then \`->\` and the line about to run. The \`->-4\` after \`days_late()\` is the value the function is returning: -4, the bug. The commands you'll use most:
+
+| Command | Does |
+|---|---|
+| \`p expr\` | print the value of an expression |
+| \`n\` (next) | run the current line, stepping over calls |
+| \`s\` (step) | step into a function call |
+| \`r\` (return) | run until the current function returns |
+| \`c\` (continue) | carry on until the next breakpoint |
+| \`ll\` (long list) | show the whole current function |
+| \`w\` (where) | show the call stack |
+| \`q\` (quit) | stop the program |
+
+Remove the \`breakpoint()\` calls when you're done. In VS Code, \`breakpoint()\` pauses in the VS Code debugger instead, when you run with F5.
+
+You can also start pdb **after** a crash. Run \`python -m pdb myscript.py\`, type \`c\` to run it, and when an uncaught exception happens, pdb pauses at the line that raised it, so you can inspect the variables at the moment of failure.
+
+#### 4. Why logging beats print
+
+\`print\` is fine for a quick look while developing. But imagine shelf running at the library every day. One Thursday, a volunteer says a loan "just disappeared". You can't attach a debugger to last Thursday. You need a **record** of what the program did. That's what **logging** gives you.
+
+Python's standard **\`logging\`** module improves on \`print\` in several ways:
+
+- Each message has a **level** saying how important it is. You choose which levels to show, without deleting any lines of code.
+- Messages can be **formatted** automatically with the time, the module name and the level.
+- The same messages can go to the terminal, to a file, or to both.
+- Libraries can log too, and you can switch their messages on or off separately.
+
+There are five standard levels, from least to most serious:
+
+| Level | Use it for |
+|---|---|
+| \`DEBUG\` | detailed information for diagnosing problems |
+| \`INFO\` | confirmation that things are working: "Loan recorded" |
+| \`WARNING\` | something unexpected, but the program can carry on (the default threshold) |
+| \`ERROR\` | a problem that stopped something from working |
+| \`CRITICAL\` | a serious failure that may stop the whole program |
+
+#### 5. Using logging
+
+The simplest start:
+
+\`\`\`python
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("shelf")
+
+logger.debug("Looking up ISBN 9781400033416")
+logger.info("Lent Beloved to AM0042")
+logger.warning("Member SA0007 has a fine of 2.40")
+logger.error("Could not save loans.csv")
+\`\`\`
+
+\`\`\`text
+INFO:shelf:Lent Beloved to AM0042
+WARNING:shelf:Member SA0007 has a fine of 2.40
+ERROR:shelf:Could not save loans.csv
+\`\`\`
+
+- **\`logging.basicConfig(...)\`** sets up logging once, at the start of the program. \`level=logging.INFO\` shows INFO and everything more serious, so the DEBUG message is hidden. Change it to \`logging.DEBUG\` while hunting a bug, and back again afterwards.
+- **\`logging.getLogger(name)\`** gets a **logger**, the object you send messages to. Loggers are named, so you can tell which part of the program sent each message.
+- The default format is \`LEVEL:name:message\`. Messages go to the **standard error** stream, which the terminal shows just like normal output, but which you can redirect separately.
+
+**One logger per module.** The convention is to create a logger at the top of each module, named after the module itself:
+
+\`\`\`python
+logger = logging.getLogger(__name__)
+\`\`\`
+
+\`__name__\` is the module's name, such as \`shelf.library\`, so every message says exactly where it came from.
+
+**A better format.** Pass a \`format\` string to \`basicConfig\`. The \`%(...)s\` parts are filled in for each message:
+
+\`\`\`python
+import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(levelname)-8s %(name)s: %(message)s",
+)
+logger = logging.getLogger("shelf.library")
+logger.debug("Checking stock")
+logger.info("Lent %s to %s", "Beloved", "AM0042")
+\`\`\`
+
+\`\`\`text
+DEBUG    shelf.library: Checking stock
+INFO     shelf.library: Lent Beloved to AM0042
+\`\`\`
+
+\`%(levelname)-8s\` pads the level name to 8 characters, so the messages line up. Add \`%(asctime)s\` to include the date and time, which you'll want in a real log file:
+
+\`\`\`text
+2026-12-18 14:03:27,512 INFO     shelf.library: Lent Beloved to AM0042
+\`\`\`
+
+**Pass values as arguments.** Notice \`logger.info("Lent %s to %s", "Beloved", "AM0042")\`. Logging fills the \`%s\` placeholders itself, and only if the message will actually be shown. With an f-string, the text would be built even when the level is switched off. It's a small saving, and the logging documentation and linters recommend this style. (Ruff's \`G\` rules check it.)
+
+**Logging exceptions.** Inside an \`except\` block, **\`logger.exception(...)\`** logs an ERROR message **and** the full traceback:
+
+\`\`\`python
+import logging
+
+logging.basicConfig(format="%(levelname)s: %(message)s")
+logger = logging.getLogger("shelf")
+
+try:
+    copies = int("two")
+except ValueError:
+    logger.exception("Bad copies value in books.csv, line %d", 3)
+print("Carried on with the next line")
+\`\`\`
+
+\`\`\`text
+ERROR: Bad copies value in books.csv, line 3
+Traceback (most recent call last):
+  File "main.py", line 7, in <module>
+    copies = int("two")
+ValueError: invalid literal for int() with base 10: 'two'
+Carried on with the next line
+\`\`\`
+
+That's the right way to handle an error you can recover from: deal with it, but keep a full record of what happened.
+
+#### 6. Logging to a file
+
+Add \`filename\` to \`basicConfig\`, and messages go to a file instead of the terminal:
+
+\`\`\`python
+logging.basicConfig(
+    filename="shelf.log",
+    encoding="utf-8",
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
+)
+\`\`\`
+
+New messages are added to the end of the file each time the program runs. A log file is the first thing to check when someone reports a problem: "show me what happened at 14:03 on Thursday".
+
+Behind the scenes, \`basicConfig\` creates a **handler**, an object that sends messages somewhere. For more control, such as INFO and above to a file **and** WARNING and above on the screen, or starting a new log file every day, you create handlers yourself. The Python documentation's *Logging HOWTO* walks through it, and Python 3 builds on it.
+
+**Two rules for libraries.** If you write code that other programs import, such as shelf's \`library\` module, create a logger with \`getLogger(__name__)\` and log to it, but **never** call \`basicConfig\` in it. Configuring logging is the job of the program that runs, the **application**, because only it knows where the messages should go. And never log passwords, API keys or personal data that the log's readers shouldn't see.
+
+#### 7. shelf version 10: a library that keeps a record
+
+Kofi adds logging to shelf's \`Library\`. The class logs what it does; the script at the bottom, the application, decides how much to show:
+
+\`\`\`python
+"""shelf version 10: logging."""
+
+import logging
+from dataclasses import dataclass, field
+
+logger = logging.getLogger("shelf.library")
+
+
+class ShelfError(Exception):
+    """Base class for all shelf errors."""
+
+
+class NotAvailableError(ShelfError):
+    """No copies of the item are available."""
+
+
+@dataclass
+class Book:
+    isbn: str
+    title: str
+    copies: int = 1
+    on_loan: int = 0
+
+
+@dataclass
+class Library:
+    books: dict[str, Book] = field(default_factory=dict)
+
+    def add(self, book: Book) -> None:
+        self.books[book.isbn] = book
+        logger.debug("Added %s (%d copies)", book.title, book.copies)
+
+    def lend(self, isbn: str, code: str) -> None:
+        book = self.books[isbn]
+        if book.on_loan >= book.copies:
+            logger.warning("%s refused %s: none available", code, book.title)
+            raise NotAvailableError(f"no copies of {book.title} are available")
+        book.on_loan += 1
+        logger.info("Lent %s to %s (%d left)", book.title, code, book.copies - book.on_loan)
+
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)-8s %(name)s: %(message)s")
+
+library = Library()
+library.add(Book("9781400033416", "Beloved"))
+for code in ["AM0042", "SA0007"]:
+    try:
+        library.lend("9781400033416", code)
+    except ShelfError as error:
+        print(f"Sorry, {error}.")
+\`\`\`
+
+\`\`\`text
+INFO     shelf.library: Lent Beloved to AM0042 (0 left)
+WARNING  shelf.library: SA0007 refused Beloved: none available
+Sorry, no copies of Beloved are available.
+\`\`\`
+
+The DEBUG message about adding the book is hidden at INFO level. If something goes wrong with the catalogue, Kofi changes \`logging.INFO\` to \`logging.DEBUG\` in one place, and every step appears. The \`print\` is for the **user**, at the boundary; the log messages are the **record** for whoever maintains the program. Both have their place.
+
+#### Your turn
+
+1. Debug the \`fine\` example in VS Code with a breakpoint, Step Into and the Watch panel. Fix the bug and check the fine is 0.8.
+2. Write a loop over 1,000 numbers and set a conditional breakpoint that only pauses when the number is divisible by 250.
+3. Tick **Uncaught Exceptions** in the Breakpoints panel, run a program that divides by zero, and inspect the variables at the moment of the crash.
+4. Put \`breakpoint()\` in one of your programs, run it in a terminal, and use \`p\`, \`n\`, \`s\`, \`ll\` and \`c\`.
+5. Add logging to a program of your own, with one logger per module, a format with the level and name, and an \`except\` block that uses \`logger.exception\`. Run it at INFO and at DEBUG level.
+
+#### Key points
+
+- Debug methodically: reproduce, read the evidence, form a hypothesis, test it, fix, then add a test.
+- VS Code debugger: Step Into (F11) and Step Out (Shift+F11); Call Stack, Watch and the Debug Console; conditional breakpoints, logpoints and exception breakpoints.
+- \`breakpoint()\` pauses in pdb in a terminal. Commands: \`p\`, \`n\`, \`s\`, \`r\`, \`c\`, \`ll\`, \`w\`, \`q\`. \`python -m pdb script.py\` pauses after a crash.
+- Logging records what a program does, with levels: DEBUG, INFO, WARNING (the default threshold), ERROR, CRITICAL.
+- Configure once in the application with \`logging.basicConfig(level=..., format=..., filename=...)\`. Never call \`basicConfig\` in a library module.
+- Use \`logger = logging.getLogger(__name__)\` in each module, and pass values as arguments: \`logger.info("Lent %s", title)\`.
+- \`logger.exception(...)\` in an \`except\` block logs the error with its traceback.
+- \`print\` is for the user; logging is the record for whoever maintains the program. Never log secrets.`,
+            lecture_notes: `#### Key points
+- Reproduce → evidence → hypothesis → test it → fix → add a test.
+- VS Code: F5 continue, F10 over, F11 into, Shift+F11 out. Conditional breakpoints (Edit Condition), logpoints, Uncaught/Raised Exceptions, Debug Console, Watch, Call Stack.
+- \`breakpoint()\` → \`(Pdb)\`: \`p x\`, \`n\`, \`s\`, \`r\`, \`c\`, \`ll\`, \`w\`, \`q\`. \`->-4\` shows a return value. \`python -m pdb script.py\`.
+- Levels: DEBUG < INFO < WARNING (default) < ERROR < CRITICAL.
+- \`logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-8s %(name)s: %(message)s", filename="shelf.log", encoding="utf-8")\`.
+- Default format: \`LEVEL:name:message\`, sent to standard error.
+- \`logger = logging.getLogger(__name__)\`; \`logger.info("Lent %s to %s", title, code)\` (not an f-string).
+- \`logger.exception("...")\` inside \`except\` → ERROR + traceback.
+- Libraries log but don't configure; applications configure.
+
+#### Words to know
+- **Breakpoint:** a place where the debugger pauses the program.
+- **Conditional breakpoint:** a breakpoint that pauses only when an expression is true.
+- **Logpoint:** a breakpoint that prints a message instead of pausing.
+- **Call stack:** the chain of function calls that led to the current line.
+- **pdb:** the Python debugger, used from a terminal.
+- **Logging:** recording messages about what a program does while it runs.
+- **Log level:** how serious a log message is, from DEBUG to CRITICAL.
+- **Logger:** a named object you send log messages to.
+- **Handler:** an object that sends log messages to a destination, such as the terminal or a file.
+- **Standard error (stderr):** a second output stream, used for errors and logs.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_05_03',
+            section_id: 'sec_pyi_05',
+            title: '5.3 Practice lab: errors, debugging and logging',
+            type: 'article',
+            summary: 'Eleven exercises: which except runs, the order of try, else and finally, an exception family, collecting problems while reading loans, following a chain, asking until it’s valid, setting up logging, using the debugger, all-or-nothing changes, logging bad lines and an exception with data.',
+            implementation_tip: 'Never write except Exception: pass. If you really mean to ignore an error, name it, and use contextlib.suppress so the intention is clear.',
+            content: `### Practice lab: errors, debugging and logging
+
+This lab practises the skills from Module 5: the exception hierarchy, \`else\` and \`finally\`, raising and chaining exceptions, your own exception classes, the debugger and the \`logging\` module. Several exercises give you code with a bug in it. Use the method from lesson 5.2: reproduce, look at the evidence, form a hypothesis and test it **before** you change anything.
+
+Do the exercises in VS Code, so you can use the debugger. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Which except runs?** This function is meant to say "can't divide by zero" for a zero, but it never does. Predict what it prints for each value, find the problem, and fix it.
+
+\`\`\`python
+def per_copy(total, copies):
+    try:
+        return total / int(copies)
+    except ArithmeticError:
+        return "maths problem"
+    except ZeroDivisionError:
+        return "can't divide by zero"
+    except ValueError:
+        return "copies must be a whole number"
+
+
+for copies in ["4", "0", "four"]:
+    print(per_copy(12, copies))
+\`\`\`
+
+*Hint:* look at the exception hierarchy diagram in lesson 5.1.
+
+**Exercise 2: In what order?** Predict the exact output, then run it.
+
+\`\`\`python
+def check(value):
+    try:
+        number = int(value)
+    except ValueError:
+        print("except")
+        return "bad"
+    else:
+        print("else")
+        return number
+    finally:
+        print("finally")
+
+
+print(check("7"))
+print(check("seven"))
+\`\`\`
+
+*Hint:* \`finally\` runs even when the \`try\` statement is left by a \`return\`.
+
+**Exercise 3: An exception family.** For a ticket-booking program, write a base exception \`BookingError\`, and two subclasses: \`SoldOutError\`, and \`InvalidSeatError\`, which should also be a kind of \`ValueError\`. Show that one \`except BookingError\` catches both, and that \`InvalidSeatError\` is also caught by \`except ValueError\`.
+
+\`\`\`text
+Caught SoldOutError: the 7pm show is sold out
+Caught InvalidSeatError: there is no seat Z99
+Also a ValueError: True
+\`\`\`
+
+*Hint:* \`class InvalidSeatError(BookingError, ValueError):\`.
+
+#### Core
+
+**Exercise 4: Read loans, collect the problems.** Each line below should be \`isbn,member code,day\`. Write \`parse_loan(line)\` that returns a tuple \`(isbn, code, day)\` with \`day\` as an int, or raises a custom \`LoanFormatError\` with a clear message. Then read all the lines, keep the good loans, and report each bad line with its line number, without stopping.
+
+\`\`\`python
+lines = [
+    "9781400033416,AM0042,100",
+    "9780547928227,SA0007",
+    "9780385474542,PR0013,day 5",
+    "9780547928227,TO0001,104",
+]
+\`\`\`
+
+\`\`\`text
+Line 2: expected 3 fields, got 2
+Line 3: day must be a whole number, not 'day 5'
+Read 2 loans
+\`\`\`
+
+*Hint:* use \`raise LoanFormatError(...) from None\` when you catch the \`ValueError\` from \`int()\`, so the message is about the loan, not about \`int\`.
+
+**Exercise 5: Follow the chain.** Write \`copies_from(text)\` that converts \`text\` to an int, and raises \`CopiesError("copies must be a whole number")\` **from** the original \`ValueError\`. Catch the \`CopiesError\` and print its message, its \`__cause__\`, and the cause's type.
+
+\`\`\`text
+copies must be a whole number
+invalid literal for int() with base 10: 'lots'
+ValueError
+\`\`\`
+
+*Hint:* \`raise ... from error\` stores the original exception in the new one's \`__cause__\` attribute.
+
+**Exercise 6: Ask until it's valid.** Write \`ask_code()\` that asks for a member code until the user types a valid one: two letters then four digits. Write a helper \`check_code(code)\` that returns the code in capitals, or raises \`InvalidCodeError\` with a message that says what's wrong. \`ask_code\` catches only that error.
+
+\`\`\`text
+Member code: AM42
+  AM42 has 4 characters, not 6
+Member code: 420042
+  420042 must start with two letters
+Member code: am0042
+Thanks, AM0042
+\`\`\`
+
+*Hint:* \`check_code\` does the checking and raising; \`ask_code\` does the asking and catching. Keep them separate.
+
+**Exercise 7: Set up logging.** Write a function \`restock(stock, title, copies)\` that logs a DEBUG message when it's called, an INFO message after adding copies, and a WARNING when \`copies\` is 0 or less, in which case it doesn't change anything. Configure logging so messages look like this, and run it at INFO level:
+
+\`\`\`text
+INFO     restock: Beloved now has 5 copies
+WARNING  restock: refused to add 0 copies of Atlas
+\`\`\`
+
+Then switch to DEBUG level and run it again. What extra lines appear?
+
+*Hint:* \`format="%(levelname)-8s %(name)s: %(message)s"\`, and \`logging.getLogger("restock")\`.
+
+**Exercise 8: Use the debugger.** This function should give the average number of days late, counting only loans that were actually late. For the data below the answer should be 3.0, but it prints 1.5. **Don't read the code closely yet.** Set a breakpoint, step through, and watch the variables until you see where it goes wrong. Then fix it.
+
+\`\`\`python
+def average_days_late(loans):
+    late = []
+    for due, returned in loans:
+        days = returned - due
+        late.append(days if days > 0 else 0)
+    return sum(late) / len(late)
+
+
+print(average_days_late([(10, 14), (20, 18), (30, 32), (40, 40)]))
+\`\`\`
+
+*Hint:* watch \`late\` in the Watch panel. How many items does it have by the end, and how many should it have?
+
+#### Challenge
+
+**Exercise 9: All or nothing.** Amara wants to borrow three books in one go. If any of them isn't available, she wants none of them, so the stock must end up exactly as it was. Write \`lend_all(stock, titles)\` that lends each title (reducing its count), but if any title fails, gives back the ones already lent and then re-raises the error. Use \`try\` and a bare \`raise\`.
+
+\`\`\`text
+Refused: no copies of The Hobbit left
+Stock unchanged: {'Beloved': 1, 'The Hobbit': 0, 'Atlas': 2}
+Lent: ['Beloved', 'Atlas']
+Stock now: {'Beloved': 0, 'The Hobbit': 0, 'Atlas': 1}
+\`\`\`
+
+(for \`lend_all(stock, ["Beloved", "The Hobbit", "Atlas"])\`, then \`lend_all(stock, ["Beloved", "Atlas"])\`)
+
+*Hint:* keep a list of the titles lent so far. In the \`except\` block, put each one back, then \`raise\`.
+
+**Exercise 10: Log the bad lines.** Write \`total_fines(lines)\` that adds up fines from lines like \`"AM0042,1.40"\`. For each line that can't be read, log the error with its traceback using \`logger.exception\`, and carry on. At the end, log a summary at INFO level and return the total. Use a format that shows only the level and the message.
+
+\`\`\`python
+lines = ["AM0042,1.40", "SA0007,2,20", "PR0013,0.60", "TO0001"]
+\`\`\`
+
+\`\`\`text
+ERROR: could not read line 2: 'SA0007,2,20'
+Traceback (most recent call last):
+  ...
+ValueError: too many values to unpack (expected 2, got 3)
+ERROR: could not read line 4: 'TO0001'
+Traceback (most recent call last):
+  ...
+ValueError: not enough values to unpack (expected 2, got 1)
+INFO: 2 lines read, 2 skipped
+2.0
+\`\`\`
+
+*Hint:* \`logger.exception("could not read line %d: %r", number, line)\`.
+
+**Exercise 11: An exception with data.** Write \`OverdueError\` that carries the title, the number of days late and the fine, with a message built from them. Write \`check_return(title, due, returned)\` that raises it when the book comes back late. Catch it, and use the attributes (not the message) to print a receipt.
+
+\`\`\`text
+Beloved: on time, thank you!
+Late return: The Hobbit was 4 days late
+Fine to pay: £0.80
+\`\`\`
+
+*Hint:* store the attributes after calling \`super().__init__(message)\`.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+As written, it prints \`3.0\`, then \`maths problem\`, then \`copies must be a whole number\`. \`ZeroDivisionError\` is a subclass of \`ArithmeticError\`, so the first clause catches it, and the second clause can never run. Put the specific exception first:
+
+\`\`\`python
+def per_copy(total, copies):
+    try:
+        return total / int(copies)
+    except ZeroDivisionError:
+        return "can't divide by zero"
+    except ArithmeticError:
+        return "maths problem"
+    except ValueError:
+        return "copies must be a whole number"
+
+
+for copies in ["4", "0", "four"]:
+    print(per_copy(12, copies))
+\`\`\`
+
+\`\`\`text
+3.0
+can't divide by zero
+copies must be a whole number
+\`\`\`
+
+Ruff doesn't spot this, but some linters do. The rule to remember: \`except\` clauses are checked from top to bottom, so order them from most specific to most general.
+
+**Exercise 2**
+
+\`\`\`python
+def check(value):
+    try:
+        number = int(value)
+    except ValueError:
+        print("except")
+        return "bad"
+    else:
+        print("else")
+        return number
+    finally:
+        print("finally")
+
+
+print(check("7"))
+print(check("seven"))
+\`\`\`
+
+\`\`\`text
+else
+finally
+7
+except
+finally
+bad
+\`\`\`
+
+The \`return\` in \`else\` (or in \`except\`) decides the return value, but before the function actually returns, \`finally\` runs. Only then does the caller's \`print\` show the value. That's why "finally" appears before 7 and before "bad".
+
+**Exercise 3**
+
+\`\`\`python
+class BookingError(Exception):
+    """Base class for booking errors."""
+
+
+class SoldOutError(BookingError):
+    """There are no seats left."""
+
+
+class InvalidSeatError(BookingError, ValueError):
+    """The seat doesn't exist."""
+
+
+for error in [SoldOutError("the 7pm show is sold out"), InvalidSeatError("there is no seat Z99")]:
+    try:
+        raise error
+    except BookingError as caught:
+        print(f"Caught {type(caught).__name__}: {caught}")
+
+try:
+    raise InvalidSeatError("there is no seat Z99")
+except ValueError as caught:
+    print("Also a ValueError:", isinstance(caught, BookingError))
+\`\`\`
+
+\`\`\`text
+Caught SoldOutError: the 7pm show is sold out
+Caught InvalidSeatError: there is no seat Z99
+Also a ValueError: True
+\`\`\`
+
+Because \`InvalidSeatError\` inherits from both, code that knows about bookings can catch \`BookingError\`, while general code that validates values can catch \`ValueError\`, and both work.
+
+**Exercise 4**
+
+\`\`\`python
+class LoanFormatError(Exception):
+    """A loan line couldn't be read."""
+
+
+def parse_loan(line: str) -> tuple[str, str, int]:
+    """Return (isbn, code, day) from a line 'isbn,code,day'."""
+    parts = line.split(",")
+    if len(parts) != 3:
+        raise LoanFormatError(f"expected 3 fields, got {len(parts)}")
+    isbn, code, day = parts
+    try:
+        return isbn, code, int(day)
+    except ValueError:
+        raise LoanFormatError(f"day must be a whole number, not {day!r}") from None
+
+
+lines = [
+    "9781400033416,AM0042,100",
+    "9780547928227,SA0007",
+    "9780385474542,PR0013,day 5",
+    "9780547928227,TO0001,104",
+]
+loans = []
+for number, line in enumerate(lines, start=1):
+    try:
+        loans.append(parse_loan(line))
+    except LoanFormatError as error:
+        print(f"Line {number}: {error}")
+print(f"Read {len(loans)} loans")
+\`\`\`
+
+\`\`\`text
+Line 2: expected 3 fields, got 2
+Line 3: day must be a whole number, not 'day 5'
+Read 2 loans
+\`\`\`
+
+\`parse_loan\` knows **what** is wrong but not where the line came from, so it raises. The loop knows the line number, so it catches and reports. That division of work is the "handle errors at the boundary" rule in miniature.
+
+**Exercise 5**
+
+\`\`\`python
+class CopiesError(Exception):
+    """A copies value couldn't be read."""
+
+
+def copies_from(text: str) -> int:
+    try:
+        return int(text)
+    except ValueError as error:
+        raise CopiesError("copies must be a whole number") from error
+
+
+try:
+    copies_from("lots")
+except CopiesError as error:
+    print(error)
+    print(error.__cause__)
+    print(type(error.__cause__).__name__)
+\`\`\`
+
+\`\`\`text
+copies must be a whole number
+invalid literal for int() with base 10: 'lots'
+ValueError
+\`\`\`
+
+\`from error\` stores the original exception in \`__cause__\`, and that's what produces the "direct cause" section in a traceback. Code that catches the new error can still get at the original if it needs the details.
+
+**Exercise 6**
+
+\`\`\`python
+class InvalidCodeError(ValueError):
+    """A member code isn't valid."""
+
+
+def check_code(code: str) -> str:
+    """Return code in capitals, or raise InvalidCodeError."""
+    code = code.strip().upper()
+    if len(code) != 6:
+        raise InvalidCodeError(f"{code} has {len(code)} characters, not 6")
+    if not code[:2].isalpha():
+        raise InvalidCodeError(f"{code} must start with two letters")
+    if not code[2:].isdigit():
+        raise InvalidCodeError(f"{code} must end with four digits")
+    return code
+
+
+def ask_code() -> str:
+    while True:
+        try:
+            return check_code(input("Member code: "))
+        except InvalidCodeError as error:
+            print(" ", error)
+
+
+print("Thanks,", ask_code())
+\`\`\`
+
+\`\`\`text
+Member code: AM42
+  AM42 has 4 characters, not 6
+Member code: 420042
+  420042 must start with two letters
+Member code: am0042
+Thanks, AM0042
+\`\`\`
+
+\`check_code\` can be tested without anyone typing anything, and reused for codes from a file or a web form. \`ask_code\` is the boundary that talks to the user. Catching only \`InvalidCodeError\` means Ctrl+C still stops the program, and any real bug still shows its traceback.
+
+**Exercise 7**
+
+\`\`\`python
+import logging
+
+logger = logging.getLogger("restock")
+
+
+def restock(stock: dict[str, int], title: str, copies: int) -> None:
+    logger.debug("restock(%r, %d) called", title, copies)
+    if copies <= 0:
+        logger.warning("refused to add %d copies of %s", copies, title)
+        return
+    stock[title] = stock.get(title, 0) + copies
+    logger.info("%s now has %d copies", title, stock[title])
+
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)-8s %(name)s: %(message)s")
+stock = {"Beloved": 2}
+restock(stock, "Beloved", 3)
+restock(stock, "Atlas", 0)
+\`\`\`
+
+\`\`\`text
+INFO     restock: Beloved now has 5 copies
+WARNING  restock: refused to add 0 copies of Atlas
+\`\`\`
+
+At DEBUG level, a line such as \`DEBUG    restock: restock('Beloved', 3) called\` appears before each call's other messages. Nothing in \`restock\` changed: only the level in \`basicConfig\`.
+
+**Exercise 8**
+
+Stepping through with \`late\` in the Watch panel shows it ends up as \`[4, 0, 2, 0]\`: four items, including two zeros for the loans that weren't late. The average is then \`6 / 4 = 1.5\`. Only the late loans should count, so the zeros shouldn't be added at all:
+
+\`\`\`python
+def average_days_late(loans):
+    late = []
+    for due, returned in loans:
+        days = returned - due
+        if days > 0:
+            late.append(days)
+    return sum(late) / len(late) if late else 0.0
+
+
+print(average_days_late([(10, 14), (20, 18), (30, 32), (40, 40)]))
+print(average_days_late([(10, 9)]))
+\`\`\`
+
+\`\`\`text
+3.0
+0.0
+\`\`\`
+
+The fix also handles the case with no late loans, which would otherwise raise \`ZeroDivisionError\`. Watching a variable grow in the debugger is often faster than reasoning about the code, especially in code someone else wrote.
+
+**Exercise 9**
+
+\`\`\`python
+class NotAvailableError(Exception):
+    """No copies are left."""
+
+
+def lend_one(stock: dict[str, int], title: str) -> None:
+    if stock.get(title, 0) == 0:
+        raise NotAvailableError(f"no copies of {title} left")
+    stock[title] -= 1
+
+
+def lend_all(stock: dict[str, int], titles: list[str]) -> list[str]:
+    """Lend every title, or none of them."""
+    lent = []
+    try:
+        for title in titles:
+            lend_one(stock, title)
+            lent.append(title)
+    except NotAvailableError:
+        for title in lent:
+            stock[title] += 1
+        raise
+    return lent
+
+
+stock = {"Beloved": 1, "The Hobbit": 0, "Atlas": 2}
+try:
+    lend_all(stock, ["Beloved", "The Hobbit", "Atlas"])
+except NotAvailableError as error:
+    print("Refused:", error)
+print("Stock unchanged:", stock)
+print("Lent:", lend_all(stock, ["Beloved", "Atlas"]))
+print("Stock now:", stock)
+\`\`\`
+
+\`\`\`text
+Refused: no copies of The Hobbit left
+Stock unchanged: {'Beloved': 1, 'The Hobbit': 0, 'Atlas': 2}
+Lent: ['Beloved', 'Atlas']
+Stock now: {'Beloved': 0, 'The Hobbit': 0, 'Atlas': 1}
+\`\`\`
+
+The first attempt lends Beloved, then fails on The Hobbit. The \`except\` block puts Beloved back, and the bare \`raise\` passes the same error on to the caller, who shows the message. Putting things back after a failure is called a **rollback**, and databases do exactly this, as you'll see in Module 10.
+
+**Exercise 10**
+
+\`\`\`python
+import logging
+
+logger = logging.getLogger("fines")
+
+
+def total_fines(lines: list[str]) -> float:
+    total, skipped = 0.0, 0
+    for number, line in enumerate(lines, start=1):
+        try:
+            code, amount = line.split(",")
+            total += float(amount)
+        except ValueError:
+            logger.exception("could not read line %d: %r", number, line)
+            skipped += 1
+    logger.info("%d lines read, %d skipped", len(lines) - skipped, skipped)
+    return round(total, 2)
+
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+print(total_fines(["AM0042,1.40", "SA0007,2,20", "PR0013,0.60", "TO0001"]))
+\`\`\`
+
+\`\`\`text
+ERROR: could not read line 2: 'SA0007,2,20'
+Traceback (most recent call last):
+  File "main.py", line 10, in total_fines
+    code, amount = line.split(",")
+    ^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2, got 3)
+ERROR: could not read line 4: 'TO0001'
+Traceback (most recent call last):
+  File "main.py", line 10, in total_fines
+    code, amount = line.split(",")
+    ^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 1)
+INFO: 2 lines read, 2 skipped
+2.0
+\`\`\`
+
+The log has everything needed to fix the data later, including the exact line and the reason, while the program still produces a total from the good lines. \`"SA0007,2,20"\` probably came from a spreadsheet that uses a comma as the decimal point: the kind of discovery a log makes possible.
+
+**Exercise 11**
+
+\`\`\`python
+class OverdueError(Exception):
+    """A book was returned late."""
+
+    def __init__(self, title: str, days: int, fine: float) -> None:
+        super().__init__(f"{title} was {days} days late")
+        self.title = title
+        self.days = days
+        self.fine = fine
+
+
+def check_return(title: str, due: int, returned: int, rate: float = 0.20) -> None:
+    days = returned - due
+    if days > 0:
+        raise OverdueError(title, days, round(days * rate, 2))
+
+
+for title, due, returned in [("Beloved", 114, 112), ("The Hobbit", 114, 118)]:
+    try:
+        check_return(title, due, returned)
+    except OverdueError as error:
+        print(f"Late return: {error}")
+        print(f"Fine to pay: £{error.fine:.2f}")
+    else:
+        print(f"{title}: on time, thank you!")
+\`\`\`
+
+\`\`\`text
+Beloved: on time, thank you!
+Late return: The Hobbit was 4 days late
+Fine to pay: £0.80
+\`\`\`
+
+The receipt uses \`error.fine\` directly, rather than digging the number out of the message text. Whether a late return should be an **exception** at all is a fair design question: it's a normal event at a library, not an error. Returning a result object (for example a dataclass with \`days_late\` and \`fine\`) would arguably be cleaner. Use exceptions for situations where the function can't do what was asked.`,
+            lecture_notes: `#### Key points
+- Order \`except\` clauses from most specific to most general; a parent class catches its subclasses first.
+- \`finally\` runs before the function actually returns, even after \`return\` in \`try\`, \`except\` or \`else\`.
+- An exception can inherit from your base class and a built-in one, so either \`except\` catches it.
+- Functions that check data raise; the loop or menu that knows the context catches and reports.
+- \`raise New(...) from error\` keeps the original in \`__cause__\`; \`from None\` hides it.
+- Changing the log level shows or hides messages without changing any other code.
+- Watch a variable grow in the debugger to find logic errors quickly.
+- Rollback: undo partial work in \`except\`, then re-raise with a bare \`raise\`.
+- \`logger.exception\` records the traceback of each skipped line while the program carries on.
+- Use exceptions when a function can't do its job, not for normal outcomes.
+
+#### Words to know
+- **Rollback:** undoing the steps of an operation that failed partway through.
+- **Validation function:** a function that checks a value and raises an error if it's not acceptable.
+- **Result object:** a value that describes the outcome of an operation, as an alternative to raising an exception.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_05_04',
+            section_id: 'sec_pyi_05',
+            title: '5.4 Module 5 quiz',
+            type: 'quiz',
+            summary: 'Five questions on exceptions, debugging and logging. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_21',
+                lesson_id: 'les_pyi_05_04',
+                question: 'In try / except / else / finally, when does the else block run?',
+                options: [
+                  'Only when the try block raised no exception',
+                  'Only when an exception was caught by except',
+                  'Always, before the finally block every time',
+                  'Only when the finally block raises an error',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_22',
+                lesson_id: 'les_pyi_05_04',
+                question: 'What does raise ShelfError("...") from error do?',
+                options: [
+                  'Replaces the original error and deletes it from memory for good',
+                  'Raises the new error and records the original as its cause',
+                  'Raises both errors at once, one after the other',
+                  'Catches the original error and quietly ignores it',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_23',
+                lesson_id: 'les_pyi_05_04',
+                question: 'class UnknownMemberError(ShelfError, LookupError): lets callers catch it with which except?',
+                options: [
+                  'Only except UnknownMemberError',
+                  'Only except ShelfError, the first parent class',
+                  'except ShelfError or except LookupError',
+                  'Only a bare except with no name',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_24',
+                lesson_id: 'les_pyi_05_04',
+                question: 'Which is the default logging level, below which messages are not shown?',
+                options: [
+                  'DEBUG',
+                  'INFO',
+                  'CRITICAL',
+                  'WARNING',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_25',
+                lesson_id: 'les_pyi_05_04',
+                question: 'What does logger.exception("Couldn’t read line") do inside an except block?',
+                options: [
+                  'Logs the message at ERROR level with the traceback',
+                  'Raises the exception again so the program stops',
+                  'Prints the message to the screen and then exits the program',
+                  'Deletes the log file and starts a new one',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_06',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 6: Testing with pytest',
+        position: 7,
+        lessons: [
+          {
+            id: 'les_pyi_06_01',
+            section_id: 'sec_pyi_06',
+            title: '6.1 Writing and running tests with pytest',
+            type: 'article',
+            summary: 'Install pytest, write test functions with plain assert, and read pytest’s reports when tests pass and fail. Test that code raises the right exceptions and compare floats with approx. Learn what makes a good test, run just the tests you need, and run and debug tests from VS Code’s Testing view.',
+            implementation_tip: 'When a test fails, read the E lines first. pytest shows the actual values on both sides of the assert, which usually tells you the problem straight away.',
+            content: `### Writing and running tests with pytest
+
+How do you know your code works? So far, you've run it and looked at the output. That's fine once, but every time you change something, you'd have to check everything again by hand, and nobody does. Bugs creep back in unnoticed. **Automated tests** are small pieces of code that check your code for you, in seconds, as often as you like. In this lesson you'll write tests with **pytest**, the most popular testing tool for Python. You'll run them, read their reports, test that errors are raised, and compare decimals safely. Then Kofi writes the first tests for shelf.
+
+You'll need VS Code and a terminal on your own computer. pytest isn't available in the ReactJav sandbox.
+
+#### 1. Why automated tests?
+
+In Python 1 you tested functions with \`assert\`: \`assert to_fahrenheit(100) == 212\`. An \`assert\` statement does nothing if its condition is true, and raises an \`AssertionError\` if it's false. Automated testing builds on exactly that idea, with a tool to find, run and report on all your checks at once.
+
+Tests give you:
+
+- **Confidence to change code.** Refactor a function, run the tests, and know within seconds whether you broke anything.
+- **Bugs that stay fixed.** When you fix a bug, add a test for it. If it ever comes back, a test fails.
+- **Living documentation.** A test such as \`test_fine_is_capped\` shows exactly how a function is meant to behave.
+- **Better design.** Code that's easy to test usually has small functions that take arguments and return values, which is good design anyway.
+
+Professional projects run their tests automatically before any change is accepted. Python 3 shows you how to set that up on GitHub.
+
+#### 2. Installing pytest
+
+pytest is a development dependency: needed to develop the project, not to run it. With uv:
+
+\`\`\`bash
+uv add --dev pytest
+\`\`\`
+
+Or in an activated virtual environment, with pip:
+
+\`\`\`bash
+python -m pip install pytest
+\`\`\`
+
+#### 3. Your first tests
+
+Here's a small module, \`fees.py\`, that works out late fees. Day numbers stand in for dates, as in Module 4:
+
+\`\`\`python
+"""Late fees for the library."""
+
+
+def days_late(due: int, returned: int) -> int:
+    """Return how many days late a return was (0 if on time)."""
+    return max(0, returned - due)
+
+
+def fine(due: int, returned: int, rate: float = 0.20, cap: float = 5.00) -> float:
+    """Return the fine for a late return, at rate per day, up to cap."""
+    if rate < 0:
+        raise ValueError(f"rate must not be negative, not {rate}")
+    return round(min(days_late(due, returned) * rate, cap), 2)
+\`\`\`
+
+Tests go in a separate file. Create \`test_fees.py\` next to it:
+
+\`\`\`python
+from fees import days_late, fine
+
+
+def test_days_late_when_late():
+    assert days_late(due=114, returned=118) == 4
+
+
+def test_days_late_when_early():
+    assert days_late(due=114, returned=110) == 0
+
+
+def test_fine_for_four_days():
+    assert fine(due=114, returned=118) == 0.8
+\`\`\`
+
+That's all a pytest test is: **a function whose name starts with \`test_\`, containing \`assert\` statements**. No classes or special methods are needed. pytest finds tests by these rules, called **test discovery**:
+
+- files named \`test_*.py\` (or \`*_test.py\`), in the current folder and any folder below it;
+- functions in those files whose names start with \`test_\`.
+
+Run them from the project folder with \`pytest\` (or \`uv run pytest\`):
+
+\`\`\`bash
+pytest
+\`\`\`
+
+\`\`\`text
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/kofi/fees
+collected 3 items
+
+test_fees.py ...                                                         [100%]
+
+============================== 3 passed in 0.02s ==============================
+\`\`\`
+
+The top lines show your platform, Python and pytest versions, and the folder pytest started from. Then each file is listed with **one dot per passing test**, and a summary says how many passed. Three tests in two hundredths of a second: fast enough to run after every change.
+
+Add **\`-v\`** (verbose) to see each test's name:
+
+\`\`\`bash
+pytest -v
+\`\`\`
+
+\`\`\`text
+test_fees.py::test_days_late_when_late PASSED                            [ 33%]
+test_fees.py::test_days_late_when_early PASSED                           [ 66%]
+test_fees.py::test_fine_for_four_days PASSED                             [100%]
+\`\`\`
+
+\`test_fees.py::test_days_late_when_late\` is the test's **node ID**: the file, two colons, then the function name. You'll use it to run a single test.
+
+#### 4. When a test fails
+
+Tests are most useful when they fail. Suppose Kofi believes a book that's 40 days late is fined 40 × 20p = £8.00, and writes this test:
+
+\`\`\`python
+def test_fine_for_forty_days():
+    assert fine(due=100, returned=140) == 8.0
+\`\`\`
+
+He adds it to \`test_fees.py\` and runs \`pytest\` again:
+
+\`\`\`text
+test_fees.py ...F                                                        [100%]
+
+================================== FAILURES ===================================
+__________________________ test_fine_for_forty_days ___________________________
+
+    def test_fine_for_forty_days():
+>       assert fine(due=100, returned=140) == 8.0
+E       assert 5.0 == 8.0
+E        +  where 5.0 = fine(due=100, returned=140)
+
+test_fees.py:17: AssertionError
+=========================== short test summary info ===========================
+FAILED test_fees.py::test_fine_for_forty_days - assert 5.0 == 8.0
+========================= 1 failed, 3 passed in 0.06s =========================
+\`\`\`
+
+The \`F\` marks the failure. Below it, pytest shows the test's code, with \`>\` pointing at the failing line, and lines starting with \`E\` explaining it: the assertion compared \`5.0 == 8.0\`, and \`5.0\` came from \`fine(due=100, returned=140)\`. This is pytest's **assertion rewriting**: from a plain \`assert\`, it works out and shows every value involved. You don't need special methods such as \`assertEqual\`.
+
+Here, the **test** is wrong, not the code: fines are capped at £5.00. A failing test means "the code and the test disagree". Sometimes the code is wrong, sometimes the test; either way, you've learned something. Kofi fixes the test, and gives it a name that says what it checks:
+
+\`\`\`python
+def test_fine_is_capped():
+    assert fine(due=100, returned=140) == 5.0
+\`\`\`
+
+#### 5. Testing that errors are raised
+
+Good code raises clear errors for bad input, and that behaviour deserves tests too. Use **\`pytest.raises\`** as a context manager. The test passes only if the code inside the \`with\` block raises that exception:
+
+\`\`\`python
+import pytest
+
+from fees import fine
+
+
+def test_negative_rate_is_refused():
+    with pytest.raises(ValueError, match="must not be negative"):
+        fine(due=100, returned=110, rate=-0.1)
+\`\`\`
+
+\`match\` is optional. It checks the error message contains the given text (it's actually a regular expression, which Module 8 covers). If the code doesn't raise, the test fails:
+
+\`\`\`text
+    def test_zero_rate_is_refused():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+\`\`\`
+
+#### 6. Comparing decimals: pytest.approx
+
+You know that floating-point sums aren't exact:
+
+\`\`\`python
+print(0.1 * 3, 0.1 * 3 == 0.3)
+\`\`\`
+
+\`\`\`text
+0.30000000000000004 False
+\`\`\`
+
+So \`assert 0.1 * 3 == 0.3\` fails, even though the code is right. **\`pytest.approx\`** compares with a small tolerance:
+
+\`\`\`python
+def test_three_tenths():
+    assert 0.1 * 3 == pytest.approx(0.3)
+\`\`\`
+
+Use \`pytest.approx\` whenever you compare calculated floats. (The \`fine\` tests above compare exact values safely only because \`fine\` rounds to 2 decimal places.) It also works with lists and dictionaries of numbers: \`assert totals == pytest.approx([0.3, 1.2])\`.
+
+#### 7. Writing good tests
+
+**Arrange, act, assert.** Most tests have three parts, often separated by blank lines:
+
+1. **Arrange:** set up what the test needs.
+2. **Act:** do the one thing you're testing.
+3. **Assert:** check the result.
+
+**One behaviour per test.** A test called \`test_lend_reduces_available_copies\` checks one thing. When it fails, its name tells you what broke. A test that checks ten things at once is hard to diagnose.
+
+**Name tests after the behaviour.** \`test_last_copy_cannot_be_lent_twice\` is better than \`test_lend_2\`. Long names are fine: nobody types them.
+
+**Test the edges.** Bugs gather at boundaries: zero, one, empty, the maximum, exactly on the due date. For \`fine\`: returned early, on the due day, one day late, at the cap, far beyond the cap.
+
+**Tests must be independent.** Each test should set up everything it needs, and pass or fail on its own, whatever order the tests run in. Never rely on another test having run first.
+
+**Don't test Python itself.** You don't need to test that \`max\` works. Test **your** logic.
+
+#### 8. Running just some tests
+
+As the number of tests grows, these options save time:
+
+| Command | Runs |
+|---|---|
+| \`pytest test_fees.py\` | the tests in one file |
+| \`pytest test_fees.py::test_fine_is_capped\` | one test, by its node ID |
+| \`pytest -k fine\` | tests whose names contain "fine" |
+| \`pytest -x\` | everything, but stops at the first failure |
+| \`pytest --lf\` | only the tests that failed last time ("last failed") |
+| \`pytest -q\` | everything, with less output ("quiet") |
+
+\`\`\`bash
+pytest -q -k fine
+\`\`\`
+
+\`\`\`text
+..                                                                       [100%]
+2 passed, 4 deselected in 0.01s
+\`\`\`
+
+**In VS Code.** Open the **Testing** view (the flask icon in the Activity Bar) and click **Configure Python Tests**, then choose **pytest** and the folder that holds your tests. VS Code lists every test in a tree, with buttons to run or debug each one, and green ticks or red crosses next to the test functions in the editor. **Debug Test** runs a test in the debugger: the quickest way to investigate a failure.
+
+**Try it:** write tests for \`days_late\` on the due day itself, and for \`fine\` with a custom \`rate\` and \`cap\`. Run them with \`-v\`.
+
+#### 9. shelf's first tests
+
+Kofi starts testing shelf. Here's a compact version of the library module from Module 5, saved as \`library.py\`. For now, members are just their codes:
+
+\`\`\`python
+"""shelf: the library's books and loans."""
+
+import logging
+from dataclasses import dataclass, field
+
+logger = logging.getLogger(__name__)
+
+
+class ShelfError(Exception):
+    """Base class for all shelf errors."""
+
+
+class UnknownItemError(ShelfError, LookupError):
+    """There's no item with that ISBN."""
+
+
+class NotAvailableError(ShelfError):
+    """No copies of the item are available."""
+
+
+class LoanLimitError(ShelfError):
+    """The member already has the maximum number of loans."""
+
+
+@dataclass
+class Book:
+    isbn: str
+    title: str
+    copies: int = 1
+    on_loan: int = 0
+
+    @property
+    def available(self) -> int:
+        return self.copies - self.on_loan
+
+
+@dataclass
+class Library:
+    max_loans: int = 3
+    books: dict[str, Book] = field(default_factory=dict)
+    loans: dict[str, list[str]] = field(default_factory=dict)
+
+    def add(self, book: Book) -> None:
+        self.books[book.isbn] = book
+
+    def lend(self, isbn: str, code: str) -> Book:
+        """Lend the book with this ISBN to the member with this code."""
+        book = self.books.get(isbn)
+        if book is None:
+            raise UnknownItemError(f"no item with ISBN {isbn}")
+        held = self.loans.setdefault(code, [])
+        if len(held) >= self.max_loans:
+            raise LoanLimitError(f"{code} already has {self.max_loans} loans")
+        if book.available == 0:
+            raise NotAvailableError(f"no copies of {book.title} are available")
+        book.on_loan += 1
+        held.append(isbn)
+        logger.info("Lent %s to %s", book.title, code)
+        return book
+\`\`\`
+
+And \`test_library.py\`:
+
+\`\`\`python
+import pytest
+
+from library import Book, Library, NotAvailableError, UnknownItemError
+
+
+def test_lend_reduces_available_copies():
+    library = Library()
+    library.add(Book("9780547928227", "The Hobbit", copies=2))
+
+    library.lend("9780547928227", "AM0042")
+
+    assert library.books["9780547928227"].available == 1
+    assert library.loans["AM0042"] == ["9780547928227"]
+
+
+def test_last_copy_cannot_be_lent_twice():
+    library = Library()
+    library.add(Book("9781400033416", "Beloved"))
+    library.lend("9781400033416", "AM0042")
+
+    with pytest.raises(NotAvailableError):
+        library.lend("9781400033416", "SA0007")
+
+
+def test_unknown_isbn_is_refused():
+    library = Library()
+
+    with pytest.raises(UnknownItemError, match="9780000000000"):
+        library.lend("9780000000000", "AM0042")
+\`\`\`
+
+\`\`\`bash
+pytest -v
+\`\`\`
+
+\`\`\`text
+test_library.py::test_lend_reduces_available_copies PASSED               [ 33%]
+test_library.py::test_last_copy_cannot_be_lent_twice PASSED              [ 66%]
+test_library.py::test_unknown_isbn_is_refused PASSED                     [100%]
+
+============================== 3 passed in 0.03s ==============================
+\`\`\`
+
+Each test follows arrange, act, assert, and checks one behaviour. Notice that the first two tests both start by creating a library and adding a book. With twenty tests, that repetition becomes a chore, and a change to how a library is created means editing every test. Lesson 6.2 fixes this with **fixtures**, and shows you how to test many inputs at once and find out which code your tests don't reach.
+
+Kofi now has a rule: **no change to shelf is finished until \`pytest\` passes.**
+
+#### Your turn
+
+1. Install pytest in a project, write \`fees.py\` and \`test_fees.py\` from this lesson, and run \`pytest\`, then \`pytest -v\`.
+2. Write a test that fails on purpose, run it, and read every line of the report. Then fix it.
+3. Write a test with \`pytest.raises\` for a function of your own that should raise \`ValueError\`.
+4. Write a test for \`LoanLimitError\` in shelf: lend three books to one member, then check that a fourth is refused.
+5. Open the Testing view in VS Code, configure pytest, and run and debug a single test from there.
+
+#### Key points
+
+- An automated test is a function named \`test_...\` containing \`assert\` statements, in a file named \`test_*.py\`. pytest finds and runs them.
+- Install pytest as a development dependency: \`uv add --dev pytest\`. Run it with \`pytest\`, or \`uv run pytest\`.
+- A dot means passed and \`F\` means failed. For failures, pytest shows the values in the assertion, thanks to assertion rewriting.
+- A failing test means the code and the test disagree: check both.
+- \`with pytest.raises(Error, match="text"):\` checks that code raises an exception.
+- Compare calculated floats with \`pytest.approx\`.
+- Good tests: arrange, act, assert; one behaviour each; descriptive names; edge cases; independent of each other.
+- Run some tests: a file, a node ID (\`file::test\`), \`-k text\`, \`-x\`, \`--lf\`. VS Code's Testing view runs and debugs tests.`,
+            lecture_notes: `#### Key points
+- Discovery: files \`test_*.py\`, functions \`test_*\`. No classes needed.
+- \`uv add --dev pytest\`; \`pytest\`, \`pytest -v\`, \`pytest -q\`.
+- Output: \`.\` pass, \`F\` fail; \`>\` marks the failing line; \`E\` lines show the values.
+- \`with pytest.raises(ValueError, match="..."):\`; no exception → \`Failed: DID NOT RAISE ValueError\`.
+- \`0.1 * 3 == pytest.approx(0.3)\`.
+- Arrange / act / assert; one behaviour per test; names like \`test_fine_is_capped\`; test edges; independent tests.
+- \`pytest file.py::test_name\`, \`-k fine\`, \`-x\` (stop at first failure), \`--lf\` (last failed).
+- VS Code: Testing view → Configure Python Tests → pytest; Run Test / Debug Test.
+
+#### Words to know
+- **Automated test:** code that checks other code and reports whether it behaves as expected.
+- **pytest:** the most widely used tool for writing and running tests in Python.
+- **Test discovery:** how pytest finds tests, by file and function names.
+- **Assertion rewriting:** pytest's way of showing the values in a failing \`assert\`.
+- **Node ID:** a test's full name, such as \`test_fees.py::test_fine_is_capped\`.
+- **Arrange, act, assert:** the three-part structure of a typical test.
+- **Edge case:** an input at the limit of what code handles, such as zero, empty or the maximum.
+- **Regression:** a bug that returns after it was fixed; tests guard against regressions.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_06_02',
+            section_id: 'sec_pyi_06',
+            title: '6.2 Fixtures, parametrising, coverage and test-driven development',
+            type: 'article',
+            summary: 'Share set-up between tests with fixtures and conftest.py, and use pytest’s built-in fixtures: tmp_path, caplog, capsys and monkeypatch. Run one test with many inputs using parametrize, measure coverage with pytest-cov, and write code test-first with the red, green, refactor cycle.',
+            implementation_tip: 'When you find a bug, write a test that fails because of it before you fix it. The bug can then never come back without a test telling you.',
+            content: `### Fixtures, parametrising, coverage and test-driven development
+
+In lesson 6.1 you wrote tests that each set up their own data, one input at a time. That works for a handful of tests, but real projects have hundreds. In this lesson you'll learn the pytest features that keep a large test suite short and clear. **Fixtures** share setup code. **Parametrising** runs one test with many inputs. Built-in fixtures give you temporary files and captured log messages. Then you'll measure which parts of your code the tests actually run, with **coverage**. Finally you'll turn testing round and write the test **before** the code, with **test-driven development**. Kofi uses it to add returns to shelf.
+
+You'll need VS Code and a terminal on your own computer, with pytest installed in your project.
+
+#### 1. Fixtures: shared setup
+
+Look at shelf's tests from lesson 6.1. Two of the three tests begin by creating a \`Library\` and adding books. A **fixture** is a function that prepares something for tests to use. Mark it with **\`@pytest.fixture\`**:
+
+\`\`\`python
+import pytest
+
+from library import Book, Library
+
+
+@pytest.fixture
+def library():
+    """A library with one copy of Beloved and two of The Hobbit."""
+    lib = Library(max_loans=2)
+    lib.add(Book("9781400033416", "Beloved"))
+    lib.add(Book("9780547928227", "The Hobbit", copies=2))
+    return lib
+\`\`\`
+
+To use a fixture, a test simply names it as a **parameter**. pytest sees the parameter \`library\`, finds the fixture with that name, runs it, and passes in what it returns:
+
+\`\`\`python
+import pytest
+
+from library import NotAvailableError
+
+BELOVED = "9781400033416"
+HOBBIT = "9780547928227"
+
+
+def test_lend_reduces_available_copies(library):
+    library.lend(HOBBIT, "AM0042")
+
+    assert library.books[HOBBIT].available == 1
+    assert library.loans["AM0042"] == [HOBBIT]
+
+
+def test_last_copy_cannot_be_lent_twice(library):
+    library.lend(BELOVED, "AM0042")
+
+    with pytest.raises(NotAvailableError):
+        library.lend(BELOVED, "SA0007")
+\`\`\`
+
+![How pytest provides a fixture. The fixture function library() is marked with @pytest.fixture and returns a Library with two books. A test function, test_lend_reduces_available_copies(library), names library as a parameter. pytest matches the parameter name to the fixture, calls the fixture to build a fresh library, and passes it to the test. A second test that also names library receives its own new library, built by a separate call, so the two tests can't affect each other.](/lesson-images/python-2-intermediate/pytest-fixture.svg)
+
+The important detail: **each test gets a brand-new library**. The fixture runs again for every test that uses it. So when the second test lends Beloved, the first test's library isn't affected, and the tests stay independent, as lesson 6.1 recommended.
+
+Fixtures make tests shorter, and give the setup a name that says what it is. If the way a library is created changes, you update one fixture instead of every test.
+
+**Sharing fixtures: conftest.py.** Put fixtures in a file called **\`conftest.py\`** in your tests folder, and every test file in that folder (and below) can use them, without importing anything. pytest loads \`conftest.py\` automatically. Fixtures can also use other fixtures, by naming them as parameters, in the same way tests do.
+
+**Clean-up with yield.** If a fixture needs to tidy up after the test, such as closing a database connection, use \`yield\` instead of \`return\`. The code after \`yield\` runs when the test has finished, whether it passed or failed:
+
+\`\`\`python
+@pytest.fixture
+def connection():
+    conn = open_database()
+    yield conn
+    conn.close()
+\`\`\`
+
+You'll use this pattern with SQLite in Module 10.
+
+#### 2. Built-in fixtures
+
+pytest comes with useful fixtures of its own. Name them as parameters, just like yours. Two of the most useful:
+
+**\`tmp_path\`** gives each test its own new, empty temporary folder, as a \`pathlib.Path\`. Use it to test code that reads and writes files, without touching your real files. Kofi has added two functions to \`library.py\` to save and load books as CSV:
+
+\`\`\`python
+def save_books(books: list[Book], path: Path) -> None:
+    """Save books to a CSV file."""
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["isbn", "title", "copies"])
+        for book in books:
+            writer.writerow([book.isbn, book.title, book.copies])
+
+
+def load_books(path: Path) -> list[Book]:
+    """Load books from a CSV file written by save_books."""
+    with open(path, newline="", encoding="utf-8") as f:
+        return [
+            Book(row["isbn"], row["title"], int(row["copies"]))
+            for row in csv.DictReader(f)
+        ]
+\`\`\`
+
+A **round-trip** test saves some books and checks that loading them gives back the same thing:
+
+\`\`\`python
+def test_books_survive_a_save_and_load(tmp_path):
+    books = [Book(BELOVED, "Beloved"), Book(HOBBIT, "The Hobbit", copies=2)]
+    path = tmp_path / "books.csv"
+
+    save_books(books, path)
+
+    assert load_books(path) == books
+\`\`\`
+
+\`tmp_path / "books.csv"\` builds a path inside the temporary folder (Module 8 covers \`pathlib\`). The comparison works because \`Book\` is a dataclass, so \`==\` compares the fields.
+
+**\`caplog\`** captures log messages, so you can check that your code logs what it should:
+
+\`\`\`python
+import logging
+
+
+def test_lending_is_logged(library, caplog):
+    with caplog.at_level(logging.INFO):
+        library.lend(BELOVED, "AM0042")
+
+    assert "Lent Beloved to AM0042" in caplog.text
+\`\`\`
+
+\`caplog.at_level(logging.INFO)\` makes sure INFO messages are recorded during the block, and \`caplog.text\` holds them all as one string. Notice that this test uses two fixtures at once. Other built-in fixtures include \`capsys\`, which captures what's printed, and \`monkeypatch\`, which temporarily replaces functions, attributes or environment variables. You'll use \`monkeypatch\` in Module 10.
+
+#### 3. Parametrising: one test, many inputs
+
+To test \`fine\` properly, you need many cases: early, on time, one day late, a few days late, just under the cap, far over it. Writing six nearly identical test functions is tedious. **\`@pytest.mark.parametrize\`** runs one test function once for each set of values:
+
+\`\`\`python
+import pytest
+
+from fees import fine
+
+
+@pytest.mark.parametrize(
+    ("returned", "expected"),
+    [
+        (110, 0.0),
+        (114, 0.0),
+        (115, 0.2),
+        (118, 0.8),
+        (139, 5.0),
+        (200, 5.0),
+    ],
+)
+def test_fine(returned, expected):
+    assert fine(due=114, returned=returned) == expected
+\`\`\`
+
+\`\`\`bash
+pytest -v test_fines_table.py
+\`\`\`
+
+\`\`\`text
+test_fines_table.py::test_fine[110-0.0] PASSED                           [ 16%]
+test_fines_table.py::test_fine[114-0.0] PASSED                           [ 33%]
+test_fines_table.py::test_fine[115-0.2] PASSED                           [ 50%]
+test_fines_table.py::test_fine[118-0.8] PASSED                           [ 66%]
+test_fines_table.py::test_fine[139-5.0] PASSED                           [ 83%]
+test_fines_table.py::test_fine[200-5.0] PASSED                           [100%]
+
+============================== 6 passed in 0.02s ==============================
+\`\`\`
+
+- The first argument names the parameters, as a tuple of strings.
+- The second is a list of tuples, one per case. Each tuple's values go to the named parameters.
+- pytest runs the test once per tuple, and each run is a separate test with its own ID, such as \`test_fine[118-0.8]\`. If one case fails, the others still run, and the ID tells you which input failed.
+
+The cases read like a table of examples, so anyone can see at a glance what \`fine\` should do for each input. Adding a case is one more line. This is the easiest way to test edge cases thoroughly: notice 114 (exactly on the due day), 115 (one day late) and 139 (one day before reaching the cap, since 25 days × 20p = £5.00).
+
+#### 4. Coverage: what do your tests miss?
+
+Tests only check the code they actually run. **Coverage** measures which lines of your code the tests ran, so you can spot the parts that no test reaches. Install the **pytest-cov** plugin:
+
+\`\`\`bash
+uv add --dev pytest-cov
+\`\`\`
+
+Then run pytest with \`--cov\`, naming the code to measure, and ask for a report that lists the missing lines:
+
+\`\`\`bash
+pytest --cov=library --cov-report=term-missing
+\`\`\`
+
+\`\`\`text
+Name         Stmts   Miss  Cover   Missing
+------------------------------------------
+library.py      45      1    98%   55
+------------------------------------------
+TOTAL           45      1    98%
+============================== 5 passed in 0.06s ==============================
+\`\`\`
+
+\`Stmts\` is the number of statements in the file, \`Miss\` how many never ran during the tests, and \`Missing\` lists their line numbers. Line 55 of Kofi's \`library.py\` is \`raise LoanLimitError(...)\`: no test ever lends a member too many books. That's a real gap, and it's easy to fill:
+
+\`\`\`python
+def test_loan_limit(library):
+    library.lend(BELOVED, "AM0042")
+    library.lend(HOBBIT, "AM0042")
+
+    with pytest.raises(LoanLimitError):
+        library.lend(HOBBIT, "AM0042")
+\`\`\`
+
+(The fixture's library has \`max_loans=2\`, so the third loan is refused.)
+
+**Use coverage wisely.** It tells you what your tests **didn't** run, which is very useful. It can't tell you whether the lines that did run were checked properly: a test with no \`assert\` still counts. So aim for high coverage of your important logic, but don't chase 100% for its own sake. Many teams treat around 80 to 90% as healthy. VS Code can show coverage too: in the Testing view, choose **Run Tests with Coverage**, and covered and missed lines are highlighted in the editor.
+
+#### 5. Test-driven development
+
+So far you've written code, then tests. **Test-driven development** (TDD) reverses the order. You write a test for the behaviour you want **first**, watch it fail, and only then write the code. It works in a short, repeating cycle, often called **red, green, refactor**:
+
+1. **Red:** write a small test for the next piece of behaviour. Run it, and watch it fail. A failing test proves the test can actually detect the missing behaviour.
+2. **Green:** write the simplest code that makes the test pass. Run all the tests.
+3. **Refactor:** tidy up the code (and the tests), running the tests after each change to make sure they still pass.
+
+Then repeat with the next small piece of behaviour.
+
+![The red, green, refactor cycle of test-driven development. Red: write a test for behaviour that doesn't exist yet, and see it fail. Green: write just enough code to make every test pass. Refactor: improve the code's design while the tests keep passing. Then start the cycle again with the next small piece of behaviour. Each loop takes minutes, not hours.](/lesson-images/python-2-intermediate/tdd-cycle.svg)
+
+Kofi uses TDD to add returns to shelf. **Red** first: a test for a \`give_back\` method that doesn't exist yet:
+
+\`\`\`python
+def test_give_back_makes_the_copy_available(library):
+    library.lend(BELOVED, "AM0042")
+
+    library.give_back(BELOVED, "AM0042")
+
+    assert library.books[BELOVED].available == 1
+    assert library.loans["AM0042"] == []
+\`\`\`
+
+\`\`\`bash
+pytest -q
+\`\`\`
+
+\`\`\`text
+.....F                                                                   [100%]
+================================== FAILURES ===================================
+___________________ test_give_back_makes_the_copy_available ___________________
+
+    def test_give_back_makes_the_copy_available(library):
+        library.lend(BELOVED, "AM0042")
+    
+>       library.give_back(BELOVED, "AM0042")
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Library' object has no attribute 'give_back'
+
+test_library.py:49: AttributeError
+\`\`\`
+
+Red, for the expected reason. (pytest also prints the fixture's value at the top of the failure, which helps when a test fails for a less obvious reason.) Before writing the method, Kofi thinks of the next case too: giving back a book the member doesn't have should raise a new \`NotOnLoanError\`. He writes that test as well:
+
+\`\`\`python
+def test_cannot_give_back_a_book_you_do_not_have(library):
+    with pytest.raises(NotOnLoanError):
+        library.give_back(BELOVED, "AM0042")
+\`\`\`
+
+**Green:** now he adds the exception class and the method to \`library.py\`:
+
+\`\`\`python
+class NotOnLoanError(ShelfError):
+    """The member doesn't have that item on loan."""
+\`\`\`
+
+\`\`\`python
+@dataclass
+class Library:
+    ...  # the fields, add and lend, as before
+
+    def give_back(self, isbn: str, code: str) -> None:
+        """Take back a book that the member has on loan."""
+        held = self.loans.get(code, [])
+        if isbn not in held:
+            raise NotOnLoanError(f"{code} doesn't have {isbn} on loan")
+        held.remove(isbn)
+        self.books[isbn].on_loan -= 1
+        logger.info("%s gave back %s", code, self.books[isbn].title)
+\`\`\`
+
+\`\`\`bash
+pytest -q --cov=library --cov-report=term-missing
+\`\`\`
+
+\`\`\`text
+........                                                                 [100%]
+Name         Stmts   Miss  Cover   Missing
+------------------------------------------
+library.py      53      0   100%
+------------------------------------------
+TOTAL           53      0   100%
+8 passed in 0.06s
+\`\`\`
+
+All eight tests pass, and every line of \`library.py\` is covered. **Refactor:** Kofi notices that \`lend\` and \`give_back\` both look things up in \`self.loans\`, and that the tests repeat the ISBNs, which is why they're constants (\`BELOVED\`, \`HOBBIT\`) at the top of the test file. The code is short and clear, so he leaves it. Refactoring is a chance to improve things, not an obligation.
+
+**Why TDD helps.** Writing the test first makes you decide exactly what the code should do, including the awkward cases, **before** you get lost in how to do it. You never write code that no test checks. And you get the red, green rhythm of small, safe steps, which is satisfying in itself. You don't have to use TDD for everything, but try it for any function whose behaviour you can describe with examples, and for every bug: first write a test that reproduces the bug (red), then fix it (green).
+
+#### 6. shelf's tests so far
+
+Kofi's project now looks like this:
+
+\`\`\`text
+shelf/
+├── library.py          the code: exceptions, Book, Library, save_books, load_books
+├── conftest.py         the library fixture
+└── test_library.py     8 tests
+\`\`\`
+
+In Module 9, he'll move the code into a proper package with a \`src\` folder and the tests into a \`tests\` folder. Because pytest finds tests by name, the tests themselves won't need to change. Every new feature from here on comes with tests.
+
+#### Your turn
+
+1. Move shelf's setup into a \`library\` fixture in \`conftest.py\`, and rewrite your tests to use it.
+2. Parametrise a test for \`days_late\` with at least five cases, including the due day itself. Run it with \`-v\` and read the test IDs.
+3. Write a round-trip test with \`tmp_path\` for a function of your own that saves and loads data.
+4. Install pytest-cov, run a coverage report on one of your modules, and write tests for every missing line that matters.
+5. Use TDD to add a \`renew(isbn, code)\` method to shelf's \`Library\` that records a renewal and refuses a third renewal of the same loan. Write the tests first, and watch them fail before you write the method.
+
+#### Key points
+
+- A fixture (\`@pytest.fixture\`) prepares something for tests. Tests use it by naming it as a parameter, and each test gets a fresh one.
+- Fixtures in \`conftest.py\` are shared by every test file in that folder. Use \`yield\` for clean-up after the test.
+- Built-in fixtures: \`tmp_path\` (a temporary folder), \`caplog\` (log messages), \`capsys\` (printed output), \`monkeypatch\` (temporary replacements).
+- \`@pytest.mark.parametrize(("a", "b"), [(1, 2), ...])\` runs one test for each case, each with its own ID. Use it for tables of examples and edge cases.
+- Coverage (\`pytest --cov=module --cov-report=term-missing\`, from pytest-cov) shows which lines no test ran. High coverage is useful; it doesn't prove the tests check the right things.
+- Test-driven development: red (write a failing test), green (make it pass simply), refactor (tidy up with the tests passing). Fix every bug by writing a failing test first.`,
+            lecture_notes: `#### Key points
+- \`@pytest.fixture def library(): ...; return lib\`. Test: \`def test_x(library):\`. New fixture value per test.
+- \`conftest.py\`: shared fixtures, no import needed. \`yield\` → clean-up after the test.
+- \`tmp_path / "books.csv"\`; \`caplog.at_level(logging.INFO)\` + \`caplog.text\`; \`capsys\`; \`monkeypatch\`.
+- \`@pytest.mark.parametrize(("returned", "expected"), [(110, 0.0), ...])\` → IDs like \`test_fine[118-0.8]\`.
+- \`uv add --dev pytest-cov\`; \`pytest --cov=library --cov-report=term-missing\` → Stmts, Miss, Cover, Missing.
+- Coverage shows untested lines; it doesn't measure the quality of assertions. ~80-90% is a common target.
+- TDD: red → green → refactor. A new test must fail first, for the expected reason.
+- Bug fix routine: failing test that reproduces the bug, then the fix.
+
+#### Words to know
+- **Fixture:** a function that prepares data or resources for tests, which they request by name.
+- **conftest.py:** a file of fixtures shared by the tests in its folder.
+- **Round-trip test:** a test that saves data and loads it back, checking that nothing changed.
+- **Parametrise:** run one test function with several sets of inputs.
+- **Coverage:** a measure of which lines of code the tests ran.
+- **Test-driven development (TDD):** writing a failing test before the code that makes it pass.
+- **Red, green, refactor:** the three steps of the TDD cycle.
+- **Test suite:** all the tests for a project.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_06_03',
+            section_id: 'sec_pyi_06',
+            title: '6.3 Practice lab: testing with pytest',
+            type: 'article',
+            summary: 'Eleven exercises on testing: initials, reading a report, leap years with parametrize, a fixture for a reading list, testing with files, decimals, letting the tests find a bug, testing log messages, test-driven slugs, filling coverage gaps and testing printed output.',
+            implementation_tip: 'Make each test fail once on purpose, by breaking the code, before you trust it. A test that can’t fail doesn’t test anything.',
+            content: `### Practice lab: testing with pytest
+
+This lab practises the skills from Module 6: writing and running pytest tests, reading failure reports, \`pytest.raises\` and \`pytest.approx\`, fixtures, built-in fixtures, parametrising, coverage and test-driven development. For each exercise, put the code being tested in its own file, such as \`names.py\`, and the tests in a matching \`test_names.py\` in the same folder.
+
+You'll need VS Code and a terminal on your own computer, with pytest and pytest-cov installed in your project (\`uv add --dev pytest pytest-cov\`). Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Test some initials.** Here's a function to test. Save it as \`names.py\`, and write three tests: two names, a name with lower-case letters and extra spaces, and an empty name, which should raise \`ValueError\`.
+
+\`\`\`python
+def initials(name: str) -> str:
+    """Return initials such as 'A.O.' for 'Amara Okafor'."""
+    parts = name.split()
+    if not parts:
+        raise ValueError("name must not be empty")
+    return "".join(part[0].upper() + "." for part in parts)
+\`\`\`
+
+*Hint:* use \`pytest.raises(ValueError, match="empty")\` for the last test.
+
+**Exercise 2: Read the report.** A volunteer added this test, and pytest printed the report below. Answer the questions without running anything.
+
+\`\`\`python
+def test_three_names():
+    assert initials("Chimamanda Ngozi Adichie") == "C.A."
+\`\`\`
+
+\`\`\`text
+    def test_three_names():
+>       assert initials("Chimamanda Ngozi Adichie") == "C.A."
+E       AssertionError: assert 'C.N.A.' == 'C.A.'
+E         
+E         - C.A.
+E         + C.N.A.
+E         ?  ++
+\`\`\`
+
+1. What did \`initials\` actually return?
+2. What do the lines starting with \`-\`, \`+\` and \`?\` show?
+3. Is the bug in the code or in the test?
+
+*Hint:* read the docstring of \`initials\` again.
+
+**Exercise 3: Leap years, parametrised.** Write one parametrised test for this function, with at least six cases, covering every rule: divisible by 4, by 100 and by 400.
+
+\`\`\`python
+def is_leap(year: int) -> bool:
+    """Return True if year is a leap year in the Gregorian calendar."""
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+\`\`\`
+
+*Hint:* 1900 and 2100 aren't leap years; 2000 and 2400 are.
+
+#### Core
+
+**Exercise 4: A fixture for a reading list.** Here's a \`ReadingList\` class like the one from lab 3.3. Write a fixture that returns a list with Beloved (324 pages), The Hobbit (310) and The Hunger Games (432). Use it in tests for \`total_pages\`, \`longest\` and \`remove\`. Add a test, without the fixture, for the longest book in an empty list.
+
+\`\`\`python
+class ReadingList:
+    def __init__(self) -> None:
+        self._books: list[tuple[str, int]] = []
+
+    def add(self, title: str, pages: int) -> None:
+        self._books.append((title, pages))
+
+    def remove(self, title: str) -> None:
+        self._books = [b for b in self._books if b[0] != title]
+
+    @property
+    def total_pages(self) -> int:
+        return sum(pages for _, pages in self._books)
+
+    def longest(self) -> str | None:
+        if not self._books:
+            return None
+        return max(self._books, key=lambda b: b[1])[0]
+\`\`\`
+
+*Hint:* the \`remove\` test changes the list. Does that affect the other tests?
+
+**Exercise 5: Testing with files.** Write tests for this function using \`tmp_path\`: a normal file, an empty file, and a file that doesn't exist.
+
+\`\`\`python
+from pathlib import Path
+
+
+def file_stats(path: Path) -> tuple[int, int]:
+    """Return the number of lines and words in a text file."""
+    text = path.read_text(encoding="utf-8")
+    return len(text.splitlines()), len(text.split())
+\`\`\`
+
+*Hint:* create the file in the test with \`path.write_text(...)\`.
+
+**Exercise 6: Decimals.** Write tests for this function: the mean of \`[0.1, 0.2, 0.4]\`, the mean of a single number, and the mean of an empty list.
+
+\`\`\`python
+def mean(numbers: list[float]) -> float:
+    if not numbers:
+        raise ValueError("mean of an empty list")
+    return sum(numbers) / len(numbers)
+\`\`\`
+
+*Hint:* the first answer is 0.2333..., so compare with \`pytest.approx\`.
+
+**Exercise 7: Let the tests find the bug.** This function has a bug, and a missing check. Without running it by hand, write parametrised tests for what it **should** do: 0%, 25% and 100% off a £20 price, 10% off £9.99 (which should give £8.99), and a \`ValueError\` for percentages below 0 or above 100. Run them, use the failures to find the problems, and fix the function.
+
+\`\`\`python
+def discount(price: float, percent: float) -> float:
+    """Return price reduced by percent, rounded to 2 decimal places."""
+    return round(price * (1 - percent), 2)
+\`\`\`
+
+*Hint:* you can parametrise a test that uses \`pytest.raises\` too.
+
+**Exercise 8: Testing log messages.** Write two tests for this function with the \`caplog\` fixture. Check that adding 0 copies logs a warning and changes nothing, and that adding copies logs an INFO message.
+
+\`\`\`python
+import logging
+
+logger = logging.getLogger("restock")
+
+
+def restock(stock: dict[str, int], title: str, copies: int) -> None:
+    if copies <= 0:
+        logger.warning("refused to add %d copies of %s", copies, title)
+        return
+    stock[title] = stock.get(title, 0) + copies
+    logger.info("%s now has %d copies", title, stock[title])
+\`\`\`
+
+*Hint:* \`caplog\` records WARNING messages without any set-up. For INFO messages, use \`caplog.at_level(logging.INFO)\`. \`caplog.records\` is a list of the recorded messages, each with a \`levelno\`.
+
+#### Challenge
+
+**Exercise 9: Test-driven slugs.** A **slug** is a version of a title for a web address, such as \`things-fall-apart\`. Use TDD to write \`slugify(title)\`. Start with this table of examples as a parametrised test, run it and watch it fail, then write the function until every case passes.
+
+| Title | Slug |
+|---|---|
+| \`Beloved\` | \`beloved\` |
+| \`Things Fall Apart\` | \`things-fall-apart\` |
+| \`  The   Hobbit \` | \`the-hobbit\` |
+| \`Half of a Yellow Sun!\` | \`half-of-a-yellow-sun\` |
+| \`Don't Panic: A Guide\` | \`don-t-panic-a-guide\` |
+| (empty string) | (empty string) |
+
+*Hint:* replace every character that isn't a letter or digit with a space, then split and join with hyphens.
+
+**Exercise 10: Fill the coverage gaps.** Save this function as \`grades.py\` and these two tests as \`test_grades.py\`. Run \`pytest --cov=grades --cov-report=term-missing\`. Which lines are missing? Replace the tests with a parametrised test that reaches 100% coverage, and tests every boundary.
+
+\`\`\`python
+def grade(mark: int) -> str:
+    if not 0 <= mark <= 100:
+        raise ValueError(f"mark must be from 0 to 100, not {mark}")
+    if mark >= 70:
+        return "Distinction"
+    if mark >= 60:
+        return "Merit"
+    if mark >= 50:
+        return "Pass"
+    return "Not yet"
+\`\`\`
+
+\`\`\`python
+from grades import grade
+
+
+def test_distinction():
+    assert grade(85) == "Distinction"
+
+
+def test_pass():
+    assert grade(55) == "Pass"
+\`\`\`
+
+*Hint:* 100% coverage needs a mark that raises, plus one for each grade. Testing every boundary needs more than that.
+
+**Exercise 11: Testing printed output.** This function prints a receipt instead of returning it. Use the \`capsys\` fixture to test exactly what it prints.
+
+\`\`\`python
+def print_receipt(items: list[tuple[str, float]]) -> None:
+    for name, price in items:
+        print(f"{name:<12}{price:>6.2f}")
+    print(f"{'Total':<12}{sum(p for _, p in items):>6.2f}")
+\`\`\`
+
+*Hint:* \`capsys.readouterr().out\` gives everything printed so far, as one string.
+
+---
+
+#### Solutions
+
+**Exercise 1**
+
+\`\`\`python
+import pytest
+
+from names import initials
+
+
+def test_two_names():
+    assert initials("Amara Okafor") == "A.O."
+
+
+def test_lower_case_and_extra_spaces():
+    assert initials("  chinua   achebe ") == "C.A."
+
+
+def test_empty_name_is_refused():
+    with pytest.raises(ValueError, match="empty"):
+        initials("   ")
+\`\`\`
+
+\`\`\`bash
+pytest -q test_names.py
+\`\`\`
+
+\`\`\`text
+...                                                                      [100%]
+3 passed in 0.01s
+\`\`\`
+
+The second test checks two things the function handles quietly: \`split()\` with no argument ignores extra spaces, and \`.upper()\` fixes lower-case names. The third uses only spaces, which is the trickiest kind of "empty" name.
+
+**Exercise 2**
+
+1. \`initials\` returned \`'C.N.A.'\`: the first value in \`assert 'C.N.A.' == 'C.A.'\` is what the code gave.
+2. For strings, pytest shows a **diff**. The \`-\` line is the expected value, \`+\` is what the code actually returned, and the \`?\` line marks the characters that differ: here, the extra \`N.\`.
+3. The **test** is wrong. The docstring says the function returns initials for every part of the name, so "C.N.A." is correct. If the library wanted first and last initials only, that would be a change to the requirements, and the docstring and code would both need to change. A failing test always prompts the same question: which one is right?
+
+**Exercise 3**
+
+\`\`\`python
+import pytest
+
+from dates import is_leap
+
+
+@pytest.mark.parametrize(
+    ("year", "expected"),
+    [
+        (2024, True),
+        (2026, False),
+        (1900, False),
+        (2000, True),
+        (2100, False),
+        (2400, True),
+    ],
+)
+def test_is_leap(year, expected):
+    assert is_leap(year) is expected
+\`\`\`
+
+\`\`\`bash
+pytest -q test_dates.py
+\`\`\`
+
+\`\`\`text
+......                                                                   [100%]
+6 passed in 0.01s
+\`\`\`
+
+Each rule has a case on each side: 2024 and 2026 for "divisible by 4", 1900 and 2100 for the century exception, 2000 and 2400 for the 400-year exception. \`is expected\` checks the result is exactly \`True\` or \`False\`, not just truthy.
+
+**Exercise 4**
+
+\`\`\`python
+import pytest
+
+from reading import ReadingList
+
+
+@pytest.fixture
+def reading():
+    rl = ReadingList()
+    rl.add("Beloved", 324)
+    rl.add("The Hobbit", 310)
+    rl.add("The Hunger Games", 432)
+    return rl
+
+
+def test_total_pages(reading):
+    assert reading.total_pages == 1066
+
+
+def test_longest(reading):
+    assert reading.longest() == "The Hunger Games"
+
+
+def test_remove_takes_the_book_off(reading):
+    reading.remove("The Hunger Games")
+
+    assert reading.total_pages == 634
+    assert reading.longest() == "Beloved"
+
+
+def test_empty_list_has_no_longest():
+    assert ReadingList().longest() is None
+\`\`\`
+
+\`\`\`bash
+pytest -q test_reading.py
+\`\`\`
+
+\`\`\`text
+....                                                                     [100%]
+4 passed in 0.01s
+\`\`\`
+
+The \`remove\` test changes its reading list, but that doesn't affect the other tests: each one gets a **new** list from the fixture. Run them one at a time, or in any order, and they always pass.
+
+**Exercise 5**
+
+\`\`\`python
+import pytest
+
+from filestats import file_stats
+
+
+def test_counts_lines_and_words(tmp_path):
+    path = tmp_path / "notes.txt"
+    path.write_text("Library opens at nine\\nClosed on Sunday\\n", encoding="utf-8")
+
+    assert file_stats(path) == (2, 7)
+
+
+def test_empty_file(tmp_path):
+    path = tmp_path / "empty.txt"
+    path.write_text("", encoding="utf-8")
+
+    assert file_stats(path) == (0, 0)
+
+
+def test_missing_file(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        file_stats(tmp_path / "missing.txt")
+\`\`\`
+
+\`\`\`bash
+pytest -q test_filestats.py
+\`\`\`
+
+\`\`\`text
+...                                                                      [100%]
+3 passed in 0.02s
+\`\`\`
+
+Every test gets its own empty folder, so no test can trip over another's files, and nothing is left in your project afterwards. Testing the missing file documents what callers should expect: the function lets \`FileNotFoundError\` through rather than hiding it.
+
+**Exercise 6**
+
+\`\`\`python
+import pytest
+
+from stats import mean
+
+
+def test_mean_of_decimals():
+    assert mean([0.1, 0.2, 0.4]) == pytest.approx(0.2333333)
+
+
+def test_mean_of_one_number():
+    assert mean([7]) == 7
+
+
+def test_mean_of_nothing():
+    with pytest.raises(ValueError):
+        mean([])
+\`\`\`
+
+\`\`\`bash
+pytest -q test_stats.py
+\`\`\`
+
+\`\`\`text
+...                                                                      [100%]
+3 passed in 0.01s
+\`\`\`
+
+\`pytest.approx\` uses a relative tolerance of one part in a million by default, so \`0.2333333\` is close enough to \`0.23333333333333334\`. You can set your own with \`pytest.approx(x, abs=0.001)\`.
+
+**Exercise 7**
+
+The tests:
+
+\`\`\`python
+import pytest
+
+from price import discount
+
+
+@pytest.mark.parametrize(
+    ("price", "percent", "expected"),
+    [
+        (20.0, 0, 20.0),
+        (20.0, 25, 15.0),
+        (20.0, 100, 0.0),
+        (9.99, 10, 8.99),
+    ],
+)
+def test_discount(price, percent, expected):
+    assert discount(price, percent) == expected
+
+
+@pytest.mark.parametrize("percent", [-5, 101])
+def test_percent_out_of_range(percent):
+    with pytest.raises(ValueError):
+        discount(20.0, percent)
+\`\`\`
+
+Against the original function, only the 0% case passes. The 25% case fails with \`assert -480.0 == 15.0\`: the function multiplies by \`1 - 25\`, treating 25 as a fraction instead of a percentage. And both range tests fail with \`DID NOT RAISE ValueError\`. The fixed function:
+
+\`\`\`python
+def discount(price: float, percent: float) -> float:
+    """Return price reduced by percent, rounded to 2 decimal places."""
+    if not 0 <= percent <= 100:
+        raise ValueError(f"percent must be from 0 to 100, not {percent}")
+    return round(price * (1 - percent / 100), 2)
+\`\`\`
+
+\`\`\`bash
+pytest -q test_price.py
+\`\`\`
+
+\`\`\`text
+......                                                                   [100%]
+6 passed in 0.01s
+\`\`\`
+
+Writing the tests from the specification, rather than from the code, is what made the bug obvious. Tests written by reading the code tend to copy its mistakes.
+
+**Exercise 8**
+
+\`\`\`python
+import logging
+
+from stock import restock
+
+
+def test_zero_copies_logs_a_warning_and_changes_nothing(caplog):
+    stock = {"Beloved": 2}
+
+    restock(stock, "Beloved", 0)
+
+    assert stock == {"Beloved": 2}
+    assert caplog.records[0].levelno == logging.WARNING
+    assert "refused to add 0 copies of Beloved" in caplog.text
+
+
+def test_adding_copies_logs_info(caplog):
+    stock = {}
+
+    with caplog.at_level(logging.INFO):
+        restock(stock, "Atlas", 3)
+
+    assert stock == {"Atlas": 3}
+    assert "Atlas now has 3 copies" in caplog.text
+\`\`\`
+
+\`\`\`bash
+pytest -q test_stock.py
+\`\`\`
+
+\`\`\`text
+..                                                                       [100%]
+2 passed in 0.01s
+\`\`\`
+
+The first test checks both effects of the function: nothing changed, **and** a warning was logged. Checking \`levelno\` makes sure it's a warning, not just any message containing those words.
+
+**Exercise 9**
+
+First the test, which fails with \`ModuleNotFoundError\` (red) until \`slug.py\` exists:
+
+\`\`\`python
+import pytest
+
+from slug import slugify
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("Beloved", "beloved"),
+        ("Things Fall Apart", "things-fall-apart"),
+        ("  The   Hobbit ", "the-hobbit"),
+        ("Half of a Yellow Sun!", "half-of-a-yellow-sun"),
+        ("Don't Panic: A Guide", "don-t-panic-a-guide"),
+        ("", ""),
+    ],
+)
+def test_slugify(title, expected):
+    assert slugify(title) == expected
+\`\`\`
+
+A first attempt, \`title.lower().replace(" ", "-")\`, passes the first two cases and fails the rest (still red, but making progress). The version that passes everything (green):
+
+\`\`\`python
+def slugify(title: str) -> str:
+    """Return a lower-case, hyphenated version of title for use in web addresses."""
+    kept = "".join(ch if ch.isalnum() else " " for ch in title.lower())
+    return "-".join(kept.split())
+\`\`\`
+
+\`\`\`bash
+pytest -q test_slug.py
+\`\`\`
+
+\`\`\`text
+......                                                                   [100%]
+6 passed in 0.01s
+\`\`\`
+
+Every character that isn't a letter or digit becomes a space, and then \`split()\` and \`"-".join\` collapse any run of spaces into a single hyphen and drop spaces at the ends. Refactoring isn't needed here: two lines is about as clear as it gets. In Module 8, you could do the same with one regular expression. With the tests in place, you could make that change safely.
+
+**Exercise 10**
+
+The two original tests give:
+
+\`\`\`text
+Name        Stmts   Miss  Cover   Missing
+-----------------------------------------
+grades.py      10      3    70%   3, 7, 10
+-----------------------------------------
+TOTAL          10      3    70%
+\`\`\`
+
+Line 3 is the \`raise\`, line 7 the \`"Merit"\` return and line 10 the \`"Not yet"\` return: no test reached them. A parametrised replacement that covers every line **and** both sides of every boundary:
+
+\`\`\`python
+import pytest
+
+from grades import grade
+
+
+@pytest.mark.parametrize(
+    ("mark", "expected"),
+    [
+        (100, "Distinction"),
+        (70, "Distinction"),
+        (69, "Merit"),
+        (60, "Merit"),
+        (59, "Pass"),
+        (50, "Pass"),
+        (49, "Not yet"),
+        (0, "Not yet"),
+    ],
+)
+def test_grade(mark, expected):
+    assert grade(mark) == expected
+
+
+@pytest.mark.parametrize("mark", [-1, 101])
+def test_mark_out_of_range(mark):
+    with pytest.raises(ValueError):
+        grade(mark)
+\`\`\`
+
+\`\`\`bash
+pytest --cov=grades --cov-report=term-missing test_grades.py
+\`\`\`
+
+\`\`\`text
+Name        Stmts   Miss  Cover   Missing
+-----------------------------------------
+grades.py      10      0   100%
+-----------------------------------------
+TOTAL          10      0   100%
+10 passed in 0.04s
+\`\`\`
+
+Four tests (one for each grade, plus one that raises) would already reach 100% coverage. But they wouldn't catch a classic bug such as writing \`mark > 70\` instead of \`mark >= 70\`. Only the boundary cases, 70 and 69, would. That's the limit of coverage: it tells you which lines ran, not whether you checked the right values.
+
+**Exercise 11**
+
+\`\`\`python
+from receipt import print_receipt
+
+
+def test_receipt_lines(capsys):
+    print_receipt([("Tea", 1.8), ("Cake", 3.1)])
+
+    lines = capsys.readouterr().out.splitlines()
+
+    assert lines == [
+        "Tea           1.80",
+        "Cake          3.10",
+        "Total         4.90",
+    ]
+\`\`\`
+
+\`\`\`bash
+pytest -q test_receipt.py
+\`\`\`
+
+\`\`\`text
+.                                                                        [100%]
+1 passed in 0.01s
+\`\`\`
+
+\`capsys\` captures everything printed during the test. Comparing a list of lines gives a clear diff if the layout ever changes. It works, but notice how much easier the test would be if the function **returned** the receipt as a string, as in Python 1's lab 9. Code that's awkward to test is often telling you something about its design.`,
+            lecture_notes: `#### Key points
+- Test normal cases, awkward input (spaces, capitals) and errors.
+- Failure reports for strings show a diff: \`-\` expected, \`+\` actual, \`?\` the difference.
+- When a test fails, decide whether the code or the test (or the requirements) is wrong.
+- Parametrise one case on each side of every rule or boundary.
+- Each test gets a fresh fixture value, so tests that change it don't affect others.
+- \`tmp_path\` keeps file tests isolated; test missing files too.
+- \`pytest.approx\` has a default relative tolerance of one in a million; set \`abs=\` or \`rel=\` if needed.
+- Write tests from the specification, not by reading the code.
+- \`caplog.records[i].levelno\` checks the level; \`caplog.text\` the words.
+- TDD: a table of examples is a ready-made parametrised test.
+- 100% coverage is not the same as testing every boundary.
+- \`capsys.readouterr().out\` captures prints; code that's hard to test may need a better design.
+
+#### Words to know
+- **Diff:** a display of the differences between two values or files.
+- **Specification:** a description of what code should do, independent of how it does it.
+- **Slug:** a short, lower-case, hyphenated version of a title used in web addresses.
+- **Boundary value:** an input just at, or just either side of, a limit in the rules.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_06_04',
+            section_id: 'sec_pyi_06',
+            title: '6.4 Module 6 quiz',
+            type: 'quiz',
+            summary: 'Five questions on testing with pytest. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_26',
+                lesson_id: 'les_pyi_06_04',
+                question: 'Which functions does pytest run as tests by default?',
+                options: [
+                  'Every function in every Python file in the project',
+                  'Functions named test_* in files named test_*.py',
+                  'Functions that contain at least one assert statement',
+                  'Only functions marked with a @pytest.test decorator',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_27',
+                lesson_id: 'les_pyi_06_04',
+                question: 'How do you check that a call raises ValueError?',
+                options: [
+                  'assert f() == ValueError',
+                  'assert raises(f, ValueError) is True',
+                  'with pytest.raises(ValueError): f()',
+                  'try: f() then assert False in except',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_28',
+                lesson_id: 'les_pyi_06_04',
+                question: 'What does a fixture do?',
+                options: [
+                  'Fixes any failing tests automatically while they are running',
+                  'Marks a test to be skipped on some computers',
+                  'Measures how much of the code the tests actually run',
+                  'Provides a fresh piece of set-up to each test that asks',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_29',
+                lesson_id: 'les_pyi_06_04',
+                question: 'What does @pytest.mark.parametrize do?',
+                options: [
+                  'Runs one test function with several sets of inputs',
+                  'Runs all the tests at the same time to save time',
+                  'Checks the types of the test function’s parameters',
+                  'Creates a temporary folder for each of the tests',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_30',
+                lesson_id: 'les_pyi_06_04',
+                question: 'In test-driven development, what is the first step?',
+                options: [
+                  'Write the code, then the tests',
+                  'Write a test that fails',
+                  'Run coverage on the project',
+                  'Refactor the existing code',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_07',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 7: Iterators and generators',
+        position: 8,
+        lessons: [
+          {
+            id: 'les_pyi_07_01',
+            section_id: 'sec_pyi_07',
+            title: '7.1 Iterators, generators and lazy evaluation',
+            type: 'article',
+            summary: 'Learn the iteration protocol that every for loop uses, with iter, next and StopIteration, and why iterators get used up. Write an iterator class, then do the same in a few lines with a generator and yield. Use lazy evaluation to save memory and handle endless sequences, and chain generators into pipelines that read big files.',
+            implementation_tip: 'If you need the values from zip, map or a generator twice, store them in a list first. Iterators give each value only once.',
+            content: `### Iterators, generators and lazy evaluation
+
+You've written \`for\` loops over lists, strings, dictionaries, files, \`range\`, \`zip\` and \`enumerate\`. They all work the same way, yet they're very different kinds of object. A file reads one line at a time from disk. \`range(1_000_000)\` doesn't store a million numbers. How does \`for\` work with all of them? In this lesson you'll learn the **iteration protocol** that every \`for\` loop uses, and how to write your own iterators. Then you'll meet **generators**, the easy way to produce values one at a time. With them you can process huge files using almost no memory, and build data **pipelines** from small, reusable steps. Kofi uses them to check years of loan records.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. Iterables and iterators
+
+Two words describe how looping works in Python:
+
+- An **iterable** is anything you can loop over: a list, a string, a dictionary, a file, a \`range\`. Technically, it's an object you can pass to \`iter()\`.
+- An **iterator** is the object that does the actual stepping through. It remembers where it's got to, and gives the next value each time you call \`next()\` on it.
+
+You can drive an iterator by hand:
+
+\`\`\`python
+titles = ["Beloved", "The Hobbit"]
+it = iter(titles)
+print(next(it))
+print(next(it))
+print(next(it))
+\`\`\`
+
+\`\`\`text
+Beloved
+The Hobbit
+Traceback (most recent call last):
+  File "main.py", line 5, in <module>
+    print(next(it))
+          ~~~~^^^^
+StopIteration
+\`\`\`
+
+\`iter(titles)\` asks the list for an iterator. Each \`next(it)\` returns the next item. When there are none left, the iterator raises **\`StopIteration\`**. That isn't really an error: it's how an iterator says "finished".
+
+This is exactly what a \`for\` loop does behind the scenes. \`for title in titles:\` calls \`iter(titles)\` once, then calls \`next()\` again and again, running the loop body for each value, and stops quietly when it sees \`StopIteration\`. That's the **iteration protocol**:
+
+![How a for loop uses the iteration protocol. The loop for title in titles first calls iter(titles), which returns an iterator object that remembers its position. Then the loop calls next() on the iterator repeatedly. The first call returns "Beloved" and the body runs with it; the second returns "The Hobbit" and the body runs again. The third call raises StopIteration, which the loop catches silently, and the loop ends.](/lesson-images/python-2-intermediate/iteration-protocol.svg)
+
+Any object that follows the protocol works in a \`for\` loop, and with everything else that loops: \`list()\`, \`sum()\`, \`max()\`, \`sorted()\`, \`zip()\`, comprehensions and unpacking.
+
+#### 2. Iterators get used up
+
+An iterable such as a list can be looped over as often as you like, because each \`for\` asks it for a **new** iterator. But an iterator itself can only be used **once**. When it's reached the end, it stays at the end. Many built-in functions, such as \`zip\`, \`map\`, \`filter\`, \`enumerate\` and \`reversed\`, return iterators, so watch out:
+
+\`\`\`python
+pairs = zip(["Beloved", "The Hobbit"], [2, 1])
+print(list(pairs))
+print(list(pairs))
+\`\`\`
+
+\`\`\`text
+[('Beloved', 2), ('The Hobbit', 1)]
+[]
+\`\`\`
+
+The second \`list(pairs)\` is empty: the first one used the iterator up. If you need the values more than once, store them in a list first: \`pairs = list(zip(...))\`.
+
+Files are iterators too. Once you've looped through a file's lines, looping again gives nothing, until you open the file again.
+
+#### 3. Writing an iterator class
+
+You can make your own iterators by writing a class with two special methods: **\`__iter__\`**, which returns the iterator (for an iterator, that's itself), and **\`__next__\`**, which returns the next value or raises \`StopIteration\`:
+
+\`\`\`python
+class Countdown:
+    """Count down from start to 1."""
+
+    def __init__(self, start):
+        self.current = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current <= 0:
+            raise StopIteration
+        value = self.current
+        self.current -= 1
+        return value
+
+
+for n in Countdown(3):
+    print(n, end=" ")
+print("Lift off!")
+\`\`\`
+
+\`\`\`text
+3 2 1 Lift off!
+\`\`\`
+
+It works, but it's a lot of code for a simple idea, and you have to manage the state (\`self.current\`) yourself. There's a much easier way.
+
+#### 4. Generators
+
+A **generator function** is a function that contains **\`yield\`**. Here's the same countdown:
+
+\`\`\`python
+def countdown(start):
+    while start > 0:
+        yield start
+        start -= 1
+
+
+for n in countdown(3):
+    print(n, end=" ")
+print("Lift off!")
+\`\`\`
+
+\`\`\`text
+3 2 1 Lift off!
+\`\`\`
+
+Calling a generator function **doesn't run its body**. It returns a **generator**, a ready-made iterator. Each time the generator is asked for its next value, the body runs **until it reaches a \`yield\`**, hands that value out, and **pauses** right there, with all its local variables kept. The next request resumes it from that point. When the function ends, the generator raises \`StopIteration\` for you.
+
+You can watch the pausing happen:
+
+\`\`\`python
+def ticket_numbers():
+    print("  (starting)")
+    yield "T001"
+    print("  (resumed after T001)")
+    yield "T002"
+    print("  (finished)")
+
+
+gen = ticket_numbers()
+print(type(gen).__name__)
+print(next(gen))
+print(next(gen))
+print(list(gen))
+\`\`\`
+
+\`\`\`text
+generator
+  (starting)
+T001
+  (resumed after T001)
+T002
+  (finished)
+[]
+\`\`\`
+
+Nothing is printed when \`ticket_numbers()\` is called: the body only starts with the first \`next\`. After \`T002\`, the final \`list(gen)\` resumes the function, which prints "(finished)" and ends, so there are no more values.
+
+![A generator pauses at each yield. Calling ticket_numbers() returns a generator without running any code. The first next() runs the body from the top until yield "T001", hands out "T001", and pauses with its local state saved. The second next() resumes just after that yield, runs to yield "T002", and pauses again. The third next() resumes, reaches the end of the function, and the generator raises StopIteration.](/lesson-images/python-2-intermediate/generator-pause.svg)
+
+Generators are perfect for the \`__iter__\` method of a container class, which lesson 4.2 promised to make simpler. Make \`__iter__\` a generator, and the class becomes iterable with no separate iterator class:
+
+\`\`\`python
+class Catalogue:
+    def __init__(self, titles):
+        self._titles = list(titles)
+
+    def __iter__(self):
+        for title in sorted(self._titles):
+            yield title
+
+
+for title in Catalogue(["The Hobbit", "Beloved"]):
+    print(title)
+\`\`\`
+
+\`\`\`text
+Beloved
+The Hobbit
+\`\`\`
+
+**Try it:** write a generator \`evens(limit)\` that yields the even numbers from 0 up to \`limit\`, and print \`list(evens(10))\`.
+
+#### 5. Lazy evaluation
+
+A list holds all its items in memory at once. A generator produces each value only when it's asked for, and then forgets it. This is called **lazy evaluation**, and it has two big benefits.
+
+**It saves memory.** Compare a list of a million squares with a generator of them:
+
+\`\`\`python
+import sys
+
+squares_list = [n * n for n in range(1_000_000)]
+squares_gen = (n * n for n in range(1_000_000))
+print(sys.getsizeof(squares_list) > 8_000_000, sys.getsizeof(squares_gen) < 500)
+print(sum(squares_gen))
+\`\`\`
+
+\`\`\`text
+True True
+333332833333500000
+\`\`\`
+
+The list takes over 8 MB (\`sys.getsizeof\` gives an object's size in bytes). The generator expression takes a couple of hundred bytes, whatever the size of the range, and \`sum\` still gets every value. For a log file of 10 GB, the difference is between a program that works and one that runs out of memory.
+
+**It can work with endless sequences.** A generator doesn't need an end:
+
+\`\`\`python
+def member_codes(prefix):
+    number = 1
+    while True:
+        yield f"{prefix}{number:04}"
+        number += 1
+
+
+codes = member_codes("AM")
+print(next(codes), next(codes), next(codes))
+\`\`\`
+
+\`\`\`text
+AM0001 AM0002 AM0003
+\`\`\`
+
+\`while True\` would loop forever in a normal function. In a generator, it only runs as far as someone asks. (Don't call \`list()\` on an endless generator: it would never finish.)
+
+The cost of laziness: a generator can only be used once, and you can't ask for its length or jump to item 500. When you need those, use a list.
+
+#### 6. Reading big files lazily
+
+A file object is a lazy iterator over its lines, so \`for line in f:\` reads one line at a time. Combine that with a generator, and you can process a file of any size:
+
+\`\`\`python
+with open("loans.csv", "w", encoding="utf-8") as f:
+    f.write("isbn,member,due\\n")
+    f.write("9781400033416,AM0042,114\\n")
+    f.write("9780547928227,SA0007,98\\n")
+    f.write("\\n")
+    f.write("9780385474542,PR0013,105\\n")
+
+
+def read_loans(path):
+    """Yield each loan in the file as a (isbn, member, due) tuple."""
+    with open(path, encoding="utf-8") as f:
+        next(f)  # skip the header line
+        for line in f:
+            if line.strip():
+                isbn, member, due = line.strip().split(",")
+                yield isbn, member, int(due)
+
+
+for loan in read_loans("loans.csv"):
+    print(loan)
+\`\`\`
+
+\`\`\`text
+('9781400033416', 'AM0042', 114)
+('9780547928227', 'SA0007', 98)
+('9780385474542', 'PR0013', 105)
+\`\`\`
+
+Notice \`next(f)\`: the file is an iterator, so calling \`next\` on it reads (and here discards) one line. Notice, too, that the \`with\` block stays open while the generator is paused. The file is closed when the loop has finished with the generator.
+
+#### 7. Pipelines of generators
+
+Because generators take iterables and produce iterables, you can chain them, so each step feeds the next. Each step does one small job, and values flow through **one at a time**:
+
+\`\`\`python
+def overdue(loans, today):
+    """Yield the loans that are past their due day."""
+    for isbn, member, due in loans:
+        if due < today:
+            yield isbn, member, today - due
+
+
+def as_lines(items):
+    """Yield a report line for each overdue loan."""
+    for isbn, member, days in items:
+        yield f"{member} has {isbn}: {days} days overdue"
+
+
+loans = read_loans("loans.csv")
+for line in as_lines(overdue(loans, today=110)):
+    print(line)
+\`\`\`
+
+\`\`\`text
+SA0007 has 9780547928227: 12 days overdue
+PR0013 has 9780385474542: 5 days overdue
+\`\`\`
+
+![A pipeline of generators. read_loans reads loans.csv one line at a time and yields loan tuples. overdue takes those loans and yields only the ones past their due day, with the days overdue. as_lines takes those and yields formatted report lines. The for loop at the end pulls one line through the whole pipeline at a time, so only one loan is ever in memory, however big the file is.](/lesson-images/python-2-intermediate/generator-pipeline.svg)
+
+When the \`for\` loop asks \`as_lines\` for a line, \`as_lines\` asks \`overdue\` for a loan, which asks \`read_loans\`, which reads one line of the file. Only one loan is in memory at a time. Each step is a small function that's easy to understand and to test on its own, and you can rearrange or reuse the steps, like building blocks.
+
+#### 8. yield from
+
+Sometimes a generator wants to hand out every value from another iterable. Instead of a \`for\` loop with a \`yield\` inside, write **\`yield from\`**:
+
+\`\`\`python
+def all_titles(*shelves):
+    for shelf in shelves:
+        yield from shelf
+
+
+print(list(all_titles(["Beloved", "Atlas"], ("The Hobbit",), [])))
+\`\`\`
+
+\`\`\`text
+['Beloved', 'Atlas', 'The Hobbit']
+\`\`\`
+
+\`yield from shelf\` means "yield each value from \`shelf\` in turn". It's shorter, and slightly faster.
+
+#### 9. Generator expressions, again
+
+In lesson 1.1 you met generator expressions: comprehensions in round brackets. Now you know what they make: a generator. These two are equivalent:
+
+\`\`\`python
+def long_titles(titles):
+    for t in titles:
+        if len(t) > 8:
+            yield t.upper()
+
+
+titles = ["Beloved", "The Hobbit", "Things Fall Apart"]
+print(list(long_titles(titles)))
+print(list(t.upper() for t in titles if len(t) > 8))
+\`\`\`
+
+\`\`\`text
+['THE HOBBIT', 'THINGS FALL APART']
+['THE HOBBIT', 'THINGS FALL APART']
+\`\`\`
+
+Use a generator expression for a simple one-step transformation, and a generator function when you need several steps, local variables, \`try\`/\`except\` or a docstring.
+
+#### 10. shelf version 11: an overdue report from the loan history
+
+Kofi's library has kept a loans file for years. He builds the overdue report as a pipeline of generators, so it will work however large the file grows. The pipeline also skips and counts bad lines, rather than crashing on them:
+
+\`\`\`python
+"""shelf version 11: a lazy pipeline over the loans file."""
+
+from collections.abc import Iterable, Iterator
+
+type Loan = tuple[str, str, int]
+
+with open("history.csv", "w", encoding="utf-8") as f:
+    f.write("isbn,member,due\\n")
+    f.write("9781400033416,AM0042,114\\n")
+    f.write("9780547928227,SA0007,98\\n")
+    f.write("9780385474542,PR0013,oops\\n")
+    f.write("9780439023528,AM0042,101\\n")
+    f.write("9780007200283,TO0001,120\\n")
+
+
+def read_rows(path: str) -> Iterator[str]:
+    """Yield each non-blank line after the header, without its newline."""
+    with open(path, encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            if line.strip():
+                yield line.strip()
+
+
+def parse(rows: Iterable[str], problems: list[str]) -> Iterator[Loan]:
+    """Yield a Loan for each row; record rows that can't be read."""
+    for row in rows:
+        try:
+            isbn, member, due = row.split(",")
+            yield isbn, member, int(due)
+        except ValueError:
+            problems.append(row)
+
+
+def overdue(loans: Iterable[Loan], today: int) -> Iterator[tuple[str, str, int]]:
+    """Yield (member, isbn, days overdue) for loans past their due day."""
+    for isbn, member, due in loans:
+        if due < today:
+            yield member, isbn, today - due
+
+
+problems: list[str] = []
+pipeline = overdue(parse(read_rows("history.csv"), problems), today=115)
+for member, isbn, days in sorted(pipeline):
+    print(f"{member}  {isbn}  {days:>3} days")
+print(f"Skipped {len(problems)} bad line(s): {problems}")
+\`\`\`
+
+\`\`\`text
+AM0042  9780439023528   14 days
+AM0042  9781400033416    1 days
+SA0007  9780547928227   17 days
+Skipped 1 bad line(s): ['9780385474542,PR0013,oops']
+\`\`\`
+
+Some details:
+
+- The type hints use **\`Iterator[...]\`** for what a generator returns, and **\`Iterable[...]\`** for parameters that accept anything you can loop over (a list, a file, another generator). Both come from \`collections.abc\`. Accepting \`Iterable\` keeps each step flexible: in a test, Kofi can pass a simple list of rows instead of a file.
+- \`parse\` records the bad rows in a list passed in by the caller, so the pipeline can carry on and still report them at the end.
+- \`sorted(pipeline)\` pulls every result through, and builds a list so it can sort them. That's fine for the overdue loans, which are few, while the full history still streams through one line at a time.
+- "1 days" isn't good English. Kofi could write \`f"{days} day{'s' if days != 1 else ''}"\`, and probably will.
+
+#### Your turn
+
+1. Call \`iter()\` on a string, and use \`next()\` to get its first three characters. What happens after the last one?
+2. Show that a \`map\` object is used up after one \`list()\`, but a list made from it isn't.
+3. Write a generator \`fizzbuzz()\` that yields the endless FizzBuzz sequence ("1", "2", "Fizz", ...), and print the first 15 values using \`next\` in a loop.
+4. Write a generator \`chunks(items, size)\` that yields lists of \`size\` items, with a shorter last list if needed.
+5. Add a step to Kofi's pipeline that yields only the loans of one member, and test the step on its own with a plain list.
+
+#### Key points
+
+- An iterable is anything you can loop over; \`iter(iterable)\` gives an iterator. An iterator's \`next()\` gives the next value, and raises \`StopIteration\` at the end.
+- A \`for\` loop calls \`iter()\` once, then \`next()\` repeatedly, and stops at \`StopIteration\`. That's the iteration protocol.
+- Iterators are used up after one pass. \`zip\`, \`map\`, \`filter\`, \`enumerate\` and files are iterators; store results in a list if you need them twice.
+- An iterator class needs \`__iter__\` (returning \`self\`) and \`__next__\`. A generator is much easier.
+- A function containing \`yield\` is a generator function. Calling it returns a generator; the body runs up to each \`yield\`, then pauses with its state kept.
+- Lazy evaluation produces values only when needed: it saves memory and allows endless sequences, but values can be used only once.
+- Chain generators into pipelines, one small step each. \`yield from iterable\` yields every value of another iterable.
+- Hint generators with \`Iterator[...]\`, and parameters that accept anything loopable with \`Iterable[...]\`, from \`collections.abc\`.`,
+            lecture_notes: `#### Key points
+- Iterable → \`iter(x)\` → iterator → \`next(it)\` … \`StopIteration\`.
+- \`for\` = \`iter()\` once + \`next()\` until \`StopIteration\`.
+- One-pass iterators: \`zip\`, \`map\`, \`filter\`, \`enumerate\`, \`reversed\`, files, generators. \`list(pairs)\` twice → second is \`[]\`.
+- Iterator class: \`__iter__\` returns \`self\`; \`__next__\` returns a value or raises \`StopIteration\`.
+- Generator function: contains \`yield\`; calling it runs nothing; each \`next\` runs to the next \`yield\` and pauses.
+- \`__iter__\` as a generator: \`def __iter__(self): yield from sorted(self._titles)\`.
+- Lazy: \`(n * n for n in range(10**6))\` is tiny; \`sum\` still sees every value. Endless generators with \`while True\`.
+- Files: \`for line in f\` is lazy; \`next(f)\` skips a line.
+- Pipelines: \`as_lines(overdue(read_loans(path), today))\`.
+- \`yield from shelf\` ≡ \`for t in shelf: yield t\`.
+- Hints: \`-> Iterator[Loan]\`, \`rows: Iterable[str]\` (\`collections.abc\`).
+
+#### Words to know
+- **Iterable:** an object you can loop over, such as a list, a string or a file.
+- **Iterator:** an object that produces the values of an iterable one at a time with \`next()\`.
+- **StopIteration:** the exception an iterator raises when it has no more values.
+- **Iteration protocol:** the \`iter()\` and \`next()\` calls that every \`for\` loop uses.
+- **Generator function:** a function containing \`yield\`, which returns a generator when called.
+- **Generator:** an iterator created by a generator function or a generator expression.
+- **yield:** hands out a value from a generator and pauses it until the next value is requested.
+- **Lazy evaluation:** working out values only when they're needed.
+- **Pipeline:** a chain of steps where each step's output is the next step's input.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_07_02',
+            section_id: 'sec_pyi_07',
+            title: '7.2 itertools, functools and collections',
+            type: 'article',
+            summary: 'Use itertools for counting, slicing, chaining, pairing, batching, running totals, grouping and combinations. Fix arguments with partial, fold sequences with reduce, and remember results with cache. Then use the specialised containers in collections: Counter, defaultdict, namedtuple, deque and ChainMap.',
+            implementation_tip: 'groupby only groups neighbouring items. Sort by the same key first, or use a defaultdict, which doesn’t need sorted data.',
+            content: `### itertools, functools and collections
+
+Python's standard library includes three modules that experienced programmers use every day. **\`itertools\`** holds ready-made building blocks for working with iterators: counting, slicing, chaining, grouping and combining. **\`functools\`** holds tools for working with functions: fixing some arguments, caching results, and folding a sequence into one value. **\`collections\`** gives you specialised containers that do common jobs better than a plain list or dict: counting things, grouping things, queues, and lightweight records. Learning these saves you writing (and debugging) your own versions. Kofi uses them to produce the library's monthly statistics.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. itertools: endless and sliced iterators
+
+\`itertools\` functions take iterables and return **lazy iterators**, just like the generators from lesson 7.1.
+
+**\`count(start, step)\`** counts forever. **\`islice(iterable, stop)\`** or **\`islice(iterable, start, stop)\`** takes a slice of any iterator, which matters because you can't use \`[1:5]\` on a generator:
+
+\`\`\`python
+from itertools import count, islice
+
+for number in islice(count(42, 1), 3):
+    print(f"AM{number:04}")
+
+evens = (n for n in count() if n % 2 == 0)
+print(list(islice(evens, 2, 6)))
+\`\`\`
+
+\`\`\`text
+AM0042
+AM0043
+AM0044
+[4, 6, 8, 10]
+\`\`\`
+
+**\`cycle(iterable)\`** repeats an iterable forever, which is handy for taking turns. **\`repeat(value, times)\`** gives the same value again and again:
+
+\`\`\`python
+from itertools import cycle, repeat
+
+volunteers = cycle(["Kofi", "Amara", "Tomi"])
+for day in ["Mon", "Tue", "Wed", "Thu"]:
+    print(day, next(volunteers))
+print(list(repeat("-", 3)))
+\`\`\`
+
+\`\`\`text
+Mon Kofi
+Tue Amara
+Wed Tomi
+Thu Kofi
+['-', '-', '-']
+\`\`\`
+
+#### 2. Joining, pairing and batching
+
+**\`chain(*iterables)\`** joins iterables end to end, without building a new list:
+
+\`\`\`python
+from itertools import chain
+
+fiction = ["Beloved", "The Hobbit"]
+history = ["Things Fall Apart"]
+print(list(chain(fiction, history)))
+\`\`\`
+
+\`\`\`text
+['Beloved', 'The Hobbit', 'Things Fall Apart']
+\`\`\`
+
+**\`pairwise(iterable)\`** gives each item with the one after it. It's ideal for differences between neighbours, such as the gaps between a member's visits:
+
+\`\`\`python
+from itertools import pairwise
+
+visit_days = [3, 10, 12, 30]
+print([b - a for a, b in pairwise(visit_days)])
+\`\`\`
+
+\`\`\`text
+[7, 2, 18]
+\`\`\`
+
+**\`batched(iterable, n)\`** (Python 3.12 and later) splits an iterable into tuples of \`n\` items, with a shorter last one. Kofi prints the catalogue three to a row:
+
+\`\`\`python
+from itertools import batched
+
+titles = ["Atlas", "Beloved", "Emma", "Matilda", "The Hobbit"]
+for row in batched(titles, 3):
+    print(row)
+\`\`\`
+
+\`\`\`text
+('Atlas', 'Beloved', 'Emma')
+('Matilda', 'The Hobbit')
+\`\`\`
+
+**\`zip_longest\`** is like \`zip\`, but carries on until the **longest** iterable ends, filling the gaps:
+
+\`\`\`python
+from itertools import zip_longest
+
+print(list(zip_longest(["Beloved", "Emma", "Atlas"], [2, 1], fillvalue=0)))
+\`\`\`
+
+\`\`\`text
+[('Beloved', 2), ('Emma', 1), ('Atlas', 0)]
+\`\`\`
+
+#### 3. Running totals and filtering
+
+**\`accumulate(iterable)\`** gives running totals (or running results of any two-argument function):
+
+\`\`\`python
+from itertools import accumulate
+
+loans_per_week = [12, 7, 15, 9]
+print(list(accumulate(loans_per_week)))
+print(list(accumulate(loans_per_week, max)))
+\`\`\`
+
+\`\`\`text
+[12, 19, 34, 43]
+[12, 12, 15, 15]
+\`\`\`
+
+The second line is "the highest week so far". **\`takewhile\`** and **\`dropwhile\`** take or skip items while a condition holds, and stop checking as soon as it doesn't:
+
+\`\`\`python
+from itertools import dropwhile, takewhile
+
+temperatures = [18, 21, 24, 19, 26]
+print(list(takewhile(lambda t: t < 24, temperatures)))
+print(list(dropwhile(lambda t: t < 24, temperatures)))
+\`\`\`
+
+\`\`\`text
+[18, 21]
+[24, 19, 26]
+\`\`\`
+
+Notice that 19 is in the second list: \`dropwhile\` stops dropping at the first item that fails the test, and keeps everything after it.
+
+#### 4. groupby
+
+**\`groupby(iterable, key)\`** groups **neighbouring** items that share a key. It gives pairs of \`(key, group)\`, where each group is an iterator:
+
+\`\`\`python
+from itertools import groupby
+
+loans = [
+    ("AM0042", "Beloved"),
+    ("AM0042", "Emma"),
+    ("SA0007", "The Hobbit"),
+    ("AM0042", "Atlas"),
+]
+
+for member, group in groupby(loans, key=lambda loan: loan[0]):
+    print(member, [title for _, title in group])
+\`\`\`
+
+\`\`\`text
+AM0042 ['Beloved', 'Emma']
+SA0007 ['The Hobbit']
+AM0042 ['Atlas']
+\`\`\`
+
+AM0042 appears **twice**, because \`groupby\` only groups items that are **next to each other**. This catches everyone out at first. To group all of a member's loans together, **sort by the same key first**:
+
+\`\`\`python
+from operator import itemgetter
+
+by_member = itemgetter(0)
+for member, group in groupby(sorted(loans, key=by_member), key=by_member):
+    print(member, [title for _, title in group])
+\`\`\`
+
+\`\`\`text
+AM0042 ['Beloved', 'Emma', 'Atlas']
+SA0007 ['The Hobbit']
+\`\`\`
+
+(\`sorted\` is **stable**: items with equal keys keep their original order, so Beloved still comes before Emma.) If you don't need the groups in order, a \`defaultdict\`, which you'll meet below, is often simpler.
+
+#### 5. Combinations
+
+Three functions produce the arrangements of items you meet in maths lessons:
+
+\`\`\`python
+from itertools import combinations, permutations, product
+
+print(list(product(["S", "M"], ["red", "blue"])))
+print(list(combinations(["Amara", "Kofi", "Tomi"], 2)))
+print(len(list(permutations(["Amara", "Kofi", "Tomi"]))))
+\`\`\`
+
+\`\`\`text
+[('S', 'red'), ('S', 'blue'), ('M', 'red'), ('M', 'blue')]
+[('Amara', 'Kofi'), ('Amara', 'Tomi'), ('Kofi', 'Tomi')]
+6
+\`\`\`
+
+- **\`product\`** gives every combination of one item from each iterable, like nested \`for\` loops. \`product(range(3), repeat=2)\` is the same as \`product(range(3), range(3))\`.
+- **\`combinations(items, r)\`** gives every group of \`r\` items where order doesn't matter: here, every pair of volunteers who could share a shift.
+- **\`permutations(items)\`** gives every ordering: 3 × 2 × 1 = 6 of them.
+
+These grow very fast: there are 3,628,800 permutations of just 10 items. Since they're lazy, you can loop through them without storing them, but think before you call \`list()\`.
+
+#### 6. functools: partial and reduce
+
+**\`partial(func, *args, **kwargs)\`** makes a new function with some arguments already filled in:
+
+\`\`\`python
+from functools import partial
+
+def fine(days_late, rate, cap):
+    return min(days_late * rate, cap)
+
+library_fine = partial(fine, rate=0.25, cap=5.0)
+print(library_fine(3), library_fine(40))
+\`\`\`
+
+\`\`\`text
+0.75 5.0
+\`\`\`
+
+It's like a lambda (\`lambda days: fine(days, rate=0.25, cap=5.0)\`), but clearer, and it keeps a readable name in error messages. It's often used for the \`key\` argument and for callbacks.
+
+**\`reduce(func, iterable, initial)\`** folds a sequence into one value, by applying a two-argument function again and again: first to \`initial\` and the first item, then to that result and the second item, and so on:
+
+\`\`\`python
+from functools import reduce
+
+shelves = [{"Beloved", "Emma"}, {"Emma", "Atlas"}, {"Emma", "Beloved"}]
+print(reduce(lambda a, b: a & b, shelves))
+print(reduce(lambda a, b: a | b, shelves, set()) == {"Atlas", "Beloved", "Emma"})
+\`\`\`
+
+\`\`\`text
+{'Emma'}
+True
+\`\`\`
+
+The first line finds titles on **every** shelf by intersecting the sets one after another. For sums, maximums and joining strings, use \`sum\`, \`max\` and \`"".join\`, which are clearer. Use \`reduce\` when there's no built-in for the job.
+
+#### 7. functools: caching
+
+Some functions are slow and get called with the same arguments again and again. **\`@cache\`** remembers each result, and returns it instantly next time. This is called **memoisation**:
+
+\`\`\`python
+from functools import cache
+
+calls = 0
+
+@cache
+def ways_to_climb(steps):
+    """Count the ways to climb steps, taking 1 or 2 at a time."""
+    global calls
+    calls += 1
+    if steps <= 1:
+        return 1
+    return ways_to_climb(steps - 1) + ways_to_climb(steps - 2)
+
+print(ways_to_climb(80), calls)
+print(ways_to_climb(80), calls)
+\`\`\`
+
+\`\`\`text
+37889062373143906 81
+37889062373143906 81
+\`\`\`
+
+Without the cache, this recursive function would call itself more than 75 million billion times for 80 steps, and never finish. With it, each value from 0 to 80 is worked out once: 81 calls. The second \`ways_to_climb(80)\` doesn't call the body at all.
+
+![How @cache works. A call to ways_to_climb(80) first checks the cache, a dictionary from arguments to results. If 80 is already a key, the stored result is returned straight away without running the function. If not, the function body runs, the result is stored in the cache under 80, and then returned. Each different argument is worked out only once.](/lesson-images/python-2-intermediate/cache.svg)
+
+Two rules for caching:
+
+- The arguments must be **hashable** (numbers, strings, tuples), because they're used as dictionary keys. A list argument raises \`TypeError\`.
+- Only cache **pure** functions, whose result depends only on their arguments. Caching a function that reads a file or the time would return stale answers.
+
+**\`@lru_cache(maxsize=128)\`** is the same, but keeps only the most recently used results, so the cache can't grow forever. Both add a \`cache_info()\` method that tells you how many hits and misses there have been.
+
+You've already met **\`@wraps\`** from \`functools\` in lesson 2.2, for writing decorators.
+
+#### 8. collections: Counter
+
+A **\`Counter\`** is a dictionary for counting things. Give it any iterable, and it counts each item:
+
+\`\`\`python
+from collections import Counter
+
+borrowed = ["Beloved", "The Hobbit", "Beloved", "Emma", "Beloved", "The Hobbit"]
+counts = Counter(borrowed)
+print(counts)
+print(counts.most_common(2))
+print(counts["Atlas"])
+\`\`\`
+
+\`\`\`text
+Counter({'Beloved': 3, 'The Hobbit': 2, 'Emma': 1})
+[('Beloved', 3), ('The Hobbit', 2)]
+0
+\`\`\`
+
+\`most_common(n)\` gives the top \`n\`. A missing item counts as 0, rather than raising \`KeyError\`. Counters can also be updated, added and subtracted:
+
+\`\`\`python
+counts.update(["Emma", "Atlas"])
+print(counts["Emma"], counts["Atlas"])
+print(Counter("mississippi").most_common(1))
+print(counts.total())
+\`\`\`
+
+\`\`\`text
+2 1
+[('i', 4)]
+8
+\`\`\`
+
+\`Counter("mississippi")\` counts the letters of a string, because a string is an iterable of characters. \`total()\` adds all the counts.
+
+#### 9. collections: defaultdict
+
+A **\`defaultdict\`** is a dictionary that creates a missing value automatically, using a function you give it. It's the neatest way to group things:
+
+\`\`\`python
+from collections import defaultdict
+
+loans = [("AM0042", "Beloved"), ("SA0007", "The Hobbit"), ("AM0042", "Atlas")]
+
+by_member = defaultdict(list)
+for member, title in loans:
+    by_member[member].append(title)
+
+print(dict(by_member))
+\`\`\`
+
+\`\`\`text
+{'AM0042': ['Beloved', 'Atlas'], 'SA0007': ['The Hobbit']}
+\`\`\`
+
+When \`by_member["AM0042"]\` is used for the first time, the key isn't there, so the \`defaultdict\` calls \`list()\` to create an empty list, stores it, and returns it, so \`.append\` just works. Without it, you'd write \`by_member.setdefault(member, []).append(title)\`, or check \`if member not in by_member\` every time. Use \`defaultdict(int)\` for counting into, and \`defaultdict(set)\` to collect unique items.
+
+#### 10. collections: namedtuple and deque
+
+A **\`namedtuple\`** is a tuple whose items also have names. It's a lightweight, read-only record:
+
+\`\`\`python
+from collections import namedtuple
+
+Loan = namedtuple("Loan", ["isbn", "member", "due"])
+loan = Loan("9781400033416", "AM0042", 114)
+print(loan.member, loan[2])
+isbn, member, due = loan
+print(loan)
+\`\`\`
+
+\`\`\`text
+AM0042 114
+Loan(isbn='9781400033416', member='AM0042', due=114)
+\`\`\`
+
+It's still a tuple, so it can be indexed, unpacked and used as a dict key. In new code, \`typing.NamedTuple\` (written as a class with type hints) or a frozen dataclass from lesson 4.2 is usually clearer, but you'll see \`namedtuple\` in a lot of existing code, and in results from the standard library.
+
+A **\`deque\`** ("deck", a double-ended queue) is a list that's fast to add to and remove from at **both ends**. Removing from the front of a normal list is slow for big lists, because every other item has to move. A deque is the right tool for queues and waiting lists:
+
+\`\`\`python
+from collections import deque
+
+waiting = deque(["AM0042", "SA0007"])
+waiting.append("PR0013")
+first = waiting.popleft()
+print(first, list(waiting))
+
+recent = deque(maxlen=3)
+for title in ["Beloved", "Emma", "Atlas", "Matilda"]:
+    recent.append(title)
+print(list(recent))
+\`\`\`
+
+\`\`\`text
+AM0042 ['SA0007', 'PR0013']
+['Emma', 'Atlas', 'Matilda']
+\`\`\`
+
+\`append\` joins the back of the queue, and \`popleft\` serves the front. With \`maxlen\`, a deque keeps only the last few items, which suits "recently viewed" lists and the last few lines of a log.
+
+**\`ChainMap\`** completes the set: it looks a key up in several dictionaries in turn. It's useful for settings, where a user's choices should override the defaults:
+
+\`\`\`python
+from collections import ChainMap
+
+defaults = {"max_loans": 3, "loan_days": 14}
+member_settings = {"max_loans": 5}
+settings = ChainMap(member_settings, defaults)
+print(settings["max_loans"], settings["loan_days"])
+\`\`\`
+
+\`\`\`text
+5 14
+\`\`\`
+
+#### 11. shelf version 12: monthly statistics
+
+Kofi pulls these tools together to produce the month's statistics from the loan records:
+
+\`\`\`python
+"""shelf version 12: monthly statistics with the standard library."""
+
+from collections import Counter, defaultdict, deque
+from itertools import batched, pairwise
+from typing import NamedTuple
+
+
+class Loan(NamedTuple):
+    day: int
+    member: str
+    title: str
+
+
+loans = [
+    Loan(1, "AM0042", "Beloved"),
+    Loan(3, "SA0007", "The Hobbit"),
+    Loan(8, "AM0042", "Half of a Yellow Sun"),
+    Loan(8, "PR0013", "Beloved"),
+    Loan(15, "AM0042", "Things Fall Apart"),
+    Loan(22, "SA0007", "Beloved"),
+]
+
+title_counts = Counter(loan.title for loan in loans)
+print("Most borrowed:", title_counts.most_common(1)[0])
+
+by_member: defaultdict[str, list[int]] = defaultdict(list)
+for loan in loans:
+    by_member[loan.member].append(loan.day)
+
+for member, days in sorted(by_member.items()):
+    gaps = [b - a for a, b in pairwise(days)]
+    print(f"{member}: {len(days)} loan(s), gaps {gaps}")
+
+waiting_list = deque(["TO0001", "PR0013"])
+waiting_list.append("SA0007")
+print("Next for Beloved:", waiting_list.popleft())
+
+print("Titles on the poster:")
+for row in batched(sorted(title_counts), 2):
+    print("  " + " | ".join(row))
+\`\`\`
+
+\`\`\`text
+Most borrowed: ('Beloved', 3)
+AM0042: 3 loan(s), gaps [7, 7]
+PR0013: 1 loan(s), gaps []
+SA0007: 2 loan(s), gaps [19]
+Next for Beloved: TO0001
+Titles on the poster:
+  Beloved | Half of a Yellow Sun
+  The Hobbit | Things Fall Apart
+\`\`\`
+
+- **\`typing.NamedTuple\`** defines the record as a class with type hints: the modern form of \`namedtuple\`.
+- \`Counter\` and a generator expression count the titles in one line.
+- \`defaultdict(list)\` groups each member's loan days, and \`pairwise\` turns them into gaps between visits. PR0013 has only one loan, so there are no gaps.
+- A \`deque\` holds the waiting list, and \`batched\` lays out the poster two titles to a row.
+
+#### Your turn
+
+1. Use \`count\` and \`islice\` to make the member codes SA0010 to SA0014.
+2. Use \`groupby\` on a sorted list of words to group them by their first letter.
+3. List every possible pair of books from four titles with \`combinations\`, and count them.
+4. Write a recursive \`fib(n)\` with \`@cache\`, and print \`fib(100)\` and \`fib.cache_info()\`.
+5. Use a \`Counter\` to find the three most common words in a paragraph of text, ignoring case.
+6. Use a \`deque\` with \`maxlen=5\` to keep the last five search terms a member typed.
+
+#### Key points
+
+- \`itertools\` functions are lazy. \`count\`, \`cycle\` and \`repeat\` are endless; use \`islice\` to take part of any iterator.
+- \`chain\` joins iterables, \`pairwise\` gives neighbours, \`batched\` splits into tuples of n, and \`zip_longest\` fills the gaps.
+- \`accumulate\` gives running totals; \`takewhile\`/\`dropwhile\` stop checking at the first failure.
+- \`groupby\` only groups **neighbouring** items: sort by the same key first.
+- \`product\`, \`combinations\` and \`permutations\` grow very fast.
+- \`partial\` fixes some arguments of a function; \`reduce\` folds a sequence into one value.
+- \`@cache\` and \`@lru_cache\` remember results of pure functions with hashable arguments.
+- \`Counter\` counts, \`defaultdict\` creates missing values, \`namedtuple\`/\`NamedTuple\` make light records, \`deque\` is a fast queue, \`ChainMap\` layers dictionaries.`,
+            lecture_notes: `#### Key points
+- \`islice(count(42), 3)\` → 42, 43, 44. \`cycle\` repeats; \`repeat(x, n)\`.
+- \`chain(a, b)\`; \`pairwise([3, 10, 12])\` → (3, 10), (10, 12); \`batched(xs, 3)\` (3.12+); \`zip_longest(..., fillvalue=0)\`.
+- \`accumulate(xs)\` running totals; \`accumulate(xs, max)\` running maximum.
+- \`takewhile\`/\`dropwhile\` stop testing at the first item that fails.
+- \`groupby(sorted(items, key=k), key=k)\`: sort first, or you get split groups.
+- \`product(a, b)\`; \`combinations(xs, 2)\`; \`permutations(xs)\`.
+- \`partial(fine, rate=0.25, cap=5.0)\`; \`reduce(lambda a, b: a & b, sets)\`.
+- \`@cache\` / \`@lru_cache(maxsize=128)\`: pure functions, hashable arguments; \`cache_info()\`.
+- \`Counter(xs).most_common(2)\`; missing → 0; \`.update\`, \`.total()\`.
+- \`defaultdict(list)\` groups; \`defaultdict(int)\` counts; \`defaultdict(set)\` collects.
+- \`class Loan(NamedTuple): day: int ...\`; \`deque.append\` + \`popleft\`; \`deque(maxlen=3)\`.
+- \`ChainMap(member_settings, defaults)\`: first match wins.
+
+#### Words to know
+- **itertools:** a standard library module of building blocks for iterators.
+- **functools:** a standard library module of tools for working with functions.
+- **collections:** a standard library module of specialised container types.
+- **Memoisation:** storing a function's results so that repeat calls return instantly.
+- **Pure function:** a function whose result depends only on its arguments, with no side effects.
+- **Counter:** a dictionary that counts how many times each item appears.
+- **defaultdict:** a dictionary that creates a value for a missing key automatically.
+- **Named tuple:** a tuple whose items can also be reached by name.
+- **Deque:** a double-ended queue, fast to add to and remove from at both ends.
+- **Stable sort:** a sort that keeps items with equal keys in their original order.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_07_03',
+            section_id: 'sec_pyi_07',
+            title: '7.3 Practice lab: iterators, generators and the standard library',
+            type: 'article',
+            summary: 'Ten exercises: predicting used-up iterators, a decimal range, turning a class into a generator, a three-step pipeline with a moving average, grouping visits, counting words, caching a slow lookup, reading in batches, matching volunteers’ free days and endless member codes.',
+            implementation_tip: 'Before calling list() on an iterator, ask whether it could be endless. If it could, use islice or takewhile to take only what you need.',
+            content: `### Practice lab: iterators, generators and the standard library
+
+This lab practises the skills from Module 7: the iteration protocol, generator functions and expressions, lazy pipelines, and the tools in \`itertools\`, \`functools\` and \`collections\`. Many exercises can be solved either by hand or with a standard library tool. When that happens, try writing it by hand first, then rewrite it with the tool, and compare the two.
+
+Do the exercises in VS Code or the ReactJav sandbox. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Predict the output.** Work out what this prints before you run it. Then explain the second line.
+
+\`\`\`python
+numbers = map(int, ["3", "1", "2"])
+print(sorted(numbers))
+print(sum(numbers))
+
+squares = (n * n for n in range(4))
+print(3 in squares, list(squares))
+\`\`\`
+
+*Hint:* \`in\` on an iterator consumes items until it finds a match.
+
+**Exercise 2: A range of your own.** Write a generator \`frange(start, stop, step)\` that works like \`range\` but accepts decimal steps, such as \`frange(0, 1, 0.25)\`. Round each value to 10 decimal places, so the floating-point errors from lesson 2.3 don't show.
+
+\`\`\`text
+[0.0, 0.25, 0.5, 0.75]
+[1.0, 1.1, 1.2]
+\`\`\`
+
+*Hint:* work out each value as \`start + i * step\`, rather than adding \`step\` again and again, so the errors don't build up.
+
+**Exercise 3: Turn a class into a generator.** Rewrite this iterator class as a generator function \`shelf_labels(first, last)\` that does the same job in a few lines.
+
+\`\`\`python
+class ShelfLabels:
+    def __init__(self, first, last):
+        self.letter = first
+        self.last = last
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.letter > self.last:
+            raise StopIteration
+        label = f"Shelf {self.letter}"
+        self.letter = chr(ord(self.letter) + 1)
+        return label
+
+
+print(list(ShelfLabels("A", "D")))
+\`\`\`
+
+\`\`\`text
+['Shelf A', 'Shelf B', 'Shelf C', 'Shelf D']
+\`\`\`
+
+#### Core
+
+**Exercise 4: A three-step pipeline.** A sensor in the reading room logs one temperature per line, but sometimes writes \`ERR\`. Write three small generators, \`clean(lines)\`, \`to_numbers(values)\` and \`moving_average(numbers, size)\`, and chain them. \`moving_average\` yields the average of each run of \`size\` neighbouring readings, rounded to one decimal place.
+
+\`\`\`python
+readings = ["19.5\\n", "ERR\\n", "20.0\\n", "21.5\\n", "\\n", "22.0\\n", "20.5\\n"]
+\`\`\`
+
+\`\`\`text
+[20.3, 21.2, 21.3]
+\`\`\`
+
+*Hint:* a \`deque(maxlen=size)\` keeps the latest \`size\` readings for you.
+
+**Exercise 5: Group the visits.** Each record is \`(member, day)\`. Use \`groupby\` to print each member with their visit days, then rewrite it with a \`defaultdict\`, and check that the two give the same result.
+
+\`\`\`python
+visits = [("SA0007", 4), ("AM0042", 2), ("SA0007", 9), ("AM0042", 11), ("TO0001", 5)]
+\`\`\`
+
+\`\`\`text
+AM0042 [2, 11]
+SA0007 [4, 9]
+TO0001 [5]
+\`\`\`
+
+*Hint:* for \`groupby\`, sort first, by the same key you group by.
+
+**Exercise 6: Words in a book.** Use a \`Counter\` to find the five most common words of at least four letters in this text, ignoring case and punctuation. Then print how many different words of that length there are.
+
+\`\`\`python
+text = """The old man and the old house, the house and the old
+garden. Nobody visits the garden now, nobody but the
+birds; the birds visit the garden every morning."""
+\`\`\`
+
+\`\`\`text
+[('garden', 3), ('house', 2), ('nobody', 2), ('birds', 2), ('visits', 1)]
+8
+\`\`\`
+
+*Hint:* \`re.findall(r"[a-z]+", text.lower())\` gives just the words. You'll learn \`re\` properly in lesson 8.2.
+
+**Exercise 7: A slow lookup, cached.** The function below simulates a slow look-up of a book's details. Add \`functools.cache\` and show, using \`cache_info()\` and timing, that the second round of look-ups is almost instant.
+
+\`\`\`python
+import time
+
+def book_details(isbn):
+    time.sleep(0.2)
+    return {"isbn": isbn, "pages": len(isbn) * 20}
+
+isbns = ["9781400033416", "9780547928227", "9781400033416", "9780547928227"]
+\`\`\`
+
+\`\`\`text
+First round took 0.4 seconds
+Second round took 0.0 seconds
+CacheInfo(hits=6, misses=2, maxsize=None, currsize=2)
+\`\`\`
+
+*Hint:* \`time.perf_counter()\` measures short times accurately. Only two of the four ISBNs are different.
+
+#### Challenge
+
+**Exercise 8: Read in batches.** Kofi's database (Module 10) accepts new records fastest in groups. Write a generator \`batches_of_loans(lines, size)\` that skips the header line and blank lines, parses each line into a \`Loan\` named tuple, and yields **lists** of \`size\` loans. Count how many batches a 1,000-line file makes with \`size=64\`, without ever holding more than one batch in memory.
+
+\`\`\`text
+Batch 1 has 64 loans; the first is Loan(isbn='9780000000000', member='AM0000', due=100)
+16 batches, 1000 loans in total
+\`\`\`
+
+*Hint:* make the file's lines with a generator expression, and use \`itertools.batched\`.
+
+**Exercise 9: Who can share a shift?** The library needs two volunteers for each shift. Each volunteer has a set of free days. Use \`combinations\` to find every pair that is free on at least two of the same days, and print them in order of most shared days first.
+
+\`\`\`python
+free = {
+    "Amara": {"Mon", "Wed", "Fri"},
+    "Kofi": {"Mon", "Tue", "Wed"},
+    "Tomi": {"Wed", "Fri", "Sat"},
+    "Sade": {"Tue", "Sat"},
+}
+\`\`\`
+
+\`\`\`text
+Amara and Kofi: Mon, Wed
+Amara and Tomi: Fri, Wed
+\`\`\`
+
+*Hint:* the shared days are the intersection of two sets. Sort them so the output is always in the same order.
+
+**Exercise 10: Endless member codes with gaps.** Some member codes have been given out already. Write a generator \`free_codes(prefix, taken)\` that yields the free codes in order, endlessly. Then take the first four free codes after SA0003, using \`islice\` and \`dropwhile\`.
+
+\`\`\`python
+taken = {"SA0001", "SA0002", "SA0004", "SA0005", "SA0008"}
+\`\`\`
+
+\`\`\`text
+['SA0006', 'SA0007', 'SA0009', 'SA0010']
+\`\`\`
+
+*Hint:* \`dropwhile(lambda code: code <= "SA0003", ...)\` skips the early codes. Strings with the same prefix and zero-padded numbers sort in number order.
+
+---
+
+#### Solutions
+
+Solutions are one way to do it. If yours gives the same results and is clear, it's fine.
+
+**Exercise 1.**
+
+\`\`\`python
+numbers = map(int, ["3", "1", "2"])
+print(sorted(numbers))
+print(sum(numbers))
+
+squares = (n * n for n in range(4))
+print(3 in squares, list(squares))
+\`\`\`
+
+\`\`\`text
+[1, 2, 3]
+0
+False []
+\`\`\`
+
+\`map\` returns an iterator, so \`sorted\` uses it up, and \`sum\` of an empty iterator is 0. The \`in\` test pulls 0, 1, 4 and 9 out of \`squares\` looking for 3, finds no match, and leaves the generator empty, so the list is empty too.
+
+**Exercise 2.**
+
+\`\`\`python
+def frange(start, stop, step):
+    i = 0
+    while (value := round(start + i * step, 10)) < stop:
+        yield value
+        i += 1
+
+
+print(list(frange(0, 1, 0.25)))
+print(list(frange(1.0, 1.3, 0.1)))
+\`\`\`
+
+\`\`\`text
+[0.0, 0.25, 0.5, 0.75]
+[1.0, 1.1, 1.2]
+\`\`\`
+
+The walrus operator \`:=\` from lesson 1.1 works out each value and tests it in one step. Without the rounding, \`frange(0, 1, 0.1)\` would contain \`0.30000000000000004\` and \`0.6000000000000001\`. Adding \`step\` again and again is worse still: the errors build up, and after ten steps of 0.1 the total is \`0.9999999999999999\`, which is less than 1, so you'd get an extra value. Computing each value from \`i\` stops the error growing.
+
+**Exercise 3.**
+
+\`\`\`python
+def shelf_labels(first, last):
+    for code in range(ord(first), ord(last) + 1):
+        yield f"Shelf {chr(code)}"
+
+
+print(list(shelf_labels("A", "D")))
+\`\`\`
+
+\`\`\`text
+['Shelf A', 'Shelf B', 'Shelf C', 'Shelf D']
+\`\`\`
+
+\`ord\` gives a character's number and \`chr\` turns a number back into a character, so a \`range\` over the numbers visits each letter. The generator keeps its place automatically: no \`self.letter\`, no \`StopIteration\`.
+
+**Exercise 4.**
+
+\`\`\`python
+from collections import deque
+
+
+def clean(lines):
+    for line in lines:
+        line = line.strip()
+        if line and line != "ERR":
+            yield line
+
+
+def to_numbers(values):
+    for value in values:
+        yield float(value)
+
+
+def moving_average(numbers, size):
+    window = deque(maxlen=size)
+    for number in numbers:
+        window.append(number)
+        if len(window) == size:
+            yield round(sum(window) / size, 1)
+
+
+readings = ["19.5\\n", "ERR\\n", "20.0\\n", "21.5\\n", "\\n", "22.0\\n", "20.5\\n"]
+print(list(moving_average(to_numbers(clean(readings)), 3)))
+\`\`\`
+
+\`\`\`text
+[20.3, 21.2, 21.3]
+\`\`\`
+
+The cleaned readings are 19.5, 20.0, 21.5, 22.0 and 20.5. The windows of three are (19.5, 20.0, 21.5), (20.0, 21.5, 22.0) and (21.5, 22.0, 20.5). Each time a fourth reading is appended, the deque drops the oldest one by itself.
+
+**Exercise 5.**
+
+\`\`\`python
+from collections import defaultdict
+from itertools import groupby
+from operator import itemgetter
+
+visits = [("SA0007", 4), ("AM0042", 2), ("SA0007", 9), ("AM0042", 11), ("TO0001", 5)]
+
+member = itemgetter(0)
+grouped = {}
+for code, group in groupby(sorted(visits, key=member), key=member):
+    grouped[code] = [day for _, day in group]
+
+by_member = defaultdict(list)
+for code, day in visits:
+    by_member[code].append(day)
+
+for code, days in grouped.items():
+    print(code, days)
+print(grouped == dict(sorted(by_member.items())))
+\`\`\`
+
+\`\`\`text
+AM0042 [2, 11]
+SA0007 [4, 9]
+TO0001 [5]
+True
+\`\`\`
+
+Both give the same groups. The \`defaultdict\` version doesn't need the data sorted, and only goes through it once, so it's usually the better choice. \`groupby\` shines when the data is already in order, for example a log file sorted by time, because it can work lazily without storing everything.
+
+**Exercise 6.**
+
+\`\`\`python
+import re
+from collections import Counter
+
+text = """The old man and the old house, the house and the old
+garden. Nobody visits the garden now, nobody but the
+birds; the birds visit the garden every morning."""
+
+words = re.findall(r"[a-z]+", text.lower())
+counts = Counter(word for word in words if len(word) >= 4)
+print(counts.most_common(5))
+print(len(counts))
+\`\`\`
+
+\`\`\`text
+[('garden', 3), ('house', 2), ('nobody', 2), ('birds', 2), ('visits', 1)]
+8
+\`\`\`
+
+When counts are equal, \`most_common\` keeps the order in which the words were first seen. The eight words are garden, house, nobody, birds, visits, visit, every and morning: "visit" and "visits" count as different words.
+
+**Exercise 7.**
+
+\`\`\`python
+import time
+from functools import cache
+
+
+@cache
+def book_details(isbn):
+    time.sleep(0.2)
+    return {"isbn": isbn, "pages": len(isbn) * 20}
+
+
+isbns = ["9781400033416", "9780547928227", "9781400033416", "9780547928227"]
+
+for round_number in ["First", "Second"]:
+    start = time.perf_counter()
+    for isbn in isbns:
+        book_details(isbn)
+    print(f"{round_number} round took {time.perf_counter() - start:.1f} seconds")
+print(book_details.cache_info())
+\`\`\`
+
+\`\`\`text
+First round took 0.4 seconds
+Second round took 0.0 seconds
+CacheInfo(hits=6, misses=2, maxsize=None, currsize=2)
+\`\`\`
+
+In the first round, only the two **new** ISBNs are misses (0.2 seconds each); the repeats are already hits. The second round is all hits. One caution: the cached function returns **the same dictionary** each time, so if a caller changed it, every later caller would see the change. Caching works best with functions that return immutable values, such as tuples or frozen dataclasses.
+
+**Exercise 8.**
+
+\`\`\`python
+from itertools import batched
+from typing import NamedTuple
+
+
+class Loan(NamedTuple):
+    isbn: str
+    member: str
+    due: int
+
+
+def batches_of_loans(lines, size):
+    rows = (line.strip() for line in lines)
+    next(rows)  # the header
+    loans = (
+        Loan(isbn, member, int(due))
+        for isbn, member, due in (row.split(",") for row in rows if row)
+    )
+    for batch in batched(loans, size):
+        yield list(batch)
+
+
+lines = (
+    "isbn,member,due\\n" if n == 0 else f"978{n - 1:010},AM{(n - 1) % 50:04},{100 + (n - 1) % 30}\\n"
+    for n in range(1001)
+)
+
+count = total = 0
+for batch in batches_of_loans(lines, 64):
+    count += 1
+    total += len(batch)
+    if count == 1:
+        print(f"Batch 1 has {len(batch)} loans; the first is {batch[0]}")
+print(f"{count} batches, {total} loans in total")
+\`\`\`
+
+\`\`\`text
+Batch 1 has 64 loans; the first is Loan(isbn='9780000000000', member='AM0000', due=100)
+16 batches, 1000 loans in total
+\`\`\`
+
+The whole job is a chain of lazy steps, so only one batch of 64 loans exists at a time: 15 full batches and one of 40.
+
+**Exercise 9.**
+
+\`\`\`python
+from itertools import combinations
+
+free = {
+    "Amara": {"Mon", "Wed", "Fri"},
+    "Kofi": {"Mon", "Tue", "Wed"},
+    "Tomi": {"Wed", "Fri", "Sat"},
+    "Sade": {"Tue", "Sat"},
+}
+
+pairs = []
+for a, b in combinations(free, 2):
+    shared = free[a] & free[b]
+    if len(shared) >= 2:
+        pairs.append((len(shared), a, b, sorted(shared)))
+
+for _, a, b, days in sorted(pairs, key=lambda p: -p[0]):
+    print(f"{a} and {b}: {', '.join(days)}")
+\`\`\`
+
+\`\`\`text
+Amara and Kofi: Mon, Wed
+Amara and Tomi: Fri, Wed
+\`\`\`
+
+\`combinations(free, 2)\` loops over the dictionary's keys, giving each of the 6 pairs once. The days are sorted alphabetically, so "Fri" comes before "Wed". Sorting by \`-p[0]\` puts the most shared days first; \`sorted\` is stable, so pairs with the same number stay in their original order.
+
+**Exercise 10.**
+
+\`\`\`python
+from itertools import count, dropwhile, islice
+
+
+def free_codes(prefix, taken):
+    for number in count(1):
+        code = f"{prefix}{number:04}"
+        if code not in taken:
+            yield code
+
+
+taken = {"SA0001", "SA0002", "SA0004", "SA0005", "SA0008"}
+after = dropwhile(lambda code: code <= "SA0003", free_codes("SA", taken))
+print(list(islice(after, 4)))
+\`\`\`
+
+\`\`\`text
+['SA0006', 'SA0007', 'SA0009', 'SA0010']
+\`\`\`
+
+\`free_codes\` is endless, and both \`dropwhile\` and \`islice\` are lazy, so only the codes up to SA0010 are ever made. Calling \`list(free_codes("SA", taken))\` would never finish.`,
+            lecture_notes: `#### Key points
+- \`map\`, generators and other iterators are used up after one pass; \`in\` on an iterator consumes items.
+- Compute \`start + i * step\` rather than adding \`step\` repeatedly, so floating-point errors don't build up.
+- A generator function replaces an iterator class, with no state to manage by hand.
+- Small generators chain into pipelines; a \`deque(maxlen=n)\` makes a sliding window.
+- \`defaultdict\` groups in one pass without sorting; \`groupby\` needs sorted input.
+- \`Counter.most_common\` keeps first-seen order for ties.
+- \`@cache\` turns repeated slow calls into instant ones, but returns the same object each time.
+- \`batched\` over a lazy pipeline processes a big file one group at a time.
+- \`combinations\` plus set intersection finds matching pairs.
+- Endless generators are safe with lazy tools such as \`islice\` and \`dropwhile\`.
+
+#### Words to know
+- **Sliding window:** the latest few items of a sequence, which moves along as new items arrive.
+- **Moving average:** the average of each window of neighbouring values, used to smooth noisy data.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_07_04',
+            section_id: 'sec_pyi_07',
+            title: '7.4 Module 7 quiz',
+            type: 'quiz',
+            summary: 'Five questions on iterators, generators and the standard library. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_31',
+                lesson_id: 'les_pyi_07_04',
+                question: 'pairs = zip("ab", [1, 2]). What does the second list(pairs) give?',
+                options: [
+                  '[]',
+                  '[("a", 1), ("b", 2)]',
+                  '[("a", 1)]',
+                  'An error',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_32',
+                lesson_id: 'les_pyi_07_04',
+                question: 'What happens when you call a generator function?',
+                options: [
+                  'The whole body runs and all its values are stored',
+                  'It returns a generator, and the body hasn’t started yet',
+                  'It returns only the very first value that it yields, then stops',
+                  'It raises StopIteration straight away',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_33',
+                lesson_id: 'les_pyi_07_04',
+                question: 'Why does groupby sometimes give the same key twice?',
+                options: [
+                  'It only works with keys that are numbers',
+                  'It removes duplicates only when asked',
+                  'It only groups items that are next to each other',
+                  'It groups items in a random order each time it runs',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_34',
+                lesson_id: 'les_pyi_07_04',
+                question: 'What does Counter(["a", "b", "a"]).most_common(1) give?',
+                options: [
+                  '["a"]',
+                  '{"a": 2, "b": 1}',
+                  '2',
+                  '[("a", 2)]',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_35',
+                lesson_id: 'les_pyi_07_04',
+                question: 'When is @functools.cache safe to use?',
+                options: [
+                  'On pure functions with hashable arguments',
+                  'On any function that reads from a file',
+                  'On functions that return the current time',
+                  'On functions that take lists as arguments',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_08',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 8: Working with data',
+        position: 9,
+        lessons: [
+          {
+            id: 'les_pyi_08_01',
+            section_id: 'sec_pyi_08',
+            title: '8.1 Files and formats: pathlib, JSON and CSV',
+            type: 'article',
+            summary: 'Handle paths as objects with pathlib: join them, take them apart, and find files with glob. Read and write JSON, save dataclasses as JSON, and handle broken JSON. Read and write CSV properly with DictReader and DictWriter, choose between the formats, and save files safely so a crash never leaves them half-written.',
+            implementation_tip: 'Always pass encoding="utf-8" when you open text files. Without it, Windows may use an older encoding, and names with accents come out garbled.',
+            content: `### Files and formats: pathlib, JSON and CSV
+
+Real programs read and write data that other programs, and other people, also use: a spreadsheet exported as CSV, settings in a JSON file, the response from a web API. In Python 1 you opened text files and read their lines. In this lesson you'll go further. **\`pathlib\`** treats file paths as objects, so you can build them, inspect them and find files without fiddly string handling, on Windows, macOS and Linux alike. **JSON** is the most common format for structured data on the web, and Python reads and writes it with one function call. **CSV** is the format of spreadsheets, and the \`csv\` module handles the awkward cases, such as commas inside a title, that splitting lines by hand gets wrong. Kofi uses all three to save the library to disk, so nothing is lost when the program closes.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox. The sandbox has its own small, temporary file system, which is emptied when you reload the page.
+
+#### 1. Paths as objects
+
+A **path** says where a file or folder is. As a string, a path is awkward: Windows writes \`data\\books.csv\`, macOS and Linux write \`data/books.csv\`, and joining pieces with \`+\` easily misses a separator. **\`pathlib.Path\`** solves this:
+
+\`\`\`python
+from pathlib import Path
+
+data = Path("data")
+books_file = data / "books.csv"
+print(books_file.as_posix())
+print(books_file.name, books_file.stem, books_file.suffix)
+print(books_file.parent.as_posix())
+print(books_file.with_suffix(".json").as_posix())
+\`\`\`
+
+\`\`\`text
+data/books.csv
+books.csv books .csv
+data
+data/books.json
+\`\`\`
+
+- The **\`/\` operator** joins paths. Python uses the right separator for your operating system. On Windows, \`print(books_file)\` shows \`data\\books.csv\`; here \`as_posix()\` shows forward slashes so the output is the same everywhere.
+- **\`.name\`** is the last part, **\`.stem\`** is the name without its extension, and **\`.suffix\`** is the extension.
+- **\`.parent\`** is the folder that contains it, and **\`.with_suffix()\`** gives the same path with a different extension.
+
+These are only calculations on the path: none of them looks at the disk. A \`Path\` can name a file that doesn't exist yet.
+
+![The parts of a pathlib Path. For the path data/books.csv: parent is data, the folder that contains the file; name is books.csv, the last part; stem is books, the name without its extension; and suffix is .csv, the extension. The / operator joins Path("data") and "books.csv" to make the full path.](/lesson-images/python-2-intermediate/path-parts.svg)
+
+#### 2. Asking the file system
+
+Other methods **do** look at the disk:
+
+\`\`\`python
+from pathlib import Path
+
+data = Path("data")
+data.mkdir(exist_ok=True)
+
+notes = data / "notes.txt"
+notes.write_text("Open 9 to 5\\nClosed on Sundays\\n", encoding="utf-8")
+
+print(notes.exists(), notes.is_file(), data.is_dir())
+print(notes.read_text(encoding="utf-8").splitlines())
+print(len(notes.read_text(encoding="utf-8")), "characters")
+print((data / "missing.txt").exists())
+\`\`\`
+
+\`\`\`text
+True True True
+['Open 9 to 5', 'Closed on Sundays']
+30 characters
+False
+\`\`\`
+
+- **\`mkdir(exist_ok=True)\`** creates the folder, and doesn't complain if it's already there. Add \`parents=True\` to create missing parent folders too.
+- **\`write_text\`** and **\`read_text\`** write or read a whole file in one call. They're perfect for small files. For big files, or line by line, use \`open()\` as before: \`with notes.open(encoding="utf-8") as f:\`.
+- Always pass **\`encoding="utf-8"\`**. Without it, Windows may use an older encoding, and names such as "Ọlábísí" or "Adébáyọ̀" come out garbled.
+- **\`stat()\`** gives details about a file, such as \`stat().st_size\`, its size in bytes. (On Windows, each line ending takes two bytes, so the size there is 32 bytes for these 30 characters.)
+
+#### 3. Finding files
+
+**\`iterdir()\`** lists a folder, and **\`glob()\`** finds files whose names match a pattern:
+
+\`\`\`python
+from pathlib import Path
+
+reports = Path("reports")
+reports.mkdir(exist_ok=True)
+for name in ["2026-01.csv", "2026-02.csv", "summary.txt"]:
+    (reports / name).write_text("", encoding="utf-8")
+(reports / "old").mkdir(exist_ok=True)
+(reports / "old" / "2025-12.csv").write_text("", encoding="utf-8")
+
+print(sorted(p.name for p in reports.iterdir()))
+print(sorted(p.name for p in reports.glob("*.csv")))
+print(sorted(p.relative_to(reports).as_posix() for p in reports.rglob("*.csv")))
+\`\`\`
+
+\`\`\`text
+['2026-01.csv', '2026-02.csv', 'old', 'summary.txt']
+['2026-01.csv', '2026-02.csv']
+['2026-01.csv', '2026-02.csv', 'old/2025-12.csv']
+\`\`\`
+
+\`*\` in a pattern matches any characters. \`glob\` looks in the folder itself; **\`rglob\`** also looks in every folder inside it. The results come in no particular order, so sort them when the order matters.
+
+Two more paths are often useful: **\`Path.home()\`** is the user's home folder, and **\`Path(__file__).parent\`** is the folder of the script that's running. Use the second to find data files that sit next to your program, whatever folder the user runs it from.
+
+#### 4. JSON
+
+**JSON** (JavaScript Object Notation) is a text format for structured data. It looks very like Python's dictionaries and lists, and the **\`json\`** module converts between the two:
+
+\`\`\`python
+import json
+
+book = {
+    "isbn": "9780385474542",
+    "title": "Things Fall Apart",
+    "authors": ["Chinua Achebe"],
+    "copies": 2,
+    "reference_only": False,
+    "shelf": None,
+}
+
+text = json.dumps(book)
+print(text)
+print(type(text).__name__)
+
+again = json.loads(text)
+print(again == book, again["authors"][0])
+\`\`\`
+
+\`\`\`text
+{"isbn": "9780385474542", "title": "Things Fall Apart", "authors": ["Chinua Achebe"], "copies": 2, "reference_only": false, "shelf": null}
+str
+True Chinua Achebe
+\`\`\`
+
+**\`json.dumps\`** ("dump string") turns Python data into a JSON string; **\`json.loads\`** ("load string") turns a JSON string back into Python data. Notice the small differences in the text: JSON writes \`true\`, \`false\` and \`null\` for \`True\`, \`False\` and \`None\`, and always uses double quotes.
+
+JSON supports only these types:
+
+| JSON | Python |
+| --- | --- |
+| object \`{...}\` | \`dict\` (keys are always strings) |
+| array \`[...]\` | \`list\` (a tuple is written as an array, and comes back as a list) |
+| string | \`str\` |
+| number | \`int\` or \`float\` |
+| \`true\` / \`false\` | \`True\` / \`False\` |
+| \`null\` | \`None\` |
+
+Anything else, such as a set, a date or your own class, raises an error:
+
+\`\`\`python
+import json
+
+try:
+    json.dumps({"tags": {"fiction", "classic"}})
+except TypeError as error:
+    print("TypeError:", error)
+\`\`\`
+
+\`\`\`text
+TypeError: Object of type set is not JSON serializable
+\`\`\`
+
+Without the \`try\`, you'd see a long traceback that goes deep inside the \`json\` module. Its last line is the one above (Python 3.14 adds a note, "when serializing dict item 'tags'", which tells you where in your data the problem is).
+
+The fix is to convert it yourself first, for example \`sorted(tags)\` to make a list. Section 6 shows how to do that for a whole class.
+
+#### 5. JSON files
+
+To work with files, use **\`json.dump\`** and **\`json.load\`** (without the "s"), which write to and read from an open file:
+
+\`\`\`python
+import json
+from pathlib import Path
+
+settings = {"library": "Kofi's Community Library", "max_loans": 3, "loan_days": 14}
+
+path = Path("settings.json")
+with path.open("w", encoding="utf-8") as f:
+    json.dump(settings, f, indent=2, ensure_ascii=False)
+
+print(path.read_text(encoding="utf-8"))
+
+with path.open(encoding="utf-8") as f:
+    loaded = json.load(f)
+print(loaded["max_loans"])
+\`\`\`
+
+\`\`\`text
+{
+  "library": "Kofi's Community Library",
+  "max_loans": 3,
+  "loan_days": 14
+}
+3
+\`\`\`
+
+- **\`indent=2\`** spreads the JSON over several lines, so people can read it and version control can show what changed.
+- **\`ensure_ascii=False\`** writes letters such as "ụ" as they are, rather than as \`ụ\` codes.
+
+Reading a JSON file that someone else wrote can fail in two ways: the file can be missing, or the JSON can be broken. **\`json.JSONDecodeError\`** is a subclass of \`ValueError\`, and its message says where the problem is:
+
+\`\`\`python
+import json
+
+try:
+    json.loads('{"title": "Beloved", "copies": 2,}')
+except json.JSONDecodeError as error:
+    print(f"Bad JSON: {error.msg} at line {error.lineno}, column {error.colno}")
+\`\`\`
+
+\`\`\`text
+Bad JSON: Illegal trailing comma before end of object at line 1, column 33
+\`\`\`
+
+(Python itself allows a trailing comma after the last item; JSON doesn't. That's a common mistake when people edit JSON by hand.)
+
+#### 6. Saving your own objects as JSON
+
+JSON knows nothing about your classes, so you convert them to and from dictionaries. For a dataclass, **\`dataclasses.asdict\`** does the first half:
+
+\`\`\`python
+import json
+from dataclasses import asdict, dataclass
+
+
+@dataclass
+class Book:
+    isbn: str
+    title: str
+    copies: int = 1
+
+
+books = [Book("9781400033416", "Beloved", 1), Book("9780547928227", "The Hobbit", 2)]
+
+text = json.dumps([asdict(book) for book in books])
+print(text)
+
+restored = [Book(**item) for item in json.loads(text)]
+print(restored[1])
+print(restored == books)
+\`\`\`
+
+\`\`\`text
+[{"isbn": "9781400033416", "title": "Beloved", "copies": 1}, {"isbn": "9780547928227", "title": "The Hobbit", "copies": 2}]
+Book(isbn='9780547928227', title='The Hobbit', copies=2)
+True
+\`\`\`
+
+\`Book(**item)\` unpacks each dictionary into keyword arguments (lesson 2.1), so \`{"isbn": ..., "title": ..., "copies": 2}\` becomes \`Book(isbn=..., title=..., copies=2)\`. If a file has a misspelt or extra key, this raises a \`TypeError\`, which is what you want: bad data should fail loudly at the door, not cause strange problems later.
+
+#### 7. CSV in depth
+
+A **CSV** (comma-separated values) file stores a table: one row per line, with values separated by commas. It's what spreadsheets export. Splitting lines with \`line.split(",")\`, as you did in Python 1, breaks as soon as a value contains a comma:
+
+\`\`\`python
+line = '9780007200283,"Half of a Yellow Sun, a novel",1'
+print(line.split(","))
+\`\`\`
+
+\`\`\`text
+['9780007200283', '"Half of a Yellow Sun', ' a novel"', '1']
+\`\`\`
+
+Real CSV puts such values in double quotes, and the **\`csv\`** module understands the rules. **\`csv.DictReader\`** reads each row as a dictionary, using the header row for the keys:
+
+\`\`\`python
+import csv
+from pathlib import Path
+
+Path("stock.csv").write_text(
+    "isbn,title,copies\\n"
+    '9780007200283,"Half of a Yellow Sun, a novel",1\\n'
+    "9780439023528,The Hunger Games,3\\n",
+    encoding="utf-8",
+)
+
+with open("stock.csv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        print(row["title"], "|", int(row["copies"]))
+\`\`\`
+
+\`\`\`text
+Half of a Yellow Sun, a novel | 1
+The Hunger Games | 3
+\`\`\`
+
+Two details:
+
+- Open CSV files with **\`newline=""\`**. The \`csv\` module handles line endings itself, and without this, Windows can add blank lines between rows when writing.
+- Every value comes back as a **string**. Convert numbers yourself, as \`int(row["copies"])\` does.
+
+**\`csv.DictWriter\`** writes dictionaries, and puts quotes where they're needed:
+
+\`\`\`python
+import csv
+
+rows = [
+    {"member": "AM0042", "name": "Amara Okafor", "note": "prefers \\"large print\\""},
+    {"member": "SA0007", "name": "Sade Bello", "note": "moved to Ikeja, Lagos"},
+]
+
+with open("members.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["member", "name", "note"])
+    writer.writeheader()
+    writer.writerows(rows)
+
+print(open("members.csv", encoding="utf-8").read())
+\`\`\`
+
+\`\`\`text
+member,name,note
+AM0042,Amara Okafor,"prefers ""large print"""
+SA0007,Sade Bello,"moved to Ikeja, Lagos"
+
+\`\`\`
+
+The note with a comma is quoted, and a double quote inside a value is written as two double quotes, \`""\`. You never have to think about these rules: the reader undoes exactly what the writer does.
+
+There are also plain **\`csv.reader\`** and **\`csv.writer\`**, which work with lists instead of dictionaries. Use them for files without a header row. For files separated by something else, such as tabs or semicolons (common in countries that use a comma as the decimal point), pass \`delimiter="\\t"\` or \`delimiter=";"\`.
+
+#### 8. Which format?
+
+| | JSON | CSV |
+| --- | --- | --- |
+| Shape | Nested: dicts inside lists inside dicts | Flat table: rows and columns |
+| Types | Strings, numbers, true/false, null | Everything is text |
+| Opens in a spreadsheet | No | Yes |
+| Typical use | Settings, web APIs, saved program state | Data exports, reports, records |
+
+Kofi uses CSV for the book list, which the committee edits in a spreadsheet, and JSON for the settings and the full saved state, which has nested data such as each member's list of loans. For larger amounts of data that change often, a database is better: that's Module 10.
+
+#### 9. Saving safely
+
+If the computer loses power while a file is being written, the file can be left half-written, and the library's data is lost. A careful program writes to a **temporary file** first, then **replaces** the real file in one step:
+
+\`\`\`python
+import json
+from pathlib import Path
+
+
+def save_json(data, path):
+    """Write data to path as JSON, never leaving a half-written file."""
+    path = Path(path)
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    temp.replace(path)
+
+
+save_json({"max_loans": 3}, "state.json")
+print(Path("state.json").read_text(encoding="utf-8"))
+print(Path("state.json.tmp").exists())
+\`\`\`
+
+\`\`\`text
+{
+  "max_loans": 3
+}
+False
+\`\`\`
+
+**\`replace\`** renames the temporary file over the real one. On every common operating system, that swap happens in a single step, so the real file is always either the complete old version or the complete new one.
+
+#### 10. shelf version 13: saving the library
+
+Kofi's library can now be saved and loaded. Books go to CSV, for the committee's spreadsheet, and the loans go to JSON:
+
+\`\`\`python
+"""shelf version 13: saving the library with pathlib, csv and json."""
+
+import csv
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+
+@dataclass
+class Book:
+    isbn: str
+    title: str
+    copies: int = 1
+
+
+@dataclass
+class Library:
+    books: dict[str, Book] = field(default_factory=dict)
+    loans: dict[str, list[str]] = field(default_factory=dict)
+
+    def save(self, folder: Path) -> None:
+        folder.mkdir(parents=True, exist_ok=True)
+        with (folder / "books.csv").open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=["isbn", "title", "copies"])
+            writer.writeheader()
+            writer.writerows(asdict(book) for book in self.books.values())
+        loans_text = json.dumps(self.loans, indent=2, sort_keys=True)
+        (folder / "loans.json").write_text(loans_text, encoding="utf-8")
+
+    @classmethod
+    def load(cls, folder: Path) -> "Library":
+        library = cls()
+        with (folder / "books.csv").open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                book = Book(row["isbn"], row["title"], int(row["copies"]))
+                library.books[book.isbn] = book
+        loans_file = folder / "loans.json"
+        if loans_file.exists():
+            library.loans = json.loads(loans_file.read_text(encoding="utf-8"))
+        return library
+
+
+library = Library()
+for book in [
+    Book("9780007200283", "Half of a Yellow Sun, a novel", 1),
+    Book("9780547928227", "The Hobbit", 2),
+]:
+    library.books[book.isbn] = book
+library.loans = {"AM0042": ["9780547928227"], "SA0007": []}
+
+folder = Path("shelf_data")
+library.save(folder)
+print(sorted(p.name for p in folder.iterdir()))
+print((folder / "books.csv").read_text(encoding="utf-8"))
+
+copy = Library.load(folder)
+print(copy == library)
+\`\`\`
+
+\`\`\`text
+['books.csv', 'loans.json']
+isbn,title,copies
+9780007200283,"Half of a Yellow Sun, a novel",1
+9780547928227,The Hobbit,2
+
+True
+\`\`\`
+
+- \`save\` and \`load\` take a **\`Path\`** for the folder, and build the file paths with \`/\`.
+- \`load\` is a **class method** (lesson 3.2): it's called on the class, \`Library.load(folder)\`, and returns a new library.
+- \`sort_keys=True\` writes the JSON keys in order, so saving the same library twice gives exactly the same file.
+- \`copy == library\` is \`True\`: the dataclasses compare field by field, so the round trip lost nothing.
+
+#### Your turn
+
+1. Make a \`Path\` for \`reports/2026/march.csv\`, and print its \`parent\`, \`stem\` and \`suffix\`. Change it to a \`.json\` path.
+2. Write a dictionary with a nested list to a JSON file with \`indent=2\`, read it back, and check it's equal.
+3. Try \`json.dumps\` with a tuple, then load it back. What type comes back?
+4. Write three rows, one with a comma and one with a double quote in a value, using \`csv.writer\`. Look at the file, then read it back with \`csv.reader\`.
+5. Use \`rglob\` to count every \`.py\` file in a project folder on your computer.
+
+#### Key points
+
+- \`Path\` objects join with \`/\`, and give \`.name\`, \`.stem\`, \`.suffix\` and \`.parent\` without touching the disk.
+- \`exists\`, \`is_file\`, \`mkdir\`, \`read_text\`, \`write_text\`, \`iterdir\`, \`glob\` and \`rglob\` work with the disk.
+- Always pass \`encoding="utf-8"\` when reading or writing text.
+- \`json.dumps\`/\`json.loads\` work with strings; \`json.dump\`/\`json.load\` work with files. Use \`indent=2\` for people.
+- JSON supports dicts, lists, strings, numbers, true/false and null. Convert sets, dates and objects yourself; \`asdict\` and \`Book(**item)\` do it for dataclasses.
+- Use the \`csv\` module, not \`split(",")\`. Open CSV files with \`newline=""\`; every value is read as a string.
+- \`DictReader\` and \`DictWriter\` use the header row for keys; quoting is handled for you.
+- Write to a temporary file, then \`replace\`, so a crash never leaves a half-written file.`,
+            lecture_notes: `#### Key points
+- \`Path("data") / "books.csv"\`; \`.name\` \`.stem\` \`.suffix\` \`.parent\` \`.with_suffix(".json")\`; \`.as_posix()\` shows \`/\`.
+- \`mkdir(parents=True, exist_ok=True)\`; \`write_text(s, encoding="utf-8")\`; \`read_text(...)\`; \`exists()\`.
+- \`iterdir()\`, \`glob("*.csv")\`, \`rglob("*.csv")\` (results unsorted); \`Path(__file__).parent\`.
+- \`json.dumps\`/\`loads\` (strings), \`json.dump\`/\`load\` (files); \`indent=2\`, \`ensure_ascii=False\`, \`sort_keys=True\`.
+- \`true\`/\`false\`/\`null\`; tuples come back as lists; sets raise \`TypeError\`.
+- \`json.JSONDecodeError\` (a \`ValueError\`): \`.msg\`, \`.lineno\`, \`.colno\`. No trailing commas in JSON.
+- Dataclasses: \`asdict(book)\` → dict; \`Book(**item)\` ← dict.
+- \`open(path, newline="", encoding="utf-8")\`; \`csv.DictReader(f)\`; \`DictWriter(f, fieldnames=[...])\`, \`writeheader()\`, \`writerows(...)\`.
+- CSV values are strings; quotes and commas inside values are handled; \`delimiter=";"\`.
+- Safe save: write \`x.tmp\`, then \`temp.replace(path)\`.
+
+#### Words to know
+- **Path:** the location of a file or folder.
+- **pathlib:** the standard library module that represents paths as objects.
+- **JSON:** JavaScript Object Notation, a text format for nested data, used by most web APIs.
+- **Serialise:** to turn data into a format, such as JSON text, that can be stored or sent.
+- **CSV:** comma-separated values, a text format for tables.
+- **Header row:** the first row of a CSV file, which names the columns.
+- **Encoding:** the rules for storing text as bytes; UTF-8 handles every language.
+- **Atomic replace:** swapping in a new file in one step, so readers never see a half-written file.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_08_02',
+            section_id: 'sec_pyi_08',
+            title: '8.2 Dates, times and regular expressions',
+            type: 'article',
+            summary: 'Replace shelf’s day numbers with real dates: create dates and datetimes, do arithmetic with timedelta, and format and parse them. Handle time zones and summer time correctly with zoneinfo. Then learn regular expressions: patterns, groups, named groups, and the re functions for validating, searching, replacing and splitting text.',
+            implementation_tip: 'Store and exchange dates in ISO form, 2026-03-26. It sorts correctly as text, and nobody can mistake the day for the month.',
+            content: `### Dates, times and regular expressions
+
+Until now, shelf has used **day numbers** in place of dates: a book lent on day 100 is due on day 114. That kept the examples simple, but real libraries need real dates. "Due on Thursday 26 March" means something to a member, and day 114 doesn't. In the first half of this lesson you'll use the **\`datetime\`** module to create, compare, format and do arithmetic with dates and times, and **\`zoneinfo\`** to handle time zones correctly. In the second half you'll learn **regular expressions**, a small language for describing patterns in text. With them you can check that a member code looks right, or pull every ISBN out of a messy document, in a line or two.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox. In the sandbox, put \`import tzdata\` at the top of any program that uses time zones (section 5 explains why).
+
+#### 1. Dates
+
+A **\`date\`** holds a year, month and day:
+
+\`\`\`python
+from datetime import date
+
+lent = date(2026, 3, 12)
+print(lent)
+print(lent.year, lent.month, lent.day)
+print(lent.weekday(), lent.isoweekday())
+print(date.today() > lent)
+\`\`\`
+
+\`\`\`text
+2026-03-12
+2026 3 12
+3 4
+True
+\`\`\`
+
+- Printing a date gives the **ISO 8601** form, \`YYYY-MM-DD\`. It's the international standard, and it sorts correctly as text, so it's the best form for files and databases.
+- **\`weekday()\`** counts Monday as 0; **\`isoweekday()\`** counts Monday as 1. 12 March 2026 is a Thursday.
+- **\`date.today()\`** is today's date, from the computer's clock. Dates compare with \`<\`, \`>\` and \`==\`, like numbers.
+
+Python checks that dates are real:
+
+\`\`\`python
+from datetime import date
+
+try:
+    date(2026, 2, 29)
+except ValueError as error:
+    print(error)
+\`\`\`
+
+\`\`\`text
+day 29 must be in range 1..28 for month 2 in year 2026
+\`\`\`
+
+2026 isn't a leap year, so there's no 29 February. (Python 3.13 and earlier give a shorter message: "day is out of range for month".)
+
+#### 2. Time spans: timedelta
+
+A **\`timedelta\`** is a length of time. Adding one to a date gives another date, and subtracting two dates gives a timedelta:
+
+\`\`\`python
+from datetime import date, timedelta
+
+lent = date(2026, 3, 12)
+due = lent + timedelta(days=14)
+print(due)
+
+returned = date(2026, 4, 2)
+late = returned - due
+print(late, "|", late.days)
+print(due - timedelta(weeks=1))
+\`\`\`
+
+\`\`\`text
+2026-03-26
+7 days, 0:00:00 | 7
+2026-03-19
+\`\`\`
+
+The arithmetic handles month lengths and leap years for you: 12 March plus 14 days is 26 March, and 26 March to 2 April is 7 days. \`.days\` gives the whole number of days. This is exactly what shelf's day numbers were standing in for.
+
+\`timedelta\` accepts \`weeks\`, \`days\`, \`hours\`, \`minutes\` and \`seconds\`, but **not months or years**, because they don't have a fixed length. "One month after 31 January" has no obvious answer. If you need calendar months, work with the year and month numbers yourself, or use the third-party \`dateutil\` package.
+
+#### 3. Dates with times: datetime
+
+A **\`datetime\`** holds a date **and** a time, down to microseconds:
+
+\`\`\`python
+from datetime import datetime, timedelta
+
+opened = datetime(2026, 3, 12, 9, 30)
+print(opened)
+print(opened.date(), opened.time())
+print(opened + timedelta(hours=7, minutes=45))
+
+closing = datetime(2026, 3, 12, 17, 0)
+open_for = closing - opened
+print(open_for, "|", open_for.total_seconds() / 3600, "hours")
+\`\`\`
+
+\`\`\`text
+2026-03-12 09:30:00
+2026-03-12 09:30:00
+2026-03-12 17:15:00
+7:30:00 | 7.5 hours
+\`\`\`
+
+**\`datetime.now()\`** gives the current date and time. Use **\`total_seconds()\`** to turn a timedelta into a number you can calculate with.
+
+#### 4. Formatting and parsing
+
+To show a date to people, use **\`strftime\`** ("string format time") with format codes. To read a date that a person typed, use **\`datetime.strptime\`** ("string parse time") with the same codes:
+
+\`\`\`python
+from datetime import date, datetime
+
+due = date(2026, 3, 26)
+print(due.strftime("%A %d %B %Y"))
+print(due.strftime("%d/%m/%Y"))
+print(f"Due back on {due:%a %d %b}")
+
+typed = datetime.strptime("02/04/2026", "%d/%m/%Y").date()
+print(typed, typed > due)
+\`\`\`
+
+\`\`\`text
+Thursday 26 March 2026
+26/03/2026
+Due back on Thu 26 Mar
+2026-04-02 True
+\`\`\`
+
+The most useful codes:
+
+| Code | Meaning | Example |
+| --- | --- | --- |
+| \`%Y\` | Year | 2026 |
+| \`%m\` | Month number, two digits | 03 |
+| \`%d\` | Day of the month, two digits | 26 |
+| \`%B\` / \`%b\` | Month name / short name | March / Mar |
+| \`%A\` / \`%a\` | Weekday name / short name | Thursday / Thu |
+| \`%H:%M\` | Hours (24-hour clock) and minutes | 17:05 |
+
+Notice the f-string form, **\`{due:%a %d %b}\`**: after the colon, a date accepts the same codes as \`strftime\`.
+
+If the text doesn't match the format, \`strptime\` raises \`ValueError\`. For the ISO form, there's a simpler pair of methods: **\`isoformat()\`** and **\`fromisoformat()\`**. Use them for files and JSON, which can't store dates directly (lesson 8.1):
+
+\`\`\`python
+from datetime import date, datetime
+
+due = date(2026, 3, 26)
+text = due.isoformat()
+print(text, date.fromisoformat(text) == due)
+print(datetime.fromisoformat("2026-03-12T09:30:00").hour)
+\`\`\`
+
+\`\`\`text
+2026-03-26 True
+9
+\`\`\`
+
+Day and month names from \`strftime\` follow the computer's language settings, which are English by default. Be careful with \`%d/%m/%Y\`: in the United States, 02/04/2026 means 4 February. When you can, store and exchange dates in ISO form, which nobody misreads.
+
+#### 5. Time zones
+
+The datetimes so far are **naive**: they don't say which time zone they're in. "09:30" in Lagos and "09:30" in London are different moments. A datetime that knows its time zone is called **aware**. The **\`zoneinfo\`** module gives you the world's time zones by name:
+
+\`\`\`python
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+lagos = ZoneInfo("Africa/Lagos")
+london = ZoneInfo("Europe/London")
+toronto = ZoneInfo("America/Toronto")
+
+meeting = datetime(2026, 3, 12, 18, 0, tzinfo=lagos)
+print(meeting)
+print(meeting.astimezone(london).strftime("%H:%M in London"))
+print(meeting.astimezone(toronto).strftime("%H:%M in Toronto"))
+\`\`\`
+
+\`\`\`text
+2026-03-12 18:00:00+01:00
+17:00 in London
+13:00 in Toronto
+\`\`\`
+
+Kofi's library runs an online book club, and members join from three cities. (Toronto is only four hours behind London here, not the usual five, because Canada starts its summer time three weeks before the UK does.) \`tzinfo=lagos\` makes an aware datetime; \`+01:00\` in the output means one hour ahead of **UTC**, the world's reference time. **\`astimezone\`** shows the same moment in another zone.
+
+Time zone names such as \`"Africa/Lagos"\` come from a database that changes as countries change their clocks. On macOS and Linux, Python uses the copy built into the system. **Windows has no such copy**, so you need to install the \`tzdata\` package from PyPI: \`pip install tzdata\` (or \`uv add tzdata\` once you've met uv in Module 9). Without it, \`ZoneInfo("Africa/Lagos")\` raises \`ZoneInfoNotFoundError\`. In the ReactJav sandbox, the line \`import tzdata\` tells it to load the same package.
+
+**Summer time** is the reason to use named zones, not fixed offsets. London is at UTC+0 in winter and UTC+1 in summer, and the change dates vary by country:
+
+\`\`\`python
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+london = ZoneInfo("Europe/London")
+lagos = ZoneInfo("Africa/Lagos")
+
+for day in [12, 30]:
+    meeting = datetime(2026, 3, day, 18, 0, tzinfo=lagos)
+    print(day, "March:", meeting.astimezone(london).strftime("%H:%M %Z"))
+\`\`\`
+
+\`\`\`text
+12 March: 17:00 GMT
+30 March: 18:00 BST
+\`\`\`
+
+Lagos doesn't change its clocks; London does, on the last Sunday of March. A meeting at 18:00 in Lagos is 17:00 in London on 12 March, but 18:00 on 30 March. \`%Z\` shows the zone's short name: GMT in winter, BST (British Summer Time) in summer. \`ZoneInfo\` knows all this, so you don't have to.
+
+Three rules keep time zones out of trouble:
+
+1. **Store and calculate in UTC.** \`datetime.now(ZoneInfo("UTC"))\` (or \`datetime.now(timezone.utc)\`) gives the current moment in UTC, as an aware datetime. Convert to the member's own zone only when you display it.
+2. **Don't mix naive and aware datetimes.** Comparing or subtracting one of each raises a \`TypeError\`, which is Python stopping you from a real mistake.
+3. **For dates without times**, such as a due date, a plain \`date\` is fine: the library opens and closes in one place.
+
+![Converting times between zones. A single moment is stored as an aware datetime in UTC: 17:00 UTC on 12 March 2026. astimezone shows the same moment in each member's zone: 18:00 in Lagos (UTC+1), 17:00 in London (GMT, UTC+0) and 13:00 in Toronto (EDT, UTC-4). Store and calculate in UTC; convert only for display.](/lesson-images/python-2-intermediate/time-zones.svg)
+
+#### 6. Regular expressions
+
+A **regular expression** (often shortened to **regex**) is a pattern that describes a kind of text: "two capital letters followed by four digits", for example. Python's **\`re\`** module searches text for patterns:
+
+\`\`\`python
+import re
+
+pattern = r"[A-Z]{2}\\d{4}"
+print(re.fullmatch(pattern, "AM0042") is not None)
+print(re.fullmatch(pattern, "am0042") is not None)
+print(re.fullmatch(pattern, "AM42") is not None)
+print(re.findall(pattern, "Loans: AM0042 (2), SA0007 (1), bad code X12"))
+\`\`\`
+
+\`\`\`text
+True
+False
+False
+['AM0042', 'SA0007']
+\`\`\`
+
+Patterns are written as **raw strings**, \`r"..."\`, so that a backslash reaches the \`re\` module as it is, instead of being treated as an escape like \`\\n\`. Reading the pattern \`[A-Z]{2}\\d{4}\`: \`[A-Z]\` means one capital letter, \`{2}\` means "exactly two of the previous thing", \`\\d\` means one digit, and \`{4}\` means four of them.
+
+![Reading the regular expression for a member code. The character class A-Z in square brackets matches one capital letter, and the quantifier {2} after it means exactly two of them, matching AM. Then \\d matches one digit and {4} means exactly four digits, matching 0042. Together the pattern matches a member code such as AM0042.](/lesson-images/python-2-intermediate/regex-parts.svg)
+
+The main pieces of the pattern language:
+
+| Pattern | Matches |
+| --- | --- |
+| \`abc\` | The text abc itself |
+| \`.\` | Any one character, except a newline |
+| \`\\d\` / \`\\w\` / \`\\s\` | A digit / a "word" character (letter, digit or \`_\`) / whitespace |
+| \`[aeiou]\`, \`[A-Z]\`, \`[^0-9]\` | One character from the set / range / **not** in the set |
+| \`*\` / \`+\` / \`?\` | The previous item 0 or more times / 1 or more times / 0 or 1 times |
+| \`{4}\`, \`{2,4}\` | Exactly 4 times / between 2 and 4 times |
+| \`^\` / \`$\` | The start / end of the text |
+| \`a\\|b\` | a or b |
+| \`( )\` | A group: treats several items as one, and captures what they match |
+
+To match a character that has a special meaning, such as \`.\` or \`(\`, put a backslash before it: \`\\.\` matches a real full stop.
+
+#### 7. The main re functions
+
+| Function | Does |
+| --- | --- |
+| \`re.fullmatch(p, text)\` | Checks the **whole** text matches. Best for validation |
+| \`re.search(p, text)\` | Finds the **first** match anywhere in the text |
+| \`re.findall(p, text)\` | Gives a list of **every** match |
+| \`re.sub(p, replacement, text)\` | Replaces every match |
+| \`re.split(p, text)\` | Splits the text wherever the pattern matches |
+
+\`fullmatch\` and \`search\` return a **match object**, or \`None\` when there's no match:
+
+\`\`\`python
+import re
+
+note = "Returned The Hobbit on 2026-04-02, 3 days late."
+found = re.search(r"(\\d{4})-(\\d{2})-(\\d{2})", note)
+if found:
+    print(found.group())
+    print(found.group(1), found.group(2), found.group(3))
+    print(found.start(), found.end())
+\`\`\`
+
+\`\`\`text
+2026-04-02
+2026 04 02
+23 33
+\`\`\`
+
+Each pair of round brackets is a **group**. \`group()\` is the whole match, and \`group(1)\` is the first group. \`start()\` and \`end()\` give its position in the text.
+
+Groups can have **names**, which make long patterns readable:
+
+\`\`\`python
+import re
+
+line = "AM0042 borrowed 9780547928227 due 2026-03-26"
+pattern = r"(?P<member>[A-Z]{2}\\d{4}) borrowed (?P<isbn>\\d{13}) due (?P<due>[\\d-]+)"
+loan = re.fullmatch(pattern, line)
+print(loan["member"], loan["isbn"], loan["due"])
+print(loan.groupdict())
+\`\`\`
+
+\`\`\`text
+AM0042 9780547928227 2026-03-26
+{'member': 'AM0042', 'isbn': '9780547928227', 'due': '2026-03-26'}
+\`\`\`
+
+\`(?P<name>...)\` names a group, and \`loan["member"]\` reads it.
+
+\`sub\` and \`split\` are handy for cleaning text. Here, an ISBN typed with spaces or hyphens is tidied up, and a list typed with any mix of commas, semicolons and spaces is split:
+
+\`\`\`python
+import re
+
+print(re.sub(r"[\\s-]", "", "978-0-547 92822-7"))
+print(re.split(r"[,;]\\s*", "Beloved, Emma;Atlas;  Matilda"))
+print(re.sub(r"\\s+", " ", "too    many   spaces"))
+\`\`\`
+
+\`\`\`text
+9780547928227
+['Beloved', 'Emma', 'Atlas', 'Matilda']
+too many spaces
+\`\`\`
+
+#### 8. Flags, compiling, and when not to use regex
+
+**Flags** change how a pattern works. **\`re.IGNORECASE\`** ignores the difference between capital and small letters:
+
+\`\`\`python
+import re
+
+print(re.findall(r"the", "The cat and the hat", flags=re.IGNORECASE))
+
+MEMBER_CODE = re.compile(r"[A-Z]{2}\\d{4}")
+print(bool(MEMBER_CODE.fullmatch("SA0007")), MEMBER_CODE.findall("TO0001 and PR0013"))
+\`\`\`
+
+\`\`\`text
+['The', 'the']
+True ['TO0001', 'PR0013']
+\`\`\`
+
+**\`re.compile\`** turns a pattern into an object with the same methods. Give it a name in capitals at the top of your module, and the pattern is defined once, with a name that says what it's for.
+
+Regular expressions are powerful, but they get hard to read quickly. Don't use one when a string method does the job: \`text.startswith("978")\`, \`"," in text\` and \`text.isdigit()\` are clearer. And don't use regex for formats that have their own parsers: use \`csv\` for CSV, \`json\` for JSON, and \`datetime.strptime\` for dates. A regex can check that a date **looks like** \`2026-02-30\`; only \`date.fromisoformat\` will tell you that 30 February doesn't exist.
+
+Websites such as regex101.com let you test a pattern against sample text and explain each part of it. Choose the Python "flavour" there, because the languages differ slightly.
+
+#### 9. shelf version 14: real dates
+
+shelf now uses real dates. Loans store a \`date\`, due dates are worked out with \`timedelta\`, and a regex checks the member codes and ISBNs that librarians type:
+
+\`\`\`python
+"""shelf version 14: real dates and validated input."""
+
+import re
+from dataclasses import dataclass
+from datetime import date, timedelta
+
+LOAN_DAYS = 14
+FINE_PER_DAY = 0.20
+MEMBER_CODE = re.compile(r"[A-Z]{2}\\d{4}")
+ISBN_13 = re.compile(r"97[89]\\d{10}")
+
+
+@dataclass(frozen=True)
+class Loan:
+    isbn: str
+    member: str
+    lent: date
+
+    @property
+    def due(self) -> date:
+        return self.lent + timedelta(days=LOAN_DAYS)
+
+    def days_late(self, on: date) -> int:
+        return max((on - self.due).days, 0)
+
+
+def new_loan(isbn: str, member: str, lent: date) -> Loan:
+    isbn = re.sub(r"[\\s-]", "", isbn)
+    member = member.strip().upper()
+    if not ISBN_13.fullmatch(isbn):
+        raise ValueError(f"{isbn!r} is not a 13-digit ISBN")
+    if not MEMBER_CODE.fullmatch(member):
+        raise ValueError(f"{member!r} is not a member code like AM0042")
+    return Loan(isbn, member, lent)
+
+
+loan = new_loan("978-0-547-92822-7", " am0042", date(2026, 3, 12))
+print(loan)
+print(f"Due back on {loan.due:%A %d %B}")
+
+returned = date(2026, 4, 2)
+late = loan.days_late(returned)
+print(f"{late} days late, fine £{late * FINE_PER_DAY:.2f}")
+print(loan.days_late(date(2026, 3, 20)))
+
+for isbn, member in [("9780547928227", "A42"), ("12345", "SA0007")]:
+    try:
+        new_loan(isbn, member, date(2026, 3, 12))
+    except ValueError as error:
+        print("Rejected:", error)
+\`\`\`
+
+\`\`\`text
+Loan(isbn='9780547928227', member='AM0042', lent=datetime.date(2026, 3, 12))
+Due back on Thursday 26 March
+7 days late, fine £1.40
+0
+Rejected: 'A42' is not a member code like AM0042
+Rejected: '12345' is not a 13-digit ISBN
+\`\`\`
+
+- The due date is a **property** worked out from \`lent\`, so it can never get out of step.
+- \`max(..., 0)\` stops a book returned early from having negative days late.
+- \`new_loan\` tidies the input first (removing hyphens and spaces, and making the code upper case), **then** checks it, so librarians can type the ISBN as it's printed on the book.
+- The ISBN pattern only checks the shape: 13 digits starting 978 or 979. The check-digit test from lesson 3.2 still runs elsewhere, to catch typing mistakes.
+
+#### Your turn
+
+1. Work out how many days there are until your next birthday, using \`date.today()\`.
+2. Print today's date as "Thursday 12 March 2026", and as \`12/03/2026\`.
+3. Parse "26 March 2026" with \`strptime\`, using \`%d %B %Y\`.
+4. A book club meets at 19:00 in Toronto on 5 June 2026. Print the time in Lagos and in London.
+5. Write a regex that matches UK-style times such as \`9:30\` and \`17:05\`, and use \`findall\` on "Open 9:30 to 17:05, Sat 10:00 to 13:00".
+6. Use \`re.sub\` to hide all but the last four digits of every 13-digit number in a text.
+
+#### Key points
+
+- \`date(y, m, d)\`, \`date.today()\`; \`datetime(y, m, d, h, min)\`, \`datetime.now()\`. Dates compare and sort.
+- \`date + timedelta(days=14)\`; \`date - date\` gives a timedelta; \`.days\` and \`.total_seconds()\`.
+- \`timedelta\` has no months or years: they don't have a fixed length.
+- \`strftime\` and f-strings (\`{d:%A %d %B}\`) format dates; \`strptime\` parses them; \`isoformat\`/\`fromisoformat\` for files and JSON.
+- Naive datetimes have no zone; aware ones do. Use \`ZoneInfo("Africa/Lagos")\` and \`astimezone\`; install \`tzdata\` on Windows.
+- Store and calculate in UTC; convert for display. Don't mix naive and aware.
+- \`re.fullmatch\` validates; \`search\` finds the first match; \`findall\`, \`sub\` and \`split\` work on every match.
+- Write patterns as raw strings; use groups (named with \`(?P<name>...)\`) to pull out parts; \`re.compile\` names a pattern.
+- Prefer string methods and proper parsers when they do the job.`,
+            lecture_notes: `#### Key points
+- \`date(2026, 3, 12)\`; ISO form \`2026-03-12\`; \`weekday()\` Monday = 0; invalid dates raise \`ValueError\`.
+- \`lent + timedelta(days=14)\`; \`returned - due\` → timedelta; \`.days\`; \`.total_seconds()\`.
+- \`strftime("%A %d %B %Y")\`, \`f"{due:%a %d %b}"\`; \`datetime.strptime("02/04/2026", "%d/%m/%Y")\`.
+- \`isoformat()\` / \`fromisoformat()\` for storage.
+- \`ZoneInfo("Europe/London")\`, \`tzinfo=lagos\`, \`.astimezone(zone)\`; \`%Z\` → GMT/BST.
+- Windows: \`pip install tzdata\`; sandbox: \`import tzdata\`.
+- UTC for storing and arithmetic; naive vs aware can't be mixed.
+- Regex: \`r"[A-Z]{2}\\d{4}"\`; \`\\d \\w \\s . [ ] [^ ] * + ? {n} {m,n} ^ $ | ( )\`.
+- \`re.fullmatch\`, \`search\` (match object: \`group()\`, \`group(1)\`, \`start()\`), \`findall\`, \`sub\`, \`split\`.
+- Named groups \`(?P<isbn>\\d{13})\`, \`m["isbn"]\`, \`groupdict()\`; \`re.IGNORECASE\`; \`re.compile\`.
+- Don't regex what \`str\` methods, \`csv\`, \`json\` or \`datetime\` can do.
+
+#### Words to know
+- **ISO 8601:** the international standard way to write dates and times, such as 2026-03-26.
+- **timedelta:** a length of time, such as 14 days.
+- **Naive datetime:** a datetime with no time zone.
+- **Aware datetime:** a datetime that knows its time zone.
+- **UTC:** Coordinated Universal Time, the world's reference time, with no summer time.
+- **Time zone database:** the shared list of the world's time zones and their rules, provided on Windows by \`tzdata\`.
+- **Regular expression (regex):** a pattern that describes a kind of text.
+- **Character class:** a set of characters in square brackets, any one of which can match.
+- **Quantifier:** a symbol such as \`+\` or \`{4}\` that says how many times the previous item repeats.
+- **Group:** part of a pattern in round brackets, whose match can be read separately.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_08_03',
+            section_id: 'sec_pyi_08',
+            title: '8.3 Practice lab: working with data',
+            type: 'article',
+            summary: 'Ten exercises on real data jobs: path pieces, date sums, regex practice, tidying a downloads folder, dates in JSON, a report from a CSV, due dates that skip Sundays, a book club across time zones, mining a log with regex and rotating backups.',
+            implementation_tip: 'Test a regular expression on examples that should fail as well as ones that should match. Most regex bugs let through text they shouldn’t.',
+            content: `### Practice lab: working with data
+
+This lab practises the skills from Module 8: paths with \`pathlib\`, JSON and CSV files, dates and time zones, and regular expressions. The exercises are the kind of small data job that programmers do every week: tidy some files, convert a format, work out some dates, pull facts out of messy text. Each solution is short. The skill is in choosing the right tool.
+
+Do the exercises in VS Code or the ReactJav sandbox. In the sandbox, add \`import tzdata\` at the top of the time zone exercises. Try each one before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Path pieces.** For each of these paths, print the name, the stem, the suffix and the parent, separated by \`|\`. Use \`as_posix()\` for the parent.
+
+\`\`\`python
+paths = ["reports/2026/march.csv", "notes.txt", "backup/shelf.tar.gz"]
+\`\`\`
+
+\`\`\`text
+march.csv | march | .csv | reports/2026
+notes.txt | notes | .txt | .
+shelf.tar.gz | shelf.tar | .gz | backup
+\`\`\`
+
+*Hint:* look closely at the last line: \`suffix\` only gives the last extension. \`.suffixes\` gives them all.
+
+**Exercise 2: Date sums.** Without using a calendar, predict, then check with Python: what date is 100 days after 1 March 2026, what day of the week is it, and how many days are there from 1 January 2026 to 1 January 2027?
+
+\`\`\`text
+2026-06-09 Tuesday
+365
+\`\`\`
+
+**Exercise 3: Pattern practice.** Write a regex for each, and test it with \`fullmatch\` on the examples:
+
+- A UK postcode district such as \`SW1A\`, \`M1\` or \`EH12\`: one or two capital letters, a digit, then an optional digit or capital letter.
+- A price such as \`£4.99\` or \`£12.50\`: a pound sign, one or more digits, a full stop and exactly two digits.
+
+\`\`\`text
+SW1A True | M1 True | EH12 True | 1AB False | SWAA False
+£4.99 True | £12.50 True | £5 False | 4.99 False | £4.9 False
+\`\`\`
+
+#### Core
+
+**Exercise 4: Tidy the downloads.** A folder is full of mixed files. Write \`tidy(folder)\` that moves each file into a subfolder named after its extension, in lower case and without the dot (\`pdf\`, \`csv\`, and so on). Files without an extension go into \`other\`. Print the result as a sorted list of relative paths.
+
+\`\`\`python
+from pathlib import Path
+
+downloads = Path("downloads")
+downloads.mkdir(exist_ok=True)
+for name in ["Report.PDF", "loans.csv", "photo.jpg", "README", "march.csv"]:
+    (downloads / name).write_text("x", encoding="utf-8")
+\`\`\`
+
+\`\`\`text
+['csv/loans.csv', 'csv/march.csv', 'jpg/photo.jpg', 'other/README', 'pdf/Report.PDF']
+\`\`\`
+
+*Hint:* \`path.rename(new_path)\` moves a file. Make a list of the files **before** you start moving them, because \`iterdir\` would otherwise see the new folders.
+
+**Exercise 5: Dates in JSON.** JSON can't store a \`date\`. Write \`to_json(loans)\` and \`from_json(text)\` for a list of loan dictionaries whose \`"lent"\` value is a \`date\`, storing the date as an ISO string. Check the round trip.
+
+\`\`\`python
+from datetime import date
+
+loans = [
+    {"isbn": "9781400033416", "member": "AM0042", "lent": date(2026, 3, 12)},
+    {"isbn": "9780547928227", "member": "SA0007", "lent": date(2026, 3, 20)},
+]
+\`\`\`
+
+\`\`\`text
+[{"isbn": "9781400033416", "member": "AM0042", "lent": "2026-03-12"}, {"isbn": "9780547928227", "member": "SA0007", "lent": "2026-03-20"}]
+True
+\`\`\`
+
+*Hint:* \`json.dumps\` has a \`default\` argument: a function it calls for any value it can't convert. Return \`value.isoformat()\` from it.
+
+**Exercise 6: A report from a CSV.** Read this CSV with \`DictReader\`, then write a new CSV with only the overdue loans on 2 April 2026 (due date before that day), with an extra \`days_late\` column. The loan period is 14 days.
+
+\`\`\`python
+from pathlib import Path
+
+Path("all_loans.csv").write_text(
+    "isbn,member,lent\\n"
+    "9781400033416,AM0042,2026-03-12\\n"
+    "9780547928227,SA0007,2026-03-25\\n"
+    "9780385474542,PR0013,2026-03-01\\n",
+    encoding="utf-8",
+)
+\`\`\`
+
+\`\`\`text
+isbn,member,lent,days_late
+9781400033416,AM0042,2026-03-12,7
+9780385474542,PR0013,2026-03-01,18
+\`\`\`
+
+*Hint:* pass \`fieldnames=[*reader.fieldnames, "days_late"]\` to the writer.
+
+**Exercise 7: When is it due?** The library is closed on Sundays. Write \`due_date(lent, days=14)\` that adds the loan period, then moves the due date forward to Monday if it lands on a Sunday. Print the due date for books lent on 12, 15 and 21 March 2026.
+
+\`\`\`text
+2026-03-12 -> Thu 26 Mar
+2026-03-15 -> Mon 30 Mar
+2026-03-21 -> Sat 04 Apr
+\`\`\`
+
+*Hint:* \`weekday()\` is 6 on a Sunday.
+
+**Exercise 8: The book club across time zones.** The book club meets at 19:00 Lagos time on the first Thursday of each month. For April, May and June 2026, print the meeting time for members in Lagos, London and Toronto.
+
+\`\`\`text
+Thu 02 Apr: Lagos 19:00 | London 19:00 | Toronto 14:00
+Thu 07 May: Lagos 19:00 | London 19:00 | Toronto 14:00
+Thu 04 Jun: Lagos 19:00 | London 19:00 | Toronto 14:00
+\`\`\`
+
+*Hint:* the first Thursday is the first day from the 1st onwards whose \`weekday()\` is 3.
+
+#### Challenge
+
+**Exercise 9: Mine the log.** The old system wrote this log. Use one regular expression with named groups to read each "LEND" and "RETURN" line, ignore everything else, and print how many times each member borrowed, and which books are still out.
+
+\`\`\`python
+log = """\\
+2026-03-12 09:14 LEND AM0042 978-0-547-92822-7
+2026-03-12 09:20 INFO backup finished
+2026-03-12 11:02 LEND SA0007 9781400033416
+2026-03-13 10:45 RETURN AM0042 9780547928227
+2026-03-13 16:30 LEND AM0042 978 0 385 47454 2
+2026-03-14 12:00 ERROR printer offline
+"""
+\`\`\`
+
+\`\`\`text
+{'AM0042': 2, 'SA0007': 1}
+Still out: ['9780385474542', '9781400033416']
+\`\`\`
+
+*Hint:* let the ISBN part of the pattern accept digits, hyphens and spaces, \`[\\d\\s-]+\`, then remove the hyphens and spaces with \`re.sub\`.
+
+**Exercise 10: Monthly backups.** Write \`backup(source, backups, today)\` that copies \`source\` into the \`backups\` folder with today's date in the name, such as \`books-2026-03-12.csv\`, then deletes the oldest backups so that only the newest three remain. Test it by calling it for five different days.
+
+\`\`\`text
+['books-2026-03-03.csv', 'books-2026-03-04.csv', 'books-2026-03-05.csv']
+\`\`\`
+
+*Hint:* \`shutil.copy(src, dst)\` copies a file. Because the names contain ISO dates, sorting them as text puts them in date order.
+
+---
+
+#### Solutions
+
+Solutions are one way to do it. If yours gives the same results and is clear, it's fine.
+
+**Exercise 1.**
+
+\`\`\`python
+from pathlib import Path
+
+paths = ["reports/2026/march.csv", "notes.txt", "backup/shelf.tar.gz"]
+for text in paths:
+    p = Path(text)
+    print(p.name, p.stem, p.suffix, p.parent.as_posix(), sep=" | ")
+\`\`\`
+
+\`\`\`text
+march.csv | march | .csv | reports/2026
+notes.txt | notes | .txt | .
+shelf.tar.gz | shelf.tar | .gz | backup
+\`\`\`
+
+A file name on its own has the current folder, \`.\`, as its parent. For \`shelf.tar.gz\`, \`Path(...).suffixes\` is \`['.tar', '.gz']\`.
+
+**Exercise 2.**
+
+\`\`\`python
+from datetime import date, timedelta
+
+later = date(2026, 3, 1) + timedelta(days=100)
+print(later, later.strftime("%A"))
+print((date(2027, 1, 1) - date(2026, 1, 1)).days)
+\`\`\`
+
+\`\`\`text
+2026-06-09 Tuesday
+365
+\`\`\`
+
+From 1 March, 30 days reach 31 March, 30 more reach 30 April, and 31 more reach 31 May: 91 days so far. Nine more reach 9 June.
+
+**Exercise 3.**
+
+\`\`\`python
+import re
+
+DISTRICT = re.compile(r"[A-Z]{1,2}\\d[\\dA-Z]?")
+PRICE = re.compile(r"£\\d+\\.\\d{2}")
+
+print(" | ".join(f"{t} {bool(DISTRICT.fullmatch(t))}" for t in ["SW1A", "M1", "EH12", "1AB", "SWAA"]))
+print(" | ".join(f"{t} {bool(PRICE.fullmatch(t))}" for t in ["£4.99", "£12.50", "£5", "4.99", "£4.9"]))
+\`\`\`
+
+\`\`\`text
+SW1A True | M1 True | EH12 True | 1AB False | SWAA False
+£4.99 True | £12.50 True | £5 False | 4.99 False | £4.9 False
+\`\`\`
+
+In the price pattern, \`\\.\` is a real full stop; a plain \`.\` would accept any character, so \`£4x99\` would pass.
+
+**Exercise 4.**
+
+\`\`\`python
+from pathlib import Path
+
+downloads = Path("downloads")
+downloads.mkdir(exist_ok=True)
+for name in ["Report.PDF", "loans.csv", "photo.jpg", "README", "march.csv"]:
+    (downloads / name).write_text("x", encoding="utf-8")
+
+
+def tidy(folder):
+    files = [p for p in folder.iterdir() if p.is_file()]
+    for path in files:
+        kind = path.suffix.lower().lstrip(".") or "other"
+        target = folder / kind
+        target.mkdir(exist_ok=True)
+        path.rename(target / path.name)
+
+
+tidy(downloads)
+print(sorted(p.relative_to(downloads).as_posix() for p in downloads.rglob("*") if p.is_file()))
+\`\`\`
+
+\`\`\`text
+['csv/loans.csv', 'csv/march.csv', 'jpg/photo.jpg', 'other/README', 'pdf/Report.PDF']
+\`\`\`
+
+\`path.suffix\` is \`""\` for \`README\`, and an empty string is falsy, so \`or "other"\` gives the folder name. If a file of the same name were already in the target folder, \`rename\` would replace it on macOS and Linux, and raise an error on Windows. A careful version would check \`(target / path.name).exists()\` first.
+
+**Exercise 5.**
+
+\`\`\`python
+import json
+from datetime import date
+
+loans = [
+    {"isbn": "9781400033416", "member": "AM0042", "lent": date(2026, 3, 12)},
+    {"isbn": "9780547928227", "member": "SA0007", "lent": date(2026, 3, 20)},
+]
+
+
+def encode_date(value):
+    if isinstance(value, date):
+        return value.isoformat()
+    raise TypeError(f"can't convert {type(value).__name__} to JSON")
+
+
+def to_json(loans):
+    return json.dumps(loans, default=encode_date)
+
+
+def from_json(text):
+    loans = json.loads(text)
+    for loan in loans:
+        loan["lent"] = date.fromisoformat(loan["lent"])
+    return loans
+
+
+text = to_json(loans)
+print(text)
+print(from_json(text) == loans)
+\`\`\`
+
+\`\`\`text
+[{"isbn": "9781400033416", "member": "AM0042", "lent": "2026-03-12"}, {"isbn": "9780547928227", "member": "SA0007", "lent": "2026-03-20"}]
+True
+\`\`\`
+
+\`encode_date\` raises \`TypeError\` for anything else, so a value that really can't be stored still fails loudly. When reading, the program has to know which fields are dates: JSON itself only sees a string.
+
+**Exercise 6.**
+
+\`\`\`python
+import csv
+from datetime import date, timedelta
+from pathlib import Path
+
+Path("all_loans.csv").write_text(
+    "isbn,member,lent\\n"
+    "9781400033416,AM0042,2026-03-12\\n"
+    "9780547928227,SA0007,2026-03-25\\n"
+    "9780385474542,PR0013,2026-03-01\\n",
+    encoding="utf-8",
+)
+
+TODAY = date(2026, 4, 2)
+LOAN_PERIOD = timedelta(days=14)
+
+with open("all_loans.csv", newline="", encoding="utf-8") as src, \\
+        open("overdue.csv", "w", newline="", encoding="utf-8") as dst:
+    reader = csv.DictReader(src)
+    writer = csv.DictWriter(dst, fieldnames=[*reader.fieldnames, "days_late"])
+    writer.writeheader()
+    for row in reader:
+        due = date.fromisoformat(row["lent"]) + LOAN_PERIOD
+        if due < TODAY:
+            writer.writerow({**row, "days_late": (TODAY - due).days})
+
+print(Path("overdue.csv").read_text(encoding="utf-8"))
+\`\`\`
+
+\`\`\`text
+isbn,member,lent,days_late
+9781400033416,AM0042,2026-03-12,7
+9780385474542,PR0013,2026-03-01,18
+
+\`\`\`
+
+One \`with\` statement can open several files, separated by commas. \`{**row, "days_late": ...}\` copies the row's dictionary and adds a key. The SA0007 loan is due on 8 April, so it isn't overdue yet.
+
+**Exercise 7.**
+
+\`\`\`python
+from datetime import date, timedelta
+
+SUNDAY = 6
+
+
+def due_date(lent, days=14):
+    due = lent + timedelta(days=days)
+    if due.weekday() == SUNDAY:
+        due += timedelta(days=1)
+    return due
+
+
+for day in [12, 15, 21]:
+    lent = date(2026, 3, day)
+    print(lent, "->", f"{due_date(lent):%a %d %b}")
+\`\`\`
+
+\`\`\`text
+2026-03-12 -> Thu 26 Mar
+2026-03-15 -> Mon 30 Mar
+2026-03-21 -> Sat 04 Apr
+\`\`\`
+
+15 March 2026 is a Sunday, so 14 days later is also a Sunday, and the due date moves to Monday. A named constant, \`SUNDAY\`, is clearer than a bare \`6\`.
+
+**Exercise 8.**
+
+\`\`\`python
+import tzdata  # loads the time zone data in the sandbox and on Windows
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+ZONES = {name: ZoneInfo(key) for name, key in [
+    ("Lagos", "Africa/Lagos"), ("London", "Europe/London"), ("Toronto", "America/Toronto"),
+]}
+THURSDAY = 3
+
+
+def first_thursday(year, month):
+    day = date(year, month, 1)
+    while day.weekday() != THURSDAY:
+        day += timedelta(days=1)
+    return day
+
+
+for month in [4, 5, 6]:
+    day = first_thursday(2026, month)
+    meeting = datetime(day.year, day.month, day.day, 19, 0, tzinfo=ZONES["Lagos"])
+    times = " | ".join(f"{name} {meeting.astimezone(zone):%H:%M}" for name, zone in ZONES.items())
+    print(f"{day:%a %d %b}: {times}")
+\`\`\`
+
+\`\`\`text
+Thu 02 Apr: Lagos 19:00 | London 19:00 | Toronto 14:00
+Thu 07 May: Lagos 19:00 | London 19:00 | Toronto 14:00
+Thu 04 Jun: Lagos 19:00 | London 19:00 | Toronto 14:00
+\`\`\`
+
+In these months London is on summer time (UTC+1), the same offset as Lagos. In the winter months, London would show 18:00 and Toronto 13:00. The program needs no changes for that: \`ZoneInfo\` applies each zone's rules for each date. (\`import tzdata\` works in VS Code too, once you've installed the package; on macOS and Linux you can leave it out.)
+
+**Exercise 9.**
+
+\`\`\`python
+import re
+from collections import Counter
+
+log = """\\
+2026-03-12 09:14 LEND AM0042 978-0-547-92822-7
+2026-03-12 09:20 INFO backup finished
+2026-03-12 11:02 LEND SA0007 9781400033416
+2026-03-13 10:45 RETURN AM0042 9780547928227
+2026-03-13 16:30 LEND AM0042 978 0 385 47454 2
+2026-03-14 12:00 ERROR printer offline
+"""
+
+EVENT = re.compile(
+    r"(?P<day>\\S+) (?P<time>\\S+) (?P<action>LEND|RETURN) "
+    r"(?P<member>[A-Z]{2}\\d{4}) (?P<isbn>[\\d\\s-]+)"
+)
+
+borrowed = Counter()
+out = set()
+for line in log.splitlines():
+    event = EVENT.fullmatch(line)
+    if not event:
+        continue
+    isbn = re.sub(r"[\\s-]", "", event["isbn"])
+    if event["action"] == "LEND":
+        borrowed[event["member"]] += 1
+        out.add(isbn)
+    else:
+        out.discard(isbn)
+
+print(dict(borrowed))
+print("Still out:", sorted(out))
+\`\`\`
+
+\`\`\`text
+{'AM0042': 2, 'SA0007': 1}
+Still out: ['9780385474542', '9781400033416']
+\`\`\`
+
+\`\\S+\` means "one or more characters that aren't whitespace": it reads the date and time without caring about their exact shape. The pattern is split over two raw strings inside brackets, which Python joins into one. \`fullmatch\` rejects the INFO and ERROR lines. Tidying the ISBN before using it means \`978-0-547-92822-7\` and \`9780547928227\` are recognised as the same book.
+
+**Exercise 10.**
+
+\`\`\`python
+import shutil
+from datetime import date
+from pathlib import Path
+
+KEEP = 3
+
+
+def backup(source, backups, today):
+    source, backups = Path(source), Path(backups)
+    backups.mkdir(exist_ok=True)
+    target = backups / f"{source.stem}-{today.isoformat()}{source.suffix}"
+    shutil.copy(source, target)
+    old = sorted(backups.glob(f"{source.stem}-*{source.suffix}"))[:-KEEP]
+    for path in old:
+        path.unlink()
+
+
+Path("books.csv").write_text("isbn,title,copies\\n", encoding="utf-8")
+for day in range(1, 6):
+    backup("books.csv", "backups", date(2026, 3, day))
+
+print(sorted(p.name for p in Path("backups").iterdir()))
+\`\`\`
+
+\`\`\`text
+['books-2026-03-03.csv', 'books-2026-03-04.csv', 'books-2026-03-05.csv']
+\`\`\`
+
+\`sorted(...)[:-KEEP]\` is every backup except the newest three: the slice from lesson 1.1, with a negative end. **\`unlink()\`** deletes a file. Deleting is permanent, so a function like this deserves a test (Module 6) before it's let loose on real backups.`,
+            lecture_notes: `#### Key points
+- \`suffix\` gives only the last extension; \`suffixes\` gives them all. A bare file name's parent is \`.\`.
+- \`timedelta\` handles month lengths: 1 March + 100 days is 9 June 2026.
+- Escape a real full stop as \`\\.\` in a pattern.
+- List a folder's files before moving them; \`rename\` moves, \`unlink\` deletes, \`shutil.copy\` copies.
+- \`json.dumps(..., default=func)\` converts values JSON doesn't know; convert them back yourself when loading.
+- \`DictWriter(fieldnames=[*reader.fieldnames, "extra"])\` adds a column; \`{**row, "extra": value}\` fills it.
+- Name constants such as \`SUNDAY = 6\` instead of using bare numbers.
+- \`ZoneInfo\` applies summer time rules for each date automatically.
+- Named groups and \`fullmatch\` pull fields out of log lines and skip the rest.
+- ISO dates in file names sort in date order.
+
+#### Words to know
+- **Backup rotation:** keeping only the newest few backups, deleting older ones automatically.
+- **Log file:** a file where a program records what it did and when.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_08_04',
+            section_id: 'sec_pyi_08',
+            title: '8.4 Module 8 quiz',
+            type: 'quiz',
+            summary: 'Five questions on files, formats, dates and regular expressions. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_36',
+                lesson_id: 'les_pyi_08_04',
+                question: 'For Path("data") / "books.csv", what is .stem?',
+                options: [
+                  '"books.csv"',
+                  '"books"',
+                  '"data"',
+                  '".csv"',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_37',
+                lesson_id: 'les_pyi_08_04',
+                question: 'What does json.dumps({"ok": True, "n": None}) give?',
+                options: [
+                  '{"ok": True, "n": None}',
+                  '{\'ok\': True, \'n\': None}',
+                  '{"ok": true, "n": null}',
+                  '{"ok": "True", "n": ""}',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_38',
+                lesson_id: 'les_pyi_08_04',
+                question: 'Why use the csv module instead of line.split(",")?',
+                options: [
+                  'It reads files much faster than str.split does',
+                  'It converts every value to a number for you',
+                  'It can only read files with a header row',
+                  'It handles quoted values that contain commas',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_39',
+                lesson_id: 'les_pyi_08_04',
+                question: 'What is date(2026, 3, 12) + timedelta(days=14)?',
+                options: [
+                  'date(2026, 3, 26)',
+                  'date(2026, 3, 14)',
+                  'date(2026, 4, 12)',
+                  'A TypeError',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_40',
+                lesson_id: 'les_pyi_08_04',
+                question: 'Which text does re.fullmatch(r"[A-Z]{2}\\d{4}", text) accept?',
+                options: [
+                  '"am0042"',
+                  '"AM0042"',
+                  '"AM42"',
+                  '"AM00421"',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_09',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 9: Projects and packages',
+        position: 10,
+        lessons: [
+          {
+            id: 'les_pyi_09_01',
+            section_id: 'sec_pyi_09',
+            title: '9.1 Modules, packages and projects with uv',
+            type: 'article',
+            summary: 'Learn exactly how import finds and caches modules, and use if __name__ == "__main__". Split shelf into a package with __init__.py, relative imports and __all__, and avoid circular imports. Then make it a uv project with the src layout and pyproject.toml: add dependencies, use the lock file, run it with an entry point and test it.',
+            implementation_tip: 'Commit pyproject.toml and uv.lock, but never .venv. Anyone can rebuild the exact environment with uv sync.',
+            content: `### Modules, packages and projects with uv
+
+shelf has grown. It has books, loans, members, errors, saving and loading, validation and tests, and it all lives in one long file. That's fine for a script, but a real program needs **structure**: separate files for separate jobs, so you can find things, test them, and work on one part without scrolling past the rest. In this lesson you'll split shelf into a **package**, learn exactly how \`import\` finds your code, and turn the package into a proper **project** with a \`pyproject.toml\` file and its own environment, managed by **uv**. By the end, anyone can download shelf and set it up with one command.
+
+This lesson works in **VS Code** and its terminal. The ReactJav sandbox runs one file at a time, so it can't hold a project with several files.
+
+#### 1. Modules
+
+Every \`.py\` file is a **module**. When you write \`import json\`, Python finds \`json.py\` (inside the standard library), runs it once, and gives you a module object whose attributes are the names defined in that file. Your own files work exactly the same way. Suppose a folder contains two files:
+
+\`\`\`python
+# fines.py
+"""Rules for library fines."""
+
+FINE_PER_DAY = 0.20
+MAX_FINE = 5.00
+
+
+def fine_for(days_late: int) -> float:
+    return min(days_late * FINE_PER_DAY, MAX_FINE)
+\`\`\`
+
+\`\`\`python
+# report.py
+import fines
+from fines import fine_for
+
+print(fines.FINE_PER_DAY)
+print(fine_for(3), fine_for(40))
+\`\`\`
+
+Running \`python report.py\` prints \`0.2\`, then \`0.6000000000000001 5.0\`. (You met that floating-point result in lesson 2.3; \`round()\` or an f-string with \`:.2f\` tidies it for display.)
+
+- **\`import fines\`** gives you the module; you reach its contents as \`fines.FINE_PER_DAY\`. This keeps it clear where each name comes from.
+- **\`from fines import fine_for\`** copies one name into your module. Use it for names you use often. Avoid \`from fines import *\`, which copies everything and hides where names came from.
+
+**A module runs only once.** Python stores each module it imports in a dictionary called **\`sys.modules\`**. A second \`import fines\`, anywhere in the program, just looks it up there. So code at the top level of a module, such as \`print\` calls, runs only the first time it's imported.
+
+#### 2. if __name__ == "__main__"
+
+Every module has a variable called **\`__name__\`**. When a file is imported, \`__name__\` is its module name, such as \`"fines"\`. When a file is run directly, with \`python fines.py\`, \`__name__\` is the special value **\`"__main__"\`**. That lets one file be both a module and a script:
+
+\`\`\`python
+# fines.py
+FINE_PER_DAY = 0.20
+MAX_FINE = 5.00
+
+
+def fine_for(days_late: int) -> float:
+    return min(days_late * FINE_PER_DAY, MAX_FINE)
+
+
+if __name__ == "__main__":
+    for days in [1, 10, 40]:
+        print(f"{days} days late: £{fine_for(days):.2f}")
+\`\`\`
+
+\`python fines.py\` prints the little table. \`import fines\` from another file defines the function and the constants, but doesn't print anything. You'll see this pattern at the bottom of many Python files.
+
+#### 3. Where does import look?
+
+When you \`import fines\`, Python looks through the folders in the list **\`sys.path\`**, in order, and uses the first \`fines.py\` (or \`fines\` package) it finds:
+
+\`\`\`python
+import sys
+
+for folder in sys.path[:3]:
+    print(repr(folder))
+\`\`\`
+
+The first entry is the folder of the script you ran (or \`''\` for the current folder, in the interactive shell). After it come the standard library's folders, and finally **site-packages**, where \`pip\` and \`uv\` install third-party packages.
+
+![How import finds a module. Python first checks sys.modules, the cache of modules already imported; if fines is there, it's used straight away. Otherwise Python looks through the folders in sys.path in order: the script's own folder, then the standard library, then site-packages, where installed packages live. It runs the first fines.py it finds, stores the module in sys.modules, and binds the name.](/lesson-images/python-2-intermediate/import-search.svg)
+
+That order explains a classic mistake. If you name your own file \`json.py\` or \`random.py\`, then \`import random\` anywhere in your program finds **your** file first, because the script's folder is searched before the standard library. The error you get, such as \`module 'random' has no attribute 'randint'\`, is confusing until you know why. Since Python 3.13, the message adds a helpful hint: "consider renaming '...random.py' since it has the same name as the standard library module named 'random'". Never give your files the same names as standard library modules.
+
+#### 4. Packages
+
+A **package** is a folder of modules that you import as one unit. Here's shelf, split into a package:
+
+\`\`\`text
+shelf/
+    __init__.py
+    __main__.py
+    models.py
+    library.py
+\`\`\`
+
+- **\`__init__.py\`** runs when the package is imported. It can be empty, but it's usually where you choose what the package offers to the outside world.
+- **\`__main__.py\`** runs when you use \`python -m shelf\` (section 6).
+- **\`models.py\`** holds the data classes, and **\`library.py\`** holds the rules.
+
+The modules inside a package import each other with **relative imports**, which start with a dot meaning "this package":
+
+\`\`\`python
+# shelf/library.py
+"""The Library class: books, loans and the rules for lending."""
+
+from dataclasses import dataclass, field
+from datetime import date
+
+from .models import Book, Loan
+
+
+class ShelfError(Exception):
+    """Base class for every error that shelf raises on purpose."""
+
+
+@dataclass
+class Library:
+    books: dict[str, Book] = field(default_factory=dict)
+    loans: list[Loan] = field(default_factory=list)
+
+    def add(self, book: Book) -> None:
+        self.books[book.isbn] = book
+
+    def on_loan(self, isbn: str) -> int:
+        return sum(1 for loan in self.loans if loan.isbn == isbn)
+
+    def lend(self, isbn: str, member: str, today: date) -> Loan:
+        if isbn not in self.books:
+            raise ShelfError(f"no book with ISBN {isbn}")
+        if self.on_loan(isbn) >= self.books[isbn].copies:
+            raise ShelfError(f"no copies of {self.books[isbn].title} left")
+        loan = Loan(isbn, member, today)
+        self.loans.append(loan)
+        return loan
+\`\`\`
+
+\`from .models import Book, Loan\` means "from the \`models\` module in this same package". You could write \`from shelf.models import Book, Loan\` instead (an **absolute import**); both work. Relative imports keep working if the package is ever renamed.
+
+The package's \`__init__.py\` gathers the important names, so users don't need to know which file each one lives in:
+
+\`\`\`python
+# shelf/__init__.py
+"""shelf: a small library system for Kofi's community library."""
+
+from .library import Library, ShelfError
+from .models import Book, Loan
+
+__all__ = ["Book", "Library", "Loan", "ShelfError"]
+__version__ = "0.1.0"
+
+
+def main() -> None:
+    print("Hello from shelf!")
+\`\`\`
+
+Now other code can write \`from shelf import Book, Library\`. **\`__all__\`** lists the public names: it's what \`from shelf import *\` would import, and it tells readers and tools such as Ruff and Pyright which names are meant for outside use. **\`__version__\`** is a common convention for a package's version number.
+
+![The shelf package. The shelf folder contains __init__.py, which imports Library and ShelfError from library.py and Book and Loan from models.py and lists them in __all__; library.py, which imports Book and Loan from models.py; models.py, which imports nothing from the package; and __main__.py, which runs when you type python -m shelf. Outside code imports only from shelf itself.](/lesson-images/python-2-intermediate/package-layout.svg)
+
+Notice the direction of the imports: \`library\` imports \`models\`, but \`models\` doesn't import \`library\`. If two modules import each other, you get a **circular import**: one of them is only half-loaded when the other needs it, and Python raises an \`ImportError\` saying "partially initialized module". The fix is almost always to move the shared code into a third module that both can import, as \`models.py\` is here.
+
+#### 5. Projects and pyproject.toml
+
+A package is code. A **project** is a package plus everything needed to install, run and test it: its name and version, which Python it needs, which other packages it depends on, and its tests. All of that is written in one file, **\`pyproject.toml\`**, which every modern Python tool reads.
+
+The tool you'll use to manage projects is **uv**. It's a fast, all-in-one tool that creates the project, manages its virtual environment (lesson 1.5 of Python 1), installs packages, and runs commands. Install it from docs.astral.sh/uv, then check:
+
+\`\`\`bash
+uv --version
+\`\`\`
+
+\`\`\`text
+uv 0.14.0
+\`\`\`
+
+(Your version number may be newer.) Kofi creates the project:
+
+\`\`\`bash
+uv init --package shelf
+cd shelf
+\`\`\`
+
+\`\`\`text
+Initialized project \`shelf\` at \`C:\\Users\\Kofi\\code\\shelf\`
+\`\`\`
+
+The \`--package\` option asks for a project that can be installed as a package. uv creates this layout:
+
+\`\`\`text
+shelf/
+    .gitignore
+    .python-version
+    README.md
+    pyproject.toml
+    src/
+        shelf/
+            __init__.py
+\`\`\`
+
+Kofi moves his modules into \`src/shelf/\`, and adds a \`tests/\` folder next to \`src/\`. Putting the package inside a **\`src\` folder** (the **src layout**) is the recommended structure. It means the code is never imported by accident from the project folder: tests run against the package as it's installed, so a missing file shows up on Kofi's computer, not on the computer of the first person who installs shelf.
+
+Here's the \`pyproject.toml\` that uv wrote, after Kofi filled in his details:
+
+\`\`\`toml
+[project]
+name = "shelf"
+version = "0.1.0"
+description = "A small library system for Kofi's community library"
+readme = "README.md"
+authors = [
+    { name = "Kofi Mensah", email = "kofi@example.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+shelf = "shelf:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+\`\`\`
+
+**TOML** is a simple format for settings: \`[section]\` headings, \`key = value\` lines, strings in quotes and lists in square brackets. The sections:
+
+- **\`[project]\`** describes the project. \`requires-python\` says which Python versions it supports. \`dependencies\` lists the packages it needs, and starts empty.
+- **\`[project.scripts]\`** creates a command. \`shelf = "shelf:main"\` means "a command called \`shelf\` that calls the \`main\` function in the \`shelf\` package". This is called an **entry point**.
+- **\`[build-system]\`** says which tool turns the project into an installable package. You don't need to change it.
+
+\`.python-version\` holds the Python version for the project (here \`3.14\`), and the \`.gitignore\` already tells Git to ignore \`.venv\` and \`__pycache__\`.
+
+#### 6. Running the project
+
+**\`uv run\`** runs a command inside the project's environment. The first time, uv creates the environment in \`.venv\`, and installs the project into it:
+
+\`\`\`bash
+uv run shelf
+\`\`\`
+
+\`\`\`text
+Using CPython 3.14.7 interpreter at: C:\\Users\\Kofi\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe
+Creating virtual environment at: .venv
+   Building shelf @ file:///C:/Users/Kofi/code/shelf
+      Built shelf @ file:///C:/Users/Kofi/code/shelf
+Installed 1 package in 10ms
+Hello from shelf!
+\`\`\`
+
+The \`shelf\` command calls \`main()\`, the entry point from \`pyproject.toml\`. You can also run the package as a module, which uses \`__main__.py\`:
+
+\`\`\`python
+# src/shelf/__main__.py
+from shelf import main
+
+main()
+\`\`\`
+
+\`\`\`bash
+uv run python -m shelf
+\`\`\`
+
+\`python -m shelf\` means "find the package \`shelf\` on \`sys.path\`, and run its \`__main__.py\`". It prints the same "Hello from shelf!". This works anywhere the package is installed, and it's how you run tools such as \`python -m pytest\` and \`python -m pip\`.
+
+The project is installed in **editable** mode: the environment points at the files in \`src/\`, rather than holding a copy. When you change the code, the next \`uv run\` uses the change, with no need to reinstall.
+
+#### 7. Dependencies and the lock file
+
+To use a package from PyPI, add it with **\`uv add\`**. Kofi will need \`httpx\` in Module 10:
+
+\`\`\`bash
+uv add httpx
+\`\`\`
+
+\`\`\`text
+Resolved 8 packages in 264ms
+   Building shelf @ file:///C:/Users/Kofi/code/shelf
+      Built shelf @ file:///C:/Users/Kofi/code/shelf
+Prepared 8 packages in 172ms
+Uninstalled 1 package in 1ms
+Installed 8 packages in 30ms
+ + anyio==4.16.0
+ + certifi==2026.11.20
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + idna==3.22
+ ~ shelf==0.1.0 (from file:///C:/Users/Kofi/code/shelf)
+ + typing-extensions==4.16.0
+\`\`\`
+
+uv did three things:
+
+1. Added \`"httpx>=0.29.0"\` to \`dependencies\` in \`pyproject.toml\`.
+2. Worked out (**resolved**) every package that \`httpx\` needs in turn, and installed them all: seven new packages for one request. The \`~\` line means shelf itself was rebuilt, because its dependencies changed.
+3. Recorded the exact version of every package in a file called **\`uv.lock\`**.
+
+Tools that only you need while developing, such as pytest and Ruff, are **development dependencies**. Add them with \`--dev\`:
+
+\`\`\`bash
+uv add --dev pytest ruff
+\`\`\`
+
+They go in a separate group in \`pyproject.toml\`, so people who just install shelf don't get them:
+
+\`\`\`toml
+dependencies = [
+    "httpx>=0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+\`\`\`
+
+**\`uv tree\`** shows what depends on what:
+
+\`\`\`bash
+uv tree
+\`\`\`
+
+\`\`\`text
+shelf v0.1.0
+├── httpx v0.29.0
+│   ├── anyio v4.16.0
+│   │   ├── idna v3.22
+│   │   └── typing-extensions v4.16.0
+│   ├── certifi v2026.11.20
+│   ├── httpcore v1.0.9
+│   │   ├── certifi v2026.11.20
+│   │   └── h11 v0.16.0
+│   └── idna v3.22
+├── pytest v9.2.0 (group: dev)
+│   ├── colorama v0.4.6
+│   ├── iniconfig v2.3.1
+│   ├── packaging v26.4
+│   ├── pluggy v1.7.0
+│   └── pygments v2.21.0
+└── ruff v0.17.8 (group: dev)
+\`\`\`
+
+Why two files? **\`pyproject.toml\`** says what shelf **needs**: "httpx, version 0.29.0 or later". **\`uv.lock\`** says exactly what was **installed**: every package, to the exact version, with a checksum to prove the download wasn't tampered with. Commit both to Git. When Amara, who helps Kofi, clones the project, one command gives her exactly the same environment:
+
+\`\`\`bash
+uv sync
+\`\`\`
+
+**\`uv sync\`** makes \`.venv\` match the lock file: it installs what's missing, and removes what isn't listed. \`uv run\` does this automatically before running anything, which is why it "just works". To move to newer versions on purpose, run \`uv lock --upgrade\` and then run the tests.
+
+![The uv project workflow. You edit pyproject.toml with uv add, which records what the project needs. uv lock resolves those needs into uv.lock, the exact versions of every package. uv sync makes the .venv environment match uv.lock exactly. uv run runs a command in that environment, syncing first. pyproject.toml and uv.lock are committed to Git; .venv is not, because anyone can recreate it with uv sync.](/lesson-images/python-2-intermediate/uv-workflow.svg)
+
+#### 8. Testing the project
+
+With the src layout, tests live in \`tests/\` and import the package like any user would:
+
+\`\`\`python
+# tests/test_library.py
+from datetime import date
+
+import pytest
+
+from shelf import Book, Library, ShelfError
+
+
+def test_lend_sets_due_date():
+    library = Library()
+    library.add(Book("9781400033416", "Beloved"))
+    loan = library.lend("9781400033416", "AM0042", date(2026, 3, 12))
+    assert loan.due == date(2026, 3, 26)
+
+
+def test_cannot_lend_more_copies_than_exist():
+    library = Library()
+    library.add(Book("9781400033416", "Beloved", copies=1))
+    library.lend("9781400033416", "AM0042", date(2026, 3, 12))
+    with pytest.raises(ShelfError, match="no copies"):
+        library.lend("9781400033416", "SA0007", date(2026, 3, 13))
+\`\`\`
+
+\`\`\`bash
+uv run pytest
+\`\`\`
+
+\`\`\`text
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\\Users\\Kofi\\code\\shelf
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\\test_library.py ..                                                 [100%]
+
+============================== 2 passed in 0.03s ==============================
+\`\`\`
+
+\`from shelf import ...\` works because uv installed the project into its environment. pytest found \`pyproject.toml\` and used it as its settings file; you can add a \`[tool.pytest.ini_options]\` section there for pytest's settings, and a \`[tool.ruff]\` section for Ruff's (lesson 1.2), so all the project's settings live in one place. (The \`anyio\` plugin comes with httpx; you can ignore it.)
+
+#### 9. The finished structure
+
+Kofi's project now looks like this:
+
+\`\`\`text
+shelf/
+    .gitignore
+    .python-version
+    pyproject.toml
+    uv.lock
+    README.md
+    src/
+        shelf/
+            __init__.py
+            __main__.py
+            library.py
+            models.py
+            storage.py
+    tests/
+        conftest.py
+        test_library.py
+        test_storage.py
+\`\`\`
+
+Each file has one job: \`models.py\` holds the data classes, \`library.py\` the lending rules, and \`storage.py\` the saving and loading from lesson 8.1. In the next lesson, a \`cli.py\` module will turn shelf into a real command-line program.
+
+A few uv commands you'll use often:
+
+| Command | Does |
+| --- | --- |
+| \`uv init --package name\` | Creates a new project with the src layout |
+| \`uv add pkg\` / \`uv add --dev pkg\` | Adds a dependency / a development dependency |
+| \`uv remove pkg\` | Removes a dependency |
+| \`uv sync\` | Makes \`.venv\` match \`uv.lock\` |
+| \`uv run cmd\` | Runs a command in the project's environment |
+| \`uv lock --upgrade\` | Moves the lock file to the newest allowed versions |
+| \`uv tree\` | Shows the dependency tree |
+| \`uv python install 3.14\` | Downloads a version of Python for uv to use |
+
+You'll also see projects managed with \`pip\` and a \`requirements.txt\` file, or with tools such as Poetry. The ideas are the same: a list of what's needed, an exact record of what's installed, and a separate environment for each project.
+
+#### Your turn
+
+1. Make two files in a folder: \`greetings.py\` with a function and an \`if __name__ == "__main__":\` block, and \`app.py\` that imports it. Run each one, and check the block only runs when \`greetings.py\` is run directly.
+2. Create a file called \`random.py\` that contains only \`print("mine!")\`, and in the same folder a file that does \`import random\`. What happens? Delete or rename the file afterwards.
+3. Run \`uv init --package tinytodo\`, run it with \`uv run tinytodo\`, then change the message in \`main()\` and run it again.
+4. Add the \`rich\` package with \`uv add rich\`, look at \`pyproject.toml\` and \`uv.lock\`, then remove it with \`uv remove rich\`.
+5. Split one of your own longer programs from Python 1 into a package with at least two modules and an \`__init__.py\` that sets \`__all__\`.
+
+#### Key points
+
+- Every \`.py\` file is a module. \`import m\` runs it once and caches it in \`sys.modules\`.
+- \`if __name__ == "__main__":\` runs code only when the file is run directly, not when it's imported.
+- \`import\` searches \`sys.path\` in order: the script's folder first. Never name a file after a standard module.
+- A package is a folder of modules with an \`__init__.py\`. Inside it, use relative imports such as \`from .models import Book\`.
+- \`__init__.py\` gathers the public names; \`__all__\` lists them. Avoid circular imports by moving shared code into its own module.
+- A project is described by \`pyproject.toml\`: name, version, \`requires-python\`, dependencies and entry points.
+- Use the src layout: \`src/shelf/\` for the package, \`tests/\` beside it.
+- \`uv init --package\`, \`uv add\`, \`uv add --dev\`, \`uv sync\`, \`uv run\`. Commit \`pyproject.toml\` and \`uv.lock\`, not \`.venv\`.
+- \`pyproject.toml\` says what's needed; \`uv.lock\` records exactly what's installed, so everyone gets the same environment.`,
+            lecture_notes: `#### Key points
+- Module = \`.py\` file; \`import fines\` then \`fines.fine_for\`; \`from fines import fine_for\`; avoid \`import *\`.
+- Imported once, cached in \`sys.modules\`.
+- \`if __name__ == "__main__":\` → script-only code.
+- \`sys.path\`: script folder → standard library → site-packages. A local \`random.py\` hides the real one.
+- Package: folder + \`__init__.py\`; \`__main__.py\` for \`python -m pkg\`.
+- Relative import: \`from .models import Book\`; absolute: \`from shelf.models import Book\`.
+- \`__init__.py\` re-exports; \`__all__ = [...]\`; \`__version__\`.
+- Circular imports → "partially initialized module"; fix with a shared third module.
+- \`pyproject.toml\`: \`[project]\` (name, version, requires-python, dependencies), \`[project.scripts]\` (entry points), \`[dependency-groups]\`, \`[tool.pytest.ini_options]\`, \`[tool.ruff]\`.
+- src layout: \`src/shelf/\`, \`tests/\`.
+- uv: \`init --package\`, \`add\`, \`add --dev\`, \`remove\`, \`sync\`, \`run\`, \`lock --upgrade\`, \`tree\`, \`python install\`.
+- Commit \`pyproject.toml\` + \`uv.lock\`; never \`.venv\`. Editable install: code changes apply at once.
+
+#### Words to know
+- **Module:** a single Python file that can be imported.
+- **Package:** a folder of modules that's imported as one unit.
+- **sys.path:** the list of folders Python searches when importing.
+- **Relative import:** an import starting with a dot, meaning "from this package".
+- **Circular import:** two modules that import each other, so one is only half-loaded when it's needed.
+- **Project:** a package plus its settings, dependencies and tests, described by \`pyproject.toml\`.
+- **TOML:** a simple text format for settings files.
+- **Entry point:** a command that a project creates, which calls a function in its code.
+- **src layout:** keeping the package inside a \`src\` folder, so tests run against the installed package.
+- **Dependency:** a package that your project needs in order to work.
+- **Lock file:** a file recording the exact version of every installed package, such as \`uv.lock\`.
+- **Editable install:** installing a project so that the environment uses its source files directly.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_09_02',
+            section_id: 'sec_pyi_09',
+            title: '9.2 Command-line programs with argparse',
+            type: 'article',
+            summary: 'Read command-line arguments with sys.argv, then properly with argparse: positional arguments, options, flags, choices and help text. Build subcommands, return exit codes, send errors to stderr and read settings from environment variables. Then turn shelf into a real command-line program, and test it.',
+            implementation_tip: 'Make main(argv=None) return an exit code instead of calling sys.exit itself. Then your tests can run whole commands as main(["add", ...]).',
+            content: `### Command-line programs with argparse
+
+Until now, Kofi's programs have asked questions with \`input()\` and waited for answers. That suits a beginner's menu, but most tools that programmers use, such as \`git\`, \`uv\`, \`pytest\` and \`ruff\`, work differently: you type the command and everything it needs on one line, and it does the job and stops. Such programs are quicker to use, can be run by other programs and scheduled tasks, and can be combined in scripts. In this lesson you'll learn how a program receives its command-line **arguments**, how to read them properly with the **\`argparse\`** module, how a program reports success or failure with an **exit code**, and how to read settings from **environment variables**. Then you'll turn shelf into a real command-line program with commands such as \`shelf add\` and \`shelf lend\`.
+
+The \`argparse\` examples that pass a list to \`parse_args\` run in VS Code or the ReactJav sandbox. The rest of the lesson uses the terminal in VS Code.
+
+#### 1. sys.argv
+
+When you run \`python greet.py Amara Kofi\`, the words after the script name are passed to the program in a list called **\`sys.argv\`** ("argument values"):
+
+\`\`\`python
+# greet.py
+import sys
+
+print(sys.argv)
+for name in sys.argv[1:]:
+    print(f"Hello, {name}!")
+\`\`\`
+
+\`\`\`bash
+python greet.py Amara "Kofi Mensah"
+\`\`\`
+
+\`\`\`text
+['greet.py', 'Amara', 'Kofi Mensah']
+Hello, Amara!
+Hello, Kofi Mensah!
+\`\`\`
+
+- \`sys.argv[0]\` is the script's own name; the arguments start at \`sys.argv[1]\`.
+- The shell splits the line at spaces, so a value containing spaces must be put in quotes: \`"Kofi Mensah"\` arrives as one argument.
+- Every argument is a **string**. \`python add.py 2 3\` gives \`'2'\` and \`'3'\`, not numbers.
+
+\`sys.argv\` is fine for the simplest scripts. But as soon as you want options such as \`--copies 2\`, help text, and sensible error messages, checking the list by hand gets long and fragile. That's what \`argparse\` is for.
+
+#### 2. A first argparse program
+
+**\`argparse\`** reads the arguments according to a description you give it. You make a **parser**, tell it which arguments to expect, then call \`parse_args()\`:
+
+\`\`\`python
+import argparse
+
+parser = argparse.ArgumentParser(prog="fine", description="Work out a library fine.")
+parser.add_argument("days", type=int, help="how many days late the book is")
+parser.add_argument("--rate", type=float, default=0.20, help="fine per day (default: 0.20)")
+
+args = parser.parse_args(["9", "--rate", "0.25"])
+print(args)
+print(f"£{args.days * args.rate:.2f}")
+\`\`\`
+
+\`\`\`text
+Namespace(days=9, rate=0.25)
+£2.25
+\`\`\`
+
+- **\`add_argument("days", ...)\`** declares a **positional argument**: it's required, and recognised by its position.
+- **\`add_argument("--rate", ...)\`** declares an **option**, which starts with \`--\`. Options are optional, and get their \`default\` when they're left out.
+- **\`type=int\`** converts the text to a number for you, and reports an error if it can't.
+- \`parse_args\` returns a **\`Namespace\`**: an object with one attribute per argument, \`args.days\` and \`args.rate\`.
+
+In a real program you call **\`parser.parse_args()\`** with no list, and it reads \`sys.argv\`. Passing a list, as here, is handy for experimenting and for tests: it parses that list instead.
+
+#### 3. Help and errors for free
+
+\`argparse\` writes the help text from your descriptions. Run the program with \`-h\` or \`--help\`:
+
+\`\`\`python
+import argparse
+
+parser = argparse.ArgumentParser(prog="fine", description="Work out a library fine.")
+parser.add_argument("days", type=int, help="how many days late the book is")
+parser.add_argument("--rate", type=float, default=0.20, help="fine per day (default: 0.20)")
+parser.print_help()
+\`\`\`
+
+\`\`\`text
+usage: fine [-h] [--rate RATE] days
+
+Work out a library fine.
+
+positional arguments:
+  days         how many days late the book is
+
+options:
+  -h, --help   show this help message and exit
+  --rate RATE  fine per day (default: 0.20)
+\`\`\`
+
+It also checks what the user typed, and explains mistakes. Here, in a terminal:
+
+\`\`\`bash
+python fine.py nine
+\`\`\`
+
+\`\`\`text
+usage: fine [-h] [--rate RATE] days
+fine: error: argument days: invalid int value: 'nine'
+\`\`\`
+
+After printing an error, \`argparse\` stops the program with exit code 2 (section 6 explains exit codes). You wrote no error-handling code at all.
+
+#### 4. More kinds of argument
+
+The most useful options for \`add_argument\`:
+
+\`\`\`python
+import argparse
+
+parser = argparse.ArgumentParser(prog="report")
+parser.add_argument("members", nargs="+", help="one or more member codes")
+parser.add_argument("-f", "--format", choices=["text", "csv"], default="text")
+parser.add_argument("-v", "--verbose", action="store_true")
+parser.add_argument("--limit", type=int, metavar="N")
+
+print(parser.parse_args(["AM0042", "SA0007", "-f", "csv"]))
+print(parser.parse_args(["TO0001", "--verbose", "--limit", "5"]))
+\`\`\`
+
+\`\`\`text
+Namespace(members=['AM0042', 'SA0007'], format='csv', verbose=False, limit=None)
+Namespace(members=['TO0001'], format='text', verbose=True, limit=5)
+\`\`\`
+
+| Setting | Meaning |
+| --- | --- |
+| \`"-f", "--format"\` | A short and a long name for the same option |
+| \`nargs="+"\` | One or more values, collected in a list (\`"*"\` means zero or more, \`"?"\` zero or one) |
+| \`choices=[...]\` | Only these values are allowed |
+| \`action="store_true"\` | A **flag**: \`True\` if it's given, \`False\` if not. It takes no value |
+| \`default=...\` | The value when the option is left out (\`None\` if you don't set one) |
+| \`metavar="N"\` | The name shown for the value in the help text |
+| \`required=True\` | Makes an option compulsory (usually better as a positional argument) |
+
+The attribute name comes from the long option, with hyphens changed to underscores: \`--due-date\` becomes \`args.due_date\`.
+
+#### 5. Subcommands
+
+Tools such as \`git\` and \`uv\` have **subcommands**: \`uv add\`, \`uv sync\`, \`uv run\`, each with its own arguments. \`argparse\` builds these with **\`add_subparsers\`**: each subcommand gets its own small parser:
+
+\`\`\`python
+import argparse
+
+
+def cmd_add(args):
+    return f"adding {args.title} x{args.copies}"
+
+
+def cmd_list(args):
+    return "listing" + (" available books" if args.available else " all books")
+
+
+parser = argparse.ArgumentParser(prog="shelf")
+commands = parser.add_subparsers(dest="command", required=True)
+
+add = commands.add_parser("add", help="add a book")
+add.add_argument("title")
+add.add_argument("-c", "--copies", type=int, default=1)
+add.set_defaults(func=cmd_add)
+
+show = commands.add_parser("list", help="list the books")
+show.add_argument("-a", "--available", action="store_true")
+show.set_defaults(func=cmd_list)
+
+for line in [["add", "Beloved", "-c", "2"], ["list", "--available"]]:
+    args = parser.parse_args(line)
+    print(args.command, "->", args.func(args))
+\`\`\`
+
+\`\`\`text
+add -> adding Beloved x2
+list -> listing available books
+\`\`\`
+
+- \`dest="command"\` stores the chosen subcommand's name in \`args.command\`, and \`required=True\` makes choosing one compulsory.
+- **\`set_defaults(func=cmd_add)\`** attaches a function to each subcommand. After parsing, \`args.func(args)\` calls the right function, with no \`if\`/\`elif\` chain. This is the dispatch-table idea from lab 2.3, built into \`argparse\`.
+
+![How shelf's command line is parsed. The command shelf add 9781400033416 Beloved --copies 2 goes to the main parser, which reads the first word, add, and hands the rest to the add subparser. The add subparser reads the positional arguments isbn and title and the option --copies, converting 2 to an int. parse_args returns a Namespace with command, isbn, title, copies and func, and main calls args.func(library, args), which is cmd_add.](/lesson-images/python-2-intermediate/argparse-subcommands.svg)
+
+#### 6. Exit codes, stdout and stderr
+
+When a program finishes, it hands the operating system a number called its **exit code**. **0 means success**; anything else means something went wrong. Scripts, scheduled tasks and tools such as GitHub Actions (in Python 3) use it to decide what to do next. pytest, for example, exits with 1 when a test fails, which is how an automated check knows to stop.
+
+A Python program exits with 0 when it reaches the end. To choose the code, call **\`sys.exit(code)\`**:
+
+\`\`\`python
+# check_isbn.py
+import sys
+
+isbn = sys.argv[1]
+if len(isbn) == 13 and isbn.isdigit():
+    print(f"{isbn} looks fine")
+    sys.exit(0)
+print(f"error: {isbn!r} is not 13 digits", file=sys.stderr)
+sys.exit(1)
+\`\`\`
+
+In the terminal you can see the last exit code: with \`echo $?\` in bash or zsh, and with \`$LASTEXITCODE\` in PowerShell:
+
+\`\`\`bash
+python check_isbn.py 978-0
+echo $?
+\`\`\`
+
+\`\`\`text
+error: '978-0' is not 13 digits
+1
+\`\`\`
+
+That example also used \`file=sys.stderr\`. A program has two output streams:
+
+- **Standard output (stdout)**, where \`print\` normally writes, is for the program's **results**.
+- **Standard error (stderr)** is for **errors and messages about the program**.
+
+Both appear in the terminal, but they can be separated. \`python report.py > report.txt\` sends stdout to a file, while errors still appear on screen, so they don't end up hidden in the report. The conventions: exit code 0 for success, 1 for a general error, 2 for wrongly used arguments (which \`argparse\` uses), and error messages on stderr, starting with the program's name.
+
+#### 7. Environment variables
+
+**Environment variables** are named settings that the operating system passes to every program. You've met one already: \`PATH\`, which tells the terminal where to find programs. Python reads them through **\`os.environ\`**, which works like a dictionary:
+
+\`\`\`python
+import os
+
+print(os.environ.get("SHELF_DATA", "not set"))
+os.environ["SHELF_DATA"] = "/tmp/test-library.json"
+print(os.environ.get("SHELF_DATA", "not set"))
+\`\`\`
+
+\`\`\`text
+not set
+/tmp/test-library.json
+\`\`\`
+
+Use **\`.get(name, default)\`**, because the variable may not be set. A change made with \`os.environ[...] = ...\` affects only this program and the programs it starts, never the terminal it was run from.
+
+To set one for a single command in the terminal:
+
+\`\`\`bash
+# macOS and Linux (bash, zsh)
+SHELF_DATA=~/test.json python -m shelf list
+\`\`\`
+
+\`\`\`powershell
+# Windows PowerShell
+$env:SHELF_DATA = "C:\\Users\\Kofi\\test.json"
+python -m shelf list
+\`\`\`
+
+(In PowerShell, the variable stays set until you close that terminal.)
+
+Environment variables are the standard place for settings that differ between computers, and especially for **secrets** such as passwords and API keys. You'll use one for an API key in lesson 10.1. **Never write a secret in your code**: code gets shared, committed to Git and copied, and a key that's been pushed to GitHub must be treated as stolen.
+
+#### 8. shelf version 15: a command-line program
+
+shelf becomes a real command-line program. The new module \`cli.py\` builds the parser, loads the library, runs the chosen command, saves, and returns an exit code:
+
+\`\`\`python
+# src/shelf/cli.py
+"""The shelf command-line interface."""
+
+import argparse
+import os
+import sys
+from datetime import date
+from pathlib import Path
+
+from . import __version__, storage
+from .library import Library, ShelfError
+from .models import Book
+
+
+def data_path() -> Path:
+    """The library file: $SHELF_DATA if set, else ~/.shelf/library.json."""
+    if custom := os.environ.get("SHELF_DATA"):
+        return Path(custom)
+    return Path.home() / ".shelf" / "library.json"
+
+
+def cmd_add(library: Library, args: argparse.Namespace) -> str:
+    library.add(Book(args.isbn, args.title, args.copies))
+    return f"Added {args.title} (copies: {args.copies})"
+
+
+def cmd_list(library: Library, args: argparse.Namespace) -> str:
+    lines = []
+    for book in sorted(library.books.values(), key=lambda b: b.title):
+        available = book.copies - library.on_loan(book.isbn)
+        if available or not args.available:
+            lines.append(f"{book.isbn}  {book.title:<22} {available}/{book.copies}")
+    return "\\n".join(lines) or "No books."
+
+
+def cmd_lend(library: Library, args: argparse.Namespace) -> str:
+    loan = library.lend(args.isbn, args.member, date.today())
+    return f"Lent to {loan.member}, due back {loan.due:%a %d %b}"
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="shelf", description="Manage a small community library."
+    )
+    parser.add_argument("--version", action="version", version=f"shelf {__version__}")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    add = commands.add_parser("add", help="add a book to the catalogue")
+    add.add_argument("isbn", help="the 13-digit ISBN")
+    add.add_argument("title", help="the book's title, in quotes if it has spaces")
+    add.add_argument("-c", "--copies", type=int, default=1, help="number of copies (default: 1)")
+    add.set_defaults(func=cmd_add)
+
+    show = commands.add_parser("list", help="list the books")
+    show.add_argument("-a", "--available", action="store_true", help="only books with a copy free")
+    show.set_defaults(func=cmd_list)
+
+    lend = commands.add_parser("lend", help="lend a book to a member")
+    lend.add_argument("isbn")
+    lend.add_argument("member", help="member code, such as AM0042")
+    lend.set_defaults(func=cmd_lend)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    path = data_path()
+    library = storage.load(path)
+    try:
+        message = args.func(library, args)
+    except ShelfError as error:
+        print(f"shelf: error: {error}", file=sys.stderr)
+        return 1
+    storage.save(library, path)
+    print(message)
+    return 0
+\`\`\`
+
+\`storage.py\` holds the \`save\` and \`load\` functions, which use JSON, ISO dates and a safe temporary-file save, as in lessons 8.1 and 8.2. The entry point in \`pyproject.toml\` now points at the new \`main\`, and \`__main__.py\` passes its return value to \`sys.exit\`:
+
+\`\`\`toml
+[project.scripts]
+shelf = "shelf.cli:main"
+\`\`\`
+
+\`\`\`python
+# src/shelf/__main__.py
+import sys
+
+from shelf.cli import main
+
+sys.exit(main())
+\`\`\`
+
+The \`shelf\` command made from the entry point does the same: it calls \`main()\` and exits with whatever it returns. Here's Kofi using it on 12 March 2026:
+
+\`\`\`bash
+uv run shelf --help
+\`\`\`
+
+\`\`\`text
+usage: shelf [-h] [--version] {add,list,lend} ...
+
+Manage a small community library.
+
+positional arguments:
+  {add,list,lend}
+    add            add a book to the catalogue
+    list           list the books
+    lend           lend a book to a member
+
+options:
+  -h, --help       show this help message and exit
+  --version        show program's version number and exit
+\`\`\`
+
+\`\`\`bash
+uv run shelf add 9781400033416 Beloved
+uv run shelf add 9780547928227 "The Hobbit" --copies 2
+uv run shelf add 9780385474542 "Things Fall Apart" -c 3
+uv run shelf lend 9781400033416 AM0042
+uv run shelf list
+\`\`\`
+
+\`\`\`text
+Added Beloved (copies: 1)
+Added The Hobbit (copies: 2)
+Added Things Fall Apart (copies: 3)
+Lent to AM0042, due back Thu 26 Mar
+9781400033416  Beloved                0/1
+9780547928227  The Hobbit             2/2
+9780385474542  Things Fall Apart      3/3
+\`\`\`
+
+And when things go wrong, each kind of mistake gets a clear message and its own exit code:
+
+\`\`\`bash
+uv run shelf lend 9781400033416 SA0007
+uv run shelf add 9780439023528 "The Hunger Games" --copies two
+uv run shelf borrow 9781400033416 SA0007
+\`\`\`
+
+\`\`\`text
+shelf: error: no copies of Beloved left
+usage: shelf add [-h] [-c COPIES] isbn title
+shelf add: error: argument -c/--copies: invalid int value: 'two'
+usage: shelf [-h] [--version] {add,list,lend} ...
+shelf: error: argument command: invalid choice: 'borrow' (choose from 'add', 'list', 'lend')
+\`\`\`
+
+The first exits with 1 (a library rule said no); the other two exit with 2 (the command was typed wrongly).
+
+Some design points:
+
+- **\`main\` takes an optional list of arguments** and **returns** the exit code, rather than calling \`sys.exit\` itself. That makes it easy to test, as you'll see next.
+- The functions for each command return a message instead of printing it, so \`main\` decides where output goes.
+- \`--version\` uses \`action="version"\`, which prints the version and exits.
+- The data file's location comes from an environment variable, with a sensible default in the user's home folder.
+
+#### 9. Testing a command-line program
+
+Because \`main\` accepts a list and returns a code, a test can run whole commands. pytest's **\`monkeypatch.setenv\`** sets an environment variable for one test only, and **\`capsys\`** captures what was printed to stdout and stderr:
+
+\`\`\`python
+# tests/test_cli.py
+from shelf.cli import main
+
+
+def test_add_then_list(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("SHELF_DATA", str(tmp_path / "library.json"))
+    assert main(["add", "9781400033416", "Beloved"]) == 0
+    assert main(["list"]) == 0
+    out = capsys.readouterr().out
+    assert "Added Beloved (copies: 1)" in out
+    assert "Beloved" in out.splitlines()[-1]
+
+
+def test_lending_an_unknown_book_fails(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("SHELF_DATA", str(tmp_path / "library.json"))
+    assert main(["lend", "9780000000000", "AM0042"]) == 1
+    assert "no book with ISBN" in capsys.readouterr().err
+\`\`\`
+
+\`\`\`bash
+uv run pytest -q
+\`\`\`
+
+\`\`\`text
+....                                                                     [100%]
+4 passed in 0.04s
+\`\`\`
+
+Each test gets its own empty library in a temporary folder (\`tmp_path\`, lesson 6.2), so tests never touch Kofi's real data, and never affect each other.
+
+#### Your turn
+
+1. Write \`greet.py\` that uses \`sys.argv\` to greet every name given, and prints a usage message to stderr and exits with 2 if there are none.
+2. Rewrite it with \`argparse\`, using \`nargs="+"\` and a \`--shout\` flag that prints the greetings in capitals.
+3. Add a \`--format\` option with \`choices=["text", "csv"]\` to a program of your own, and try an invalid value.
+4. Add a \`return\` subcommand to shelf that removes a member's loan of a book, with an error (exit code 1) if there's no such loan. Write a test for it.
+5. Set an environment variable in your terminal, read it from Python, then close the terminal and check that it's gone in a new one.
+
+#### Key points
+
+- Command-line arguments arrive as strings in \`sys.argv\`; \`sys.argv[0]\` is the script's name. Quote values that contain spaces.
+- \`argparse.ArgumentParser\` plus \`add_argument\` describes the arguments; \`parse_args()\` reads \`sys.argv\`, or a list you pass in.
+- Positional arguments are required; options start with \`--\` and have defaults. \`type\`, \`choices\`, \`nargs\`, \`action="store_true"\` and \`metavar\` cover most needs.
+- \`argparse\` writes \`--help\` for you, and reports mistakes with exit code 2.
+- \`add_subparsers\` plus \`set_defaults(func=...)\` builds subcommands and dispatches to their functions.
+- Exit code 0 means success; use \`sys.exit(code)\`, or return the code from \`main\` and pass it to \`sys.exit\`.
+- Results go to stdout; errors go to stderr with \`print(..., file=sys.stderr)\`.
+- Read settings with \`os.environ.get(name, default)\`. Keep secrets in environment variables, never in code.
+- Make \`main(argv=None)\` return an exit code, then test it with \`monkeypatch.setenv\`, \`tmp_path\` and \`capsys\`.`,
+            lecture_notes: `#### Key points
+- \`sys.argv\` = \`['greet.py', 'Amara', ...]\`; all strings.
+- \`parser = argparse.ArgumentParser(prog=..., description=...)\`; \`add_argument("days", type=int, help=...)\`; \`add_argument("--rate", type=float, default=0.20)\`.
+- \`parse_args()\` reads \`sys.argv\`; \`parse_args([...])\` for experiments and tests; returns a \`Namespace\`.
+- \`-f/--format\`, \`nargs="+"\`, \`choices=[...]\`, \`action="store_true"\`, \`metavar\`, \`--due-date\` → \`args.due_date\`.
+- Subcommands: \`commands = parser.add_subparsers(dest="command", required=True)\`; \`commands.add_parser("add")\`; \`set_defaults(func=cmd_add)\`; \`args.func(args)\`.
+- \`action="version"\`; errors exit with 2.
+- \`sys.exit(0)\` success, 1 error, 2 bad usage; \`echo $?\` / \`$LASTEXITCODE\`.
+- \`print(..., file=sys.stderr)\`; \`>\` redirects stdout only.
+- \`os.environ.get("SHELF_DATA", default)\`; set: \`NAME=value cmd\` (bash), \`$env:NAME = "value"\` (PowerShell).
+- \`[project.scripts] shelf = "shelf.cli:main"\`; \`__main__.py\`: \`sys.exit(main())\`.
+- Tests: \`main([...]) == 0\`, \`monkeypatch.setenv\`, \`capsys.readouterr().out/.err\`, \`tmp_path\`.
+
+#### Words to know
+- **Command-line argument:** a value typed after a program's name when it's run.
+- **argparse:** the standard library module for reading command-line arguments.
+- **Positional argument:** an argument recognised by its position, usually required.
+- **Option:** an argument with a name starting with \`-\` or \`--\`, usually optional.
+- **Flag:** an option that takes no value, and is either on or off.
+- **Subcommand:** a command within a program, such as \`add\` in \`shelf add\`, with its own arguments.
+- **Exit code:** the number a program gives the operating system when it ends; 0 means success.
+- **Standard output (stdout):** the stream for a program's results.
+- **Standard error (stderr):** the stream for a program's error messages.
+- **Environment variable:** a named setting passed to programs by the operating system.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_09_03',
+            section_id: 'sec_pyi_09',
+            title: '9.3 Practice lab: packages, projects and command-line tools',
+            type: 'article',
+            summary: 'Ten exercises: what runs when a module is imported, fixing a circular import, reading a parser, then building tinylog, a reading log, as a uv project: its package, parser, commands and tests, with error handling and exit codes, a CSV export and getting it ready to share.',
+            implementation_tip: 'Run your command-line tool with --help after every change. If the help text doesn’t explain how to use it, neither will anything else.',
+            content: `### Practice lab: packages, projects and command-line tools
+
+This lab practises the skills from Module 9: modules and packages, \`import\`, projects managed by uv, \`argparse\`, exit codes and environment variables. The warm-up exercises are about predicting what Python will do. In the core exercises you build a small project of your own from scratch: **tinylog**, a reading log that records the books you've read. The challenge exercises extend it.
+
+Do this lab in VS Code with its terminal: several exercises need more than one file. The \`argparse\` solutions pass a list to \`parse_args\`, so you can also try those parts in the ReactJav sandbox. Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: What runs when?** A folder holds these two files. Predict exactly what \`python main.py\` prints, then check.
+
+\`\`\`python
+# tools.py
+print("loading tools")
+
+
+def double(n):
+    return n * 2
+
+
+if __name__ == "__main__":
+    print("tools run directly")
+\`\`\`
+
+\`\`\`python
+# main.py
+import tools
+import tools
+from tools import double
+
+print("main:", double(21), tools.__name__, __name__)
+\`\`\`
+
+*Hint:* how many times does a module's code run, however often it's imported?
+
+**Exercise 2: Fix the imports.** This package is broken. Running \`python -m bookshop\` fails with \`ImportError: cannot import name 'Book' from partially initialized module 'bookshop.models' (most likely due to a circular import)\`, followed by the path of \`models.py\`. Find the cycle and fix it, without changing what the program does.
+
+\`\`\`python
+# bookshop/models.py
+from .pricing import price_with_vat
+
+
+class Book:
+    def __init__(self, title, price):
+        self.title = title
+        self.price = price
+
+    def total(self):
+        return price_with_vat(self)
+\`\`\`
+
+\`\`\`python
+# bookshop/pricing.py
+from .models import Book
+
+VAT = 0.0  # books are zero-rated for VAT in the UK
+
+
+def price_with_vat(book: Book) -> float:
+    return round(book.price * (1 + VAT), 2)
+\`\`\`
+
+\`\`\`python
+# bookshop/__main__.py
+from .models import Book
+
+print(Book("Beloved", 9.99).total())
+\`\`\`
+
+*Hint:* \`pricing\` only needs \`Book\` for a type hint.
+
+**Exercise 3: Read the parser.** Without running it, write down the \`Namespace\` that each line produces, or say why it fails. Then check.
+
+\`\`\`python
+import argparse
+
+parser = argparse.ArgumentParser(prog="loans")
+parser.add_argument("member")
+parser.add_argument("-n", "--number", type=int, default=10)
+parser.add_argument("--overdue", action="store_true")
+parser.add_argument("--sort", choices=["title", "due"], default="due")
+
+lines = [
+    ["AM0042"],
+    ["SA0007", "--overdue", "-n", "3"],
+    ["--sort", "title", "TO0001"],
+    ["AM0042", "--sort", "author"],
+]
+\`\`\`
+
+#### Core
+
+**Exercise 4: Start tinylog.** Create a new project with \`uv init --package tinylog\`. Inside \`src/tinylog/\`, make:
+
+- \`models.py\`, with a dataclass \`Entry(title: str, author: str, rating: int, finished: date)\`;
+- \`__init__.py\`, which imports \`Entry\` and sets \`__all__\` and \`__version__ = "0.1.0"\`.
+
+Check that \`uv run python -c "from tinylog import Entry; print(Entry)"\` works.
+
+**Exercise 5: The parser.** In \`src/tinylog/cli.py\`, write \`build_parser()\` for these commands:
+
+- \`tinylog add TITLE AUTHOR --rating N\`, where the rating must be 1 to 5 (use \`choices=range(1, 6)\`), and an optional \`--date YYYY-MM-DD\` that defaults to today;
+- \`tinylog list\`, with an optional \`--min-rating N\`;
+- \`tinylog stats\`.
+
+Test it by calling \`parse_args\` with lists:
+
+\`\`\`text
+Namespace(command='add', title='Beloved', author='Toni Morrison', rating=5, finished=datetime.date(2026, 3, 1))
+Namespace(command='list', min_rating=4)
+argument --rating: invalid choice: '7' (choose from '1', '2', '3', '4', '5')
+\`\`\`
+
+*Hint:* \`type=date.fromisoformat\` turns the text into a \`date\`, and \`dest="finished"\` stores \`--date\` under a clearer name. To print the error message without the program stopping, create the parser with \`exit_on_error=False\` and catch \`argparse.ArgumentError\`.
+
+**Exercise 6: Make it work.** Complete tinylog: each command is a function attached with \`set_defaults\`; entries are saved as JSON in the file named by the environment variable \`TINYLOG_FILE\`, or \`~/.tinylog.json\` by default; and \`main(argv=None)\` returns an exit code. Add the entry point \`tinylog = "tinylog.cli:main"\` and try it from the terminal.
+
+\`\`\`text
+Added Beloved by Toni Morrison (5/5)
+2026-03-01  ★★★★★  Beloved, Toni Morrison
+2026-03-20  ★★★☆☆  Emma, Jane Austen
+2 books, average rating 4.0
+\`\`\`
+
+*Hint:* \`"★" * rating + "☆" * (5 - rating)\` draws the stars.
+
+**Exercise 7: Test it.** Write \`tests/test_cli.py\` that checks \`add\` followed by \`list\`, and that \`stats\` on an empty log prints "No books yet." and returns 0. Use \`monkeypatch.setenv\`, \`tmp_path\` and \`capsys\`, then run \`uv run pytest\`.
+
+#### Challenge
+
+**Exercise 8: Errors and exit codes.** Make \`tinylog list --min-rating 9\` impossible (only 1 to 5 allowed), and make \`main\` return 1, with a message on stderr, if the log file contains broken JSON, instead of crashing with a traceback. Check the exit codes with \`echo $?\` or \`$LASTEXITCODE\`.
+
+**Exercise 9: Export.** Add \`tinylog export --format csv|json\`, which writes the whole log to **stdout**, so that \`uv run tinylog export --format csv > books.csv\` makes a file that opens in a spreadsheet.
+
+*Hint:* \`csv.DictWriter(sys.stdout, ...)\` writes straight to standard output.
+
+**Exercise 10: Ready to share.** Prepare tinylog for someone else: fill in \`description\` in \`pyproject.toml\`, write a README with install and usage instructions, add Ruff and pytest as development dependencies, and run \`uv run ruff check\` and \`uv run pytest\`. Commit everything **except** \`.venv\`. Then clone the repository into a new folder and check that \`uv sync\` and \`uv run tinylog --help\` work there.
+
+---
+
+#### Solutions
+
+Solutions are one way to do it. If yours gives the same results and is clear, it's fine.
+
+**Exercise 1.**
+
+\`\`\`text
+loading tools
+main: 42 tools __main__
+\`\`\`
+
+"loading tools" is printed once: the first \`import tools\` runs the module and caches it in \`sys.modules\`, and the second import and the \`from\` import just use the cache. "tools run directly" isn't printed, because \`tools.__name__\` is \`"tools"\` when it's imported. In \`main.py\`, the file that was run, \`__name__\` is \`"__main__"\`.
+
+**Exercise 2.** \`models\` imports \`pricing\`, and \`pricing\` imports \`models\`: a cycle. When \`__main__.py\` imports \`models\`, Python starts running it, reaches \`from .pricing import ...\`, starts \`pricing\`, which asks for \`Book\` from \`models\`, but \`models\` hasn't got as far as defining \`Book\` yet.
+
+\`pricing\` needs \`Book\` only for the type hint. One fix moves the import inside a check that's true only for type checkers such as Pyright, never when the program runs:
+
+\`\`\`python
+# bookshop/pricing.py
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .models import Book
+
+VAT = 0.0  # books are zero-rated for VAT in the UK
+
+
+def price_with_vat(book: Book) -> float:
+    return round(book.price * (1 + VAT), 2)
+\`\`\`
+
+\`from __future__ import annotations\` makes Python store type hints as text instead of working them out, so \`Book\` doesn't need to exist when the function is defined. (From Python 3.14, hints are worked out lazily anyway, so that line is only needed on older versions.) A simpler fix is to make \`total\` a function in \`pricing.py\` and have \`models.py\` import nothing from the package. That's the "shared code goes one way" rule from lesson 9.1. Either way, the program prints \`9.99\`.
+
+**Exercise 3.**
+
+\`\`\`python
+import argparse
+
+parser = argparse.ArgumentParser(prog="loans", exit_on_error=False)
+parser.add_argument("member")
+parser.add_argument("-n", "--number", type=int, default=10)
+parser.add_argument("--overdue", action="store_true")
+parser.add_argument("--sort", choices=["title", "due"], default="due")
+
+lines = [
+    ["AM0042"],
+    ["SA0007", "--overdue", "-n", "3"],
+    ["--sort", "title", "TO0001"],
+    ["AM0042", "--sort", "author"],
+]
+for line in lines:
+    try:
+        print(parser.parse_args(line))
+    except argparse.ArgumentError as error:
+        print("error:", error)
+\`\`\`
+
+\`\`\`text
+Namespace(member='AM0042', number=10, overdue=False, sort='due')
+Namespace(member='SA0007', number=3, overdue=True, sort='due')
+Namespace(member='TO0001', number=10, overdue=False, sort='title')
+error: argument --sort: invalid choice: 'author' (choose from 'title', 'due')
+\`\`\`
+
+Options can come before or after the positional arguments: \`argparse\` sorts them out. With \`exit_on_error=False\`, a bad value raises \`ArgumentError\` instead of stopping the program, which is handy for experiments like this one.
+
+**Exercise 4.** After \`uv init --package tinylog\` and \`cd tinylog\`:
+
+\`\`\`python
+# src/tinylog/models.py
+from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass
+class Entry:
+    title: str
+    author: str
+    rating: int
+    finished: date
+\`\`\`
+
+\`\`\`python
+# src/tinylog/__init__.py
+"""tinylog: a log of the books you've read."""
+
+from .models import Entry
+
+__all__ = ["Entry"]
+__version__ = "0.1.0"
+\`\`\`
+
+\`\`\`bash
+uv run python -c "from tinylog import Entry; print(Entry)"
+\`\`\`
+
+\`\`\`text
+<class 'tinylog.models.Entry'>
+\`\`\`
+
+The class's full name shows the module it was defined in, \`tinylog.models\`, even though it was imported from \`tinylog\`. Remember to delete the \`main\` function that \`uv init\` put in \`__init__.py\`, or move it to \`cli.py\` in the next exercise.
+
+**Exercise 5.**
+
+\`\`\`python
+import argparse
+from datetime import date
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="tinylog", exit_on_error=False)
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    add = commands.add_parser("add", help="log a book you've finished", exit_on_error=False)
+    add.add_argument("title")
+    add.add_argument("author")
+    add.add_argument("--rating", type=int, choices=range(1, 6), required=True)
+    add.add_argument(
+        "--date", dest="finished", type=date.fromisoformat, default=date.today(),
+        help="when you finished it, as YYYY-MM-DD (default: today)",
+    )
+
+    show = commands.add_parser("list", help="list the books")
+    show.add_argument("--min-rating", type=int, choices=range(1, 6), default=1)
+
+    commands.add_parser("stats", help="show totals")
+    return parser
+
+
+parser = build_parser()
+print(parser.parse_args(["add", "Beloved", "Toni Morrison", "--rating", "5", "--date", "2026-03-01"]))
+print(parser.parse_args(["list", "--min-rating", "4"]))
+try:
+    parser.parse_args(["add", "Emma", "Jane Austen", "--rating", "7"])
+except argparse.ArgumentError as error:
+    print(error)
+\`\`\`
+
+\`\`\`text
+Namespace(command='add', title='Beloved', author='Toni Morrison', rating=5, finished=datetime.date(2026, 3, 1))
+Namespace(command='list', min_rating=4)
+argument --rating: invalid choice: '7' (choose from '1', '2', '3', '4', '5')
+\`\`\`
+
+\`--rating\` is an option, but \`required=True\` makes it compulsory: it reads better as \`--rating 5\` than as a bare \`5\`. The subparser also needs \`exit_on_error=False\`, because it's the one that finds the bad rating. In the real program you'd leave \`exit_on_error\` at its default, so users get the usual message and exit code 2.
+
+**Exercise 6.** The rest of \`cli.py\`, with \`build_parser\` from exercise 5 (without \`exit_on_error=False\`), plus \`set_defaults(func=...)\` on each subparser:
+
+\`\`\`python
+import json
+import os
+import sys
+from dataclasses import asdict
+from datetime import date
+from pathlib import Path
+
+from .models import Entry
+
+
+def log_path() -> Path:
+    return Path(os.environ.get("TINYLOG_FILE", Path.home() / ".tinylog.json"))
+
+
+def load() -> list[Entry]:
+    path = log_path()
+    if not path.exists():
+        return []
+    items = json.loads(path.read_text(encoding="utf-8"))
+    return [Entry(**{**item, "finished": date.fromisoformat(item["finished"])}) for item in items]
+
+
+def save(entries: list[Entry]) -> None:
+    items = [{**asdict(e), "finished": e.finished.isoformat()} for e in entries]
+    log_path().write_text(json.dumps(items, indent=2), encoding="utf-8")
+
+
+def stars(rating: int) -> str:
+    return "★" * rating + "☆" * (5 - rating)
+
+
+def cmd_add(entries, args):
+    entries.append(Entry(args.title, args.author, args.rating, args.finished))
+    save(entries)
+    print(f"Added {args.title} by {args.author} ({args.rating}/5)")
+
+
+def cmd_list(entries, args):
+    for e in sorted(entries, key=lambda e: e.finished):
+        if e.rating >= args.min_rating:
+            print(f"{e.finished}  {stars(e.rating)}  {e.title}, {e.author}")
+
+
+def cmd_stats(entries, args):
+    if not entries:
+        print("No books yet.")
+        return
+    average = sum(e.rating for e in entries) / len(entries)
+    print(f"{len(entries)} books, average rating {average:.1f}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    args.func(load(), args)
+    return 0
+\`\`\`
+
+And in \`pyproject.toml\`:
+
+\`\`\`toml
+[project.scripts]
+tinylog = "tinylog.cli:main"
+\`\`\`
+
+\`\`\`bash
+uv run tinylog add Beloved "Toni Morrison" --rating 5 --date 2026-03-01
+uv run tinylog add Emma "Jane Austen" --rating 3 --date 2026-03-20
+uv run tinylog list
+uv run tinylog stats
+\`\`\`
+
+\`\`\`text
+Added Beloved by Toni Morrison (5/5)
+Added Emma by Jane Austen (3/5)
+2026-03-01  ★★★★★  Beloved, Toni Morrison
+2026-03-20  ★★★☆☆  Emma, Jane Austen
+2 books, average rating 4.0
+\`\`\`
+
+\`{**item, "finished": ...}\` copies each dictionary and replaces the date string with a real \`date\`. On Windows, if the stars come out as \`?\`, your terminal isn't using UTF-8: Windows Terminal, which VS Code's terminal uses, handles them.
+
+**Exercise 7.**
+
+\`\`\`python
+# tests/test_cli.py
+from tinylog.cli import main
+
+
+def test_add_then_list(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("TINYLOG_FILE", str(tmp_path / "log.json"))
+    assert main(["add", "Beloved", "Toni Morrison", "--rating", "5", "--date", "2026-03-01"]) == 0
+    assert main(["list"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[-1] == "2026-03-01  ★★★★★  Beloved, Toni Morrison"
+
+
+def test_stats_on_empty_log(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("TINYLOG_FILE", str(tmp_path / "log.json"))
+    assert main(["stats"]) == 0
+    assert capsys.readouterr().out == "No books yet.\\n"
+\`\`\`
+
+\`\`\`bash
+uv run pytest -q
+\`\`\`
+
+\`\`\`text
+..                                                                       [100%]
+2 passed in 0.03s
+\`\`\`
+
+Passing \`--date\` in the test matters: if the test relied on today's date, its expected output would change every day.
+
+**Exercise 8.** \`choices=range(1, 6)\` on \`--min-rating\` already rejects 9, with exit code 2. For broken JSON, catch the error in \`main\`:
+
+\`\`\`python
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        entries = load()
+    except json.JSONDecodeError as error:
+        print(f"tinylog: error: {log_path()} is not valid JSON ({error.msg})", file=sys.stderr)
+        return 1
+    args.func(entries, args)
+    return 0
+\`\`\`
+
+\`\`\`bash
+echo "not json" > broken.json
+TINYLOG_FILE=broken.json uv run tinylog list
+echo $?
+\`\`\`
+
+\`\`\`text
+tinylog: error: broken.json is not valid JSON (Expecting value)
+1
+\`\`\`
+
+The message says which file is wrong and why, and the exit code tells any script that called tinylog that it failed. Don't catch every exception like this: a real bug in your code should still show its traceback, so you can find it.
+
+**Exercise 9.**
+
+\`\`\`python
+import csv
+
+
+def cmd_export(entries, args):
+    rows = [{**asdict(e), "finished": e.finished.isoformat()} for e in entries]
+    if args.format == "json":
+        print(json.dumps(rows, indent=2, ensure_ascii=False))
+    else:
+        writer = csv.DictWriter(
+            sys.stdout, fieldnames=["title", "author", "rating", "finished"], lineterminator="\\n"
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+\`\`\`
+
+With the subparser:
+
+\`\`\`python
+export = commands.add_parser("export", help="write the whole log to standard output")
+export.add_argument("--format", choices=["csv", "json"], default="csv")
+export.set_defaults(func=cmd_export)
+\`\`\`
+
+\`\`\`bash
+uv run tinylog export --format csv
+\`\`\`
+
+\`\`\`text
+title,author,rating,finished
+Beloved,Toni Morrison,5,2026-03-01
+Emma,Jane Austen,3,2026-03-20
+\`\`\`
+
+\`lineterminator="\\n"\` matters on Windows. The \`csv\` module ends rows with \`\\r\\n\` by default, and expects the file to be opened with \`newline=""\` (lesson 8.1). \`sys.stdout\` is already open, and on Windows it turns every \`\\n\` into \`\\r\\n\`, so each row would end \`\\r\\r\\n\`, and spreadsheets would show a blank row between the rows. Ending rows with a plain \`\\n\` lets stdout add the right ending for each system.
+
+Writing to stdout, instead of to a file of its own choosing, makes the command flexible: the user decides where the output goes with \`>\`, or sends it to another program.
+
+**Exercise 10.** The steps:
+
+\`\`\`bash
+uv add --dev pytest ruff
+uv run ruff check
+uv run pytest
+git init
+git add .
+git commit -m "First version of tinylog"
+\`\`\`
+
+The \`.gitignore\` that \`uv init\` made already leaves out \`.venv\`, so \`git add .\` is safe; check with \`git status\` before committing anyway. After cloning into a new folder, \`uv sync\` creates a fresh \`.venv\` with exactly the versions in \`uv.lock\`, and \`uv run tinylog --help\` works straight away. That's the whole point of the lock file: the project works the same on every computer.`,
+            lecture_notes: `#### Key points
+- A module's top-level code runs once, however many times it's imported.
+- Break circular imports by moving shared code into one direction, or by importing type-hint-only names under \`if TYPE_CHECKING:\`.
+- Options can come before or after positional arguments; \`exit_on_error=False\` raises \`ArgumentError\` instead of exiting.
+- \`type=date.fromisoformat\` converts option values to dates; \`dest\` renames the attribute; \`choices=range(1, 6)\` limits numbers.
+- \`{**item, "key": new}\` copies a dictionary and replaces one value.
+- Tests should pass fixed dates rather than relying on today.
+- Catch expected problems such as broken JSON in \`main\`, report them on stderr, and return 1; let real bugs show their traceback.
+- Write exports to stdout, so the user chooses where they go.
+- Commit \`pyproject.toml\`, \`uv.lock\` and the code; \`uv sync\` rebuilds the environment anywhere.
+
+#### Words to know
+- **TYPE_CHECKING:** a constant from \`typing\` that's \`True\` only for type checkers, used to import names needed only for type hints.
+- **Redirection:** sending a program's output to a file with \`>\`, instead of to the screen.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_09_04',
+            section_id: 'sec_pyi_09',
+            title: '9.4 Module 9 quiz',
+            type: 'quiz',
+            summary: 'Five questions on packages, projects and command-line tools. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_41',
+                lesson_id: 'les_pyi_09_04',
+                question: 'A file is imported by three other modules in the same program. How many times does its top-level code run?',
+                options: [
+                  'Three times',
+                  'Four times',
+                  'Never',
+                  'Once',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_42',
+                lesson_id: 'les_pyi_09_04',
+                question: 'Why should you never name your own file random.py?',
+                options: [
+                  'Your file would be imported instead of the standard random module',
+                  'Python refuses to run any file whose name matches a standard module’s name',
+                  'The file would be deleted the next time Python is updated',
+                  'The name random is reserved for files inside packages only',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_43',
+                lesson_id: 'les_pyi_09_04',
+                question: 'What does uv.lock record?',
+                options: [
+                  'The passwords for the project’s package index',
+                  'The exact version of every installed package',
+                  'The names of people allowed to change the project',
+                  'The list of files and folders that Git should ignore',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_44',
+                lesson_id: 'les_pyi_09_04',
+                question: 'In argparse, what does action="store_true" make?',
+                options: [
+                  'A required positional argument',
+                  'An option that takes a number',
+                  'A flag that is True when given',
+                  'A subcommand with no arguments',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_45',
+                lesson_id: 'les_pyi_09_04',
+                question: 'What does exit code 0 mean?',
+                options: [
+                  'The program crashed with an error',
+                  'The program was stopped by the user',
+                  'The program didn’t start at all',
+                  'The program finished successfully',
+                ],
+                position: 5,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sec_pyi_10',
+        course_id: 'crs_python_intermediate_17',
+        title: 'Module 10: Web APIs, databases and finishing shelf',
+        position: 11,
+        lessons: [
+          {
+            id: 'les_pyi_10_01',
+            section_id: 'sec_pyi_10',
+            title: '10.1 Talking to web APIs with httpx',
+            type: 'article',
+            summary: 'Learn how HTTP requests and responses work, then call the Open Library API with httpx: parameters, status codes, JSON, clients and headers. Handle every kind of failure, including timeouts, keep API keys out of your code with environment variables, and test API code offline with MockTransport. Then shelf looks books up by ISBN.',
+            implementation_tip: 'Pass the httpx client into your functions instead of creating it inside them. Then a test can hand them a client with a mock transport, and never touch the internet.',
+            content: `### Talking to web APIs with httpx
+
+When a librarian adds a book to shelf, they type the ISBN **and** the title, and sometimes the title is misspelt. But that information already exists: services on the internet will tell you a book's title, authors and page count if you send them its ISBN. Programs talk to such services through **web APIs**: addresses that return data, usually JSON, instead of web pages. In this lesson you'll learn how the web's request-and-response conversation works, how to make requests with the **\`httpx\`** package, how to handle the many ways a request can fail, how to keep API keys secret, and how to **test** code that uses the internet without using the internet. Then shelf will fill in a book's details from its ISBN, using the free **Open Library** API.
+
+This lesson needs **VS Code**. The ReactJav sandbox runs in your browser, which doesn't let Python open its own internet connections. Add httpx to your project with \`uv add httpx\` (lesson 9.1).
+
+#### 1. Requests and responses
+
+Every time your browser loads a page, it sends an **HTTP request** to a server and gets an **HTTP response** back. A web API works the same way. A request has:
+
+- a **method**, which says what you want to do: **GET** to fetch data (by far the most common), **POST** to send new data, **PUT** or **PATCH** to change it, and **DELETE** to remove it;
+- a **URL**, which says what you want it done to: \`https://openlibrary.org/search.json\`;
+- **query parameters**, which add details to the URL after a \`?\`: \`?q=things+fall+apart&limit=3\`;
+- **headers**, which carry extra information, such as who's asking and what format they'd like the answer in;
+- for POST and PUT, a **body**: the data being sent, often JSON.
+
+The response has:
+
+- a **status code**, a number that says how it went;
+- headers, such as \`content-type: application/json\`;
+- a **body**: the data, usually JSON.
+
+![An HTTP request and response. The program sends a request to openlibrary.org: the method GET, the path /search.json, the query parameters q=things fall apart and limit=3, and headers such as User-Agent. The server sends back a response: the status code 200 OK, headers such as content-type: application/json, and a JSON body containing the matching books.](/lesson-images/python-2-intermediate/http-request.svg)
+
+The status codes fall into groups by their first digit:
+
+| Codes | Meaning | Common examples |
+| --- | --- | --- |
+| 2xx | Success | 200 OK, 201 Created |
+| 3xx | Look somewhere else | 301 Moved Permanently, 302 Found (a redirect) |
+| 4xx | **Your** request was wrong | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests |
+| 5xx | The **server** had a problem | 500 Internal Server Error, 503 Service Unavailable |
+
+The difference between 4xx and 5xx matters: retrying a 4xx request unchanged won't help, but a 5xx or a timeout might succeed if you try again later.
+
+#### 2. Your first request
+
+Python's standard library can make web requests with \`urllib\`, but almost everyone uses a third-party package, because it's much friendlier. **\`httpx\`** is a modern choice; you'll also see **\`requests\`**, which works almost identically. Here's a search of Open Library:
+
+\`\`\`python
+# search.py
+import httpx
+
+response = httpx.get(
+    "https://openlibrary.org/search.json",
+    params={"q": "things fall apart", "fields": "title,author_name,first_publish_year", "limit": 3},
+)
+print(response.status_code)
+print(response.url)
+data = response.json()
+for book in data["docs"]:
+    print(book["first_publish_year"], book["title"], book["author_name"])
+\`\`\`
+
+\`\`\`bash
+uv run python search.py
+\`\`\`
+
+When Kofi ran it, he saw:
+
+\`\`\`text
+200
+https://openlibrary.org/search.json?q=things+fall+apart&fields=title%2Cauthor_name%2Cfirst_publish_year&limit=3
+1958 Things Fall Apart ['Chinua Achebe']
+1996 Things Fall Apart, notes ['John Chua']
+2016 When things fall apart ['Pema Chödrön']
+\`\`\`
+
+Open Library's data changes all the time, so your results may differ. Notice:
+
+- **\`httpx.get(url, params=...)\`** makes a GET request. Pass the query parameters as a dictionary, and httpx builds the URL correctly, **encoding** characters that aren't allowed in URLs: the spaces became \`+\` and the commas became \`%2C\`. Never glue parameters into a URL yourself.
+- **\`response.status_code\`** is the status code: 200 means it worked.
+- **\`response.json()\`** decodes the JSON body into Python dictionaries and lists (lesson 8.1). There's also \`response.text\` for the body as a string, and \`response.headers\` for the headers.
+
+To find out what an API offers and what its responses look like, read its documentation. Open Library's is at openlibrary.org/developers/api. It's also worth opening the URL in your browser, which shows the JSON, before you write any code.
+
+#### 3. When things go wrong
+
+A request can fail in two quite different ways, and a robust program handles both.
+
+**The server answers, but with an error status**, such as 404. httpx doesn't treat that as an exception by itself: you get a response with \`status_code\` 404. Call **\`raise_for_status()\`**, which raises **\`httpx.HTTPStatusError\`** for any 4xx or 5xx code, and does nothing for success:
+
+\`\`\`python
+import httpx
+
+response = httpx.get("https://openlibrary.org/isbn/0000000000000.json")
+print(response.status_code)
+response.raise_for_status()
+\`\`\`
+
+\`\`\`text
+404
+Traceback (most recent call last):
+  ...
+httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://openlibrary.org/isbn/0000000000000.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+\`\`\`
+
+**No answer arrives at all**: there's no internet connection, the server's name can't be found, or the server is too slow. These raise subclasses of **\`httpx.RequestError\`**, such as \`httpx.ConnectError\` and \`httpx.TimeoutException\`. Here's the family tree:
+
+![The httpx exception hierarchy. httpx.HTTPError is the base class. It has two branches: httpx.RequestError, raised when no response arrives, with subclasses such as ConnectError (no connection or unknown host) and TimeoutException (the server took too long); and httpx.HTTPStatusError, raised by raise_for_status when a response arrives with a 4xx or 5xx status code. The exception's response attribute holds that response.](/lesson-images/python-2-intermediate/httpx-errors.svg)
+
+**Always set a timeout.** httpx gives up after 5 seconds of silence by default, which is sensible. You can choose a different limit with \`timeout=10\`. (The older \`requests\` package waits **for ever** unless you pass a timeout, which is why programs that use it sometimes freeze.)
+
+Putting it together, a careful request looks like this:
+
+\`\`\`python
+import httpx
+
+
+def fetch_json(url, params=None):
+    """Return the decoded JSON from url, or raise a clear error."""
+    try:
+        response = httpx.get(url, params=params, timeout=10)
+        response.raise_for_status()
+    except httpx.TimeoutException:
+        raise RuntimeError(f"{url} took too long to answer") from None
+    except httpx.HTTPStatusError as error:
+        raise RuntimeError(f"{url} said {error.response.status_code}") from None
+    except httpx.RequestError as error:
+        raise RuntimeError(f"couldn't reach {url}: {error}") from None
+    return response.json()
+\`\`\`
+
+The order of the \`except\` clauses matters (lesson 5.1): \`TimeoutException\` is a kind of \`RequestError\`, so it must come first. \`from None\` hides the long httpx traceback, because the new message says everything the user needs (lesson 5.1).
+
+**Don't trust the data either.** A response that arrives with 200 can still be missing fields, or have \`null\` where you expected a number. Use \`.get()\` with defaults for anything optional, as you'll see in section 7.
+
+#### 4. Clients, headers and good manners
+
+Each \`httpx.get\` opens a new connection and closes it again. A program that makes many requests should use an **\`httpx.Client\`**, which keeps connections open and reuses them, and holds settings shared by every request:
+
+\`\`\`python
+# client.py
+import httpx
+
+with httpx.Client(
+    base_url="https://openlibrary.org",
+    headers={"User-Agent": "shelf/0.1 (community library app)"},
+    timeout=10,
+) as client:
+    for isbn in ["9780547928227", "9781400033416"]:
+        response = client.get("/api/books", params={
+            "bibkeys": f"ISBN:{isbn}", "format": "json", "jscmd": "data",
+        })
+        response.raise_for_status()
+        book = response.json()[f"ISBN:{isbn}"]
+        print(book["title"], "-", book["number_of_pages"], "pages")
+\`\`\`
+
+\`\`\`bash
+uv run python client.py
+\`\`\`
+
+\`\`\`text
+The Hobbit - 300 pages
+Beloved - 321 pages
+\`\`\`
+
+- **\`base_url\`** is put in front of every path, so \`client.get("/api/books")\` asks for \`https://openlibrary.org/api/books\`.
+- The **\`with\`** block closes the client's connections at the end, like a file.
+- The **\`User-Agent\`** header names your program. Many public APIs ask for one, so they can contact you, or at least tell programs apart, if something goes wrong.
+
+Public APIs are shared, free resources, so be polite: don't send thousands of requests in a loop, store (**cache**) answers you've already had rather than asking again, and respect a **429 Too Many Requests** response by waiting before you try again. Most APIs publish their **rate limits**: the number of requests you may make per second or per day.
+
+#### 5. Sending data
+
+To send data, use \`client.post\` (or \`put\`, \`patch\`, \`delete\`). Pass **\`json=\`** and httpx turns your dictionary into a JSON body and sets the right content-type header. Many APIs reply to a successful POST with **201 Created** and the new item:
+
+\`\`\`python
+response = client.post("/api/reviews", json={"isbn": "9781400033416", "stars": 5})
+response.raise_for_status()
+print(response.status_code, response.json()["id"])
+\`\`\`
+
+That's a made-up API, for illustration. Open Library doesn't let programs post reviews.
+
+#### 6. API keys and secrets
+
+Many APIs need a **key**: a long secret string that identifies your account, so the service can apply your limits and charge you if it's a paid service. The key is sent with each request, usually in a header such as \`Authorization: Bearer <key>\`, or as a query parameter.
+
+**A key is like a password.** Anyone who has it can use your account, and your money. So:
+
+1. **Never write a key in your code.** Code is shared, copied, and committed to Git. Bots search GitHub for leaked keys within minutes of a push.
+2. **Read it from an environment variable** (lesson 9.2):
+
+\`\`\`python
+import os
+
+import httpx
+
+api_key = os.environ.get("BOOKS_API_KEY")
+if not api_key:
+    raise SystemExit("Set the BOOKS_API_KEY environment variable first.")
+
+client = httpx.Client(
+    base_url="https://api.example.com",
+    headers={"Authorization": f"Bearer {api_key}"},
+)
+\`\`\`
+
+3. For your own computer, many projects keep such variables in a file called **\`.env\`**, which is listed in \`.gitignore\` so it's never committed, and loaded with a package such as \`python-dotenv\`.
+4. If a key is ever committed or shared by mistake, **revoke it** on the service's website straight away and make a new one. Deleting it from the code isn't enough: it's still in the Git history.
+
+\`raise SystemExit("message")\` prints the message to stderr and exits with code 1: a tidy way to stop a command-line program when a setting is missing.
+
+#### 7. Testing without the internet
+
+Tests that call a real API are **slow**, **unreliable** (they fail when the Wi-Fi does) and **unpredictable** (Open Library's data changes). They might even use up your rate limit, or cost money. So tests replace the real server with a pretend one. httpx has this built in: **\`httpx.MockTransport\`** takes a function that receives each request and returns a response, and no network is used at all:
+
+\`\`\`python
+import httpx
+
+
+def fake_open_library(request: httpx.Request) -> httpx.Response:
+    if request.url.path == "/api/books":
+        key = request.url.params["bibkeys"]
+        if key == "ISBN:9781400033416":
+            return httpx.Response(200, json={key: {
+                "title": "Beloved",
+                "authors": [{"name": "Toni Morrison"}],
+                "number_of_pages": 321,
+            }})
+        return httpx.Response(200, json={})
+    return httpx.Response(404)
+
+
+client = httpx.Client(
+    base_url="https://openlibrary.org", transport=httpx.MockTransport(fake_open_library)
+)
+response = client.get("/api/books", params={"bibkeys": "ISBN:9781400033416", "format": "json"})
+print(response.status_code, response.json()["ISBN:9781400033416"]["title"])
+print(client.get("/api/books", params={"bibkeys": "ISBN:9780000000000"}).json())
+print(client.get("/nowhere").status_code)
+\`\`\`
+
+\`\`\`text
+200 Beloved
+{}
+404
+\`\`\`
+
+The fake function looks at the **request** (its URL, path and parameters) and decides what to answer. Any code that accepts a \`Client\` can be tested this way, by giving it a client with a mock transport. That's why functions that talk to APIs should take the client as a **parameter**, rather than creating their own: it's called **dependency injection**, and it makes the code easy to test.
+
+![Testing with a mock transport. In normal use, lookup_book sends its request through an httpx.Client to the real Open Library server over the internet. In a test, lookup_book gets a client whose MockTransport passes each request to a fake function in the test file, which returns a ready-made response instantly. lookup_book's code is the same in both cases; only the client it's given is different.](/lesson-images/python-2-intermediate/mock-transport.svg)
+
+A fake can also pretend to fail, so you can test the error handling, which is hard to do with a real server:
+
+\`\`\`python
+import httpx
+
+
+def broken_network(request: httpx.Request) -> httpx.Response:
+    raise httpx.ConnectError("no internet", request=request)
+
+
+client = httpx.Client(transport=httpx.MockTransport(broken_network))
+try:
+    client.get("https://openlibrary.org/api/books")
+except httpx.RequestError as error:
+    print(type(error).__name__, "-", error)
+\`\`\`
+
+\`\`\`text
+ConnectError - no internet
+\`\`\`
+
+#### 8. shelf version 16: look a book up by its ISBN
+
+Kofi adds a module, \`openlibrary.py\`, that turns an ISBN into a book's details. It takes the client as a parameter, handles every failure, and copes with missing fields:
+
+\`\`\`python
+# src/shelf/openlibrary.py
+"""Look books up in the Open Library API."""
+
+from dataclasses import dataclass
+
+import httpx
+
+BASE_URL = "https://openlibrary.org"
+USER_AGENT = "shelf/0.1 (community library app)"
+
+
+@dataclass(frozen=True)
+class BookInfo:
+    isbn: str
+    title: str
+    authors: tuple[str, ...]
+    pages: int | None
+
+
+class OpenLibraryError(Exception):
+    """The book couldn't be looked up."""
+
+
+def make_client(**kwargs) -> httpx.Client:
+    return httpx.Client(base_url=BASE_URL, headers={"User-Agent": USER_AGENT}, timeout=10, **kwargs)
+
+
+def lookup_book(client: httpx.Client, isbn: str) -> BookInfo | None:
+    """Return the book's details, or None if Open Library doesn't know the ISBN."""
+    key = f"ISBN:{isbn}"
+    try:
+        response = client.get("/api/books", params={"bibkeys": key, "format": "json", "jscmd": "data"})
+        response.raise_for_status()
+    except httpx.HTTPStatusError as error:
+        raise OpenLibraryError(f"Open Library answered {error.response.status_code}") from None
+    except httpx.RequestError as error:
+        raise OpenLibraryError(f"couldn't reach Open Library ({type(error).__name__})") from None
+
+    data = response.json().get(key)
+    if data is None:
+        return None
+    return BookInfo(
+        isbn=isbn,
+        title=data.get("title", "Unknown title"),
+        authors=tuple(author["name"] for author in data.get("authors", [])),
+        pages=data.get("number_of_pages"),
+    )
+
+
+def fake(request: httpx.Request) -> httpx.Response:
+    key = request.url.params["bibkeys"]
+    if key == "ISBN:9780385474542":
+        return httpx.Response(200, json={key: {
+            "title": "Things Fall Apart", "authors": [{"name": "Chinua Achebe"}],
+        }})
+    if key == "ISBN:9780439023528":
+        return httpx.Response(503)
+    return httpx.Response(200, json={})
+
+
+with make_client(transport=httpx.MockTransport(fake)) as client:
+    print(lookup_book(client, "9780385474542"))
+    print(lookup_book(client, "9780000000002"))
+    try:
+        lookup_book(client, "9780439023528")
+    except OpenLibraryError as error:
+        print("Lookup failed:", error)
+\`\`\`
+
+\`\`\`text
+BookInfo(isbn='9780385474542', title='Things Fall Apart', authors=('Chinua Achebe',), pages=None)
+None
+Lookup failed: Open Library answered 503
+\`\`\`
+
+(The fake and the three calls at the end are there so you can try it. In the project, they belong in \`tests/test_openlibrary.py\`.)
+
+- **Three outcomes**, each clear to the caller: a \`BookInfo\` when the book is found, \`None\` when Open Library doesn't know the ISBN (a normal answer, not an error), and a \`OpenLibraryError\` exception when the lookup couldn't happen at all.
+- **\`.get()\` with defaults** for every field, because real records are often incomplete. This made-up record has no page count, so \`pages\` is \`None\`.
+- \`make_client(**kwargs)\` passes extra arguments through, so tests can add \`transport=...\`.
+
+In \`cli.py\`, the \`add\` command now makes the title optional. If it's left out, shelf looks it up:
+
+\`\`\`python
+def cmd_add(library: Library, args: argparse.Namespace) -> str:
+    title = args.title
+    if title is None:
+        with make_client() as client:
+            info = lookup_book(client, args.isbn)
+        if info is None:
+            raise ShelfError(f"Open Library doesn't know {args.isbn}; give the title yourself")
+        title = info.title
+    library.add(Book(args.isbn, title, args.copies))
+    return f"Added {title} (copies: {args.copies})"
+\`\`\`
+
+with \`add.add_argument("title", nargs="?", help="the title (looked up if left out)")\`, and \`main\` catching \`(ShelfError, OpenLibraryError)\` together, so a failed lookup is reported as an error with exit code 1. Now:
+
+\`\`\`bash
+uv run shelf add 9780385474542 --copies 2
+\`\`\`
+
+\`\`\`text
+Added Things Fall Apart (copies: 2)
+\`\`\`
+
+#### Your turn
+
+1. Open \`https://openlibrary.org/search.json?q=chinua+achebe&limit=2\` in your browser, and look at the JSON. Then fetch the same URL with httpx, using \`params=\`.
+2. Request a URL that doesn't exist on openlibrary.org, print the status code, then call \`raise_for_status()\` inside a \`try\`, and print the error.
+3. Set \`timeout=0.001\` on a request and catch the \`httpx.TimeoutException\`.
+4. Write a fake transport that returns 429 for the first request and 200 for the next, and write a function that retries once after a 429.
+5. Write a pytest test for \`lookup_book\` that checks a book with two authors comes back with both names, in order.
+
+#### Key points
+
+- An HTTP request has a method (GET, POST, PUT, PATCH, DELETE), a URL, query parameters, headers and sometimes a body. A response has a status code, headers and a body.
+- 2xx means success, 4xx means your request was wrong, 5xx means the server had a problem.
+- \`httpx.get(url, params={...})\` builds and encodes the URL; \`response.json()\` decodes the body.
+- \`raise_for_status()\` raises \`HTTPStatusError\` for 4xx and 5xx. No response at all raises a \`RequestError\`, such as \`ConnectError\` or \`TimeoutException\`.
+- Always have a timeout. Use \`.get()\` with defaults for fields that may be missing.
+- Use an \`httpx.Client\` with \`base_url\`, headers and a timeout for many requests; close it with \`with\`. Send a \`User-Agent\` and respect rate limits.
+- Keep API keys in environment variables (or an ignored \`.env\` file), never in code. Revoke a leaked key at once.
+- Pass the client into functions, then test them with \`httpx.MockTransport\`: fast, offline and predictable.`,
+            lecture_notes: `#### Key points
+- HTTP: method + URL + params + headers (+ body) → status + headers + body.
+- 200 OK, 201 Created, 301/302 redirect, 400, 401, 403, 404, 429, 500, 503.
+- \`httpx.get(url, params={...}, timeout=10)\`; \`.status_code\`, \`.url\`, \`.json()\`, \`.text\`, \`.headers\`.
+- \`response.raise_for_status()\` → \`httpx.HTTPStatusError\` (\`error.response.status_code\`).
+- \`httpx.RequestError\` → \`ConnectError\`, \`TimeoutException\`; catch the timeout first.
+- \`with httpx.Client(base_url=..., headers={"User-Agent": ...}, timeout=10) as client: client.get("/path")\`.
+- POST: \`client.post(path, json={...})\`.
+- Keys: \`os.environ.get("BOOKS_API_KEY")\`, \`Authorization: Bearer ...\`; \`.env\` in \`.gitignore\`; revoke leaks.
+- \`raise SystemExit("message")\` → stderr, exit code 1.
+- Tests: \`httpx.Client(transport=httpx.MockTransport(fake))\`; \`fake(request)\` returns \`httpx.Response(200, json=...)\` or raises \`httpx.ConnectError(..., request=request)\`.
+- Return \`None\` for "not found"; raise for "couldn't ask".
+
+#### Words to know
+- **Web API:** a web address that returns data for programs, usually JSON, instead of pages for people.
+- **HTTP:** the rules that browsers, programs and servers use to exchange requests and responses.
+- **HTTP method:** the kind of request, such as GET to fetch data or POST to send it.
+- **Query parameter:** a name and value added to a URL after a \`?\`.
+- **Header:** a piece of extra information sent with a request or response.
+- **Status code:** the number in a response that says how the request went, such as 200 or 404.
+- **Timeout:** how long a program waits for an answer before giving up.
+- **Rate limit:** the number of requests an API allows in a period of time.
+- **API key:** a secret string that identifies your account to an API.
+- **Mock:** a stand-in for a real component, used in tests.
+- **Dependency injection:** passing a function the objects it uses, such as a client, so they can be replaced in tests.`,
+            duration_seconds: 2100,
+            position: 1,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_10_02',
+            section_id: 'sec_pyi_10',
+            title: '10.2 Databases with SQLite, and the finished shelf',
+            type: 'article',
+            summary: 'Create tables and query them with SQL using Python’s built-in sqlite3: SELECT, WHERE, ORDER BY, aggregates, JOIN, UPDATE and DELETE. Learn why placeholders prevent SQL injection, read rows by name and use transactions. Then move shelf into SQLite, look back at what you have built, and see what comes next in Python 3.',
+            implementation_tip: 'Never build SQL with f-strings, not even for values you think are safe. Placeholders are just as easy, and they make SQL injection impossible.',
+            content: `### Databases with SQLite, and the finished shelf
+
+shelf saves its data as JSON: it reads the whole file when it starts, and writes the whole file when it's done. That works for a few hundred books. But as the library grows, it starts to creak. Every command reads and rewrites everything. Two librarians using shelf at once could overwrite each other's changes. And questions like "which members have more than two books overdue?" mean writing loops by hand. **Databases** are built to solve exactly these problems. In this final lesson you'll learn the basics of **SQL**, the language used to talk to almost every database, using **SQLite**, a complete database that comes built into Python. You'll learn the one rule that keeps databases safe from attack, move shelf onto SQLite, and then look back at the whole course and ahead to Python 3.
+
+Everything in this lesson runs in VS Code or the ReactJav sandbox.
+
+#### 1. What a database gives you
+
+A **relational database** stores data in **tables**. A table is like a spreadsheet: each **row** is one record (one book), and each **column** is one field (the ISBN, the title). Unlike a JSON file, a database:
+
+- reads and changes **just the rows you ask for**, not everything;
+- **enforces rules** you set, such as "every loan must refer to a book that exists";
+- answers complicated questions with a short query, quickly, even with millions of rows;
+- keeps data safe if a program crashes halfway through a change, and lets several programs use it at once.
+
+**SQLite** stores a whole database in a single file, and needs no server or set-up. It's in every phone, every web browser, and Python's standard library, as the **\`sqlite3\`** module. Larger systems use database servers such as **PostgreSQL**, but the SQL you learn here works on them too, with only small differences.
+
+#### 2. Connecting and creating a table
+
+You talk to the database through a **connection**. To experiment, \`":memory:"\` makes a database in memory that disappears when the program ends; give a file name, such as \`"shelf.db"\`, to keep it.
+
+\`\`\`python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("""
+    CREATE TABLE books (
+        isbn   TEXT PRIMARY KEY,
+        title  TEXT NOT NULL,
+        copies INTEGER NOT NULL DEFAULT 1 CHECK (copies > 0)
+    )
+""")
+db.execute("INSERT INTO books (isbn, title, copies) VALUES ('9781400033416', 'Beloved', 1)")
+db.execute("INSERT INTO books (isbn, title) VALUES ('9780547928227', 'The Hobbit')")
+
+for row in db.execute("SELECT isbn, title, copies FROM books"):
+    print(row)
+\`\`\`
+
+\`\`\`text
+('9781400033416', 'Beloved', 1)
+('9780547928227', 'The Hobbit', 1)
+\`\`\`
+
+The SQL commands, which are written in capitals by convention:
+
+- **\`CREATE TABLE\`** defines a table: each column has a name and a type (\`TEXT\`, \`INTEGER\`, \`REAL\` for decimals), and optional rules. **\`PRIMARY KEY\`** means the value identifies the row, so no two books may share an ISBN. **\`NOT NULL\`** means a value is required. **\`DEFAULT 1\`** fills in a value that's left out. **\`CHECK\`** rejects values that break a rule.
+- **\`INSERT INTO ... VALUES ...\`** adds a row.
+- **\`SELECT columns FROM table\`** reads rows. Each row comes back as a tuple.
+
+\`db.execute\` runs one SQL statement, and returns a **cursor**: an iterator over the result rows.
+
+The rules are enforced. Breaking one raises an exception, and the bad row isn't stored:
+
+\`\`\`python
+try:
+    db.execute("INSERT INTO books (isbn, title, copies) VALUES ('9780385474542', 'Things Fall Apart', 0)")
+except sqlite3.IntegrityError as error:
+    print("Rejected:", error)
+\`\`\`
+
+\`\`\`text
+Rejected: CHECK constraint failed: copies > 0
+\`\`\`
+
+#### 3. Asking questions with SELECT
+
+\`SELECT\` has optional parts that filter, sort and summarise:
+
+\`\`\`python
+db.execute("INSERT INTO books VALUES ('9780385474542', 'Things Fall Apart', 3)")
+db.execute("INSERT INTO books VALUES ('9780439023528', 'The Hunger Games', 2)")
+
+print(db.execute("SELECT title FROM books WHERE copies > 1 ORDER BY title").fetchall())
+print(db.execute("SELECT title, copies FROM books WHERE title LIKE 'The%' ORDER BY copies DESC").fetchall())
+print(db.execute("SELECT COUNT(*), SUM(copies), MAX(copies) FROM books").fetchone())
+\`\`\`
+
+\`\`\`text
+[('The Hunger Games',), ('Things Fall Apart',)]
+[('The Hunger Games', 2), ('The Hobbit', 1)]
+(4, 7, 3)
+\`\`\`
+
+- **\`WHERE\`** keeps only the rows that match a condition. Use \`=\`, \`<>\` (not equal), \`<\`, \`>\`, \`AND\`, \`OR\`, \`NOT\`, and **\`LIKE\`** for simple patterns, where \`%\` means "any characters".
+- **\`ORDER BY\`** sorts, and **\`DESC\`** reverses the order.
+- **\`COUNT\`**, **\`SUM\`**, **\`MAX\`**, \`MIN\` and \`AVG\` summarise many rows into one.
+- **\`fetchall()\`** gets every result row as a list, and **\`fetchone()\`** gets the next one (or \`None\`).
+
+Notice that a single-column row is still a tuple: \`('The Hunger Games',)\`.
+
+#### 4. Placeholders, and SQL injection
+
+To put a **value from your program** into SQL, **never** build the SQL with an f-string. Here's why:
+
+\`\`\`python
+def find_book_unsafe(title):
+    sql = f"SELECT isbn, title FROM books WHERE title = '{title}'"
+    return db.execute(sql).fetchall()
+
+
+print(find_book_unsafe("Beloved"))
+print(find_book_unsafe("x' OR '1'='1"))
+\`\`\`
+
+\`\`\`text
+[('9781400033416', 'Beloved')]
+[('9781400033416', 'Beloved'), ('9780547928227', 'The Hobbit'), ('9780385474542', 'Things Fall Apart'), ('9780439023528', 'The Hunger Games')]
+\`\`\`
+
+The second "title" was typed by a mischievous user. Pasted into the SQL, it makes the condition \`title = 'x' OR '1'='1'\`, which is true for every row, so the search returns the whole table. With a different input, an attacker could read the members' details, or delete the table. This is called **SQL injection**. It's one of the most common and most damaging security mistakes in real software, and it comes from building SQL out of user input.
+
+The fix is simple. Write a **placeholder**, \`?\`, in the SQL where each value goes, and pass the values separately, as a tuple:
+
+\`\`\`python
+def find_book(title):
+    return db.execute("SELECT isbn, title FROM books WHERE title = ?", (title,)).fetchall()
+
+
+print(find_book("Beloved"))
+print(find_book("x' OR '1'='1"))
+\`\`\`
+
+\`\`\`text
+[('9781400033416', 'Beloved')]
+[]
+\`\`\`
+
+The database receives the SQL and the values separately, and treats each value purely as data, never as part of the command. A title containing quotes is just a title, which no book has. Placeholders also handle quotes in real titles correctly, such as "Things I've Learned".
+
+![SQL injection and placeholders. With an f-string, the user's input x' OR '1'='1 is pasted into the SQL text, which becomes SELECT ... WHERE title = 'x' OR '1'='1', a different command that matches every row. With a placeholder, the SQL stays SELECT ... WHERE title = ? and the input is sent separately as a value, so the database compares title with the whole string and finds nothing.](/lesson-images/python-2-intermediate/sql-injection.svg)
+
+The rule: **values always go through placeholders.** (Note the comma in \`(title,)\`, which makes a tuple of one item.) There's also a named form, which is clearer when there are many values: \`WHERE title = :title\`, with a dictionary \`{"title": title}\`.
+
+To insert many rows at once, use **\`executemany\`** with a list of tuples:
+
+\`\`\`python
+loans = [
+    ("9781400033416", "AM0042", "2026-03-12"),
+    ("9780547928227", "SA0007", "2026-03-15"),
+    ("9780385474542", "AM0042", "2026-03-20"),
+]
+db.execute("CREATE TABLE loans (isbn TEXT, member TEXT, lent TEXT)")
+db.executemany("INSERT INTO loans VALUES (?, ?, ?)", loans)
+print(db.execute("SELECT COUNT(*) FROM loans").fetchone()[0])
+\`\`\`
+
+\`\`\`text
+3
+\`\`\`
+
+SQLite has no date type, so dates are stored as **ISO text** (lesson 8.2), which sorts and compares correctly.
+
+#### 5. Rows you can read by name
+
+Tuples are fine for short queries, but \`row[2]\` doesn't say much. Set the connection's **\`row_factory\`** to **\`sqlite3.Row\`**, and each row can also be read by column name:
+
+\`\`\`python
+db.row_factory = sqlite3.Row
+row = db.execute("SELECT * FROM books WHERE isbn = ?", ("9780385474542",)).fetchone()
+print(row["title"], row["copies"])
+print(dict(row))
+\`\`\`
+
+\`\`\`text
+Things Fall Apart 3
+{'isbn': '9780385474542', 'title': 'Things Fall Apart', 'copies': 3}
+\`\`\`
+
+\`SELECT *\` means every column. A \`Row\` can still be indexed and unpacked like a tuple, and \`dict(row)\` turns it into a dictionary.
+
+#### 6. Joining tables, UPDATE and DELETE
+
+Data in a relational database is split into tables that refer to each other. The \`loans\` table stores only the ISBN, not the title: the title lives in \`books\`, once. A **\`JOIN\`** combines rows from two tables where a condition matches:
+
+\`\`\`python
+query = """
+    SELECT loans.member, books.title, loans.lent
+    FROM loans JOIN books ON books.isbn = loans.isbn
+    WHERE loans.member = ?
+    ORDER BY loans.lent
+"""
+for row in db.execute(query, ("AM0042",)):
+    print(row["member"], row["title"], row["lent"])
+
+summary = """
+    SELECT member, COUNT(*) AS n FROM loans
+    GROUP BY member ORDER BY n DESC
+"""
+print([tuple(row) for row in db.execute(summary)])
+\`\`\`
+
+\`\`\`text
+AM0042 Beloved 2026-03-12
+AM0042 Things Fall Apart 2026-03-20
+[('AM0042', 2), ('SA0007', 1)]
+\`\`\`
+
+**\`GROUP BY\`** splits the rows into groups, here one per member, and \`COUNT(*)\` counts each group, much like the \`Counter\` from lesson 7.2. **\`AS n\`** names the result column.
+
+**\`UPDATE\`** changes rows and **\`DELETE\`** removes them. Both take a \`WHERE\`, and the cursor's **\`rowcount\`** tells you how many rows were affected:
+
+\`\`\`python
+cursor = db.execute("UPDATE books SET copies = copies + 1 WHERE isbn = ?", ("9781400033416",))
+print(cursor.rowcount, db.execute("SELECT copies FROM books WHERE isbn = ?", ("9781400033416",)).fetchone()[0])
+
+cursor = db.execute("DELETE FROM loans WHERE member = ? AND isbn = ?", ("SA0007", "9780547928227"))
+print(cursor.rowcount)
+\`\`\`
+
+\`\`\`text
+1 2
+1
+\`\`\`
+
+Be very careful with \`UPDATE\` and \`DELETE\`: **without a \`WHERE\`, they affect every row in the table.**
+
+#### 7. Transactions: all or nothing
+
+Lending a book can mean several changes: add a loan, perhaps update a member's record, perhaps write to a log table. If the program crashes after the first change, the database would be left half-changed. A **transaction** groups changes so that either **all** of them happen, or **none** do.
+
+In Python, changes are made inside a transaction that's only made permanent when you **commit**. The neatest way is to use the connection in a \`with\` block: it **commits** if the block finishes normally, and **rolls back** (undoes everything in it) if an exception escapes:
+
+\`\`\`python
+db.execute("CREATE TABLE counts (isbn TEXT PRIMARY KEY, times_lent INTEGER)")
+db.execute("INSERT INTO counts VALUES ('9780439023528', 0)")
+db.commit()
+
+try:
+    with db:
+        db.execute("UPDATE counts SET times_lent = times_lent + 1 WHERE isbn = ?", ("9780439023528",))
+        db.execute("INSERT INTO loans VALUES (?, ?, ?)", ("9780439023528", "TO0001", "2026-03-21"))
+        raise RuntimeError("the printer jammed")
+except RuntimeError as error:
+    print("Failed:", error)
+
+print(db.execute("SELECT times_lent FROM counts").fetchone()[0])
+print(db.execute("SELECT COUNT(*) FROM loans WHERE member = 'TO0001'").fetchone()[0])
+\`\`\`
+
+\`\`\`text
+Failed: the printer jammed
+0
+0
+\`\`\`
+
+Both changes were undone, so the count and the loans still agree. Remember: **with a file database, changes you don't commit are lost** when the program ends. \`with db:\` commits for you; otherwise call \`db.commit()\`. (The \`with\` block commits or rolls back, but doesn't close the connection; call \`db.close()\` when you've finished, or use \`contextlib.closing\`.)
+
+#### 8. shelf version 17: the library in SQLite
+
+Kofi's final step moves shelf's storage into SQLite. Because the rest of shelf works with \`Book\` and \`Loan\` objects, only the storage module needs to change; the commands and tests carry on as before. The new \`Store\` class creates the tables if needed, turns rows into objects and back, and makes each lending a transaction:
+
+\`\`\`python
+"""shelf version 17: the library stored in SQLite."""
+
+import sqlite3
+from dataclasses import dataclass
+from datetime import date, timedelta
+
+LOAN_DAYS = 14
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS books (
+    isbn   TEXT PRIMARY KEY,
+    title  TEXT NOT NULL,
+    copies INTEGER NOT NULL CHECK (copies > 0)
+);
+CREATE TABLE IF NOT EXISTS loans (
+    id     INTEGER PRIMARY KEY,
+    isbn   TEXT NOT NULL REFERENCES books (isbn),
+    member TEXT NOT NULL,
+    lent   TEXT NOT NULL
+);
+"""
+
+
+class ShelfError(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class Book:
+    isbn: str
+    title: str
+    copies: int = 1
+
+
+@dataclass(frozen=True)
+class Loan:
+    isbn: str
+    member: str
+    lent: date
+
+    @property
+    def due(self) -> date:
+        return self.lent + timedelta(days=LOAN_DAYS)
+
+
+class Store:
+    def __init__(self, path: str) -> None:
+        self.db = sqlite3.connect(path)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys = ON")
+        self.db.executescript(SCHEMA)
+
+    def add(self, book: Book) -> None:
+        with self.db:
+            self.db.execute(
+                "INSERT INTO books (isbn, title, copies) VALUES (:isbn, :title, :copies)"
+                " ON CONFLICT (isbn) DO UPDATE SET copies = copies + excluded.copies",
+                {"isbn": book.isbn, "title": book.title, "copies": book.copies},
+            )
+
+    def available(self, isbn: str) -> int:
+        row = self.db.execute(
+            "SELECT books.copies - COUNT(loans.id) AS free"
+            " FROM books LEFT JOIN loans ON loans.isbn = books.isbn"
+            " WHERE books.isbn = ? GROUP BY books.isbn",
+            (isbn,),
+        ).fetchone()
+        if row is None:
+            raise ShelfError(f"no book with ISBN {isbn}")
+        return row["free"]
+
+    def lend(self, isbn: str, member: str, today: date) -> Loan:
+        with self.db:
+            if self.available(isbn) < 1:
+                raise ShelfError(f"no copies of {isbn} left")
+            self.db.execute(
+                "INSERT INTO loans (isbn, member, lent) VALUES (?, ?, ?)",
+                (isbn, member, today.isoformat()),
+            )
+        return Loan(isbn, member, today)
+
+    def overdue(self, today: date) -> list[tuple[str, str, int]]:
+        cutoff = (today - timedelta(days=LOAN_DAYS)).isoformat()
+        rows = self.db.execute(
+            "SELECT loans.member, books.title, loans.lent"
+            " FROM loans JOIN books ON books.isbn = loans.isbn"
+            " WHERE loans.lent < ? ORDER BY loans.lent",
+            (cutoff,),
+        )
+        return [
+            (r["member"], r["title"], (today - date.fromisoformat(r["lent"])).days - LOAN_DAYS)
+            for r in rows
+        ]
+
+
+store = Store(":memory:")
+store.add(Book("9781400033416", "Beloved"))
+store.add(Book("9780547928227", "The Hobbit", 2))
+store.add(Book("9780547928227", "The Hobbit", 1))
+print("Hobbit copies free:", store.available("9780547928227"))
+
+store.lend("9781400033416", "AM0042", date(2026, 3, 1))
+store.lend("9780547928227", "SA0007", date(2026, 3, 10))
+store.lend("9780547928227", "AM0042", date(2026, 3, 20))
+for problem in [("9781400033416", "PR0013"), ("9780000000000", "PR0013")]:
+    try:
+        store.lend(*problem, date(2026, 3, 21))
+    except ShelfError as error:
+        print("Refused:", error)
+
+for member, title, days in store.overdue(date(2026, 3, 28)):
+    print(f"{member}: {title}, {days} days overdue")
+\`\`\`
+
+\`\`\`text
+Hobbit copies free: 3
+Refused: no copies of 9781400033416 left
+Refused: no book with ISBN 9780000000000
+AM0042: Beloved, 13 days overdue
+SA0007: The Hobbit, 4 days overdue
+\`\`\`
+
+What's new here:
+
+- **\`executescript\`** runs several SQL statements at once, and **\`CREATE TABLE IF NOT EXISTS\`** makes the set-up safe to run every time shelf starts.
+- **\`REFERENCES books (isbn)\`** is a **foreign key**: a loan must refer to a book that exists. SQLite only checks foreign keys after **\`PRAGMA foreign_keys = ON\`**, so shelf switches them on for each connection.
+- **\`INTEGER PRIMARY KEY\`** makes SQLite number the loans automatically.
+- **\`ON CONFLICT ... DO UPDATE\`** is an **upsert**: adding a book that already exists adds to its copies, instead of failing. \`excluded.copies\` means "the value that was being inserted".
+- **\`LEFT JOIN\`** keeps books that have no loans at all, so a book with every copy on the shelf still appears in \`available\`.
+- **\`lend\`** checks and inserts inside one \`with self.db:\` transaction, so the check and the change happen together.
+- \`overdue\` lets the database do the filtering, joining and sorting, with the cut-off date passed as a placeholder.
+
+To keep the data, pass a file name: \`Store("shelf.db")\`. You can look inside the file with a free tool such as **DB Browser for SQLite**, or the SQLite extension for VS Code.
+
+#### 9. What you've built
+
+Look at how far shelf has come since Module 1. The same small library app has grown, a lesson at a time, into a real piece of software:
+
+| Module | What shelf gained |
+| --- | --- |
+| 1 | Comprehensions, unpacking and Ruff-clean, Pythonic code |
+| 2 | Flexible functions, decorators and type hints checked by Pyright |
+| 3–4 | \`Book\`, \`Member\` and \`Library\` classes; properties, dataclasses and enums |
+| 5 | Its own exceptions, logging, and the debugger to find problems |
+| 6 | A pytest suite with fixtures, parametrised tests and coverage |
+| 7 | Lazy pipelines over the loan history, and statistics with the standard library |
+| 8 | Real dates and time zones, JSON and CSV files, and validated input |
+| 9 | A package and a uv project, with a command-line interface |
+| 10 | Book details from a web API, and a SQLite database |
+
+More important than shelf itself are the habits you've built along the way: splitting a problem into small functions and classes, naming things clearly, handling errors on purpose, writing tests, checking your code with tools, and reading documentation. Those are what make someone a programmer, in any language.
+
+#### 10. Where next: Python 3
+
+**Python 3: Advanced** builds on everything in this course. It covers:
+
+- **How Python works**: the object model, memory, and what really happens when code runs.
+- **Advanced functions**: decorators that take arguments, writing your own context managers, and descriptors.
+- **Metaprogramming**: code that inspects and creates other code.
+- **Typing in depth**: generics, protocols and typed dictionaries.
+- **Concurrency and async**: doing several things at once with threads, processes and \`asyncio\`.
+- **Performance**: measuring and speeding up slow code.
+- **Data and AI**: NumPy, pandas, matplotlib and scikit-learn, the tools behind data science and machine learning.
+- **Shipping**: publishing packages to PyPI, GitHub Actions, Docker and security.
+- A final **FastAPI** project: a web API of your own.
+
+Before you start it, make something of your own with what you've learned in this course. Pick a small problem from your own life, a club, a hobby or a job, and build a tool for it: a package, a command-line interface, tests, and data saved in SQLite. Nothing teaches like a project that's yours.
+
+#### Your turn
+
+1. Create a \`members\` table with a code (the primary key), a name and a join date, add three members, and list them in order of joining.
+2. Write a query with \`JOIN\` that lists each loan with the member's name instead of their code.
+3. Try the SQL injection example against your own \`find_member\` function, first with an f-string and then with a placeholder.
+4. Add a \`give_back(isbn, member)\` method to \`Store\` that deletes the loan, and raises \`ShelfError\` if \`rowcount\` is 0.
+5. Use \`GROUP BY\` to find each member's number of loans, and show only those with two or more, using \`HAVING COUNT(*) >= 2\`.
+
+#### Key points
+
+- A relational database stores rows in tables with typed columns and rules: \`PRIMARY KEY\`, \`NOT NULL\`, \`DEFAULT\`, \`CHECK\`, and foreign keys with \`REFERENCES\`.
+- \`sqlite3.connect("file.db")\` (or \`":memory:"\`) gives a connection; \`execute\` runs SQL and returns a cursor; \`fetchone\`/\`fetchall\` read results.
+- \`SELECT ... FROM ... WHERE ... ORDER BY\`, with \`COUNT\`, \`SUM\`, \`GROUP BY\` and \`JOIN\`, answers questions. \`INSERT\`, \`UPDATE\` and \`DELETE\` change data; always give \`UPDATE\` and \`DELETE\` a \`WHERE\`.
+- **Always pass values through placeholders** (\`?\` or \`:name\`). Never build SQL with f-strings: that causes SQL injection.
+- \`row_factory = sqlite3.Row\` lets you read columns by name.
+- \`with db:\` makes a transaction: it commits on success and rolls back on an exception. Uncommitted changes are lost.
+- Store dates as ISO text. Turn on foreign keys with \`PRAGMA foreign_keys = ON\`.
+- Keep storage in its own module, so the rest of the program doesn't care whether data lives in JSON or a database.`,
+            lecture_notes: `#### Key points
+- Tables, rows, columns; \`TEXT\`, \`INTEGER\`, \`REAL\`; \`PRIMARY KEY\`, \`NOT NULL\`, \`DEFAULT\`, \`CHECK\`, \`REFERENCES\`.
+- \`db = sqlite3.connect(":memory:")\` / \`"shelf.db"\`; \`db.execute(sql, params)\`; \`executemany\`; \`executescript\`.
+- \`CREATE TABLE IF NOT EXISTS\`; \`INSERT INTO t (cols) VALUES (?, ?)\`; \`SELECT ... WHERE ... ORDER BY ... DESC\`; \`LIKE 'The%'\`.
+- \`COUNT(*)\`, \`SUM\`, \`MAX\`, \`GROUP BY\`, \`AS\`, \`HAVING\`; \`JOIN ... ON\`; \`LEFT JOIN\` keeps unmatched rows.
+- \`UPDATE ... SET ... WHERE\`; \`DELETE FROM ... WHERE\`; \`cursor.rowcount\`.
+- Placeholders: \`WHERE title = ?\`, \`(title,)\`; or \`:title\` with a dict. Never f-strings → SQL injection.
+- \`db.row_factory = sqlite3.Row\`; \`row["title"]\`; \`dict(row)\`.
+- \`with db:\` commit or roll back; \`db.commit()\`; \`db.close()\`.
+- \`sqlite3.IntegrityError\` for broken rules; \`PRAGMA foreign_keys = ON\`.
+- Upsert: \`ON CONFLICT (isbn) DO UPDATE SET copies = copies + excluded.copies\`.
+
+#### Words to know
+- **Database:** an organised store of data that programs can query and change safely.
+- **Relational database:** a database that stores data in tables that refer to each other.
+- **SQL:** Structured Query Language, the language for defining, querying and changing relational databases.
+- **SQLite:** a small database stored in a single file, built into Python as \`sqlite3\`.
+- **Table:** a set of rows that all have the same columns.
+- **Primary key:** the column whose value identifies each row uniquely.
+- **Foreign key:** a column whose value must match the primary key of a row in another table.
+- **Query:** a request to a database for data, usually a \`SELECT\` statement.
+- **Join:** combining rows from two tables where a condition matches.
+- **SQL injection:** an attack in which user input changes the meaning of an SQL command.
+- **Placeholder:** a marker such as \`?\` in SQL, where a value is supplied separately and safely.
+- **Transaction:** a group of changes that either all happen or none do.
+- **Commit:** making a transaction's changes permanent.
+- **Rollback:** undoing a transaction's changes.
+- **Upsert:** inserting a row, or updating it if it already exists.`,
+            duration_seconds: 2100,
+            position: 2,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_10_03',
+            section_id: 'sec_pyi_10',
+            title: '10.3 Practice lab: APIs, databases and your final project',
+            type: 'article',
+            summary: 'Nine exercises and a final project: status codes, spotting SQL injection, predicting queries, a tested search function, retrying with exponential backoff, members in a database, proving foreign keys, caching an API in SQLite and importing a CSV in one transaction. Then build a tool of your own that uses the whole course.',
+            implementation_tip: 'For your final project, choose a problem you really have. You will make better decisions, and finish it, when you are the person who will use it.',
+            content: `### Practice lab: APIs, databases and your final project
+
+This last lab practises the skills from Module 10: calling web APIs with httpx, handling their failures, testing them with a mock transport, and storing and querying data with SQLite. The final exercise is a project that brings the whole course together.
+
+The httpx exercises use \`httpx.MockTransport\`, so they don't need the internet and always give the same results. Do them in VS Code, with httpx installed (\`uv add httpx\`). The SQLite exercises also run in the ReactJav sandbox. Try each exercise before you look at the solutions at the end.
+
+#### Warm-up
+
+**Exercise 1: Read the status.** For each status code, say whether it's a success, a problem with your request, or a problem with the server, and whether retrying the same request later might help: 200, 201, 400, 401, 404, 429, 500, 503.
+
+**Exercise 2: Spot the injection.** Which of these four lines are open to SQL injection? Rewrite the unsafe ones safely.
+
+\`\`\`python
+db.execute(f"SELECT * FROM members WHERE code = '{code}'")
+db.execute("SELECT * FROM members WHERE code = ?", (code,))
+db.execute("SELECT * FROM members WHERE code = '%s'" % code)
+db.execute("SELECT * FROM members WHERE joined > :day", {"day": day})
+\`\`\`
+
+**Exercise 3: Predict the query.** Given this table, predict the output of each query, then check.
+
+\`\`\`python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE visits (member TEXT, day TEXT, minutes INTEGER)")
+db.executemany("INSERT INTO visits VALUES (?, ?, ?)", [
+    ("AM0042", "2026-03-02", 45), ("SA0007", "2026-03-02", 20),
+    ("AM0042", "2026-03-09", 30), ("TO0001", "2026-03-10", 90),
+    ("SA0007", "2026-03-16", 25),
+])
+
+print(db.execute("SELECT COUNT(*) FROM visits WHERE minutes >= 30").fetchone())
+print(db.execute("SELECT member, SUM(minutes) FROM visits GROUP BY member ORDER BY member").fetchall())
+print(db.execute("SELECT DISTINCT day FROM visits ORDER BY day DESC LIMIT 2").fetchall())
+\`\`\`
+
+*Hint:* \`DISTINCT\` removes repeated rows, and \`LIMIT 2\` keeps only the first two.
+
+#### Core
+
+**Exercise 4: A tested API function.** Write \`search_titles(client, query, limit=5)\` that calls Open Library's \`/search.json\` with the parameters \`q\`, \`fields=title,first_publish_year\` and \`limit\`, and returns a list of strings such as \`"Things Fall Apart (1958)"\`. Books without a year should show \`"(year unknown)"\`. Test it with this fake:
+
+\`\`\`python
+import httpx
+
+
+def fake_search(request: httpx.Request) -> httpx.Response:
+    assert request.url.path == "/search.json"
+    if request.url.params["q"] == "achebe":
+        return httpx.Response(200, json={"docs": [
+            {"title": "Things Fall Apart", "first_publish_year": 1958},
+            {"title": "Arrow of God", "first_publish_year": 1964},
+            {"title": "Collected Essays"},
+        ]})
+    return httpx.Response(200, json={"docs": []})
+\`\`\`
+
+\`\`\`text
+['Things Fall Apart (1958)', 'Arrow of God (1964)', 'Collected Essays (year unknown)']
+[]
+\`\`\`
+
+**Exercise 5: Try again.** Public APIs sometimes answer 503 or 429 when they're busy. Write \`get_with_retry(client, url, attempts=3, wait=0.5)\` that retries on those two codes and on timeouts, waiting a little longer each time (0.5 s, then 1 s, then 2 s: this is called **exponential backoff**), and gives up by raising the last error. Test it with a fake that fails twice and then succeeds, passing \`wait=0\` so the test is quick.
+
+\`\`\`text
+Attempt 1: 503
+Attempt 2: 503
+Attempt 3: 200
+{'ok': True}
+\`\`\`
+
+*Hint:* a list or a counter defined outside the fake function can make it answer differently each time.
+
+**Exercise 6: Members in the database.** Create a \`members\` table (\`code\` as the primary key, \`name\`, \`joined\` as ISO text) and a \`loans\` table with a foreign key to it. Then write a function \`top_borrowers(db, n)\` that returns the names of the \`n\` members with the most loans, with the number, using \`JOIN\`, \`GROUP BY\` and \`ORDER BY\`.
+
+\`\`\`text
+[('Amara Okafor', 3), ('Sade Bello', 2)]
+\`\`\`
+
+**Exercise 7: Prove the foreign key.** With foreign keys turned on, show that inserting a loan for a member who doesn't exist raises \`sqlite3.IntegrityError\`, and that without \`PRAGMA foreign_keys = ON\` the same insert is quietly accepted.
+
+\`\`\`text
+With foreign keys: FOREIGN KEY constraint failed
+Without: accepted, which is why shelf turns them on
+\`\`\`
+
+#### Challenge
+
+**Exercise 8: Cache the API in the database.** Looking a book up over the internet is slow and uses the API's rate limit. Write \`cached_title(db, client, isbn)\` that first looks in a \`lookups\` table; only if the ISBN isn't there does it call Open Library (via the client), store the answer, and return it. Use a fake transport that counts its requests, to prove the second lookup of the same ISBN doesn't make a request.
+
+\`\`\`text
+Things Fall Apart
+Things Fall Apart
+Requests made: 1
+\`\`\`
+
+**Exercise 9: Import a CSV into SQLite.** Read a CSV of books (lesson 8.1) and insert every row into the \`books\` table in **one transaction**, using \`executemany\`. If any row is invalid (for example 0 copies), nothing at all should be imported. Show both cases.
+
+\`\`\`text
+Imported 3 books
+Import failed (CHECK constraint failed: copies > 0); the table still has 3 books
+\`\`\`
+
+**Exercise 10: Your final project.** Choose a small problem from your own life (a club's membership, a sports team's results, a recipe collection, a shop's stock) and build a command-line tool for it, using what you've learned in this course:
+
+- a uv project with the src layout, with a package split into modules (Module 9);
+- dataclasses for the main records, with type hints that Pyright accepts (Modules 2 to 4);
+- an \`argparse\` interface with at least three subcommands and proper exit codes (Module 9);
+- data stored in SQLite, with placeholders everywhere and transactions for changes (Module 10);
+- its own exceptions, and clear messages on stderr (Module 5);
+- a pytest suite using fixtures and \`tmp_path\`, with coverage of at least 80% (Module 6);
+- clean results from \`ruff check\` and \`ruff format\` (Module 1).
+
+If your idea needs data from the internet, add an API with httpx, and test it with \`MockTransport\`. There's no solution for this exercise: it's yours.
+
+---
+
+#### Solutions
+
+Solutions are one way to do it. If yours gives the same results and is clear, it's fine.
+
+**Exercise 1.**
+
+| Code | Meaning | Retry later? |
+| --- | --- | --- |
+| 200 OK | Success | No need |
+| 201 Created | Success: something new was made | No need |
+| 400 Bad Request | Your request was wrong | No: fix the request |
+| 401 Unauthorized | Missing or wrong API key | No: fix the key |
+| 404 Not Found | Nothing at that URL | No (unless it's about to be created) |
+| 429 Too Many Requests | You've hit the rate limit | Yes, after waiting |
+| 500 Internal Server Error | The server failed | Perhaps |
+| 503 Service Unavailable | The server is busy or down | Yes, after waiting |
+
+429 is the odd one out: it's a 4xx code, but the request itself was fine; it was just sent too often.
+
+**Exercise 2.** The first and third lines are unsafe: both paste \`code\` into the SQL text, the first with an f-string and the third with the old \`%\` formatting. A code such as \`x' OR '1'='1\` would match every member. The second and fourth use placeholders and are safe. The fixes:
+
+\`\`\`python
+db.execute("SELECT * FROM members WHERE code = ?", (code,))
+db.execute("SELECT * FROM members WHERE code = :code", {"code": code})
+\`\`\`
+
+**Exercise 3.**
+
+\`\`\`python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE visits (member TEXT, day TEXT, minutes INTEGER)")
+db.executemany("INSERT INTO visits VALUES (?, ?, ?)", [
+    ("AM0042", "2026-03-02", 45), ("SA0007", "2026-03-02", 20),
+    ("AM0042", "2026-03-09", 30), ("TO0001", "2026-03-10", 90),
+    ("SA0007", "2026-03-16", 25),
+])
+
+print(db.execute("SELECT COUNT(*) FROM visits WHERE minutes >= 30").fetchone())
+print(db.execute("SELECT member, SUM(minutes) FROM visits GROUP BY member ORDER BY member").fetchall())
+print(db.execute("SELECT DISTINCT day FROM visits ORDER BY day DESC LIMIT 2").fetchall())
+\`\`\`
+
+\`\`\`text
+(3,)
+[('AM0042', 75), ('SA0007', 45), ('TO0001', 90)]
+[('2026-03-16',), ('2026-03-10',)]
+\`\`\`
+
+Three visits lasted 30 minutes or more (45, 30 and 90). The ISO dates sort correctly as text, so \`ORDER BY day DESC\` puts the latest first.
+
+**Exercise 4.**
+
+\`\`\`python
+import httpx
+
+
+def search_titles(client: httpx.Client, query: str, limit: int = 5) -> list[str]:
+    response = client.get("/search.json", params={
+        "q": query, "fields": "title,first_publish_year", "limit": limit,
+    })
+    response.raise_for_status()
+    results = []
+    for doc in response.json().get("docs", []):
+        year = doc.get("first_publish_year", "year unknown")
+        results.append(f"{doc.get('title', 'Untitled')} ({year})")
+    return results
+
+
+def fake_search(request: httpx.Request) -> httpx.Response:
+    assert request.url.path == "/search.json"
+    if request.url.params["q"] == "achebe":
+        return httpx.Response(200, json={"docs": [
+            {"title": "Things Fall Apart", "first_publish_year": 1958},
+            {"title": "Arrow of God", "first_publish_year": 1964},
+            {"title": "Collected Essays"},
+        ]})
+    return httpx.Response(200, json={"docs": []})
+
+
+client = httpx.Client(base_url="https://openlibrary.org", transport=httpx.MockTransport(fake_search))
+print(search_titles(client, "achebe"))
+print(search_titles(client, "zzzz"))
+\`\`\`
+
+\`\`\`text
+['Things Fall Apart (1958)', 'Arrow of God (1964)', 'Collected Essays (year unknown)']
+[]
+\`\`\`
+
+The \`assert\` in the fake checks the request as well as answering it: if \`search_titles\` asked for the wrong path, the test would fail. In a pytest file, each \`print\` becomes an \`assert search_titles(...) == [...]\`.
+
+**Exercise 5.**
+
+\`\`\`python
+import time
+
+import httpx
+
+RETRY_CODES = {429, 503}
+
+
+def get_with_retry(client, url, attempts=3, wait=0.5):
+    for attempt in range(1, attempts + 1):
+        try:
+            response = client.get(url)
+        except httpx.TimeoutException:
+            if attempt == attempts:
+                raise
+        else:
+            print(f"Attempt {attempt}: {response.status_code}")
+            if response.status_code not in RETRY_CODES or attempt == attempts:
+                response.raise_for_status()
+                return response
+        time.sleep(wait * 2 ** (attempt - 1))
+    raise AssertionError("unreachable")
+
+
+def fake_from(codes):
+    """A fake server that answers with each status code in turn."""
+    answers = list(codes)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        code = answers.pop(0)
+        return httpx.Response(code, json={"ok": True} if code == 200 else None)
+
+    return httpx.MockTransport(handler)
+
+
+client = httpx.Client(transport=fake_from([503, 503, 200]))
+print(get_with_retry(client, "https://example.org/status", wait=0).json())
+
+client = httpx.Client(transport=fake_from([503, 404, 200]))
+try:
+    get_with_retry(client, "https://example.org/status", wait=0)
+except httpx.HTTPStatusError as error:
+    print("Gave up:", error.response.status_code)
+\`\`\`
+
+\`\`\`text
+Attempt 1: 503
+Attempt 2: 503
+Attempt 3: 200
+{'ok': True}
+Attempt 1: 503
+Attempt 2: 404
+Gave up: 404
+\`\`\`
+
+- A timeout is caught and retried, unless it was the last attempt, when the bare \`raise\` passes it on.
+- When a response arrives, the \`else\` block decides: any code that isn't worth retrying (including success), or any code at all on the last attempt, goes through \`raise_for_status()\`, which raises for errors and does nothing for success.
+- The waits double each time: \`wait * 2 ** (attempt - 1)\` gives 0.5, 1 and 2 seconds.
+
+The second test matters as much as the first. A tempting shortcut is to call \`raise_for_status()\` inside the \`try\` and catch \`HTTPStatusError\` to retry, but that would retry a 404 too, which can never succeed. Testing the "shouldn't retry" case is what catches that mistake. \`fake_from\` is a closure (lesson 2.2) that gives each test its own list of answers. Packages such as \`tenacity\` and \`stamina\` provide well-tested retry logic, if you'd rather not write your own.
+
+**Exercise 6.**
+
+\`\`\`python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys = ON")
+db.executescript("""
+    CREATE TABLE members (
+        code   TEXT PRIMARY KEY,
+        name   TEXT NOT NULL,
+        joined TEXT NOT NULL
+    );
+    CREATE TABLE loans (
+        id     INTEGER PRIMARY KEY,
+        member TEXT NOT NULL REFERENCES members (code),
+        isbn   TEXT NOT NULL
+    );
+""")
+with db:
+    db.executemany("INSERT INTO members VALUES (?, ?, ?)", [
+        ("AM0042", "Amara Okafor", "2025-09-01"),
+        ("SA0007", "Sade Bello", "2025-11-15"),
+        ("TO0001", "Tomi Adeyemi", "2026-01-10"),
+    ])
+    db.executemany("INSERT INTO loans (member, isbn) VALUES (?, ?)", [
+        ("AM0042", "9781400033416"), ("SA0007", "9780547928227"),
+        ("AM0042", "9780385474542"), ("AM0042", "9780439023528"),
+        ("SA0007", "9780007200283"), ("TO0001", "9780141439518"),
+    ])
+
+
+def top_borrowers(db, n):
+    return db.execute(
+        "SELECT members.name, COUNT(*) AS loans"
+        " FROM loans JOIN members ON members.code = loans.member"
+        " GROUP BY members.code ORDER BY loans DESC, members.name LIMIT ?",
+        (n,),
+    ).fetchall()
+
+
+print(top_borrowers(db, 2))
+\`\`\`
+
+\`\`\`text
+[('Amara Okafor', 3), ('Sade Bello', 2)]
+\`\`\`
+
+\`ORDER BY loans DESC, members.name\` sorts by the number of loans, and breaks ties by name, so the result is always the same. Even \`LIMIT\` takes a placeholder.
+
+**Exercise 7.**
+
+\`\`\`python
+import sqlite3
+
+for foreign_keys in [True, False]:
+    db = sqlite3.connect(":memory:")
+    if foreign_keys:
+        db.execute("PRAGMA foreign_keys = ON")
+    db.execute("CREATE TABLE members (code TEXT PRIMARY KEY)")
+    db.execute("CREATE TABLE loans (member TEXT REFERENCES members (code))")
+    try:
+        db.execute("INSERT INTO loans VALUES ('XX9999')")
+        print("Without: accepted, which is why shelf turns them on")
+    except sqlite3.IntegrityError as error:
+        print("With foreign keys:", error)
+\`\`\`
+
+\`\`\`text
+With foreign keys: FOREIGN KEY constraint failed
+Without: accepted, which is why shelf turns them on
+\`\`\`
+
+SQLite leaves foreign keys off by default, to stay compatible with very old databases. The setting applies to one connection, so it has to be turned on every time you connect.
+
+**Exercise 8.**
+
+\`\`\`python
+import sqlite3
+
+import httpx
+
+requests_made = 0
+
+
+def fake_open_library(request: httpx.Request) -> httpx.Response:
+    global requests_made
+    requests_made += 1
+    key = request.url.params["bibkeys"]
+    return httpx.Response(200, json={key: {"title": "Things Fall Apart"}})
+
+
+def cached_title(db, client, isbn):
+    row = db.execute("SELECT title FROM lookups WHERE isbn = ?", (isbn,)).fetchone()
+    if row:
+        return row[0]
+    key = f"ISBN:{isbn}"
+    response = client.get("/api/books", params={"bibkeys": key, "format": "json", "jscmd": "data"})
+    response.raise_for_status()
+    title = response.json().get(key, {}).get("title")
+    if title is not None:
+        with db:
+            db.execute("INSERT INTO lookups VALUES (?, ?)", (isbn, title))
+    return title
+
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE lookups (isbn TEXT PRIMARY KEY, title TEXT NOT NULL)")
+client = httpx.Client(base_url="https://openlibrary.org", transport=httpx.MockTransport(fake_open_library))
+
+print(cached_title(db, client, "9780385474542"))
+print(cached_title(db, client, "9780385474542"))
+print("Requests made:", requests_made)
+\`\`\`
+
+\`\`\`text
+Things Fall Apart
+Things Fall Apart
+Requests made: 1
+\`\`\`
+
+Only successful answers are stored, so a book that wasn't found is looked up again next time, in case it has been added since. A real cache would usually also store when each answer was fetched, and look again after some weeks, because the data can change.
+
+**Exercise 9.**
+
+\`\`\`python
+import csv
+import io
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE books (isbn TEXT PRIMARY KEY, title TEXT NOT NULL,"
+           " copies INTEGER NOT NULL CHECK (copies > 0))")
+
+
+def import_books(db, csv_file):
+    rows = [(r["isbn"], r["title"], int(r["copies"])) for r in csv.DictReader(csv_file)]
+    with db:
+        db.executemany("INSERT INTO books VALUES (?, ?, ?)", rows)
+    return len(rows)
+
+
+good = io.StringIO(
+    "isbn,title,copies\\n"
+    "9781400033416,Beloved,1\\n"
+    "9780547928227,The Hobbit,2\\n"
+    '9780007200283,"Half of a Yellow Sun, a novel",1\\n'
+)
+bad = io.StringIO(
+    "isbn,title,copies\\n"
+    "9780439023528,The Hunger Games,2\\n"
+    "9780141439518,Pride and Prejudice,0\\n"
+)
+
+print(f"Imported {import_books(db, good)} books")
+try:
+    import_books(db, bad)
+except sqlite3.IntegrityError as error:
+    count = db.execute("SELECT COUNT(*) FROM books").fetchone()[0]
+    print(f"Import failed ({error}); the table still has {count} books")
+\`\`\`
+
+\`\`\`text
+Imported 3 books
+Import failed (CHECK constraint failed: copies > 0); the table still has 3 books
+\`\`\`
+
+**\`io.StringIO\`** makes a string behave like an open file, which is handy for trying out code that reads files. The Hunger Games was inserted before the bad row was reached, but the transaction rolled it back, so the import is all or nothing. Without \`with db:\`, the library would be left with half an import, and no record of which half.
+
+**Exercise 10.** There's no single solution: build it, test it, and be proud of it. When it's finished, put it on GitHub with a README: it's the beginning of your portfolio, and you'll make it even better in Python 3.`,
+            lecture_notes: `#### Key points
+- 4xx errors need a changed request; 429, 503 and timeouts are worth retrying after a wait.
+- f-strings and \`%\` formatting in SQL allow injection; \`?\` and \`:name\` placeholders don't.
+- \`DISTINCT\` removes repeated rows; \`LIMIT n\` keeps the first n; ISO dates sort correctly.
+- Test API code with a fake that both checks the request and returns the response.
+- Exponential backoff: wait 0.5 s, 1 s, 2 s...; retry only what can succeed later, and test the cases that shouldn't retry.
+- \`ORDER BY count DESC, name\` gives a stable order; \`LIMIT ?\` accepts a placeholder.
+- Foreign keys are off in SQLite unless \`PRAGMA foreign_keys = ON\` is run on each connection.
+- A database table makes a simple, lasting cache for API answers.
+- \`executemany\` inside \`with db:\` imports all rows or none.
+- \`io.StringIO\` turns a string into a file-like object for testing.
+
+#### Words to know
+- **Exponential backoff:** waiting longer after each failed attempt, often doubling the wait each time.
+- **Cache:** a store of answers already fetched, so they don't have to be fetched again.
+- **Portfolio:** a collection of your own projects that shows what you can do.`,
+            duration_seconds: 2700,
+            position: 3,
+            is_free_preview: false,
+            is_completed: false,
+          },
+          {
+            id: 'les_pyi_10_04',
+            section_id: 'sec_pyi_10',
+            title: '10.4 Module 10 quiz',
+            type: 'quiz',
+            summary: 'Five questions on web APIs and databases. You need 4 out of 5 (70%) to pass, and you can retake the quiz as often as you like.',
+            duration_seconds: 420,
+            position: 4,
+            is_free_preview: false,
+            is_completed: false,
+            quiz_questions: [
+              {
+                id: 'q_pyi_46',
+                lesson_id: 'les_pyi_10_04',
+                question: 'What does response.raise_for_status() do?',
+                options: [
+                  'Raises an error if the status code is 4xx or 5xx',
+                  'Sends the request again until it succeeds',
+                  'Prints the status code and all of the response headers',
+                  'Changes the status code of the response to 200',
+                ],
+                position: 1,
+              },
+              {
+                id: 'q_pyi_47',
+                lesson_id: 'les_pyi_10_04',
+                question: 'Where should an API key be kept?',
+                options: [
+                  'In a comment at the top of the main file',
+                  'In an environment variable, never in the code',
+                  'In the README, so others can use it easily',
+                  'In the project’s pyproject.toml settings file',
+                ],
+                position: 2,
+              },
+              {
+                id: 'q_pyi_48',
+                lesson_id: 'les_pyi_10_04',
+                question: 'Why test API code with httpx.MockTransport?',
+                options: [
+                  'It makes the real API respond more quickly',
+                  'It checks that the API’s documentation is correct',
+                  'Tests run offline, fast, and with predictable data',
+                  'It is the only way to send any request at all with httpx',
+                ],
+                position: 3,
+              },
+              {
+                id: 'q_pyi_49',
+                lesson_id: 'les_pyi_10_04',
+                question: 'Which line is safe from SQL injection?',
+                options: [
+                  'db.execute(f"SELECT * FROM books WHERE title = \'{t}\'")',
+                  'db.execute("SELECT * FROM books WHERE title = \'" + t + "\'")',
+                  'db.execute("SELECT * FROM books WHERE title = \'%s\'" % t)',
+                  'db.execute("SELECT * FROM books WHERE title = ?", (t,))',
+                ],
+                position: 4,
+              },
+              {
+                id: 'q_pyi_50',
+                lesson_id: 'les_pyi_10_04',
+                question: 'What does with db: do around several changes in sqlite3?',
+                options: [
+                  'Commits them all if the block succeeds, or undoes them all',
+                  'Closes the database file when the block finishes',
+                  'Makes each change in the block permanent on the disk straight away',
+                  'Locks the database so it can never be changed again',
                 ],
                 position: 5,
               },
