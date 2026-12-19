@@ -57,7 +57,7 @@ export default function HomePage({
   }, []);
 
   return (
-    <div className="container" style={{ paddingBottom: '6rem' }}>
+    <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--home-section-gap)', paddingBottom: 'var(--home-section-gap)' }}>
       {/* 1. High-Converting Landing Hero with Platform Mockup & Trust Stats */}
       <AdminEditableSection
         sectionKey="hero"
@@ -89,7 +89,7 @@ export default function HomePage({
         onEdit={() => setActiveEditModal({ key: 'direct_tutoring', title: 'Direct 1-on-1 Tutoring & Academy Spotlight' })}
       >
         <div style={{
-          margin: '5rem 0',
+          margin: 0,
           padding: 'clamp(2rem, 4vw, 3.75rem) clamp(1.5rem, 3vw, 2.75rem)',
           borderRadius: '1.75rem',
           background: 'var(--bg-surface)',
@@ -256,7 +256,7 @@ export default function HomePage({
         onEdit={() => setActiveEditModal({ key: 'bottom_cta', title: 'Bottom Call-To-Action Banner' })}
       >
         <div style={{
-          marginTop: '5rem',
+          marginTop: 0,
           padding: 'clamp(2.5rem, 5vw, 4rem) 2rem',
           borderRadius: '1.75rem',
           background: 'var(--bg-surface)',

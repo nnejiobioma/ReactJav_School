@@ -14,7 +14,7 @@ export default function REACTJavFaq({ content }: REACTJavFaqProps) {
   const data = content || DEFAULT_SITE_CONTENT.faq;
 
   return (
-    <section style={{ margin: '4rem 0 3rem' }}>
+    <section style={{ margin: 0 }}>
       <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
         <div style={{
           display: 'inline-flex',

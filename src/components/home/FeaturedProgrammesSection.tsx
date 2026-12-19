@@ -19,7 +19,7 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
   const totalCount = published.length;
 
   return (
-    <section id="featured-programmes" style={{ margin: '5rem 0', scrollMarginTop: '6rem' }}>
+    <section id="featured-programmes" style={{ margin: 0, scrollMarginTop: '6rem' }}>
       {/* Header */}
       <div style={{
         display: 'flex',
@@ -38,7 +38,7 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
             letterSpacing: '-0.025em',
             margin: 0,
           }}>
-            Core <span className="text-gradient">AI Skill Development Programmes</span>
+            Core <span className="text-gradient" style={{ display: 'inline' }}>AI Skill Development Programmes</span>
           </h2>
           <p style={{
             fontSize: '1rem',

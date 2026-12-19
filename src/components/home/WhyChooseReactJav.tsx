@@ -58,7 +58,7 @@ export default function WhyChooseReactJav() {
   ];
 
   return (
-    <section style={{ margin: '5rem 0 4rem' }}>
+    <section style={{ margin: 0 }}>
       <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 2.5rem' }}>
         <div style={{
           display: 'inline-flex',
