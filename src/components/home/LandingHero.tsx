@@ -45,7 +45,7 @@ export default function LandingHero({
         <div className={styles.text}>
         {/* Top link pill */}
         <Link
-          href="/subscribe"
+          href="/courses"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
