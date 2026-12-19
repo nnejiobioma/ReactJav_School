@@ -136,7 +136,6 @@ export const isFaculty = (user?: Profile | null): boolean => {
 const STORAGE_KEYS = {
   CURRENT_USER: 'reactjav_current_user',
   PROFILES: 'reactjav_user_profiles',
-  COURSES: 'reactjav_courses_ai_v9',
   // v2 (December 2026): learning records were reset when every course moved to course passes
   PROGRESS: 'reactjav_lesson_progress_v2',
   ENROLLMENTS: 'reactjav_enrollments_v2',
@@ -182,6 +181,30 @@ if (typeof window !== 'undefined') {
  */
 let bundledCourses: Course[] | null = null;
 let catalogMemo: Course[] | null = null;
+/**
+ * Full course content (lessons, quizzes) is kept in memory only: at about
+ * 5 MB it does not fit in the browser's storage allowance. Pages that show
+ * it bundle the content and refresh it from the server on each visit.
+ */
+let fullCoursesMemo: Course[] | null = null;
+
+// Free the space an older version used for a stored copy of the full content
+if (typeof window !== 'undefined') {
+  try {
+    localStorage.removeItem('reactjav_courses_ai_v9');
+  } catch {}
+}
+
+/** localStorage.setItem that never throws (storage full or blocked). */
+function safeSetItem(key: string, value: string): boolean {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    console.warn(`[LocalDataService] Could not store ${key}:`, err);
+    return false;
+  }
+}
 
 /** True when a stored or downloaded course list is complete and current. */
 function isCurrentCourseList(courses: any): courses is Course[] {
@@ -431,19 +454,7 @@ export class LocalDataService {
    */
   static getCourses(): Course[] {
     if (typeof window === 'undefined') return bundledCourses || [];
-    if (bundledCourses) {
-      const stored = localStorage.getItem(STORAGE_KEYS.COURSES);
-      if (stored) {
-        try {
-          const parsed = JSON.parse(stored);
-          if (isCurrentCourseList(parsed)) return parsed;
-        } catch {
-          // fallback
-        }
-      }
-      localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(bundledCourses));
-      return bundledCourses;
-    }
+    if (bundledCourses) return fullCoursesMemo || bundledCourses;
     return this.getCachedCourseCatalog();
   }
 
@@ -476,7 +487,7 @@ export class LocalDataService {
         const { courses } = await res.json();
         if (Array.isArray(courses) && courses.length > 0) {
           catalogMemo = courses;
-          localStorage.setItem(STORAGE_KEYS.COURSE_CATALOG, JSON.stringify(courses));
+          safeSetItem(STORAGE_KEYS.COURSE_CATALOG, JSON.stringify(courses));
           return courses;
         }
       }
@@ -498,9 +509,9 @@ export class LocalDataService {
       if (!res.ok) return false;
       const { courses } = await res.json();
       if (!isCurrentCourseList(courses)) return false;
-      const next = JSON.stringify(courses);
-      if (localStorage.getItem(STORAGE_KEYS.COURSES) === next) return false;
-      localStorage.setItem(STORAGE_KEYS.COURSES, next);
+      const current = fullCoursesMemo || bundledCourses;
+      if (JSON.stringify(current) === JSON.stringify(courses)) return false;
+      fullCoursesMemo = courses;
       window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
       return true;
     } catch (err) {
@@ -535,7 +546,8 @@ export class LocalDataService {
     } else {
       courses.unshift(updatedCourse);
     }
-    localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(courses));
+    fullCoursesMemo = courses;
+    window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
     // Persist directly to server disk
     this.persistToServer({ type: 'course', data: updatedCourse });
   }
