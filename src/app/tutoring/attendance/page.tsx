@@ -6,6 +6,7 @@ import { CalendarCheck, CheckCircle2, ChevronLeft, ChevronRight, Clock, Plus, Re
 import type { TutoringAttendanceRecord, TutoringStudent } from '@/types';
 import { authedFetch, LocalDataService } from '@/lib/supabase/client';
 import styles from './attendance.module.css';
+import { NoClassesArt } from '@/components/illustrations';
 
 type Role = 'student' | 'tutor' | 'admin';
 
@@ -383,7 +384,10 @@ export default function TutoringAttendancePage() {
       <section aria-labelledby="classes-title">
         <h2 id="classes-title" className={styles.sectionTitle}>Classes in {monthLabel}</h2>
         {inMonth.length === 0 ? (
-          <p className={styles.muted}>{isStaff ? 'No classes yet. Use “Add a class” to create one.' : 'Your tutor has not added any classes for this month yet.'}</p>
+          <div className={styles.emptyState}>
+            <NoClassesArt style={{ maxWidth: '170px', margin: '0 auto 0.5rem' }} />
+            <p className={styles.muted}>{isStaff ? 'No classes yet. Use “Add a class” to create one.' : 'Your tutor has not added any classes for this month yet.'}</p>
+          </div>
         ) : (
           <ul className={styles.list}>
             {inMonth.map((s) => {

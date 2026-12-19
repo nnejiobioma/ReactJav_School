@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { Sparkles, ArrowRight, CheckCircle2, Star, Users, Award, Globe, DollarSign, ShieldCheck } from 'lucide-react';
 import { SiteHeroContent } from '@/types';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
+import { HeroLearnerArt } from '@/components/illustrations';
+import styles from './LandingHero.module.css';
 
 interface LandingHeroProps {
   content?: SiteHeroContent;
@@ -40,6 +42,7 @@ export default function LandingHero({
         margin: '0 auto',
         textAlign: 'center',
       }}>
+        <div className={styles.text}>
         {/* Top Announcement Pill */}
         <div style={{
           display: 'inline-flex',
@@ -92,9 +95,13 @@ export default function LandingHero({
           </Link>
         </div>
 
+        </div>
+
+        <div className={styles.grid}>
+        <div className={styles.text}>
         {/* Main High-Impact Headline */}
         <h1 style={{
-          fontSize: 'clamp(2.5rem, 5.8vw, 4.5rem)',
+          fontSize: 'clamp(2.4rem, 5.2vw, 3.9rem)',
           fontWeight: 900,
           letterSpacing: '-0.035em',
           lineHeight: 1.12,
@@ -122,14 +129,7 @@ export default function LandingHero({
         </p>
 
         {/* Primary & Secondary Action Buttons */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '1rem',
-          flexWrap: 'wrap',
-          marginBottom: '2.5rem',
-        }}>
+        <div className={styles.actions}>
           <a
             href="#featured-programmes"
             className="btn btn-primary btn-lg"
@@ -161,6 +161,12 @@ export default function LandingHero({
             <Sparkles size={17} color="var(--accent-purple)" />
             <span>Apply For Sponsorship</span>
           </Link>
+        </div>
+
+        </div>
+        <div className={styles.art}>
+          <HeroLearnerArt />
+        </div>
         </div>
 
         {/* Trust Badges & Social Proof Row */}

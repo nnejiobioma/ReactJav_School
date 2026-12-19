@@ -330,3 +330,8 @@ label.check {
 .remove:hover {
   color: var(--danger, #ef4444);
 }
+
+.emptyState {
+  text-align: center;
+  padding: 1rem 0;
+}

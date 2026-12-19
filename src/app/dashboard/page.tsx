@@ -30,6 +30,7 @@ import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import StudentRecordModal from '@/components/student/StudentRecordModal';
 import AccessGuard from '@/components/auth/AccessGuard';
 import styles from './dashboard.module.css';
+import { EmptyCoursesArt } from '@/components/illustrations';
 
 export default function StudentDashboardPage() {
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
@@ -345,6 +346,7 @@ export default function StudentDashboardPage() {
             </div>
           ) : (
             <div className={`glass-card ${styles.empty}`}>
+              <EmptyCoursesArt style={{ maxWidth: '200px', margin: '0 auto 0.75rem' }} />
               <h3 className={styles.smallTitle}>You haven&apos;t started a course yet</h3>
               <p className={styles.muted} style={{ margin: '0 0 1.25rem' }}>Pick a course to begin. Your progress will show here.</p>
               <Link href="/courses" className="btn btn-primary">Browse courses</Link>

@@ -10,6 +10,8 @@ import WhatsAppIcon from '@/components/common/WhatsAppIcon';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';
 import { LocalDataService } from '@/lib/supabase/client';
 import { useSiteData } from '@/components/common/SiteDataProvider';
+import { TutoringCallArt } from '@/components/illustrations';
+import heroStyles from './academy.module.css';
 
 const CUSTOM_TRACK_ID = 'build-your-own-track';
 
@@ -174,7 +176,8 @@ export default function AcademyPage() {
 
   return (
     <div className="container" style={{ padding: '3.5rem 1.25rem 5rem', maxWidth: '1040px' }}>
-      <header style={{ marginBottom: '3.5rem' }}>
+      <header className={heroStyles.hero}>
+        <div>
         <p style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 0.75rem' }}>
           1-on-1 tutoring
         </p>
@@ -195,6 +198,10 @@ export default function AcademyPage() {
           <a href={getTutoringWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ gap: '0.5rem' }}>
             <WhatsAppIcon size={16} color="#25D366" /> Chat on WhatsApp
           </a>
+        </div>
+        </div>
+        <div className={heroStyles.art}>
+          <TutoringCallArt />
         </div>
       </header>
 

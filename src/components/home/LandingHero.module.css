@@ -1,0 +1,42 @@
+/* Home hero: headline and picture side by side on wide screens, stacked on phones. */
+.grid {
+  display: grid;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.art {
+  width: min(100%, 360px);
+  margin: 0 auto 2.5rem;
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .text {
+    text-align: left;
+  }
+
+  .actions {
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
+
+  .art {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 0 0 auto;
+  }
+}

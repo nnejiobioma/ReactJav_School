@@ -1,0 +1,23 @@
+/* Tutoring page header: text with the video-lesson picture beside it on wide screens. */
+.hero {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+
+.art {
+  width: min(100%, 320px);
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 2.5rem;
+  }
+
+  .art {
+    width: 100%;
+  }
+}
