@@ -15,14 +15,14 @@
 
 .art {
   width: min(100%, 360px);
-  margin: 0 auto 2.5rem;
+  margin: 0 auto;
 }
 
 @media (min-width: 1000px) {
   .grid {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
     gap: 2.5rem;
-    margin-bottom: 3rem;
+    margin-bottom: 0;
   }
 
   .text {

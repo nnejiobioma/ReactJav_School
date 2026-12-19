@@ -13,7 +13,7 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
   return (
     <section
       style={{
-        margin: '4.5rem 0',
+        margin: 0,
         background: 'var(--blog-bg)',
         color: 'var(--blog-text)',
         border: '1px solid var(--blog-border)',

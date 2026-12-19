@@ -2,6 +2,8 @@
 
 :root,
 [data-theme="light"] {
+  /* Space between sections on the home page */
+  --home-section-gap: clamp(3.5rem, 7vw, 5.5rem);
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -247,7 +249,7 @@ table {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 clamp(0.75rem, 3vw, 1.5rem);
+  padding: 0 clamp(1rem, 3vw, 1.5rem);
   position: relative;
   z-index: 1;
 }
@@ -967,14 +969,6 @@ select:focus-visible {
 .mobile-nav-link[aria-current='page'] {
   background: var(--primary-soft);
   color: var(--primary);
-}
-
-/* ---------- Home hero: keep the announcement and trust row tidy on phones ---------- */
-@media (max-width: 640px) {
-  /* !important: these elements set display inline */
-  .hero-trust-divider {
-    display: none !important;
-  }
 }
 
 /* Visible to screen readers only */

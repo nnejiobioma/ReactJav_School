@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, ArrowRight, CheckCircle2, Star, ShieldCheck } from 'lucide-react';
+import { Sparkles, ArrowRight } from 'lucide-react';
 import { SiteHeroContent } from '@/types';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { HeroLearnerArt } from '@/components/illustrations';
@@ -19,7 +19,7 @@ export default function LandingHero({
     <section style={{
       position: 'relative',
       paddingTop: '2.5rem',
-      paddingBottom: '4rem',
+      paddingBottom: 0,
       overflow: 'hidden',
     }}>
       {/* Background Ambient Glows */}
@@ -38,7 +38,6 @@ export default function LandingHero({
       <div style={{
         position: 'relative',
         zIndex: 1,
-        maxWidth: '1100px',
         margin: '0 auto',
         textAlign: 'center',
       }}>
@@ -138,58 +137,6 @@ export default function LandingHero({
         <div className={styles.art}>
           <HeroLearnerArt />
         </div>
-        </div>
-
-        {/* Trust Badges & Social Proof Row */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexWrap: 'wrap',
-          gap: '1.5rem',
-          padding: '1rem 1.5rem',
-          borderRadius: '1.25rem',
-          background: 'var(--bg-glass)',
-          border: '1px solid var(--border-subtle)',
-          width: 'fit-content',
-          maxWidth: '100%',
-          margin: '0 auto',
-          boxShadow: 'var(--shadow-sm)',
-        }}>
-          {/* Rating */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <div style={{ display: 'flex', color: 'var(--warning)' }}>
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={15} fill="#f59e0b" color="var(--warning)" />
-              ))}
-            </div>
-            <span style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-              4.9/5
-            </span>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-              Learner Satisfaction
-            </span>
-          </div>
-
-          <div className="hero-trust-divider" style={{ width: '1px', height: '24px', background: 'var(--border-subtle)' }} />
-
-          {/* Verification Badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-            <CheckCircle2 size={16} color="var(--success)" />
-            <span style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              100% Production-Grade Portfolios
-            </span>
-          </div>
-
-          <div className="hero-trust-divider" style={{ width: '1px', height: '24px', background: 'var(--border-subtle)' }} />
-
-          {/* Certified Testing */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-            <ShieldCheck size={16} color="var(--accent-purple)" />
-            <span style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              Timed CBT Verification
-            </span>
-          </div>
         </div>
       </div>
     </section>

@@ -13,7 +13,7 @@ export default function REACTJavTestimonials({ content }: REACTJavTestimonialsPr
   const data = content || DEFAULT_SITE_CONTENT.testimonials;
 
   return (
-    <section style={{ margin: '4rem 0 3.5rem' }}>
+    <section style={{ margin: 0 }}>
       <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
         <span style={{
           fontSize: '0.8rem',

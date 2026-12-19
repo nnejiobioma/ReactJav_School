@@ -29,7 +29,7 @@ export default function REACTJavLearningModel({
 
   return (
     <section style={{
-      margin: '4.5rem 0',
+      margin: 0,
       padding: '3rem 2rem',
       borderRadius: '1.5rem',
       background: 'linear-gradient(180deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%)',
