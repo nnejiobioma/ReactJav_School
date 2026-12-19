@@ -10,14 +10,6 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     title_highlight: 'High-Impact Career.',
     subtitle: 'Build job-ready expertise in AI Prompting, RLHF Data Annotation, AI Foundations, and Large Language Models (LLMs). Learn hands-on with real datasets, timed CBT certifications, and 1-on-1 mentorship.',
     search_placeholder: 'Search AI courses (Prompting, Data Annotation, AI Basics, LLMs...)',
-    metric_1_value: '350,000+',
-    metric_1_label: 'AI Learners & Graduates Empowered',
-    metric_2_value: '85%',
-    metric_2_label: 'AI Career & Remote Placement Rate',
-    metric_3_value: '18',
-    metric_3_label: 'Self-Paced AI & Python Courses',
-    metric_4_value: '$0 Upfront',
-    metric_4_label: 'Foundation-Backed Sponsorship Grants Available',
   },
   flagship: {
     badge: 'Flagship AI Programme • High Demand',
@@ -246,7 +238,8 @@ function fixBrandSpelling(value: any): any {
 
 /**
  * Fills any section missing from saved site content with its default, and
- * drops outdated text: an old WhatsApp number, the "54 hubs" claim and the
+ * drops outdated text: an old WhatsApp number, the "54 hubs" claim, the old
+ * home-page figures and the
  * "REACTJav" spelling. Used by both the server (page rendering) and the
  * browser (LocalDataService.getSiteContent) so they show the same text.
  */
@@ -265,10 +258,15 @@ export function withSiteContentDefaults(saved: any): SiteContentConfig {
   if (/^Zone 0\d/i.test(parsed.direct_tutoring?.zone_1_title || '')) {
     parsed.direct_tutoring = { ...DEFAULT_SITE_CONTENT.direct_tutoring };
   }
-  if (parsed.hero?.metric_3_value === '54+') {
+  // The home page no longer shows the four hero figures (learner count,
+  // placement rate, course count, "$0 Upfront"), so drop any saved copy of them.
+  if (parsed.hero && typeof parsed.hero === 'object') {
     parsed.hero = { ...parsed.hero };
-    delete parsed.hero.metric_3_value;
-    delete parsed.hero.metric_3_label;
+    for (const n of [1, 2, 3, 4]) {
+      delete parsed.hero[`metric_${n}_value`];
+      delete parsed.hero[`metric_${n}_label`];
+      delete parsed.hero[`metric_${n}_sub`];
+    }
   }
   if (/54 City Hubs/i.test(parsed.footer?.alliance_2 || '')) {
     parsed.footer = { ...parsed.footer };

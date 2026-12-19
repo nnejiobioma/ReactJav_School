@@ -42,7 +42,7 @@ export default function WhyChooseReactJav() {
     {
       id: 5,
       icon: <HeartHandshake size={24} color="var(--primary)" />,
-      title: 'Foundation Grants & $0 Upfront',
+      title: 'Foundation Grants & Sponsorships',
       tagline: 'Financial background will never stand between talent and opportunity.',
       accentBg: 'color-mix(in srgb, var(--primary) 8%, transparent)',
       borderAccent: 'color-mix(in srgb, var(--primary) 25%, transparent)',

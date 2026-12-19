@@ -504,14 +504,6 @@ export interface SiteHeroContent {
   title_highlight: string;
   subtitle: string;
   search_placeholder: string;
-  metric_1_value: string;
-  metric_1_label: string;
-  metric_2_value: string;
-  metric_2_label: string;
-  metric_3_value: string;
-  metric_3_label: string;
-  metric_4_value: string;
-  metric_4_label: string;
 }
 
 export interface SiteFlagshipContent {
