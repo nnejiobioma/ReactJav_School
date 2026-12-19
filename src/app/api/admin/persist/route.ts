@@ -16,6 +16,7 @@ import { PASS_PLANS, PassPlanId, isPassPlanId, passExpiryOnApproval } from '@/li
 import {
   Caller,
   getCaller,
+  findProfileRowsByEmail,
   getSupabaseServiceClient,
   hasRoleAtLeast,
   isCallerUserId,
@@ -200,6 +201,8 @@ export async function GET(req: NextRequest) {
 
     // Private data: only for signed-in callers
     const caller = await getCaller(req);
+    // The role the server checks requests against, so every device shows the same one
+    if (caller) response.me = { email: caller.email, role: caller.role };
     if (caller && hasRoleAtLeast(caller, 'admin')) {
       let profiles = readJsonFile<Profile[]>(PROFILES_FILE, []);
       let inquiries = readJsonFile<any[]>(INQUIRIES_FILE, []);
@@ -338,23 +341,28 @@ async function saveProfile(caller: Caller, data: any, supabase: SupabaseClient |
     const updates = { ...pickColumns(safeData, columns), updated_at: new Date().toISOString() };
 
     try {
-      // 1. Update the existing row for this email
-      const { data: updatedRows, error: updateErr } = await supabase
-        .from('profiles')
-        .update(updates)
-        .eq('email', cleanEmail)
-        .select('id');
-      databaseOk = !updateErr && !!updatedRows && updatedRows.length > 0;
-
-      // Retry with core columns if the table lacks optional extended columns
-      if (updateErr) {
-        const coreCols = isAdmin ? [...CORE_PROFILE_COLUMNS, 'role'] : CORE_PROFILE_COLUMNS;
-        const { data: coreRows, error: coreErr } = await supabase
+      // 1. Update the existing row(s) for this email, whatever its letter case
+      const ids = await profileIdsByEmail(supabase, cleanEmail);
+      let updateErr: unknown = null;
+      if (ids.length > 0) {
+        const { data: updatedRows, error } = await supabase
           .from('profiles')
-          .update({ ...pickColumns(safeData, coreCols), updated_at: new Date().toISOString() })
-          .eq('email', cleanEmail)
+          .update(updates)
+          .in('id', ids)
           .select('id');
-        databaseOk = !coreErr && !!coreRows && coreRows.length > 0;
+        updateErr = error;
+        databaseOk = !error && !!updatedRows && updatedRows.length > 0;
+
+        // Retry with core columns if the table lacks optional extended columns
+        if (error) {
+          const coreCols = isAdmin ? [...CORE_PROFILE_COLUMNS, 'role'] : CORE_PROFILE_COLUMNS;
+          const { data: coreRows, error: coreErr } = await supabase
+            .from('profiles')
+            .update({ ...pickColumns(safeData, coreCols), updated_at: new Date().toISOString() })
+            .in('id', ids)
+            .select('id');
+          databaseOk = !coreErr && !!coreRows && coreRows.length > 0;
+        }
       }
 
       // 2. No row yet: create one. New users always start as unsubscribed students
@@ -535,13 +543,21 @@ async function writeAccessRequests(supabase: SupabaseClient | null, list: any[])
 }
 
 /** Updates a student's profile row by email; retries without optional tutoring columns. */
+/** Ids of the profile rows for an email, ignoring letter case. */
+async function profileIdsByEmail(supabase: SupabaseClient, email: string): Promise<string[]> {
+  const rows = await findProfileRowsByEmail(supabase, email);
+  return rows.map((r) => r.id).filter((id): id is string => typeof id === 'string' && !!id);
+}
+
 async function updateProfileByEmail(supabase: SupabaseClient | null, email: string, updates: Record<string, any>) {
   if (!supabase || !email) return false;
+  const ids = await profileIdsByEmail(supabase, email);
+  if (ids.length === 0) return false;
   const row = { ...updates, updated_at: new Date().toISOString() };
-  const { error } = await supabase.from('profiles').update(row).eq('email', email.toLowerCase());
+  const { error } = await supabase.from('profiles').update(row).in('id', ids);
   if (!error) return true;
   const core = Object.fromEntries(Object.entries(row).filter(([k]) => !k.startsWith('tutoring_')));
-  const { error: coreErr } = await supabase.from('profiles').update(core).eq('email', email.toLowerCase());
+  const { error: coreErr } = await supabase.from('profiles').update(core).in('id', ids);
   if (coreErr) console.warn('[Persist API] Profile access update failed:', coreErr.message);
   return !coreErr;
 }

@@ -266,11 +266,17 @@ export async function signInWithFirebase(
       });
 
       await LocalDataService.syncProfileToSupabaseAndLocal(profile);
+      // Now that the server knows who this is, fetch their role, course
+      // approvals and pass from it (this may be a new device with nothing stored)
+      try {
+        await LocalDataService.syncFromServer();
+      } catch {}
+      const synced = LocalDataService.getCurrentUser() || profile;
       window.dispatchEvent(new Event('storage'));
 
       return {
         success: true,
-        user: profile,
+        user: synced,
         message: 'You are signed in.',
       };
     } catch (err: any) {
