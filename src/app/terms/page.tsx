@@ -24,7 +24,7 @@ import {
   HeartHandshake,
   Scale,
   Award,
-  CreditCard,
+  Landmark,
   Ban
 } from 'lucide-react';
 
@@ -36,7 +36,7 @@ export default function TermsOfServicePage() {
   };
 
   const lastUpdatedDate = 'October 16, 2026';
-  const effectiveDate = 'October 16, 2026';
+  const effectiveDate = 'December 19, 2026';
 
   const sections = [
     { id: 'acceptance', title: '1. Acceptance of Terms & Educational Agreement' },
@@ -44,7 +44,7 @@ export default function TermsOfServicePage() {
     { id: 'honor-code', title: '3. Academic Integrity & Student Honor Code' },
     { id: 'intranet-conduct', title: '4. Campus Intranet, Live Rooms & Cloud IDE Conduct' },
     { id: 'cbt-testing', title: '5. Computer-Based Testing (CBT) & Certification Rules' },
-    { id: 'tuition-billing', title: '6. Tuition Fees, Subscriptions & Payment Processing' },
+    { id: 'tuition-billing', title: '6. Fees and Payment' },
     { id: 'refunds-withdrawal', title: '7. Cancellation, Refund & Academic Withdrawal' },
     { id: 'intellectual-property', title: '8. Intellectual Property & Code Ownership' },
     { id: 'termination', title: '9. Suspension & Disciplinary Termination' },
@@ -403,20 +403,23 @@ export default function TermsOfServicePage() {
           <div className="glass-card" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
               <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.65rem', background: 'color-mix(in srgb, var(--primary) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <CreditCard size={18} color="var(--primary)" />
+                <Landmark size={18} color="var(--primary)" />
               </div>
               <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                6. Tuition Fees, Subscriptions & Payment Processing
+                6. Fees and Payment
               </h2>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              <strong>6.1 Tuition Structure:</strong> Course fees, cohort seat deposits, and monthly subscriptions are listed on the enrolment checkout page. All payments are billed in the stated currency and processed through PCI-DSS compliant gateways (such as Stripe and Paystack).
+              <strong>6.1 Fees:</strong> The prices of our course passes (monthly, 3 months and yearly) and of any individual course are shown on the subscribe and checkout pages, in the currency stated there. 1-on-1 tutoring is charged per one-hour session; we contact you to agree the fee after you send a tutoring request.
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              <strong>6.2 Recurring Subscriptions:</strong> Ongoing learning club and lab compute subscriptions renew automatically on your billing cycle unless cancelled prior to the renewal date via your billing portal.
+              <strong>6.2 How to pay:</strong> All payments are made by bank transfer to the account shown at checkout, using the payment reference you are given. We do not take card payments on this website, and we will never ask for your card details or online banking password.
+            </p>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
+              <strong>6.3 Confirmation:</strong> After you submit your payment, our registrar checks that the transfer has arrived and then turns on your access, usually within one working day. A course pass runs for its full length from the day it is approved. If you renew before your current pass ends, the new pass starts when the current one finishes.
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>
-              <strong>6.3 Payment Delinquency:</strong> Failure to settle tuition installments or declined payment renewals may result in temporary suspension of course access, lab compute environments, and intranet privileges until the account balance is rectified.
+              <strong>6.4 No automatic renewal:</strong> Passes do not renew automatically, and we never take money without a new transfer from you. When a pass ends, its courses lock until you buy a new pass. Certificates you have already earned stay valid.
             </p>
           </div>
         </section>
