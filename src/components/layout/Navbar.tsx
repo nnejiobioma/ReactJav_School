@@ -25,6 +25,7 @@ import {
   ArrowRight,
   Mail,
   Info,
+  UserCog,
 } from 'lucide-react';
 import ThemeSelector from '@/components/theme/ThemeSelector';
 import { Profile, UserRole } from '@/types';
@@ -550,6 +551,29 @@ export default function Navbar() {
                     </div>
                   </Link>
                 )}
+                {(currentUser?.role === 'admin' || currentUser?.role === 'super_admin') && (
+                  <Link
+                    href="/admin/roles"
+                    onClick={() => setShowIntranetMenu(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.75rem',
+                      padding: '0.55rem 0.75rem',
+                      borderRadius: '0.55rem',
+                      color: pathname.startsWith('/admin/roles') ? 'var(--primary)' : 'var(--text-primary)',
+                      textDecoration: 'none',
+                      fontSize: '0.85rem',
+                      background: pathname.startsWith('/admin/roles') ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
+                    }}
+                  >
+                    <UserCog size={18} color="var(--primary)" />
+                    <div>
+                      <span style={{ display: 'block', fontWeight: 700 }}>Team & roles</span>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Make someone an instructor or admin</span>
+                    </div>
+                  </Link>
+                )}
               </div>
             )}
           </div>
@@ -1035,6 +1059,16 @@ export default function Navbar() {
                   style={{ color: 'var(--accent-amber)' }}
                 >
                   <UserCheck size={17} /> Registrar Clearance Desk
+                </Link>
+              )}
+              {(currentUser?.role === 'super_admin' || currentUser?.role === 'admin') && (
+                <Link
+                  href="/admin/roles"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mobile-nav-link touch-target"
+                  style={{ color: 'var(--primary)' }}
+                >
+                  <UserCog size={17} /> Team & roles
                 </Link>
               )}
             </div>
