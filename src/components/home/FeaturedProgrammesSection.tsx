@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Flame } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Course } from '@/types';
 import CourseCard from '@/components/home/CourseCard';
 
@@ -30,25 +30,6 @@ export default function FeaturedProgrammesSection({ courses, userId }: FeaturedP
         marginBottom: '2.5rem',
       }}>
         <div>
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.45rem',
-            padding: '0.3rem 0.85rem',
-            borderRadius: '9999px',
-            background: 'color-mix(in srgb, var(--primary) 10%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
-            color: 'var(--primary)',
-            fontSize: '0.78rem',
-            fontWeight: 700,
-            marginBottom: '0.75rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-          }}>
-            <Flame size={13} color="var(--danger)" />
-            <span>Curated For 2026 Admissions</span>
-          </div>
-
           <h2 style={{
             fontSize: 'clamp(2rem, 3.8vw, 2.75rem)',
             fontWeight: 900,

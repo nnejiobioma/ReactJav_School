@@ -972,7 +972,6 @@ select:focus-visible {
 /* ---------- Home hero: keep the announcement and trust row tidy on phones ---------- */
 @media (max-width: 640px) {
   /* !important: these elements set display inline */
-  .hero-announcement-detail,
   .hero-trust-divider {
     display: none !important;
   }

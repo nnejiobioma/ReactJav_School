@@ -198,34 +198,13 @@ export default function AdminSectionEditorModal({
           {/* HERO SECTION FIELDS */}
           {sectionKey === 'hero' && (
             <>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                <div>
-                  <label className="form-label">Announcement Badge</label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.announcement_badge || ''}
-                    onChange={(e) => handleChange('announcement_badge', e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="form-label">Announcement Link Text</label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.announcement_link_text || ''}
-                    onChange={(e) => handleChange('announcement_link_text', e.target.value)}
-                  />
-                </div>
-              </div>
-
               <div>
-                <label className="form-label">Announcement Text</label>
+                <label className="form-label">Top Link Text</label>
                 <input
                   type="text"
                   className="form-input"
-                  value={formData.announcement_text || ''}
-                  onChange={(e) => handleChange('announcement_text', e.target.value)}
+                  value={formData.announcement_link_text || ''}
+                  onChange={(e) => handleChange('announcement_link_text', e.target.value)}
                 />
               </div>
 
