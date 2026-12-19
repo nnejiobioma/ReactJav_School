@@ -496,8 +496,6 @@ export interface TutoringStudent {
 // ==========================================
 
 export interface SiteHeroContent {
-  announcement_badge: string;
-  announcement_text: string;
   announcement_link_text: string;
   eyebrow: string;
   title_prefix: string;

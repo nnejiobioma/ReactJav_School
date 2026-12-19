@@ -43,57 +43,28 @@ export default function LandingHero({
         textAlign: 'center',
       }}>
         <div className={styles.text}>
-        {/* Top Announcement Pill */}
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: '0.6rem',
-          padding: '0.45rem 1.25rem',
-          borderRadius: '9999px',
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--border-accent)',
-          marginBottom: '1.75rem',
-          fontSize: '0.85rem',
-          color: 'var(--text-secondary)',
-          fontWeight: 600,
-          boxShadow: 'var(--shadow-sm)',
-        }}>
-          <div style={{
-            display: 'flex',
+        {/* Top link pill */}
+        <Link
+          href="/subscribe"
+          style={{
+            display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.35rem',
+            gap: '0.3rem',
+            padding: '0.45rem 1.1rem',
+            borderRadius: '9999px',
+            background: 'var(--bg-surface)',
+            border: '1px solid var(--border-accent)',
+            marginBottom: '1.75rem',
+            fontSize: '0.85rem',
             color: 'var(--primary)',
-            fontWeight: 800,
-            textTransform: 'uppercase',
-            fontSize: '0.75rem',
-            letterSpacing: '0.05em',
-          }}>
-            <Sparkles size={14} color="var(--primary)" />
-            <span>{content.announcement_badge}</span>
-          </div>
-          <span className="hero-announcement-detail" style={{ color: 'var(--border-focus)' }}>•</span>
-          <span className="hero-announcement-detail" style={{ color: 'var(--text-secondary)' }}>
-            {content.announcement_text}
-          </span>
-          <Link
-            href="/subscribe"
-            className="hero-announcement-detail"
-            style={{
-              color: 'var(--primary)',
-              textDecoration: 'none',
-              fontWeight: 700,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.2rem',
-              marginLeft: '0.25rem',
-            }}
-          >
-            <span>{content.announcement_link_text || 'Apply Now'}</span>
-            <ArrowRight size={13} />
-          </Link>
-        </div>
+            textDecoration: 'none',
+            fontWeight: 700,
+            boxShadow: 'var(--shadow-sm)',
+          }}
+        >
+          <span>{content.announcement_link_text || 'Explore AI Courses'}</span>
+          <ArrowRight size={13} />
+        </Link>
 
         </div>
 

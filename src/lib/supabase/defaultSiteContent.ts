@@ -2,8 +2,6 @@ import { SiteContentConfig } from '@/types';
 
 export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   hero: {
-    announcement_badge: '2026 AI Admissions Open',
-    announcement_text: 'Sponsored AI Skill Development Programmes & Flexible Global Access',
     announcement_link_text: 'Explore AI Courses',
     eyebrow: 'AI Skill Development Academy • Learn Applied Artificial Intelligence',
     title_prefix: 'Master Practical AI Skills for a',
@@ -259,9 +257,12 @@ export function withSiteContentDefaults(saved: any): SiteContentConfig {
     parsed.direct_tutoring = { ...DEFAULT_SITE_CONTENT.direct_tutoring };
   }
   // The home page no longer shows the four hero figures (learner count,
-  // placement rate, course count, "$0 Upfront"), so drop any saved copy of them.
+  // placement rate, course count, "$0 Upfront") or the "2026 AI Admissions
+  // Open" announcement, so drop any saved copy of them.
   if (parsed.hero && typeof parsed.hero === 'object') {
     parsed.hero = { ...parsed.hero };
+    delete parsed.hero.announcement_badge;
+    delete parsed.hero.announcement_text;
     for (const n of [1, 2, 3, 4]) {
       delete parsed.hero[`metric_${n}_value`];
       delete parsed.hero[`metric_${n}_label`];
