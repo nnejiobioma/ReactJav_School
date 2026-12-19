@@ -185,7 +185,7 @@ export default function WhyChooseReactJav() {
         </div>
 
         <Link
-          href="/subscribe"
+          href="/sponsorship"
           className="btn btn-primary"
           style={{ whiteSpace: 'nowrap', gap: '0.5rem', padding: '0.75rem 1.6rem' }}
         >

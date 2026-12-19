@@ -118,7 +118,7 @@ export default function LandingHero({
           </a>
 
           <Link
-            href="/subscribe"
+            href="/sponsorship"
             className="btn btn-outline btn-lg"
             style={{
               padding: '0.95rem 2rem',

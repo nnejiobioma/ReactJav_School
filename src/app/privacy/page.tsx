@@ -79,6 +79,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Your learning:</strong> the courses you join, the lessons you complete, your quiz answers and scores, your final test attempts and results, your certificates, and notes you write in lessons.</li>
             <li><strong>Payments:</strong> the pass you choose and the reference and date of your bank transfer, so we can confirm it. We don’t collect card details.</li>
             <li><strong>Tutoring requests:</strong> the learner’s name and age, the track, their goal, how many lessons a week and which times suit you, any notes you add, a phone number or email address to reach you, and later their attendance. For learners under 18, also a parent or guardian’s name, email, phone number and relationship, and their consent.</li>
+            <li><strong>Sponsorship applications:</strong> if you apply for a sponsorship, your name, email, phone number, country and city, age group, study level, school, field of study or work, the course you want, your time and internet access, the support you ask for, and what you write about your background, your situation and your goals. For applicants under 18, also a parent or guardian’s name and contact details.</li>
             <li><strong>Messages:</strong> what you send us by email or WhatsApp, and what you post in live rooms or lesson Q&amp;A.</li>
           </ul>
         </Section>
@@ -88,6 +89,7 @@ export default function PrivacyPolicyPage() {
             <li>To create and run your account and give you access to the courses you’ve paid for.</li>
             <li>To save your progress, grade quizzes and tests, and issue certificates.</li>
             <li>To confirm payments and arrange tutoring.</li>
+            <li>To review sponsorship applications and reply to applicants.</li>
             <li>To answer your questions and tell you about important changes to your account or courses.</li>
             <li>To keep the site secure and working properly.</li>
           </ul>
@@ -102,6 +104,7 @@ export default function PrivacyPolicyPage() {
           <ul style={list}>
             <li><strong>Google Firebase</strong>: sign-in and account security.</li>
             <li><strong>Supabase</strong>: the database where accounts and progress are stored.</li>
+            <li><strong>Google (Gmail)</strong>: sponsorship applications are sent to our team’s email inbox.</li>
             <li><strong>Vercel</strong>: hosting the website, and measuring how fast pages load (without identifying you).</li>
             <li><strong>DiceBear</strong>: drawing default profile pictures. The picture is made from your name or email, which is sent to them for this.</li>
             <li><strong>Google or GitHub</strong>, if you choose to sign in with them.</li>
@@ -139,7 +142,8 @@ export default function PrivacyPolicyPage() {
           <p style={{ margin: 0 }}>
             We keep your information while you have an account. If you ask us to delete your account, we delete your
             personal information, except for anything the law requires us to keep, such as payment records. We keep the
-            record of certificates we issued so they can still be verified, unless you ask us to remove them too.
+            record of certificates we issued so they can still be verified, unless you ask us to remove them too. We keep
+            sponsorship applications while we review them and as a record of our decision; you can ask us to delete yours at any time.
           </p>
         </Section>
 
