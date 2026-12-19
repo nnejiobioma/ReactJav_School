@@ -18,6 +18,7 @@ const COURSE_TOPICS = [
   { label: 'Prompting & Data Annotation', value: 'Prompt Engineering & RLHF' },
   { label: 'Applied AI & Automation', value: 'Applied AI & Automation' },
   { label: 'Python Programming', value: 'Python Programming' },
+  { label: 'Claude AI', value: 'Claude AI' },
 ];
 
 export default function Footer() {
