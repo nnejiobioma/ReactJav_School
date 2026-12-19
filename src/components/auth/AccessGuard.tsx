@@ -412,11 +412,11 @@ export default function AccessGuard({
             </div>
 
             <h1 style={{ fontSize: '1.85rem', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
-              Registrar Clearance Desk Restricted
+              {pageTitle} is for admins
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '500px', margin: '0 auto 1.5rem' }}>
               You are currently authenticated as <strong>{currentUser.full_name || currentUser.email}</strong> ({currentUser.role}).
-              The Registrar Clearance Desk manages tuition audits, access grants, and system policies, requiring Administrative clearance.
+              This page needs an admin account. Ask a super admin if you need access.
             </p>
 
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2rem' }}>
