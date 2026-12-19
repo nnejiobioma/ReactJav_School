@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, ArrowRight, CheckCircle2, Star, Users, Award, Globe, DollarSign, ShieldCheck } from 'lucide-react';
+import { Sparkles, ArrowRight, CheckCircle2, Star, ShieldCheck } from 'lucide-react';
 import { SiteHeroContent } from '@/types';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { HeroLearnerArt } from '@/components/illustrations';
@@ -182,7 +182,7 @@ export default function LandingHero({
           border: '1px solid var(--border-subtle)',
           width: 'fit-content',
           maxWidth: '100%',
-          margin: '0 auto 3.5rem',
+          margin: '0 auto',
           boxShadow: 'var(--shadow-sm)',
         }}>
           {/* Rating */}
@@ -218,143 +218,6 @@ export default function LandingHero({
             <span style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
               Timed CBT Verification
             </span>
-          </div>
-        </div>
-
-        {/* 4 Impact Metrics Bar */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-          gap: '1.25rem',
-          maxWidth: '1050px',
-          margin: '0 auto',
-        }}>
-          <div className="glass-card" style={{
-            padding: '1.25rem 1.4rem',
-            textAlign: 'left',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '1rem',
-          }}>
-            <div style={{
-              width: '3rem',
-              height: '3rem',
-              borderRadius: '0.85rem',
-              background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}>
-              <Users size={24} color="var(--accent-cyan)" />
-            </div>
-            <div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
-                {content.metric_1_value}
-              </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
-                {content.metric_1_label}
-              </div>
-            </div>
-          </div>
-
-          <div className="glass-card" style={{
-            padding: '1.25rem 1.4rem',
-            textAlign: 'left',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '1rem',
-          }}>
-            <div style={{
-              width: '3rem',
-              height: '3rem',
-              borderRadius: '0.85rem',
-              background: 'color-mix(in srgb, var(--success) 12%, transparent)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}>
-              <Award size={24} color="var(--accent-emerald)" />
-            </div>
-            <div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
-                {content.metric_2_value}
-              </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
-                {content.metric_2_label}
-              </div>
-            </div>
-          </div>
-
-          <div className="glass-card" style={{
-            padding: '1.25rem 1.4rem',
-            textAlign: 'left',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '1rem',
-          }}>
-            <div style={{
-              width: '3rem',
-              height: '3rem',
-              borderRadius: '0.85rem',
-              background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}>
-              <Globe size={24} color="var(--accent-purple)" />
-            </div>
-            <div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
-                {content.metric_3_value}
-              </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
-                {content.metric_3_label}
-              </div>
-            </div>
-          </div>
-
-          <div className="glass-card" style={{
-            padding: '1.25rem 1.4rem',
-            textAlign: 'left',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '1rem',
-          }}>
-            <div style={{
-              width: '3rem',
-              height: '3rem',
-              borderRadius: '0.85rem',
-              background: 'color-mix(in srgb, var(--warning) 12%, transparent)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}>
-              <DollarSign size={24} color="var(--accent-amber)" />
-            </div>
-            <div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', lineHeight: 1.1 }}>
-                {content.metric_4_value}
-              </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem', fontWeight: 600 }}>
-                {content.metric_4_label}
-              </div>
-            </div>
           </div>
         </div>
       </div>

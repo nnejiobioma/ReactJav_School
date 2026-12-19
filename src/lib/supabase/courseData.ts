@@ -4856,7 +4856,6 @@ Pick a task you do often, such as summarising articles or drafting messages. Wri
       'Responsible AI Media',
       'Prompt Systems & AI Agents',
     ],
-    sponsorship_note: 'Sponsored / $0 Upfront',
     is_now_open: true,
     is_popular: true,
     cohort_date: 'Rolling Admissions',

@@ -288,7 +288,7 @@ export default function HomePage({
             margin: '0 auto 2.25rem',
             lineHeight: 1.65,
           }}>
-            {siteContent.bottom_cta?.subtitle || 'Join over 350,000 learners mastering in-demand tech and leadership skills. Applications for the 2026 cohort close soon.'}
+            {siteContent.bottom_cta?.subtitle || 'Start with AI Prompting and Data Annotation, AI Basics, or Intro to Large Language Models (LLM). Enrol today and build verifiable AI expertise.'}
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <Link
