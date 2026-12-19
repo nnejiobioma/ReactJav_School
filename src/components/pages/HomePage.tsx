@@ -308,7 +308,7 @@ export default function HomePage({
               <span>{siteContent.bottom_cta?.cta_primary_text || 'Apply For A Programme'}</span>
             </Link>
             <Link
-              href="/subscribe"
+              href="/sponsorship"
               className="btn btn-secondary btn-lg"
               style={{
                 padding: '0.95rem 2rem',

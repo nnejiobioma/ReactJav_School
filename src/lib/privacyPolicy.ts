@@ -1,8 +1,15 @@
 import type { Profile } from '@/types';
 
-/** The date the current Privacy Policy took effect (shown on /privacy). */
+/**
+ * The date the current Privacy Policy took effect. Users who accepted before this
+ * date are asked to accept again, so change it only for changes that affect everyone.
+ */
 export const PRIVACY_POLICY_DATE = '2026-12-18';
-export const PRIVACY_POLICY_LAST_UPDATED = '18 December 2026';
+/**
+ * The date shown on /privacy. It can be later than PRIVACY_POLICY_DATE for small
+ * additions, such as the sponsorship form (19 December 2026), whose applicants agree on the form.
+ */
+export const PRIVACY_POLICY_LAST_UPDATED = '19 December 2026';
 
 /**
  * True when a signed-in user still needs to accept the current policy:
