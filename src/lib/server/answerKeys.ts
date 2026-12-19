@@ -6997,22 +6997,122 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   },
   "aib_q_01": {
     "correct_option_index": 0,
-    "explanation": "Generative AI models learn underlying data distributions to synthesize new content across text, code, vision, and audio modalities."
+    "explanation": "AI is human-made software that does tasks such as recognising faces, understanding speech or answering questions."
   },
   "aib_q_02": {
-    "correct_option_index": 0,
-    "explanation": "Supervised learning trains models using labeled input-output pairs (features paired with known target labels like sale prices)."
+    "correct_option_index": 1,
+    "explanation": "Rules are written by people. AI such as a spam filter learns the steps itself from examples."
   },
   "aib_q_03": {
-    "correct_option_index": 0,
-    "explanation": "Human-in-the-loop review ensures factual accuracy, ethical compliance, and accountability on important deliverables."
+    "correct_option_index": 2,
+    "explanation": "Machine learning sits inside AI, deep learning inside machine learning, and generative AI inside deep learning."
   },
   "aib_q_04": {
-    "correct_option_index": 1,
-    "explanation": "Protecting data privacy requires keeping confidential PII, credentials, and proprietary secrets out of unapproved public AI tools."
+    "correct_option_index": 3,
+    "explanation": "Generative AI creates new content. A spam filter only makes a decision about existing email."
   },
   "aib_q_05": {
     "correct_option_index": 0,
-    "explanation": "Multimodal models process and reason across multiple modalities (text, vision, audio, video) seamlessly."
+    "explanation": "Deep learning uses many-layered neural networks, which are loosely inspired by the brain."
   },
+  "aib_q_06": {
+    "correct_option_index": 1,
+    "explanation": "AI makes mistakes, sometimes confidently, which is why important information must be checked."
+  },
+  "aib_q_07": {
+    "correct_option_index": 2,
+    "explanation": "Faster computers and more digital data made machine learning practical, leading to spam filters and recommendations."
+  },
+  "aib_q_08": {
+    "correct_option_index": 1,
+    "explanation": "Examples are collected (data), studied (training), saved as patterns (model), then used to guess about something new (prediction)."
+  },
+  "aib_q_09": {
+    "correct_option_index": 3,
+    "explanation": "Labels are the correct answers that come with training examples in supervised learning."
+  },
+  "aib_q_10": {
+    "correct_option_index": 2,
+    "explanation": "Each example comes with the correct answer (the sale price), so this is supervised learning."
+  },
+  "aib_q_11": {
+    "correct_option_index": 0,
+    "explanation": "Unsupervised learning finds groups or patterns in data that has no answers."
+  },
+  "aib_q_12": {
+    "correct_option_index": 3,
+    "explanation": "Reinforcement learning improves by trial and error, using rewards and penalties."
+  },
+  "aib_q_13": {
+    "correct_option_index": 2,
+    "explanation": "Garbage in, garbage out: the data was not representative of the situations the model meets."
+  },
+  "aib_q_14": {
+    "correct_option_index": 0,
+    "explanation": "Bias often comes from unbalanced data, not bad intentions, which is why data and results must be checked."
+  },
+  "aib_q_15": {
+    "correct_option_index": 2,
+    "explanation": "A chatbot runs on a language model that predicts likely next pieces of text from patterns it learned."
+  },
+  "aib_q_16": {
+    "correct_option_index": 3,
+    "explanation": "Hallucinations sound correct, which is why they are the most important limit for beginners to watch."
+  },
+  "aib_q_17": {
+    "correct_option_index": 0,
+    "explanation": "Without web search, a model knows only what it learned up to its knowledge cutoff."
+  },
+  "aib_q_18": {
+    "correct_option_index": 1,
+    "explanation": "Chatbots can invent sources, so each one must be checked (Step 3 of the Verification Habit)."
+  },
+  "aib_q_19": {
+    "correct_option_index": 2,
+    "explanation": "Health, money, law and safety are high stakes: cross-check and ask a qualified person."
+  },
+  "aib_q_20": {
+    "correct_option_index": 1,
+    "explanation": "Generative AI gives a starting point, such as a draft, which you then review and decide on."
+  },
+  "aib_q_21": {
+    "correct_option_index": 3,
+    "explanation": "Image tools learn patterns between words and pictures and make new images, which can contain errors."
+  },
+  "aib_q_22": {
+    "correct_option_index": 2,
+    "explanation": "People must review and control important decisions such as hiring, health or money."
+  },
+  "aib_q_23": {
+    "correct_option_index": 0,
+    "explanation": "Purpose, Data, Verify, Disclose, Human: five quick questions to ask whenever you use AI."
+  },
+  "aib_q_24": {
+    "correct_option_index": 2,
+    "explanation": "Customer details are private. Remove them or use a tool the company has approved."
+  },
+  "aib_q_25": {
+    "correct_option_index": 3,
+    "explanation": "It may be a deepfake. Verify with trusted sources before believing or sharing it."
+  },
+  "aib_q_26": {
+    "correct_option_index": 3,
+    "explanation": "AI is a tool, so the people who build and use it must make sure it is safe, fair and honest."
+  },
+  "aib_q_27": {
+    "correct_option_index": 0,
+    "explanation": "Energy use is one of the five main risks of AI covered in the course."
+  },
+  "aib_q_28": {
+    "correct_option_index": 1,
+    "explanation": "The student should follow the school’s rules, be honest about AI help, and use AI to support learning."
+  },
+  "aib_q_29": {
+    "correct_option_index": 1,
+    "explanation": "Narrow data teaches narrow patterns, so the model struggles with new angles, light and backgrounds."
+  },
+  "aib_q_30": {
+    "correct_option_index": 0,
+    "explanation": "Balanced, varied data helps the model learn each class fairly and handle different conditions."
+  }
 };

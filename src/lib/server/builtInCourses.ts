@@ -24,7 +24,10 @@ export const COURSES_ADDED_LATER: readonly string[] = ['crs_ai_agents_15', 'crs_
 export function withNewerBuiltInCourses(courses: Course[]): Course[] {
   const updated = courses.map((course) => {
     const builtIn = BUILT_IN_BY_ID[course.id];
-    return builtIn && (builtIn.content_version ?? 0) > (course.content_version ?? 0) ? builtIn : course;
+    if (!builtIn) return course;
+    if ((builtIn.content_version ?? 0) > (course.content_version ?? 0)) return builtIn;
+    // A saved copy made before the course had a final test gets the built-in one
+    return !course.final_exam_id && builtIn.final_exam_id ? { ...course, final_exam_id: builtIn.final_exam_id } : course;
   });
   const missing = COURSES_ADDED_LATER.filter((id) => BUILT_IN_BY_ID[id] && !courses.some((c) => c.id === id));
   return missing.length ? [...updated, ...missing.map((id) => BUILT_IN_BY_ID[id])] : updated;

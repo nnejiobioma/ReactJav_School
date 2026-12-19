@@ -1709,6 +1709,7 @@ Write a short profile you could use when applying: your languages, your educatio
   {
     "id": "crs_ai_basics_02",
     "instructor_id": "usr_instructor_001",
+    "final_exam_id": "cbt_ai_basics_02",
     "title": "AI Foundations: Getting Started with AI",
     "slug": "ai-basics-getting-started-with-ai",
     "previous_slugs": [
