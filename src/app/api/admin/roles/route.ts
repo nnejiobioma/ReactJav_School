@@ -158,7 +158,14 @@ export async function POST(req: NextRequest) {
     }
     if (updateErr) {
       console.error('[roles] update failed:', updateErr.message);
-      return error('Could not change the role. Try again.', 500);
+      // An older database trigger refuses role changes made by the app's server
+      if (/only super administrators/i.test(updateErr.message)) {
+        return error(
+          'The database refused the change. Run supabase/allow_server_role_changes.sql once in the Supabase SQL Editor, then try again.',
+          500
+        );
+      }
+      return error(`Could not change the role: ${updateErr.message}`, 500);
     }
 
     const entry: LogEntry = { at: now, by: caller.email.toLowerCase(), email, from: current.role, to: role };
