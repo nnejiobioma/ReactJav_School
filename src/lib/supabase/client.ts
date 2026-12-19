@@ -576,6 +576,24 @@ export class LocalDataService {
     window.dispatchEvent(new Event(ENROLLMENTS_EVENT));
   }
 
+  /**
+   * Every course the student has: ones they started on this device, ones the
+   * registrar approved for them (from the last server sync), and ones they
+   * have lesson progress in (synced from the server, so it follows them
+   * between devices).
+   */
+  static getMyCourseIds(user: Profile): string[] {
+    if (typeof window === 'undefined' || !user?.id) return [];
+    const ids = new Set<string>(this.getEnrollments(user.id));
+    this.getMyAccessRequests(user).forEach((r) => {
+      if (r.kind === 'programme' && r.course_id && this.isLiveApproval(r)) ids.add(r.course_id);
+    });
+    Object.values(this.getProgress(user.id)).forEach((p) => {
+      if (p?.course_id) ids.add(p.course_id);
+    });
+    return Array.from(ids);
+  }
+
   static isEnrolled(userId: string, courseId: string): boolean {
     const list = this.getEnrollments(userId);
     return list.includes(courseId);
@@ -2088,6 +2106,23 @@ export class LocalDataService {
     }
   }
 
+  /**
+   * Uses the role the server checks requests against (from the signed-in
+   * user's verified account), so an admin is an admin on every device, even
+   * one with nothing stored yet.
+   */
+  static applyServerRole(me: unknown): void {
+    if (!me || typeof me !== 'object') return;
+    const { email, role } = me as { email?: unknown; role?: unknown };
+    if (typeof role !== 'string' || !(role in ROLE_PRIVILEGES)) return;
+    const user = this.getCurrentUser();
+    if (!user || user.id === 'guest' || !user.email || typeof email !== 'string') return;
+    if (user.email.toLowerCase() !== email.toLowerCase() || user.role === role) return;
+    const nextRole = role as UserRole;
+    this.setCurrentUser({ ...user, role: nextRole, privileges: ROLE_PRIVILEGES[nextRole] });
+    window.dispatchEvent(new Event('storage'));
+  }
+
   static async syncFromServer(): Promise<void> {
     if (typeof window === 'undefined') return;
     try {
@@ -2096,7 +2131,7 @@ export class LocalDataService {
       // /api/admin/persist already queries Supabase site_data server-side.
       // Only query Supabase from client if server didn't provide site data
       const remote = base.siteContent ? {} : await this.fetchSupabaseSiteData();
-      const { profiles, inquiries, accessRequests } = base;
+      const { profiles, inquiries, accessRequests, me } = base;
       if (Array.isArray(accessRequests)) this.applyServerAccessRequests(accessRequests);
       // Supabase edits take priority over bundled files
       const siteContent = base.siteContent || remote.siteContent;
@@ -2160,6 +2195,8 @@ export class LocalDataService {
           }
         }
       }
+      // Last, so the server's verified role wins over any cached profile
+      this.applyServerRole(me);
     } catch (err) {
       console.warn('[LocalDataService] syncFromServer fallback:', err);
     }

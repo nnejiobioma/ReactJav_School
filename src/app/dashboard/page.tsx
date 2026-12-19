@@ -101,7 +101,7 @@ export default function StudentDashboardPage() {
     const loadEnrolled = () => {
       const latestUser = LocalDataService.getCurrentUser() || user;
       setCurrentUser(latestUser);
-      const enrolledIds = LocalDataService.getEnrollments(latestUser.id);
+      const enrolledIds = LocalDataService.getMyCourseIds(latestUser);
       const allCourses = LocalDataService.getCourses();
       setEnrolledCourses(
         enrolledIds
@@ -111,6 +111,9 @@ export default function StudentDashboardPage() {
       );
     };
     loadEnrolled();
+    // Fetch the latest registrar decisions, so a course approved since the
+    // last visit (or on another device) shows up straight away
+    LocalDataService.syncFromServer().then(loadEnrolled);
     const events = [ENROLLMENTS_EVENT, PROGRESS_EVENT, 'storage', 'reactjav-courses-updated'];
     events.forEach((e) => window.addEventListener(e, loadEnrolled));
     return () => events.forEach((e) => window.removeEventListener(e, loadEnrolled));

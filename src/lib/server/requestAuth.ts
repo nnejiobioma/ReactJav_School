@@ -107,13 +107,15 @@ export async function getCaller(req: NextRequest): Promise<Caller | null> {
   const supabase = getSupabaseServiceClient();
   if (supabase) {
     try {
-      const { data } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('email', identity.email)
-        .order('updated_at', { ascending: false })
-        .limit(1);
-      profileRow = data && data.length > 0 ? data[0] : null;
+      // Every row is for this verified email, so the one with the highest role
+      // is the caller's (a duplicate student row must not hide an admin row)
+      const rows = await findProfileRowsByEmail(supabase, identity.email);
+      profileRow =
+        rows.sort(
+          (a, b) =>
+            (ROLE_RANK[b.role as UserRole] ?? -1) - (ROLE_RANK[a.role as UserRole] ?? -1) ||
+            String(b.updated_at || '').localeCompare(String(a.updated_at || ''))
+        )[0] || null;
     } catch {
       profileRow = null;
     }
@@ -127,6 +129,23 @@ export async function getCaller(req: NextRequest): Promise<Caller | null> {
     role: dbRole && dbRole in ROLE_RANK ? dbRole : 'student',
     profileRow,
   };
+}
+
+/**
+ * Profile rows whose email is `email`, ignoring letter case (an address
+ * typed as Name@Example.com once is still the same person). LIKE wildcards
+ * are escaped and the result is checked exactly, so no other address matches.
+ */
+export async function findProfileRowsByEmail(
+  supabase: SupabaseClient,
+  email: string
+): Promise<Record<string, any>[]> {
+  const clean = (email || '').trim().toLowerCase();
+  if (!clean) return [];
+  const pattern = clean.replace(/[\\%_]/g, (c) => `\\${c}`);
+  const { data, error } = await supabase.from('profiles').select('*').ilike('email', pattern).limit(20);
+  if (error || !data) return [];
+  return data.filter((row) => String(row.email || '').trim().toLowerCase() === clean);
 }
 
 export function hasRoleAtLeast(caller: Caller | null, role: UserRole): boolean {
