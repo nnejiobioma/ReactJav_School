@@ -18,6 +18,7 @@ import {
   GraduationCap
 } from 'lucide-react';
 import { Profile, UserRole } from '@/types';
+import { SignInArt } from '@/components/illustrations';
 import { LocalDataService } from '@/lib/supabase/client';
 
 export type AccessLevel = 'authenticated' | 'intranet' | 'instructor' | 'admin' | 'super_admin';
@@ -88,20 +89,8 @@ export default function AccessGuard({
   if (!isAuthenticated) {
     return (
       <div className="container" style={{ padding: '4rem 1.5rem 6rem', maxWidth: '680px' }}>
-        <div className="glass-card" style={{ textAlign: 'center', padding: '3.5rem 2rem' }}>
-          <div style={{
-            width: '4.5rem',
-            height: '4.5rem',
-            borderRadius: '1.25rem',
-            background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--primary) 30%, transparent)',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: '1.5rem',
-          }}>
-            <Lock size={36} color="var(--primary)" />
-          </div>
+        <div className="glass-card" style={{ textAlign: 'center', padding: '2.5rem 2rem 1rem' }}>
+          <SignInArt style={{ maxWidth: '210px', margin: '0 auto 1rem' }} />
 
           <div style={{
             display: 'inline-flex',

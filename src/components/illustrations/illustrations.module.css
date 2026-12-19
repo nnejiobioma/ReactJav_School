@@ -1,0 +1,178 @@
+/*
+ * Shared look for the site's illustrations.
+ * Colours come from the site theme, so every drawing works in light and dark mode.
+ * Movement is slow and small, and it stops for people who ask their device to reduce motion.
+ */
+.art {
+  --il-primary: var(--primary-strong, #2952cc);
+  --il-primary-light: #8ea8ff;
+  --il-soft: color-mix(in srgb, var(--primary, #2952cc) 13%, var(--bg-surface, #fff));
+  --il-softer: color-mix(in srgb, var(--primary, #2952cc) 7%, var(--bg-surface, #fff));
+  --il-mid: color-mix(in srgb, var(--primary, #2952cc) 26%, var(--bg-surface, #fff));
+  --il-surface: var(--bg-surface, #fff);
+  --il-line: var(--border-subtle, #e3e6ec);
+  --il-muted: color-mix(in srgb, var(--text-primary, #111827) 16%, var(--bg-surface, #fff));
+  --il-warm: #f5a524;
+  --il-warm-soft: color-mix(in srgb, #f5a524 20%, var(--bg-surface, #fff));
+  --il-coral: #ef6a50;
+  --il-green: #22a06b;
+  --il-screen: #18203a;
+  --il-frame: #2b3554;
+  --il-face: #1d1b26;
+  --il-hair: #241812;
+  --il-skin-1: #9a5f36;
+  --il-skin-2: #6e4226;
+  --il-skin-3: #c4865a;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Fills */
+.primary { fill: var(--il-primary); }
+.primaryLight { fill: var(--il-primary-light); }
+.soft { fill: var(--il-soft); }
+.softer { fill: var(--il-softer); }
+.mid { fill: var(--il-mid); }
+.surface { fill: var(--il-surface); stroke: var(--il-line); stroke-width: 2; }
+.surfaceFill { fill: var(--il-surface); }
+.line { fill: var(--il-line); }
+.muted { fill: var(--il-muted); }
+.warm { fill: var(--il-warm); }
+.warmSoft { fill: var(--il-warm-soft); }
+.coral { fill: var(--il-coral); }
+.green { fill: var(--il-green); }
+.screen { fill: var(--il-screen); }
+.frame { fill: var(--il-frame); }
+.face { fill: var(--il-face); }
+.hair { fill: var(--il-hair); }
+.skin1 { fill: var(--il-skin-1); }
+.skin2 { fill: var(--il-skin-2); }
+.skin3 { fill: var(--il-skin-3); }
+.white { fill: #ffffff; }
+.dim { fill: #56617f; }
+
+/* Strokes */
+.stroke { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.strokeFace { stroke: var(--il-face); }
+.strokePrimary { stroke: var(--il-primary); }
+.strokeWarm { stroke: var(--il-warm); }
+.strokeGreen { stroke: var(--il-green); }
+.strokeMuted { stroke: var(--il-muted); }
+.strokeLine { stroke: var(--il-line); }
+.strokeSkin1 { stroke: var(--il-skin-1); }
+.strokeSkin2 { stroke: var(--il-skin-2); }
+.strokeWhite { stroke: #ffffff; }
+
+.label {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Movement */
+.float,
+.floatSlow,
+.twinkle,
+.dot,
+.codeLine,
+.cursor,
+.barFill,
+.wave,
+.pulse,
+.blink,
+.sway,
+.spin,
+.spinSlow,
+.slideIn {
+  transform-box: fill-box;
+}
+
+.float { animation: il-float 4.5s ease-in-out infinite alternate; }
+.floatSlow { animation: il-float 6s ease-in-out -2s infinite alternate; }
+@keyframes il-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.twinkle { transform-origin: center; animation: il-twinkle 3s ease-in-out infinite; }
+@keyframes il-twinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.6); opacity: 0.55; }
+}
+
+.dot { transform-origin: center; animation: il-dot 1.4s ease-in-out infinite; }
+.dot:nth-of-type(2) { animation-delay: 0.2s; }
+.dot:nth-of-type(3) { animation-delay: 0.4s; }
+@keyframes il-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Code lines "type" in one by one, hold, then start again. */
+.codeLine { transform-origin: left center; animation: il-type 9s ease-out infinite both; }
+@keyframes il-type {
+  0% { transform: scaleX(0); }
+  8%, 88% { transform: scaleX(1); }
+  96%, 100% { transform: scaleX(0); }
+}
+
+.cursor { animation: il-cursor 1s steps(1) infinite; }
+@keyframes il-cursor {
+  50% { opacity: 0; }
+}
+
+.barFill { transform-origin: left center; animation: il-bar 7s ease-in-out infinite; }
+@keyframes il-bar {
+  0% { transform: scaleX(0.25); }
+  45%, 80% { transform: scaleX(1); }
+  100% { transform: scaleX(0.25); }
+}
+
+/* Rotates around its lower-left corner, like an arm waving from the elbow. */
+.wave { transform-origin: 0% 100%; animation: il-wave 2.6s ease-in-out infinite; }
+@keyframes il-wave {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-14deg); }
+  30% { transform: rotate(8deg); }
+}
+
+.pulse { transform-origin: center; animation: il-pulse 1.8s ease-in-out infinite; }
+@keyframes il-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.5; }
+}
+
+.blink { transform-origin: center; animation: il-blink 5s ease-in-out infinite; }
+@keyframes il-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+.sway { transform-origin: 50% 100%; animation: il-sway 4s ease-in-out infinite alternate; }
+@keyframes il-sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* Clock hands: the group is drawn so its centre is the clock's centre. */
+.spin { transform-origin: center; animation: il-spin 6s linear infinite; }
+.spinSlow { transform-origin: center; animation: il-spin 36s linear infinite; }
+@keyframes il-spin {
+  to { transform: rotate(360deg); }
+}
+
+.slideIn { animation: il-slide 6s ease-out infinite both; }
+@keyframes il-slide {
+  0%, 20% { transform: translateX(-14px); opacity: 0; }
+  32%, 90% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .art * {
+    animation: none !important;
+  }
+}
