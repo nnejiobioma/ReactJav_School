@@ -243,6 +243,7 @@ export default function StudentDashboardPage() {
                     <Video size={15} aria-hidden="true" />
                     <span>Live sessions</span>
                   </Link>
+                  <Link href="/tutoring/attendance" className="btn btn-secondary btn-sm">Attendance</Link>
                   <Link href="/intranet" className="btn btn-secondary btn-sm">Campus Intranet</Link>
                 </div>
               </div>

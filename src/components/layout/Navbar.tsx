@@ -117,6 +117,8 @@ export default function Navbar() {
   );
 
   const isAuthenticated = Boolean(currentUser && currentUser.id && currentUser.id !== 'guest');
+  // Attendance is for 1-on-1 tutoring students and the staff who teach them
+  const canSeeAttendance = Boolean(currentUser && (currentUser.tutoring_enrolled || currentUser.role !== 'student'));
 
   return (
     <header style={{
@@ -467,6 +469,7 @@ export default function Navbar() {
                   </div>
                 </Link>
 
+                {canSeeAttendance && (
                 <Link
                   href="/tutoring/attendance"
                   onClick={() => setShowIntranetMenu(false)}
@@ -485,10 +488,11 @@ export default function Navbar() {
                 >
                   <CalendarCheck size={18} color="var(--accent-emerald)" />
                   <div>
-                    <span style={{ display: 'block', fontWeight: 700 }}>Tutoring Attendance Tracker</span>
-                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Dual-signoff monthly audit ledger</span>
+                    <span style={{ display: 'block', fontWeight: 700 }}>Tutoring Attendance</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Classes confirmed by student and tutor</span>
                   </div>
                 </Link>
+                )}
 
                 {(currentUser?.role === 'instructor' || currentUser?.role === 'admin' || currentUser?.role === 'super_admin') && (
                   <Link
@@ -1000,9 +1004,11 @@ export default function Navbar() {
               <Link href="/live" className="mobile-nav-link touch-target">
                 <Video size={17} /> Live Studios
               </Link>
-              <Link href="/tutoring/attendance" className="mobile-nav-link touch-target" style={{ color: 'var(--accent-emerald)' }}>
-                <CalendarCheck size={17} /> Tutoring Attendance Tracker
-              </Link>
+              {canSeeAttendance && (
+                <Link href="/tutoring/attendance" className="mobile-nav-link touch-target" style={{ color: 'var(--accent-emerald)' }}>
+                  <CalendarCheck size={17} /> Tutoring Attendance
+                </Link>
+              )}
             </div>
           )}
 

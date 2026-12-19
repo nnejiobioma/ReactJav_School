@@ -462,45 +462,33 @@ export interface IntranetBulletin {
 // Direct Tutoring Attendance Tracking Types
 // ==========================================
 
-export interface TutoringAttendanceSession {
+/**
+ * One 1-on-1 tutoring class. It counts (for attendance and the tutor's pay)
+ * only when both the student and the tutor have confirmed it.
+ */
+export interface TutoringAttendanceRecord {
   id: string;
-  student_id: string;
+  student_email: string;
   student_name: string;
-  student_avatar?: string;
-  instructor_id: string;
-  instructor_name: string;
-  instructor_avatar?: string;
-  track_id: string;
-  track_name: string;
-  session_date: string; // YYYY-MM-DD e.g. "2026-09-04"
-  session_time: string; // e.g. "14:00 - 15:30 GMT"
-  session_title: string;
-  month: string; // YYYY-MM e.g. "2026-09"
-
-  // DUAL-SIGNOFF MECHANISM:
-  // Attendance is only valid/accepted if BOTH student and instructor have checked the box!
-  student_checked: boolean;
-  student_checked_at?: string;
-  instructor_checked: boolean;
-  instructor_checked_at?: string;
-
-  // Computed validity (strictly requires student_checked && instructor_checked)
-  is_valid: boolean;
-
-  topic_summary?: string;
-  notes?: string;
+  track_name?: string;
+  tutor_email: string;
+  tutor_name: string;
+  /** When the class starts (ISO time) */
+  starts_at: string;
+  duration_minutes: number;
+  topic?: string;
   created_at: string;
+  /** When the student confirmed the class took place, if they have */
+  student_confirmed_at: string | null;
+  /** When the tutor confirmed the class took place, if they have */
+  tutor_confirmed_at: string | null;
 }
 
-export interface MonthlyAttendanceSummary {
-  month: string; // YYYY-MM
-  month_label: string; // e.g. "September 2026"
-  total_sessions: number;
-  valid_sessions: number;
-  pending_sessions: number;
-  unconfirmed_sessions: number;
-  attendance_percentage: number;
-  audit_status: 'Compliant' | 'Pending Review' | 'Critical Attendance Warning';
+/** A student with an approved 1-on-1 tutoring request. */
+export interface TutoringStudent {
+  email: string;
+  name: string;
+  track_name?: string;
 }
 
 // ==========================================
