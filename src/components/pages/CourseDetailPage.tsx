@@ -158,7 +158,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
     setEditorLoadFailed(false);
     const courseId = course.id;
     LocalDataService.loadFullCourse(courseId).then((full) => {
-      if (full && full.id === courseId) setEditorCourse(full);
+      // Editing needs every lesson: a locked copy means the server didn't confirm a staff sign-in
+      if (full && full.id === courseId && !LocalDataService.isLockedCopy(full)) setEditorCourse(full);
       else setEditorLoadFailed(true);
     });
   };
@@ -628,7 +629,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
           <div className="glass-card" role="status" style={{ padding: '1.5rem 2rem', textAlign: 'center', maxWidth: '26rem' }}>
             <p style={{ margin: '0 0 1rem', color: 'var(--text-primary)', fontWeight: 600 }}>
               {editorLoadFailed
-                ? 'The course could not be loaded for editing. Check your connection and try again.'
+                ? 'The course could not be loaded for editing. Check your connection, or sign out and sign in again, then retry.'
                 : 'Loading the latest saved course...'}
             </p>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => setIsOutlineModalOpen(false)}>

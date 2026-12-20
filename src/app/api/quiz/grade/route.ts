@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPublicCourses } from '@/lib/server/publicData';
 import { findLessonQuestions, gradeAnswers } from '@/lib/server/answers';
+import { findLesson } from '@/lib/server/lessonQuestions';
+import { hasCourseAccess } from '@/lib/server/intranetAccess';
+import { getCaller, getSupabaseServiceClient } from '@/lib/server/requestAuth';
 
 /**
  * Grades lesson quiz answers on the server, so correct answers never ship to
@@ -23,5 +26,14 @@ export async function POST(req: NextRequest) {
   const courses = await getPublicCourses();
   const questions = findLessonQuestions(courses, courseId, lessonId);
   if (!questions) return NextResponse.json({ error: 'Lesson not found.' }, { status: 404 });
+  // Answers and explanations are lesson content: paid lessons need access
+  const course = courses.find((c) => c.id === courseId);
+  const lesson = course ? findLesson(course, lessonId) : undefined;
+  if (!lesson?.is_free_preview) {
+    const caller = await getCaller(req);
+    if (!(await hasCourseAccess(caller, courseId, getSupabaseServiceClient()))) {
+      return NextResponse.json({ error: 'You need a current course pass to check answers in this lesson.' }, { status: 403 });
+    }
+  }
   return NextResponse.json(gradeAnswers(questions, answers));
 }

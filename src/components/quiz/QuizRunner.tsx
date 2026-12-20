@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import { HelpCircle, CheckCircle2, XCircle, RotateCcw, Award, ArrowRight, Edit3, Plus, Shuffle } from 'lucide-react';
 import { QuizQuestion } from '@/types';
+import { authedFetch } from '@/lib/supabase/client';
 import QuizQuestionEditorModal from '@/components/quiz/QuizQuestionEditorModal';
 
 interface QuizRunnerProps {
@@ -146,7 +147,8 @@ export default function QuizRunner({
     setIsChecking(true);
     setCheckError(null);
     try {
-      const res = await fetch('/api/quiz/grade', {
+      // Signed in, so paid lessons can be graded
+      const res = await authedFetch('/api/quiz/grade', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ courseId, lessonId, answers: { [currentQ.id]: selectedOption } }),
