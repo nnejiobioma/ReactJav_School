@@ -11,18 +11,101 @@ import {
   verifyPasswordResetCode,
   reauthenticateWithCredential,
   EmailAuthProvider,
+  sendEmailVerification,
+  reload,
   User as FirebaseUser
 } from 'firebase/auth';
 import { auth, googleProvider, isFirebaseConfigured } from './config';
 import { Profile, UserRole, Privilege, ROLE_PRIVILEGES, FirebaseCustomClaims } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
+import { LocalDataService, authedFetch } from '@/lib/supabase/client';
 import { setCookie } from '@/lib/cookies';
+import { emailProblem, passwordProblem, PASSWORD_RULES_TEXT } from '@/lib/accountRules';
 
 export interface FirebaseAuthResponse {
   success: boolean;
   user?: Profile | null;
   message?: string;
   error?: string;
+  /** Signed in to Firebase, but the email address must be confirmed before the account can be used */
+  needsVerification?: boolean;
+  /** The address the confirmation email went to */
+  email?: string;
+  /** Nobody is signed in to Firebase on this browser */
+  noSession?: boolean;
+}
+
+/** Name and agreements given at sign-up, kept until the email address is confirmed. */
+const PENDING_SIGNUP_KEY = 'reactjav_pending_signup';
+/** When we last sent a confirmation email from this browser, per address. */
+const VERIFY_SENT_KEY = 'reactjav_verify_sent_at';
+/** Don't send another confirmation email on sign-in within this time. */
+const VERIFY_RESEND_GAP_MS = 10 * 60 * 1000;
+
+interface PendingSignup {
+  uid: string;
+  full_name: string;
+  accepted_at: string;
+}
+
+function readPendingSignup(uid: string): PendingSignup | null {
+  try {
+    const pending = JSON.parse(localStorage.getItem(PENDING_SIGNUP_KEY) || 'null') as PendingSignup | null;
+    return pending && pending.uid === uid ? pending : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Where the "Continue" button on Firebase's confirmation page takes the person. */
+function verificationSettings() {
+  return typeof window !== 'undefined' ? { url: `${window.location.origin}/auth?mode=verified` } : undefined;
+}
+
+/** Sends the confirmation email to a signed-in Firebase user. */
+async function sendConfirmationEmail(user: FirebaseUser): Promise<void> {
+  const settings = verificationSettings();
+  try {
+    if (settings) await sendEmailVerification(user, settings);
+    else await sendEmailVerification(user);
+  } catch (err: any) {
+    // The site's address is not yet listed under Authorized domains in Firebase: send it without the Continue link
+    if (settings && (err?.code === 'auth/unauthorized-continue-uri' || err?.code === 'auth/invalid-continue-uri')) {
+      await sendEmailVerification(user);
+    } else {
+      throw err;
+    }
+  }
+  try {
+    const sent = JSON.parse(localStorage.getItem(VERIFY_SENT_KEY) || '{}');
+    sent[(user.email || '').toLowerCase()] = Date.now();
+    localStorage.setItem(VERIFY_SENT_KEY, JSON.stringify(sent));
+  } catch {}
+}
+
+function sentConfirmationRecently(email: string): boolean {
+  try {
+    const sent = JSON.parse(localStorage.getItem(VERIFY_SENT_KEY) || '{}');
+    const at = Number(sent[(email || '').toLowerCase()]);
+    return !!at && Date.now() - at < VERIFY_RESEND_GAP_MS;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * True when this sign-in account belongs to an instructor or admin. The
+ * server only answers for an unconfirmed address when it is the account
+ * already linked to a staff profile, so staff are never locked out.
+ */
+async function isLinkedStaffAccount(): Promise<boolean> {
+  try {
+    const res = await authedFetch('/api/admin/persist?scope=me');
+    if (!res.ok) return false;
+    const { profile } = await res.json();
+    return ['instructor', 'admin', 'super_admin'].includes(profile?.role);
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -135,6 +218,11 @@ export async function signUpWithFirebase(
   const cleanEmail = email.trim().toLowerCase();
   const timestamp = new Date().toISOString();
 
+  const badEmail = emailProblem(cleanEmail);
+  if (badEmail) return { success: false, error: badEmail };
+  const weakPassword = passwordProblem(password);
+  if (weakPassword) return { success: false, error: weakPassword };
+
   // If Firebase keys are configured, use real Firebase Auth
   if (isFirebaseConfigured() && auth) {
     try {
@@ -150,33 +238,34 @@ export async function signUpWithFirebase(
         console.warn('Could not update Firebase displayName:', err);
       }
 
-      const profile = mapFirebaseUserToProfile(credential.user, {
-        full_name: fullName.trim(),
-        role: 'student',
-        privacy_accepted: true,
-        privacy_accepted_at: timestamp,
-        terms_accepted: true,
-        terms_accepted_at: timestamp,
-      });
-
-      // Persist profile locally and to Supabase database
-      await LocalDataService.syncProfileToSupabaseAndLocal(profile);
+      // The account is only set up once the address is confirmed (completeVerifiedSignIn)
+      try {
+        const pending: PendingSignup = { uid: credential.user.uid, full_name: fullName.trim(), accepted_at: timestamp };
+        localStorage.setItem(PENDING_SIGNUP_KEY, JSON.stringify(pending));
+      } catch {}
       setCookie('reactjav_privacy_accepted', 'true', 365);
-      window.dispatchEvent(new Event('storage'));
+
+      let message = 'We sent you an email. Open the link in it to confirm your address.';
+      try {
+        await sendConfirmationEmail(credential.user);
+      } catch {
+        message = 'Your account is made, but we could not send the confirmation email just now. Press "Send the link again".';
+      }
 
       return {
         success: true,
-        user: profile,
-        message: 'Your account is ready.',
+        needsVerification: true,
+        email: cleanEmail,
+        message,
       };
     } catch (err: any) {
       let message = plainAuthError(err, 'We could not create your account. Please try again.');
       if (err?.code === 'auth/email-already-in-use') {
         message = 'This email is already registered. Please sign in instead.';
-      } else if (err?.code === 'auth/weak-password') {
-        message = 'Please use a password with at least 6 characters.';
+      } else if (err?.code === 'auth/weak-password' || err?.code === 'auth/password-does-not-meet-requirements') {
+        message = `Please choose a stronger password. ${PASSWORD_RULES_TEXT}`;
       } else if (err?.code === 'auth/invalid-email') {
-        message = 'Invalid email address format.';
+        message = 'Please enter a valid email address, like name@example.com.';
       }
 
       return {
@@ -232,59 +321,27 @@ export async function signInWithFirebase(
     try {
       const credential = await signInWithEmailAndPassword(auth, cleanEmail, password);
 
-      // Fetch user's profile from Supabase database and local storage fallback
-      const dbProfile = await LocalDataService.getProfileByEmailOrId(cleanEmail, credential.user.uid);
-      const localProfile = LocalDataService.getAllProfiles().find(
-        (p) => p.email && p.email.toLowerCase() === cleanEmail
-      );
-      const effectiveRole: UserRole = dbProfile?.role || localProfile?.role || 'student';
-      const effectiveAvatar = dbProfile?.avatar_url || localProfile?.avatar_url || credential.user.photoURL || undefined;
-      const effectiveName = dbProfile?.full_name || localProfile?.full_name || credential.user.displayName || undefined;
+      // An address that isn't confirmed can't be used yet (staff excepted, see isLinkedStaffAccount)
+      if (!credential.user.emailVerified && !(await isLinkedStaffAccount())) {
+        let message = 'Please confirm your email address first. Open the link in the email we sent you.';
+        if (!sentConfirmationRecently(cleanEmail)) {
+          try {
+            await sendConfirmationEmail(credential.user);
+            message = 'Please confirm your email address first. We have just sent you a new link.';
+          } catch {}
+        }
+        return { success: false, needsVerification: true, email: cleanEmail, message };
+      }
 
-      const profile = mapFirebaseUserToProfile(credential.user, {
-        role: effectiveRole,
-        privileges: ROLE_PRIVILEGES[effectiveRole],
-        subscription_status: dbProfile?.subscription_status || localProfile?.subscription_status,
-        subscription_plan: dbProfile?.subscription_plan || localProfile?.subscription_plan,
-        payment_reference: dbProfile?.payment_reference || localProfile?.payment_reference,
-        admin_granted: dbProfile?.admin_granted !== undefined ? dbProfile.admin_granted : localProfile?.admin_granted,
-        full_name: effectiveName,
-        avatar_url: effectiveAvatar,
-        bio: dbProfile?.bio || localProfile?.bio || undefined,
-        phone: dbProfile?.phone || localProfile?.phone || undefined,
-        country: dbProfile?.country || localProfile?.country || undefined,
-        state: dbProfile?.state || localProfile?.state || undefined,
-        emergency_contact: dbProfile?.emergency_contact || localProfile?.emergency_contact || undefined,
-        education_level: dbProfile?.education_level || localProfile?.education_level || undefined,
-        preferred_track: dbProfile?.preferred_track || localProfile?.preferred_track || undefined,
-        experience_level: dbProfile?.experience_level || localProfile?.experience_level || undefined,
-        career_goal: dbProfile?.career_goal || localProfile?.career_goal || undefined,
-        privacy_accepted: dbProfile?.privacy_accepted,
-        privacy_accepted_at: dbProfile?.privacy_accepted_at,
-        terms_accepted: dbProfile?.terms_accepted,
-        terms_accepted_at: dbProfile?.terms_accepted_at,
-      });
-
-      await LocalDataService.syncProfileToSupabaseAndLocal(profile);
-      // Now that the server knows who this is, fetch their role, course
-      // approvals and pass from it (this may be a new device with nothing stored)
-      try {
-        await LocalDataService.syncFromServer();
-      } catch {}
-      const synced = LocalDataService.getCurrentUser() || profile;
-      window.dispatchEvent(new Event('storage'));
-
-      return {
-        success: true,
-        user: synced,
-        message: 'You are signed in.',
-      };
+      return await finishEmailSignIn(credential.user);
     } catch (err: any) {
       let message = plainAuthError(err, 'The email or password is not right. Please try again.');
       if (err?.code === 'auth/user-not-found' || err?.code === 'auth/wrong-password' || err?.code === 'auth/invalid-credential') {
         message = 'The email or password is not right. Please try again, or create an account.';
       } else if (err?.code === 'auth/too-many-requests') {
         message = 'Too many attempts. Please wait a few minutes, or reset your password.';
+      } else if (err?.code === 'auth/password-does-not-meet-requirements') {
+        message = 'Our password rules have changed. Please press "Forgot your password?" to choose a new password.';
       }
 
       return {
@@ -310,6 +367,132 @@ export async function signInWithFirebase(
     success: false,
     error: 'The email or password is not right. Please try again, or create an account.',
   };
+}
+
+/**
+ * Sets up the local session for a Firebase user whose address is confirmed
+ * (or a linked staff account): their profile, role and access from the server.
+ */
+async function finishEmailSignIn(user: FirebaseUser): Promise<FirebaseAuthResponse> {
+  const credential = { user };
+  const cleanEmail = (user.email || '').trim().toLowerCase();
+  // Name and agreements given at sign-up, for an account confirmed since
+  const pending = readPendingSignup(user.uid);
+
+  // Fetch user's profile from Supabase database and local storage fallback
+  const dbProfile = await LocalDataService.getProfileByEmailOrId(cleanEmail, credential.user.uid);
+  const localProfile = LocalDataService.getAllProfiles().find(
+    (p) => p.email && p.email.toLowerCase() === cleanEmail
+  );
+  const effectiveRole: UserRole = dbProfile?.role || localProfile?.role || 'student';
+  const effectiveAvatar = dbProfile?.avatar_url || localProfile?.avatar_url || credential.user.photoURL || undefined;
+  const effectiveName = dbProfile?.full_name || localProfile?.full_name || pending?.full_name || credential.user.displayName || undefined;
+
+  const profile = mapFirebaseUserToProfile(credential.user, {
+    role: effectiveRole,
+    privileges: ROLE_PRIVILEGES[effectiveRole],
+    subscription_status: dbProfile?.subscription_status || localProfile?.subscription_status,
+    subscription_plan: dbProfile?.subscription_plan || localProfile?.subscription_plan,
+    payment_reference: dbProfile?.payment_reference || localProfile?.payment_reference,
+    admin_granted: dbProfile?.admin_granted !== undefined ? dbProfile.admin_granted : localProfile?.admin_granted,
+    full_name: effectiveName,
+    avatar_url: effectiveAvatar,
+    bio: dbProfile?.bio || localProfile?.bio || undefined,
+    phone: dbProfile?.phone || localProfile?.phone || undefined,
+    country: dbProfile?.country || localProfile?.country || undefined,
+    state: dbProfile?.state || localProfile?.state || undefined,
+    emergency_contact: dbProfile?.emergency_contact || localProfile?.emergency_contact || undefined,
+    education_level: dbProfile?.education_level || localProfile?.education_level || undefined,
+    preferred_track: dbProfile?.preferred_track || localProfile?.preferred_track || undefined,
+    experience_level: dbProfile?.experience_level || localProfile?.experience_level || undefined,
+    career_goal: dbProfile?.career_goal || localProfile?.career_goal || undefined,
+    privacy_accepted: dbProfile?.privacy_accepted ?? (pending ? true : undefined),
+    privacy_accepted_at: dbProfile?.privacy_accepted_at || pending?.accepted_at,
+    terms_accepted: dbProfile?.terms_accepted ?? (pending ? true : undefined),
+    terms_accepted_at: dbProfile?.terms_accepted_at || pending?.accepted_at,
+  });
+
+  await LocalDataService.syncProfileToSupabaseAndLocal(profile);
+  if (pending) {
+    try {
+      localStorage.removeItem(PENDING_SIGNUP_KEY);
+    } catch {}
+  }
+  // Now that the server knows who this is, fetch their role, course
+  // approvals and pass from it (this may be a new device with nothing stored)
+  try {
+    await LocalDataService.syncFromServer();
+  } catch {}
+  const synced = LocalDataService.getCurrentUser() || profile;
+  window.dispatchEvent(new Event('storage'));
+
+  return {
+    success: true,
+    user: synced,
+    message: 'You are signed in.',
+  };
+}
+
+/**
+ * The address of the Firebase user signed in on this browser whose email is
+ * not confirmed yet, or null (nobody signed in, or already confirmed).
+ */
+export async function getUnconfirmedEmail(): Promise<string | null> {
+  if (!isFirebaseConfigured() || !auth) return null;
+  try {
+    await auth.authStateReady();
+    const user = auth.currentUser;
+    if (!user || user.emailVerified) return null;
+    return (user.email || '').toLowerCase() || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Sends the confirmation email again to the person signed in on this browser. */
+export async function resendConfirmationEmail(): Promise<FirebaseAuthResponse> {
+  const user = auth?.currentUser;
+  if (!user) return { success: false, error: 'Please sign in again, then ask for a new link.' };
+  try {
+    await sendConfirmationEmail(user);
+    return { success: true, message: 'A new link is on its way. Check your inbox and spam folder.' };
+  } catch (err: any) {
+    if (err?.code === 'auth/too-many-requests') {
+      return { success: false, error: 'We sent a link a moment ago. Please wait a few minutes before asking for another.' };
+    }
+    return { success: false, error: plainAuthError(err, 'We could not send the email. Please try again.') };
+  }
+}
+
+/**
+ * Called after the person says they clicked the link: checks with Firebase
+ * that the address is now confirmed, then signs them in properly.
+ */
+export async function completeVerifiedSignIn(): Promise<FirebaseAuthResponse> {
+  if (!isFirebaseConfigured() || !auth) return { success: false, error: 'Sign-in is not available right now.' };
+  await auth.authStateReady();
+  const user = auth.currentUser;
+  if (!user) return { success: false, noSession: true, error: 'Please sign in again to continue.' };
+  try {
+    await reload(user);
+  } catch (err: any) {
+    return { success: false, error: plainAuthError(err, 'We could not check your email just now. Please try again.') };
+  }
+  if (!user.emailVerified) {
+    return {
+      success: false,
+      needsVerification: true,
+      email: (user.email || '').toLowerCase(),
+      error: 'Your email is not confirmed yet. Open the link in the email we sent you, then press Continue again.',
+    };
+  }
+  try {
+    // A new token, so the server sees the confirmed address
+    await user.getIdToken(true);
+    return await finishEmailSignIn(user);
+  } catch (err: any) {
+    return { success: false, error: plainAuthError(err, 'We could not finish signing you in. Please try again.') };
+  }
 }
 
 /**
@@ -467,8 +650,8 @@ export async function updatePasswordFirebase(
         msg = 'This password reset link has expired. Please request a new password reset link.';
       } else if (err?.code === 'auth/invalid-action-code') {
         msg = 'This password reset link is invalid or has already been used. Please request a new one.';
-      } else if (err?.code === 'auth/weak-password') {
-        msg = 'Please use a password with at least 6 characters.';
+      } else if (err?.code === 'auth/weak-password' || err?.code === 'auth/password-does-not-meet-requirements') {
+        msg = `Please choose a stronger password. ${PASSWORD_RULES_TEXT}`;
       }
       return {
         success: false,
@@ -550,8 +733,8 @@ export async function confirmPasswordResetFirebase(
         msg = 'The password reset link has expired. Please request a fresh reset link.';
       } else if (err?.code === 'auth/invalid-action-code') {
         msg = 'The password reset link is invalid or has already been used. Please request a fresh reset link.';
-      } else if (err?.code === 'auth/weak-password') {
-        msg = 'Please use a password with at least 6 characters.';
+      } else if (err?.code === 'auth/weak-password' || err?.code === 'auth/password-does-not-meet-requirements') {
+        msg = `Please choose a stronger password. ${PASSWORD_RULES_TEXT}`;
       }
       return {
         success: false,
