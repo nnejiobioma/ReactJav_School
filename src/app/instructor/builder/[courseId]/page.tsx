@@ -17,11 +17,19 @@ export default function CourseBuilderPage() {
 
   const [course, setCourse] = useState<Course | null>(null);
 
+  // Wait for the latest saved course from the server: the editor copies the
+  // course when it opens, and saving the older built-in copy would overwrite
+  // newer edits and students' questions.
   useEffect(() => {
-    const found = LocalDataService.getCourseById(courseId);
-    if (found) {
-      setCourse(found);
-    }
+    let active = true;
+    LocalDataService.whenCoursesSynced().then(() => {
+      if (!active) return;
+      const found = LocalDataService.getCourseById(courseId);
+      if (found) setCourse(found);
+    });
+    return () => {
+      active = false;
+    };
   }, [courseId]);
 
   return (

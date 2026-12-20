@@ -185,6 +185,8 @@ let catalogMemo: Course[] | null = null;
  * it bundle the content and refresh it from the server on each visit.
  */
 let fullCoursesMemo: Course[] | null = null;
+/** The latest course sync from the server (see syncCoursesFromServer) */
+let lastCourseSync: Promise<boolean> | null = null;
 
 // Free the space an older version used for a stored copy of the full content
 if (typeof window !== 'undefined') {
@@ -499,7 +501,21 @@ export class LocalDataService {
    * Refreshes full course content from the server (admin edits). Only used on
    * pages that registered full content. Returns true when the stored list changed.
    */
-  static async syncCoursesFromServer(): Promise<boolean> {
+  static syncCoursesFromServer(): Promise<boolean> {
+    lastCourseSync = this.fetchCoursesFromServer();
+    return lastCourseSync;
+  }
+
+  /**
+   * Resolves once the latest course sync has finished (true if it changed the
+   * courses). Pages that save whole courses wait for it, so they never edit
+   * and save the older built-in copy over newer saved content.
+   */
+  static whenCoursesSynced(): Promise<boolean> {
+    return lastCourseSync || Promise.resolve(false);
+  }
+
+  private static async fetchCoursesFromServer(): Promise<boolean> {
     if (typeof window === 'undefined' || !bundledCourses) return false;
     try {
       // Signed-in instructors receive quiz answers (for editing); everyone else gets questions only
