@@ -28,6 +28,8 @@ if (typeof window !== 'undefined' || isFirebaseConfigured()) {
     googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     githubProvider = new GithubAuthProvider();
+    // Needed to read the address of people who keep their GitHub email private
+    githubProvider.addScope('user:email');
   } catch (err) {
     console.warn('Firebase initialization warning:', err);
   }

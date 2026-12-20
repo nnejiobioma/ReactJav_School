@@ -15,11 +15,11 @@ import {
   reload,
   User as FirebaseUser
 } from 'firebase/auth';
-import { auth, googleProvider, isFirebaseConfigured } from './config';
+import { auth, googleProvider, githubProvider, isFirebaseConfigured } from './config';
 import { Profile, UserRole, Privilege, ROLE_PRIVILEGES, FirebaseCustomClaims } from '@/types';
 import { LocalDataService, authedFetch } from '@/lib/supabase/client';
 import { setCookie } from '@/lib/cookies';
-import { emailProblem, passwordProblem, PASSWORD_RULES_TEXT } from '@/lib/accountRules';
+import { emailProblem, passwordProblem, PASSWORD_RULES_TEXT, isDisposableEmail } from '@/lib/accountRules';
 
 export interface FirebaseAuthResponse {
   success: boolean;
@@ -512,54 +512,7 @@ export async function signInWithGoogleFirebase(
 
   try {
     const credential = await signInWithPopup(auth, googleProvider);
-    const cleanEmail = (credential.user.email || '').trim().toLowerCase();
-    const timestamp = new Date().toISOString();
-
-    // Query Supabase database for existing record with local cache fallback
-    const dbProfile = await LocalDataService.getProfileByEmailOrId(cleanEmail, credential.user.uid);
-    const localProfile = LocalDataService.getAllProfiles().find(
-      (p) => p.email && p.email.toLowerCase() === cleanEmail
-    );
-    const effectiveRole: UserRole = dbProfile?.role || localProfile?.role || 'student';
-    const effectiveAvatar = dbProfile?.avatar_url || localProfile?.avatar_url || credential.user.photoURL || undefined;
-    const effectiveName = dbProfile?.full_name || localProfile?.full_name || credential.user.displayName || undefined;
-
-    const profile = mapFirebaseUserToProfile(credential.user, {
-      role: effectiveRole,
-      privileges: ROLE_PRIVILEGES[effectiveRole],
-      subscription_status: dbProfile?.subscription_status || localProfile?.subscription_status,
-      subscription_plan: dbProfile?.subscription_plan || localProfile?.subscription_plan,
-      payment_reference: dbProfile?.payment_reference || localProfile?.payment_reference,
-      admin_granted: dbProfile?.admin_granted !== undefined ? dbProfile.admin_granted : localProfile?.admin_granted,
-      full_name: effectiveName,
-      avatar_url: effectiveAvatar,
-      bio: dbProfile?.bio || localProfile?.bio || undefined,
-      phone: dbProfile?.phone || localProfile?.phone || undefined,
-      country: dbProfile?.country || localProfile?.country || undefined,
-      state: dbProfile?.state || localProfile?.state || undefined,
-      emergency_contact: dbProfile?.emergency_contact || localProfile?.emergency_contact || undefined,
-      education_level: dbProfile?.education_level || localProfile?.education_level || undefined,
-      preferred_track: dbProfile?.preferred_track || localProfile?.preferred_track || undefined,
-      experience_level: dbProfile?.experience_level || localProfile?.experience_level || undefined,
-      career_goal: dbProfile?.career_goal || localProfile?.career_goal || undefined,
-      privacy_accepted: dbProfile?.privacy_accepted !== undefined ? dbProfile.privacy_accepted : acceptedPrivacy,
-      privacy_accepted_at: dbProfile?.privacy_accepted_at || (acceptedPrivacy ? timestamp : undefined),
-      terms_accepted: dbProfile?.terms_accepted !== undefined ? dbProfile.terms_accepted : acceptedTerms,
-      terms_accepted_at: dbProfile?.terms_accepted_at || (acceptedTerms ? timestamp : undefined),
-    });
-
-    await LocalDataService.syncProfileToSupabaseAndLocal(profile);
-    if (profile.privacy_accepted) {
-      setCookie('reactjav_privacy_accepted', 'true', 365);
-    }
-
-    window.dispatchEvent(new Event('storage'));
-
-    return {
-      success: true,
-      user: profile,
-      message: 'Signed in with Google successfully!',
-    };
+    return await finishProviderSignIn(credential.user, acceptedPrivacy, acceptedTerms, 'Signed in with Google successfully!');
   } catch (err: any) {
     if (err?.code === 'auth/popup-closed-by-user') {
       return {
@@ -572,6 +525,138 @@ export async function signInWithGoogleFirebase(
       error: plainAuthError(err, 'Google sign-in did not work. Please try again.'),
     };
   }
+}
+
+/**
+ * Sign in or sign up with GitHub. GitHub addresses are often not marked as
+ * confirmed, so these people get the same confirmation email as everyone else.
+ */
+export async function signInWithGithubFirebase(
+  acceptedPrivacy: boolean = true,
+  acceptedTerms: boolean = true
+): Promise<FirebaseAuthResponse> {
+  if (!isFirebaseConfigured() || !auth || !githubProvider) {
+    return { success: false, error: 'GitHub sign-in is not available right now. Please use another way to sign in.' };
+  }
+
+  try {
+    const credential = await signInWithPopup(auth, githubProvider);
+    const user = credential.user;
+    const cleanEmail = (user.email || '').trim().toLowerCase();
+
+    if (!cleanEmail) {
+      await signOut(auth).catch(() => {});
+      return {
+        success: false,
+        error: 'GitHub did not share an email address for your account. Add an email address to your GitHub account, or sign in another way.',
+      };
+    }
+    if (isDisposableEmail(cleanEmail)) {
+      await signOut(auth).catch(() => {});
+      return {
+        success: false,
+        error: 'Your GitHub account uses a temporary email address. Please add a permanent address on GitHub, or sign in another way.',
+      };
+    }
+
+    if (!user.emailVerified && !(await isLinkedStaffAccount())) {
+      // Keep the name and agreements until the address is confirmed (as for email sign-up)
+      if (!readPendingSignup(user.uid)) {
+        try {
+          const pending: PendingSignup = {
+            uid: user.uid,
+            full_name: (user.displayName || '').trim(),
+            accepted_at: new Date().toISOString(),
+          };
+          localStorage.setItem(PENDING_SIGNUP_KEY, JSON.stringify(pending));
+        } catch {}
+      }
+      let message = 'Please confirm your email address. Open the link in the email we sent you.';
+      if (!sentConfirmationRecently(cleanEmail)) {
+        try {
+          await sendConfirmationEmail(user);
+          message = 'We sent you an email. Open the link in it to confirm your address.';
+        } catch {
+          message = 'We could not send the confirmation email just now. Press "Send the link again".';
+        }
+      }
+      return { success: false, needsVerification: true, email: cleanEmail, message };
+    }
+
+    return await finishProviderSignIn(user, acceptedPrivacy, acceptedTerms, 'Signed in with GitHub successfully!');
+  } catch (err: any) {
+    if (err?.code === 'auth/popup-closed-by-user') {
+      return { success: false, error: 'The GitHub window was closed before you finished signing in.' };
+    }
+    if (err?.code === 'auth/account-exists-with-different-credential') {
+      return {
+        success: false,
+        error: 'This email address already has an account. Please sign in the way you did before (with Google, or with your email and password).',
+      };
+    }
+    if (err?.code === 'auth/operation-not-allowed') {
+      return { success: false, error: 'GitHub sign-in is not switched on yet. Please use another way to sign in.' };
+    }
+    return { success: false, error: plainAuthError(err, 'GitHub sign-in did not work. Please try again.') };
+  }
+}
+
+/** Sets up the local session after a Google (or confirmed GitHub) sign-in. */
+async function finishProviderSignIn(
+  user: FirebaseUser,
+  acceptedPrivacy: boolean,
+  acceptedTerms: boolean,
+  successMessage: string
+): Promise<FirebaseAuthResponse> {
+  const credential = { user };
+  const cleanEmail = (credential.user.email || '').trim().toLowerCase();
+  const timestamp = new Date().toISOString();
+
+  // Query Supabase database for existing record with local cache fallback
+  const dbProfile = await LocalDataService.getProfileByEmailOrId(cleanEmail, credential.user.uid);
+  const localProfile = LocalDataService.getAllProfiles().find(
+    (p) => p.email && p.email.toLowerCase() === cleanEmail
+  );
+  const effectiveRole: UserRole = dbProfile?.role || localProfile?.role || 'student';
+  const effectiveAvatar = dbProfile?.avatar_url || localProfile?.avatar_url || credential.user.photoURL || undefined;
+  const effectiveName = dbProfile?.full_name || localProfile?.full_name || credential.user.displayName || undefined;
+
+  const profile = mapFirebaseUserToProfile(credential.user, {
+    role: effectiveRole,
+    privileges: ROLE_PRIVILEGES[effectiveRole],
+    subscription_status: dbProfile?.subscription_status || localProfile?.subscription_status,
+    subscription_plan: dbProfile?.subscription_plan || localProfile?.subscription_plan,
+    payment_reference: dbProfile?.payment_reference || localProfile?.payment_reference,
+    admin_granted: dbProfile?.admin_granted !== undefined ? dbProfile.admin_granted : localProfile?.admin_granted,
+    full_name: effectiveName,
+    avatar_url: effectiveAvatar,
+    bio: dbProfile?.bio || localProfile?.bio || undefined,
+    phone: dbProfile?.phone || localProfile?.phone || undefined,
+    country: dbProfile?.country || localProfile?.country || undefined,
+    state: dbProfile?.state || localProfile?.state || undefined,
+    emergency_contact: dbProfile?.emergency_contact || localProfile?.emergency_contact || undefined,
+    education_level: dbProfile?.education_level || localProfile?.education_level || undefined,
+    preferred_track: dbProfile?.preferred_track || localProfile?.preferred_track || undefined,
+    experience_level: dbProfile?.experience_level || localProfile?.experience_level || undefined,
+    career_goal: dbProfile?.career_goal || localProfile?.career_goal || undefined,
+    privacy_accepted: dbProfile?.privacy_accepted !== undefined ? dbProfile.privacy_accepted : acceptedPrivacy,
+    privacy_accepted_at: dbProfile?.privacy_accepted_at || (acceptedPrivacy ? timestamp : undefined),
+    terms_accepted: dbProfile?.terms_accepted !== undefined ? dbProfile.terms_accepted : acceptedTerms,
+    terms_accepted_at: dbProfile?.terms_accepted_at || (acceptedTerms ? timestamp : undefined),
+  });
+
+  await LocalDataService.syncProfileToSupabaseAndLocal(profile);
+  if (profile.privacy_accepted) {
+    setCookie('reactjav_privacy_accepted', 'true', 365);
+  }
+
+  window.dispatchEvent(new Event('storage'));
+
+  return {
+    success: true,
+    user: profile,
+    message: successMessage,
+  };
 }
 
 /**
