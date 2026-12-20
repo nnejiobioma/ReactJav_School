@@ -37,10 +37,10 @@ import { AI_WEB_APPS_TS_COURSE } from './courses/aiWebAppsTs';
 /**
  * Full built-in course content: every section, lesson and quiz question.
  *
- * Kept out of mockData.ts so the shared layout (navbar, footer, sync) does not
- * ship it to every page. Only pages that show full course content import it,
- * through '@/lib/courseContent'. Listing pages use the lightweight catalog
- * from /api/admin/persist?scope=catalog instead.
+ * Kept out of mockData.ts so it is never shipped to the browser: the server
+ * merges it with saved edits, and pages load the lightweight catalog
+ * (/api/admin/persist?scope=catalog) or one full course at a time
+ * (?scope=course&id=...) through LocalDataService.
  */
 export const INITIAL_COURSES: Course[] = [
   {

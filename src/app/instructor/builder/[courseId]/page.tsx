@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Course } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
-import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import CurriculumEditor from '@/components/instructor/CurriculumEditor';
 import AccessGuard from '@/components/auth/AccessGuard';
 
@@ -16,16 +15,16 @@ export default function CourseBuilderPage() {
   const courseId = params.courseId as string;
 
   const [course, setCourse] = useState<Course | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
-  // Wait for the latest saved course from the server: the editor copies the
-  // course when it opens, and saving the older built-in copy would overwrite
-  // newer edits and students' questions.
+  // Edit the latest saved course, downloaded on its own (not every course)
   useEffect(() => {
     let active = true;
-    LocalDataService.whenCoursesSynced().then(() => {
+    setLoadFailed(false);
+    LocalDataService.loadFullCourse(courseId).then((found) => {
       if (!active) return;
-      const found = LocalDataService.getCourseById(courseId);
       if (found) setCourse(found);
+      else setLoadFailed(true);
     });
     return () => {
       active = false;
@@ -36,7 +35,14 @@ export default function CourseBuilderPage() {
     <AccessGuard level="instructor" pageTitle="Curriculum Course Builder">
       {!course ? (
         <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-          <h2 style={{ marginBottom: '1rem', color: 'var(--text-primary)' }}>Loading Course Curriculum...</h2>
+          <h2 style={{ marginBottom: '1rem', color: 'var(--text-primary)' }}>
+            {loadFailed ? 'This course could not be loaded' : 'Loading Course Curriculum...'}
+          </h2>
+          {loadFailed && (
+            <Link href="/instructor" className="btn btn-secondary btn-sm">
+              Back to Instructor Studio
+            </Link>
+          )}
         </div>
       ) : (
         <div className="container" style={{ padding: '2.5rem 1.5rem 6rem' }}>

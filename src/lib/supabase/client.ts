@@ -170,24 +170,12 @@ if (typeof window !== 'undefined') {
   }
 }
 
-/**
- * Full built-in course content, registered only by pages that need it
- * (via '@/lib/courseContent'). Kept out of this module so the shared layout
- * does not ship every lesson and quiz to every page.
- */
-let bundledCourses: Course[] | null = null;
 let catalogMemo: Course[] | null = null;
 /**
- * Full course content (lessons, quizzes) is kept in memory only: at about
- * 5 MB it does not fit in the browser's storage allowance. Pages that show
- * it bundle the content and refresh it from the server on each visit.
- */
-let fullCoursesMemo: Course[] | null = null;
-/** The latest course sync from the server (see syncCoursesFromServer) */
-let lastCourseSync: Promise<boolean> | null = null;
-/**
- * Full content of single courses, on pages that load one course at a time
- * (loadFullCourse) instead of bundling every course. Keyed by course id.
+ * Course content in the browser comes in two sizes: the catalog (titles and
+ * lesson outlines, no lesson text) for lists, progress and certificates, and
+ * the full content of single courses (loadFullCourse) for lessons and editing.
+ * Full content is kept in memory only. Keyed by course id.
  */
 const singleCourses = new Map<string, Course>();
 const singleCourseLoads = new Map<string, Promise<Course | null>>();
@@ -208,22 +196,6 @@ function safeSetItem(key: string, value: string): boolean {
     console.warn(`[LocalDataService] Could not store ${key}:`, err);
     return false;
   }
-}
-
-/** True when a stored or downloaded course list is complete and current. */
-function isCurrentCourseList(courses: any): courses is Course[] {
-  return (
-    Array.isArray(courses) &&
-    courses.length >= (bundledCourses?.length ?? 0) &&
-    courses.some((c: any) => c.id === 'crs_coding_with_ai_14') &&
-    !courses.some((c: any) => c.id === 'crs_nextjs_supabase_01') &&
-    courses.some(
-      (c: any) =>
-        c.id === 'crs_ai_basics_02' &&
-        c.sections?.some((s: any) => s.id === 'sec_aif_07' && s.lessons?.some((l: any) => l.id === 'les_aif_07_02')) &&
-        c.sections?.some((s: any) => s.id === 'sec_aif_01' && s.lessons?.some((l: any) => l.id === 'les_aif_01_03' && (l.quiz_questions?.length || 0) >= 20))
-    )
-  );
 }
 
 // Client-side Local State Store (Local Persistence Fallback)
@@ -441,32 +413,19 @@ export class LocalDataService {
     return this.getAllProfiles();
   }
 
-  /** Called by '@/lib/courseContent' on pages that show full course content. */
-  static registerBundledCourses(courses: Course[]): void {
-    bundledCourses = courses;
-  }
-
-  /** Whether this page has full course content (lessons, quizzes) available. */
-  static hasFullCourseContent(): boolean {
-    return bundledCourses !== null;
-  }
-
   /**
-   * Courses for synchronous use. On pages that registered full content this is
-   * the complete course list; elsewhere it is the lightweight catalog cached by
-   * loadCourseCatalog() (titles and lesson outlines, no lesson content).
+   * Courses for synchronous use: the catalog cached by loadCourseCatalog()
+   * (titles and lesson outlines, no lesson content), with any course loaded
+   * in full (loadFullCourse) or just created in place of its outline.
    */
   static getCourses(): Course[] {
-    if (typeof window === 'undefined') return bundledCourses || [];
-    if (bundledCourses) return fullCoursesMemo || bundledCourses;
+    if (typeof window === 'undefined') return [];
     const catalog = this.getCachedCourseCatalog();
     if (singleCourses.size === 0) return catalog;
-    // Courses loaded in full replace their catalog outline
     const merged = catalog.map((c) => singleCourses.get(c.id) || c);
-    singleCourses.forEach((c) => {
-      if (!catalog.some((x) => x.id === c.id)) merged.push(c);
-    });
-    return merged;
+    // A course created on this page isn't in the catalog yet: list it first
+    const created = Array.from(singleCourses.values()).filter((c) => !catalog.some((x) => x.id === c.id));
+    return [...created, ...merged];
   }
 
   private static getCachedCourseCatalog(): Course[] {
@@ -485,13 +444,11 @@ export class LocalDataService {
   }
 
   /**
-   * Course list for listing pages (home, catalogue, blog, checkout). Uses full
-   * content when this page has it, otherwise fetches the small catalog from the
-   * server (revalidated with an ETag, so unchanged data is not re-downloaded).
+   * Fetches the small course catalog from the server (revalidated with an
+   * ETag, so unchanged data is not re-downloaded) and caches it.
    */
   static async loadCourseCatalog(): Promise<Course[]> {
     if (typeof window === 'undefined') return [];
-    if (bundledCourses) return this.getCourses();
     try {
       const res = await fetch('/api/admin/persist?scope=catalog', { cache: 'no-cache' });
       if (res.ok) {
@@ -509,31 +466,12 @@ export class LocalDataService {
   }
 
   /**
-   * Refreshes full course content from the server (admin edits). Only used on
-   * pages that registered full content. Returns true when the stored list changed.
-   */
-  static syncCoursesFromServer(): Promise<boolean> {
-    lastCourseSync = this.fetchCoursesFromServer();
-    return lastCourseSync;
-  }
-
-  /**
-   * Resolves once the latest course sync has finished (true if it changed the
-   * courses). Pages that save whole courses wait for it, so they never edit
-   * and save the older built-in copy over newer saved content.
-   */
-  static whenCoursesSynced(): Promise<boolean> {
-    return lastCourseSync || Promise.resolve(false);
-  }
-
-  /**
    * One course's full content (lessons, quizzes) from the server, without
    * downloading every course. Instructors receive quiz answers. Resolves to
    * null if the course doesn't exist or couldn't be loaded.
    */
   static loadFullCourse(courseId: string): Promise<Course | null> {
     if (typeof window === 'undefined') return Promise.resolve(null);
-    if (bundledCourses) return this.whenCoursesSynced().then(() => this.getCourseById(courseId) || null);
     let load = singleCourseLoads.get(courseId);
     if (!load) {
       load = this.fetchFullCourse(courseId);
@@ -562,25 +500,6 @@ export class LocalDataService {
     return null;
   }
 
-  private static async fetchCoursesFromServer(): Promise<boolean> {
-    if (typeof window === 'undefined' || !bundledCourses) return false;
-    try {
-      // Signed-in instructors receive quiz answers (for editing); everyone else gets questions only
-      const res = await authedFetch('/api/admin/persist?scope=courses', { cache: 'no-cache' });
-      if (!res.ok) return false;
-      const { courses } = await res.json();
-      if (!isCurrentCourseList(courses)) return false;
-      const current = fullCoursesMemo || bundledCourses;
-      if (JSON.stringify(current) === JSON.stringify(courses)) return false;
-      fullCoursesMemo = courses;
-      window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
-      return true;
-    } catch (err) {
-      console.warn('[LocalDataService] Course sync notice:', err);
-      return false;
-    }
-  }
-
   static getCourseBySlug(slug: string): Course | undefined {
     const courses = this.getCourses();
     return (
@@ -590,35 +509,40 @@ export class LocalDataService {
   }
 
   static getCourseById(id: string): Course | undefined {
-    if (!bundledCourses && singleCourses.has(id)) return singleCourses.get(id);
+    if (singleCourses.has(id)) return singleCourses.get(id);
     const courses = this.getCourses();
     return courses.find((c) => c.id === id);
   }
 
+  /**
+   * Saves a course loaded in full with loadFullCourse(). Anything else is
+   * refused: the server keeps what it is sent, and a catalog outline has no
+   * lesson content.
+   */
   static saveCourse(updatedCourse: Course): void {
     if (typeof window === 'undefined') return;
-    if (!bundledCourses) {
-      if (!singleCourses.has(updatedCourse.id)) {
-        console.error('[LocalDataService] saveCourse needs full course content on this page.');
-        return;
-      }
-      // A page that loaded this one course (see loadFullCourse)
-      singleCourses.set(updatedCourse.id, updatedCourse);
-      window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
-      this.persistToServer({ type: 'course', data: updatedCourse });
+    if (!singleCourses.has(updatedCourse.id)) {
+      console.error('[LocalDataService] saveCourse needs the full course: load it with loadFullCourse first.');
       return;
     }
-    const courses = this.getCourses();
-    const index = courses.findIndex((c) => c.id === updatedCourse.id);
-    if (index >= 0) {
-      courses[index] = updatedCourse;
-    } else {
-      courses.unshift(updatedCourse);
+    this.storeAndPersistCourse(updatedCourse);
+  }
+
+  /** Saves a brand-new course (one not in the catalog). */
+  static createCourse(newCourse: Course): void {
+    if (typeof window === 'undefined') return;
+    if (this.getCachedCourseCatalog().some((c) => c.id === newCourse.id)) {
+      console.error('[LocalDataService] createCourse: a course with this id already exists.');
+      return;
     }
-    fullCoursesMemo = courses;
+    this.storeAndPersistCourse(newCourse);
+  }
+
+  private static storeAndPersistCourse(course: Course): void {
+    singleCourses.set(course.id, course);
+    singleCourseLoads.set(course.id, Promise.resolve(course));
     window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
-    // Persist directly to server disk
-    this.persistToServer({ type: 'course', data: updatedCourse });
+    this.persistToServer({ type: 'course', data: course });
   }
 
   static getEnrollments(userId: string): string[] {

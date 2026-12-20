@@ -100,15 +100,11 @@ function jsonWithEtag(req: NextRequest, payload: unknown): Response {
  */
 const courseResponses = new WeakMap<object, { withAnswers?: Etagged; questionsOnly?: Etagged }>();
 
-function memoEtagged(key: Course | Course[], withAnswers: boolean, build: () => unknown): Etagged {
+function memoEtagged(key: Course, withAnswers: boolean, build: () => unknown): Etagged {
   let entry = courseResponses.get(key);
   if (!entry) courseResponses.set(key, (entry = {}));
   if (withAnswers) return (entry.withAnswers ??= toEtagged(build()));
   return (entry.questionsOnly ??= toEtagged(build()));
-}
-
-function coursesResponse(courses: Course[], withAnswers: boolean): Etagged {
-  return memoEtagged(courses, withAnswers, () => ({ courses: withAnswers ? courses : stripQuizAnswers(courses) }));
 }
 
 function courseResponse(course: Course, withAnswers: boolean): Etagged {
@@ -221,13 +217,8 @@ export async function GET(req: NextRequest) {
     // Course data is large, so it is only sent when asked for:
     // full content for lesson/course pages, the outline catalog for listings.
     if (scope === 'catalog') return jsonWithEtag(req, { courses: await getCourseCatalog() });
-    if (scope === 'courses') {
-      // Quiz answers only for instructors (course editing); students get them from /api/quiz/grade
-      const [courses, caller] = await Promise.all([getPublicCourses(), getCaller(req)]);
-      const canSeeAnswers = !!caller && hasRoleAtLeast(caller, 'instructor');
-      return respondEtagged(req, coursesResponse(courses, canSeeAnswers));
-    }
-    // One course's full content, for the lesson page
+    // One course's full content (lesson pages and course editors). Quiz answers
+    // only for instructors; students get them from /api/quiz/grade
     if (scope === 'course') {
       const id = req.nextUrl.searchParams.get('id') || '';
       const [courses, caller] = await Promise.all([getPublicCourses(), getCaller(req)]);
