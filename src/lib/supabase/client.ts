@@ -185,6 +185,12 @@ let catalogMemo: Course[] | null = null;
 let fullCoursesMemo: Course[] | null = null;
 /** The latest course sync from the server (see syncCoursesFromServer) */
 let lastCourseSync: Promise<boolean> | null = null;
+/**
+ * Full content of single courses, on pages that load one course at a time
+ * (loadFullCourse) instead of bundling every course. Keyed by course id.
+ */
+const singleCourses = new Map<string, Course>();
+const singleCourseLoads = new Map<string, Promise<Course | null>>();
 
 // Free the space an older version used for a stored copy of the full content
 if (typeof window !== 'undefined') {
@@ -453,7 +459,14 @@ export class LocalDataService {
   static getCourses(): Course[] {
     if (typeof window === 'undefined') return bundledCourses || [];
     if (bundledCourses) return fullCoursesMemo || bundledCourses;
-    return this.getCachedCourseCatalog();
+    const catalog = this.getCachedCourseCatalog();
+    if (singleCourses.size === 0) return catalog;
+    // Courses loaded in full replace their catalog outline
+    const merged = catalog.map((c) => singleCourses.get(c.id) || c);
+    singleCourses.forEach((c) => {
+      if (!catalog.some((x) => x.id === c.id)) merged.push(c);
+    });
+    return merged;
   }
 
   private static getCachedCourseCatalog(): Course[] {
@@ -513,6 +526,42 @@ export class LocalDataService {
     return lastCourseSync || Promise.resolve(false);
   }
 
+  /**
+   * One course's full content (lessons, quizzes) from the server, without
+   * downloading every course. Instructors receive quiz answers. Resolves to
+   * null if the course doesn't exist or couldn't be loaded.
+   */
+  static loadFullCourse(courseId: string): Promise<Course | null> {
+    if (typeof window === 'undefined') return Promise.resolve(null);
+    if (bundledCourses) return this.whenCoursesSynced().then(() => this.getCourseById(courseId) || null);
+    let load = singleCourseLoads.get(courseId);
+    if (!load) {
+      load = this.fetchFullCourse(courseId);
+      singleCourseLoads.set(courseId, load);
+    }
+    return load;
+  }
+
+  private static async fetchFullCourse(courseId: string): Promise<Course | null> {
+    try {
+      const res = await authedFetch(`/api/admin/persist?scope=course&id=${encodeURIComponent(courseId)}`, {
+        cache: 'no-cache',
+      });
+      if (res.ok) {
+        const { course } = await res.json();
+        if (course && typeof course === 'object' && Array.isArray(course.sections)) {
+          singleCourses.set(course.id, course);
+          return course;
+        }
+      }
+    } catch (err) {
+      console.warn('[LocalDataService] Course load notice:', err);
+    }
+    // Let a later visit try again
+    singleCourseLoads.delete(courseId);
+    return null;
+  }
+
   private static async fetchCoursesFromServer(): Promise<boolean> {
     if (typeof window === 'undefined' || !bundledCourses) return false;
     try {
@@ -541,6 +590,7 @@ export class LocalDataService {
   }
 
   static getCourseById(id: string): Course | undefined {
+    if (!bundledCourses && singleCourses.has(id)) return singleCourses.get(id);
     const courses = this.getCourses();
     return courses.find((c) => c.id === id);
   }
@@ -548,7 +598,14 @@ export class LocalDataService {
   static saveCourse(updatedCourse: Course): void {
     if (typeof window === 'undefined') return;
     if (!bundledCourses) {
-      console.error('[LocalDataService] saveCourse needs full course content on this page.');
+      if (!singleCourses.has(updatedCourse.id)) {
+        console.error('[LocalDataService] saveCourse needs full course content on this page.');
+        return;
+      }
+      // A page that loaded this one course (see loadFullCourse)
+      singleCourses.set(updatedCourse.id, updatedCourse);
+      window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
+      this.persistToServer({ type: 'course', data: updatedCourse });
       return;
     }
     const courses = this.getCourses();

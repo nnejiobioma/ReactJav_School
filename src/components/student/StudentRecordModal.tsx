@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Printer, X } from 'lucide-react';
 import { Course, Profile, CBTAttempt } from '@/types';
 import { ENROLLMENTS_EVENT, PROGRESS_EVENT, LocalDataService } from '@/lib/supabase/client';
-import '@/lib/courseContent'; // full course content (lessons, quizzes)
 
 interface StudentRecordModalProps {
   isOpen: boolean;
@@ -56,6 +55,11 @@ export default function StudentRecordModal({ isOpen, onClose, specificCourseId, 
       setAttempts(LocalDataService.getCBTAttempts(user.id));
     };
     load();
+    // The course outlines are enough here; pages without them fetch the small catalog
+    let active = true;
+    LocalDataService.loadCourseCatalog().then(() => {
+      if (active) load();
+    });
     window.addEventListener(ENROLLMENTS_EVENT, load);
     window.addEventListener(PROGRESS_EVENT, load);
 
@@ -66,6 +70,7 @@ export default function StudentRecordModal({ isOpen, onClose, specificCourseId, 
 
     const timer = autoPrint ? setTimeout(() => window.print(), 600) : null;
     return () => {
+      active = false;
       window.removeEventListener(ENROLLMENTS_EVENT, load);
       window.removeEventListener(PROGRESS_EVENT, load);
       window.removeEventListener('keydown', onKey);

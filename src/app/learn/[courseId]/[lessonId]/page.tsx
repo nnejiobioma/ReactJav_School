@@ -27,7 +27,6 @@ import {
 import { Course, Lesson, Profile, LessonQuestion, LessonResourceItem } from '@/types';
 import { askLessonQuestion, fetchLessonQuestions } from '@/lib/questionsClient';
 import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
-import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import AccessGuard from '@/components/auth/AccessGuard';
 import VideoPlayer from '@/components/player/VideoPlayer';
 import LessonSidebar from '@/components/player/LessonSidebar';
@@ -45,6 +44,9 @@ export default function CoursePlayerPage() {
   const lessonId = params.lessonId as string;
 
   const [course, setCourse] = useState<Course | null>(null);
+  // Only this course is downloaded (not every course); editors open once it has arrived
+  const [contentSynced, setContentSynced] = useState(false);
+  const [courseMissing, setCourseMissing] = useState(false);
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
   const [currentLesson, setCurrentLesson] = useState<Lesson | null>(null);
   const [progressMap, setProgressMap] = useState<Record<string, boolean>>({});
@@ -90,9 +92,16 @@ export default function CoursePlayerPage() {
     setCurrentUser(user);
     if (!user) return;
 
-    const foundCourse = LocalDataService.getCourseById(courseId);
-    if (foundCourse) {
+    let active = true;
+    setCourseMissing(false);
+    LocalDataService.loadFullCourse(courseId).then((foundCourse) => {
+      if (!active) return;
+      if (!foundCourse) {
+        setCourseMissing(true);
+        return;
+      }
       setCourse(foundCourse);
+      setContentSynced(true);
       // Opening a lesson with a pass enrols the student
       if (!LocalDataService.isEnrolled(user.id, foundCourse.id)) LocalDataService.startCourse(user, foundCourse);
 
@@ -103,6 +112,9 @@ export default function CoursePlayerPage() {
       const foundLesson = allLessons.find((l) => l.id === lessonId);
       if (foundLesson) {
         setCurrentLesson(foundLesson);
+      } else {
+        setCourseMissing(true);
+        return;
       }
 
       // Load cached progress
@@ -140,13 +152,12 @@ export default function CoursePlayerPage() {
           }
         }
       });
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, [courseId, lessonId]);
 
-  // The page first renders the built-in course content; the latest saved content
-  // (instructor edits, students' questions and answers) arrives from the server a
-  // moment later, so show it when it does. Not while an editor is open, so an
-  // edit in progress isn't replaced.
   // This lesson's questions and answers
   useEffect(() => {
     let active = true;
@@ -161,20 +172,9 @@ export default function CoursePlayerPage() {
     };
   }, [courseId, lessonId]);
 
+  // Saved edits replace the course shown, but not while an editor is open,
+  // so an edit in progress isn't replaced
   const editingRef = useRef(false);
-  // Editors open, and saves go through, only once the latest saved course has arrived
-  const [contentSynced, setContentSynced] = useState(false);
-  useEffect(() => {
-    let active = true;
-    LocalDataService.whenCoursesSynced().then(() => {
-      if (!active) return;
-      setContentSynced(true);
-      reloadLatestCourse.current();
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
   const reloadLatestCourse = useRef(() => {});
   reloadLatestCourse.current = () => {
     if (editingRef.current) return;
@@ -230,6 +230,18 @@ export default function CoursePlayerPage() {
       handleBeforeUnload();
     };
   }, [currentUser, lessonId, courseId]);
+
+  if (courseMissing) {
+    return (
+      <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
+        <h2 style={{ marginBottom: '1rem', color: 'var(--text-primary)' }}>This lesson could not be loaded</h2>
+        <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
+          Check your connection and refresh the page, or go back to the courses.
+        </p>
+        <Link href="/courses" className="btn btn-primary">Browse courses</Link>
+      </div>
+    );
+  }
 
   if (!course || !currentLesson) {
     return (
@@ -474,7 +486,8 @@ export default function CoursePlayerPage() {
                 marginBottom: '0.75rem',
               }}
             >
-              <Link href={`/courses/${course.slug}`} style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>
+              {/* No prefetch: the course page still bundles every course's content (several MB) */}
+              <Link href={`/courses/${course.slug}`} prefetch={false} style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>
                 {course.title}
               </Link>
               {parentLesson && (
