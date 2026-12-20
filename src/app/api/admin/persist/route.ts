@@ -36,7 +36,7 @@ import {
 } from '@/lib/server/publicData';
 import { preserveQuizAnswers, stripQuizAnswers, withQuizAnswers } from '@/lib/server/answers';
 import { withBuiltInLessonText, withNewerBuiltInCourses } from '@/lib/server/builtInCourses';
-import { sendAccessRequestEmail, shouldEmailTeam, type AccessRequestForEmail } from '@/lib/server/accessRequestEmail';
+import { sendAccessRequestEmail, sendStudentDecisionEmail, shouldEmailTeam, type AccessRequestForEmail } from '@/lib/server/accessRequestEmail';
 
 /**
  * Site persistence API.
@@ -652,7 +652,7 @@ async function submitAccessRequest(caller: Caller, data: any, supabase: Supabase
 }
 
 /** Admin approves, rejects or revokes a request; the student's profile follows. */
-async function decideAccessRequest(caller: Caller, data: any, supabase: SupabaseClient | null) {
+async function decideAccessRequest(caller: Caller, data: any, supabase: SupabaseClient | null, siteOrigin: string) {
   const decision = data?.decision;
   if (!['approve', 'reject', 'revoke'].includes(decision) || typeof data?.id !== 'string') {
     return NextResponse.json({ error: 'Invalid decision.' }, { status: 400 });
@@ -660,6 +660,7 @@ async function decideAccessRequest(caller: Caller, data: any, supabase: Supabase
   const list = await readAccessRequests(supabase);
   const request = list.find((r) => r.id === data.id);
   if (!request) return NextResponse.json({ error: 'Request not found.' }, { status: 404 });
+  const previousStatus = request.status;
 
   const now = new Date().toISOString();
   request.reviewed_at = now;
@@ -724,6 +725,15 @@ async function decideAccessRequest(caller: Caller, data: any, supabase: Supabase
   const profileUpdated = Object.keys(profileUpdates).length
     ? await updateProfileByEmail(supabase, request.user_email, profileUpdates)
     : true;
+  // Tell the student when their request is approved or declined (not on a revoke, and not
+  // again if the request already had that status). Sent after the response.
+  const studentDecision = decision === 'approve' ? 'approve' : decision === 'reject' ? 'reject' : null;
+  if (studentDecision && previousStatus !== request.status && request.user_email) {
+    const decided = { ...request };
+    after(async () => {
+      await sendStudentDecisionEmail(decided, studentDecision, siteOrigin);
+    });
+  }
   return NextResponse.json({ success, type: 'accessDecision', request, profileUpdated });
 }
 
@@ -835,7 +845,7 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
     if (type === 'accessRequest') return submitAccessRequest(caller, data, supabase, req.nextUrl.origin);
     if (type === 'accessDecision') {
       if (!hasRoleAtLeast(caller, 'admin')) return forbidden();
-      return decideAccessRequest(caller, data, supabase);
+      return decideAccessRequest(caller, data, supabase, req.nextUrl.origin);
     }
     if (type === 'lesson_progress') return saveLessonProgress(caller, data, supabase);
 

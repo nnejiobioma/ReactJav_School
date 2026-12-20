@@ -108,6 +108,125 @@ export function accessRequestEmail(r: AccessRequestForEmail, registrarUrl: strin
   return { subject, text, html };
 }
 
+export type StudentDecision = 'approve' | 'reject';
+
+/** The student guide PDF, attached to approval emails. Its source is docs/student-guide/student-guide.html. */
+export const STUDENT_GUIDE_PATH = '/guides/reactjav-student-guide.pdf';
+
+const formatDay = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/**
+ * The email a student receives when the registrar approves or declines their
+ * request, as plain text and HTML. A decline includes the reason the registrar
+ * typed, which the Registrar desk already tells them the student will see.
+ */
+export function studentDecisionEmail(
+  r: AccessRequestForEmail & { rejection_reason?: string; expires_at?: string },
+  decision: StudentDecision,
+  dashboardUrl: string,
+  /** Link to the student guide PDF; approval emails attach it and link to it. */
+  guideUrl?: string
+) {
+  const isTutoring = r.kind === 'tutoring';
+  const item = r.course_title || r.track_name || r.plan_name || KIND_LABEL[r.kind];
+  const firstName = r.user_name.trim().split(/\s+/)[0] || 'there';
+  const approved = decision === 'approve';
+
+  const subject = approved
+    ? isTutoring ? `Your tutoring request is approved: ${item}` : `Your access is approved: ${item}`
+    : isTutoring ? `Update on your tutoring request: ${item}` : `We could not approve your payment: ${item}`;
+  const heading = approved ? 'You’re approved' : isTutoring ? 'About your tutoring request' : 'About your payment';
+
+  const paragraphs: string[] = approved
+    ? [
+        isTutoring
+          ? `Good news: your tutoring request for ${item} has been approved.`
+          : r.kind === 'subscription'
+            ? `Good news: we have confirmed your payment, and your ${item} is now active. It gives you every course on the academy.`
+            : `Good news: we have confirmed your payment, and your access to ${item} is now active.`,
+        ...(r.expires_at && !isTutoring ? [`Your access runs until ${formatDay(r.expires_at)}.`] : []),
+        'Sign in to ReactJav AI Academy to get started.',
+        ...(guideUrl
+          ? ['We have attached our student guide (PDF). It shows the features of the academy and how to use them: lessons, final tests, certificates, the code sandbox, live sessions and more.']
+          : []),
+      ]
+    : [
+        isTutoring
+          ? `We are not able to approve your tutoring request for ${item}.`
+          : `We were not able to approve your payment for ${item}.`,
+        `Reason: ${r.rejection_reason || 'The payment could not be verified.'}`,
+        isTutoring
+          ? 'If you have any questions, reply to this email and we will help.'
+          : 'If you have paid, reply to this email with your transfer receipt and we will check again.',
+      ];
+
+  const rows: [string, string][] = isTutoring
+    ? [['Request', item]]
+    : [
+        ['For', item],
+        ['Amount', money(r.amount_paid)],
+        ['Transfer reference', r.payment_reference || '(none given)'],
+      ];
+
+  const text = [
+    `Hello ${firstName},`,
+    '',
+    ...paragraphs.flatMap((p) => [p, '']),
+    ...rows.map(([label, value]) => `${label}: ${value}`),
+    '',
+    `Your dashboard: ${dashboardUrl}`,
+    ...(approved && guideUrl ? [`Student guide (PDF): ${guideUrl}`] : []),
+    '',
+    'ReactJav AI Academy',
+  ].join('\n');
+
+  const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111827;max-width:620px">
+<h2 style="margin:0 0 12px">${escapeHtml(heading)}</h2>
+<p style="margin:0 0 12px">Hello ${escapeHtml(firstName)},</p>
+${paragraphs.map((p) => `<p style="margin:0 0 12px">${escapeHtml(p)}</p>`).join('\n')}
+<table style="border-collapse:collapse;width:100%;margin-top:8px">${rows
+    .map(
+      ([label, value]) =>
+        `<tr><th style="text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #e5e7eb;width:36%;color:#374151">${escapeHtml(label)}</th>` +
+        `<td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(value)}</td></tr>`
+    )
+    .join('')}</table>
+<p style="margin:20px 0"><a href="${escapeHtml(dashboardUrl)}" style="background:#2952cc;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Go to your dashboard</a>${
+   approved && guideUrl
+     ? ` <a href="${escapeHtml(guideUrl)}" style="margin-left:8px;color:#2952cc;padding:10px 4px;font-weight:bold">Open the student guide (PDF)</a>`
+     : ''
+ }</p>
+<p style="color:#4b5563">ReactJav AI Academy</p>
+</div>`;
+
+  return { subject, text, html };
+}
+
+/** Emails the student about the registrar's decision. Returns false if email is not set up or sending fails. */
+export async function sendStudentDecisionEmail(
+  r: AccessRequestForEmail & { rejection_reason?: string; expires_at?: string },
+  decision: StudentDecision,
+  siteOrigin: string
+): Promise<boolean> {
+  const origin = siteOrigin.replace(/\/$/, '');
+  const guideUrl = `${origin}${STUDENT_GUIDE_PATH}`;
+  const approved = decision === 'approve';
+  const { subject, text, html } = studentDecisionEmail(r, decision, `${origin}/dashboard`, approved ? guideUrl : undefined);
+  return sendTeamEmail({
+    fromName: 'ReactJav AI Academy',
+    to: r.user_email,
+    // Replies reach whoever handles payments
+    replyTo: { name: 'ReactJav AI Academy', address: process.env.PAYMENTS_EMAIL_TO || DEFAULT_TEAM_ADDRESS },
+    subject,
+    text,
+    html,
+    ...(approved
+      ? { attachments: [{ filename: 'ReactJav-Student-Guide.pdf', href: guideUrl, contentType: 'application/pdf' }] }
+      : {}),
+  });
+}
+
 /** Emails the team about a request. Returns false if email is not set up or sending fails. */
 export async function sendAccessRequestEmail(r: AccessRequestForEmail, siteOrigin: string, updated = false): Promise<boolean> {
   const { subject, text, html } = accessRequestEmail(r, `${siteOrigin.replace(/\/$/, '')}/admin/access`, updated);
