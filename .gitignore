@@ -31,3 +31,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private data written by the local server (never commit)
+/src/data/persistedLessonQuestionAskers.json
+/src/data/persistedAccessRequests.json
+/src/data/persistedTutoringInquiries.json
