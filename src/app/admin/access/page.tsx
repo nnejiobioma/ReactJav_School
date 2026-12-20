@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { Profile, IntranetAccessRequest, SubscriptionStatus, UserRole } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
+import { accessEndsAt } from '@/lib/passes';
 import AccessGuard from '@/components/auth/AccessGuard';
 import RegistrarStudentCourses from '@/components/admin/RegistrarStudentCourses';
 
@@ -397,10 +398,10 @@ export default function AdminAccessPage() {
                         ${req.amount_paid} {req.kind === 'subscription' ? 'course pass' : 'tuition paid'}
                       </span>
                     )}
-                    {req.expires_at && (
+                    {accessEndsAt(req) && (
                       <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
-                        {new Date(req.expires_at).getTime() > Date.now() ? 'Valid until' : 'Ended'}{' '}
-                        {new Date(req.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        {new Date(accessEndsAt(req)!).getTime() > Date.now() ? 'Valid until' : 'Ended'}{' '}
+                        {new Date(accessEndsAt(req)!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </span>
                     )}
                   </td>
@@ -438,8 +439,8 @@ export default function AdminAccessPage() {
                         Pending Clearance
                       </span>
                     )}
-                    {req.status === 'active' && req.expires_at && new Date(req.expires_at).getTime() <= Date.now() ? (
-                      <span className="badge">Pass Ended</span>
+                    {req.status === 'active' && accessEndsAt(req) && new Date(accessEndsAt(req)!).getTime() <= Date.now() ? (
+                      <span className="badge">{req.kind === 'subscription' ? 'Pass Ended' : 'Access Ended'}</span>
                     ) : req.status === 'active' && (
                       <span className="badge badge-emerald">
                         ● {req.kind === 'subscription' ? 'Pass Active' : 'Intranet Active'}

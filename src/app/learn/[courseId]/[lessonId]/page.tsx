@@ -267,6 +267,8 @@ export default function CoursePlayerPage() {
   const isFaculty = currentUser?.role === 'admin' || currentUser?.role === 'super_admin' || currentUser?.role === 'instructor';
   const hasAccess = LocalDataService.hasCourseAccess(currentUser, course);
   const expiredPass = hasAccess ? null : LocalDataService.getExpiredPass(currentUser);
+  // An approved single-course payment for this course that has ended (shown when there is no ended pass)
+  const endedCourse = hasAccess || expiredPass ? null : LocalDataService.getEndedCourseAccess(currentUser, course.id);
   const pendingPass = hasAccess ? null : LocalDataService.getPendingPass(currentUser);
   const isGuest = !currentUser || currentUser.id === 'guest';
 
@@ -304,17 +306,19 @@ export default function CoursePlayerPage() {
             letterSpacing: '0.05em',
           }}>
             <ShieldCheck size={13} />
-            <span>{expiredPass ? 'Pass ended' : pendingPass ? 'Pass awaiting confirmation' : isGuest ? 'Sign in required' : 'Course pass required'}</span>
+            <span>{expiredPass ? 'Pass ended' : endedCourse ? 'Course access ended' : pendingPass ? 'Pass awaiting confirmation' : isGuest ? 'Sign in required' : 'Course pass required'}</span>
           </div>
 
           <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
-            {expiredPass ? 'Your pass has ended' : 'This lesson is locked'}
+            {expiredPass ? 'Your pass has ended' : endedCourse ? 'Your course access has ended' : 'This lesson is locked'}
           </h2>
           <p data-testid="lesson-lock-message" style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
             {isGuest
               ? <>Sign in to study <strong>{course.title}</strong>.</>
               : expiredPass
                 ? <>Your {expiredPass.name.toLowerCase()} ended on {new Date(expiredPass.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Renew it to continue <strong>{course.title}</strong>. Your progress and certificates are kept.</>
+                : endedCourse && !pendingPass
+                ? <>Your access to <strong>{course.title}</strong> ended on {new Date(endedCourse.ended).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. A course pass opens it again, along with every other course. Your progress and certificates are kept.</>
                 : pendingPass
                   ? <>We have your payment for a {pendingPass.plan_name.toLowerCase()}. <strong>{course.title}</strong> unlocks as soon as the registrar confirms it, usually within one working day.</>
                   : <><strong>{course.title}</strong> is included in a course pass, which unlocks every course, its final test and certificate.</>}

@@ -56,3 +56,68 @@ export function passExpiryOnApproval(
     .reduce((latest, r) => (r.expires_at! > latest ? r.expires_at! : latest), nowIso);
   return addMonths(currentEnd, PASS_PLANS[plan].months);
 }
+
+// ==========================================
+// Single-course approvals
+// ==========================================
+
+/** How long an approved single-course payment gives access to that course */
+export const COURSE_ACCESS_MONTHS = 12;
+
+/**
+ * Single-course approvals made before they had an end date keep access at
+ * least until this date: 30 days' notice from when end dates were introduced.
+ */
+export const COURSE_ACCESS_NOTICE_UNTIL = '2027-01-20T00:00:00.000Z';
+
+interface AccessRecord {
+  kind?: string;
+  status?: string;
+  course_id?: string;
+  expires_at?: string;
+  reviewed_at?: string;
+  payment_date?: string;
+}
+
+/** A request for one course (older records have no kind, only a course id). */
+export function isSingleCourseRequest(r: AccessRecord): boolean {
+  return r.kind === 'programme' || (!r.kind && !!r.course_id);
+}
+
+/**
+ * When an approved request stops giving access, or undefined if it does not
+ * end (tutoring lasts until revoked). Passes and new single-course approvals
+ * store their end date. Older single-course approvals have none, so theirs is
+ * worked out: 12 months from approval, but not before the notice date.
+ */
+export function accessEndsAt(r: AccessRecord): string | undefined {
+  if (r.expires_at) return r.expires_at;
+  if (r.status !== 'active' || !isSingleCourseRequest(r)) return undefined;
+  const approvedAt = r.reviewed_at || r.payment_date || '';
+  const byTerm = Number.isNaN(Date.parse(approvedAt)) ? COURSE_ACCESS_NOTICE_UNTIL : addMonths(approvedAt, COURSE_ACCESS_MONTHS);
+  return byTerm > COURSE_ACCESS_NOTICE_UNTIL ? byTerm : COURSE_ACCESS_NOTICE_UNTIL;
+}
+
+/** An approved request that still gives access right now. */
+export function isLiveApprovalAt(r: AccessRecord, nowIso: string): boolean {
+  if (r.status !== 'active') return false;
+  const end = accessEndsAt(r);
+  return !end || end > nowIso;
+}
+
+/**
+ * When a newly approved single-course payment ends: 12 months from now, or
+ * from when the student's current access to the same course ends if they pay
+ * again early, so no paid time is lost.
+ */
+export function courseAccessExpiryOnApproval(
+  courseId: string | undefined,
+  nowIso: string,
+  otherRequestsForStudent: AccessRecord[]
+): string {
+  const currentEnd = otherRequestsForStudent
+    .filter((r) => isSingleCourseRequest(r) && !!courseId && r.course_id === courseId && isLiveApprovalAt(r, nowIso))
+    .map((r) => accessEndsAt(r)!)
+    .reduce((latest, end) => (end > latest ? end : latest), nowIso);
+  return addMonths(currentEnd, COURSE_ACCESS_MONTHS);
+}

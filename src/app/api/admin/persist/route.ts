@@ -12,7 +12,15 @@ import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { AcademyTrack } from '@/data/academyTracks';
 import { toValidUuid } from '@/lib/utils';
 import { isFinalTestPassLessonId } from '@/lib/finalTestPass';
-import { PASS_PLANS, PassPlanId, isPassPlanId, passExpiryOnApproval } from '@/lib/passes';
+import {
+  PASS_PLANS,
+  PassPlanId,
+  courseAccessExpiryOnApproval,
+  isLiveApprovalAt,
+  isPassPlanId,
+  isSingleCourseRequest,
+  passExpiryOnApproval,
+} from '@/lib/passes';
 import {
   Caller,
   getCaller,
@@ -606,8 +614,8 @@ const ACCESS_REQUESTS_FILE = path.join(DATA_DIR, 'persistedAccessRequests.json')
 const ACCESS_KINDS = ['programme', 'tutoring', 'subscription'] as const;
 const PLAN_IDS = ['term', 'annual', 'lifetime', 'monthly', 'quarterly', 'yearly'] as const;
 
-/** An approved request that still gives access (passes stop at their expiry date). */
-const isLiveApproval = (r: any, nowIso: string) => r.status === 'active' && (!r.expires_at || r.expires_at > nowIso);
+/** An approved request that still gives access (passes and single courses stop at their end date). */
+const isLiveApproval = (r: any, nowIso: string) => isLiveApprovalAt(r, nowIso);
 const MAX_ACCESS_REQUESTS = 5000;
 
 const cleanText = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -754,6 +762,13 @@ async function decideAccessRequest(caller: Caller, data: any, supabase: Supabase
       // The term starts now, or when the student's current pass ends if they renew early
       request.expires_at = passExpiryOnApproval(
         request.plan_id,
+        now,
+        list.filter((r) => r !== request && r.user_email === request.user_email)
+      );
+    } else if (isSingleCourseRequest(request)) {
+      // A single course gives 12 months, added after any current access to the same course
+      request.expires_at = courseAccessExpiryOnApproval(
+        request.course_id,
         now,
         list.filter((r) => r !== request && r.user_email === request.user_email)
       );
