@@ -1,0 +1,332 @@
+import type { TutoringGuide } from '@/types/tutoringGuide';
+import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesson, progressReport } from './shared';
+
+/** Instructor guide: Data & Analysis (track id data-analysis). Staff only. */
+export const DATA_ANALYSIS_GUIDE: TutoringGuide = {
+  trackId: 'data-analysis',
+  updated: '2026-12-20',
+  summary:
+    'Data & Analysis teaches learners aged 15 and up to turn data into answers: cleaning and exploring data in spreadsheets, asking questions with SQL, analysing with Python and pandas, making clear charts and telling the story in a short report. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. Learners work with real data, ideally from their own school, job or interests.',
+  atAGlance: [
+    { label: 'Length', value: '24 one-hour lessons (about 12 weeks at 2 a week)' },
+    { label: 'Learners', value: 'Ages 15 and up; basic maths and some spreadsheet use' },
+    { label: 'Tools', value: 'Google Sheets or Excel, SQLite (DB Browser or an online editor), Google Colab or Jupyter, pandas and matplotlib' },
+    { label: 'Projects', value: 'Analysed spreadsheet (lesson 6), SQL queries (lesson 11), data report with charts (lesson 23)' },
+    { label: 'Ends with', value: 'A presentation of the report in lesson 24' },
+  ],
+  beforeFirstLesson: [
+    'Read the request: age, maths confidence, spreadsheet use and goals (school, job, career change).',
+    'Ask the learner to think about a topic they care about (sport, music, business, health, their job) for the data projects.',
+    'Prepare 2 or 3 public data sets the learner could use (see resources), in case they do not have their own.',
+    'For learners under 18, agree with the parent who creates any accounts (Google for Colab and Sheets).',
+  ],
+  firstLesson: {
+    intro: 'Start with a question, not a tool: “What would you like to find out?” Then answer a small question with a spreadsheet in the same lesson.',
+    questions: [
+      'What topics interest you? What would you like to find out about them?',
+      'How do you use spreadsheets now?',
+      'How confident are you with percentages and averages?',
+      'Have you written any code or SQL?',
+      'Why do you want to learn data analysis?',
+    ],
+    placement: [
+      { ifLearner: 'is unsure with percentages and averages', then: 'Add short maths refreshers at the start of lessons in module 1.' },
+      { ifLearner: 'is confident with spreadsheets', then: 'Move quickly through module 1 and spend more time on SQL and Python.' },
+      { ifLearner: 'already codes in Python', then: 'Use pandas from module 2 alongside SQL and go deeper in modules 3–5.' },
+    ],
+  },
+  lessonShape: STANDARD_LESSON_SHAPE,
+  teachingTips: [
+    ...GENERAL_TEACHING_TIPS,
+    'Start every analysis with a question written down. It keeps the work focused.',
+    'Check results by hand on a small sample. Trust, but verify.',
+    'Talk about where data comes from and what it leaves out; this is as important as the tools.',
+    'Celebrate surprising findings, then check them twice.',
+  ],
+  modules: [
+    {
+      title: 'Spreadsheets for analysis: cleaning, formulas and pivot tables',
+      lessons: [
+        lesson(1, 'Welcome: questions and data', 'Turn an interest into questions and explore a data set in a spreadsheet.', [
+          [10, 'Get to know the learner with the first-lesson questions.'],
+          [10, 'Rows, columns, data types; good and bad questions.'],
+          [25, 'Open a public data set, sort and filter it, and answer a first question.'],
+          [10, 'Check: write 3 questions about this data.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'The questions are specific and answerable.', 'Choose a data set for project 1 (own or from the resources).'),
+        lesson(2, 'Cleaning data', 'Find and fix messy data: blanks, duplicates, inconsistent text and wrong types.', [
+          [5, 'Look at the chosen data set.'],
+          [15, 'Common problems and fixes: TRIM, find and replace, remove duplicates, splitting columns.'],
+          [25, 'Clean the project 1 data and keep a log of changes.'],
+          [10, 'Check task: find 3 problems in a prepared messy sheet.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'All 3 problems found.', 'Finish cleaning and complete the log.'),
+        lesson(3, 'Formulas', 'Answer questions with SUM, AVERAGE, COUNTIFS, SUMIFS and XLOOKUP.', [
+          [5, 'Look at the cleaning log.'],
+          [15, 'Formulas with absolute and relative references; conditional totals; looking up values.'],
+          [25, 'Answer the project questions with formulas.'],
+          [10, 'Check: verify one answer by filtering by hand.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Formulas match the hand check.', 'Write 2 new questions that need grouping.',
+        '=SUMIFS(Sales[Amount], Sales[Region], "North", Sales[Month], "March")\n=COUNTIFS(Orders[Status], "Late")\n=XLOOKUP(A2, Products[ID], Products[Name], "Not found")'),
+        lesson(4, 'Pivot tables', 'Summarise data by group with pivot tables.', [
+          [5, 'Look at the new questions.'],
+          [15, 'Rows, columns, values and filters in a pivot table; percentages of totals.'],
+          [25, 'Answer the grouping questions with pivot tables.'],
+          [10, 'Check task: compare a pivot total with a SUMIFS result.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'The totals match.', 'Look at 3 charts in the news: what makes them clear or confusing?'),
+        lesson(5, 'Charts in spreadsheets', 'Choose and format the right chart for a question.', [
+          [5, 'Talk about the news charts.'],
+          [15, 'Bar for comparing, line for change over time, avoiding pie and 3D charts; titles and labels.'],
+          [25, 'Make 2–3 charts for the project.'],
+          [10, 'Check: someone else can say what each chart shows in 5 seconds.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Charts pass the 5-second test.', 'Write 3 sentences on what the data shows.'),
+        lesson(6, 'Project 1: finish and show', 'Finish and present the analysed spreadsheet.', [
+          [5, 'Read the sentences.'],
+          [25, 'Tidy the sheet: a clean data tab, an analysis tab and a summary tab.'],
+          [20, 'Present the findings and how they were checked.'],
+          [5, 'Marking together.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Project 1 meets every must-have item.', 'Install DB Browser for SQLite, or open the online SQL editor in the resources.'),
+      ],
+      commonMistakes: [
+        { mistake: 'Numbers stored as text', help: 'Check alignment and use VALUE or change the format.' },
+        { mistake: 'Formulas break when copied', help: 'Use $ for fixed references, or table references.' },
+        { mistake: 'Cleaning without a log', help: 'Keep the original data and write down every change.' },
+      ],
+    },
+    {
+      title: 'Asking questions of databases with SQL',
+      lessons: [
+        lesson(7, 'Databases and SELECT', 'Query a table with SELECT, columns and LIMIT.', [
+          [5, 'Check the tool is ready.'],
+          [15, 'Tables, rows and keys; why databases; SELECT and LIMIT.'],
+          [25, 'Load a sample database and explore it with SELECT.'],
+          [10, 'Check task: show 3 chosen columns for the first 10 rows.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Correct query.', 'Write 5 questions about the sample database.'),
+        lesson(8, 'Filtering and sorting', 'Use WHERE, AND, OR, ORDER BY and LIKE.', [
+          [5, 'Look at the questions.'],
+          [15, 'Conditions, sorting and text patterns.'],
+          [25, 'Answer the questions that need filtering and sorting.'],
+          [10, 'Check task: the top 5 by a measure, with a condition.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Correct results.', 'Write 3 questions that need totals by group.'),
+        lesson(9, 'Grouping and totals', 'Summarise with COUNT, SUM, AVG, GROUP BY and HAVING.', [
+          [5, 'Look at the questions.'],
+          [15, 'Aggregates, GROUP BY, HAVING versus WHERE.'],
+          [25, 'Answer the grouping questions.'],
+          [10, 'Check: compare one result with a pivot table.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Results match.', 'Draw how two tables in the database are linked.',
+        'SELECT region, COUNT(*) AS orders, ROUND(AVG(amount), 2) AS avg_amount\nFROM orders\nWHERE order_date >= \'2026-01-01\'\nGROUP BY region\nHAVING COUNT(*) > 10\nORDER BY avg_amount DESC;', 'sql'),
+        lesson(10, 'Joining tables', 'Combine tables with INNER and LEFT JOIN.', [
+          [5, 'Look at the drawing.'],
+          [15, 'Keys, joins and what LEFT JOIN keeps.'],
+          [25, 'Join tables to answer questions across them.'],
+          [10, 'Check task: find customers with no orders.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Correct result with LEFT JOIN.', 'Write the final set of questions for project 2.'),
+        lesson(11, 'Project 2: finish and show', 'Finish and present a set of SQL queries that answer real questions.', [
+          [5, 'Look at the questions.'],
+          [30, 'Write and comment the queries; check each result.'],
+          [15, 'Present: each question, the query and the answer.'],
+          [5, 'Marking together.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Project 2 meets every must-have item.', 'Sign in to Google Colab (or install Jupyter).'),
+      ],
+      commonMistakes: [
+        { mistake: 'Filtering groups with WHERE', help: 'WHERE filters rows; HAVING filters groups.' },
+        { mistake: 'Joins that multiply rows', help: 'Count rows before and after the join.' },
+        { mistake: 'Text comparisons that miss values', help: 'Check capitals and spaces; use LIKE or LOWER.' },
+      ],
+    },
+    {
+      title: 'Analysing data with Python and pandas',
+      lessons: [
+        lesson(12, 'Notebooks and Python for data', 'Run Python in a notebook with variables, lists and functions.', [
+          [5, 'Check Colab works.'],
+          [15, 'Notebooks: cells, running order, markdown notes. Python essentials for data.'],
+          [25, 'Short exercises: lists, loops, functions and simple statistics.'],
+          [10, 'Check task: a function that returns the average of a list.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'The function works.', 'Choose the data set for project 3.'),
+        lesson(13, 'Loading and exploring with pandas', 'Load a CSV and explore it with head, info, describe and value_counts.', [
+          [5, 'Look at the data set.'],
+          [15, 'DataFrames and columns; first look at a data set.'],
+          [25, 'Explore the project 3 data and note questions and problems.'],
+          [10, 'Check task: how many rows, which columns have blanks?'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Correct answers.', 'List the cleaning steps the data needs.',
+        'import pandas as pd\n\ndf = pd.read_csv("data.csv")\nprint(df.shape)\ndf.info()\nprint(df.describe())\nprint(df["category"].value_counts())', 'python'),
+        lesson(14, 'Cleaning in pandas', 'Clean data in code: types, missing values, duplicates and text.', [
+          [5, 'Look at the cleaning list.'],
+          [15, 'astype, to_datetime, fillna and dropna, drop_duplicates, str methods.'],
+          [25, 'Clean the project data with a clear, re-runnable notebook section.'],
+          [10, 'Check: re-run all cells from the top without errors.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'The notebook runs from the top.', 'Write 3 grouping questions for the project.'),
+        lesson(15, 'Grouping and merging', 'Answer questions with groupby, agg and merge.', [
+          [5, 'Look at the questions.'],
+          [15, 'groupby with agg; merge like SQL joins.'],
+          [25, 'Answer the grouping questions; merge a second table if useful.'],
+          [10, 'Check: compare one answer with SQL or a pivot table.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Answers match.', 'Find a date column and think of a question about change over time.'),
+        lesson(16, 'Dates and change over time', 'Work with dates and analyse trends.', [
+          [5, 'Hear the question.'],
+          [15, 'Date parts, resample by month, rolling averages and percentage change.'],
+          [25, 'Analyse a trend in the project data.'],
+          [10, 'Check task: explain a rolling average in plain words.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Clear explanation.', 'Look for one result that seems surprising.'),
+        lesson(17, 'Checking results and common traps', 'Check analyses for common mistakes.', [
+          [5, 'Look at the surprising result.'],
+          [15, 'Traps: averages hiding spread, small samples, outliers, correlation versus cause, missing groups.'],
+          [25, 'Check the project results for each trap.'],
+          [10, 'Check task: spot the trap in 3 example claims.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Traps identified correctly.', 'Decide which 3–4 findings matter most.'),
+      ],
+      commonMistakes: [
+        { mistake: 'Running notebook cells out of order', help: 'Restart and run all before trusting results.' },
+        { mistake: 'Changing data without keeping the original', help: 'Load the raw file and clean into a new DataFrame.' },
+        { mistake: 'Treating correlation as cause', help: 'Ask what else could explain the link.' },
+      ],
+    },
+    {
+      title: 'Clear charts and dashboards',
+      lessons: [
+        lesson(18, 'Choosing the right chart', 'Pick the chart that fits the question and remove clutter.', [
+          [5, 'Look at the key findings.'],
+          [15, 'Chart choice by question; one message per chart; one axis; direct labels.'],
+          [25, 'Sketch charts on paper for each finding.'],
+          [10, 'Check: critique a cluttered chart and improve it.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Good choices with reasons.', 'Finish the sketches.'),
+        lesson(19, 'Charts in Python', 'Make clear charts with matplotlib (or seaborn).', [
+          [5, 'Look at the sketches.'],
+          [15, 'Bar and line charts, titles, labels, sorting bars and highlighting one series.'],
+          [25, 'Build the sketched charts.'],
+          [10, 'Check: the 5-second test.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Charts pass the test.', 'Choose a dashboard tool (Looker Studio or Streamlit).'),
+        lesson(20, 'A simple dashboard', 'Build a small dashboard that answers the key questions at a glance.', [
+          [5, 'Talk about the tool.'],
+          [15, 'Dashboard layout: key numbers at the top, then charts, then detail; filters.'],
+          [25, 'Build the dashboard with the project data.'],
+          [10, 'Check: someone can answer 3 questions from it.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'The 3 questions are answerable.', 'Write the story in 5 sentences: question, method, findings, limits, recommendation.'),
+      ],
+      commonMistakes: [
+        { mistake: 'Too much on one chart', help: 'One message per chart.' },
+        { mistake: 'Missing titles and labels', help: 'A chart should make sense without you there.' },
+        { mistake: 'Misleading axes', help: 'Start bar charts at zero.' },
+      ],
+    },
+    {
+      title: 'Telling the story: turning results into a short report',
+      lessons: [
+        lesson(21, 'Finding the story', 'Turn findings into a clear message for a reader.', [
+          [5, 'Read the 5 sentences.'],
+          [15, 'Know your reader; lead with the answer; support with evidence; state limits.'],
+          [25, 'Outline the report with headings and the chart for each point.'],
+          [10, 'Check: the main message in one sentence.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Clear one-sentence message.', 'Write the first draft.'),
+        lesson(22, 'Writing the report', 'Write a short, clear report with charts, method and limits.', [
+          [5, 'Look at the draft.'],
+          [15, 'Plain language, short paragraphs, chart captions, a limits section.'],
+          [25, 'Edit the report together.'],
+          [10, 'Check: every claim is supported by a number or chart.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Use the project 3 marking guide.', 'Finish the report and ask someone to read it.'),
+        lesson(23, 'Project 3: finish', 'Finish the data report and prepare the presentation.', [
+          [5, 'What did the reader say?'],
+          [30, 'Final edits and a 5-minute presentation.'],
+          [15, 'Practice presentation and feedback.'],
+          [5, 'Marking together.'],
+          [5, 'Wrap-up and homework.'],
+        ], 'Project 3 meets every must-have item.', 'Practise the presentation once more.'),
+        lesson(24, 'Presentation and next steps', 'Present the report and agree next steps.', [
+          [20, 'Presentation of the report, with questions.'],
+          [15, 'Final review across spreadsheets, SQL and pandas.'],
+          [15, 'Certificate check.'],
+          [10, 'Next steps: a portfolio on GitHub, Applied AI Engineering, or on-demand data courses.'],
+        ], 'Certificate requirements met, or a short plan to finish them.', 'None. Send the final progress report within 3 days.'),
+      ],
+      commonMistakes: [
+        { mistake: 'Writing the method before the answer', help: 'Lead with what you found.' },
+        { mistake: 'Claims without evidence', help: 'Every claim points to a number or chart.' },
+        { mistake: 'No limits section', help: 'Say what the data cannot tell you.' },
+      ],
+    },
+  ],
+  projects: [
+    {
+      title: 'Project 1: a cleaned and analysed data set in a spreadsheet',
+      when: 'Lessons 1–6',
+      brief: 'A spreadsheet with clean data, formulas and pivot tables that answer 3–5 questions, with charts and a summary.',
+      mustHave: ['Original data kept and a cleaning log', 'Formulas and at least one pivot table', '2–3 clear charts', 'A short summary of findings'],
+      stretch: ['A filterable summary tab', 'Data validation on inputs'],
+      rubric: [
+        { criterion: 'Accuracy', secure: 'Answers verified by hand.', developing: 'Unchecked results.' },
+        { criterion: 'Organisation', secure: 'Clear tabs and labels.', developing: 'Hard to follow.' },
+      ],
+    },
+    {
+      title: 'Project 2: a set of SQL queries that answer real questions',
+      when: 'Lessons 7–11',
+      brief: 'At least 8 commented SQL queries that answer real questions, including grouping and joins.',
+      mustHave: ['At least 8 queries', 'Uses WHERE, GROUP BY and at least one JOIN', 'A comment explaining each query', 'Results checked'],
+      stretch: ['Window functions', 'A view for a common question'],
+      rubric: [
+        { criterion: 'Correctness', secure: 'All results right.', developing: 'Some wrong.' },
+        { criterion: 'Clarity', secure: 'Readable and commented.', developing: 'Hard to read.' },
+      ],
+    },
+    {
+      title: 'Project 3: a data report with charts for your portfolio',
+      when: 'Lessons 12–23',
+      brief: 'A Python analysis of a chosen data set with clear charts and a short written report, ready for a portfolio.',
+      mustHave: ['A notebook that runs from the top', 'Cleaning, grouping and a trend or comparison', '3–5 clear charts', 'A report with findings, method and limits'],
+      stretch: ['A dashboard', 'Published on GitHub with a README'],
+      rubric: [
+        { criterion: 'Analysis', secure: 'Sound and checked for traps.', developing: 'Errors or unchecked claims.' },
+        { criterion: 'Charts', secure: 'Clear and well chosen.', developing: 'Cluttered or misleading.' },
+        { criterion: 'Story', secure: 'Clear message for the reader.', developing: 'List of numbers.' },
+      ],
+    },
+  ],
+  adapting: [
+    { learner: 'Ages 15–17', advice: 'Use school-related or hobby data and keep the maths simple; accounts set up with a parent.' },
+    { learner: 'Adults changing career', advice: 'Use job-relevant data and focus on a portfolio and interview-ready explanations.' },
+    { learner: 'Learners who find code hard', advice: 'Spend longer on spreadsheets and SQL, and keep pandas to the essentials.' },
+    { learner: 'Learners who move fast', advice: 'Add statistics (spread, sampling), window functions and dashboards.' },
+  ],
+  certificate: {
+    intro: 'Mark the track complete only when every requirement is met.',
+    requirements: [
+      'Attended at least 20 of the 24 lessons (or caught up)',
+      'All three projects meet their must-have items',
+      'Can answer a question with a spreadsheet, SQL and pandas',
+      'Checks results and explains the limits of the data',
+    ],
+  },
+  progressReport: progressReport('every 4 weeks (after lessons 8, 16 and 24)', true),
+  safeguarding: [
+    ...CHILD_SAFEGUARDING,
+    'Use public or made-up data, or the learner’s own data they may share. Never use other people’s personal data or confidential work data.',
+  ],
+  resources: [
+    { label: 'Our World in Data', note: 'Free, well-documented data sets', url: 'https://ourworldindata.org/' },
+    { label: 'Kaggle Datasets', note: 'Free data sets on many topics', url: 'https://www.kaggle.com/datasets' },
+    { label: 'DB Browser for SQLite', note: 'Free tool for SQL practice', url: 'https://sqlitebrowser.org/' },
+    { label: 'SQLBolt', note: 'Free interactive SQL lessons', url: 'https://sqlbolt.com/' },
+    { label: 'Google Colab', note: 'Free Python notebooks in the browser', url: 'https://colab.research.google.com/' },
+    { label: 'pandas documentation', note: 'Getting started guides', url: 'https://pandas.pydata.org/docs/getting_started/' },
+  ],
+};
