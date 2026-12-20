@@ -28,7 +28,6 @@ import {
 import { Course, Profile } from '@/types';
 import { AcademyTrack, ACADEMY_TRACKS } from '@/data/academyTracks';
 import { LocalDataService } from '@/lib/supabase/client';
-import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatCurrency } from '@/lib/utils';
 import { fetchManagedQuestions } from '@/lib/questionsClient';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';
@@ -87,14 +86,22 @@ export default function InstructorDashboardPage() {
 
   useEffect(() => {
     loadAllData();
+    // The course list needs only the catalog (outlines, no lesson content)
+    let active = true;
+    LocalDataService.loadCourseCatalog().then(() => {
+      if (active) loadAllData();
+    });
 
     const handleUpdate = () => loadAllData();
     window.addEventListener('storage', handleUpdate);
     window.addEventListener('reactjav-site-content-updated', handleUpdate);
+    window.addEventListener('reactjav-courses-updated', handleUpdate);
 
     return () => {
+      active = false;
       window.removeEventListener('storage', handleUpdate);
       window.removeEventListener('reactjav-site-content-updated', handleUpdate);
+      window.removeEventListener('reactjav-courses-updated', handleUpdate);
     };
   }, []);
 
@@ -140,7 +147,7 @@ export default function InstructorDashboardPage() {
       ]
     };
 
-    LocalDataService.saveCourse(newCourse);
+    LocalDataService.createCourse(newCourse);
     setCourses(LocalDataService.getCourses());
     setShowCreateModal(false);
 

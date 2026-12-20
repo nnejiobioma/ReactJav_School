@@ -24,7 +24,6 @@ import {
 } from 'lucide-react';
 import { Course, Profile, LearningCheckpoint } from '@/types';
 import { ENROLLMENTS_EVENT, PROGRESS_EVENT, LocalDataService, authedFetch } from '@/lib/supabase/client';
-import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatTimeMMSS } from '@/lib/utils';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import StudentRecordModal from '@/components/student/StudentRecordModal';
@@ -115,6 +114,8 @@ export default function StudentDashboardPage() {
     // Fetch the latest registrar decisions, so a course approved since the
     // last visit (or on another device) shows up straight away
     LocalDataService.syncFromServer().then(loadEnrolled);
+    // Course outlines (no lesson content) are enough for progress and certificates
+    LocalDataService.loadCourseCatalog().then(loadEnrolled);
     const events = [ENROLLMENTS_EVENT, PROGRESS_EVENT, 'storage', 'reactjav-courses-updated'];
     events.forEach((e) => window.addEventListener(e, loadEnrolled));
     return () => events.forEach((e) => window.removeEventListener(e, loadEnrolled));
