@@ -128,3 +128,129 @@ export async function sendLessonQuestionEmail(args: {
     html,
   });
 }
+
+// ==========================================
+// Telling a student their question was answered
+// ==========================================
+
+/**
+ * Who asked a question, kept privately on the server (site_data key
+ * QUESTION_ASKERS_KEY, which browsers can't read). The public lesson Q&A shows
+ * only the name.
+ */
+export interface QuestionAsker {
+  email: string;
+  name: string;
+  course_id: string;
+  lesson_id: string;
+  asked_at: string;
+  /** Set once the "your question was answered" email has been sent */
+  answer_emailed_at?: string;
+}
+export type QuestionAskers = Record<string, QuestionAsker>;
+
+export const QUESTION_ASKERS_KEY = 'lessonQuestionAskers';
+const MAX_ASKER_RECORDS = 5000;
+
+/** Adds a record, dropping the oldest when there are too many. */
+export function withAsker(askers: QuestionAskers, questionId: string, asker: QuestionAsker): QuestionAskers {
+  const next: QuestionAskers = { ...askers, [questionId]: asker };
+  const ids = Object.keys(next);
+  if (ids.length <= MAX_ASKER_RECORDS) return next;
+  ids
+    .sort((a, b) => (next[a].asked_at < next[b].asked_at ? -1 : 1))
+    .slice(0, ids.length - MAX_ASKER_RECORDS)
+    .forEach((id) => delete next[id]);
+  return next;
+}
+
+export interface AnsweredQuestion {
+  courseId: string;
+  courseTitle: string;
+  lesson: Lesson;
+  item: LessonQaItem;
+}
+
+/** Questions that had no answer in the saved course and have one in the new version. */
+export function findNewlyAnswered(before: Course | undefined, after: Course): AnsweredQuestion[] {
+  const previous = new Map<string, LessonQaItem>();
+  if (before) for (const l of allLessons(before)) for (const q of l.qa_items || []) previous.set(q.id, q);
+  const found: AnsweredQuestion[] = [];
+  for (const lesson of allLessons(after)) {
+    for (const item of lesson.qa_items || []) {
+      const was = previous.get(item.id);
+      if (item.answer?.trim() && was && !was.answer?.trim()) {
+        found.push({ courseId: after.id, courseTitle: after.title, lesson, item });
+      }
+    }
+  }
+  return found;
+}
+
+/** The email a student receives when their question is answered. */
+export function questionAnsweredEmail(args: {
+  studentName: string;
+  courseTitle: string;
+  lessonTitle: string;
+  lessonUrl: string;
+  question: string;
+  answer: string;
+  answeredBy?: string;
+}) {
+  const { studentName, courseTitle, lessonTitle, lessonUrl, question, answer, answeredBy } = args;
+  const firstName = studentName.trim().split(/\s+/)[0] || 'there';
+  const subject = `Your question has been answered: ${lessonTitle}`;
+  const intro = `An instructor has answered the question you asked on “${lessonTitle}” in ${courseTitle}.`;
+  const by = answeredBy?.trim() || 'Instructor';
+  const text = [
+    `Hello ${firstName},`,
+    '',
+    intro,
+    '',
+    'Your question:',
+    question,
+    '',
+    `Answer from ${by}:`,
+    answer,
+    '',
+    `See it on the lesson: ${lessonUrl}`,
+    '',
+    'ReactJav AI Academy',
+  ].join('\n');
+  const block = (label: string, body: string, color: string) =>
+    `<p style="margin:16px 0 6px;font-weight:bold">${escapeHtml(label)}</p>` +
+    `<blockquote style="margin:0;padding:10px 14px;background:#f3f4f6;border-left:4px solid ${color};white-space:pre-wrap">${escapeHtml(body)}</blockquote>`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111827;max-width:620px">
+<h2 style="margin:0 0 12px">Your question has been answered</h2>
+<p style="margin:0 0 12px">Hello ${escapeHtml(firstName)},</p>
+<p style="margin:0 0 12px">${escapeHtml(intro)}</p>
+${block('Your question', question, '#9ca3af')}
+${block(`Answer from ${by}`, answer, '#2952cc')}
+<p style="margin:20px 0"><a href="${escapeHtml(lessonUrl)}" style="background:#2952cc;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Open the lesson</a></p>
+<p style="color:#4b5563">ReactJav AI Academy</p>
+</div>`;
+  return { subject, text, html };
+}
+
+/** Emails a student that their question was answered. Returns false if email is not set up or sending fails. */
+export async function sendQuestionAnsweredEmail(asker: QuestionAsker, answered: AnsweredQuestion, siteOrigin: string): Promise<boolean> {
+  const lessonUrl = `${siteOrigin.replace(/\/$/, '')}/learn/${encodeURIComponent(answered.courseId)}/${encodeURIComponent(answered.lesson.id)}`;
+  const { subject, text, html } = questionAnsweredEmail({
+    studentName: asker.name,
+    courseTitle: answered.courseTitle,
+    lessonTitle: answered.lesson.title,
+    lessonUrl,
+    question: answered.item.question,
+    answer: answered.item.answer || '',
+    answeredBy: answered.item.answered_by,
+  });
+  return sendTeamEmail({
+    fromName: 'ReactJav AI Academy',
+    to: asker.email,
+    // Replies reach whoever handles lesson questions
+    replyTo: { name: 'ReactJav AI Academy', address: process.env.QUESTIONS_EMAIL_TO || DEFAULT_TEAM_ADDRESS },
+    subject,
+    text,
+    html,
+  });
+}
