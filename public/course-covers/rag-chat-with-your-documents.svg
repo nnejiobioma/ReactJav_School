@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">A stack of documents connected to vector points and a chat bubble with a cited answer</title>
+  <style>
+    .tw { animation: tw 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .fl { animation: fl 5s ease-in-out infinite; }
+    .fl2 { animation: fl 6s ease-in-out infinite; animation-delay: -2s; }
+    @keyframes tw { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+    @keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .tw, .fl, .fl2 { animation: none; } }
+  </style>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1efff"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="410" cy="240" rx="320" ry="190" fill="#dcd6ff"/>
+  <!-- Documents -->
+  <g>
+    <rect x="150" y="150" width="150" height="190" rx="12" fill="#c6d3ff"/>
+    <rect x="164" y="136" width="150" height="190" rx="12" fill="#e4eaff"/>
+    <rect x="178" y="122" width="150" height="190" rx="12" fill="#ffffff"/>
+    <g fill="#56617f" opacity=".5">
+      <rect x="196" y="146" width="80" height="8" rx="4"/><rect x="196" y="172" width="112" height="6" rx="3"/>
+      <rect x="196" y="190" width="100" height="6" rx="3"/><rect x="196" y="208" width="108" height="6" rx="3"/>
+      <rect x="196" y="226" width="90" height="6" rx="3"/>
+    </g>
+    <rect x="192" y="244" width="120" height="20" rx="4" fill="#f5a524" fill-opacity=".35"/>
+    <rect x="196" y="251" width="106" height="6" rx="3" fill="#56617f" opacity=".6"/>
+  </g>
+  <!-- Vector space -->
+  <g stroke="#8b7cf6" stroke-width="2" opacity=".6">
+    <path d="M330 254 L380 230 M380 230 L420 270 M380 230 L410 196 M420 270 L460 240"/>
+  </g>
+  <g>
+    <circle cx="380" cy="230" r="9" fill="#6e56cf"/><circle cx="420" cy="270" r="7" fill="#8b7cf6"/>
+    <circle cx="410" cy="196" r="7" fill="#8b7cf6"/><circle cx="460" cy="240" r="9" fill="#6e56cf"/>
+    <circle cx="440" cy="310" r="6" fill="#c4b8ff"/><circle cx="360" cy="300" r="6" fill="#c4b8ff"/>
+  </g>
+  <!-- Chat bubble -->
+  <g class="fl">
+    <rect x="490" y="120" width="210" height="150" rx="18" fill="#2b3554"/>
+    <path d="M530 270 L520 300 L556 270 Z" fill="#2b3554"/>
+    <g fill="#e4eaff" opacity=".85">
+      <rect x="512" y="146" width="160" height="8" rx="4"/><rect x="512" y="168" width="140" height="8" rx="4"/>
+      <rect x="512" y="190" width="150" height="8" rx="4"/>
+    </g>
+    <rect x="512" y="220" width="46" height="24" rx="12" fill="#f5a524"/>
+    <rect x="564" y="220" width="46" height="24" rx="12" fill="#22a06b"/>
+    <text x="535" y="237" font-family="sans-serif" font-size="13" font-weight="700" fill="#2b3554" text-anchor="middle">[1]</text>
+    <text x="587" y="237" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">[2]</text>
+  </g>
+  <!-- Magnifier -->
+  <g class="fl2">
+    <circle cx="560" cy="350" r="30" fill="#ffffff" fill-opacity=".7" stroke="#6e56cf" stroke-width="8"/>
+    <path d="M582 372 L606 396" stroke="#6e56cf" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <path class="tw" style="animation-delay:0s" d="M730 330 Q730 342.0 742.0 342.0 Q730 342.0 730 354 Q730 342.0 718.0 342.0 Q730 342.0 730 330 Z" fill="#f5a524"/>
+  <path class="tw" style="animation-delay:-1.4s" d="M130 110 Q130 120.0 140.0 120.0 Q130 120.0 130 130 Q130 120.0 120.0 120.0 Q130 120.0 130 110 Z" fill="#22a06b"/>
+  <path class="tw" style="animation-delay:-2.1s" d="M470 80 Q470 89.0 479.0 89.0 Q470 89.0 470 98 Q470 89.0 461.0 89.0 Q470 89.0 470 80 Z" fill="#6e56cf"/>
+</svg>

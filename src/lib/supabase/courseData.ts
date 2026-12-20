@@ -8,6 +8,11 @@ import { DATA_ANALYSIS_AI_COURSE } from './courses/dataAnalysisAi';
 import { AI_FOR_BUSINESS_COURSE } from './courses/aiForBusiness';
 import { AI_FREELANCING_COURSE } from './courses/aiFreelancing';
 import { AI_GOVERNANCE_COURSE } from './courses/aiGovernance';
+import { AI_FOR_TEACHERS_COURSE } from './courses/aiForTeachers';
+import { AI_CLOUD_DEPLOY_COURSE } from './courses/aiCloudDeploy';
+import { RAG_DOCUMENTS_COURSE } from './courses/ragDocuments';
+import { AI_GRAPHIC_DESIGN_COURSE } from './courses/aiGraphicDesign';
+import { COMPUTER_VISION_COURSE } from './courses/computerVision';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87240,4 +87245,9 @@ The key is given when the container **starts**, not when the image is built: \`d
   AI_FOR_BUSINESS_COURSE,
   AI_FREELANCING_COURSE,
   AI_GOVERNANCE_COURSE,
+  AI_FOR_TEACHERS_COURSE,
+  AI_CLOUD_DEPLOY_COURSE,
+  RAG_DOCUMENTS_COURSE,
+  AI_GRAPHIC_DESIGN_COURSE,
+  COMPUTER_VISION_COURSE,
 ];
