@@ -1,16 +1,32 @@
 import 'server-only';
-import type { Course, Lesson, LessonQaItem } from '@/types';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Course, Lesson, LessonQuestion, ManagedLessonQuestion } from '@/types';
 import { DEFAULT_TEAM_ADDRESS, escapeHtml, sendTeamEmail } from '@/lib/server/mailer';
 
 /**
- * Students' questions on a lesson ("Ask a Question"). A question is added to
- * the lesson's Q&A list on the server, where instructors answer it with the
- * lesson's Q&A editor.
+ * Students' questions on lessons ("Ask a Question"), kept in their own private
+ * `site_data` row, separate from course content. Asking or answering saves one
+ * small list instead of the whole course catalogue, and editing a course can
+ * never remove a question.
+ *
+ * Students see a lesson's questions without anyone's email address; instructors
+ * and admins see and answer every question on the Questions page.
  */
 
+export const QUESTIONS_KEY = 'lessonQuestions';
+/** Where askers' emails were kept before questions had their own row, read once when moving them over */
+const OLD_ASKERS_KEY = 'lessonQuestionAskers';
+
 export const MAX_QUESTION_LENGTH = 1000;
+export const MAX_ANSWER_LENGTH = 5000;
 /** Unanswered questions a lesson can hold, to stop one lesson filling up with spam */
 export const MAX_OPEN_QUESTIONS_PER_LESSON = 50;
+/** Total questions kept; the oldest answered ones go first */
+const MAX_QUESTIONS = 5000;
+
+// ==========================================
+// Lessons
+// ==========================================
 
 /** Finds a lesson (or a sub-lesson) in a course. */
 export function findLesson(course: Course, lessonId: string): Lesson | undefined {
@@ -24,74 +40,235 @@ export function findLesson(course: Course, lessonId: string): Lesson | undefined
   return undefined;
 }
 
-const allLessons = (course: Course): Lesson[] =>
-  (course.sections || []).flatMap((s) => (s.lessons || []).flatMap((l) => [l, ...(l.sub_lessons || [])]));
-
-/**
- * A rewritten built-in course keeps the students' questions and instructors'
- * answers saved on its lessons (matched by lesson id), so updating a course
- * doesn't wipe its Q&A.
- */
-export function withSavedQuestions(builtIn: Course, saved: Course): Course {
-  const savedQa = new Map(
-    allLessons(saved)
-      .filter((l) => l.qa_items?.length)
-      .map((l) => [l.id, l.qa_items!])
-  );
-  if (!savedQa.size) return builtIn;
-  const withQa = (l: Lesson): Lesson => {
-    const qa = savedQa.get(l.id);
-    const own = qa ? { ...l, qa_items: [...qa, ...(l.qa_items || []).filter((q) => !qa.some((s) => s.id === q.id))] } : l;
-    return own.sub_lessons ? { ...own, sub_lessons: own.sub_lessons.map(withQa) } : own;
+/** A course without any lesson's old qa_items (questions no longer live in course content). */
+export function withoutLessonQuestions(course: Course): Course {
+  const strip = (l: Lesson): Lesson => {
+    const { qa_items: _drop, ...rest } = l;
+    return rest.sub_lessons ? { ...rest, sub_lessons: rest.sub_lessons.map(strip) } : rest;
   };
-  return {
-    ...builtIn,
-    sections: (builtIn.sections || []).map((s) => ({ ...s, lessons: (s.lessons || []).map(withQa) })),
-  };
+  return { ...course, sections: (course.sections || []).map((s) => ({ ...s, lessons: (s.lessons || []).map(strip) })) };
 }
 
-export type AddQuestionResult =
-  | { ok: true; course: Course; lesson: Lesson; item: LessonQaItem }
-  | { ok: false; status: number; error: string };
+// ==========================================
+// What each reader may see
+// ==========================================
 
-/**
- * Adds a question to a lesson in the course list, changing the list in place.
- * The caller saves the list afterwards.
- */
-export function addLessonQuestion(
-  courses: Course[],
-  courseId: string,
-  lessonId: string,
-  item: LessonQaItem
-): AddQuestionResult {
-  const course = courses.find((c) => c.id === courseId);
-  const lesson = course ? findLesson(course, lessonId) : undefined;
-  if (!course || !lesson) return { ok: false, status: 404, error: 'Lesson not found.' };
-  const existing = lesson.qa_items || [];
-  if (existing.filter((q) => !q.answer).length >= MAX_OPEN_QUESTIONS_PER_LESSON) {
-    return { ok: false, status: 429, error: 'This lesson has many questions waiting for an answer. Please try again later.' };
+/** A question as students see it: no email address. */
+export function toPublicQuestion(q: ManagedLessonQuestion): LessonQuestion {
+  const { user_email: _email, answer_emailed_at: _sent, ...rest } = q;
+  return rest;
+}
+
+/** A lesson's questions for students, newest first. */
+export function questionsForLesson(all: ManagedLessonQuestion[], courseId: string, lessonId: string): LessonQuestion[] {
+  return all
+    .filter((q) => q.course_id === courseId && q.lesson_id === lessonId)
+    .sort((a, b) => b.asked_at.localeCompare(a.asked_at))
+    .map(toPublicQuestion);
+}
+
+// ==========================================
+// Changes (pure: they return a new list, or an error message)
+// ==========================================
+
+export function addQuestion(all: ManagedLessonQuestion[], q: ManagedLessonQuestion): ManagedLessonQuestion[] | string {
+  const open = all.filter((x) => x.course_id === q.course_id && x.lesson_id === q.lesson_id && !x.answer).length;
+  if (open >= MAX_OPEN_QUESTIONS_PER_LESSON) {
+    return 'This lesson has many questions waiting for an answer. Please try again later.';
   }
-  lesson.qa_items = [item, ...existing];
-  return { ok: true, course, lesson, item };
+  let next = [q, ...all];
+  if (next.length > MAX_QUESTIONS) {
+    // Drop the oldest answered questions first, never unanswered ones
+    const answered = next.filter((x) => x.answer).sort((a, b) => a.asked_at.localeCompare(b.asked_at));
+    const drop = new Set(answered.slice(0, next.length - MAX_QUESTIONS).map((x) => x.id));
+    next = next.filter((x) => !drop.has(x.id));
+  }
+  return next;
 }
 
-/** Emails the team about a new question. Returns false if email is not set up or sending fails. */
-export async function sendLessonQuestionEmail(args: {
-  courseTitle: string;
-  lessonTitle: string;
-  lessonUrl: string;
-  studentName: string;
-  studentEmail: string;
-  question: string;
-}): Promise<boolean> {
-  const { courseTitle, lessonTitle, lessonUrl, studentName, studentEmail, question } = args;
-  const subject = `New lesson question: ${courseTitle} – ${lessonTitle}`;
-  const intro = 'A student has asked a question on a lesson. Answer it from the lesson’s Q&A tab (Manage / Edit Q&A), so every student can see the answer.';
+/** Sets (or, with an empty answer, clears) the answer to a question. */
+export function answerQuestion(
+  all: ManagedLessonQuestion[],
+  id: string,
+  answer: string,
+  answeredBy: string,
+  now: string
+): ManagedLessonQuestion[] | string {
+  const i = all.findIndex((q) => q.id === id);
+  if (i < 0) return 'That question no longer exists.';
+  const next = all.slice();
+  if (answer) {
+    next[i] = { ...all[i], answer, answered_by: answeredBy, answered_at: now };
+  } else {
+    const { answer: _a, answered_by: _b, answered_at: _c, ...rest } = all[i];
+    next[i] = rest;
+  }
+  return next;
+}
+
+export function deleteQuestion(all: ManagedLessonQuestion[], id: string): ManagedLessonQuestion[] | string {
+  if (!all.some((q) => q.id === id)) return 'That question no longer exists.';
+  return all.filter((q) => q.id !== id);
+}
+
+/** Marks that the student has been emailed about the answer. */
+export function markAnswerEmailed(all: ManagedLessonQuestion[], id: string, now: string): ManagedLessonQuestion[] {
+  return all.map((q) => (q.id === id ? { ...q, answer_emailed_at: now } : q));
+}
+
+// ==========================================
+// Moving questions out of course content (once)
+// ==========================================
+
+interface OldAsker {
+  email?: string;
+  answer_emailed_at?: string;
+}
+
+/**
+ * Questions saved before they had their own row lived in each lesson's
+ * qa_items, with the asker's email in a separate private row. Builds the new
+ * list from them.
+ */
+export function questionsFromCourses(courses: Course[], askers: Record<string, OldAsker>, now: string): ManagedLessonQuestion[] {
+  const out: ManagedLessonQuestion[] = [];
+  for (const course of courses) {
+    for (const section of course.sections || []) {
+      for (const lesson of section.lessons || []) {
+        for (const l of [lesson, ...(lesson.sub_lessons || [])]) {
+          for (const qa of l.qa_items || []) {
+            if (!qa?.id || !qa.question) continue;
+            const asker = askers[qa.id] || {};
+            const answered = !!qa.answer?.trim();
+            out.push({
+              id: qa.id,
+              course_id: course.id,
+              course_title: course.title,
+              lesson_id: l.id,
+              lesson_title: l.title,
+              user_name: qa.user_name || 'Student',
+              user_email: asker.email || '',
+              ...(qa.user_avatar ? { user_avatar: qa.user_avatar } : {}),
+              ...(qa.role ? { role: qa.role } : {}),
+              question: qa.question,
+              asked_at: qa.asked_at || new Date(0).toISOString(),
+              ...(answered
+                ? {
+                    answer: qa.answer,
+                    answered_by: qa.answered_by || 'Instructor',
+                    ...(qa.answered_at ? { answered_at: qa.answered_at } : {}),
+                    // Answers given before the move are never emailed again
+                    answer_emailed_at: asker.answer_emailed_at || now,
+                  }
+                : {}),
+            });
+          }
+        }
+      }
+    }
+  }
+  return out.sort((a, b) => b.asked_at.localeCompare(a.asked_at));
+}
+
+// ==========================================
+// Storage: one private site_data row, saved safely
+// ==========================================
+
+interface Stored {
+  questions: ManagedLessonQuestion[];
+  /** The row's updated_at when read, for a safe write; null if there is no row yet */
+  version: string | null;
+}
+
+async function readRow(supabase: SupabaseClient, key: string): Promise<{ data: any; updated_at: string | null } | null> {
+  const { data, error } = await supabase.from('site_data').select('data, updated_at').eq('key', key).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? { data: data.data, updated_at: data.updated_at ?? null } : null;
+}
+
+/** First use: move the questions kept in course content into their own row. */
+async function createFromCourses(supabase: SupabaseClient): Promise<void> {
+  const courses = await readRow(supabase, 'courses');
+  const askers = await readRow(supabase, OLD_ASKERS_KEY);
+  const list = Array.isArray(courses?.data) ? (courses!.data as Course[]) : [];
+  const now = new Date().toISOString();
+  const questions = questionsFromCourses(list, askers?.data && typeof askers.data === 'object' ? askers.data : {}, now);
+  // If another request created the row first, this insert fails and theirs stands
+  const { error } = await supabase.from('site_data').insert({ key: QUESTIONS_KEY, data: questions, updated_at: now });
+  if (error) return;
+  // Tidy the course content: its old qa_items are no longer read. Only if nobody
+  // saved the courses meanwhile; otherwise the next course save tidies them.
+  if (courses && questions.length) {
+    await supabase
+      .from('site_data')
+      .update({ data: list.map(withoutLessonQuestions), updated_at: new Date().toISOString() })
+      .eq('key', 'courses')
+      .eq('updated_at', courses.updated_at);
+  }
+}
+
+async function readStored(supabase: SupabaseClient): Promise<Stored> {
+  let row = await readRow(supabase, QUESTIONS_KEY);
+  if (!row) {
+    await createFromCourses(supabase);
+    row = await readRow(supabase, QUESTIONS_KEY);
+  }
+  return { questions: Array.isArray(row?.data) ? row!.data : [], version: row ? row.updated_at : null };
+}
+
+export async function readQuestions(supabase: SupabaseClient): Promise<ManagedLessonQuestion[]> {
+  return (await readStored(supabase)).questions;
+}
+
+/** Writes only if nobody else saved since we read, so two people saving at once never undo each other. */
+async function writeIfUnchanged(supabase: SupabaseClient, questions: ManagedLessonQuestion[], version: string | null) {
+  const updated_at = new Date().toISOString();
+  if (version === null) {
+    const { error } = await supabase.from('site_data').insert({ key: QUESTIONS_KEY, data: questions, updated_at });
+    return !error;
+  }
+  const { data, error } = await supabase
+    .from('site_data')
+    .update({ data: questions, updated_at })
+    .eq('key', QUESTIONS_KEY)
+    .eq('updated_at', version)
+    .select('key');
+  return !error && !!data && data.length > 0;
+}
+
+/** Applies `change` to the latest list and saves it, retrying if someone saved in between. */
+export async function updateQuestions(
+  supabase: SupabaseClient,
+  change: (questions: ManagedLessonQuestion[]) => ManagedLessonQuestion[] | string
+): Promise<ManagedLessonQuestion[] | string> {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const { questions, version } = await readStored(supabase);
+    const next = change(questions.map((q) => ({ ...q })));
+    if (typeof next === 'string') return next;
+    if (await writeIfUnchanged(supabase, next, version)) return next;
+  }
+  return 'Someone else was saving at the same time. Please try again.';
+}
+
+// ==========================================
+// Emails
+// ==========================================
+
+const button = (href: string, text: string) =>
+  `<p style="margin:20px 0"><a href="${escapeHtml(href)}" style="background:#2952cc;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">${escapeHtml(text)}</a></p>`;
+const quote = (label: string, body: string, color: string) =>
+  `<p style="margin:16px 0 6px;font-weight:bold">${escapeHtml(label)}</p>` +
+  `<blockquote style="margin:0;padding:10px 14px;background:#f3f4f6;border-left:4px solid ${color};white-space:pre-wrap">${escapeHtml(body)}</blockquote>`;
+
+/** The email the team receives about a new question. */
+export function newQuestionEmail(q: ManagedLessonQuestion, questionsUrl: string) {
+  const subject = `New lesson question: ${q.course_title} – ${q.lesson_title}`;
+  const intro = 'A student has asked a question on a lesson. Answer it on the Questions page, and every student on that lesson will see the answer.';
   const rows: [string, string][] = [
-    ['Student', studentName],
-    ['Email', studentEmail],
-    ['Course', courseTitle],
-    ['Lesson', lessonTitle],
+    ['Student', q.user_name],
+    ['Email', q.user_email],
+    ['Course', q.course_title],
+    ['Lesson', q.lesson_title],
   ];
   const text = [
     intro,
@@ -99,9 +276,9 @@ export async function sendLessonQuestionEmail(args: {
     ...rows.map(([l, v]) => `${l}: ${v}`),
     '',
     'Question:',
-    question,
+    q.question,
     '',
-    `Open the lesson: ${lessonUrl}`,
+    `Answer it on the Questions page: ${questionsUrl}`,
     'Reply to this email to answer the student privately.',
   ].join('\n');
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111827;max-width:620px">
@@ -114,101 +291,40 @@ export async function sendLessonQuestionEmail(args: {
         `<td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(v)}</td></tr>`
     )
     .join('')}</table>
-<p style="margin:16px 0 6px;font-weight:bold">Question</p>
-<blockquote style="margin:0;padding:10px 14px;background:#f3f4f6;border-left:4px solid #2952cc;white-space:pre-wrap">${escapeHtml(question)}</blockquote>
-<p style="margin:20px 0"><a href="${escapeHtml(lessonUrl)}" style="background:#2952cc;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Open the lesson</a></p>
+${quote('Question', q.question, '#2952cc')}
+${button(questionsUrl, 'Answer on the Questions page')}
 <p style="color:#4b5563">Reply to this email to answer the student privately.</p>
 </div>`;
+  return { subject, text, html };
+}
+
+export async function sendNewQuestionEmail(q: ManagedLessonQuestion, siteOrigin: string): Promise<boolean> {
+  const url = `${siteOrigin.replace(/\/$/, '')}/instructor/questions?focus=${encodeURIComponent(q.id)}`;
+  const { subject, text, html } = newQuestionEmail(q, url);
   return sendTeamEmail({
     fromName: 'ReactJav lesson questions',
     to: process.env.QUESTIONS_EMAIL_TO || DEFAULT_TEAM_ADDRESS,
-    replyTo: { name: studentName, address: studentEmail },
+    replyTo: { name: q.user_name, address: q.user_email },
     subject,
     text,
     html,
   });
 }
 
-// ==========================================
-// Telling a student their question was answered
-// ==========================================
-
-/**
- * Who asked a question, kept privately on the server (site_data key
- * QUESTION_ASKERS_KEY, which browsers can't read). The public lesson Q&A shows
- * only the name.
- */
-export interface QuestionAsker {
-  email: string;
-  name: string;
-  course_id: string;
-  lesson_id: string;
-  asked_at: string;
-  /** Set once the "your question was answered" email has been sent */
-  answer_emailed_at?: string;
-}
-export type QuestionAskers = Record<string, QuestionAsker>;
-
-export const QUESTION_ASKERS_KEY = 'lessonQuestionAskers';
-const MAX_ASKER_RECORDS = 5000;
-
-/** Adds a record, dropping the oldest when there are too many. */
-export function withAsker(askers: QuestionAskers, questionId: string, asker: QuestionAsker): QuestionAskers {
-  const next: QuestionAskers = { ...askers, [questionId]: asker };
-  const ids = Object.keys(next);
-  if (ids.length <= MAX_ASKER_RECORDS) return next;
-  ids
-    .sort((a, b) => (next[a].asked_at < next[b].asked_at ? -1 : 1))
-    .slice(0, ids.length - MAX_ASKER_RECORDS)
-    .forEach((id) => delete next[id]);
-  return next;
-}
-
-export interface AnsweredQuestion {
-  courseId: string;
-  courseTitle: string;
-  lesson: Lesson;
-  item: LessonQaItem;
-}
-
-/** Questions that had no answer in the saved course and have one in the new version. */
-export function findNewlyAnswered(before: Course | undefined, after: Course): AnsweredQuestion[] {
-  const previous = new Map<string, LessonQaItem>();
-  if (before) for (const l of allLessons(before)) for (const q of l.qa_items || []) previous.set(q.id, q);
-  const found: AnsweredQuestion[] = [];
-  for (const lesson of allLessons(after)) {
-    for (const item of lesson.qa_items || []) {
-      const was = previous.get(item.id);
-      if (item.answer?.trim() && was && !was.answer?.trim()) {
-        found.push({ courseId: after.id, courseTitle: after.title, lesson, item });
-      }
-    }
-  }
-  return found;
-}
-
 /** The email a student receives when their question is answered. */
-export function questionAnsweredEmail(args: {
-  studentName: string;
-  courseTitle: string;
-  lessonTitle: string;
-  lessonUrl: string;
-  question: string;
-  answer: string;
-  answeredBy?: string;
-}) {
-  const { studentName, courseTitle, lessonTitle, lessonUrl, question, answer, answeredBy } = args;
-  const firstName = studentName.trim().split(/\s+/)[0] || 'there';
-  const subject = `Your question has been answered: ${lessonTitle}`;
-  const intro = `An instructor has answered the question you asked on “${lessonTitle}” in ${courseTitle}.`;
-  const by = answeredBy?.trim() || 'Instructor';
+export function questionAnsweredEmail(q: ManagedLessonQuestion, lessonUrl: string) {
+  const firstName = q.user_name.trim().split(/\s+/)[0] || 'there';
+  const subject = `Your question has been answered: ${q.lesson_title}`;
+  const intro = `An instructor has answered the question you asked on “${q.lesson_title}” in ${q.course_title}.`;
+  const by = q.answered_by?.trim() || 'Instructor';
+  const answer = q.answer || '';
   const text = [
     `Hello ${firstName},`,
     '',
     intro,
     '',
     'Your question:',
-    question,
+    q.question,
     '',
     `Answer from ${by}:`,
     answer,
@@ -217,36 +333,25 @@ export function questionAnsweredEmail(args: {
     '',
     'ReactJav AI Academy',
   ].join('\n');
-  const block = (label: string, body: string, color: string) =>
-    `<p style="margin:16px 0 6px;font-weight:bold">${escapeHtml(label)}</p>` +
-    `<blockquote style="margin:0;padding:10px 14px;background:#f3f4f6;border-left:4px solid ${color};white-space:pre-wrap">${escapeHtml(body)}</blockquote>`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111827;max-width:620px">
 <h2 style="margin:0 0 12px">Your question has been answered</h2>
 <p style="margin:0 0 12px">Hello ${escapeHtml(firstName)},</p>
 <p style="margin:0 0 12px">${escapeHtml(intro)}</p>
-${block('Your question', question, '#9ca3af')}
-${block(`Answer from ${by}`, answer, '#2952cc')}
-<p style="margin:20px 0"><a href="${escapeHtml(lessonUrl)}" style="background:#2952cc;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Open the lesson</a></p>
+${quote('Your question', q.question, '#9ca3af')}
+${quote(`Answer from ${by}`, answer, '#2952cc')}
+${button(lessonUrl, 'Open the lesson')}
 <p style="color:#4b5563">ReactJav AI Academy</p>
 </div>`;
   return { subject, text, html };
 }
 
-/** Emails a student that their question was answered. Returns false if email is not set up or sending fails. */
-export async function sendQuestionAnsweredEmail(asker: QuestionAsker, answered: AnsweredQuestion, siteOrigin: string): Promise<boolean> {
-  const lessonUrl = `${siteOrigin.replace(/\/$/, '')}/learn/${encodeURIComponent(answered.courseId)}/${encodeURIComponent(answered.lesson.id)}`;
-  const { subject, text, html } = questionAnsweredEmail({
-    studentName: asker.name,
-    courseTitle: answered.courseTitle,
-    lessonTitle: answered.lesson.title,
-    lessonUrl,
-    question: answered.item.question,
-    answer: answered.item.answer || '',
-    answeredBy: answered.item.answered_by,
-  });
+export async function sendQuestionAnsweredEmail(q: ManagedLessonQuestion, siteOrigin: string): Promise<boolean> {
+  if (!q.user_email || !q.answer) return false;
+  const lessonUrl = `${siteOrigin.replace(/\/$/, '')}/learn/${encodeURIComponent(q.course_id)}/${encodeURIComponent(q.lesson_id)}`;
+  const { subject, text, html } = questionAnsweredEmail(q, lessonUrl);
   return sendTeamEmail({
     fromName: 'ReactJav AI Academy',
-    to: asker.email,
+    to: q.user_email,
     // Replies reach whoever handles lesson questions
     replyTo: { name: 'ReactJav AI Academy', address: process.env.QUESTIONS_EMAIL_TO || DEFAULT_TEAM_ADDRESS },
     subject,

@@ -24,7 +24,8 @@ import {
   Plus,
   X
 } from 'lucide-react';
-import { Course, Lesson, Profile, LessonResourceItem } from '@/types';
+import { Course, Lesson, Profile, LessonQuestion, LessonResourceItem } from '@/types';
+import { askLessonQuestion, fetchLessonQuestions } from '@/lib/questionsClient';
 import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import AccessGuard from '@/components/auth/AccessGuard';
@@ -60,6 +61,9 @@ export default function CoursePlayerPage() {
   const [isSendingQuestion, setIsSendingQuestion] = useState(false);
   const [questionError, setQuestionError] = useState<string | null>(null);
   const [questionSentFor, setQuestionSentFor] = useState<string | null>(null);
+  // The lesson's questions and answers, loaded on their own (they aren't part of the course content)
+  const [questions, setQuestions] = useState<{ lessonId: string; list: LessonQuestion[] } | null>(null);
+  const [questionsLoadError, setQuestionsLoadError] = useState(false);
 
   const latestPositionRef = useRef<number>(0);
   const isCompletedRef = useRef<boolean>(false);
@@ -143,6 +147,20 @@ export default function CoursePlayerPage() {
   // (instructor edits, students' questions and answers) arrives from the server a
   // moment later, so show it when it does. Not while an editor is open, so an
   // edit in progress isn't replaced.
+  // This lesson's questions and answers
+  useEffect(() => {
+    let active = true;
+    setQuestionsLoadError(false);
+    fetchLessonQuestions(courseId, lessonId).then((res) => {
+      if (!active) return;
+      if (res.ok) setQuestions({ lessonId, list: res.questions });
+      else setQuestionsLoadError(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [courseId, lessonId]);
+
   const editingRef = useRef(false);
   // Editors open, and saves go through, only once the latest saved course has arrived
   const [contentSynced, setContentSynced] = useState(false);
@@ -225,7 +243,9 @@ export default function CoursePlayerPage() {
   const canEdit = currentUser?.role === 'admin' || currentUser?.role === 'super_admin' || currentUser?.role === 'instructor';
 
   // Lesson materials: only what the lesson actually has (no sample content)
-  const qaItems = currentLesson.qa_items || [];
+  const qaItems = questions?.lessonId === currentLesson.id ? questions.list : [];
+  const questionsLoading = questions?.lessonId !== currentLesson.id && !questionsLoadError;
+  const manageQuestionsHref = `/instructor/questions?course=${encodeURIComponent(course.id)}&lesson=${encodeURIComponent(currentLesson.id)}`;
   const resources = currentLesson.resources || [];
   const summaryContent = currentLesson.summary || '';
   const tipContent = currentLesson.implementation_tip || '';
@@ -400,13 +420,14 @@ export default function CoursePlayerPage() {
     if (!newQuestionText.trim() || !currentLesson || !course || isSendingQuestion) return;
     setIsSendingQuestion(true);
     setQuestionError(null);
-    const res = await LocalDataService.askLessonQuestion(course.id, currentLesson.id, newQuestionText.trim());
+    const lessonIdAsked = currentLesson.id;
+    const res = await askLessonQuestion(course.id, lessonIdAsked, newQuestionText.trim());
     setIsSendingQuestion(false);
-    if (!res.success) {
-      setQuestionError(res.error || 'Your question could not be sent. Please try again.');
+    if (!res.ok) {
+      setQuestionError(res.error);
       return;
     }
-    setCurrentLesson((l) => (l && l.id === currentLesson.id ? { ...l, qa_items: res.qaItems } : l));
+    setQuestions({ lessonId: lessonIdAsked, list: res.questions });
     setNewQuestionText('');
     setIsAskModalOpen(false);
     setQuestionSentFor(currentLesson.id);
@@ -916,8 +937,8 @@ export default function CoursePlayerPage() {
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                   {canEdit && (
-                    <button
-                      onClick={() => setEditingSection('qa')}
+                    <Link
+                      href={manageQuestionsHref}
                       className="btn btn-secondary btn-sm"
                       style={{
                         display: 'flex',
@@ -927,11 +948,11 @@ export default function CoursePlayerPage() {
                         borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)',
                         background: 'color-mix(in srgb, var(--primary) 8%, transparent)',
                       }}
-                      title="Edit & Manage Q&A Threads"
+                      title="Answer and manage this lesson's questions on the Questions page"
                     >
                       <Edit3 size={14} />
-                      <span>Manage / Edit Q&A</span>
-                    </button>
+                      <span>Answer questions</span>
+                    </Link>
                   )}
                   <button
                     onClick={() => {
@@ -948,7 +969,13 @@ export default function CoursePlayerPage() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                {qaItems.length === 0 && <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>No questions yet. Ask the first one.</p>}
+                {questionsLoading && <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>Loading questions…</p>}
+                {questionsLoadError && questions?.lessonId !== currentLesson.id && (
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>Questions could not be loaded. Reload the page to try again.</p>
+                )}
+                {!questionsLoading && !questionsLoadError && qaItems.length === 0 && (
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>No questions yet. Ask the first one.</p>
+                )}
                 {qaItems.map((item) => (
                   <div
                     key={item.id}
@@ -962,24 +989,22 @@ export default function CoursePlayerPage() {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                         <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>{item.user_name}</span>
-                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{item.asked_at ? timeAgo(item.asked_at) : item.time_ago}</span>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{timeAgo(item.asked_at)}</span>
                       </div>
                       {canEdit && (
-                        <button
-                          onClick={() => setEditingSection('qa')}
+                        <Link
+                          href={`/instructor/questions?focus=${encodeURIComponent(item.id)}`}
                           style={{
-                            background: 'none',
-                            border: 'none',
                             color: 'var(--primary)',
                             fontSize: '0.8125rem',
-                            cursor: 'pointer',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '0.2rem',
+                            textDecoration: 'none',
                           }}
                         >
-                          <Edit3 size={12} /> Edit
-                        </button>
+                          <Edit3 size={12} /> {item.answer ? 'Edit answer' : 'Answer'}
+                        </Link>
                       )}
                     </div>
 

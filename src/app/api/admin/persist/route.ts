@@ -37,18 +37,7 @@ import {
 import { preserveQuizAnswers, stripQuizAnswers, withQuizAnswers } from '@/lib/server/answers';
 import { withBuiltInLessonText, withNewerBuiltInCourses } from '@/lib/server/builtInCourses';
 import { sendAccessRequestEmail, sendStudentDecisionEmail, shouldEmailTeam, type AccessRequestForEmail } from '@/lib/server/accessRequestEmail';
-import {
-  MAX_QUESTION_LENGTH,
-  QUESTION_ASKERS_KEY,
-  type QuestionAskers,
-  addLessonQuestion,
-  findLesson,
-  findNewlyAnswered,
-  sendLessonQuestionEmail,
-  sendQuestionAnsweredEmail,
-  withAsker,
-} from '@/lib/server/lessonQuestions';
-import { hasIntranetAccess } from '@/lib/server/intranetAccess';
+import { readQuestions, withoutLessonQuestions } from '@/lib/server/lessonQuestions';
 
 /**
  * Site persistence API.
@@ -484,41 +473,20 @@ async function saveInquiry(caller: Caller | null, data: any, supabase: SupabaseC
   return NextResponse.json({ success: fileOk || databaseOk, type: 'inquiry', inquiryId: data.id });
 }
 
-const QUESTION_ASKERS_FILE = path.join(DATA_DIR, 'persistedLessonQuestionAskers.json');
-
-/** Who asked each lesson question. Private: browsers can't read this site_data key. */
-async function readQuestionAskers(supabase: SupabaseClient | null): Promise<QuestionAskers> {
-  const fromDb = await readSiteData(supabase, QUESTION_ASKERS_KEY);
-  const value = fromDb && typeof fromDb === 'object' && !Array.isArray(fromDb) ? fromDb : readJsonFile<QuestionAskers>(QUESTION_ASKERS_FILE, {});
-  return value && typeof value === 'object' ? value : {};
-}
-
-async function writeQuestionAskers(supabase: SupabaseClient | null, askers: QuestionAskers): Promise<boolean> {
-  const fileOk = writeJsonFile(QUESTION_ASKERS_FILE, askers);
-  const databaseOk = await writeSiteData(supabase, QUESTION_ASKERS_KEY, askers);
-  return fileOk || databaseOk;
-}
-
 /**
- * After an instructor saves course content: email each student whose question
- * has just been answered (once per question), after the response is sent.
+ * Questions no longer live in course content (see lib/server/lessonQuestions).
+ * A course save drops any old ones, but only once they are safely in their own
+ * row (reading the questions moves them there the first time).
  */
-function emailAnsweredQuestions(previous: Course[], saved: Course[], supabase: SupabaseClient | null, siteOrigin: string) {
-  const answered = saved.flatMap((course) => findNewlyAnswered(previous.find((c) => c.id === course.id), course));
-  if (!answered.length) return;
-  after(async () => {
-    const askers = await readQuestionAskers(supabase);
-    let changed = false;
-    for (const a of answered) {
-      const asker = askers[a.item.id];
-      if (!asker || asker.answer_emailed_at) continue;
-      if (await sendQuestionAnsweredEmail(asker, a, siteOrigin)) {
-        askers[a.item.id] = { ...asker, answer_emailed_at: new Date().toISOString() };
-        changed = true;
-      }
-    }
-    if (changed) await writeQuestionAskers(supabase, askers);
-  });
+async function withoutQuestions(courses: Course[], supabase: SupabaseClient | null): Promise<Course[]> {
+  if (!supabase) return courses;
+  try {
+    await readQuestions(supabase);
+    return courses.map(withoutLessonQuestions);
+  } catch (err) {
+    console.warn('[Persist API] Could not check lesson questions, keeping them in the courses:', err);
+    return courses;
+  }
 }
 
 /** The stored course list, complete with answers and built-in lesson text, ready to change and save. */
@@ -534,15 +502,15 @@ async function readCoursesForWrite(supabase: SupabaseClient | null): Promise<Cou
   );
 }
 
-async function saveCourse(data: any, supabase: SupabaseClient | null, siteOrigin: string) {
+async function saveCourse(data: any, supabase: SupabaseClient | null) {
   if (!data || typeof data !== 'object' || typeof data.id !== 'string') {
     return NextResponse.json({ error: 'Invalid course.' }, { status: 400 });
   }
-  const currentCourses = await readCoursesForWrite(supabase);
+  const stored = await readCoursesForWrite(supabase);
   // A save from an editor that never received the answers must not wipe them
-  const [course] = preserveQuizAnswers([data], currentCourses);
+  const [incoming] = preserveQuizAnswers([data], stored);
+  const [course, ...currentCourses] = await withoutQuestions([incoming, ...stored], supabase);
   const index = currentCourses.findIndex((c) => c.id === course.id);
-  const before = index >= 0 ? [currentCourses[index]] : [];
   if (index >= 0) {
     currentCourses[index] = course;
   } else {
@@ -550,76 +518,7 @@ async function saveCourse(data: any, supabase: SupabaseClient | null, siteOrigin
   }
   const fileOk = writeJsonFile(COURSES_FILE, currentCourses);
   const databaseOk = await writeSiteData(supabase, 'courses', currentCourses);
-  if (fileOk || databaseOk) emailAnsweredQuestions(before, [course], supabase, siteOrigin);
   return NextResponse.json({ success: fileOk || databaseOk, type: 'course', courseId: data.id });
-}
-
-/**
- * A student asks a question on a lesson. Students can't save courses, so the
- * server adds just this question to the lesson's Q&A list. Who asked comes from
- * the verified sign-in, never the request body, and only someone who can open
- * the lesson may ask.
- */
-async function askLessonQuestion(caller: Caller, data: any, supabase: SupabaseClient | null, siteOrigin: string) {
-  const courseId = cleanText(data?.course_id, 100);
-  const lessonId = cleanText(data?.lesson_id, 100);
-  const question = cleanText(data?.question, MAX_QUESTION_LENGTH + 1);
-  if (!courseId || !lessonId) return NextResponse.json({ error: 'Invalid lesson.' }, { status: 400 });
-  if (question.length < 3) return NextResponse.json({ error: 'Please write your question.' }, { status: 400 });
-  if (question.length > MAX_QUESTION_LENGTH) {
-    return NextResponse.json({ error: `Please keep your question under ${MAX_QUESTION_LENGTH} characters.` }, { status: 400 });
-  }
-
-  const courses = await readCoursesForWrite(supabase);
-  const course = courses.find((c) => c.id === courseId);
-  const lesson = course ? findLesson(course, lessonId) : undefined;
-  if (!course || !lesson) return NextResponse.json({ error: 'Lesson not found.' }, { status: 404 });
-  if (!lesson.is_free_preview && !(await hasIntranetAccess(caller, supabase))) {
-    return forbidden('You need access to this course to ask a question.');
-  }
-
-  const profile = caller.profileRow;
-  const studentName = cleanText(profile?.full_name, 120) || caller.email.split('@')[0];
-  const now = new Date().toISOString();
-  const result = addLessonQuestion(courses, courseId, lessonId, {
-    id: `qa-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
-    user_name: studentName,
-    user_avatar: typeof profile?.avatar_url === 'string' ? profile.avatar_url.slice(0, 500) : undefined,
-    role: caller.role,
-    time_ago: 'Just now',
-    asked_at: now,
-    question,
-  });
-  if (!result.ok) return NextResponse.json({ error: result.error }, { status: result.status });
-
-  const fileOk = writeJsonFile(COURSES_FILE, courses);
-  const databaseOk = await writeSiteData(supabase, 'courses', courses);
-  if (!fileOk && !databaseOk) return NextResponse.json({ error: 'Could not save your question.' }, { status: 500 });
-
-  // Remember privately who asked, so they can be emailed when it's answered
-  const askers = withAsker(await readQuestionAskers(supabase), result.item.id, {
-    email: caller.email.toLowerCase(),
-    name: studentName,
-    course_id: courseId,
-    lesson_id: lessonId,
-    asked_at: now,
-  });
-  if (!(await writeQuestionAskers(supabase, askers))) {
-    console.warn('[Persist API] Could not record who asked question', result.item.id);
-  }
-
-  // Tell the team, after the response so the student isn't kept waiting
-  after(async () => {
-    await sendLessonQuestionEmail({
-      courseTitle: course.title,
-      lessonTitle: lesson.title,
-      lessonUrl: `${siteOrigin.replace(/\/$/, '')}/learn/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}`,
-      studentName,
-      studentEmail: caller.email,
-      question,
-    });
-  });
-  return NextResponse.json({ success: true, type: 'lessonQuestion', item: result.item, qa_items: result.lesson.qa_items });
 }
 
 async function saveTrack(data: any, supabase: SupabaseClient | null) {
@@ -922,7 +821,6 @@ const PUBLIC_CONTENT_TYPES = new Set([
   'siteContent',
   'courses',
   'course',
-  'lessonQuestion',
   'tracks',
   'track',
   'reset',
@@ -973,18 +871,16 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
       return decideAccessRequest(caller, data, supabase, req.nextUrl.origin);
     }
     if (type === 'lesson_progress') return saveLessonProgress(caller, data, supabase);
-    if (type === 'lessonQuestion') return askLessonQuestion(caller, data, supabase, req.nextUrl.origin);
 
     // Course content: instructors and above
     if (type === 'course' || type === 'courses') {
       if (!hasRoleAtLeast(caller, 'instructor')) return forbidden();
-      if (type === 'course') return saveCourse(data, supabase, req.nextUrl.origin);
+      if (type === 'course') return saveCourse(data, supabase);
       if (!Array.isArray(data)) return NextResponse.json({ error: 'Invalid courses.' }, { status: 400 });
       const { courses: existingCourses } = await loadPublicSiteData(['courses']);
-      const merged = preserveQuizAnswers(data, existingCourses);
+      const merged = await withoutQuestions(preserveQuizAnswers(data, existingCourses), supabase);
       const fileOk = writeJsonFile(COURSES_FILE, merged);
       const databaseOk = await writeSiteData(supabase, 'courses', merged);
-      if (fileOk || databaseOk) emailAnsweredQuestions(existingCourses, merged, supabase, req.nextUrl.origin);
       return NextResponse.json({ success: fileOk || databaseOk, type: 'courses' });
     }
 

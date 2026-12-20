@@ -1,7 +1,5 @@
 import { 
   Course,
-  Lesson,
-  LessonQaItem,
   LessonProgress,
   LearningCheckpoint,
   Profile, 
@@ -564,43 +562,6 @@ export class LocalDataService {
     window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
     // Persist directly to server disk
     this.persistToServer({ type: 'course', data: updatedCourse });
-  }
-
-  /**
-   * A student asks a question on a lesson. The server adds it to the lesson's
-   * Q&A list (students can't save whole courses) and returns the updated list.
-   */
-  static async askLessonQuestion(
-    courseId: string,
-    lessonId: string,
-    question: string
-  ): Promise<{ success: boolean; qaItems?: LessonQaItem[]; error?: string }> {
-    const res = await this.persistToServer({
-      type: 'lessonQuestion',
-      data: { course_id: courseId, lesson_id: lessonId, question },
-    });
-    if (!res) return { success: false, error: 'Could not reach the server. Check your connection and try again.' };
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok || !Array.isArray(body?.qa_items)) {
-      return { success: false, error: body?.error || 'Your question could not be sent. Please try again.' };
-    }
-    const qaItems: LessonQaItem[] = body.qa_items;
-    // Show the question straight away, without waiting for the next course sync
-    if (fullCoursesMemo || bundledCourses) {
-      const setQa = (l: Lesson): Lesson =>
-        l.id === lessonId
-          ? { ...l, qa_items: qaItems }
-          : l.sub_lessons?.some((s) => s.id === lessonId)
-            ? { ...l, sub_lessons: l.sub_lessons.map(setQa) }
-            : l;
-      fullCoursesMemo = (fullCoursesMemo || bundledCourses || []).map((c) =>
-        c.id === courseId
-          ? { ...c, sections: (c.sections || []).map((s) => ({ ...s, lessons: (s.lessons || []).map(setQa) })) }
-          : c
-      );
-      window.dispatchEvent(new CustomEvent('reactjav-courses-updated'));
-    }
-    return { success: true, qaItems };
   }
 
   static getEnrollments(userId: string): string[] {

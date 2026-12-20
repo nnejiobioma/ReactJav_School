@@ -1,7 +1,6 @@
 import 'server-only';
 import type { Course, Lesson } from '@/types';
 import { INITIAL_COURSES } from '@/lib/supabase/courseData';
-import { withSavedQuestions } from '@/lib/server/lessonQuestions';
 
 /**
  * Built-in courses (shipped with the app) versus the saved course list (database
@@ -26,7 +25,7 @@ export function withNewerBuiltInCourses(courses: Course[]): Course[] {
   const updated = courses.map((course) => {
     const builtIn = BUILT_IN_BY_ID[course.id];
     if (!builtIn) return course;
-    if ((builtIn.content_version ?? 0) > (course.content_version ?? 0)) return withSavedQuestions(builtIn, course);
+    if ((builtIn.content_version ?? 0) > (course.content_version ?? 0)) return builtIn;
     let result = course;
     // A saved copy made before the course had a final test gets the built-in one
     if (!result.final_exam_id && builtIn.final_exam_id) result = { ...result, final_exam_id: builtIn.final_exam_id };

@@ -8,7 +8,6 @@ import {
   Trash2, 
   FileText, 
   BookOpen, 
-  MessageSquare, 
   Download, 
   Sparkles, 
   ShieldCheck, 
@@ -19,10 +18,11 @@ import {
   List,
   Heading
 } from 'lucide-react';
-import { Lesson, LessonQaItem, LessonResourceItem } from '@/types';
+import { Lesson, LessonResourceItem } from '@/types';
 import RichContentEditor from '@/components/common/RichContentEditor';
 
-export type LessonEditorSection = 'summary' | 'notes' | 'qa' | 'resources';
+/** Lesson questions are answered on the Questions page (/instructor/questions), not here. */
+export type LessonEditorSection = 'summary' | 'notes' | 'resources';
 
 interface LessonTabEditorModalProps {
   isOpen: boolean;
@@ -43,9 +43,6 @@ export default function LessonTabEditorModal({
   const [summary, setSummary] = useState(lesson.summary || '');
   const [implementationTip, setImplementationTip] = useState(lesson.implementation_tip || '');
   const [lectureNotes, setLectureNotes] = useState(lesson.lecture_notes || lesson.content || '');
-  const [qaItems, setQaItems] = useState<LessonQaItem[]>(
-    lesson.qa_items || []
-  );
   const [resources, setResources] = useState<LessonResourceItem[]>(
     lesson.resources || []
   );
@@ -58,7 +55,6 @@ export default function LessonTabEditorModal({
     setSummary(lesson.summary || '');
     setImplementationTip(lesson.implementation_tip || '');
     setLectureNotes(lesson.lecture_notes || lesson.content || '');
-    setQaItems(lesson.qa_items || []);
     setResources(lesson.resources || []);
   }, [lesson, initialSection]);
 
@@ -77,27 +73,6 @@ export default function LessonTabEditorModal({
       textarea.focus();
       textarea.setSelectionRange(start + prefix.length, start + prefix.length + selectedText.length);
     }, 50);
-  };
-
-  // Q&A Handlers
-  const handleAddQaItem = () => {
-    const newItem: LessonQaItem = {
-      id: `qa-${Date.now()}`,
-      user_name: 'Student Question',
-      time_ago: 'Just now',
-      question: 'New question regarding this lecture concept...',
-      answer: 'Instructor answer explaining the best practice or solution...',
-      answered_by: 'Instructor',
-    };
-    setQaItems([newItem, ...qaItems]);
-  };
-
-  const handleUpdateQaItem = (id: string, field: keyof LessonQaItem, value: string) => {
-    setQaItems(qaItems.map(item => item.id === id ? { ...item, [field]: value } : item));
-  };
-
-  const handleDeleteQaItem = (id: string) => {
-    setQaItems(qaItems.filter(item => item.id !== id));
   };
 
   // Resource Handlers
@@ -129,7 +104,6 @@ export default function LessonTabEditorModal({
       implementation_tip: implementationTip,
       lecture_notes: lectureNotes,
       content: lesson.type === 'article' ? lectureNotes : (lesson.content || lectureNotes),
-      qa_items: qaItems,
       resources,
     };
 
@@ -268,27 +242,6 @@ export default function LessonTabEditorModal({
           </button>
 
           <button
-            onClick={() => setActiveSection('qa')}
-            style={{
-              padding: '0.85rem 1rem',
-              background: 'none',
-              border: 'none',
-              borderBottom: activeSection === 'qa' ? '2px solid var(--primary)' : '2px solid transparent',
-              color: activeSection === 'qa' ? 'var(--text-primary)' : 'var(--text-muted)',
-              fontWeight: 600,
-              fontSize: '0.85rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            <MessageSquare size={16} color={activeSection === 'qa' ? 'var(--primary)' : undefined} />
-            <span>Discussion / Q&A ({qaItems.length})</span>
-          </button>
-
-          <button
             onClick={() => setActiveSection('resources')}
             style={{
               padding: '0.85rem 1rem',
@@ -371,180 +324,6 @@ export default function LessonTabEditorModal({
                 defaultMode="split"
                 placeholder="Enter detailed lecture notes, concepts, diagrams, and examples..."
               />
-            </div>
-          )}
-
-          {/* SECTION 3: Discussion / Q&A */}
-          {activeSection === 'qa' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                    Manage Lesson Q&A Threads ({qaItems.length})
-                  </h4>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
-                    Edit existing student questions, provide official instructor answers, or add new threads.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleAddQaItem}
-                  className="btn btn-primary btn-sm"
-                >
-                  <Plus size={14} />
-                  <span>Add New Q&A</span>
-                </button>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                {qaItems.map((item, idx) => (
-                  <div
-                    key={item.id || idx}
-                    style={{
-                      background: 'var(--bg-surface)',
-                      border: '1px solid var(--border-subtle)',
-                      borderRadius: '0.75rem',
-                      padding: '1.25rem',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.85rem',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexGrow: 1 }}>
-                        <div style={{ flex: '1 1 200px' }}>
-                          <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
-                            Student / Inquirer Name
-                          </label>
-                          <input
-                            type="text"
-                            value={item.user_name}
-                            onChange={(e) => handleUpdateQaItem(item.id, 'user_name', e.target.value)}
-                            className="form-input"
-                            style={{
-                              width: '100%',
-                              padding: '0.4rem 0.65rem',
-                              borderRadius: '0.4rem',
-                              background: 'var(--bg-inset)',
-                              border: '1px solid var(--border-subtle)',
-                              color: 'var(--text-primary)',
-                              fontSize: '0.85rem',
-                            }}
-                          />
-                        </div>
-                        <div style={{ flex: '0 0 130px' }}>
-                          <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.2rem' }}>
-                            Time Stamp
-                          </label>
-                          <input
-                            type="text"
-                            value={item.time_ago}
-                            onChange={(e) => handleUpdateQaItem(item.id, 'time_ago', e.target.value)}
-                            className="form-input"
-                            style={{
-                              width: '100%',
-                              padding: '0.4rem 0.65rem',
-                              borderRadius: '0.4rem',
-                              background: 'var(--bg-inset)',
-                              border: '1px solid var(--border-subtle)',
-                              color: 'var(--text-primary)',
-                              fontSize: '0.85rem',
-                            }}
-                          />
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteQaItem(item.id)}
-                        style={{
-                          background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
-                          border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
-                          color: 'var(--danger)',
-                          borderRadius: '0.4rem',
-                          padding: '0.4rem 0.6rem',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.3rem',
-                          fontSize: '0.8125rem',
-                        }}
-                        title="Delete this Q&A item"
-                      >
-                        <Trash2 size={13} />
-                        <span>Delete</span>
-                      </button>
-                    </div>
-
-                    <div>
-                      <label style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>
-                        Question Text
-                      </label>
-                      <textarea
-                        value={item.question}
-                        onChange={(e) => handleUpdateQaItem(item.id, 'question', e.target.value)}
-                        rows={2}
-                        className="form-input"
-                        style={{
-                          width: '100%',
-                          padding: '0.6rem 0.75rem',
-                          borderRadius: '0.5rem',
-                          background: 'var(--bg-inset)',
-                          border: '1px solid var(--border-subtle)',
-                          color: 'var(--text-primary)',
-                          fontSize: '0.875rem',
-                          lineHeight: 1.5,
-                        }}
-                      />
-                    </div>
-
-                    <div style={{
-                      background: 'color-mix(in srgb, var(--primary) 6%, transparent)',
-                      padding: '0.85rem',
-                      borderRadius: '0.5rem',
-                      borderLeft: '3px solid var(--primary)',
-                    }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                        <span style={{ fontSize: '0.8125rem', color: 'var(--accent-purple)', fontWeight: 700 }}>
-                          Instructor Answer:
-                        </span>
-                        <input
-                          type="text"
-                          value={item.answered_by || 'Instructor'}
-                          onChange={(e) => handleUpdateQaItem(item.id, 'answered_by', e.target.value)}
-                          placeholder="Answered by title"
-                          style={{
-                            background: 'var(--bg-inset)',
-                            border: '1px solid var(--border-subtle)',
-                            color: 'var(--primary)',
-                            fontSize: '0.8125rem',
-                            padding: '0.2rem 0.5rem',
-                            borderRadius: '0.3rem',
-                            width: '140px',
-                          }}
-                        />
-                      </div>
-                      <textarea
-                        value={item.answer || ''}
-                        onChange={(e) => handleUpdateQaItem(item.id, 'answer', e.target.value)}
-                        rows={2}
-                        placeholder="Type instructor clarification or solution..."
-                        className="form-input"
-                        style={{
-                          width: '100%',
-                          padding: '0.5rem 0.75rem',
-                          borderRadius: '0.4rem',
-                          background: 'var(--bg-inset)',
-                          border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
-                          color: 'var(--text-primary)',
-                          fontSize: '0.825rem',
-                          lineHeight: 1.5,
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
           )}
 
