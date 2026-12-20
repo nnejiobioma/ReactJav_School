@@ -24,7 +24,6 @@ import {
 } from 'lucide-react';
 import { Course, Section, Lesson, QuizQuestion } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
-import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import QuizQuestionEditorModal, { createDefaultQuestion } from '@/components/quiz/QuizQuestionEditorModal';
 import RichContentEditor, { compressImageFileToDataUrl } from '@/components/common/RichContentEditor';
 

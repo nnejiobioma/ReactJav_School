@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -23,12 +24,13 @@ import {
 } from 'lucide-react';
 import { Course, Lesson, Profile } from '@/types';
 import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
-import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatCurrency, formatDuration } from '@/lib/utils';
 import AdminEditableSection from '@/components/admin/AdminEditableSection';
-import AdminCourseOutlineModal from '@/components/course/AdminCourseOutlineModal';
 import { PASS_PLANS } from '@/lib/passes';
 import RichContentRenderer from '@/components/common/RichContentRenderer';
+
+// Only instructors open the editor: its code, and the course's full content, load when they do
+const AdminCourseOutlineModal = dynamic(() => import('@/components/course/AdminCourseOutlineModal'), { ssr: false });
 
 const lessonIcon = (type: Lesson['type'], size: number) => {
   if (type === 'video') return <PlayCircle size={size} color="var(--primary)" aria-hidden="true" />;
@@ -49,13 +51,29 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const [activePass, setActivePass] = useState<{ name: string; expires_at: string } | null>(null);
   const [isOutlineModalOpen, setIsOutlineModalOpen] = useState(false);
   const [outlineModalTab, setOutlineModalTab] = useState<'curriculum' | 'details'>('curriculum');
+  // The page shows the course outline; the editor needs the full saved course (lessons, quizzes)
+  const [editorCourse, setEditorCourse] = useState<Course | null>(null);
+  const [editorLoadFailed, setEditorLoadFailed] = useState(false);
+  // The small course catalog (no lesson content), for progress, enrolment and slug checks
+  const [catalogReady, setCatalogReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    LocalDataService.loadCourseCatalog().then(() => {
+      if (active) setCatalogReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const loadCourseData = () => {
       const user = LocalDataService.getCurrentUser();
       setCurrentUser(user);
 
-      const foundCourse = LocalDataService.getCourseBySlug(slug);
+      // Until the catalog has loaded, the server-rendered course is the current one
+      const foundCourse = (catalogReady ? LocalDataService.getCourseBySlug(slug) : undefined) || initialCourse;
       if (foundCourse) {
         if (foundCourse.slug && foundCourse.slug !== slug && foundCourse.id !== slug) {
           router.replace(`/courses/${foundCourse.slug}`);
@@ -89,7 +107,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
       window.removeEventListener('storage', handleUpdate);
       window.removeEventListener(ENROLLMENTS_EVENT, handleUpdate);
     };
-  }, [slug, router]);
+  }, [slug, router, catalogReady, initialCourse]);
 
   const isAdmin = currentUser?.role === 'admin' || currentUser?.role === 'super_admin' || currentUser?.role === 'instructor';
 
@@ -135,6 +153,14 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const openOutlineEditor = (tab: 'curriculum' | 'details') => {
     setOutlineModalTab(tab);
     setIsOutlineModalOpen(true);
+    if (editorCourse?.id === course.id) return;
+    // Edit the latest saved course, never the outline: saving an outline would drop the lessons
+    setEditorLoadFailed(false);
+    const courseId = course.id;
+    LocalDataService.loadFullCourse(courseId).then((full) => {
+      if (full && full.id === courseId) setEditorCourse(full);
+      else setEditorLoadFailed(true);
+    });
   };
 
   const lessonAction = (lesson: Lesson, small: boolean) => {
@@ -571,13 +597,46 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
       </div>
 
       {/* Admin Course Outline & Curriculum Editor Modal */}
-      <AdminCourseOutlineModal
-        isOpen={isOutlineModalOpen}
-        onClose={() => setIsOutlineModalOpen(false)}
-        course={course}
-        onCourseUpdated={(updated) => setCourse(updated)}
-        initialTab={outlineModalTab}
-      />
+      {isOutlineModalOpen && editorCourse?.id === course.id && (
+        <AdminCourseOutlineModal
+          isOpen
+          onClose={() => setIsOutlineModalOpen(false)}
+          course={editorCourse}
+          onCourseUpdated={(updated) => {
+            setEditorCourse(updated);
+            setCourse(updated);
+          }}
+          initialTab={outlineModalTab}
+        />
+      )}
+      {isOutlineModalOpen && editorCourse?.id !== course.id && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Course editor"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 99999,
+            background: 'rgba(15, 23, 42, 0.55)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem',
+          }}
+        >
+          <div className="glass-card" role="status" style={{ padding: '1.5rem 2rem', textAlign: 'center', maxWidth: '26rem' }}>
+            <p style={{ margin: '0 0 1rem', color: 'var(--text-primary)', fontWeight: 600 }}>
+              {editorLoadFailed
+                ? 'The course could not be loaded for editing. Check your connection and try again.'
+                : 'Loading the latest saved course...'}
+            </p>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setIsOutlineModalOpen(false)}>
+              Close
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Programme Tuition Checkout Modal */}
     </div>
