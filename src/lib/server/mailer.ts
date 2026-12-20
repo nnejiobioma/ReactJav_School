@@ -25,6 +25,11 @@ export interface TeamEmail {
   subject: string;
   text: string;
   html: string;
+  /**
+   * Files fetched from a URL and attached. If one can't be fetched, the email is
+   * sent again without attachments, so the message itself still arrives.
+   */
+  attachments?: { filename: string; href: string; contentType?: string }[];
 }
 
 /** Sends one email. Returns false if email is not set up or sending fails; never throws. */
@@ -34,7 +39,7 @@ export async function sendTeamEmail(email: TeamEmail): Promise<boolean> {
   const user = process.env.GMAIL_USER || DEFAULT_TEAM_ADDRESS;
   try {
     const transport = nodemailer.createTransport({ service: 'gmail', auth: { user, pass: pass.replace(/\s+/g, '') } });
-    await transport.sendMail({
+    const message = {
       from: { name: email.fromName, address: user },
       to: email.to,
       ...(email.replyTo
@@ -43,7 +48,16 @@ export async function sendTeamEmail(email: TeamEmail): Promise<boolean> {
       subject: oneLine(email.subject).slice(0, 200),
       text: email.text,
       html: email.html,
-    });
+    };
+    if (email.attachments?.length) {
+      try {
+        await transport.sendMail({ ...message, attachments: email.attachments });
+        return true;
+      } catch (err) {
+        console.warn(`Email "${email.fromName}" with attachments failed, sending without:`, err instanceof Error ? err.message : err);
+      }
+    }
+    await transport.sendMail(message);
     return true;
   } catch (err) {
     console.error(`Email "${email.fromName}" failed:`, err instanceof Error ? err.message : err);
