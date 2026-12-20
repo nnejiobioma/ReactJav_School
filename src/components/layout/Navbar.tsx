@@ -108,14 +108,9 @@ export default function Navbar() {
     pathname.startsWith('/instructor') ||
     pathname.startsWith('/admin/access');
 
-  const hasIntranetAccess = Boolean(
-    currentUser && (
-      currentUser.admin_granted ||
-      currentUser.tutoring_enrolled ||
-      currentUser.subscription_status === 'active' ||
-      currentUser.role !== 'student'
-    )
-  );
+  // The same rule as the intranet pages: staff, tutoring students, or a payment
+  // approval that is still current (a pass stops at its end date)
+  const hasIntranetAccess = Boolean(currentUser && LocalDataService.checkIntranetAccess(currentUser).hasAccess);
 
   const isAuthenticated = Boolean(currentUser && currentUser.id && currentUser.id !== 'guest');
   // Attendance is for 1-on-1 tutoring students and the staff who teach them
