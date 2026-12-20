@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">A phone showing a social post with likes, a search bar with a rising chart, and a megaphone</title>
+  <style>
+    .tw { animation: tw 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .fl { animation: fl 5s ease-in-out infinite; }
+    .fl2 { animation: fl 6s ease-in-out infinite; animation-delay: -2s; }
+    @keyframes tw { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+    @keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .tw, .fl, .fl2 { animation: none; } }
+  </style>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ec"/><stop offset="1" stop-color="#eef2ff"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="410" cy="240" rx="320" ry="190" fill="#ffd9cc"/>
+  <!-- Search bar and chart -->
+  <rect x="150" y="96" width="300" height="48" rx="24" fill="#ffffff"/>
+  <circle cx="182" cy="120" r="11" fill="none" stroke="#2952cc" stroke-width="4"/><path d="M190 128 L198 136" stroke="#2952cc" stroke-width="4" stroke-linecap="round"/>
+  <rect x="212" y="115" width="180" height="10" rx="5" fill="#c9d3ee"/>
+  <rect x="150" y="170" width="300" height="190" rx="16" fill="#ffffff"/>
+  <g fill="#2952cc"><rect x="185" y="300" width="36" height="40" rx="4"/><rect x="237" y="270" width="36" height="70" rx="4"/>
+  <rect x="289" y="236" width="36" height="104" rx="4"/><rect x="341" y="198" width="36" height="142" rx="4" fill="#22a06b"/></g>
+  <path d="M190 280 L250 250 L300 214 L370 180" fill="none" stroke="#f5a524" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Phone -->
+  <g class="fl">
+    <rect x="500" y="90" width="170" height="290" rx="24" fill="#1d2440"/>
+    <rect x="512" y="110" width="146" height="250" rx="12" fill="#ffffff"/>
+    <circle cx="534" cy="132" r="11" fill="#ef6a50"/><rect x="552" y="126" width="70" height="10" rx="5" fill="#c9d3ee"/>
+    <rect x="524" y="154" width="122" height="110" rx="8" fill="#ffd9cc"/>
+    <circle cx="585" cy="209" r="26" fill="#a8743f"/><ellipse cx="585" cy="209" rx="8" ry="16" fill="#6b4a2b"/>
+    <rect x="524" y="278" width="110" height="8" rx="4" fill="#c9d3ee"/><rect x="524" y="294" width="86" height="8" rx="4" fill="#c9d3ee"/>
+    <path d="M540 330 C540 322 530 320 527 328 C524 320 514 322 514 330 C514 338 527 344 527 344 C527 344 540 338 540 330 Z" fill="#e5484d" transform="translate(12 0)"/>
+  </g>
+  <!-- Megaphone -->
+  <g class="fl2">
+    <path d="M690 300 L740 276 L740 352 L690 328 Z" fill="#ef6a50"/><rect x="676" y="298" width="18" height="32" rx="4" fill="#c2410c"/>
+  </g>
+  <path class="tw" style="animation-delay:0s" d="M720 120 Q720 132.0 732.0 132.0 Q720 132.0 720 144 Q720 132.0 708.0 132.0 Q720 132.0 720 120 Z" fill="#f5a524"/>
+  <path class="tw" style="animation-delay:-1.4s" d="M120 330 Q120 340.0 130.0 340.0 Q120 340.0 120 350 Q120 340.0 110.0 340.0 Q120 340.0 120 330 Z" fill="#22a06b"/>
+  <path class="tw" style="animation-delay:-2.1s" d="M470 60 Q470 69.0 479.0 69.0 Q470 69.0 470 78 Q470 69.0 461.0 69.0 Q470 69.0 470 60 Z" fill="#2952cc"/>
+</svg>
