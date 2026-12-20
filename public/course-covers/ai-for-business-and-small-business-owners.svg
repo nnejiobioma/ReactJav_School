@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">A small shop front with a rising chart, a chat bubble and a checklist</title>
+  <style>
+    .tw { animation: tw 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .fl { animation: fl 5s ease-in-out infinite; }
+    .fl2 { animation: fl 6s ease-in-out infinite; animation-delay: -2s; }
+    @keyframes tw { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+    @keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .tw, .fl, .fl2 { animation: none; } }
+  </style>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f7ef"/><stop offset="1" stop-color="#e6ecff"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="250" rx="320" ry="190" fill="#cfeedd"/>
+  <rect x="140" y="360" width="520" height="14" rx="7" fill="#2b3554"/>
+  <!-- Shop -->
+  <rect x="220" y="170" width="250" height="190" rx="8" fill="#ffffff"/>
+  <path d="M206 170 L484 170 L470 128 L220 128 Z" fill="#2952cc"/>
+  <g fill="#ffffff" opacity=".9">
+    <path d="M238 170 L252 128 L270 128 L262 170 Z"/><path d="M296 170 L306 128 L324 128 L320 170 Z"/>
+    <path d="M354 170 L360 128 L378 128 L378 170 Z"/><path d="M412 170 L414 128 L432 128 L436 170 Z"/>
+  </g>
+  <path d="M206 170 Q220 186 234 170 Q248 186 262 170 Q276 186 290 170 Q304 186 318 170 Q332 186 346 170 Q360 186 374 170 Q388 186 402 170 Q416 186 430 170 Q444 186 458 170 Q472 186 484 170" fill="#2952cc"/>
+  <rect x="244" y="210" width="110" height="80" rx="6" fill="#8ea8ff"/>
+  <rect x="254" y="250" width="40" height="30" rx="3" fill="#f5a524"/>
+  <rect x="302" y="240" width="40" height="40" rx="3" fill="#ef6a50"/>
+  <rect x="378" y="220" width="70" height="140" rx="6" fill="#18203a"/>
+  <circle cx="436" cy="292" r="5" fill="#f5a524"/>
+  <!-- Rising chart -->
+  <g class="fl">
+    <rect x="510" y="100" width="170" height="120" rx="14" fill="#18203a"/>
+    <path d="M528 196 L566 172 L598 180 L640 132" fill="none" stroke="#22a06b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M628 128 L644 128 L644 144" fill="none" stroke="#22a06b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Chat bubble -->
+  <g class="fl2">
+    <rect x="520" y="246" width="150" height="56" rx="18" fill="#ffffff"/>
+    <path d="M548 300 L540 318 L566 302 Z" fill="#ffffff"/>
+    <rect x="540" y="262" width="96" height="9" rx="4.5" fill="#2952cc"/>
+    <rect x="540" y="280" width="64" height="9" rx="4.5" fill="#c6d3ff"/>
+  </g>
+  <!-- Checklist -->
+  <g class="fl2">
+    <rect x="120" y="190" width="80" height="104" rx="10" fill="#ffffff"/>
+    <path d="M134 214 l6 6 l10 -12" fill="none" stroke="#22a06b" stroke-width="4" stroke-linecap="round"/>
+    <rect x="156" y="210" width="32" height="7" rx="3" fill="#56617f" opacity=".5"/>
+    <path d="M134 242 l6 6 l10 -12" fill="none" stroke="#22a06b" stroke-width="4" stroke-linecap="round"/>
+    <rect x="156" y="238" width="32" height="7" rx="3" fill="#56617f" opacity=".5"/>
+    <rect x="134" y="264" width="14" height="14" rx="3" fill="none" stroke="#56617f" stroke-width="3"/>
+    <rect x="156" y="268" width="32" height="7" rx="3" fill="#56617f" opacity=".5"/>
+  </g>
+  <path class="tw" style="animation-delay:0s" d="M720 330 Q720 342 732 342 Q720 342 720 354 Q720 342 708 342 Q720 342 720 330 Z" fill="#f5a524"/>
+  <path class="tw" style="animation-delay:-1.3s" d="M480 70 Q480 80 490 80 Q480 80 480 90 Q480 80 470 80 Q480 80 480 70 Z" fill="#22a06b"/>
+  <path class="tw" style="animation-delay:-2.4s" d="M160 140 Q160 149 169 149 Q160 149 160 158 Q160 149 151 149 Q160 149 160 140 Z" fill="#2952cc"/>
+</svg>

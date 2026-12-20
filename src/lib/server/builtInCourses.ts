@@ -15,7 +15,7 @@ import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 const BUILT_IN_BY_ID: Record<string, Course> = Object.fromEntries(INITIAL_COURSES.map((c) => [c.id, c]));
 
 /** Built-in courses added after the first saved course lists, newest last. */
-export const COURSES_ADDED_LATER: readonly string[] = ['crs_ai_agents_15', 'crs_python_beginner_16', 'crs_python_intermediate_17', 'crs_python_advanced_18', 'crs_claude_basics_19', 'crs_claude_work_20', 'crs_claude_build_21'];
+export const COURSES_ADDED_LATER: readonly string[] = ['crs_ai_agents_15', 'crs_python_beginner_16', 'crs_python_intermediate_17', 'crs_python_advanced_18', 'crs_claude_basics_19', 'crs_claude_work_20', 'crs_claude_build_21', 'crs_ai_video_content_22', 'crs_data_analysis_ai_23', 'crs_ai_for_business_24', 'crs_ai_freelancing_25', 'crs_ai_governance_26'];
 
 /**
  * Courses with any saved copy older than its built-in version replaced by the

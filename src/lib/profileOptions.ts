@@ -24,6 +24,7 @@ export const LEARNING_TRACKS = [
   'Applied AI & Automation',
   'Python Programming',
   'Claude AI',
+  'AI for Business & Careers',
   'Not sure yet',
 ];
 
