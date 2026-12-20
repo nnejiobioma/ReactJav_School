@@ -95,16 +95,24 @@ function jsonWithEtag(req: NextRequest, payload: unknown): Response {
 }
 
 /**
- * The full course list is several MB, so its JSON and ETag are made once per
- * copy of the courses (with and without quiz answers), not on every request.
+ * Course content is large, so its JSON and ETag are made once per copy of the
+ * courses (with and without quiz answers), not on every request.
  */
-const courseResponses = new WeakMap<Course[], { withAnswers?: Etagged; questionsOnly?: Etagged }>();
+const courseResponses = new WeakMap<object, { withAnswers?: Etagged; questionsOnly?: Etagged }>();
+
+function memoEtagged(key: Course | Course[], withAnswers: boolean, build: () => unknown): Etagged {
+  let entry = courseResponses.get(key);
+  if (!entry) courseResponses.set(key, (entry = {}));
+  if (withAnswers) return (entry.withAnswers ??= toEtagged(build()));
+  return (entry.questionsOnly ??= toEtagged(build()));
+}
 
 function coursesResponse(courses: Course[], withAnswers: boolean): Etagged {
-  let entry = courseResponses.get(courses);
-  if (!entry) courseResponses.set(courses, (entry = {}));
-  if (withAnswers) return (entry.withAnswers ??= toEtagged({ courses }));
-  return (entry.questionsOnly ??= toEtagged({ courses: stripQuizAnswers(courses) }));
+  return memoEtagged(courses, withAnswers, () => ({ courses: withAnswers ? courses : stripQuizAnswers(courses) }));
+}
+
+function courseResponse(course: Course, withAnswers: boolean): Etagged {
+  return memoEtagged(course, withAnswers, () => ({ course: withAnswers ? course : stripQuizAnswers([course])[0] }));
 }
 
 function respondEtagged(req: NextRequest, { body, etag }: Etagged): Response {
@@ -218,6 +226,15 @@ export async function GET(req: NextRequest) {
       const [courses, caller] = await Promise.all([getPublicCourses(), getCaller(req)]);
       const canSeeAnswers = !!caller && hasRoleAtLeast(caller, 'instructor');
       return respondEtagged(req, coursesResponse(courses, canSeeAnswers));
+    }
+    // One course's full content, for the lesson page
+    if (scope === 'course') {
+      const id = req.nextUrl.searchParams.get('id') || '';
+      const [courses, caller] = await Promise.all([getPublicCourses(), getCaller(req)]);
+      const course = courses.find((c) => c.id === id);
+      if (!course) return NextResponse.json({ error: 'Course not found.' }, { status: 404 });
+      const canSeeAnswers = !!caller && hasRoleAtLeast(caller, 'instructor');
+      return respondEtagged(req, courseResponse(course, canSeeAnswers));
     }
 
     const { siteContent, tracks, blogPosts } = await loadPublicSiteData(['siteContent', 'tracks', 'blogPosts']);
