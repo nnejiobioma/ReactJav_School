@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Connected workflow blocks: an email trigger, an AI sparkle step and a spreadsheet, joined by flowing lines, with a gear</title>
+  <style>
+    .tw { animation: tw 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .fl { animation: fl 5s ease-in-out infinite; }
+    .fl2 { animation: fl 6s ease-in-out infinite; animation-delay: -2s; }
+    @keyframes tw { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+    @keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .tw, .fl, .fl2 { animation: none; } }
+  </style>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2efff"/><stop offset="1" stop-color="#eafaf6"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="410" cy="240" rx="320" ry="190" fill="#ddd6fe"/>
+  <!-- Flow lines -->
+  <path d="M260 160 C330 160 330 240 400 240 M480 240 C550 240 550 320 620 320" fill="none" stroke="#6d28d9" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 12"/>
+  <!-- Trigger: email -->
+  <rect x="150" y="110" width="110" height="100" rx="18" fill="#ffffff"/>
+  <rect x="172" y="136" width="66" height="48" rx="6" fill="#2952cc"/><path d="M172 140 L205 164 L238 140" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <!-- AI step -->
+  <g class="fl">
+    <rect x="390" y="190" width="100" height="100" rx="18" fill="#6d28d9"/>
+    <path d="M440 210 Q440 240 470 240 Q440 240 440 270 Q440 240 410 240 Q440 240 440 210 Z" fill="#ffffff"/>
+  </g>
+  <!-- Spreadsheet -->
+  <rect x="610" y="270" width="120" height="100" rx="18" fill="#ffffff"/>
+  <g fill="#22a06b"><rect x="628" y="290" width="84" height="14" rx="3"/></g>
+  <g fill="#cfeedd"><rect x="628" y="310" width="40" height="12" rx="2"/><rect x="672" y="310" width="40" height="12" rx="2"/>
+  <rect x="628" y="328" width="40" height="12" rx="2"/><rect x="672" y="328" width="40" height="12" rx="2"/>
+  <rect x="628" y="346" width="40" height="12" rx="2"/><rect x="672" y="346" width="40" height="12" rx="2"/></g>
+  <!-- Gear -->
+  <g transform="translate(250 330)"><g class="fl2">
+    <g fill="#f5a524"><rect x="-8" y="-44" width="16" height="88" rx="4"/><rect x="-8" y="-44" width="16" height="88" rx="4" transform="rotate(45)"/>
+    <rect x="-8" y="-44" width="16" height="88" rx="4" transform="rotate(90)"/><rect x="-8" y="-44" width="16" height="88" rx="4" transform="rotate(135)"/></g>
+    <circle r="32" fill="#f5a524"/><circle r="13" fill="#f2efff"/>
+  </g></g>
+  <!-- Check -->
+  <circle cx="610" cy="140" r="26" fill="#22a06b"/><path d="M602 140 L608 146 L619 133" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="tw" style="animation-delay:0s" d="M720 120 Q720 132.0 732.0 132.0 Q720 132.0 720 144 Q720 132.0 708.0 132.0 Q720 132.0 720 120 Z" fill="#f5a524"/>
+  <path class="tw" style="animation-delay:-1.4s" d="M120 90 Q120 100.0 130.0 100.0 Q120 100.0 120 110 Q120 100.0 110.0 100.0 Q120 100.0 120 90 Z" fill="#22a06b"/>
+  <path class="tw" style="animation-delay:-2.1s" d="M480 400 Q480 409.0 489.0 409.0 Q480 409.0 480 418 Q480 409.0 471.0 409.0 Q480 409.0 480 400 Z" fill="#2952cc"/>
+</svg>

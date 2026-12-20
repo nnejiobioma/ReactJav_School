@@ -2,6 +2,7 @@ import { Course, Profile, CBTExam, CBTAttempt, SubscriptionPlan, IntranetAccessR
 import { CLAUDE_CBT_EXAMS } from './courses/claudeExams';
 import { AI_SKILLS_CBT_EXAMS } from './courses/aiSkillsExams';
 import { AI_PRO_CBT_EXAMS } from './courses/aiProExams';
+import { AI_CAREER_CBT_EXAMS } from './courses/aiCareerExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9598,6 +9599,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   // AI video, data analysis, business, freelancing and governance (see ./courses/aiSkillsExams.ts)
   ...AI_SKILLS_CBT_EXAMS,
   ...AI_PRO_CBT_EXAMS,
+  ...AI_CAREER_CBT_EXAMS,
 ];
 
 // ==========================================

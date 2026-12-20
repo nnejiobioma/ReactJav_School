@@ -15,7 +15,7 @@ import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 const BUILT_IN_BY_ID: Record<string, Course> = Object.fromEntries(INITIAL_COURSES.map((c) => [c.id, c]));
 
 /** Built-in courses added after the first saved course lists, newest last. */
-export const COURSES_ADDED_LATER: readonly string[] = ['crs_ai_agents_15', 'crs_python_beginner_16', 'crs_python_intermediate_17', 'crs_python_advanced_18', 'crs_claude_basics_19', 'crs_claude_work_20', 'crs_claude_build_21', 'crs_ai_video_content_22', 'crs_data_analysis_ai_23', 'crs_ai_for_business_24', 'crs_ai_freelancing_25', 'crs_ai_governance_26', 'crs_ai_for_teachers_27', 'crs_ai_cloud_deploy_28', 'crs_rag_documents_29', 'crs_ai_graphic_design_30', 'crs_computer_vision_31'];
+export const COURSES_ADDED_LATER: readonly string[] = ['crs_ai_agents_15', 'crs_python_beginner_16', 'crs_python_intermediate_17', 'crs_python_advanced_18', 'crs_claude_basics_19', 'crs_claude_work_20', 'crs_claude_build_21', 'crs_ai_video_content_22', 'crs_data_analysis_ai_23', 'crs_ai_for_business_24', 'crs_ai_freelancing_25', 'crs_ai_governance_26', 'crs_ai_for_teachers_27', 'crs_ai_cloud_deploy_28', 'crs_rag_documents_29', 'crs_ai_graphic_design_30', 'crs_computer_vision_31', 'crs_ai_marketing_32', 'crs_ai_job_seekers_33', 'crs_ai_security_34', 'crs_ai_evals_35', 'crs_nocode_automation_36'];
 
 /**
  * Courses with any saved copy older than its built-in version replaced by the
