@@ -139,6 +139,46 @@ export default function CoursePlayerPage() {
     }
   }, [courseId, lessonId]);
 
+  // The page first renders the built-in course content; the latest saved content
+  // (instructor edits, students' questions and answers) arrives from the server a
+  // moment later, so show it when it does. Not while an editor is open, so an
+  // edit in progress isn't replaced.
+  const editingRef = useRef(false);
+  // Editors open, and saves go through, only once the latest saved course has arrived
+  const [contentSynced, setContentSynced] = useState(false);
+  useEffect(() => {
+    let active = true;
+    LocalDataService.whenCoursesSynced().then(() => {
+      if (!active) return;
+      setContentSynced(true);
+      reloadLatestCourse.current();
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const reloadLatestCourse = useRef(() => {});
+  reloadLatestCourse.current = () => {
+    if (editingRef.current) return;
+    const latest = LocalDataService.getCourseById(courseId);
+    if (!latest) return;
+    setCourse(latest);
+    const lesson = (latest.sections || [])
+      .flatMap((s) => (s.lessons || []).flatMap((l) => [l, ...(l.sub_lessons || [])]))
+      .find((l) => l.id === lessonId);
+    if (lesson) setCurrentLesson(lesson);
+  };
+  useEffect(() => {
+    const reload = () => reloadLatestCourse.current();
+    window.addEventListener('reactjav-courses-updated', reload);
+    return () => window.removeEventListener('reactjav-courses-updated', reload);
+  }, []);
+  // An update that arrived while an editor was open is shown once it closes
+  useEffect(() => {
+    editingRef.current = editingSection !== null;
+    if (editingSection === null) reloadLatestCourse.current();
+  }, [editingSection]);
+
   // Keep refs synchronized for unload save
   useEffect(() => {
     isCompletedRef.current = !!progressMap[lessonId];
@@ -320,6 +360,10 @@ export default function CoursePlayerPage() {
   // Save updated lesson materials to course and disk
   const handleSaveLesson = (updatedLesson: Lesson) => {
     if (!course) return;
+    if (!contentSynced) {
+      alert('The latest course content is still loading. Please try again in a moment.');
+      return;
+    }
     const newSections = (course.sections || []).map((sec) => {
       let sectionChanged = false;
       const newLessons = (sec.lessons || []).map((l) => {
@@ -1137,7 +1181,7 @@ export default function CoursePlayerPage() {
       />
 
       {/* Instructor & Admin Lesson Materials Editor Modal */}
-      {editingSection && (
+      {editingSection && contentSynced && (
         <LessonTabEditorModal
           isOpen={editingSection !== null}
           initialSection={editingSection}
