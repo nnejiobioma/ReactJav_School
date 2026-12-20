@@ -36,7 +36,7 @@ const steps = [
 
 const groups = [
   { zone: 'zone-01', title: 'Starting out', text: 'For children and complete beginners.' },
-  { zone: 'zone-02', title: 'Building real projects', text: 'For teenagers and adults who are ready to build websites, apps and designs.' },
+  { zone: 'zone-02', title: 'Building real projects', text: 'For teenagers and adults who are ready to build websites, apps, designs and AI projects, or to use AI at work.' },
 ] as const;
 
 const faqs = [

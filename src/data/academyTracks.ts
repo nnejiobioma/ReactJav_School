@@ -88,6 +88,29 @@ export const ACADEMY_TRACKS: AcademyTrack[] = [
     prerequisites: ['A laptop with Python and VS Code (your tutor helps you install them)', 'Comfortable typing on a keyboard']
   },
   {
+    id: 'ai-young-creators',
+    name: 'AI for Young Creators',
+    sub: 'Ages 10–15',
+    icon: '🤖',
+    tags: ['How AI learns', 'Train your own model', 'Using AI safely'],
+    zone: 'zone-01',
+    zoneName: 'Starting out',
+    tier: 'Ages 10–15',
+    description: 'A safe, hands-on first look at AI. Learners train their own simple models, make things with AI tools and learn when AI gets things wrong.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Lessons are practical and suited to the learner\'s age. Learners see how AI learns from examples, try it themselves with child-friendly tools, and practise using AI honestly and safely, including for school work.',
+    syllabus: [
+      'How AI learns from examples',
+      'Training your own picture and sound models',
+      'Asking AI clear questions and checking its answers',
+      'Making stories, pictures and games with AI',
+      'Using AI safely, fairly and honestly'
+    ],
+    projects: ['A model that tells objects or sounds apart', 'An AI-assisted storybook or game', 'A "spot the AI mistake" quiz for friends and family'],
+    certification: 'ReactJav AI for Young Creators certificate',
+    prerequisites: ['A laptop or desktop computer with a webcam and microphone', 'No coding experience needed', 'A parent or guardian to help set up accounts']
+  },
+  {
     id: 'build-your-own-track',
     name: 'Build Your Own Track',
     sub: 'All ages',
@@ -134,6 +157,52 @@ export const ACADEMY_TRACKS: AcademyTrack[] = [
     projects: ['A personal portfolio website', 'A full web app with user accounts', 'A web app that uses AI'],
     certification: 'ReactJav Web Development certificate',
     prerequisites: ['A laptop with VS Code and a modern browser', 'Comfortable typing and using a computer']
+  },
+  {
+    id: 'applied-ai-engineering',
+    name: 'Applied AI Engineering',
+    sub: 'Ages 16 and up',
+    icon: '⚙️',
+    tags: ['AI in your code', 'Documents and agents', 'Put AI apps online'],
+    zone: 'zone-02',
+    zoneName: 'Building real projects',
+    tier: 'Ages 16 and up',
+    description: 'Build real applications with AI models: apps that answer questions about your documents, agents that use tools, and apps you put online.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Learners write code that calls AI models, connect the models to their own data and tools, test how well the results hold up and put the finished app online. The matching on-demand courses give extra practice between lessons.',
+    syllabus: [
+      'Calling AI models from code: prompts, settings and structured answers',
+      'Answering questions from your own documents (RAG)',
+      'Agents: letting AI use tools and finish tasks',
+      'Testing AI answers and keeping costs and risks low',
+      'Putting an AI app online'
+    ],
+    projects: ['A question-and-answer app for your own documents', 'An agent that completes a real task', 'A finished AI web app online for your portfolio'],
+    certification: 'ReactJav Applied AI Engineering certificate',
+    prerequisites: ['Comfortable writing basic Python or JavaScript', 'A laptop with VS Code (your tutor helps you set up the rest)', 'An account with an AI provider (small usage costs may apply)']
+  },
+  {
+    id: 'ai-for-your-job',
+    name: 'AI for Your Job',
+    sub: 'Adults, no coding',
+    icon: '💡',
+    tags: ['No coding', 'Your own work tasks', 'Automation'],
+    zone: 'zone-02',
+    zoneName: 'Building real projects',
+    tier: 'Adults, no coding',
+    description: 'For working adults who do not code: use AI tools well in your own job, automate repetitive tasks and keep data safe.',
+    recommendedSchedule: '1 or 2 one-hour lessons a week',
+    overview: 'Every lesson starts from the learner\'s real work, such as emails, reports, spreadsheets or customer messages. Learners finish with tools and habits they use every day, and a clear sense of what AI should not be trusted with.',
+    syllabus: [
+      'Getting good results from AI chat tools',
+      'Writing, summarising and research with AI, and checking the results',
+      'Spreadsheets and data with AI help',
+      'Automating repetitive tasks with no-code tools such as n8n, Zapier or Make',
+      'Using AI safely: privacy, accuracy and your workplace rules'
+    ],
+    projects: ['A personal library of prompts for your role', 'Three automated workflows from your own job', 'A short plan for using AI in your team'],
+    certification: 'ReactJav AI for Your Job certificate',
+    prerequisites: ['A laptop with a web browser', 'Comfortable with email and documents; no coding needed']
   },
   {
     id: 'app-development',
@@ -222,10 +291,36 @@ const EARLIER_TRACK_DESCRIPTIONS: Record<string, string> = {
   'digital-design': 'Mastering user interface design, visual hierarchy, Figma component systems',
 };
 
-/** Swaps any saved track that still has the earlier built-in text for the current text. */
+/**
+ * Tracks added after admins could save their own list. A saved list replaces
+ * the built-in one, so these are added to it when missing. (Deleting one of
+ * them in the editor therefore brings it back: remove its id here first.)
+ */
+const TRACKS_ADDED_LATER = ['ai-young-creators', 'applied-ai-engineering', 'ai-for-your-job'];
+
+/** Adds built-in tracks the saved list is missing, next to their built-in neighbour. */
+function withNewerBuiltInTracks(tracks: AcademyTrack[]): AcademyTrack[] {
+  const result = [...tracks];
+  for (const id of TRACKS_ADDED_LATER) {
+    if (result.some((t) => t?.id === id)) continue;
+    const builtIn = ACADEMY_TRACKS.find((t) => t.id === id);
+    if (!builtIn) continue;
+    // Place it after the track that comes before it in the built-in list, if the saved list has that one
+    const before = ACADEMY_TRACKS[ACADEMY_TRACKS.indexOf(builtIn) - 1];
+    const at = before ? result.findIndex((t) => t?.id === before.id) : -1;
+    if (at >= 0) result.splice(at + 1, 0, builtIn);
+    else result.push(builtIn);
+  }
+  return result;
+}
+
+/**
+ * Swaps any saved track that still has the earlier built-in text for the
+ * current text, and adds built-in tracks the saved list is missing.
+ */
 export function withCurrentTrackText(tracks: AcademyTrack[]): AcademyTrack[] {
   if (!Array.isArray(tracks)) return ACADEMY_TRACKS;
-  return tracks.map((track) => {
+  return withNewerBuiltInTracks(tracks).map((track) => {
     const earlier = EARLIER_TRACK_DESCRIPTIONS[track?.id];
     if (!earlier || typeof track.description !== 'string' || !track.description.startsWith(earlier)) return track;
     return ACADEMY_TRACKS.find((t) => t.id === track.id) || track;
