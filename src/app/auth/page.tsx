@@ -9,6 +9,7 @@ import { Profile, Course } from '@/types';
 import { hasAcceptedCookies, acceptCookies } from '@/lib/cookies';
 import { Field, Notice, formStyles as s } from '@/components/profile/ProfileFormParts';
 import { needsPrivacyAcceptance } from '@/lib/privacyPolicy';
+import { emailProblem, passwordProblem, PASSWORD_RULES, PASSWORD_RULES_TEXT } from '@/lib/accountRules';
 
 /*
  * The Firebase and Supabase SDKs load when this page opens (or on first use),
@@ -16,6 +17,28 @@ import { needsPrivacyAcceptance } from '@/lib/privacyPolicy';
  */
 const loadFirebaseAuth = () => import('@/lib/firebase/auth');
 const signOutUser = async () => (await import('@/lib/firebase/auth')).signOutFirebase();
+
+/** Ticks off each password rule as the person types. */
+function PasswordChecklist({ id, password }: { id: string; password: string }) {
+  return (
+    <ul id={id} aria-label="Password rules" style={{ listStyle: 'none', margin: '0.5rem 0 0', padding: 0, display: 'grid', gap: '0.2rem' }}>
+      {PASSWORD_RULES.map((rule) => {
+        const met = rule.test(password);
+        return (
+          <li
+            key={rule.id}
+            data-met={met}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', color: met ? 'var(--success)' : 'var(--text-secondary)' }}
+          >
+            <span aria-hidden="true" style={{ width: '1rem', textAlign: 'center', fontWeight: 700 }}>{met ? '✓' : '•'}</span>
+            <span>{rule.label}</span>
+            <span className="sr-only">{met ? '(done)' : '(not yet)'}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 function AuthContent() {
   const router = useRouter();
@@ -71,6 +94,10 @@ function AuthContent() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [acceptedCookiesOnLogin, setAcceptedCookiesOnLogin] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  // The address waiting to be confirmed, while the "Confirm your email" step shows
+  const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
+  const [confirmNotice, setConfirmNotice] = useState<string | null>(null);
+  const [isResending, setIsResending] = useState(false);
 
   // Hide the small confirmation message after a few seconds
   useEffect(() => {
@@ -115,11 +142,39 @@ function AuthContent() {
     // Start Firebase now so signing in doesn't wait for it
     let unsubscribeFb: (() => void) | undefined;
     let cancelled = false;
-    loadFirebaseAuth().then((fb) => {
+    loadFirebaseAuth().then(async (fb) => {
       if (cancelled) return;
       unsubscribeFb = fb.onFirebaseAuthStateChange((fbUser) => {
         if (fbUser) loadCurrentUser();
       });
+
+      if (modeParam === 'verified') {
+        // Back from the link in the confirmation email
+        setActiveTab('signin');
+        const res = await fb.completeVerifiedSignIn();
+        if (cancelled) return;
+        if (res.success && res.user) {
+          setConfirmEmail(null);
+          goAfterSignIn(res.user, 'Your email is confirmed. Welcome!');
+        } else if (res.needsVerification) {
+          setConfirmEmail(res.email || null);
+          setConfirmNotice(null);
+          setErrorMessage(res.error || null);
+        } else if (res.noSession) {
+          setToastMessage('Your email is confirmed. Please sign in.');
+        } else if (res.error) {
+          setErrorMessage(res.error);
+        }
+      } else if (modeParam === 'verify') {
+        // Sent here because the email of the account signed in on this browser isn't confirmed
+        const unconfirmed = await fb.getUnconfirmedEmail();
+        if (cancelled) return;
+        if (unconfirmed) {
+          setActiveTab('signin');
+          setConfirmEmail(unconfirmed);
+          setConfirmNotice('Please confirm your email address to carry on. If you cannot find our email, press "Send the link again".');
+        }
+      }
     });
 
     return () => {
@@ -157,8 +212,16 @@ function AuthContent() {
           return;
         }
 
-        if (password.length < 6) {
-          setErrorMessage('Please use a password with at least 6 characters.');
+        const badEmail = emailProblem(cleanEmail);
+        if (badEmail) {
+          setErrorMessage(badEmail);
+          setIsSubmitting(false);
+          return;
+        }
+
+        const weakPassword = passwordProblem(password);
+        if (weakPassword) {
+          setErrorMessage(weakPassword);
           setIsSubmitting(false);
           return;
         }
@@ -172,6 +235,14 @@ function AuthContent() {
         const res = await (await loadFirebaseAuth()).signUpWithFirebase(cleanEmail, password, fullName.trim(), acceptedPrivacy, acceptedTerms);
         if (!res.success) {
           setErrorMessage(res.error || 'We could not create your account. Please try again.');
+          setIsSubmitting(false);
+          return;
+        }
+
+        if (res.needsVerification) {
+          setConfirmEmail(res.email || cleanEmail);
+          setConfirmNotice(res.message || null);
+          setPassword('');
           setIsSubmitting(false);
           return;
         }
@@ -199,43 +270,20 @@ function AuthContent() {
         acceptCookies(true);
 
         const res = await (await loadFirebaseAuth()).signInWithFirebase(cleanEmail, password);
+        if (res.needsVerification) {
+          setConfirmEmail(res.email || cleanEmail);
+          setConfirmNotice(res.message || null);
+          setPassword('');
+          setIsSubmitting(false);
+          return;
+        }
         if (!res.success) {
           setErrorMessage(res.error || 'The email or password is not right. Please try again.');
           setIsSubmitting(false);
           return;
         }
 
-        setToastMessage('You are signed in.');
-        loadCurrentUser();
-
-        // If existing user has not accepted the Privacy Policy, let the PrivacyPolicyPopup appear immediately
-        if (res.user && needsPrivacyAcceptance(res.user)) {
-          setIsSubmitting(false);
-          return;
-        }
-
-        setTimeout(() => {
-          if (res.user?.role === 'instructor') {
-            router.push(redirectUrl || '/instructor');
-          } else if (res.user?.role === 'admin' || res.user?.role === 'super_admin') {
-            router.push(redirectUrl || '/admin/access');
-          } else {
-            // If destination is specifically tutoring enrollment or checkout, proceed directly there
-            if (redirectUrl && (redirectUrl.includes('/tutoring') || redirectUrl.includes('enroll') || redirectUrl.includes('subscribe'))) {
-              router.push(redirectUrl);
-            } else if (!res.user?.registration_completed) {
-              if (redirectUrl) {
-                router.push(`/onboarding?redirect=${encodeURIComponent(redirectUrl)}`);
-              } else {
-                router.push('/onboarding');
-              }
-            } else if (redirectUrl) {
-              router.push(redirectUrl);
-            } else {
-              router.push('/courses');
-            }
-          }
-        }, 800);
+        goAfterSignIn(res.user || null, 'You are signed in.');
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'An unexpected error occurred';
@@ -282,8 +330,9 @@ function AuthContent() {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!newPassword || newPassword.length < 6) {
-      setErrorMessage('Please use a password with at least 6 characters.');
+    const weakNewPassword = passwordProblem(newPassword);
+    if (weakNewPassword) {
+      setErrorMessage(weakNewPassword);
       return;
     }
 
@@ -400,6 +449,85 @@ function AuthContent() {
     }
   };
 
+  /** Takes a signed-in person on to where they were going. */
+  function goAfterSignIn(user: Profile | null, toast: string) {
+    setToastMessage(toast);
+    loadCurrentUser();
+
+    // If existing user has not accepted the Privacy Policy, let the PrivacyPolicyPopup appear immediately
+    if (user && needsPrivacyAcceptance(user)) return;
+
+    setTimeout(() => {
+      if (user?.role === 'instructor') {
+        router.push(redirectUrl || '/instructor');
+      } else if (user?.role === 'admin' || user?.role === 'super_admin') {
+        router.push(redirectUrl || '/admin/access');
+      } else {
+        // If destination is specifically tutoring enrollment or checkout, proceed directly there
+        if (redirectUrl && (redirectUrl.includes('/tutoring') || redirectUrl.includes('enroll') || redirectUrl.includes('subscribe'))) {
+          router.push(redirectUrl);
+        } else if (!user?.registration_completed) {
+          if (redirectUrl) {
+            router.push(`/onboarding?redirect=${encodeURIComponent(redirectUrl)}`);
+          } else {
+            router.push('/onboarding');
+          }
+        } else if (redirectUrl) {
+          router.push(redirectUrl);
+        } else {
+          router.push('/courses');
+        }
+      }
+    }, 800);
+  }
+
+  // "I've clicked the link": check with Firebase, then sign in
+  const handleConfirmContinue = async () => {
+    setErrorMessage(null);
+    setIsSubmitting(true);
+    try {
+      const res = await (await loadFirebaseAuth()).completeVerifiedSignIn();
+      if (res.success && res.user) {
+        setConfirmEmail(null);
+        setConfirmNotice(null);
+        goAfterSignIn(res.user, 'Your email is confirmed. Welcome!');
+      } else if (res.noSession) {
+        setConfirmEmail(null);
+        setConfirmNotice(null);
+        setErrorMessage('Please sign in again to continue.');
+      } else {
+        setErrorMessage(res.error || 'Your email is not confirmed yet.');
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleResendConfirmation = async () => {
+    setErrorMessage(null);
+    setIsResending(true);
+    try {
+      const res = await (await loadFirebaseAuth()).resendConfirmationEmail();
+      if (res.success) {
+        setConfirmNotice(res.message || 'A new link is on its way.');
+        setToastMessage('Link sent.');
+      } else {
+        setErrorMessage(res.error || 'We could not send the email. Please try again.');
+      }
+    } finally {
+      setIsResending(false);
+    }
+  };
+
+  const handleConfirmUseAnother = async () => {
+    await signOutUser();
+    setCurrentUser(null);
+    setConfirmEmail(null);
+    setConfirmNotice(null);
+    setErrorMessage(null);
+    setActiveTab('signin');
+  };
+
   const goTo = (tab: 'signin' | 'signup' | 'forgot' | 'reset') => {
     setActiveTab(tab);
     setErrorMessage(null);
@@ -409,17 +537,20 @@ function AuthContent() {
   const homeFor = (u: Profile) =>
     u.role === 'instructor' ? '/instructor' : (u.role === 'admin' || u.role === 'super_admin') ? '/admin/access' : '/dashboard';
 
-  const isAuthTab = activeTab === 'signin' || activeTab === 'signup';
+  const confirming = !!confirmEmail;
+  const isAuthTab = (activeTab === 'signin' || activeTab === 'signup') && !confirming;
   const showSession = !!currentUser && isAuthTab;
 
-  const heading = showSession
+  const heading = confirming
+    ? { title: 'Confirm your email', lead: 'One quick step, so we know this email address is really yours.' }
+    : showSession
     ? { title: "You're signed in", lead: 'Carry on where you left off, or sign out.' }
     : activeTab === 'signup'
       ? { title: 'Create your account', lead: 'It takes a minute. Next, you tell us a little about yourself.' }
       : activeTab === 'forgot'
         ? { title: 'Reset your password', lead: "Enter your email and we'll send you a link to choose a new password." }
         : activeTab === 'reset'
-          ? { title: 'Choose a new password', lead: 'Use at least 6 characters.' }
+          ? { title: 'Choose a new password', lead: PASSWORD_RULES_TEXT }
           : { title: 'Welcome back', lead: 'Sign in to carry on with your courses.' };
 
   const submitLabel = isEnrolling
@@ -474,6 +605,38 @@ function AuthContent() {
       {errorMessage && <Notice kind="error">{errorMessage}</Notice>}
 
       <div className={s.card}>
+        {/* ---------- Confirm the email address ---------- */}
+        {confirming && (
+          <div className={s.stack} data-testid="confirm-email">
+            <p style={{ margin: 0 }}>
+              We sent a confirmation link to <strong style={{ color: 'var(--text-primary)' }}>{confirmEmail}</strong>.
+              Open the email and click the link, then come back here and press <strong>Continue</strong>.
+            </p>
+            {confirmNotice && <Notice kind="success">{confirmNotice}</Notice>}
+            <div>
+              <p className={s.hint} style={{ margin: '0 0 0.35rem', fontWeight: 600 }}>Can&apos;t see the email?</p>
+              <ul className={s.tipList}>
+                <li>Wait a minute, then check your spam or junk folder.</li>
+                <li>Make sure the address above is spelled right. If not, use a different email.</li>
+              </ul>
+            </div>
+            <button type="button" onClick={handleConfirmContinue} className="btn btn-primary" style={{ justifyContent: 'center', gap: '0.45rem' }} disabled={isSubmitting}>
+              <span>{isSubmitting ? 'Checking…' : "I've confirmed — Continue"}</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={handleResendConfirmation} className="btn btn-secondary" style={{ justifyContent: 'center', gap: '0.4rem' }} disabled={isResending}>
+              <RefreshCw size={14} aria-hidden="true" />
+              <span>{isResending ? 'Sending…' : 'Send the link again'}</span>
+            </button>
+            <div className={s.cardFooter}>
+              <button type="button" className={s.linkButton} onClick={handleConfirmUseAnother} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <ArrowLeft size={14} aria-hidden="true" />
+                <span>Use a different email</span>
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* ---------- Already signed in ---------- */}
         {showSession && currentUser && (
           <div>
@@ -588,7 +751,7 @@ function AuthContent() {
                   </Field>
                 )}
 
-                <Field id="auth-new-password" label="New password" hint="At least 6 characters.">
+                <Field id="auth-new-password" label="New password">
                   <div className={s.passwordWrap}>
                     <input
                       id="auth-new-password"
@@ -597,10 +760,11 @@ function AuthContent() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       className="form-input"
-                      aria-describedby="auth-new-password-hint"
+                      aria-describedby="auth-new-password-rules"
                     />
                     {passwordToggle}
                   </div>
+                  <PasswordChecklist id="auth-new-password-rules" password={newPassword} />
                 </Field>
 
                 <Field id="auth-confirm-password" label="Type the new password again">
@@ -674,7 +838,7 @@ function AuthContent() {
               />
             </Field>
 
-            <Field id="auth-password" label="Password" hint={activeTab === 'signup' ? 'At least 6 characters.' : undefined}>
+            <Field id="auth-password" label="Password">
               <div className={s.passwordWrap}>
                 <input
                   id="auth-password"
@@ -683,10 +847,11 @@ function AuthContent() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="form-input"
-                  {...(activeTab === 'signup' ? { 'aria-describedby': 'auth-password-hint' } : {})}
+                  {...(activeTab === 'signup' ? { 'aria-describedby': 'auth-password-rules' } : {})}
                 />
                 {passwordToggle}
               </div>
+              {activeTab === 'signup' && <PasswordChecklist id="auth-password-rules" password={password} />}
             </Field>
 
             {activeTab === 'signin' && (

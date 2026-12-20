@@ -83,33 +83,43 @@ export function registerFirebaseAuth(auth: FirebaseAuth): void {
   loadedFirebaseAuth = auth;
 }
 
-async function getAuthHeaders(): Promise<Record<string, string>> {
-  if (typeof window === 'undefined') return {};
+/** The token headers, and whether the token is for an email address that is not confirmed yet. */
+async function getAuthHeaders(): Promise<{ headers: Record<string, string>; unconfirmed?: boolean }> {
+  if (typeof window === 'undefined') return { headers: {} };
   try {
     let firebaseAuth = loadedFirebaseAuth;
     if (!firebaseAuth) {
       // Visitors who aren't signed in have no token, so don't download Firebase for them
-      if (!LocalDataService.getCurrentUser()) return {};
+      if (!LocalDataService.getCurrentUser()) return { headers: {} };
       firebaseAuth = (await import('@/lib/firebase/config')).auth;
     }
-    if (!firebaseAuth) return {};
+    if (!firebaseAuth) return { headers: {} };
     await firebaseAuth.authStateReady();
     const fbUser = firebaseAuth.currentUser;
-    if (!fbUser) return {};
+    if (!fbUser) return { headers: {} };
     const token = await fbUser.getIdToken();
-    return { Authorization: `Bearer ${token}` };
+    return { headers: { Authorization: `Bearer ${token}` }, unconfirmed: !fbUser.emailVerified };
   } catch {
-    return {};
+    return { headers: {} };
   }
 }
 
 /** fetch() for our own API routes, with the signed-in user's credentials attached. */
 export async function authedFetch(url: string, init: RequestInit = {}): Promise<Response> {
+  const auth = await getAuthHeaders();
   const headers = {
     ...((init.headers as Record<string, string>) || {}),
-    ...(await getAuthHeaders()),
+    ...auth.headers,
   };
-  return fetch(url, { ...init, headers, credentials: 'same-origin' });
+  const unconfirmed = !!auth.unconfirmed;
+  const res = await fetch(url, { ...init, headers, credentials: 'same-origin' });
+  // The server turns away accounts whose email is not confirmed (staff aside):
+  // send a student who is still signed in from before to confirm it
+  if (res.status === 401 && unconfirmed && typeof window !== 'undefined' && !window.location.pathname.startsWith('/auth')) {
+    const back = window.location.pathname + window.location.search;
+    window.location.assign(`/auth?mode=verify&redirect=${encodeURIComponent(back)}`);
+  }
+  return res;
 }
 
 /** Fired whenever the signed-in student's enrolled courses change. */

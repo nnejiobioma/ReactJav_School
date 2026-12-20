@@ -3,6 +3,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { toValidUuid } from '@/lib/utils';
 import { UserRole } from '@/types';
+import { isDisposableEmail } from '@/lib/accountRules';
 
 /**
  * Server-only identity and privilege checks for API routes.
@@ -63,7 +64,14 @@ const FIREBASE_JWKS = createRemoteJWKSet(
  * (RS256 signature from Google's keys, audience = project id,
  * issuer = securetoken.google.com/<project id>, not expired, non-empty subject).
  */
-async function verifyFirebaseIdToken(idToken: string): Promise<{ uid: string; email: string } | null> {
+interface Identity {
+  uid: string;
+  email: string;
+  /** The person has clicked the link in the confirmation email (Google accounts always have) */
+  emailVerified: boolean;
+}
+
+async function verifyFirebaseIdToken(idToken: string): Promise<Identity | null> {
   // Tokens are issued for the project the browser signs in to
   const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_ADMIN_PROJECT_ID;
   if (!projectId) return null;
@@ -77,13 +85,13 @@ async function verifyFirebaseIdToken(idToken: string): Promise<{ uid: string; em
     const email = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
     const authTime = typeof payload.auth_time === 'number' ? payload.auth_time : NaN;
     if (!uid || !email || !(authTime <= Date.now() / 1000 + 60)) return null;
-    return { uid, email };
+    return { uid, email, emailVerified: payload.email_verified === true };
   } catch {
     return null;
   }
 }
 
-async function identify(req: NextRequest): Promise<{ uid: string; email: string } | null> {
+async function identify(req: NextRequest): Promise<Identity | null> {
   // 1. Firebase ID token
   const header = req.headers.get('authorization') || '';
   const match = header.match(/^Bearer\s+(.+)$/i);
@@ -97,7 +105,11 @@ async function identify(req: NextRequest): Promise<{ uid: string; email: string 
 
 /**
  * Resolves the signed-in caller and their role from the database.
- * Returns null for anonymous requests.
+ * Returns null for anonymous requests, and for accounts whose email address
+ * is not confirmed yet (or is a throwaway inbox): until then nobody may act
+ * as the owner of that address. Staff are the exception, but only on the
+ * sign-in account already linked to their staff profile, so a new account
+ * made with a staff member's address never gets their role.
  */
 export async function getCaller(req: NextRequest): Promise<Caller | null> {
   const identity = await identify(req);
@@ -122,6 +134,14 @@ export async function getCaller(req: NextRequest): Promise<Caller | null> {
   }
 
   const dbRole = profileRow?.role as UserRole | undefined;
+  if (!identity.emailVerified || isDisposableEmail(identity.email)) {
+    const isStaff = !!dbRole && dbRole in ROLE_RANK && ROLE_RANK[dbRole] >= ROLE_RANK.instructor;
+    const linkedAccount =
+      !!profileRow && (String(profileRow.firebase_uid || '') === identity.uid ||
+        String(profileRow.id || '') === identity.uid ||
+        String(profileRow.id || '') === toValidUuid(identity.uid));
+    if (!isStaff || !linkedAccount) return null;
+  }
   return {
     uid: identity.uid,
     email: identity.email,
