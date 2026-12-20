@@ -55,7 +55,8 @@ export default function BankTransferDetails({
         ) : (
           <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
             Submit this form and our admissions team will email you the bank details for your transfer.
-            Please use <strong>{memo}</strong> as the transfer note.
+            Please use <strong>{memo}</strong> as the transfer note. If you can&apos;t find our email, check your
+            spam or junk folder.
           </p>
         )}
       </div>

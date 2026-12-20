@@ -193,6 +193,11 @@ function SubscribeContent() {
             the change on your dashboard.
           </p>
 
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '540px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>
+            We will also email you when your payment is confirmed. If you can&apos;t find our email in your inbox,
+            please check your <strong style={{ color: 'var(--text-primary)' }}>spam or junk folder</strong>.
+          </p>
+
           <div style={{
             background: 'var(--bg-surface-elevated)',
             border: '1px solid var(--border-subtle)',
@@ -233,6 +238,7 @@ function SubscribeContent() {
                 We are checking your payment for the <strong style={{ color: 'var(--text-primary)' }}>{pendingPass.plan_name.toLowerCase()}</strong>
                 {pendingPass.payment_date ? ` (sent ${new Date(pendingPass.payment_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })})` : ''}.
                 {' '}There is nothing more to do. Only send a new one if you made a different transfer.
+                {' '}We will email you when it is confirmed; if you can&apos;t find our email, check your spam or junk folder.
               </span>
             </p>
           )}

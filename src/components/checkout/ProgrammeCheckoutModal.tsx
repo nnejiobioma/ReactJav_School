@@ -273,8 +273,12 @@ export default function ProgrammeCheckoutModal({
               Payment submitted for review
             </h2>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 1rem' }}>
               {successMessage}
+            </p>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto 2rem' }}>
+              We will email you when your payment is confirmed. If you can&apos;t find our email in your inbox, please
+              check your <strong style={{ color: '#ffffff' }}>spam or junk folder</strong>.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '380px', margin: '0 auto' }}>
