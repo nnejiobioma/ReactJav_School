@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import fs from 'fs';
 import crypto from 'crypto';
 import path from 'path';
@@ -36,6 +36,7 @@ import {
 } from '@/lib/server/publicData';
 import { preserveQuizAnswers, stripQuizAnswers, withQuizAnswers } from '@/lib/server/answers';
 import { withBuiltInLessonText, withNewerBuiltInCourses } from '@/lib/server/builtInCourses';
+import { sendAccessRequestEmail, shouldEmailTeam, type AccessRequestForEmail } from '@/lib/server/accessRequestEmail';
 
 /**
  * Site persistence API.
@@ -572,7 +573,7 @@ const TUTORING_DETAIL_FIELDS = [
  * are comes from their verified token, never the request body. Access is only
  * granted when an admin approves the request.
  */
-async function submitAccessRequest(caller: Caller, data: any, supabase: SupabaseClient | null) {
+async function submitAccessRequest(caller: Caller, data: any, supabase: SupabaseClient | null, siteOrigin: string) {
   const kind = ACCESS_KINDS.find((k) => k === data?.kind);
   if (!kind) return NextResponse.json({ error: 'Invalid request type.' }, { status: 400 });
   // A course pass is priced by the server, not by the browser
@@ -624,6 +625,10 @@ async function submitAccessRequest(caller: Caller, data: any, supabase: Supabase
   const open = list.findIndex(
     (r) => r.user_email === request.user_email && r.status === 'pending_approval' && r.kind === kind && itemOf(r) === itemOf(request)
   );
+  // Email the team about new requests, every tutoring resubmission (the family may have changed
+  // their details), and payment resubmissions with a different transfer reference
+  const isUpdate = open >= 0;
+  const shouldEmail = shouldEmailTeam(kind, isUpdate ? list[open] : null, request);
   if (open >= 0) {
     request.id = list[open].id;
     list[open] = request;
@@ -636,6 +641,12 @@ async function submitAccessRequest(caller: Caller, data: any, supabase: Supabase
   // A tutoring request involves no payment, so it leaves the course pass status alone
   if (kind !== 'tutoring' && profile?.subscription_status !== 'active') {
     await updateProfileByEmail(supabase, caller.email, { subscription_status: 'pending_approval' });
+  }
+  // Sent after the response, so a slow or failed email never holds up the student
+  if (shouldEmail) {
+    after(async () => {
+      await sendAccessRequestEmail(request as AccessRequestForEmail, siteOrigin, isUpdate);
+    });
   }
   return NextResponse.json({ success, type: 'accessRequest', request });
 }
@@ -821,7 +832,7 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
     if (!caller) return unauthorized();
 
     if (type === 'profile') return saveProfile(caller, data, supabase);
-    if (type === 'accessRequest') return submitAccessRequest(caller, data, supabase);
+    if (type === 'accessRequest') return submitAccessRequest(caller, data, supabase, req.nextUrl.origin);
     if (type === 'accessDecision') {
       if (!hasRoleAtLeast(caller, 'admin')) return forbidden();
       return decideAccessRequest(caller, data, supabase);
