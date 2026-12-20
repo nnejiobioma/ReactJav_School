@@ -1,5 +1,8 @@
 import { Course } from '@/types';
 import { DEFAULT_INSTRUCTOR_PROFILE } from './mockData';
+import { CLAUDE_BASICS_COURSE } from './courses/claude1';
+import { CLAUDE_WORK_COURSE } from './courses/claude2';
+import { CLAUDE_BUILD_COURSE } from './courses/claude3';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87224,4 +87227,7 @@ The key is given when the container **starts**, not when the image is built: \`d
       },
     ],
   },
+  CLAUDE_BASICS_COURSE,
+  CLAUDE_WORK_COURSE,
+  CLAUDE_BUILD_COURSE,
 ];

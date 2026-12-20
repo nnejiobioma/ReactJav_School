@@ -1,4 +1,5 @@
 import { Course, Profile, CBTExam, CBTAttempt, SubscriptionPlan, IntranetAccessRequest } from '@/types';
+import { CLAUDE_CBT_EXAMS } from './courses/claudeExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9590,6 +9591,8 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
       },
     ],
   },
+  // Claude 1, 2 and 3 (see ./courses/claudeExams.ts)
+  ...CLAUDE_CBT_EXAMS,
 ];
 
 // ==========================================

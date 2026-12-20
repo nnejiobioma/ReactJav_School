@@ -23,6 +23,7 @@ export const LEARNING_TRACKS = [
   'Prompt Engineering & Data Annotation',
   'Applied AI & Automation',
   'Python Programming',
+  'Claude AI',
   'Not sure yet',
 ];
 
