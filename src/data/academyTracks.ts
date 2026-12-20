@@ -111,6 +111,52 @@ export const ACADEMY_TRACKS: AcademyTrack[] = [
     prerequisites: ['A laptop or desktop computer with a webcam and microphone', 'No coding experience needed', 'A parent or guardian to help set up accounts']
   },
   {
+    id: 'game-development',
+    name: 'Game Development',
+    sub: 'Ages 11 and up',
+    icon: '🎮',
+    tags: ['Python and Pygame', 'Godot', 'Publish your games'],
+    zone: 'zone-01',
+    zoneName: 'Starting out',
+    tier: 'Ages 11 and up',
+    description: 'Design and build real games: start with simple 2D games in Python, then move on to the Godot game engine and share finished games online.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Learners turn their own game ideas into playable games. Along the way they practise the coding, maths and logic behind movement, scoring and levels, and learn to test their games with real players and improve them.',
+    syllabus: [
+      'Game ideas: rules, goals and what makes a game fun',
+      'Your first games in Python with Pygame: movement, collisions and scores',
+      'Building levels, menus, sound and simple characters',
+      'Making 2D games in the Godot game engine',
+      'Testing with players, fixing bugs and sharing your game online'
+    ],
+    projects: ['A classic arcade game in Python', 'A platform game with several levels in Godot', 'An original game of your own, published online for friends to play'],
+    certification: 'ReactJav Game Development certificate',
+    prerequisites: ['A laptop or desktop computer (your tutor helps you install Python and Godot)', 'Comfortable typing on a keyboard; some Scratch or Python helps but is not required']
+  },
+  {
+    id: 'robotics-electronics',
+    name: 'Robotics & Electronics',
+    sub: 'Ages 10 and up',
+    icon: '🔌',
+    tags: ['micro:bit', 'Arduino', 'Sensors and motors'],
+    zone: 'zone-01',
+    zoneName: 'Starting out',
+    tier: 'Ages 10 and up',
+    description: 'Code things that move, light up and sense the world. Learners build circuits and simple robots with the micro:bit and Arduino.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Lessons mix coding with hands-on building. Learners start with the micro:bit and block coding, then move to Arduino, real circuits and text-based code. Learners without a kit can start with free online simulators.',
+    syllabus: [
+      'Electricity and circuits made simple, and how to work safely',
+      'Coding the micro:bit: lights, buttons and sensors',
+      'Arduino basics: LEDs, buzzers and reading sensors',
+      'Making things move with motors and servos',
+      'Designing and building a simple robot'
+    ],
+    projects: ['A step counter or reaction game on the micro:bit', 'A smart night light or plant monitor with Arduino', 'A small robot that avoids obstacles or follows a line'],
+    certification: 'ReactJav Robotics & Electronics certificate',
+    prerequisites: ['A laptop or desktop computer', 'A micro:bit or Arduino starter kit (your tutor tells you what to buy; free simulators work at first)', 'No coding experience needed']
+  },
+  {
     id: 'build-your-own-track',
     name: 'Build Your Own Track',
     sub: 'All ages',
@@ -205,6 +251,29 @@ export const ACADEMY_TRACKS: AcademyTrack[] = [
     prerequisites: ['A laptop with a web browser', 'Comfortable with email and documents; no coding needed']
   },
   {
+    id: 'data-analysis',
+    name: 'Data & Analysis',
+    sub: 'Ages 15 and up',
+    icon: '📊',
+    tags: ['Spreadsheets', 'SQL', 'Python and charts'],
+    zone: 'zone-02',
+    zoneName: 'Building real projects',
+    tier: 'Ages 15 and up',
+    description: 'Turn data into answers: clean and explore data in spreadsheets, ask questions with SQL, then analyse and chart it with Python.',
+    recommendedSchedule: '2 one-hour lessons a week',
+    overview: 'Learners work with real data sets, ideally from their own school, job or interests. They learn to ask good questions, check whether data can be trusted and explain what they found in clear charts and short reports.',
+    syllabus: [
+      'Spreadsheets for analysis: cleaning, formulas and pivot tables',
+      'Asking questions of databases with SQL',
+      'Analysing data with Python and pandas',
+      'Clear charts and dashboards',
+      'Telling the story: turning results into a short report'
+    ],
+    projects: ['A cleaned and analysed data set in a spreadsheet', 'A set of SQL queries that answer real questions', 'A data report with charts for your portfolio'],
+    certification: 'ReactJav Data & Analysis certificate',
+    prerequisites: ['A laptop with a web browser (your tutor helps you set up the rest)', 'Basic maths and some spreadsheet use; no coding needed to start']
+  },
+  {
     id: 'app-development',
     name: 'App Development',
     sub: 'Ages 14 and up',
@@ -296,7 +365,14 @@ const EARLIER_TRACK_DESCRIPTIONS: Record<string, string> = {
  * the built-in one, so these are added to it when missing. (Deleting one of
  * them in the editor therefore brings it back: remove its id here first.)
  */
-const TRACKS_ADDED_LATER = ['ai-young-creators', 'applied-ai-engineering', 'ai-for-your-job'];
+const TRACKS_ADDED_LATER = [
+  'ai-young-creators',
+  'applied-ai-engineering',
+  'ai-for-your-job',
+  'game-development',
+  'robotics-electronics',
+  'data-analysis'
+];
 
 /** Adds built-in tracks the saved list is missing, next to their built-in neighbour. */
 function withNewerBuiltInTracks(tracks: AcademyTrack[]): AcademyTrack[] {
