@@ -36,7 +36,7 @@ export default function TermsOfServicePage() {
   };
 
   const lastUpdatedDate = 'October 16, 2026';
-  const effectiveDate = 'December 19, 2026';
+  const effectiveDate = 'December 20, 2026';
 
   const sections = [
     { id: 'acceptance', title: '1. Acceptance of Terms & Educational Agreement' },
@@ -436,11 +436,10 @@ export default function TermsOfServicePage() {
               </h2>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              We believe in the transformative value of our courses and offer clear academic withdrawal guidelines:
+              Please review course details carefully before buying. Our cancellation and refund terms are:
             </p>
             <ul style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7, paddingLeft: '1.25rem', margin: '0 0 1rem' }}>
-              <li><strong>14-Day Cohort Evaluation Window:</strong> For live cohort bootcamps, students may request a refund within 14 calendar days of cohort commencement, provided they have attended fewer than 20% of class sessions and completed no more than 2 assignments.</li>
-              <li><strong>Self-Paced Courses:</strong> Self-paced digital curriculum purchases are eligible for a full refund within 7 days of purchase if less than 15% of the video curriculum and code exercises have been accessed.</li>
+              <li><strong>Self-Paced Courses:</strong> Self-paced digital course purchases are non-refundable once the purchase has been made.</li>
               <li><strong>Non-Refundable Items:</strong> Custom 1-on-1 mentorship hours already delivered, proctored examination sitting fees, and non-refundable cohort seat reservation deposits are not subject to refund.</li>
             </ul>
           </div>
