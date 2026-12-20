@@ -19,6 +19,7 @@ const COURSE_TOPICS = [
   { label: 'Applied AI & Automation', value: 'Applied AI & Automation' },
   { label: 'Python Programming', value: 'Python Programming' },
   { label: 'Claude AI', value: 'Claude AI' },
+  { label: 'AI for Business & Careers', value: 'AI for Business & Careers' },
 ];
 
 export default function Footer() {

@@ -16,6 +16,7 @@ const tracks = [
   'Applied AI & Automation',
   'Python Programming',
   'Claude AI',
+  'AI for Business & Careers',
 ];
 
 export default function CoursesCatalogPage({ initialCourses }: { initialCourses: Course[] }) {

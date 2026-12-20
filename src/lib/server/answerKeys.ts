@@ -6,6 +6,7 @@
  */
 import 'server-only';
 import { CLAUDE_CBT_ANSWER_KEY, CLAUDE_QUIZ_ANSWER_KEY } from './claudeAnswerKeys';
+import { AI_SKILLS_CBT_ANSWER_KEY, AI_SKILLS_QUIZ_ANSWER_KEY } from './aiSkillsAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4242,6 +4243,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "explanation": "People stay responsible for the work and for the access they give. Covered in Module 11."
   },
   ...CLAUDE_QUIZ_ANSWER_KEY,
+  ...AI_SKILLS_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7118,4 +7120,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
     "explanation": "Balanced, varied data helps the model learn each class fairly and handle different conditions."
   },
   ...CLAUDE_CBT_ANSWER_KEY,
+  ...AI_SKILLS_CBT_ANSWER_KEY,
 };

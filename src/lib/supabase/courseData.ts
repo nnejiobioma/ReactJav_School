@@ -3,6 +3,11 @@ import { DEFAULT_INSTRUCTOR_PROFILE } from './mockData';
 import { CLAUDE_BASICS_COURSE } from './courses/claude1';
 import { CLAUDE_WORK_COURSE } from './courses/claude2';
 import { CLAUDE_BUILD_COURSE } from './courses/claude3';
+import { AI_VIDEO_CONTENT_COURSE } from './courses/aiVideoContent';
+import { DATA_ANALYSIS_AI_COURSE } from './courses/dataAnalysisAi';
+import { AI_FOR_BUSINESS_COURSE } from './courses/aiForBusiness';
+import { AI_FREELANCING_COURSE } from './courses/aiFreelancing';
+import { AI_GOVERNANCE_COURSE } from './courses/aiGovernance';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87230,4 +87235,9 @@ The key is given when the container **starts**, not when the image is built: \`d
   CLAUDE_BASICS_COURSE,
   CLAUDE_WORK_COURSE,
   CLAUDE_BUILD_COURSE,
+  AI_VIDEO_CONTENT_COURSE,
+  DATA_ANALYSIS_AI_COURSE,
+  AI_FOR_BUSINESS_COURSE,
+  AI_FREELANCING_COURSE,
+  AI_GOVERNANCE_COURSE,
 ];
