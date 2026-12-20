@@ -5,6 +5,7 @@ import { AI_PRO_CBT_EXAMS } from './courses/aiProExams';
 import { AI_CAREER_CBT_EXAMS } from './courses/aiCareerExams';
 import { AI_ROLES_CBT_EXAMS } from './courses/aiRolesExams';
 import { AI_WORK_CBT_EXAMS } from './courses/aiWorkExams';
+import { AI_SECTOR_CBT_EXAMS } from './courses/aiSectorExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9604,6 +9605,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...AI_CAREER_CBT_EXAMS,
   ...AI_ROLES_CBT_EXAMS,
   ...AI_WORK_CBT_EXAMS,
+  ...AI_SECTOR_CBT_EXAMS,
 ];
 
 // ==========================================
