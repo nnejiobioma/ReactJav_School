@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { formatTimeMMSS } from '@/lib/utils';
+import { formatTimeMMSS, timeAgo } from '@/lib/utils';
 import { 
   ArrowLeft, 
   ArrowRight, 
@@ -24,7 +24,7 @@ import {
   Plus,
   X
 } from 'lucide-react';
-import { Course, Lesson, Profile, LessonQaItem, LessonResourceItem } from '@/types';
+import { Course, Lesson, Profile, LessonResourceItem } from '@/types';
 import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import AccessGuard from '@/components/auth/AccessGuard';
@@ -57,6 +57,9 @@ export default function CoursePlayerPage() {
   const [editingSection, setEditingSection] = useState<LessonEditorSection | null>(null);
   const [isAskModalOpen, setIsAskModalOpen] = useState(false);
   const [newQuestionText, setNewQuestionText] = useState('');
+  const [isSendingQuestion, setIsSendingQuestion] = useState(false);
+  const [questionError, setQuestionError] = useState<string | null>(null);
+  const [questionSentFor, setQuestionSentFor] = useState<string | null>(null);
 
   const latestPositionRef = useRef<number>(0);
   const isCompletedRef = useRef<boolean>(false);
@@ -347,23 +350,22 @@ export default function CoursePlayerPage() {
     setEditingSection(null);
   };
 
-  // Student question submission
-  const handleStudentAskQuestion = (e: React.FormEvent) => {
+  // Student question submission: the server adds it to the lesson's Q&A list
+  const handleStudentAskQuestion = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newQuestionText.trim() || !currentLesson) return;
-    const newQa: LessonQaItem = {
-      id: `qa-${Date.now()}`,
-      user_name: currentUser?.full_name || currentUser?.email?.split('@')[0] || 'Student',
-      time_ago: 'Just now',
-      question: newQuestionText.trim(),
-    };
-    const updatedLesson: Lesson = {
-      ...currentLesson,
-      qa_items: [newQa, ...qaItems],
-    };
-    handleSaveLesson(updatedLesson);
+    if (!newQuestionText.trim() || !currentLesson || !course || isSendingQuestion) return;
+    setIsSendingQuestion(true);
+    setQuestionError(null);
+    const res = await LocalDataService.askLessonQuestion(course.id, currentLesson.id, newQuestionText.trim());
+    setIsSendingQuestion(false);
+    if (!res.success) {
+      setQuestionError(res.error || 'Your question could not be sent. Please try again.');
+      return;
+    }
+    setCurrentLesson((l) => (l && l.id === currentLesson.id ? { ...l, qa_items: res.qaItems } : l));
     setNewQuestionText('');
     setIsAskModalOpen(false);
+    setQuestionSentFor(currentLesson.id);
   };
 
   // Resource download handler
@@ -861,6 +863,11 @@ export default function CoursePlayerPage() {
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                     Student questions and instructor guidance
                   </span>
+                  {questionSentFor === currentLesson.id && (
+                    <p role="status" style={{ fontSize: '0.8rem', color: 'var(--accent-green, #16a34a)', margin: '0.35rem 0 0' }}>
+                      Your question has been sent. An instructor will answer it here.
+                    </p>
+                  )}
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
@@ -883,7 +890,10 @@ export default function CoursePlayerPage() {
                     </button>
                   )}
                   <button
-                    onClick={() => setIsAskModalOpen(true)}
+                    onClick={() => {
+                      setQuestionError(null);
+                      setIsAskModalOpen(true);
+                    }}
                     className="btn btn-primary btn-sm"
                     style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                   >
@@ -908,7 +918,7 @@ export default function CoursePlayerPage() {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                         <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>{item.user_name}</span>
-                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{item.time_ago}</span>
+                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>{item.asked_at ? timeAgo(item.asked_at) : item.time_ago}</span>
                       </div>
                       {canEdit && (
                         <button
@@ -1167,7 +1177,7 @@ export default function CoursePlayerPage() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
                 Ask a Question
               </h3>
               <button aria-label="Close"
@@ -1194,6 +1204,7 @@ export default function CoursePlayerPage() {
                   onChange={(e) => setNewQuestionText(e.target.value)}
                   rows={4}
                   required
+                  maxLength={1000}
                   className="form-input"
                   placeholder="Ask for clarification on concepts, implementation tips, or edge cases..."
                   style={{
@@ -1208,6 +1219,11 @@ export default function CoursePlayerPage() {
                   }}
                 />
               </div>
+              {questionError && (
+                <p role="alert" style={{ color: 'var(--accent-red, #dc2626)', fontSize: '0.85rem', margin: '0 0 1rem' }}>
+                  {questionError}
+                </p>
+              )}
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
                 <button
                   type="button"
@@ -1219,8 +1235,9 @@ export default function CoursePlayerPage() {
                 <button
                   type="submit"
                   className="btn btn-primary btn-sm"
+                  disabled={isSendingQuestion}
                 >
-                  Post Question
+                  {isSendingQuestion ? 'Sending…' : 'Post Question'}
                 </button>
               </div>
             </form>

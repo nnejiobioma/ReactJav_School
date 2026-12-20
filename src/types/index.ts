@@ -188,6 +188,8 @@ export interface LessonQaItem {
   user_avatar?: string;
   role?: string;
   time_ago: string;
+  /** When the question was asked (questions asked on the site); shown as a relative time */
+  asked_at?: string;
   question: string;
   answer?: string;
   answered_by?: string;
