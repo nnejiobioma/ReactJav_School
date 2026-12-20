@@ -1,24 +1,22 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import nodemailer from 'nodemailer';
 import {
   APPLICATION_LABELS,
   type SponsorshipApplication,
 } from '@/lib/sponsorship';
+import { DEFAULT_TEAM_ADDRESS, escapeHtml, oneLine, sendTeamEmail } from '@/lib/server/mailer';
+
+export { isEmailConfigured } from '@/lib/server/mailer';
 
 /**
  * Sponsorship applications: each one is kept in the database (site_data key
  * "sponsorshipApplications") as a backup, then emailed to the team.
  *
- * Email goes out through Gmail. Set these on the server (Vercel > Settings >
- * Environment Variables), never in the code:
- *   GMAIL_APP_PASSWORD   an App password for the sending Gmail account (required to email)
- *   GMAIL_USER           the sending Gmail address (default reactjav@gmail.com)
- *   SPONSORSHIP_EMAIL_TO where applications go (default reactjav@gmail.com)
+ * Email goes out through Gmail (see mailer.ts for GMAIL_APP_PASSWORD and
+ * GMAIL_USER). Applications go to SPONSORSHIP_EMAIL_TO (default reactjav@gmail.com).
  */
 const KEY = 'sponsorshipApplications';
 const KEEP = 2000;
-const DEFAULT_ADDRESS = 'reactjav@gmail.com';
 
 /** Most applications one email address may send in a day, and the whole site in an hour. */
 export const PER_EMAIL_PER_DAY = 3;
@@ -87,12 +85,6 @@ export async function markEmailed(supabase: SupabaseClient, id: string): Promise
   await updateList(supabase, (list) => list.map((a) => (a.id === id ? { ...a, emailed: true } : a))).catch(() => undefined);
 }
 
-export const isEmailConfigured = () => !!process.env.GMAIL_APP_PASSWORD;
-
-const escapeHtml = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
-const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
-
 /** The email the team receives, as plain text and HTML. */
 export function applicationEmail(app: SponsorshipApplication) {
   const rows = APPLICATION_LABELS.filter(([k]) => String(app[k] ?? '').trim() !== '');
@@ -122,24 +114,13 @@ export function applicationEmail(app: SponsorshipApplication) {
 
 /** Emails an application to the team. Returns false if email is not set up or sending fails. */
 export async function sendApplicationEmail(app: SponsorshipApplication): Promise<boolean> {
-  const pass = process.env.GMAIL_APP_PASSWORD;
-  if (!pass) return false;
-  const user = process.env.GMAIL_USER || DEFAULT_ADDRESS;
-  const to = process.env.SPONSORSHIP_EMAIL_TO || DEFAULT_ADDRESS;
   const { subject, text, html } = applicationEmail(app);
-  try {
-    const transport = nodemailer.createTransport({ service: 'gmail', auth: { user, pass: pass.replace(/\s+/g, '') } });
-    await transport.sendMail({
-      from: { name: 'ReactJav sponsorship form', address: user },
-      to,
-      replyTo: { name: oneLine(app.full_name).slice(0, 100), address: app.email },
-      subject,
-      text,
-      html,
-    });
-    return true;
-  } catch (err) {
-    console.error('Sponsorship email failed:', err instanceof Error ? err.message : err);
-    return false;
-  }
+  return sendTeamEmail({
+    fromName: 'ReactJav sponsorship form',
+    to: process.env.SPONSORSHIP_EMAIL_TO || DEFAULT_TEAM_ADDRESS,
+    replyTo: { name: app.full_name, address: app.email },
+    subject,
+    text,
+    html,
+  });
 }
