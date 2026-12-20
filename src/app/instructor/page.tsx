@@ -23,7 +23,8 @@ import {
   Mail,
   Zap,
   Tag,
-  Check
+  Check,
+  BookOpenCheck
 } from 'lucide-react';
 import { Course, Profile } from '@/types';
 import { AcademyTrack, ACADEMY_TRACKS } from '@/data/academyTracks';
@@ -236,6 +237,10 @@ export default function InstructorDashboardPage() {
           </div>
 
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <Link href="/instructor/guides" className="btn btn-secondary" style={{ gap: '0.45rem' }} data-testid="guides-link">
+              <BookOpenCheck size={18} />
+              <span>Tutoring guides</span>
+            </Link>
             <Link href="/instructor/questions" className="btn btn-secondary" style={{ gap: '0.45rem' }} data-testid="questions-link">
               <MessageSquare size={18} />
               <span>Student questions</span>
