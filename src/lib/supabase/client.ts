@@ -27,7 +27,7 @@ import { ACADEMY_TRACKS, AcademyTrack, withCurrentTrackText } from '@/data/acade
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { toValidUuid } from '@/lib/utils';
 import { finalTestPassLessonId } from '@/lib/finalTestPass';
-import { PASS_PLANS, isPassPlanId, PassPlanId } from '@/lib/passes';
+import { PASS_PLANS, isPassPlanId, PassPlanId, accessEndsAt, isLiveApprovalAt, isSingleCourseRequest } from '@/lib/passes';
 import type { Auth as FirebaseAuth } from 'firebase/auth';
 
 /*
@@ -627,9 +627,18 @@ export class LocalDataService {
     return this.getIntranetRequests().filter((r) => (r.user_email || '').toLowerCase() === email);
   }
 
-  /** An approved request that still gives access (a pass stops at its expiry date). */
+  /** An approved request that still gives access (passes and single courses stop at their end date). */
   static isLiveApproval(r: IntranetAccessRequest, now: number = Date.now()): boolean {
-    return r.status === 'active' && (!r.expires_at || new Date(r.expires_at).getTime() > now);
+    return isLiveApprovalAt(r, new Date(now).toISOString());
+  }
+
+  /** When the student's single-course access to this course ended, if it has (and nothing else opens it). */
+  static getEndedCourseAccess(user: Profile | null | undefined, courseId: string): { course_title: string; ended: string } | null {
+    if (!user || user.id === 'guest') return null;
+    const mine = this.getMyAccessRequests(user).filter((r) => isSingleCourseRequest(r) && r.course_id === courseId && r.status === 'active');
+    if (mine.some((r) => this.isLiveApproval(r))) return null;
+    const ends = mine.map((r) => accessEndsAt(r)).filter((d): d is string => !!d).sort();
+    return ends.length ? { course_title: mine[0].course_title || mine[0].plan_name, ended: ends[ends.length - 1] } : null;
   }
 
   /** The student's current course pass, if any: the one that runs the longest. */
@@ -1585,8 +1594,8 @@ export class LocalDataService {
       const latest = mine[0];
       if (latest.status === 'pending_approval' && user.subscription_status !== 'active') {
         updated = { ...updated, subscription_status: 'pending_approval' };
-      } else if (latest.status === 'active' && latest.expires_at) {
-        // Every pass has ended
+      } else if (latest.status === 'active' && accessEndsAt(latest)) {
+        // Every pass or single-course access has ended
         updated = { ...updated, subscription_status: 'expired', admin_granted: false };
       } else if (latest.status === 'rejected' || latest.status === 'expired') {
         updated = {

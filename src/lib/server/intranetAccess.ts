@@ -3,7 +3,7 @@ import path from 'path';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { DATA_DIR, readJsonFile } from '@/lib/server/publicData';
 import { hasRoleAtLeast, type Caller } from '@/lib/server/requestAuth';
-import { isPassPlanId } from '@/lib/passes';
+import { isLiveApprovalAt, isPassPlanId } from '@/lib/passes';
 
 const ACCESS_REQUESTS_FILE = path.join(DATA_DIR, 'persistedAccessRequests.json');
 
@@ -31,8 +31,7 @@ export async function hasCourseAccess(caller: Caller | null, courseId: string, s
   const now = new Date().toISOString();
   const requests = await readAccessRequests(supabase);
   return requests.some((r) => {
-    if ((r?.user_email || '').toLowerCase() !== email || r.status !== 'active') return false;
-    if (r.expires_at && r.expires_at <= now) return false;
+    if ((r?.user_email || '').toLowerCase() !== email || !isLiveApprovalAt(r, now)) return false;
     if (r.kind === 'subscription') return isPassPlanId(r.plan_id) && !!r.expires_at;
     return r.course_id === courseId;
   });
@@ -51,8 +50,6 @@ export async function hasIntranetAccess(caller: Caller, supabase: SupabaseClient
   const requests = await readAccessRequests(supabase);
   return requests.some(
     (r) =>
-      (r?.user_email || '').toLowerCase() === email &&
-      r.status === 'active' &&
-      (!r.expires_at || r.expires_at > now)
+      (r?.user_email || '').toLowerCase() === email && isLiveApprovalAt(r, now)
   );
 }
