@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import { NextRequest, NextResponse, after } from 'next/server';
 import type { Course, ManagedLessonQuestion } from '@/types';
 import { INITIAL_COURSES } from '@/lib/supabase/courseData';
-import { loadPublicSiteData } from '@/lib/server/publicData';
+import { getPublicCourses } from '@/lib/server/publicData';
 import { getCaller, getSupabaseServiceClient, hasRoleAtLeast, type Caller } from '@/lib/server/requestAuth';
 import { hasIntranetAccess } from '@/lib/server/intranetAccess';
 import {
@@ -43,7 +43,7 @@ async function lookUpLesson(courseId: string, lessonId: string) {
   const builtIn = BUILT_IN_BY_ID.get(courseId);
   const builtInLesson = builtIn ? findLesson(builtIn, lessonId) : undefined;
   if (builtIn && builtInLesson) return { course: builtIn, lesson: builtInLesson };
-  const { courses } = await loadPublicSiteData(['courses']);
+  const courses = await getPublicCourses();
   const course = courses.find((c) => c.id === courseId);
   const lesson = course ? findLesson(course, lessonId) : undefined;
   return course && lesson ? { course, lesson } : null;

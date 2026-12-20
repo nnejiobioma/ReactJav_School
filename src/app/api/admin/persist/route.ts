@@ -29,10 +29,12 @@ import {
   SITE_CONTENT_FILE,
   SITE_DATA_TAG,
   TRACKS_FILE,
+  forgetPublicCourses,
+  getCourseCatalog,
+  getPublicCourses,
   isValidCourseList,
   loadPublicSiteData,
   readJsonFile,
-  toCourseCatalog,
 } from '@/lib/server/publicData';
 import { preserveQuizAnswers, stripQuizAnswers, withQuizAnswers } from '@/lib/server/answers';
 import { withBuiltInLessonText, withNewerBuiltInCourses } from '@/lib/server/builtInCourses';
@@ -78,9 +80,34 @@ function writeJsonFile(filePath: string, data: any): boolean {
  * bodiless 304 when nothing changed, so large course data is only downloaded
  * after an edit.
  */
-function jsonWithEtag(req: NextRequest, payload: unknown): Response {
+interface Etagged {
+  body: string;
+  etag: string;
+}
+
+function toEtagged(payload: unknown): Etagged {
   const body = JSON.stringify(payload);
-  const etag = `"${crypto.createHash('sha1').update(body).digest('base64url')}"`;
+  return { body, etag: `"${crypto.createHash('sha1').update(body).digest('base64url')}"` };
+}
+
+function jsonWithEtag(req: NextRequest, payload: unknown): Response {
+  return respondEtagged(req, toEtagged(payload));
+}
+
+/**
+ * The full course list is several MB, so its JSON and ETag are made once per
+ * copy of the courses (with and without quiz answers), not on every request.
+ */
+const courseResponses = new WeakMap<Course[], { withAnswers?: Etagged; questionsOnly?: Etagged }>();
+
+function coursesResponse(courses: Course[], withAnswers: boolean): Etagged {
+  let entry = courseResponses.get(courses);
+  if (!entry) courseResponses.set(courses, (entry = {}));
+  if (withAnswers) return (entry.withAnswers ??= toEtagged({ courses }));
+  return (entry.questionsOnly ??= toEtagged({ courses: stripQuizAnswers(courses) }));
+}
+
+function respondEtagged(req: NextRequest, { body, etag }: Etagged): Response {
   const headers = { ETag: etag, 'Cache-Control': 'no-cache' };
   if (req.headers.get('if-none-match') === etag) {
     return new Response(null, { status: 304, headers });
@@ -183,21 +210,18 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ progress: error || !data ? [] : data });
     }
 
-    const wantsCourses = scope === 'courses' || scope === 'catalog';
-    const { siteContent, tracks, courses, blogPosts } = await loadPublicSiteData(
-      wantsCourses ? ['courses'] : ['siteContent', 'tracks', 'blogPosts']
-    );
-    const service = getSupabaseServiceClient();
-
     // Course data is large, so it is only sent when asked for:
     // full content for lesson/course pages, the outline catalog for listings.
-    if (wantsCourses) {
-      if (scope === 'catalog') return jsonWithEtag(req, { courses: toCourseCatalog(courses) });
+    if (scope === 'catalog') return jsonWithEtag(req, { courses: await getCourseCatalog() });
+    if (scope === 'courses') {
       // Quiz answers only for instructors (course editing); students get them from /api/quiz/grade
-      const caller = await getCaller(req);
+      const [courses, caller] = await Promise.all([getPublicCourses(), getCaller(req)]);
       const canSeeAnswers = !!caller && hasRoleAtLeast(caller, 'instructor');
-      return jsonWithEtag(req, { courses: canSeeAnswers ? courses : stripQuizAnswers(courses) });
+      return respondEtagged(req, coursesResponse(courses, canSeeAnswers));
     }
+
+    const { siteContent, tracks, blogPosts } = await loadPublicSiteData(['siteContent', 'tracks', 'blogPosts']);
+    const service = getSupabaseServiceClient();
 
     const response: Record<string, any> = { siteContent, tracks, blogPosts };
 
@@ -830,6 +854,7 @@ const PUBLIC_CONTENT_TYPES = new Set([
 
 /** Make an admin's edit appear on server-rendered pages straight away. */
 function refreshPublicPages() {
+  forgetPublicCourses();
   try {
     revalidateTag(SITE_DATA_TAG, { expire: 0 });
     revalidatePath('/', 'layout');
