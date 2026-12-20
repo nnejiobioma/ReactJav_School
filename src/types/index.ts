@@ -248,6 +248,11 @@ export interface Lesson {
   last_position_seconds?: number;
   quiz_questions?: QuizQuestion[];
   sub_lessons?: Lesson[];
+  /**
+   * Set by the server on a paid lesson sent to someone without access: only the
+   * outline is included (no text, video, notes, resources or quiz).
+   */
+  content_locked?: boolean;
   // Enhanced Lesson Content & Student Materials
   summary?: string;
   implementation_tip?: string;

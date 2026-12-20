@@ -344,6 +344,24 @@ export default function CoursePlayerPage() {
     );
   }
 
+  // The server sends a paid lesson's content only to people it can confirm have
+  // access; this page's copy of the user's access may be older than the server's
+  if (currentLesson.content_locked) {
+    return (
+      <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
+        <h2 style={{ marginBottom: '1rem', color: 'var(--text-primary)' }}>This lesson could not be opened</h2>
+        <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>
+          We could not confirm your access to this lesson. Please sign out and sign in again. If your course pass has
+          ended, renew it to continue.
+        </p>
+        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link href="/subscribe" className="btn btn-primary">See course passes</Link>
+          <Link href="/dashboard" className="btn btn-secondary">Go to my dashboard</Link>
+        </div>
+      </div>
+    );
+  }
+
   const allLessons = course.sections?.flatMap((s) =>
     (s.lessons || []).flatMap((l) => [l, ...(l.sub_lessons || [])])
   ) || [];

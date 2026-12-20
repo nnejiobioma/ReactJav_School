@@ -35,7 +35,7 @@ drop policy if exists "Allow site data upsert" on public.site_data;
 drop policy if exists "Anyone can read public site content." on public.site_data;
 create policy "Anyone can read public site content."
   on public.site_data for select
-  using (key in ('siteContent', 'courses', 'tracks'));
+  using (key in ('siteContent', 'tracks'));
 
 -- 3. ENROLLMENTS: no direct browser access
 alter table public.enrollments enable row level security;

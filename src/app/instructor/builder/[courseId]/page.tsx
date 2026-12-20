@@ -23,7 +23,8 @@ export default function CourseBuilderPage() {
     setLoadFailed(false);
     LocalDataService.loadFullCourse(courseId).then((found) => {
       if (!active) return;
-      if (found) setCourse(found);
+      // Editing needs every lesson: a locked copy means the server didn't confirm a staff sign-in
+      if (found && !LocalDataService.isLockedCopy(found)) setCourse(found);
       else setLoadFailed(true);
     });
     return () => {
@@ -36,7 +37,7 @@ export default function CourseBuilderPage() {
       {!course ? (
         <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-primary)' }}>
-            {loadFailed ? 'This course could not be loaded' : 'Loading Course Curriculum...'}
+            {loadFailed ? 'This course could not be loaded. Sign out and sign in again, then retry.' : 'Loading Course Curriculum...'}
           </h2>
           {loadFailed && (
             <Link href="/instructor" className="btn btn-secondary btn-sm">

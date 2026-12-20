@@ -32,10 +32,13 @@ import {
   forgetPublicCourses,
   getCourseCatalog,
   getPublicCourses,
+  hasLockedLessons,
   isValidCourseList,
   loadPublicSiteData,
   readJsonFile,
+  withPaidLessonsLocked,
 } from '@/lib/server/publicData';
+import { hasCourseAccess } from '@/lib/server/intranetAccess';
 import { preserveQuizAnswers, stripQuizAnswers, withQuizAnswers } from '@/lib/server/answers';
 import { withBuiltInLessonText, withNewerBuiltInCourses } from '@/lib/server/builtInCourses';
 import { sendAccessRequestEmail, sendStudentDecisionEmail, shouldEmailTeam, type AccessRequestForEmail } from '@/lib/server/accessRequestEmail';
@@ -95,24 +98,37 @@ function jsonWithEtag(req: NextRequest, payload: unknown): Response {
 }
 
 /**
- * Course content is large, so its JSON and ETag are made once per copy of the
- * courses (with and without quiz answers), not on every request.
+ * What one course looks like to the person asking:
+ * - staff: everything, with quiz answers (for editing)
+ * - student: lessons in full, without quiz answers (graded by /api/quiz/grade)
+ * - locked: free previews in full; paid lessons as outline only (no access, or not signed in)
  */
-const courseResponses = new WeakMap<object, { withAnswers?: Etagged; questionsOnly?: Etagged }>();
+type CourseView = 'staff' | 'student' | 'locked';
 
-function memoEtagged(key: Course, withAnswers: boolean, build: () => unknown): Etagged {
-  let entry = courseResponses.get(key);
-  if (!entry) courseResponses.set(key, (entry = {}));
-  if (withAnswers) return (entry.withAnswers ??= toEtagged(build()));
-  return (entry.questionsOnly ??= toEtagged(build()));
+/**
+ * Course content is large, so its JSON and ETag are made once per copy of the
+ * course and view, not on every request.
+ */
+const courseResponses = new WeakMap<Course, Partial<Record<CourseView, Etagged>>>();
+
+function courseResponse(course: Course, view: CourseView): Etagged {
+  let entry = courseResponses.get(course);
+  if (!entry) courseResponses.set(course, (entry = {}));
+  return (entry[view] ??= toEtagged({
+    course:
+      view === 'staff'
+        ? course
+        : view === 'student'
+          ? stripQuizAnswers([course])[0]
+          : withPaidLessonsLocked(stripQuizAnswers([course])[0]),
+  }));
 }
 
-function courseResponse(course: Course, withAnswers: boolean): Etagged {
-  return memoEtagged(course, withAnswers, () => ({ course: withAnswers ? course : stripQuizAnswers([course])[0] }));
-}
-
-function respondEtagged(req: NextRequest, { body, etag }: Etagged): Response {
-  const headers = { ETag: etag, 'Cache-Control': 'no-cache' };
+function respondEtagged(req: NextRequest, { body, etag }: Etagged, personal = false): Response {
+  // A personal response depends on who is signed in, so no shared cache may keep it
+  const headers: Record<string, string> = personal
+    ? { ETag: etag, 'Cache-Control': 'private, no-cache', Vary: 'Authorization' }
+    : { ETag: etag, 'Cache-Control': 'no-cache' };
   if (req.headers.get('if-none-match') === etag) {
     return new Response(null, { status: 304, headers });
   }
@@ -217,15 +233,17 @@ export async function GET(req: NextRequest) {
     // Course data is large, so it is only sent when asked for:
     // full content for lesson/course pages, the outline catalog for listings.
     if (scope === 'catalog') return jsonWithEtag(req, { courses: await getCourseCatalog() });
-    // One course's full content (lesson pages and course editors). Quiz answers
-    // only for instructors; students get them from /api/quiz/grade
+    // One course (lesson pages and course editors). Paid lesson content only for
+    // staff and students with access; quiz answers only for staff
     if (scope === 'course') {
       const id = req.nextUrl.searchParams.get('id') || '';
       const [courses, caller] = await Promise.all([getPublicCourses(), getCaller(req)]);
       const course = courses.find((c) => c.id === id);
       if (!course) return NextResponse.json({ error: 'Course not found.' }, { status: 404 });
-      const canSeeAnswers = !!caller && hasRoleAtLeast(caller, 'instructor');
-      return respondEtagged(req, courseResponse(course, canSeeAnswers));
+      let view: CourseView = 'locked';
+      if (caller && hasRoleAtLeast(caller, 'instructor')) view = 'staff';
+      else if (await hasCourseAccess(caller, course.id, getSupabaseServiceClient())) view = 'student';
+      return respondEtagged(req, courseResponse(course, view), true);
     }
 
     const { siteContent, tracks, blogPosts } = await loadPublicSiteData(['siteContent', 'tracks', 'blogPosts']);
@@ -534,10 +552,18 @@ async function readCoursesForWrite(supabase: SupabaseClient | null): Promise<Cou
   );
 }
 
+/** A copy with locked lessons has no lesson content: saving it would erase the real lessons. */
+const lockedCopyRefused = () =>
+  NextResponse.json(
+    { error: 'This copy of the course is missing lesson content. Reload the page, sign in again, and retry.' },
+    { status: 409 }
+  );
+
 async function saveCourse(data: any, supabase: SupabaseClient | null) {
   if (!data || typeof data !== 'object' || typeof data.id !== 'string') {
     return NextResponse.json({ error: 'Invalid course.' }, { status: 400 });
   }
+  if (hasLockedLessons(data)) return lockedCopyRefused();
   const stored = await readCoursesForWrite(supabase);
   // A save from an editor that never received the answers must not wipe them
   const [incoming] = preserveQuizAnswers([data], stored);
@@ -910,6 +936,7 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
       if (!hasRoleAtLeast(caller, 'instructor')) return forbidden();
       if (type === 'course') return saveCourse(data, supabase);
       if (!Array.isArray(data)) return NextResponse.json({ error: 'Invalid courses.' }, { status: 400 });
+      if (data.some(hasLockedLessons)) return lockedCopyRefused();
       const { courses: existingCourses } = await loadPublicSiteData(['courses']);
       const merged = await withoutQuestions(preserveQuizAnswers(data, existingCourses), supabase);
       const fileOk = writeJsonFile(COURSES_FILE, merged);

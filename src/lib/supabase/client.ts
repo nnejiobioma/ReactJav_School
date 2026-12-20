@@ -1,5 +1,6 @@
 import { 
   Course,
+  Lesson,
   LessonProgress,
   LearningCheckpoint,
   Profile, 
@@ -185,6 +186,13 @@ if (typeof window !== 'undefined') {
   try {
     localStorage.removeItem('reactjav_courses_ai_v9');
   } catch {}
+}
+
+/** True if the server sent some lessons as outline only (see Lesson.content_locked). */
+function courseHasLockedLessons(course: Course): boolean {
+  const locked = (lessons: Lesson[] | undefined): boolean =>
+    (lessons || []).some((l) => l.content_locked === true || locked(l.sub_lessons));
+  return (course.sections || []).some((s) => locked(s.lessons));
 }
 
 /** localStorage.setItem that never throws (storage full or blocked). */
@@ -480,6 +488,11 @@ export class LocalDataService {
     return load;
   }
 
+  /** True if this copy has paid lessons without their content (the server could not confirm access). */
+  static isLockedCopy(course: Course): boolean {
+    return courseHasLockedLessons(course);
+  }
+
   private static async fetchFullCourse(courseId: string): Promise<Course | null> {
     try {
       const res = await authedFetch(`/api/admin/persist?scope=course&id=${encodeURIComponent(courseId)}`, {
@@ -489,6 +502,8 @@ export class LocalDataService {
         const { course } = await res.json();
         if (course && typeof course === 'object' && Array.isArray(course.sections)) {
           singleCourses.set(course.id, course);
+          // A locked copy (signed out, or no access yet) is fetched again next time
+          if (courseHasLockedLessons(course)) singleCourseLoads.delete(courseId);
           return course;
         }
       }
@@ -521,7 +536,7 @@ export class LocalDataService {
    */
   static saveCourse(updatedCourse: Course): void {
     if (typeof window === 'undefined') return;
-    if (!singleCourses.has(updatedCourse.id)) {
+    if (!singleCourses.has(updatedCourse.id) || courseHasLockedLessons(updatedCourse)) {
       console.error('[LocalDataService] saveCourse needs the full course: load it with loadFullCourse first.');
       return;
     }

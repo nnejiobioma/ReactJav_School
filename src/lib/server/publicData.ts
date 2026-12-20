@@ -88,6 +88,28 @@ function toLessonOutline(l: any): any {
   };
 }
 
+/** A paid lesson for someone without access: its outline only, marked as locked. */
+function lockPaidLesson(l: any): any {
+  const subs = Array.isArray(l.sub_lessons) && l.sub_lessons.length ? { sub_lessons: l.sub_lessons.map(lockPaidLesson) } : {};
+  if (l.is_free_preview) return { ...l, ...subs };
+  return { ...toLessonOutline(l), ...subs, content_locked: true };
+}
+
+/** The course with every paid lesson reduced to its outline (free previews stay whole). */
+export function withPaidLessonsLocked(course: Course): Course {
+  return {
+    ...course,
+    sections: (course.sections || []).map((s) => ({ ...s, lessons: (s.lessons || []).map(lockPaidLesson) })),
+  };
+}
+
+/** True if any lesson came from a locked copy, which must never be saved over the real course. */
+export function hasLockedLessons(course: any): boolean {
+  const locked = (lessons: any[] | undefined): boolean =>
+    (lessons || []).some((l) => l?.content_locked === true || locked(l?.sub_lessons));
+  return (course?.sections || []).some((s: any) => locked(s?.lessons));
+}
+
 /**
  * Course catalog for listing pages: every course field and the section/lesson
  * outline, but no lesson content. A small fraction of the full course data.
