@@ -8,7 +8,7 @@ import ServerSyncProvider from '@/components/common/ServerSyncProvider';
 import CookieConsentBanner from '@/components/common/CookieConsentBanner';
 import PrivacyPolicyPopup from '@/components/auth/PrivacyPolicyPopup';
 import SiteDataProvider from '@/components/common/SiteDataProvider';
-import { getPublicSiteData } from '@/lib/server/publicData';
+import { getSmallSiteData } from '@/lib/server/publicData';
 import { withSiteContentDefaults } from '@/lib/supabase/defaultSiteContent';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
@@ -47,7 +47,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { siteContent, tracks } = await getPublicSiteData();
+  const { siteContent, tracks } = await getSmallSiteData();
 
   return (
     <html lang="en" className={`${jakarta.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>

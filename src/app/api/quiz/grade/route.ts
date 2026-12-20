@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getPublicSiteData } from '@/lib/server/publicData';
+import { getPublicCourses } from '@/lib/server/publicData';
 import { findLessonQuestions, gradeAnswers } from '@/lib/server/answers';
 
 /**
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   if (typeof courseId !== 'string' || typeof lessonId !== 'string' || !answers || typeof answers !== 'object') {
     return NextResponse.json({ error: 'courseId, lessonId and answers are required.' }, { status: 400 });
   }
-  const { courses } = await getPublicSiteData();
+  const courses = await getPublicCourses();
   const questions = findLessonQuestions(courses, courseId, lessonId);
   if (!questions) return NextResponse.json({ error: 'Lesson not found.' }, { status: 404 });
   return NextResponse.json(gradeAnswers(questions, answers));

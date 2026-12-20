@@ -16,9 +16,10 @@ import { COURSES_ADDED_LATER, withBuiltInLessonText, withNewerBuiltInCourses } f
  * and the /api/admin/persist API. Admin edits live in Supabase `site_data`;
  * the bundled files are the fallback.
  *
- * Server-rendered pages use getPublicSiteData(), which is cached and tagged
- * SITE_DATA_TAG. Admin saves revalidate the tag, so edits show immediately;
- * otherwise the cache refreshes at most every 60 seconds.
+ * Server-rendered pages use getSmallSiteData() and getCourseCatalog(), which
+ * are cached and tagged SITE_DATA_TAG. Admin saves revalidate the tag, so edits
+ * show immediately; otherwise the cache refreshes at most every 60 seconds.
+ * Full courses come from getPublicCourses(), kept in memory per server.
  */
 
 export const SITE_DATA_TAG = 'site-data';
@@ -174,38 +175,119 @@ function buildPublicSiteData(stored: StoredSiteData, keys: SiteDataKey[]): Publi
   return { siteContent, tracks, courses, blogPosts };
 }
 
+type SmallSiteData = Pick<PublicSiteData, 'siteContent' | 'tracks' | 'blogPosts'>;
+const SMALL_KEYS: SiteDataKey[] = ['siteContent', 'tracks', 'blogPosts'];
+
 /**
- * Only the stored admin edits are cached, not the merged result: Next.js can't
- * cache items over 2 MB, and the merged data with every built-in lesson is
- * larger. When an item can't be cached, Next.js keeps serving the last entry
- * that fit, which was out of date. The bundled files never change while the
- * server runs, so the merge is reused until the stored rows change.
+ * Site text, tracks and blog posts are small, so their stored rows are cached
+ * (tagged SITE_DATA_TAG). Courses are kept out of this cache: with every lesson
+ * the courses row is several MB, more than the 2 MB Next.js can cache, and the
+ * root layout, which runs on every page, needs only the small keys.
  */
-const getStoredSiteData = unstable_cache(() => readStoredSiteData(ALL_KEYS), ['public-site-data-rows-v1'], {
+const getStoredSmallData = unstable_cache(() => readStoredSiteData(SMALL_KEYS), ['public-site-data-small-v1'], {
   revalidate: 60,
   tags: [SITE_DATA_TAG],
 });
 
-let merged: { key: string; data: PublicSiteData } | null = null;
+let smallMemo: { key: string; data: SmallSiteData } | null = null;
 
-/** Public site data for server-rendered pages and quiz grading. Treat the result as read-only. */
-export async function getPublicSiteData(): Promise<PublicSiteData> {
-  const stored = await getStoredSiteData();
+/** Site text, tracks and blog posts for server-rendered pages. Treat the result as read-only. */
+export async function getSmallSiteData(): Promise<SmallSiteData> {
+  const stored = await getStoredSmallData();
   const key = JSON.stringify(stored);
-  if (merged?.key !== key) merged = { key, data: buildPublicSiteData(stored, ALL_KEYS) };
-  return merged.data;
+  if (smallMemo?.key !== key) {
+    const { siteContent, tracks, blogPosts } = buildPublicSiteData(stored, SMALL_KEYS);
+    smallMemo = { key, data: { siteContent, tracks, blogPosts } };
+  }
+  return smallMemo.data;
 }
+
+/** A server re-reads the full courses at least this often, even if their version looks unchanged. */
+const COURSES_MAX_AGE_MS = 10 * 60 * 1000;
+
+interface CoursesMemo {
+  /** The stored row's updated_at (null when there is no row or it couldn't be read). */
+  version: string | null;
+  loadedAt: number;
+  courses: Course[];
+}
+let coursesMemo: CoursesMemo | null = null;
+let coursesLoading: Promise<CoursesMemo> | null = null;
+
+/** The courses row's updated_at: null if there is no row, undefined if it couldn't be checked. */
+async function readCoursesVersion(): Promise<string | null | undefined> {
+  const reader = getSupabaseServiceClient() || getPublicReadClient();
+  if (!reader) return null;
+  try {
+    const { data, error } = await reader.from('site_data').select('updated_at').eq('key', 'courses').maybeSingle();
+    if (error) return undefined;
+    return data?.updated_at ?? null;
+  } catch {
+    return undefined;
+  }
+}
+
+async function loadCourses(): Promise<CoursesMemo> {
+  const stored: StoredSiteData = {};
+  let version: string | null = null;
+  const reader = getSupabaseServiceClient() || getPublicReadClient();
+  if (reader) {
+    try {
+      const { data, error } = await reader.from('site_data').select('data, updated_at').eq('key', 'courses').maybeSingle();
+      if (!error && data) {
+        stored.courses = data.data;
+        version = data.updated_at ?? null;
+      }
+    } catch (dbErr) {
+      console.warn('[publicData] Supabase courses fetch fallback:', dbErr);
+    }
+  }
+  return { version, loadedAt: Date.now(), courses: buildPublicSiteData(stored, ['courses']).courses };
+}
+
+/**
+ * Full courses: every lesson, with quiz answers. The stored row is several MB,
+ * so each server keeps its own copy and downloads the row again only when its
+ * updated_at changes (checking costs one tiny query). Treat the result as read-only.
+ */
+export async function getPublicCourses(): Promise<Course[]> {
+  const memo = coursesMemo;
+  if (memo && Date.now() - memo.loadedAt < COURSES_MAX_AGE_MS) {
+    const version = await readCoursesVersion();
+    // If the check fails, the copy we have is still the best answer
+    if (version === undefined || version === memo.version) return memo.courses;
+  }
+  if (!coursesLoading) {
+    coursesLoading = loadCourses()
+      .then((loaded) => (coursesMemo = loaded))
+      .finally(() => {
+        coursesLoading = null;
+      });
+  }
+  return (await coursesLoading).courses;
+}
+
+/** Drops this server's copy of the courses, so the next read gets the saved version. */
+export function forgetPublicCourses(): void {
+  coursesMemo = null;
+}
+
+/** The catalog is about 100 KB, so it can be cached like the small keys. */
+const getCachedCourseCatalog = unstable_cache(
+  async () => toCourseCatalog(await getPublicCourses()),
+  ['public-course-catalog-v1'],
+  { revalidate: 60, tags: [SITE_DATA_TAG] }
+);
 
 /** Site text merged with defaults, as pages display it. */
 export async function getSiteContentForRender(): Promise<SiteContentConfig> {
-  const { siteContent } = await getPublicSiteData();
+  const { siteContent } = await getSmallSiteData();
   return withSiteContentDefaults(siteContent);
 }
 
 /** Lightweight course catalog for listing pages. */
 export async function getCourseCatalog(): Promise<Course[]> {
-  const { courses } = await getPublicSiteData();
-  return toCourseCatalog(courses);
+  return getCachedCourseCatalog();
 }
 
 /** Catalog entry for a course page, matching current or former slugs. */
@@ -216,7 +298,7 @@ export async function findCatalogCourse(slug: string): Promise<Course | undefine
 
 /** Published blog posts, newest first. */
 export async function getBlogPosts(): Promise<BlogPost[]> {
-  const { blogPosts } = await getPublicSiteData();
+  const { blogPosts } = await getSmallSiteData();
   return [...blogPosts].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
 }
 
