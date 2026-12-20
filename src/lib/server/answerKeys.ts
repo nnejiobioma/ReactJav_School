@@ -9,6 +9,7 @@ import { CLAUDE_CBT_ANSWER_KEY, CLAUDE_QUIZ_ANSWER_KEY } from './claudeAnswerKey
 import { AI_SKILLS_CBT_ANSWER_KEY, AI_SKILLS_QUIZ_ANSWER_KEY } from './aiSkillsAnswerKeys';
 import { AI_PRO_CBT_ANSWER_KEY, AI_PRO_QUIZ_ANSWER_KEY } from './aiProAnswerKeys';
 import { AI_CAREER_CBT_ANSWER_KEY, AI_CAREER_QUIZ_ANSWER_KEY } from './aiCareerAnswerKeys';
+import { AI_ROLES_CBT_ANSWER_KEY, AI_ROLES_QUIZ_ANSWER_KEY } from './aiRolesAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4248,6 +4249,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...AI_SKILLS_QUIZ_ANSWER_KEY,
   ...AI_PRO_QUIZ_ANSWER_KEY,
   ...AI_CAREER_QUIZ_ANSWER_KEY,
+  ...AI_ROLES_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7127,4 +7129,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...AI_SKILLS_CBT_ANSWER_KEY,
   ...AI_PRO_CBT_ANSWER_KEY,
   ...AI_CAREER_CBT_ANSWER_KEY,
+  ...AI_ROLES_CBT_ANSWER_KEY,
 };
