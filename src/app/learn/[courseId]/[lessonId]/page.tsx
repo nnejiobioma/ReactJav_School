@@ -943,7 +943,8 @@ export default function CoursePlayerPage() {
                   </span>
                   {questionSentFor === currentLesson.id && (
                     <p role="status" style={{ fontSize: '0.8rem', color: 'var(--accent-green, #16a34a)', margin: '0.35rem 0 0' }}>
-                      Your question has been sent. An instructor will answer it here.
+                      Your question has been sent. An instructor will answer it here, and we will email you the
+                      answer. If you can&apos;t find our email, check your spam or junk folder.
                     </p>
                   )}
                 </div>
@@ -1300,6 +1301,10 @@ export default function CoursePlayerPage() {
                     lineHeight: 1.5,
                   }}
                 />
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.5rem 0 0', lineHeight: 1.5 }}>
+                  We will email you when an instructor answers. If you can&apos;t find our email in your inbox, please
+                  check your spam or junk folder.
+                </p>
               </div>
               {questionError && (
                 <p role="alert" style={{ color: 'var(--accent-red, #dc2626)', fontSize: '0.85rem', margin: '0 0 1rem' }}>
