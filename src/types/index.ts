@@ -182,6 +182,32 @@ export interface Section {
   lessons?: Lesson[];
 }
 
+/** A student's question on a lesson, as everyone on the lesson sees it. */
+export interface LessonQuestion {
+  id: string;
+  course_id: string;
+  course_title: string;
+  lesson_id: string;
+  lesson_title: string;
+  user_name: string;
+  user_avatar?: string;
+  role?: string;
+  question: string;
+  asked_at: string;
+  answer?: string;
+  answered_by?: string;
+  answered_at?: string;
+}
+
+/** A question as instructors and admins see it on the Questions page. */
+export interface ManagedLessonQuestion extends LessonQuestion {
+  /** Empty for questions asked before askers' emails were recorded */
+  user_email: string;
+  /** Set once the student has been emailed the answer */
+  answer_emailed_at?: string;
+}
+
+/** Old shape: questions used to be stored on each lesson (now only read when moving them over). */
 export interface LessonQaItem {
   id: string;
   user_name: string;

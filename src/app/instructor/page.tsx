@@ -10,6 +10,7 @@ import {
   Star, 
   Edit3, 
   ExternalLink, 
+  MessageSquare,
   Sparkles,
   Layers,
   ArrowRight,
@@ -29,6 +30,7 @@ import { AcademyTrack, ACADEMY_TRACKS } from '@/data/academyTracks';
 import { LocalDataService } from '@/lib/supabase/client';
 import '@/lib/courseContent'; // full course content (lessons, quizzes)
 import { formatCurrency } from '@/lib/utils';
+import { fetchManagedQuestions } from '@/lib/questionsClient';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';
 import AccessGuard from '@/components/auth/AccessGuard';
 import RichContentEditor, { compressImageFileToDataUrl } from '@/components/common/RichContentEditor';
@@ -74,6 +76,14 @@ export default function InstructorDashboardPage() {
     const studentList = allProfiles.filter((p) => p.role === 'student' || !p.role);
     setStudents(studentList);
   };
+
+  // Unanswered student questions, shown on the "Student questions" button
+  const [unansweredQuestions, setUnansweredQuestions] = useState(0);
+  useEffect(() => {
+    fetchManagedQuestions().then((res) => {
+      if (res.ok) setUnansweredQuestions(res.questions.filter((q) => !q.answer).length);
+    });
+  }, []);
 
   useEffect(() => {
     loadAllData();
@@ -219,6 +229,15 @@ export default function InstructorDashboardPage() {
           </div>
 
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <Link href="/instructor/questions" className="btn btn-secondary" style={{ gap: '0.45rem' }} data-testid="questions-link">
+              <MessageSquare size={18} />
+              <span>Student questions</span>
+              {unansweredQuestions > 0 && (
+                <span className="badge badge-red" style={{ fontSize: '0.75rem' }} aria-label={`${unansweredQuestions} unanswered`}>
+                  {unansweredQuestions}
+                </span>
+              )}
+            </Link>
             <button
               onClick={() => setShowCreateModal(true)}
               className="btn btn-primary"
