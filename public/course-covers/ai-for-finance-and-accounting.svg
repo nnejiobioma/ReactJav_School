@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">An invoice with a highlighted total, a spreadsheet grid with a rising chart, coins and a shield with a tick</title>
+  <style>
+    .tw { animation: tw 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .fl { animation: fl 5s ease-in-out infinite; }
+    .fl2 { animation: fl 6s ease-in-out infinite; animation-delay: -2s; }
+    @keyframes tw { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+    @keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .tw, .fl, .fl2 { animation: none; } }
+  </style>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecf6ff"/><stop offset="1" stop-color="#f2fbef"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="410" cy="240" rx="320" ry="190" fill="#cfe6ff"/>
+  <!-- Invoice -->
+  <g class="fl"><rect x="130" y="90" width="210" height="280" rx="14" fill="#ffffff"/>
+  <rect x="152" y="114" width="90" height="12" rx="6" fill="#1d2440"/><rect x="152" y="138" width="60" height="8" rx="4" fill="#9aa5bd"/>
+  <rect x="152" y="176" width="166" height="8" rx="4" fill="#c9d3ee"/><rect x="152" y="198" width="166" height="8" rx="4" fill="#c9d3ee"/>
+  <rect x="152" y="220" width="166" height="8" rx="4" fill="#c9d3ee"/><rect x="152" y="242" width="120" height="8" rx="4" fill="#c9d3ee"/>
+  <rect x="146" y="290" width="178" height="40" rx="10" fill="#dcfce7" stroke="#22a06b" stroke-width="3"/><rect x="160" y="305" width="70" height="10" rx="5" fill="#15803d"/><rect x="258" y="303" width="52" height="14" rx="6" fill="#15803d"/></g>
+  <!-- Spreadsheet and chart -->
+  <rect x="380" y="110" width="290" height="230" rx="16" fill="#ffffff"/>
+  <g stroke="#e2e8f0" stroke-width="2"><path d="M380 150 H670 M380 190 H670 M380 230 H670 M380 270 H670 M380 310 H670"/><path d="M450 110 V340 M520 110 V340 M590 110 V340"/></g>
+  <rect x="380" y="110" width="290" height="40" rx="16" fill="#2952cc"/><rect x="380" y="130" width="290" height="20" fill="#2952cc"/>
+  <path d="M410 300 L480 270 L540 280 L600 220 L650 180" fill="none" stroke="#f5a524" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="650" cy="180" r="9" fill="#f5a524"/>
+  <!-- Coins -->
+  <g class="fl2"><ellipse cx="430" cy="392" rx="40" ry="12" fill="#d97706"/><rect x="390" y="370" width="80" height="22" fill="#f5a524"/><ellipse cx="430" cy="370" rx="40" ry="12" fill="#fbbf24"/>
+  <ellipse cx="520" cy="392" rx="40" ry="12" fill="#d97706"/><rect x="480" y="360" width="80" height="32" fill="#f5a524"/><ellipse cx="520" cy="360" rx="40" ry="12" fill="#fbbf24"/></g>
+  <!-- Shield -->
+  <g transform="translate(640 330)"><g class="fl"><path d="M0 -50 L44 -34 V4 Q44 40 0 58 Q-44 40 -44 4 V-34 Z" fill="#22a06b"/><path d="M-8 4 L-2 10 L9 -3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <path class="tw" style="animation-delay:0s" d="M90 70 Q90 82.0 102.0 82.0 Q90 82.0 90 94 Q90 82.0 78.0 82.0 Q90 82.0 90 70 Z" fill="#2952cc"/>
+  <path class="tw" style="animation-delay:1.0s" d="M720 80 Q720 90.0 730.0 90.0 Q720 90.0 720 100 Q720 90.0 710.0 90.0 Q720 90.0 720 80 Z" fill="#22a06b"/>
+  <path class="tw" style="animation-delay:2.2s" d="M560 70 Q560 78.0 568.0 78.0 Q560 78.0 560 86 Q560 78.0 552.0 78.0 Q560 78.0 560 70 Z" fill="#f5a524"/>
+</svg>

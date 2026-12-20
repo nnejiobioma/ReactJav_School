@@ -3,6 +3,7 @@ import { CLAUDE_CBT_EXAMS } from './courses/claudeExams';
 import { AI_SKILLS_CBT_EXAMS } from './courses/aiSkillsExams';
 import { AI_PRO_CBT_EXAMS } from './courses/aiProExams';
 import { AI_CAREER_CBT_EXAMS } from './courses/aiCareerExams';
+import { AI_ROLES_CBT_EXAMS } from './courses/aiRolesExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9600,6 +9601,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...AI_SKILLS_CBT_EXAMS,
   ...AI_PRO_CBT_EXAMS,
   ...AI_CAREER_CBT_EXAMS,
+  ...AI_ROLES_CBT_EXAMS,
 ];
 
 // ==========================================

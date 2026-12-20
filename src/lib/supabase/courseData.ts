@@ -18,6 +18,11 @@ import { AI_JOB_SEEKERS_COURSE } from './courses/aiJobSeekers';
 import { AI_SECURITY_COURSE } from './courses/aiSecurity';
 import { AI_EVALS_COURSE } from './courses/aiEvals';
 import { NOCODE_AUTOMATION_COURSE } from './courses/nocodeAutomation';
+import { AI_CUSTOMER_SERVICE_COURSE } from './courses/aiCustomerService';
+import { AI_HR_RECRUITMENT_COURSE } from './courses/aiHrRecruitment';
+import { AI_FINANCE_ACCOUNTING_COURSE } from './courses/aiFinanceAccounting';
+import { VOICE_AI_AGENTS_COURSE } from './courses/voiceAiAgents';
+import { OPEN_MODELS_COURSE } from './courses/openModels';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87260,4 +87265,9 @@ The key is given when the container **starts**, not when the image is built: \`d
   AI_SECURITY_COURSE,
   AI_EVALS_COURSE,
   NOCODE_AUTOMATION_COURSE,
+  AI_CUSTOMER_SERVICE_COURSE,
+  AI_HR_RECRUITMENT_COURSE,
+  AI_FINANCE_ACCOUNTING_COURSE,
+  VOICE_AI_AGENTS_COURSE,
+  OPEN_MODELS_COURSE,
 ];
