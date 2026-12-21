@@ -105,25 +105,16 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     items: [
       {
         id: 't_1',
-        name: 'Amara Okafor',
-        role: 'AI Data Trainer & RLHF Specialist',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
         quote: 'The AI Prompting and Data Annotation course taught me the exact RLHF rubrics and golden response standards needed to pass international AI trainer assessments.',
         outcome: 'AI Prompting & Data Annotation',
       },
       {
         id: 't_2',
-        name: 'Tariq Mansour',
-        role: 'AI Operations Lead at FinTech Alliance',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
         quote: 'Starting with AI Basics gave me the confidence to automate our team’s research workflows and cut reporting time in half within three weeks.',
         outcome: 'AI Basics - Getting Started with AI',
       },
       {
         id: 't_3',
-        name: 'Zainab Bello',
-        role: 'Applied LLM Specialist at EdTech Global',
-        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80',
         quote: 'Intro to Large Language Models demystified tokenization, embeddings, and RAG so clearly that I now lead our internal AI assistant initiatives.',
         outcome: 'Intro to Large Language Models - LLM',
       },

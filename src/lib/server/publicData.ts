@@ -194,7 +194,31 @@ function buildPublicSiteData(stored: StoredSiteData, keys: SiteDataKey[]): Publi
   // built-in courses ship without quiz answers; the server fills in all three
   if (keys.includes('courses')) courses = withBuiltInLessonText(withQuizAnswers(withNewerBuiltInCourses(courses)));
 
+  if (keys.includes('siteContent')) siteContent = withStatementOnlyTestimonials(siteContent);
+
   return { siteContent, tracks, courses, blogPosts };
+}
+
+/**
+ * Testimonial cards show only the statement and course label. Names, job titles
+ * and photos saved in older content are dropped here, so they never reach a page.
+ */
+function withStatementOnlyTestimonials(siteContent: any) {
+  const items = siteContent?.testimonials?.items;
+  if (!Array.isArray(items)) return siteContent;
+  return {
+    ...siteContent,
+    testimonials: {
+      ...siteContent.testimonials,
+      items: items
+        .filter((item: any) => item && typeof item.quote === 'string' && item.quote.trim())
+        .map((item: any, index: number) => ({
+          id: String(item.id || `t_${index + 1}`),
+          quote: item.quote,
+          outcome: typeof item.outcome === 'string' ? item.outcome : '',
+        })),
+    },
+  };
 }
 
 type SmallSiteData = Pick<PublicSiteData, 'siteContent' | 'tracks' | 'blogPosts'>;

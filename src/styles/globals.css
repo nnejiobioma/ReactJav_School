@@ -994,3 +994,8 @@ select:focus-visible {
   align-items: flex-start !important;
   align-items: safe center !important;
 }
+
+/* Home page statement slider: swipeable, without a visible scrollbar */
+.statement-slider-track::-webkit-scrollbar {
+  display: none;
+}

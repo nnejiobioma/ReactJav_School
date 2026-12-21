@@ -608,11 +608,14 @@ export interface SiteDirectTutoringContent {
 
 export interface SiteTestimonialItem {
   id: string;
-  name: string;
-  role: string;
-  avatar: string;
+  /** The statement shown on the card. */
   quote: string;
+  /** Course label shown above the statement. */
   outcome: string;
+  /** Old fields: no longer shown, and removed before content reaches a page. */
+  name?: string;
+  role?: string;
+  avatar?: string;
 }
 
 export interface SiteTestimonialsContent {
