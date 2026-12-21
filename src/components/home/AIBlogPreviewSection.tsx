@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Clock, Sparkles } from 'lucide-react';
 import { BlogPost } from '@/types';
 
-/** Latest posts, passed in from the server-rendered home page. */
+/** Today's blog picks (new posts first, then a daily rotation), passed in from the server-rendered home page. */
 export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
 
   if (posts.length === 0) return null;
