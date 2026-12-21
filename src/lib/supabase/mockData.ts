@@ -1,3 +1,4 @@
+import { ACADEMY_AUTHOR } from '@/lib/academyByline';
 import { Course, Profile, CBTExam, CBTAttempt, SubscriptionPlan, IntranetAccessRequest } from '@/types';
 import { CLAUDE_CBT_EXAMS } from './courses/claudeExams';
 import { AI_SKILLS_CBT_EXAMS } from './courses/aiSkillsExams';
@@ -10,10 +11,10 @@ import { AI_SECTOR_CBT_EXAMS } from './courses/aiSectorExams';
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
   email: 'faculty@reactjav.io',
-  full_name: 'Dr. Elena Chen',
-  avatar_url: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
+  full_name: ACADEMY_AUTHOR.name,
+  avatar_url: ACADEMY_AUTHOR.avatar,
   role: 'instructor',
-  bio: 'Principal AI Research Scientist & Lead Faculty with 12+ years of experience in Large Language Models, RLHF Data Alignment, and Applied AI Systems.',
+  bio: 'Courses written and maintained by the ReactJav team.',
   created_at: '2025-11-01T08:00:00Z',
   subscription_status: 'active',
   subscription_plan: 'lifetime',
