@@ -26,9 +26,33 @@ const paragraphStyle: React.CSSProperties = {
   lineHeight: 1.8,
 };
 
-/** Renders **bold** and `code` inside a line of article text. */
+/** A whole block that is just a picture: ![caption](src) */
+const IMAGE_BLOCK = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+/** [text](link) inside a line */
+const LINK = /^\[([^\]]+)\]\(([^)\s]+)\)$/;
+/** Only web links and links within this site are made clickable. */
+const safeHref = (href: string) => (/^https?:\/\//i.test(href) || /^\/(?!\/)/.test(href) ? href : null);
+const safeImageSrc = (src: string) => (/^https?:\/\//i.test(src) || /^\/(?!\/)/.test(src) ? src : null);
+
+/** Renders **bold**, `code` and [links](https://...) inside a line of article text. */
 function renderInline(text: string): React.ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
+    const link = part.match(LINK);
+    if (link) {
+      const href = safeHref(link[2]);
+      if (!href) return <React.Fragment key={i}>{link[1]}</React.Fragment>;
+      const external = /^https?:/i.test(href);
+      return (
+        <a
+          key={i}
+          href={href}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          style={{ color: 'var(--blog-accent-cyan)', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+        >
+          {link[1]}
+        </a>
+      );
+    }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
         <strong key={i} style={{ color: 'var(--blog-text)', fontWeight: 700 }}>
@@ -143,6 +167,33 @@ export default function AIBlogArticlePage({
         >
           {trimmed.replace('### ', '')}
         </h2>
+      );
+    }
+    const image = trimmed.match(IMAGE_BLOCK);
+    if (image) {
+      const src = safeImageSrc(image[2]);
+      if (!src) return null;
+      return (
+        <figure key={idx} style={{ margin: '1.75rem 0' }}>
+          <img
+            src={src}
+            alt={image[1]}
+            loading="lazy"
+            style={{
+              width: '100%',
+              height: 'auto',
+              display: 'block',
+              borderRadius: '0.6rem',
+              border: '1px solid var(--blog-border)',
+              background: 'var(--blog-surface)',
+            }}
+          />
+          {image[1] && (
+            <figcaption style={{ fontSize: '0.85rem', color: 'var(--blog-text-muted)', marginTop: '0.5rem', lineHeight: 1.5 }}>
+              {image[1]}
+            </figcaption>
+          )}
+        </figure>
       );
     }
     // Lines that each start with "1." or "-" form a list; anything before them stays a paragraph

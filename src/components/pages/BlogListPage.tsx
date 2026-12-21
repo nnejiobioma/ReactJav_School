@@ -20,6 +20,7 @@ import {
   Code2,
   ShieldCheck,
   Briefcase,
+  Rocket,
   Send,
 } from 'lucide-react';
 import { ACADEMY_AUTHOR, isSampleAuthor } from '@/lib/academyByline';
@@ -242,6 +243,8 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
         return <ShieldCheck size={13} color="var(--primary)" />;
       case 'AI Jobs & Careers':
         return <Briefcase size={13} color="var(--warning)" />;
+      case 'AI Products & Tools':
+        return <Rocket size={13} color="var(--blog-accent-emerald)" />;
       default:
         return <Terminal size={13} color="var(--blog-accent-cyan)" />;
     }

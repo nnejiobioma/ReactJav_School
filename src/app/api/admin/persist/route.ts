@@ -9,6 +9,7 @@ import { INITIAL_COURSES } from '@/lib/supabase/courseData';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import { BlogPost, Course, Profile } from '@/types';
 import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
+import { isLaterBuiltInPost, visibleBlogPosts, withLaterBuiltInPosts } from '@/lib/blogPostsMerge';
 import { AcademyTrack } from '@/data/academyTracks';
 import { toValidUuid } from '@/lib/utils';
 import { isFinalTestPassLessonId } from '@/lib/finalTestPass';
@@ -835,6 +836,8 @@ async function decideAccessRequest(caller: Caller, data: any, supabase: Supabase
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isHttpUrl = (v: unknown) => typeof v === 'string' && /^https?:\/\//i.test(v);
+/** An http(s) link, or a picture on this site such as /blog-images/x.svg. */
+const isImageUrl = (v: unknown) => isHttpUrl(v) || (typeof v === 'string' && /^\/(?!\/)[\w\-./]+$/.test(v));
 const isStringList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === 'string');
 
 /** Checks a blog post's shape; returns an error message, or null if it is valid. */
@@ -848,7 +851,7 @@ function blogPostProblem(p: any): string | null {
   if (!p.title.trim() || p.title.length > 300) return 'Invalid title.';
   if (p.content.length > 200_000) return 'Post is too long.';
   if (!isStringList(p.tldr) || !isStringList(p.tags) || !isStringList(p.related_course_slugs)) return 'Invalid lists.';
-  if (!isHttpUrl(p.thumbnail_url) || !isHttpUrl(p.author_avatar)) return 'Images must be http(s) links.';
+  if (!isImageUrl(p.thumbnail_url) || !isImageUrl(p.author_avatar)) return 'Images must be http(s) links or pictures on this site.';
   if (p.code_snippet !== undefined && (typeof p.code_snippet?.code !== 'string' || p.code_snippet.code.length > 50_000)) {
     return 'Invalid code snippet.';
   }
@@ -857,7 +860,8 @@ function blogPostProblem(p: any): string | null {
 
 async function readBlogPosts(supabase: SupabaseClient | null): Promise<BlogPost[]> {
   const fromDb = await readSiteData(supabase, 'blogPosts');
-  return Array.isArray(fromDb) ? fromDb : readJsonFile<BlogPost[]>(BLOG_POSTS_FILE, INITIAL_BLOG_POSTS);
+  // Built-in posts added later are included, so saving keeps them
+  return withLaterBuiltInPosts(Array.isArray(fromDb) ? fromDb : readJsonFile<BlogPost[]>(BLOG_POSTS_FILE, INITIAL_BLOG_POSTS));
 }
 
 async function writeBlogPosts(supabase: SupabaseClient | null, posts: BlogPost[]) {
@@ -878,15 +882,18 @@ async function saveBlogPost(data: any, supabase: SupabaseClient | null) {
   else posts.unshift(data);
   const success = await writeBlogPosts(supabase, posts);
   if (!success) return NextResponse.json({ error: 'Could not save the post.' }, { status: 500 });
-  return NextResponse.json({ success, type: 'blogPost', postId: data.id, blogPosts: posts });
+  return NextResponse.json({ success, type: 'blogPost', postId: data.id, blogPosts: visibleBlogPosts(posts) });
 }
 
 async function deleteBlogPost(data: any, supabase: SupabaseClient | null) {
   if (typeof data?.id !== 'string') return NextResponse.json({ error: 'Invalid post id.' }, { status: 400 });
-  const posts = (await readBlogPosts(supabase)).filter((p) => p.id !== data.id);
+  // A built-in post added later is kept but hidden, so it isn't added back
+  const posts = isLaterBuiltInPost(data.id)
+    ? (await readBlogPosts(supabase)).map((p) => (p.id === data.id ? { ...p, is_hidden: true } : p))
+    : (await readBlogPosts(supabase)).filter((p) => p.id !== data.id);
   const success = await writeBlogPosts(supabase, posts);
   if (!success) return NextResponse.json({ error: 'Could not delete the post.' }, { status: 500 });
-  return NextResponse.json({ success, type: 'blogPostDelete', postId: data.id, blogPosts: posts });
+  return NextResponse.json({ success, type: 'blogPostDelete', postId: data.id, blogPosts: visibleBlogPosts(posts) });
 }
 
 /** Saves that change what public pages show. */
