@@ -254,6 +254,13 @@ table {
   z-index: 1;
 }
 
+/* A container is its own layer (z-index 1), which would keep a pop-up opened
+   inside it under the sticky top menu bar. While it holds an open pop-up it
+   stops being a layer, so the pop-up covers the whole page, menu bar included. */
+.container:has(.modal-overlay) {
+  z-index: auto;
+}
+
 /* Typography Utilities */
 h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
