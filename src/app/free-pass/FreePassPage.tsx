@@ -18,7 +18,7 @@ import {
 import { LocalDataService } from '@/lib/supabase/client';
 import { FREE_PASS_PATH, formatOfferDate } from '@/lib/freePass';
 import { feedbackHref } from '@/lib/feedback';
-import FreePassIllustration from '@/components/freePass/FreePassIllustration';
+import { FreePassArtLink } from '@/components/freePass/FreePassIllustration';
 import { useFreePass } from '@/components/freePass/useFreePass';
 import styles from '@/components/freePass/freePass.module.css';
 
@@ -179,10 +179,10 @@ export default function FreePassPage() {
             </span>
           </div>
         </div>
-        <FreePassIllustration className={styles.bannerArt} />
+        <FreePassArtLink href="#claim" label="Go to your free pass" className={styles.bannerArt} svgClassName={styles.artSvg} />
       </section>
 
-      <section className={styles.card} style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }} aria-live="polite">
+      <section id="claim" className={styles.card} style={{ padding: 'clamp(1.25rem, 3vw, 2rem)', scrollMarginTop: '6rem' }} aria-live="polite">
         {panel}
       </section>
 
