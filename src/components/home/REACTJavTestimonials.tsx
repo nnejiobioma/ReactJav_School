@@ -49,9 +49,9 @@ export default function REACTJavTestimonials({ content }: REACTJavTestimonialsPr
         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
         gap: '1.5rem',
       }}>
-        {data.items.map((story) => (
+        {data.items.map((story, index) => (
           <div
-            key={story.id || story.name}
+            key={story.id || index}
             className="glass-card"
             style={{
               padding: '1.75rem',
@@ -90,49 +90,10 @@ export default function REACTJavTestimonials({ content }: REACTJavTestimonialsPr
                 color: 'var(--text-primary)',
                 lineHeight: 1.6,
                 fontStyle: 'italic',
-                marginBottom: '1.5rem',
+                margin: 0,
               }}>
                 "{story.quote}"
               </p>
-            </div>
-
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.85rem',
-              paddingTop: '1rem',
-              borderTop: '1px solid var(--border-subtle)',
-            }}>
-              <img
-                src={story.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
-                alt={story.name}
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: '2px solid var(--primary)',
-                }}
-              />
-              <div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                  {story.name}
-                </h4>
-                <p style={{
-                  fontSize: '0.8125rem',
-                  color: 'var(--text-secondary)',
-                  fontWeight: 600,
-                  margin: '0.15rem 0',
-                }}>
-                  {story.role}
-                </p>
-                <span style={{
-                  fontSize: '0.8125rem',
-                  color: 'var(--text-muted)',
-                }}>
-                  Outcome: {story.outcome}
-                </span>
-              </div>
             </div>
           </div>
         ))}
