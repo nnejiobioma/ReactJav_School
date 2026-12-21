@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Save, RotateCcw, Check, Sparkles, AlertCircle } from 'lucide-react';
+import { X, Save, RotateCcw, Check, Sparkles, AlertCircle, Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react';
 import { SiteContentConfig } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 
@@ -47,6 +47,37 @@ export default function AdminSectionEditorModal({
     });
   };
 
+  /** Most statement cards the home page slider shows. */
+  const MAX_STATEMENTS = 12;
+
+  const addStatement = () => {
+    setFormData((prev: any) => {
+      const items = Array.isArray(prev.items) ? [...prev.items] : [];
+      if (items.length >= MAX_STATEMENTS) return prev;
+      items.push({ id: `t_${Date.now().toString(36)}`, quote: '', outcome: '' });
+      return { ...prev, items };
+    });
+  };
+
+  const removeStatement = (index: number) => {
+    const item = Array.isArray(formData.items) ? formData.items[index] : null;
+    if (item?.quote?.trim() && !confirm('Remove this statement? It disappears from the home page when you save.')) return;
+    setFormData((prev: any) => ({
+      ...prev,
+      items: (Array.isArray(prev.items) ? prev.items : []).filter((_: any, i: number) => i !== index),
+    }));
+  };
+
+  const moveStatement = (index: number, step: -1 | 1) => {
+    setFormData((prev: any) => {
+      const items = Array.isArray(prev.items) ? [...prev.items] : [];
+      const target = index + step;
+      if (target < 0 || target >= items.length) return prev;
+      [items[index], items[target]] = [items[target], items[index]];
+      return { ...prev, items };
+    });
+  };
+
   const handleBulletsTextareaChange = (field: string, text: string) => {
     const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
     setFormData((prev: any) => ({
@@ -57,7 +88,21 @@ export default function AdminSectionEditorModal({
 
   const handleSave = () => {
     if (!sectionKey) return;
-    LocalDataService.updateSiteSection(sectionKey, formData);
+    let data = formData;
+    if (sectionKey === 'testimonials' && Array.isArray(formData.items)) {
+      // Blank cards are left out; only the statement and course label are kept.
+      data = {
+        ...formData,
+        items: formData.items
+          .filter((item: any) => item?.quote?.trim())
+          .map((item: any, i: number) => ({
+            id: item.id || `t_${i + 1}`,
+            quote: item.quote.trim(),
+            outcome: (item.outcome || '').trim(),
+          })),
+      };
+    }
+    LocalDataService.updateSiteSection(sectionKey, data);
     showToast('Section saved successfully! Live changes applied.');
     if (onSaved) onSaved();
     setTimeout(() => {
@@ -811,26 +856,86 @@ export default function AdminSectionEditorModal({
                           border: '1px solid var(--border-subtle)',
                         }}
                       >
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                          <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
+                            Statement {idx + 1}
+                          </span>
+                          <div style={{ display: 'flex', gap: '0.35rem' }}>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => moveStatement(idx, -1)}
+                              disabled={idx === 0}
+                              aria-label={`Move statement ${idx + 1} up`}
+                              title="Move up"
+                            >
+                              <ArrowUp size={14} aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => moveStatement(idx, 1)}
+                              disabled={idx === formData.items.length - 1}
+                              aria-label={`Move statement ${idx + 1} down`}
+                              title="Move down"
+                            >
+                              <ArrowDown size={14} aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => removeStatement(idx)}
+                              aria-label={`Remove statement ${idx + 1}`}
+                              title="Remove"
+                              style={{ color: 'var(--danger, #dc2626)' }}
+                            >
+                              <Trash2 size={14} aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
                         <div style={{ marginBottom: '0.5rem' }}>
-                          <label className="form-label">Statement</label>
+                          <label className="form-label" htmlFor={`statement-${idx}`}>Statement</label>
                           <textarea
+                            id={`statement-${idx}`}
                             className="form-input"
-                            rows={2}
+                            rows={3}
+                            maxLength={400}
+                            placeholder="What the learner said, for example: This course helped me..."
                             value={item.quote || ''}
                             onChange={(e) => handleNestedArrayChange('items', idx, 'quote', e.target.value)}
                           />
                         </div>
                         <div>
-                          <label className="form-label">Course label</label>
+                          <label className="form-label" htmlFor={`statement-label-${idx}`}>Course label</label>
                           <input
+                            id={`statement-label-${idx}`}
                             type="text"
                             className="form-input"
+                            maxLength={80}
+                            placeholder="For example: AI Basics - Getting Started with AI"
                             value={item.outcome || ''}
                             onChange={(e) => handleNestedArrayChange('items', idx, 'outcome', e.target.value)}
                           />
                         </div>
                       </div>
                     ))}
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.85rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={addStatement}
+                    disabled={Array.isArray(formData.items) && formData.items.length >= MAX_STATEMENTS}
+                    style={{ gap: '0.35rem' }}
+                  >
+                    <Plus size={14} aria-hidden="true" />
+                    Add statement
+                  </button>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
+                    {Array.isArray(formData.items) && formData.items.length >= MAX_STATEMENTS
+                      ? `Up to ${MAX_STATEMENTS} statements.`
+                      : 'Blank statements are left out when you save. The order here is the slider order.'}
+                  </span>
                 </div>
               </div>
             </>
