@@ -797,7 +797,7 @@ export default function AdminSectionEditorModal({
 
               <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '1rem' }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', display: 'block', marginBottom: '0.75rem' }}>
-                  Learner Testimonial Cards
+                  Statement Cards (no names or photos are shown)
                 </span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {Array.isArray(formData.items) &&
@@ -811,28 +811,8 @@ export default function AdminSectionEditorModal({
                           border: '1px solid var(--border-subtle)',
                         }}
                       >
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                          <div>
-                            <label className="form-label">Student Name</label>
-                            <input
-                              type="text"
-                              className="form-input"
-                              value={item.name || ''}
-                              onChange={(e) => handleNestedArrayChange('items', idx, 'name', e.target.value)}
-                            />
-                          </div>
-                          <div>
-                            <label className="form-label">Career Role / Company</label>
-                            <input
-                              type="text"
-                              className="form-input"
-                              value={item.role || ''}
-                              onChange={(e) => handleNestedArrayChange('items', idx, 'role', e.target.value)}
-                            />
-                          </div>
-                        </div>
                         <div style={{ marginBottom: '0.5rem' }}>
-                          <label className="form-label">Quote / Review</label>
+                          <label className="form-label">Statement</label>
                           <textarea
                             className="form-input"
                             rows={2}
@@ -841,7 +821,7 @@ export default function AdminSectionEditorModal({
                           />
                         </div>
                         <div>
-                          <label className="form-label">Outcome / Track Tag</label>
+                          <label className="form-label">Course label</label>
                           <input
                             type="text"
                             className="form-input"
