@@ -28,6 +28,8 @@ import { INITIAL_BLOG_POSTS } from '@/data/blogPosts';
 import { toValidUuid } from '@/lib/utils';
 import { finalTestPassLessonId } from '@/lib/finalTestPass';
 import { PASS_PLANS, isPassPlanId, PassPlanId, accessEndsAt, isLiveApprovalAt, isSingleCourseRequest } from '@/lib/passes';
+import { FREE_PASS_NAME, isFreePassRequest } from '@/lib/freePass';
+import type { FeedbackCategory, FeedbackItem } from '@/lib/feedback';
 import type { Auth as FirebaseAuth } from 'firebase/auth';
 
 /*
@@ -652,13 +654,115 @@ export class LocalDataService {
   }
 
   /** The student's current course pass, if any: the one that runs the longest. */
-  static getActivePass(user?: Profile | null): { plan: PassPlanId; name: string; expires_at: string } | null {
+  static getActivePass(user?: Profile | null): { plan: PassPlanId; name: string; expires_at: string; is_free: boolean } | null {
     const passes = this.getMyAccessRequests(user)
       .filter((r) => r.kind === 'subscription' && isPassPlanId(r.plan_id) && r.expires_at && this.isLiveApproval(r))
       .sort((a, b) => (b.expires_at || '').localeCompare(a.expires_at || ''));
     if (passes.length === 0) return null;
     const p = passes[0];
-    return { plan: p.plan_id as PassPlanId, name: PASS_PLANS[p.plan_id as PassPlanId].name, expires_at: p.expires_at! };
+    const isFree = isFreePassRequest(p);
+    return {
+      plan: p.plan_id as PassPlanId,
+      name: isFree ? FREE_PASS_NAME : PASS_PLANS[p.plan_id as PassPlanId].name,
+      expires_at: p.expires_at!,
+      is_free: isFree,
+    };
+  }
+
+  /** The student's free pass record, if they have ever claimed one. */
+  static getFreePassClaim(user?: Profile | null): IntranetAccessRequest | null {
+    return this.getMyAccessRequests(user).find((r) => isFreePassRequest(r)) || null;
+  }
+
+  /** A signed-in student claims the free 1-month pass; the server checks the offer and activates it straight away. */
+  static async claimFreePass(): Promise<{ success: boolean; message: string; request?: IntranetAccessRequest }> {
+    if (typeof window === 'undefined') return { success: false, message: 'Not available on the server.' };
+    const user = this.getCurrentUser();
+    if (!user || user.id === 'guest') return { success: false, message: 'Please sign in to claim your free pass.' };
+    try {
+      const res = await authedFetch('/api/admin/persist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'freePassClaim', data: {} }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.request) {
+        const message =
+          res.status === 401
+            ? 'Please sign in again. If you have just created your account, confirm your email address first, using the link we sent you.'
+            : body.error || 'We could not activate your pass. Please try again.';
+        return { success: false, message };
+      }
+      const request = body.request as IntranetAccessRequest;
+      this.saveIntranetRequests([request, ...this.getIntranetRequests().filter((r) => r.id !== request.id)]);
+      this.setCurrentUser({
+        ...user,
+        subscription_status: 'active',
+        subscription_plan: request.plan_id,
+        admin_granted: true,
+        granted_at: request.reviewed_at,
+        rejection_reason: undefined,
+      });
+      window.dispatchEvent(new Event('storage'));
+      return { success: true, message: 'Your free pass is active.', request };
+    } catch {
+      return { success: false, message: 'Network error: we could not activate your pass. Please try again.' };
+    }
+  }
+
+  /** Sends feedback ("Report a problem / Suggest an improvement") to the team. */
+  static async sendFeedback(payload: {
+    category: FeedbackCategory;
+    message: string;
+    rating?: number;
+    page?: string;
+    course_title?: string;
+    lesson_title?: string;
+  }): Promise<{ success: boolean; message: string }> {
+    try {
+      const res = await authedFetch('/api/admin/persist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'feedback', data: payload }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return {
+          success: false,
+          message: res.status === 401 ? 'Please sign in again, then send your feedback.' : body.error || 'We could not send your feedback. Please try again.',
+        };
+      }
+      return { success: true, message: 'Thank you! Your feedback has been sent to the team.' };
+    } catch {
+      return { success: false, message: 'Network error: we could not send your feedback. Please try again.' };
+    }
+  }
+
+  /** Admins: every piece of feedback, newest first. */
+  static async fetchFeedback(): Promise<{ items: FeedbackItem[]; error?: string }> {
+    try {
+      const res = await authedFetch('/api/admin/persist?scope=feedback');
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) return { items: [], error: body.error || `Could not load feedback (${res.status}).` };
+      return { items: Array.isArray(body.feedback) ? body.feedback : [] };
+    } catch {
+      return { items: [], error: 'Network error: could not load feedback.' };
+    }
+  }
+
+  /** Admins: mark feedback as dealt with (or new again). */
+  static async setFeedbackStatus(id: string, status: 'new' | 'done'): Promise<{ success: boolean; error?: string }> {
+    try {
+      const res = await authedFetch('/api/admin/persist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'feedbackStatus', data: { id, status } }),
+      });
+      const body = await res.json().catch(() => ({}));
+      return res.ok ? { success: true } : { success: false, error: body.error || 'The change was not saved.' };
+    } catch {
+      return { success: false, error: 'Network error: the change was not saved.' };
+    }
   }
 
   /** The student's most recent pass that has ended (to offer a renewal). */
@@ -1924,6 +2028,16 @@ export class LocalDataService {
     window.dispatchEvent(new CustomEvent('reactjav-site-content-updated', { detail: content }));
     // Persist to server disk
     this.persistToServer({ type: 'siteContent', data: content });
+  }
+
+  /** Admins: saves the free pass offer settings and waits for the server to confirm. */
+  static async saveFreePassOffer(offer: NonNullable<SiteContentConfig['free_pass']>): Promise<boolean> {
+    if (typeof window === 'undefined') return false;
+    const updated: SiteContentConfig = { ...this.getSiteContent(), free_pass: offer };
+    localStorage.setItem(STORAGE_KEYS.SITE_CONTENT, JSON.stringify(updated));
+    window.dispatchEvent(new CustomEvent('reactjav-site-content-updated', { detail: updated }));
+    const res = await this.persistToServer({ type: 'siteContent', data: updated });
+    return !!res && res.ok;
   }
 
   static updateSiteSection<K extends keyof SiteContentConfig>(

@@ -27,6 +27,7 @@ import { ENROLLMENTS_EVENT, LocalDataService } from '@/lib/supabase/client';
 import { formatCurrency, formatDuration } from '@/lib/utils';
 import AdminEditableSection from '@/components/admin/AdminEditableSection';
 import { PASS_PLANS } from '@/lib/passes';
+import { FreePassCallout } from '@/components/freePass/FreePassBanner';
 import RichContentRenderer from '@/components/common/RichContentRenderer';
 
 // Only instructors open the editor: its code, and the course's full content, load when they do
@@ -570,6 +571,12 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                       ? `Your ${activePass.name.toLowerCase()} runs until ${formatDay(activePass.expires_at)}. Enrol and start straight away.`
                       : 'Your pass starts once the registrar confirms your bank transfer.'}
                 </p>
+              )}
+
+              {!hasAccess && (
+                <div style={{ marginTop: '1rem' }}>
+                  <FreePassCallout context="course" />
+                </div>
               )}
 
               <ul

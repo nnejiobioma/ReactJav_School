@@ -52,6 +52,15 @@ import { preserveQuizAnswers, stripQuizAnswers, withQuizAnswers } from '@/lib/se
 import { withBuiltInLessonText, withNewerBuiltInCourses } from '@/lib/server/builtInCourses';
 import { sendAccessRequestEmail, sendStudentDecisionEmail, shouldEmailTeam, type AccessRequestForEmail } from '@/lib/server/accessRequestEmail';
 import { readQuestions, withoutLessonQuestions } from '@/lib/server/lessonQuestions';
+import {
+  FREE_PASS_NAME,
+  freePassClosedReason,
+  freePassesLeft,
+  isFreePassRequest,
+  withFreePassDefaults,
+  type FreePassOffer,
+} from '@/lib/freePass';
+import { addFeedback, readFeedback, sendFeedbackEmail, setFeedbackStatus } from '@/lib/server/feedback';
 
 /**
  * Site persistence API.
@@ -242,6 +251,24 @@ export async function GET(req: NextRequest) {
     // Course data is large, so it is only sent when asked for:
     // full content for lesson/course pages, the outline catalog for listings.
     if (scope === 'catalog') return jsonWithEtag(req, { courses: await getCourseCatalog() });
+    // The free pass offer: open or not, and how many are left (no names or emails)
+    if (scope === 'freePass') {
+      const service = getSupabaseServiceClient();
+      const [offer, list] = await Promise.all([readFreePassOffer(), readAccessRequests(service)]);
+      const claimed = list.filter(isFreePassRequest).length;
+      const closed = freePassClosedReason(offer, new Date().toISOString(), claimed);
+      return NextResponse.json(
+        { claimed, left: freePassesLeft(offer, claimed), open: !closed, closed_reason: closed, claim_until: offer.claim_until },
+        { headers: { 'Cache-Control': 'no-store' } }
+      );
+    }
+    // Learner feedback: admins only
+    if (scope === 'feedback') {
+      const caller = await getCaller(req);
+      if (!caller) return unauthorized();
+      if (!hasRoleAtLeast(caller, 'admin')) return forbidden();
+      return NextResponse.json({ feedback: await readFeedback(getSupabaseServiceClient()) });
+    }
     // One course (lesson pages and course editors). Paid lesson content only for
     // staff and students with access; quiz answers only for staff
     if (scope === 'course') {
@@ -834,6 +861,84 @@ async function decideAccessRequest(caller: Caller, data: any, supabase: Supabase
   return NextResponse.json({ success, type: 'accessDecision', request, profileUpdated });
 }
 
+// ==========================================
+// Free 1-month pass
+// ==========================================
+
+/** The free pass offer as an admin last saved it (part of the site content). */
+async function readFreePassOffer(): Promise<FreePassOffer> {
+  const { siteContent } = await loadPublicSiteData(['siteContent']);
+  return withFreePassDefaults((siteContent as any)?.free_pass);
+}
+
+const FREE_PASS_CLOSED_MESSAGE = {
+  off: 'The free pass offer is not running at the moment.',
+  ended: 'The free pass offer has ended.',
+  full: 'All the free passes have been claimed.',
+} as const;
+
+/**
+ * A signed-in student with a confirmed email claims the free 1-month pass. It
+ * works like an approved Monthly pass (every course, not tutoring), once per
+ * email address, while the offer is open. Who they are comes from their
+ * verified sign-in, never the request body.
+ */
+async function claimFreePass(caller: Caller, supabase: SupabaseClient | null, siteOrigin: string) {
+  if (hasRoleAtLeast(caller, 'instructor')) {
+    return NextResponse.json({ error: 'Staff accounts already open every course.' }, { status: 400 });
+  }
+  const email = caller.email.toLowerCase();
+  const [offer, list] = await Promise.all([readFreePassOffer(), readAccessRequests(supabase)]);
+  if (list.some((r) => isFreePassRequest(r) && (r.user_email || '').toLowerCase() === email)) {
+    return NextResponse.json({ error: 'You have already claimed your free pass. It can be used once per account.' }, { status: 409 });
+  }
+  const now = new Date().toISOString();
+  const closed = freePassClosedReason(offer, now, list.filter(isFreePassRequest).length);
+  if (closed) return NextResponse.json({ error: FREE_PASS_CLOSED_MESSAGE[closed] }, { status: 403 });
+
+  const profile = caller.profileRow;
+  const request: Record<string, any> = {
+    id: `req_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`,
+    kind: 'subscription',
+    user_id: caller.profileId || toValidUuid(caller.uid),
+    user_name: cleanText(profile?.full_name, 120) || email.split('@')[0],
+    user_email: email,
+    user_avatar: profile?.avatar_url || undefined,
+    plan_id: 'monthly',
+    plan_name: FREE_PASS_NAME,
+    amount_paid: 0,
+    payment_method: 'free_pass',
+    payment_reference: 'FREE-PASS',
+    payment_date: now,
+    status: 'active',
+    admin_granted: true,
+    reviewed_at: now,
+    reviewed_by: 'free-pass',
+    is_free_pass: true,
+    // One month from now, or from the end of a pass the student already has
+    expires_at: passExpiryOnApproval('monthly', now, list.filter((r) => (r.user_email || '').toLowerCase() === email)),
+  };
+  list.unshift(request);
+  if (!(await writeAccessRequests(supabase, list))) {
+    return NextResponse.json({ error: 'We could not activate your pass. Please try again.' }, { status: 500 });
+  }
+  await updateProfileByEmail(supabase, email, {
+    subscription_status: 'active',
+    subscription_plan: 'monthly',
+    payment_reference: 'FREE-PASS',
+    payment_date: now,
+    admin_granted: true,
+    granted_at: now,
+    granted_by: 'free-pass',
+    rejection_reason: null,
+  });
+  // Welcome email with the student guide, sent after the response
+  after(async () => {
+    await sendStudentDecisionEmail({ ...(request as AccessRequestForEmail), expires_at: request.expires_at }, 'approve', siteOrigin);
+  });
+  return NextResponse.json({ success: true, type: 'freePassClaim', request });
+}
+
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isHttpUrl = (v: unknown) => typeof v === 'string' && /^https?:\/\//i.test(v);
 /** An http(s) link, or a picture on this site such as /blog-images/x.svg. */
@@ -951,6 +1056,35 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
       return decideAccessRequest(caller, data, supabase, req.nextUrl.origin);
     }
     if (type === 'lesson_progress') return saveLessonProgress(caller, data, supabase);
+    if (type === 'freePassClaim') return claimFreePass(caller, supabase, req.nextUrl.origin);
+
+    // Learner feedback: anyone signed in may send it; admins mark it as dealt with
+    if (type === 'feedback') {
+      const mine = (await readAccessRequests(supabase)).filter(
+        (r) => (r.user_email || '').toLowerCase() === caller.email.toLowerCase()
+      );
+      const result = await addFeedback(
+        {
+          email: caller.email.toLowerCase(),
+          name: cleanText(caller.profileRow?.full_name, 120) || caller.email.split('@')[0],
+          hasFreePass: mine.some((r) => isFreePassRequest(r) && isLiveApproval(r, new Date().toISOString())),
+        },
+        data,
+        supabase
+      );
+      if (!result.ok) return NextResponse.json({ error: result.error }, { status: result.status });
+      const item = result.item;
+      after(async () => {
+        await sendFeedbackEmail(item, req.nextUrl.origin);
+      });
+      return NextResponse.json({ success: true, type: 'feedback', id: item.id });
+    }
+    if (type === 'feedbackStatus') {
+      if (!hasRoleAtLeast(caller, 'admin')) return forbidden();
+      const result = await setFeedbackStatus(data, supabase);
+      if (!result.ok) return NextResponse.json({ error: result.error }, { status: result.status });
+      return NextResponse.json({ success: true, type: 'feedbackStatus', item: result.item });
+    }
 
     // Course content: instructors and above
     if (type === 'course' || type === 'courses') {

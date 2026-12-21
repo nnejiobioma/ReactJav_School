@@ -20,6 +20,8 @@ export interface AccessRequestForEmail {
   amount_paid: number;
   payment_reference?: string;
   payment_date: string;
+  /** A free pass the student claimed (no payment) */
+  is_free_pass?: boolean;
 }
 
 const KIND_LABEL: Record<AccessRequestForEmail['kind'], string> = {
@@ -134,14 +136,16 @@ export function studentDecisionEmail(
   const approved = decision === 'approve';
 
   const subject = approved
-    ? isTutoring ? `Your tutoring request is approved: ${item}` : `Your access is approved: ${item}`
+    ? r.is_free_pass ? `Your ${item} is active` : isTutoring ? `Your tutoring request is approved: ${item}` : `Your access is approved: ${item}`
     : isTutoring ? `Update on your tutoring request: ${item}` : `We could not approve your payment: ${item}`;
-  const heading = approved ? 'You’re approved' : isTutoring ? 'About your tutoring request' : 'About your payment';
+  const heading = approved ? (r.is_free_pass ? 'Welcome to ReactJav AI Academy' : 'You’re approved') : isTutoring ? 'About your tutoring request' : 'About your payment';
 
   const paragraphs: string[] = approved
     ? [
         isTutoring
           ? `Good news: your tutoring request for ${item} has been approved.`
+          : r.is_free_pass
+            ? `Welcome! Your ${item} is now active. It gives you every course on the academy: lessons, quizzes, final tests and certificates.`
           : r.kind === 'subscription'
             ? `Good news: we have confirmed your payment, and your ${item} is now active. It gives you every course on the academy.`
             : `Good news: we have confirmed your payment, and your access to ${item} is now active.`,
@@ -149,6 +153,9 @@ export function studentDecisionEmail(
         'Sign in to ReactJav AI Academy to get started.',
         ...(guideUrl
           ? ['We have attached our student guide (PDF). It shows the features of the academy and how to use them: lessons, final tests, certificates, the code sandbox, live sessions and more.']
+          : []),
+        ...(r.is_free_pass
+          ? ['While you learn, please tell us what works and what needs fixing: use the Feedback button on any page of the site.']
           : []),
       ]
     : [
@@ -163,6 +170,8 @@ export function studentDecisionEmail(
 
   const rows: [string, string][] = isTutoring
     ? [['Request', item]]
+    : r.is_free_pass
+    ? [['For', item], ['Price', 'Free']]
     : [
         ['For', item],
         ['Amount', money(r.amount_paid)],

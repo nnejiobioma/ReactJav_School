@@ -96,6 +96,7 @@ export default function Footer() {
                 <h2 className={styles.heading}>Learning</h2>
                 <ul className={styles.links}>
                   <li><Link href="/subscribe" className="footer-link">Course passes</Link></li>
+                  <li><Link href="/free-pass" className="footer-link">Free 1-month pass</Link></li>
                   <li><Link href="/academy" className="footer-link">1-on-1 tutoring</Link></li>
                   <li><Link href="/live" className="footer-link">Live sessions</Link></li>
                   <li><Link href="/cbt" className="footer-link">Final tests</Link></li>
@@ -109,6 +110,7 @@ export default function Footer() {
                   <li><Link href="/about" className="footer-link">About us</Link></li>
                   <li><Link href="/blog" className="footer-link">Blog</Link></li>
                   <li><Link href="/contact" className="footer-link">Contact us</Link></li>
+                  <li><Link href="/feedback" className="footer-link">Send feedback</Link></li>
                 </ul>
               </nav>
             </div>

@@ -35,6 +35,8 @@ import StudentRecordModal from '@/components/student/StudentRecordModal';
 import LessonTabEditorModal, { LessonEditorSection } from '@/components/player/LessonTabEditorModal';
 import AIFoundationsAssessmentWorkspace from '@/components/course/AIFoundationsAssessmentWorkspace';
 import RichContentRenderer from '@/components/common/RichContentRenderer';
+import { FreePassCallout } from '@/components/freePass/FreePassBanner';
+import { feedbackHref } from '@/lib/feedback';
 
 export default function CoursePlayerPage() {
   const params = useParams();
@@ -343,6 +345,11 @@ export default function CoursePlayerPage() {
               <span>View all courses</span>
             </Link>
           </div>
+          {!pendingPass && !isGuest && (
+            <div style={{ maxWidth: '560px', margin: '1.5rem auto 0', textAlign: 'left' }}>
+              <FreePassCallout context="course" />
+            </div>
+          )}
         </div>
       </div>
     );
@@ -715,6 +722,15 @@ export default function CoursePlayerPage() {
               )}
             </div>
           </nav>
+          <p style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.25rem 0 1rem' }}>
+            Something wrong or unclear in this lesson?{' '}
+            <Link
+              href={feedbackHref({ page: `/learn/${course.id}/${currentLesson.id}`, course: course.title, lesson: currentLesson.title, category: 'content' })}
+              style={{ color: 'var(--primary)', textDecoration: 'underline', fontWeight: 600 }}
+            >
+              Tell us
+            </Link>
+          </p>
 
           {/* Tab Navigation: 4 Explicit Sections */}
           <div className="responsive-tabs-bar">

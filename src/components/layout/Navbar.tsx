@@ -28,6 +28,7 @@ import {
   UserCog,
 } from 'lucide-react';
 import ThemeSelector from '@/components/theme/ThemeSelector';
+import FreePassStrip from '@/components/freePass/FreePassStrip';
 import { Profile, UserRole } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 /** Sign-out code (and the auth SDKs it uses) loads only when someone signs out. */
@@ -125,6 +126,7 @@ export default function Navbar() {
       borderBottom: '1px solid var(--border-subtle)',
       width: '100%',
     }}>
+      <FreePassStrip />
       {/* Centered 3-Column Header Grid */}
       <div className="header-grid-container">
         {/* ================= COLUMN 1: BRAND LOGO ================= */}
@@ -566,6 +568,29 @@ export default function Navbar() {
                     <div>
                       <span style={{ display: 'block', fontWeight: 700 }}>Team & roles</span>
                       <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Make someone an instructor or admin</span>
+                    </div>
+                  </Link>
+                )}
+                {(currentUser?.role === 'admin' || currentUser?.role === 'super_admin') && (
+                  <Link
+                    href="/admin/feedback"
+                    onClick={() => setShowIntranetMenu(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.75rem',
+                      padding: '0.55rem 0.75rem',
+                      borderRadius: '0.55rem',
+                      color: pathname.startsWith('/admin/feedback') ? 'var(--primary)' : 'var(--text-primary)',
+                      textDecoration: 'none',
+                      fontSize: '0.85rem',
+                      background: pathname.startsWith('/admin/feedback') ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent',
+                    }}
+                  >
+                    <Mail size={18} color="var(--primary)" />
+                    <div>
+                      <span style={{ display: 'block', fontWeight: 700 }}>Learner feedback</span>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>Problems and ideas sent by learners</span>
                     </div>
                   </Link>
                 )}
@@ -1064,6 +1089,16 @@ export default function Navbar() {
                   style={{ color: 'var(--primary)' }}
                 >
                   <UserCog size={17} /> Team & roles
+                </Link>
+              )}
+              {(currentUser?.role === 'super_admin' || currentUser?.role === 'admin') && (
+                <Link
+                  href="/admin/feedback"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mobile-nav-link touch-target"
+                  style={{ color: 'var(--primary)' }}
+                >
+                  <Mail size={17} /> Learner feedback
                 </Link>
               )}
             </div>

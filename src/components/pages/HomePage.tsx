@@ -17,6 +17,7 @@ import { useSiteData } from '@/components/common/SiteDataProvider';
 import { DEFAULT_SITE_CONTENT } from '@/lib/supabase/defaultSiteContent';
 import { Sparkles } from 'lucide-react';
 import WhatsAppIcon from '@/components/common/WhatsAppIcon';
+import { FreePassBanner } from '@/components/freePass/FreePassBanner';
 import { getTutoringWhatsAppUrl } from '@/data/academyTracks';
 
 export default function HomePage({
@@ -66,6 +67,9 @@ export default function HomePage({
       >
         <LandingHero content={siteContent.hero} />
       </AdminEditableSection>
+
+      {/* The free 1-month pass offer (shown only while it is open, or while the visitor's pass runs) */}
+      <FreePassBanner />
 
       {/* 2. Programmes: what people come for */}
       <FeaturedProgrammesSection courses={courses} userId={currentUser?.id} />

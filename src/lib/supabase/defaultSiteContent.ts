@@ -1,6 +1,8 @@
 import { SiteContentConfig } from '@/types';
+import { DEFAULT_FREE_PASS_OFFER, withFreePassDefaults } from '@/lib/freePass';
 
 export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
+  free_pass: DEFAULT_FREE_PASS_OFFER,
   hero: {
     announcement_link_text: 'Explore AI Courses',
     eyebrow: 'AI Skill Development Academy • Learn Applied Artificial Intelligence',
@@ -299,5 +301,6 @@ export function withSiteContentDefaults(saved: any): SiteContentConfig {
     tutoring_metrics: { ...d.tutoring_metrics, ...(parsed.tutoring_metrics || {}) },
     tutoring_perks: { ...d.tutoring_perks, ...(parsed.tutoring_perks || {}) },
     tutoring_bottom_cta: { ...d.tutoring_bottom_cta, ...(parsed.tutoring_bottom_cta || {}) },
+    free_pass: withFreePassDefaults(parsed.free_pass),
   };
 }
