@@ -1,3 +1,42 @@
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://jfhmqodrjnsabpyxbgnn.supabase.co';
+const FIREBASE_AUTH_DOMAIN = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || 'reactjav-6531c.firebaseapp.com';
+const isDev = process.env.NODE_ENV !== 'production';
+
+// Content Security Policy: which outside sites the browser may load code,
+// data and frames from.
+// - 'unsafe-inline' scripts: Next.js and the theme script use inline scripts.
+// - 'unsafe-eval': the in-browser code runner runs student JavaScript with
+//   new Function and runs Python (Pyodide) as WebAssembly.
+// - cdn.jsdelivr.net: Pyodide and its packages.
+// - apis.google.com, the Firebase auth domain, *.googleapis.com: Google and
+//   GitHub sign-in.
+// Images and videos may come from any https site (course thumbnails, avatars,
+// lesson videos); scripts, connections and frames may not.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://apis.google.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "font-src 'self' data:",
+  [
+    "connect-src 'self'",
+    SUPABASE_URL,
+    SUPABASE_URL.replace(/^https:/, 'wss:'),
+    'https://*.googleapis.com',
+    'https://apis.google.com',
+    'https://cdn.jsdelivr.net',
+    ...(isDev ? ['ws:'] : []),
+  ].join(' '),
+  `frame-src 'self' https://${FIREBASE_AUTH_DOMAIN} https://apis.google.com`,
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  ...(isDev ? [] : ['upgrade-insecure-requests']),
+].join('; ');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -33,6 +72,14 @@ const nextConfig = {
           {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: contentSecurityPolicy,
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
           },
         ],
       },
