@@ -40,26 +40,6 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
         }}
       >
         <div>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              padding: '0.28rem 0.75rem',
-              background: 'var(--blog-surface)',
-              border: '1px solid var(--blog-accent-cyan)',
-              borderRadius: '9999px',
-              color: 'var(--blog-accent-cyan)',
-              textTransform: 'uppercase',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              marginBottom: '0.75rem',
-              letterSpacing: '0.06em',
-            }}
-          >
-            <span>From the blog</span>
-          </div>
-
           <h2
             style={{
               fontSize: 'clamp(1.85rem, 3.4vw, 2.5rem)',
@@ -70,8 +50,7 @@ export default function AIBlogPreviewSection({ posts }: { posts: BlogPost[] }) {
               letterSpacing: '-0.025em',
             }}
           >
-            Latest AI News, Prompt Engineering Tips &{' '}
-            <span style={{ color: 'var(--blog-accent-cyan)' }}>Career Signals</span>
+            From Our <span style={{ color: 'var(--blog-accent-cyan)' }}>Blog</span>
           </h2>
           <p
             style={{
