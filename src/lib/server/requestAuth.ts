@@ -52,8 +52,8 @@ export function getSupabaseServiceClient(): SupabaseClient | null {
 }
 
 // Google's public keys for Firebase ID tokens (cached and refreshed by jose).
-// Verifying with these instead of firebase-admin keeps this route free of
-// firebase-admin, which fails to load in Vercel's Turbopack function bundles.
+// Verifying with these needs no service account and loads reliably in
+// Vercel's function bundles.
 const FIREBASE_JWKS = createRemoteJWKSet(
   new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
 );
