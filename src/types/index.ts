@@ -717,7 +717,8 @@ export type BlogCategory =
   | 'Prompt Engineering & Workflows'
   | 'AI Coding & Web Dev'
   | 'AI Ethics, Safety & RLHF'
-  | 'AI Jobs & Careers';
+  | 'AI Jobs & Careers'
+  | 'AI Products & Tools';
 
 export interface BlogPost {
   id: string;
@@ -741,6 +742,8 @@ export interface BlogPost {
   published_at: string;
   reading_time_minutes: number;
   is_featured?: boolean;
+  /** A built-in post an admin deleted: kept in the saved list so it isn't added back, never shown. */
+  is_hidden?: boolean;
   thumbnail_url: string;
   related_course_slugs: string[];
 }
