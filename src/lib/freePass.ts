@@ -22,11 +22,18 @@ export const DEFAULT_FREE_PASS_OFFER: FreePassOffer = {
   enabled: true,
   claim_until: '2027-01-31T23:59:59.000Z',
   max_claims: 100,
-  strip_text: 'Free 1-month pass: try every course free while we test the academy.',
-  headline: 'Try every course free for 1 month',
+  strip_text: 'Free for one month: every course, quiz and certificate, with no payment needed.',
+  headline: 'Every course, free for one month',
   message:
-    'Help us test ReactJav AI Academy. Claim a free 1-month pass to unlock every course, quiz, final test and certificate, then tell us what works and what needs fixing.',
+    'Claim your free pass to unlock every course, quiz, final test and certificate for one month. No payment details needed, and nothing to cancel.',
 };
+
+/** Earlier default wording: a saved offer still holding it gets the current default instead. */
+const RETIRED_DEFAULTS = new Set([
+  'Free 1-month pass: try every course free while we test the academy.',
+  'Try every course free for 1 month',
+  'Help us test ReactJav AI Academy. Claim a free 1-month pass to unlock every course, quiz, final test and certificate, then tell us what works and what needs fixing.',
+]);
 
 /** Months of access a free pass gives */
 export const FREE_PASS_MONTHS = 1;
@@ -38,7 +45,7 @@ export function withFreePassDefaults(saved: unknown): FreePassOffer {
   const s = saved && typeof saved === 'object' ? (saved as Record<string, unknown>) : {};
   const d = DEFAULT_FREE_PASS_OFFER;
   const text = (v: unknown, fallback: string, max: number) =>
-    typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : fallback;
+    typeof v === 'string' && v.trim() && !RETIRED_DEFAULTS.has(v.trim()) ? v.trim().slice(0, max) : fallback;
   const until = typeof s.claim_until === 'string' && !Number.isNaN(Date.parse(s.claim_until)) ? s.claim_until : d.claim_until;
   const max = Number(s.max_claims);
   return {

@@ -70,10 +70,34 @@
   box-shadow: var(--shadow-md);
 }
 .bannerArt {
+  display: block;
   width: 100%;
   max-width: 440px;
   height: auto;
   justify-self: center;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.bannerArt:hover {
+  transform: translateY(-4px) scale(1.02);
+  filter: drop-shadow(0 12px 18px rgba(41, 82, 204, 0.22));
+}
+.bannerArt:focus-visible {
+  outline: 3px solid var(--primary, #2952cc);
+  outline-offset: 4px;
+}
+.artSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bannerArt,
+  .bannerArt:hover {
+    transition: none;
+    transform: none;
+  }
 }
 .eyebrow {
   display: inline-flex;

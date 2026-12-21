@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, CalendarClock, CheckCircle2, Gift, MessageSquareText, Ticket, Users } from 'lucide-react';
 import { FREE_PASS_PATH, formatOfferDate } from '@/lib/freePass';
 import { feedbackHref } from '@/lib/feedback';
-import FreePassIllustration from './FreePassIllustration';
+import { FreePassArtLink } from './FreePassIllustration';
 import { useFreePass } from './useFreePass';
 import styles from './freePass.module.css';
 
@@ -54,7 +54,7 @@ export function FreePassBanner() {
             </Link>
           </div>
         </div>
-        <FreePassIllustration className={styles.bannerArt} />
+        <FreePassArtLink href="/courses" label="Continue learning: browse the courses" className={styles.bannerArt} svgClassName={styles.artSvg} />
       </section>
     );
   }
@@ -88,7 +88,7 @@ export function FreePassBanner() {
           <LeftCount left={status?.left} max={offer.max_claims} />
         </div>
       </div>
-      <FreePassIllustration className={styles.bannerArt} />
+      <FreePassArtLink href={FREE_PASS_PATH} label="Claim your free month" className={styles.bannerArt} svgClassName={styles.artSvg} />
     </section>
   );
 }
