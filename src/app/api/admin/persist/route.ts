@@ -930,13 +930,12 @@ async function handlePost(req: NextRequest, body: any): Promise<Response> {
     const supabase = getSupabaseServiceClient();
     const caller = await getCaller(req);
 
-    // Public: tutoring inquiries from the enrollment form
-    if (type === 'inquiry') {
-      return saveInquiry(caller, data, supabase);
-    }
-
-    // Everything else needs a signed-in user
+    // Everything needs a signed-in user. (Tutoring requests now arrive as
+    // signed-in access requests; the old anonymous inquiry form is gone, so
+    // it is no longer open to anyone who wants to fill the database.)
     if (!caller) return unauthorized();
+
+    if (type === 'inquiry') return saveInquiry(caller, data, supabase);
 
     if (type === 'profile') return saveProfile(caller, data, supabase);
     if (type === 'accessRequest') return submitAccessRequest(caller, data, supabase, req.nextUrl.origin);

@@ -86,15 +86,16 @@ export default function AdminAccessPage() {
   const activeCount = requests.filter((r) => r.status === 'active').length;
   const totalRevenue = requests
     .filter((r) => r.status === 'active' || r.status === 'pending_approval')
-    .reduce((sum, r) => sum + r.amount_paid, 0);
+    .reduce((sum, r) => sum + (Number(r.amount_paid) || 0), 0);
 
   // Filtered requests
   const filteredRequests = requests.filter((r) => {
     const matchesStatus = filterStatus === 'all' || r.status === filterStatus;
-    const matchesSearch = 
-      r.user_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      r.user_email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      r.payment_reference.toLowerCase().includes(searchQuery.toLowerCase());
+    // A missing field (an old or incomplete record) must not break the whole desk
+    const query = searchQuery.toLowerCase();
+    const matchesSearch = [r.user_name, r.user_email, r.payment_reference].some((v) =>
+      String(v ?? '').toLowerCase().includes(query)
+    );
     return matchesStatus && matchesSearch;
   });
 

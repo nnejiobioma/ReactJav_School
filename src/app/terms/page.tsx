@@ -416,10 +416,10 @@ export default function TermsOfServicePage() {
               <strong>6.2 How to pay:</strong> All payments are made by bank transfer to the account shown at checkout, using the payment reference you are given. We do not take card payments on this website, and we will never ask for your card details or online banking password.
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              <strong>6.3 Confirmation:</strong> After you submit your payment, our registrar checks that the transfer has arrived and then turns on your access, usually within one working day. A course pass runs for its full length from the day it is approved. If you renew before your current pass ends, the new pass starts when the current one finishes.
+              <strong>6.3 Confirmation:</strong> After you submit your payment, our registrar checks that the transfer has arrived and then turns on your access, usually within one working day. A course pass runs for its full length from the day it is approved. If you renew before your current pass ends, the new pass starts when the current one finishes. A single course bought on its own is open to you for 12 months from the day it is approved; buying it again before then adds another 12 months.
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>
-              <strong>6.4 No automatic renewal:</strong> Passes do not renew automatically, and we never take money without a new transfer from you. When a pass ends, its courses lock until you buy a new pass. Certificates you have already earned stay valid.
+              <strong>6.4 No automatic renewal:</strong> Passes do not renew automatically, and we never take money without a new transfer from you. When a pass or a single course ends, its courses lock until you buy access again. Your progress is kept, and certificates you have already earned stay valid.
             </p>
           </div>
         </section>

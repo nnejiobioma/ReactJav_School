@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import BlogArticlePage from '@/components/pages/BlogArticlePage';
 import { findBlogPost, getBlogPosts, getCourseCatalog } from '@/lib/server/publicData';
+import { SOCIAL_PREVIEW_IMAGE } from '@/lib/siteUrl';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${post.title} • ReactJav AI Blog`,
     description: post.excerpt,
-    openGraph: { title: post.title, description: post.excerpt, type: 'article', publishedTime: post.published_at },
+    openGraph: { title: post.title, description: post.excerpt, type: 'article', publishedTime: post.published_at, images: [SOCIAL_PREVIEW_IMAGE] },
   };
 }
 
