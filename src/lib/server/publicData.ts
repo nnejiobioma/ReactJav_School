@@ -1,3 +1,4 @@
+import { ACADEMY_AUTHOR, isSampleAuthor } from '@/lib/academyByline';
 import fs from 'fs';
 import path from 'path';
 import { unstable_cache } from 'next/cache';
@@ -195,8 +196,28 @@ function buildPublicSiteData(stored: StoredSiteData, keys: SiteDataKey[]): Publi
   if (keys.includes('courses')) courses = withBuiltInLessonText(withQuizAnswers(withNewerBuiltInCourses(courses)));
 
   if (keys.includes('siteContent')) siteContent = withStatementOnlyTestimonials(siteContent);
+  if (keys.includes('blogPosts')) blogPosts = withAcademyByline(blogPosts);
+  if (keys.includes('courses')) courses = withAcademyInstructor(courses);
 
   return { siteContent, tracks, courses, blogPosts };
+}
+
+/** Posts saved with the sample author show the academy byline instead. */
+function withAcademyByline(posts: BlogPost[]): BlogPost[] {
+  return posts.map((p) =>
+    isSampleAuthor(p.author_name, p.author_avatar)
+      ? { ...p, author_name: ACADEMY_AUTHOR.name, author_role: ACADEMY_AUTHOR.role, author_avatar: ACADEMY_AUTHOR.avatar }
+      : p
+  );
+}
+
+/** Courses saved with the sample instructor name the academy instead. */
+function withAcademyInstructor(courses: Course[]): Course[] {
+  return courses.map((c: any) =>
+    c?.instructor && isSampleAuthor(c.instructor.full_name, c.instructor.avatar_url)
+      ? { ...c, instructor: { ...c.instructor, full_name: ACADEMY_AUTHOR.name, avatar_url: ACADEMY_AUTHOR.avatar, bio: 'Courses written and maintained by the ReactJav team.' } }
+      : c
+  );
 }
 
 /**

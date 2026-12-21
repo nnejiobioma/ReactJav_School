@@ -22,6 +22,7 @@ import {
   Briefcase,
   Send,
 } from 'lucide-react';
+import { ACADEMY_AUTHOR, isSampleAuthor } from '@/lib/academyByline';
 import { BlogPost, BlogCategory, Profile } from '@/types';
 import { BLOG_CATEGORIES } from '@/data/blogPosts';
 import { LocalDataService, isAdmin } from '@/lib/supabase/client';
@@ -171,11 +172,10 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean),
-      author_name: currentUser?.full_name || 'Dr. Elena Chen',
-      author_role: editingPost?.author_role || 'AI Research & Engineering Faculty',
-      author_avatar:
-        currentUser?.avatar_url ||
-        'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
+      // Posts are bylined to the academy; an edit keeps the post's own byline
+      author_name: editingPost && !isSampleAuthor(editingPost.author_name, editingPost.author_avatar) ? editingPost.author_name : ACADEMY_AUTHOR.name,
+      author_role: editingPost && !isSampleAuthor(editingPost.author_name, editingPost.author_avatar) ? editingPost.author_role : ACADEMY_AUTHOR.role,
+      author_avatar: editingPost && !isSampleAuthor(editingPost.author_name, editingPost.author_avatar) ? editingPost.author_avatar : ACADEMY_AUTHOR.avatar,
       published_at: editingPost?.published_at || new Date().toISOString(),
       reading_time_minutes: Number(formReadingTime) || 5,
       is_featured: formIsFeatured,
