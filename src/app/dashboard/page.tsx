@@ -28,6 +28,7 @@ import { formatTimeMMSS } from '@/lib/utils';
 import { ACADEMY_TRACKS } from '@/data/academyTracks';
 import StudentRecordModal from '@/components/student/StudentRecordModal';
 import AccessGuard from '@/components/auth/AccessGuard';
+import { FreePassNotice } from '@/components/freePass/FreePassBanner';
 import styles from './dashboard.module.css';
 import { EmptyCoursesArt } from '@/components/illustrations';
 
@@ -170,6 +171,8 @@ export default function StudentDashboardPage() {
               )}
             </div>
           </div>
+
+          <FreePassNotice />
 
           <div className={styles.actions}>
             {isStaff && (

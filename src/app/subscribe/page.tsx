@@ -21,6 +21,7 @@ import { formatCurrency } from '@/lib/utils';
 import { PASS_PLANS, PASS_PLAN_LIST, PassPlanId, isPassPlanId } from '@/lib/passes';
 import AccessGuard from '@/components/auth/AccessGuard';
 import BankTransferDetails from '@/components/checkout/BankTransferDetails';
+import { FreePassCallout } from '@/components/freePass/FreePassBanner';
 import styles from './subscribe.module.css';
 
 function SubscribeContent() {
@@ -144,6 +145,12 @@ function SubscribeContent() {
           {`A pass opens all ${courseCount ? `${courseCount} ` : ''}courses${selectedCourse ? `, including ${selectedCourse.title},` : ''} with their final tests and certificates, and the Campus Intranet. You pay once by bank transfer, and it does not renew automatically.`}
         </p>
       </div>
+
+      {!isSuccess && (
+        <div style={{ maxWidth: '760px', margin: '0 auto 2rem' }}>
+          <FreePassCallout context="checkout" />
+        </div>
+      )}
 
       {!isSuccess && (
         <ol className={styles.steps} aria-label="How it works">

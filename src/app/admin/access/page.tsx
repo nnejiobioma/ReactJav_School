@@ -26,6 +26,7 @@ import { LocalDataService } from '@/lib/supabase/client';
 import { accessEndsAt } from '@/lib/passes';
 import AccessGuard from '@/components/auth/AccessGuard';
 import RegistrarStudentCourses from '@/components/admin/RegistrarStudentCourses';
+import FreePassAdminPanel from '@/components/freePass/FreePassAdminPanel';
 
 export default function AdminAccessPage() {
   const [currentUser, setCurrentUser] = useState<Profile | null>(null);
@@ -235,6 +236,8 @@ export default function AdminAccessPage() {
         </div>
       )}
 
+      <FreePassAdminPanel requests={requests} />
+
       {/* KPI Stats Strip */}
       <div style={{
         display: 'grid',
@@ -392,7 +395,11 @@ export default function AdminAccessPage() {
                   {/* Plan */}
                   <td style={{ padding: '1.25rem' }}>
                     <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{req.plan_name}</span>
-                    {req.kind === 'tutoring' && !req.amount_paid ? (
+                    {req.is_free_pass ? (
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>
+                        Free pass, claimed by the student
+                      </span>
+                    ) : req.kind === 'tutoring' && !req.amount_paid ? (
                       <TutoringRequestDetails details={req.details} />
                     ) : (
                       <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', display: 'block' }}>

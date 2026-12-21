@@ -1,3 +1,5 @@
+import type { FreePassOffer } from '@/lib/freePass';
+
 export type UserRole = 'student' | 'instructor' | 'admin' | 'super_admin';
 
 export type Privilege =
@@ -462,7 +464,9 @@ export interface IntranetAccessRequest {
   expires_at?: string;
   plan_name: string;
   amount_paid: number;
-  payment_method: 'credit_card' | 'bank_transfer' | 'campus_voucher';
+  payment_method: 'credit_card' | 'bank_transfer' | 'campus_voucher' | 'free_pass';
+  /** A free 1-month pass the student claimed themselves (see lib/freePass) */
+  is_free_pass?: boolean;
   payment_reference: string;
   payment_date: string;
   status: SubscriptionStatus;
@@ -764,5 +768,7 @@ export interface SiteContentConfig {
   tutoring_metrics?: SiteTutoringMetricsContent;
   tutoring_perks?: SiteTutoringPerksContent;
   tutoring_bottom_cta?: SiteTutoringBottomCtaContent;
+  /** The free 1-month pass offer (banner, top strip and claim page) */
+  free_pass?: FreePassOffer;
 }
 

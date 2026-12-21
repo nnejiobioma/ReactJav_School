@@ -12,6 +12,8 @@ import { getSmallSiteData } from '@/lib/server/publicData';
 import { withSiteContentDefaults } from '@/lib/supabase/defaultSiteContent';
 import { SITE_URL } from '@/lib/siteUrl';
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Suspense } from 'react';
+import FeedbackButton from '@/components/feedback/FeedbackButton';
 
 // Self-hosted by Next.js: served from this site, preloaded, and with fallback
 // metrics matched so text does not shift when the font loads. Both are
@@ -96,6 +98,9 @@ export default async function RootLayout({
             {children}
           </main>
           <Footer />
+          <Suspense fallback={null}>
+            <FeedbackButton />
+          </Suspense>
           <AdminEditModeBar />
           <ServerSyncProvider />
           <CookieConsentBanner />

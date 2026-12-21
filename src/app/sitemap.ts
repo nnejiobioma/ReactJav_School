@@ -11,6 +11,7 @@ const PUBLIC_PAGES: { path: string; priority: number; changeFrequency: MetadataR
   { path: '/academy', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/tutoring', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/subscribe', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/free-pass', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/sponsorship', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/blog', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/about', priority: 0.5, changeFrequency: 'yearly' },
