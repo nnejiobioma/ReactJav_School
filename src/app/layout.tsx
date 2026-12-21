@@ -10,6 +10,7 @@ import PrivacyPolicyPopup from '@/components/auth/PrivacyPolicyPopup';
 import SiteDataProvider from '@/components/common/SiteDataProvider';
 import { getSmallSiteData } from '@/lib/server/publicData';
 import { withSiteContentDefaults } from '@/lib/supabase/defaultSiteContent';
+import { SITE_URL } from '@/lib/siteUrl';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
 // Self-hosted by Next.js: served from this site, preloaded, and with fallback
@@ -27,9 +28,26 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains',
 });
 
+const SITE_DESCRIPTION =
+  'Practical AI and Python skills, taught step by step: self-paced courses with final tests and certificates, plus 1-on-1 tutoring for all ages.';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'ReactJav AI Academy • AI Prompting, Data Annotation & LLM Skill Development',
-  description: 'Master practical AI skills with hands-on courses in AI Prompting and Data Annotation, AI Basics, and Intro to Large Language Models (LLM).',
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'ReactJav AI Academy',
+    title: 'ReactJav AI Academy',
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    locale: 'en_GB',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ReactJav AI Academy',
+    description: SITE_DESCRIPTION,
+  },
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',
