@@ -11,7 +11,6 @@ import {
   PlayCircle,
   FileText,
   HelpCircle,
-  Star,
   Award,
   ArrowRight,
   BookOpen,
@@ -269,13 +268,6 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                   color: 'var(--text-secondary)',
                 }}
               >
-                {course.average_rating ? (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <Star size={16} fill="var(--accent-fill)" color="var(--accent-fill)" aria-hidden="true" />
-                    <strong style={{ color: 'var(--text-primary)' }}>{course.average_rating}</strong>
-                    {course.reviews_count ? <span>({course.reviews_count} ratings)</span> : null}
-                  </div>
-                ) : null}
 
                 <span className="badge badge-primary">{course.level}</span>
               </div>

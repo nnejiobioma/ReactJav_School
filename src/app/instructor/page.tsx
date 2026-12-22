@@ -5,9 +5,7 @@ import Link from 'next/link';
 import { 
   Plus, 
   Users, 
-  DollarSign, 
   BookOpen, 
-  Star, 
   Edit3, 
   ExternalLink, 
   MessageSquare,
@@ -31,6 +29,7 @@ import { AcademyTrack, ACADEMY_TRACKS } from '@/data/academyTracks';
 import { LocalDataService } from '@/lib/supabase/client';
 import { formatCurrency } from '@/lib/utils';
 import { fetchManagedQuestions } from '@/lib/questionsClient';
+import { registrarSummary } from '@/lib/registrarStats';
 import AdminTrackEditorModal from '@/components/academy/AdminTrackEditorModal';
 import AccessGuard from '@/components/auth/AccessGuard';
 import RichContentEditor, { compressImageFileToDataUrl } from '@/components/common/RichContentEditor';
@@ -75,7 +74,11 @@ export default function InstructorDashboardPage() {
     const allProfiles = LocalDataService.getAllProfiles();
     const studentList = allProfiles.filter((p) => p.role === 'student' || !p.role);
     setStudents(studentList);
+    // Real enrolments: the same approved requests the Registrar page counts
+    setActiveStudents(registrarSummary(LocalDataService.getIntranetRequests()).active_students);
   };
+
+  const [activeStudents, setActiveStudents] = useState({ total: 0, paid: 0, free_pass: 0 });
 
   // Unanswered student questions, shown on the "Student questions" button
   const [unansweredQuestions, setUnansweredQuestions] = useState(0);
@@ -90,6 +93,10 @@ export default function InstructorDashboardPage() {
     // The course list needs only the catalog (outlines, no lesson content)
     let active = true;
     LocalDataService.loadCourseCatalog().then(() => {
+      if (active) loadAllData();
+    });
+    // Fresh enrolment figures from the server
+    LocalDataService.syncFromServer().then(() => {
       if (active) loadAllData();
     });
 
@@ -187,8 +194,8 @@ export default function InstructorDashboardPage() {
     setNewTrackHook('');
   };
 
-  const totalStudents = courses.reduce((acc, c) => acc + (c.enrollments_count || 0), 0);
-  const totalRevenue = courses.reduce((acc, c) => acc + (c.enrollments_count || 0) * (c.price || 0), 0);
+  const publishedCount = courses.filter((c) => c.is_published).length;
+  const draftCount = courses.length - publishedCount;
   const tutoringFellowsCount = students.filter(s => s.tutoring_enrolled || s.tutoring_track_id).length;
 
   // Filtered read-only students
@@ -379,9 +386,11 @@ export default function InstructorDashboardPage() {
                 </div>
                 <div>
                   <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
-                    {courses.length}
+                    {publishedCount}
                   </span>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Curricula Created</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    Published courses{draftCount > 0 ? ` · ${draftCount} draft${draftCount === 1 ? '' : 's'}` : ''}
+                  </span>
                 </div>
               </div>
 
@@ -399,9 +408,12 @@ export default function InstructorDashboardPage() {
                 </div>
                 <div>
                   <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
-                    {totalStudents.toLocaleString()}
+                    {activeStudents.total.toLocaleString()}
                   </span>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Catalog Enrolments</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    Active students now
+                    {activeStudents.total > 0 ? ` · ${activeStudents.paid} paying, ${activeStudents.free_pass} free pass` : ''}
+                  </span>
                 </div>
               </div>
 
@@ -415,33 +427,13 @@ export default function InstructorDashboardPage() {
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}>
-                  <DollarSign size={24} color="var(--accent-amber)" />
+                  <MessageSquare size={24} color="var(--accent-amber)" />
                 </div>
                 <div>
                   <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
-                    {formatCurrency(totalRevenue)}
+                    {unansweredQuestions}
                   </span>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Simulated Revenue</span>
-                </div>
-              </div>
-
-              <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{
-                  width: '3rem',
-                  height: '3rem',
-                  borderRadius: '0.75rem',
-                  background: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}>
-                  <Star size={24} color="var(--accent-cyan)" />
-                </div>
-                <div>
-                  <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
-                    4.92 / 5.0
-                  </span>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Average Rating</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Unanswered questions</span>
                 </div>
               </div>
             </div>
