@@ -119,9 +119,9 @@ export default function AcademyPage() {
   const customTrack = tracks.find((t) => t.id === CUSTOM_TRACK_ID);
 
   const renderTrack = (track: AcademyTrack) => (
-    <article key={track.id} style={{ ...card, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+    <article key={track.id} className="hover-card hover-card-lift" style={{ ...card, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
-        <span aria-hidden="true" style={{ fontSize: '1.6rem', lineHeight: 1 }}>{track.icon}</span>
+        <span aria-hidden="true" className="hover-card-icon" style={{ fontSize: '1.6rem', lineHeight: 1, display: 'inline-block' }}>{track.icon}</span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>{track.name}</h3>
           <span style={{ display: 'inline-block', marginTop: '0.35rem', fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary)', background: 'color-mix(in srgb, var(--primary) 10%, transparent)', borderRadius: '9999px', padding: '0.15rem 0.6rem' }}>
@@ -209,8 +209,8 @@ export default function AcademyPage() {
         <h2 id="how-it-works" style={{ ...h2, marginBottom: '1.25rem' }}>How it works</h2>
         <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
           {steps.map((s, i) => (
-            <li key={s.title} style={{ ...card, padding: '1.25rem' }}>
-              <span aria-hidden="true" style={{ width: '2rem', height: '2rem', borderRadius: '50%', background: 'var(--primary-strong)', color: '#ffffff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.9rem' }}>
+            <li key={s.title} className="hover-card hover-card-lift" style={{ ...card, padding: '1.25rem' }}>
+              <span aria-hidden="true" className="hover-card-icon" style={{ width: '2rem', height: '2rem', borderRadius: '50%', background: 'var(--primary-strong)', color: '#ffffff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.9rem' }}>
                 {i + 1}
               </span>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.75rem 0 0.3rem' }}>{s.title}</h3>
@@ -241,7 +241,7 @@ export default function AcademyPage() {
         })}
 
         {customTrack && (
-          <div style={{ ...card, display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between', borderColor: 'var(--border-accent)' }}>
+          <div className="hover-card hover-card-lift" style={{ ...card, display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between', borderColor: 'var(--border-accent)' }}>
             <div style={{ flex: '1 1 320px' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.35rem' }}>
                 <span aria-hidden="true">{customTrack.icon} </span>Want something different? {customTrack.name}
