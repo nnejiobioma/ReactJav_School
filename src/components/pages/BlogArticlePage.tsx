@@ -169,6 +169,26 @@ export default function AIBlogArticlePage({
         </h2>
       );
     }
+    // Lines that each start with "> " form a quote, shown as a box (used for ready-to-copy prompts)
+    const quoteLines = trimmed.split('\n').map((l) => l.trim());
+    if (quoteLines.every((l) => l.startsWith('>'))) {
+      return (
+        <blockquote
+          key={idx}
+          style={{
+            ...paragraphStyle,
+            margin: '0 0 1.25rem',
+            padding: '0.9rem 1.1rem',
+            background: 'var(--blog-surface)',
+            border: '1px solid var(--blog-border)',
+            borderLeft: '4px solid var(--blog-accent-cyan)',
+            borderRadius: '0.5rem',
+          }}
+        >
+          {renderInline(quoteLines.map((l) => l.replace(/^>\s?/, '')).join(' '))}
+        </blockquote>
+      );
+    }
     const image = trimmed.match(IMAGE_BLOCK);
     if (image) {
       const src = safeImageSrc(image[2]);
