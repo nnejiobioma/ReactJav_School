@@ -36,20 +36,39 @@ export default function CardHoverSound() {
       }
     };
 
-    const pop = () => {
-      if (!ctx || ctx.state !== 'running') return;
-      const t = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(520, t);
-      osc.frequency.exponentialRampToValueAtTime(880, t + 0.08);
+    const play = (audio: AudioContext) => {
+      const t = audio.currentTime;
+      const gain = audio.createGain();
+      // Loud enough for laptop speakers, short enough not to annoy
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.05, t + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.35, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      gain.connect(audio.destination);
+      // A bright main note plus a softer note an octave up: small speakers carry these well
+      const notes: [OscillatorType, number, number][] = [
+        ['triangle', 660, 1320],
+        ['sine', 1320, 1980],
+      ];
+      notes.forEach(([type, from, to]) => {
+        const osc = audio.createOscillator();
+        osc.type = type;
+        osc.frequency.setValueAtTime(from, t);
+        osc.frequency.exponentialRampToValueAtTime(to, t + 0.07);
+        osc.connect(gain);
+        osc.start(t);
+        osc.stop(t + 0.24);
+      });
+    };
+
+    const pop = () => {
+      if (!ctx) return;
+      const audio = ctx;
+      if (audio.state === 'running') {
+        play(audio);
+      } else {
+        // The browser may pause sound when the tab was in the background: wake it first
+        audio.resume().then(() => play(audio)).catch(() => undefined);
+      }
     };
 
     const onOver = (e: PointerEvent) => {
