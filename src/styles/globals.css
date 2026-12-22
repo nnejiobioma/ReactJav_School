@@ -1070,6 +1070,138 @@ select:focus-visible {
 .blog-slider-btn:hover {
   border-color: var(--blog-accent-cyan);
 }
+
+/* Blog page: the featured article takes turns, sliding in with a soft zoom */
+.blog-feature {
+  transition: box-shadow 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+}
+.blog-feature:hover {
+  border-color: color-mix(in srgb, var(--blog-accent-cyan) 55%, transparent) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.blog-feature-swap {
+  animation: blogFeatureIn 0.7s var(--ease-smooth) both;
+}
+.blog-feature-swap img {
+  animation: blogFeatureZoom 1.4s var(--ease-smooth) both;
+}
+@keyframes blogFeatureIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes blogFeatureZoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.blog-feature-progress {
+  height: 3px;
+  background: var(--blog-border);
+}
+.blog-feature-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--blog-accent-cyan), #7c3aed);
+  animation-name: blogFeatureProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes blogFeatureProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.blog-feature-live {
+  animation: blogFeaturePulse 1.6s ease-in-out infinite;
+}
+@keyframes blogFeaturePulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blog-accent-cyan) 55%, transparent); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+.blog-feature-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: 0.35rem;
+}
+.blog-feature-btn {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--blog-border);
+  background: var(--blog-surface);
+  color: var(--blog-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.blog-feature-btn:hover,
+.blog-feature-btn:focus-visible {
+  border-color: var(--blog-accent-cyan);
+  color: var(--blog-accent-cyan);
+}
+.blog-feature-dot {
+  width: 1.35rem;
+  height: 1.6rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.blog-feature-dot::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--blog-border-strong, var(--blog-border));
+  transition: width 0.25s var(--ease-smooth), background 0.25s ease;
+}
+.blog-feature-dot.is-active::before {
+  width: 1.1rem;
+  background: var(--blog-accent-cyan);
+}
+
+/* Blog page: article boxes lift and light up under the mouse */
+.blog-card-hover {
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+}
+.blog-card-hover:hover,
+.blog-card-hover:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--blog-accent-cyan) !important;
+  box-shadow: 0 0 0 1px var(--blog-accent-cyan), var(--shadow-lg) !important;
+}
+.blog-card-hover img {
+  transition: transform 0.5s var(--ease-smooth);
+}
+.blog-card-hover:hover img {
+  transform: scale(1.06);
+}
+.blog-card-hover:hover h3 {
+  color: var(--blog-accent-cyan) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-feature-swap,
+  .blog-feature-swap img,
+  .blog-feature-live {
+    animation: none;
+  }
+  .blog-card-hover,
+  .blog-card-hover img {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .blog-card-hover:hover,
+  .blog-card-hover:focus-within,
+  .blog-card-hover:hover img {
+    transform: none;
+  }
+}
 .blog-slider-dot {
   width: 1.5rem;
   height: 1.5rem;

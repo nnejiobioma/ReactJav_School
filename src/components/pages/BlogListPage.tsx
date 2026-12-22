@@ -22,11 +22,22 @@ import {
   Briefcase,
   Rocket,
   Send,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { ACADEMY_AUTHOR, isSampleAuthor } from '@/lib/academyByline';
 import { BlogPost, BlogCategory, Profile } from '@/types';
 import { BLOG_CATEGORIES } from '@/data/blogPosts';
 import { LocalDataService, isAdmin } from '@/lib/supabase/client';
+
+/** How long each featured article shows before the next one slides in */
+const FEATURE_INTERVAL_MS = 8000;
+/** The most articles the featured box takes turns showing */
+const FEATURE_POOL_MAX = 5;
+/** Articles kept for the grid below when there are few to show */
+const FEATURE_GRID_MIN = 3;
 
 export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[] }) {
   // Posts come from the server; faculty edits are saved there for every visitor
@@ -62,6 +73,28 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
     'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1000&q=80'
   );
   const [formIsFeatured, setFormIsFeatured] = useState(false);
+
+  // Featured box: which article shows, and what stops it from changing
+  const [featureIndex, setFeatureIndex] = useState(0);
+  const [featurePaused, setFeaturePaused] = useState(false);
+  const [featureHeld, setFeatureHeld] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  // Change only while the box is on screen, so the page never jumps under a reader further down
+  const [featureVisible, setFeatureVisible] = useState(true);
+  const [featureBox, setFeatureBox] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!featureBox || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => setFeatureVisible(entry.isIntersecting), { threshold: 0.35 });
+    io.observe(featureBox);
+    return () => io.disconnect();
+  }, [featureBox]);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     LocalDataService.cacheBlogPosts(initialPosts);
@@ -225,11 +258,30 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
     return matchesCategory && matchesSearch;
   });
 
-  const featuredPost =
-    filteredPosts.find((p) => p.is_featured) || filteredPosts[0] || null;
-  const gridPosts = featuredPost
-    ? filteredPosts.filter((p) => p.id !== featuredPost.id)
-    : filteredPosts;
+  // The featured box takes turns showing the pinned article, then the newest ones.
+  const orderedPosts = [
+    ...filteredPosts.filter((p) => p.is_featured),
+    ...filteredPosts.filter((p) => !p.is_featured),
+  ];
+  const featurePool = orderedPosts.slice(
+    0,
+    Math.min(FEATURE_POOL_MAX, Math.max(1, orderedPosts.length - FEATURE_GRID_MIN))
+  );
+  const featurePoolKey = featurePool.map((p) => p.id).join('|');
+  useEffect(() => {
+    setFeatureIndex(0);
+  }, [featurePoolKey]);
+  const activeFeature = featureIndex < featurePool.length ? featureIndex : 0;
+  const featuredPost = featurePool[activeFeature] || null;
+  const rotating = featurePool.length > 1;
+  const autoPlaying = rotating && !featurePaused && !featureHeld && !reduceMotion && featureVisible;
+  const showFeature = (step: number) =>
+    setFeatureIndex((i) => {
+      const n = featurePool.length;
+      const cur = i < n ? i : 0;
+      return (((cur + step) % n) + n) % n;
+    });
+  const gridPosts = filteredPosts.filter((p) => !featurePool.some((f) => f.id === p.id));
 
   const getCategoryIcon = (cat: BlogCategory) => {
     switch (cat) {
@@ -402,6 +454,17 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
         {/* ================= FEATURED / PINNED HERO DISPATCH ================= */}
         {featuredPost && (
           <div
+            ref={setFeatureBox}
+            className="blog-feature"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured articles"
+            onMouseEnter={() => setFeatureHeld(true)}
+            onMouseLeave={() => setFeatureHeld(false)}
+            onFocus={() => setFeatureHeld(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFeatureHeld(false);
+            }}
             style={{
               background: 'var(--blog-card)',
               border: '1px solid var(--blog-border)',
@@ -416,14 +479,17 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.5rem 1rem',
                 padding: '0.65rem 1.25rem',
                 background: 'var(--blog-surface-elevated)',
                 borderBottom: '1px solid var(--blog-border)',
                 fontSize: '0.8125rem',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
                 <span
+                  className={autoPlaying ? 'blog-feature-live' : undefined}
                   style={{
                     width: '8px',
                     height: '8px',
@@ -434,6 +500,49 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 <span style={{ color: 'var(--blog-accent-cyan)', fontWeight: 700 }}>
                   Featured article
                 </span>
+                {rotating && (
+                  <div className="blog-feature-controls">
+                    <button
+                      type="button"
+                      className="blog-feature-btn"
+                      onClick={() => showFeature(-1)}
+                      aria-label="Previous featured article"
+                      title="Previous"
+                    >
+                      <ChevronLeft size={14} aria-hidden="true" />
+                    </button>
+                    {featurePool.map((p, i) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        className={`blog-feature-dot${i === activeFeature ? ' is-active' : ''}`}
+                        onClick={() => setFeatureIndex(i)}
+                        aria-label={`Show featured article ${i + 1} of ${featurePool.length}: ${p.title}`}
+                        aria-current={i === activeFeature ? 'true' : undefined}
+                      />
+                    ))}
+                    <button
+                      type="button"
+                      className="blog-feature-btn"
+                      onClick={() => showFeature(1)}
+                      aria-label="Next featured article"
+                      title="Next"
+                    >
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </button>
+                    {!reduceMotion && (
+                      <button
+                        type="button"
+                        className="blog-feature-btn"
+                        onClick={() => setFeaturePaused((v) => !v)}
+                        aria-label={featurePaused ? 'Start changing featured articles' : 'Stop changing featured articles'}
+                        title={featurePaused ? 'Play' : 'Pause'}
+                      >
+                        {featurePaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <span style={{ color: 'var(--blog-text-muted)' }}>
@@ -465,7 +574,23 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
               </div>
             </div>
 
+            {rotating && !reduceMotion && (
+              <div className="blog-feature-progress" aria-hidden="true">
+                <span
+                  key={`${featuredPost.id}-${activeFeature}`}
+                  onAnimationEnd={() => showFeature(1)}
+                  style={{
+                    animationDuration: `${FEATURE_INTERVAL_MS}ms`,
+                    animationPlayState: autoPlaying ? 'running' : 'paused',
+                  }}
+                />
+              </div>
+            )}
+
             <div
+              key={featuredPost.id}
+              className="blog-feature-swap"
+              aria-live={autoPlaying ? 'off' : 'polite'}
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
@@ -815,6 +940,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
           {gridPosts.map((post) => (
             <article
               key={post.id}
+              className="blog-card-hover"
               style={{
                 background: 'var(--blog-card)',
                 border: '1px solid var(--blog-border)',
@@ -824,7 +950,6 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 justifyContent: 'space-between',
                 overflow: 'hidden',
                 boxShadow: 'var(--shadow-sm)',
-                transition: 'border-color 0.2s ease',
               }}
             >
               <div>
