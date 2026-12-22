@@ -19,8 +19,10 @@ import {
   UserCheck, 
   Sparkles,
   Lock,
-  GraduationCap
+  GraduationCap,
+  Download
 } from 'lucide-react';
+import { registrarSummary, registrarReportCsv, registrarRequestsCsv } from '@/lib/registrarStats';
 import { Profile, IntranetAccessRequest, SubscriptionStatus, UserRole } from '@/types';
 import { LocalDataService } from '@/lib/supabase/client';
 import { accessEndsAt } from '@/lib/passes';
@@ -81,13 +83,29 @@ export default function AdminAccessPage() {
     showFeedback(res.success ? `Access revoked for ${studentName}.` : `Could not revoke: ${res.error}`);
   };
 
-  // Metrics
-  const totalRequests = requests.length;
-  const pendingCount = requests.filter((r) => r.status === 'pending_approval').length;
-  const activeCount = requests.filter((r) => r.status === 'active').length;
-  const totalRevenue = requests
-    .filter((r) => r.status === 'active' || r.status === 'pending_approval')
-    .reduce((sum, r) => sum + (Number(r.amount_paid) || 0), 0);
+  // Metrics (same calculations as the statistics download)
+  const stats = registrarSummary(requests);
+  const pendingCount = stats.pending.count;
+
+  // Statistics downloads, worked out from the full history at the moment you press the button
+  const downloadCsv = (name: string, csv: string) => {
+    const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${name}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const downloadReport = async () => {
+    await LocalDataService.syncFromServer();
+    downloadCsv('reactjav-registrar-report', registrarReportCsv(LocalDataService.getIntranetRequests()));
+  };
+  const downloadRequests = async () => {
+    await LocalDataService.syncFromServer();
+    downloadCsv('reactjav-access-requests', registrarRequestsCsv(LocalDataService.getIntranetRequests()));
+  };
 
   // Filtered requests
   const filteredRequests = requests.filter((r) => {
@@ -256,37 +274,37 @@ export default function AdminAccessPage() {
             {pendingCount}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-            Requires Bursar verification
+            ${stats.pending.amount.toLocaleString()} waiting for your bank check
           </span>
         </div>
 
         <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Active Intranet Scholars
+              Active Students
             </span>
             <Users size={18} color="var(--accent-emerald)" />
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--success)' }}>
-            {activeCount}
+            {stats.active_students.total}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-            Granted full campus access
+            People with access running now: {stats.active_students.paid} paying, {stats.active_students.free_pass} on a free pass
           </span>
         </div>
 
         <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Total Tuition Logged
+              Tuition Received
             </span>
             <DollarSign size={18} color="var(--primary)" />
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-            ${totalRevenue.toLocaleString()}
+            ${stats.tuition_received.toLocaleString()}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-            Active & Pending admissions
+            Approved payments only, all time
           </span>
         </div>
 
@@ -298,11 +316,48 @@ export default function AdminAccessPage() {
             <ShieldCheck size={18} color="var(--text-muted)" />
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--primary)' }}>
-            {totalRequests}
+            {stats.applications.total}
           </div>
           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-            All-time enrolment ledger
+            All time: {stats.applications.by_status.approved} approved, {stats.applications.by_status.rejected} rejected, {stats.applications.by_status.revoked} revoked
           </span>
+        </div>
+      </div>
+
+      {/* Statistics downloads for evaluation */}
+      <div
+        className="glass-card"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '1rem',
+          padding: '1rem 1.25rem',
+          borderRadius: '1rem',
+          marginTop: '-1.25rem',
+          marginBottom: '2.5rem',
+        }}
+      >
+        <div style={{ minWidth: 0, flex: '1 1 320px' }}>
+          <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.95rem' }}>Statistics for evaluation</div>
+          <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.2rem', lineHeight: 1.5 }}>
+            Download the figures as a spreadsheet file at any time. They are worked out from the full history, month by month, so you can compare periods later.
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-primary btn-sm" onClick={downloadReport} style={{ gap: '0.4rem' }}>
+            <Download size={15} aria-hidden="true" /> Monthly report (CSV)
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={downloadRequests}
+            style={{ gap: '0.4rem' }}
+            title="One row per request, with names and emails: keep this file private"
+          >
+            <Download size={15} aria-hidden="true" /> All requests (CSV)
+          </button>
         </div>
       </div>
 
