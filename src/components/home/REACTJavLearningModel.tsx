@@ -100,7 +100,7 @@ export default function REACTJavLearningModel({
           return (
             <div
               key={pillar.id || idx}
-              className="glass-card"
+              className="glass-card hover-card"
               style={{
                 padding: '1.75rem',
                 borderRadius: '1.1rem',
@@ -114,7 +114,7 @@ export default function REACTJavLearningModel({
               }}
             >
               <div>
-                <div style={{
+                <div className="hover-card-icon" style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',

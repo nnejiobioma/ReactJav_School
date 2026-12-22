@@ -140,13 +140,13 @@ export default function HomePage({
               gap: '1.25rem',
               marginBottom: '2.5rem',
             }}>
-              <div style={{
+              <div className="hover-card" style={{
                 padding: '1.5rem',
                 borderRadius: '1rem',
                 background: 'var(--bg-surface)',
                 border: '1px solid var(--border-subtle)',
               }}>
-                <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>👶 🧠</div>
+                <div className="hover-card-icon" style={{ fontSize: '1.75rem', marginBottom: '0.5rem', display: 'inline-block' }}>👶 🧠</div>
                 <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)' }}>
                   {siteContent.direct_tutoring?.zone_1_title || 'Starting out'}
                 </div>
@@ -155,13 +155,13 @@ export default function HomePage({
                 </div>
               </div>
 
-              <div style={{
+              <div className="hover-card" style={{
                 padding: '1.5rem',
                 borderRadius: '1rem',
                 background: 'var(--bg-surface)',
                 border: '1px solid var(--border-subtle)',
               }}>
-                <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>🌐 📱</div>
+                <div className="hover-card-icon" style={{ fontSize: '1.75rem', marginBottom: '0.5rem', display: 'inline-block' }}>🌐 📱</div>
                 <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)' }}>
                   {siteContent.direct_tutoring?.zone_2_title || 'Building real projects'}
                 </div>
@@ -170,13 +170,13 @@ export default function HomePage({
                 </div>
               </div>
 
-              <div style={{
+              <div className="hover-card" style={{
                 padding: '1.5rem',
                 borderRadius: '1rem',
                 background: 'var(--bg-surface)',
                 border: '1px solid var(--border-subtle)',
               }}>
-                <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>🛠️ 🎯</div>
+                <div className="hover-card-icon" style={{ fontSize: '1.75rem', marginBottom: '0.5rem', display: 'inline-block' }}>🛠️ 🎯</div>
                 <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)' }}>
                   {siteContent.direct_tutoring?.zone_3_title || 'Build your own track'}
                 </div>

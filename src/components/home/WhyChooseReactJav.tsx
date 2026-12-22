@@ -110,7 +110,7 @@ export default function WhyChooseReactJav() {
         {features.map((feat) => (
           <div
             key={feat.id}
-            className="why-card"
+            className="why-card hover-card"
             style={{
               background: 'var(--bg-surface)',
               border: '1px solid var(--border-subtle)',
@@ -122,7 +122,7 @@ export default function WhyChooseReactJav() {
               alignItems: 'flex-start',
             }}
           >
-            <div style={{
+            <div className="hover-card-icon" style={{
               width: '2.75rem',
               height: '2.75rem',
               borderRadius: '0.75rem',

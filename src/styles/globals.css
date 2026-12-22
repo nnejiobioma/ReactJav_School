@@ -393,6 +393,33 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-md);
 }
 
+/* Home page boxes: lift, accent border and soft shadow on hover.
+   !important beats the boxes' own inline border and shadow. */
+.hover-card {
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+}
+.hover-card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.hover-card .hover-card-icon {
+  transition: transform 0.25s var(--ease-smooth);
+}
+.hover-card:hover .hover-card-icon {
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-card,
+  .hover-card .hover-card-icon {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hover-card:hover,
+  .hover-card:hover .hover-card-icon {
+    transform: none;
+  }
+}
+
 /* Badges & Tags */
 .badge {
   display: inline-flex;
