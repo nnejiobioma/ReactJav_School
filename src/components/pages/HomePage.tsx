@@ -140,7 +140,7 @@ export default function HomePage({
               gap: '1.25rem',
               marginBottom: '2.5rem',
             }}>
-              <div className="hover-card" style={{
+              <div className="hover-card hover-card-lift" style={{
                 padding: '1.5rem',
                 borderRadius: '1rem',
                 background: 'var(--bg-surface)',
@@ -155,7 +155,7 @@ export default function HomePage({
                 </div>
               </div>
 
-              <div className="hover-card" style={{
+              <div className="hover-card hover-card-lift" style={{
                 padding: '1.5rem',
                 borderRadius: '1rem',
                 background: 'var(--bg-surface)',
@@ -170,7 +170,7 @@ export default function HomePage({
                 </div>
               </div>
 
-              <div className="hover-card" style={{
+              <div className="hover-card hover-card-lift" style={{
                 padding: '1.5rem',
                 borderRadius: '1rem',
                 background: 'var(--bg-surface)',
