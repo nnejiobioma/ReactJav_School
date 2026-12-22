@@ -1,9 +1,10 @@
 import { BlogPost, BlogCategory } from '@/types';
 import { ACADEMY_AUTHOR } from '@/lib/academyByline';
 import { BLOG_POSTS_DECEMBER_2026 } from '@/data/blogPostsDecember2026';
+import { BLOG_POSTS_LATE_DECEMBER_2026 } from '@/data/blogPostsLateDecember2026';
 
 /** Built-in posts added after the first saved blog lists; the server adds any a saved list lacks. */
-export const BLOG_POSTS_ADDED_LATER: readonly string[] = BLOG_POSTS_DECEMBER_2026.map((p) => p.id);
+export const BLOG_POSTS_ADDED_LATER: readonly string[] = [...BLOG_POSTS_LATE_DECEMBER_2026, ...BLOG_POSTS_DECEMBER_2026].map((p) => p.id);
 
 export const BLOG_CATEGORIES: BlogCategory[] = [
   'AI News & Frontier Models',
@@ -15,6 +16,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
 ];
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [
+  ...BLOG_POSTS_LATE_DECEMBER_2026,
   ...BLOG_POSTS_DECEMBER_2026,
   {
     id: 'blog_ai_reasoning_agents_01',
