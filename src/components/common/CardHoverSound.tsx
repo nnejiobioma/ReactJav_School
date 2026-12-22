@@ -3,7 +3,8 @@
 import { useEffect } from 'react';
 
 /**
- * A soft "pop" when the mouse moves onto a tutoring card (`.hover-card-lift`).
+ * A soft "pop" when the mouse moves onto a tutoring card (`.hover-card-lift`)
+ * or the header logo (`.header-logo-link`).
  *
  * - Made in the browser with the Web Audio API: no sound file to download.
  * - Browsers only allow sound after the visitor has clicked, tapped or pressed
@@ -74,7 +75,7 @@ export default function CardHoverSound() {
     const onOver = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       const target = e.target as Element | null;
-      const card = target && typeof target.closest === 'function' ? target.closest('.hover-card-lift') : null;
+      const card = target && typeof target.closest === 'function' ? target.closest('.hover-card-lift, .header-logo-link') : null;
       if (card === current) return;
       current = card;
       if (!card || !unlocked || reduced.matches) return;
