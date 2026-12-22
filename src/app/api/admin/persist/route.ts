@@ -61,6 +61,7 @@ import {
   type FreePassOffer,
 } from '@/lib/freePass';
 import { addFeedback, readFeedback, sendFeedbackEmail, setFeedbackStatus } from '@/lib/server/feedback';
+import { registrarMonths, registrarReportCsv, registrarSummary } from '@/lib/registrarStats';
 
 /**
  * Site persistence API.
@@ -263,6 +264,27 @@ export async function GET(req: NextRequest) {
       );
     }
     // Learner feedback: admins only
+    // Registrar statistics for evaluation (admin only): JSON, or the spreadsheet report with format=csv
+    if (scope === 'stats') {
+      const caller = await getCaller(req);
+      if (!caller) return unauthorized();
+      if (!hasRoleAtLeast(caller, 'admin')) return forbidden();
+      const list = await readAccessRequests(getSupabaseServiceClient());
+      const now = new Date().toISOString();
+      if (req.nextUrl.searchParams.get('format') === 'csv') {
+        return new NextResponse('﻿' + registrarReportCsv(list, now), {
+          headers: {
+            'Content-Type': 'text/csv; charset=utf-8',
+            'Content-Disposition': `attachment; filename="reactjav-registrar-report-${now.slice(0, 10)}.csv"`,
+            'Cache-Control': 'no-store',
+          },
+        });
+      }
+      return NextResponse.json(
+        { summary: registrarSummary(list, now), months: registrarMonths(list, now) },
+        { headers: { 'Cache-Control': 'no-store' } }
+      );
+    }
     if (scope === 'feedback') {
       const caller = await getCaller(req);
       if (!caller) return unauthorized();
@@ -696,7 +718,18 @@ async function submitAccessRequest(caller: Caller, data: any, supabase: Supabase
   // A course pass is priced by the server, not by the browser
   const pass = kind === 'subscription' ? (isPassPlanId(data?.plan_id) ? PASS_PLANS[data.plan_id as PassPlanId] : null) : null;
   if (kind === 'subscription' && !pass) return NextResponse.json({ error: 'Choose a pass: monthly, 3 months or yearly.' }, { status: 400 });
-  const amount = pass ? pass.price : Number(data?.amount);
+  // A single course is priced from the course list too; the browser's figure is used only if the list can't be read
+  let coursePrice: number | undefined;
+  if (kind === 'programme') {
+    const courseId = cleanText(data?.course_id, 100);
+    const catalog = await getCourseCatalog().catch(() => [] as Awaited<ReturnType<typeof getCourseCatalog>>);
+    if (catalog.length) {
+      const course = catalog.find((c) => c.id === courseId);
+      if (!course) return NextResponse.json({ error: 'Course not found.' }, { status: 400 });
+      if (Number.isFinite(Number(course.price))) coursePrice = Number(course.price);
+    }
+  }
+  const amount = pass ? pass.price : coursePrice ?? Number(data?.amount);
   if (!Number.isFinite(amount) || amount < 0 || amount > 1e9) {
     return NextResponse.json({ error: 'Invalid amount.' }, { status: 400 });
   }
