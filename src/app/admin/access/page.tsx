@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import { registrarSummary, registrarReportCsv, registrarRequestsCsv } from '@/lib/registrarStats';
 import { Profile, IntranetAccessRequest, SubscriptionStatus, UserRole } from '@/types';
-import { LocalDataService } from '@/lib/supabase/client';
+import { LocalDataService, authedFetch } from '@/lib/supabase/client';
 import { accessEndsAt } from '@/lib/passes';
 import AccessGuard from '@/components/auth/AccessGuard';
 import RegistrarStudentCourses from '@/components/admin/RegistrarStudentCourses';
@@ -105,6 +105,16 @@ export default function AdminAccessPage() {
   const downloadRequests = async () => {
     await LocalDataService.syncFromServer();
     downloadCsv('reactjav-access-requests', registrarRequestsCsv(LocalDataService.getIntranetRequests()));
+  };
+  // Newsletter sign-ups the site kept because Sender was not set up or did not answer
+  const downloadNewsletterBackup = async () => {
+    try {
+      const res = await authedFetch('/api/newsletter?format=csv');
+      if (!res.ok) throw new Error(String(res.status));
+      downloadCsv('reactjav-newsletter-signups', (await res.text()).replace(/^﻿/, ''));
+    } catch {
+      alert('The newsletter sign-ups could not be downloaded. Please try again.');
+    }
   };
 
   // Filtered requests
@@ -357,6 +367,15 @@ export default function AdminAccessPage() {
             title="One row per request, with names and emails: keep this file private"
           >
             <Download size={15} aria-hidden="true" /> All requests (CSV)
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={downloadNewsletterBackup}
+            style={{ gap: '0.4rem' }}
+            title="Newsletter sign-ups kept on the site while Sender was not connected. Import this file into Sender, and keep it private."
+          >
+            <Download size={15} aria-hidden="true" /> Newsletter sign-ups not yet in Sender (CSV)
           </button>
         </div>
       </div>
