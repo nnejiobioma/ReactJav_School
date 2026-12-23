@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import {
   Terminal,
@@ -55,6 +55,43 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
   // Newsletter state
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [newsletterAlready, setNewsletterAlready] = useState(false);
+  const [newsletterBusy, setNewsletterBusy] = useState(false);
+  const [newsletterError, setNewsletterError] = useState('');
+  // Spam checks: a hidden field people never fill in, and when the form was first used
+  const [newsletterTrap, setNewsletterTrap] = useState('');
+  const newsletterStartedAt = useRef(0);
+
+  const subscribeToNewsletter = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const email = newsletterEmail.trim();
+    if (!email || newsletterBusy) return;
+    setNewsletterBusy(true);
+    setNewsletterError('');
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          source: 'blog',
+          website: newsletterTrap,
+          started_at: newsletterStartedAt.current || Date.now(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        setNewsletterAlready(!!data.already);
+        setNewsletterSubscribed(true);
+      } else {
+        setNewsletterError(data.error || 'We could not sign you up just now. Please try again in a few minutes.');
+      }
+    } catch {
+      setNewsletterError('No connection. Please check your internet and try again.');
+    } finally {
+      setNewsletterBusy(false);
+    }
+  };
 
   // Admin / Instructor Blog Editor Modal State
   const [showEditorModal, setShowEditorModal] = useState(false);
@@ -1238,6 +1275,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
           <div>
             {newsletterSubscribed ? (
               <div
+                role="status"
                 style={{
                   padding: '1rem 1.25rem',
                   background: 'color-mix(in srgb, var(--success) 12%, transparent)',
@@ -1245,24 +1283,49 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                   borderRadius: '0.45rem',
                   color: 'var(--blog-text)',
                   fontSize: '0.84rem',
+                  lineHeight: 1.6,
                 }}
               >
-                You're subscribed. Look out for the weekly ReactJav AI newsletter.
+                {newsletterAlready
+                  ? 'You are already on the list. Look out for the weekly ReactJav AI newsletter.'
+                  : 'Thank you, you are subscribed. Look out for the weekly ReactJav AI newsletter. If it does not arrive, check your spam folder.'}
               </div>
             ) : (
+              <>
               <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (newsletterEmail.trim()) setNewsletterSubscribed(true);
-                }}
-                style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}
+                onSubmit={subscribeToNewsletter}
+                style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', position: 'relative' }}
               >
+                {/* Hidden from people; spam bots fill it in */}
                 <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={newsletterTrap}
+                  onChange={(e) => setNewsletterTrap(e.target.value)}
+                  style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', opacity: 0 }}
+                />
+                <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+                <input
+                  id="newsletter-email"
                   type="email"
                   required
+                  autoComplete="email"
+                  maxLength={254}
                   value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  onFocus={() => {
+                    if (!newsletterStartedAt.current) newsletterStartedAt.current = Date.now();
+                  }}
+                  onChange={(e) => {
+                    if (!newsletterStartedAt.current) newsletterStartedAt.current = Date.now();
+                    setNewsletterEmail(e.target.value);
+                    if (newsletterError) setNewsletterError('');
+                  }}
                   placeholder="you@example.com"
+                  aria-invalid={!!newsletterError}
+                  aria-describedby={newsletterError ? 'newsletter-error' : 'newsletter-note'}
                   style={{
                     flex: 1,
                     minWidth: '220px',
@@ -1276,6 +1339,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                 />
                 <button
                   type="submit"
+                  disabled={newsletterBusy}
                   style={{
                     background: 'var(--blog-btn-bg)',
                     color: 'var(--blog-btn-text)',
@@ -1284,16 +1348,27 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
                     padding: '0.8rem 1.35rem',
                     fontSize: '0.82rem',
                     fontWeight: 800,
-                    cursor: 'pointer',
+                    cursor: newsletterBusy ? 'wait' : 'pointer',
+                    opacity: newsletterBusy ? 0.75 : 1,
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.45rem',
                   }}
                 >
                   <Send size={14} />
-                  <span>Subscribe</span>
+                  <span>{newsletterBusy ? 'Subscribing…' : 'Subscribe'}</span>
                 </button>
               </form>
+              {newsletterError && (
+                <p id="newsletter-error" role="alert" style={{ margin: '0.6rem 0 0', fontSize: '0.82rem', color: 'var(--danger, #dc2626)' }}>
+                  {newsletterError}
+                </p>
+              )}
+              <p id="newsletter-note" style={{ margin: '0.6rem 0 0', fontSize: '0.76rem', color: 'var(--blog-text-muted)', lineHeight: 1.5 }}>
+                One email a week. You can unsubscribe at any time with the link in every email. See our{' '}
+                <Link href="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</Link>.
+              </p>
+              </>
             )}
           </div>
         </div>

@@ -7,9 +7,10 @@ import type { Profile } from '@/types';
 export const PRIVACY_POLICY_DATE = '2026-12-18';
 /**
  * The date shown on /privacy. It can be later than PRIVACY_POLICY_DATE for small
- * additions, such as the sponsorship form (19 December 2026), whose applicants agree on the form.
+ * additions, such as the sponsorship form (19 December 2026) and the newsletter
+ * (23 December 2026), whose users agree on the form.
  */
-export const PRIVACY_POLICY_LAST_UPDATED = '19 December 2026';
+export const PRIVACY_POLICY_LAST_UPDATED = '23 December 2026';
 
 /**
  * True when a signed-in user still needs to accept the current policy:
