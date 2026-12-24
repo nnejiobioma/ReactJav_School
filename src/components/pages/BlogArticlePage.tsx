@@ -34,9 +34,9 @@ const LINK = /^\[([^\]]+)\]\(([^)\s]+)\)$/;
 const safeHref = (href: string) => (/^https?:\/\//i.test(href) || /^\/(?!\/)/.test(href) ? href : null);
 const safeImageSrc = (src: string) => (/^https?:\/\//i.test(src) || /^\/(?!\/)/.test(src) ? src : null);
 
-/** Renders **bold**, `code` and [links](https://...) inside a line of article text. */
+/** Renders **bold**, *italics*, `code` and [links](https://...) inside a line of article text. */
 function renderInline(text: string): React.ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
     const link = part.match(LINK);
     if (link) {
       const href = safeHref(link[2]);
@@ -59,6 +59,9 @@ function renderInline(text: string): React.ReactNode[] {
           {part.slice(2, -2)}
         </strong>
       );
+    }
+    if (/^\*[^*\s][^*]*\*$/.test(part)) {
+      return <em key={i}>{part.slice(1, -1)}</em>;
     }
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
       return (
@@ -187,6 +190,36 @@ export default function AIBlogArticlePage({
         >
           {renderInline(quoteLines.map((l) => l.replace(/^>\s?/, '')).join(' '))}
         </blockquote>
+      );
+    }
+    // Lines that each start and end with "|" form a table; the second line ("|---|---|") separates the header
+    const rows = trimmed.split('\n').map((l) => l.trim());
+    if (rows.length >= 3 && rows.every((l) => l.startsWith('|') && l.endsWith('|')) && /^\|[\s:|-]+\|$/.test(rows[1])) {
+      const cells = (l: string) => l.slice(1, -1).split('|').map((c) => c.trim());
+      const head = cells(rows[0]);
+      const body = rows.slice(2).map(cells);
+      const cellStyle = { padding: '0.55rem 0.75rem', borderBottom: '1px solid var(--blog-border)', textAlign: 'left' as const, verticalAlign: 'top' as const };
+      return (
+        <div key={idx} style={{ overflowX: 'auto', margin: '0 0 1.5rem', border: '1px solid var(--blog-border)', borderRadius: '0.6rem' }}>
+          <table style={{ ...paragraphStyle, fontSize: '0.95rem', width: '100%', borderCollapse: 'collapse', margin: 0 }}>
+            <thead style={{ background: 'var(--blog-surface)' }}>
+              <tr>
+                {head.map((c, i) => (
+                  <th key={i} scope="col" style={{ ...cellStyle, fontWeight: 800 }}>{renderInline(c)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {body.map((r, ri) => (
+                <tr key={ri}>
+                  {r.map((c, ci) => (
+                    <td key={ci} style={cellStyle}>{renderInline(c)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     }
     const image = trimmed.match(IMAGE_BLOCK);
