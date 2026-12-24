@@ -3,12 +3,12 @@
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, BookOpenCheck, CheckCircle2, Clock, Printer, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, BookOpenCheck, CheckCircle2, Clock, ExternalLink, GraduationCap, Printer, ShieldCheck } from 'lucide-react';
 import AccessGuard from '@/components/auth/AccessGuard';
 import { useSiteData } from '@/components/common/SiteDataProvider';
 import { ACADEMY_TRACKS, type AcademyTrack } from '@/data/academyTracks';
 import { authedFetch } from '@/lib/supabase/client';
-import type { GuideLesson, TutoringGuide, TutoringGuideListItem } from '@/types/tutoringGuide';
+import type { GuideLesson, GuideLessonStudy, TutoringGuide, TutoringGuideListItem } from '@/types/tutoringGuide';
 
 /**
  * Tutoring guides: lesson-by-lesson teaching guides for the 1-on-1 tracks.
@@ -52,11 +52,105 @@ function Steps({ steps }: { steps: { minutes: number; activity: string }[] }) {
   );
 }
 
+const strong: React.CSSProperties = { color: 'var(--text-primary)' };
+
+/** A lesson's study notes: background reading for the tutor, and sources to look up */
+function StudyNotes({ study }: { study: GuideLessonStudy }) {
+  return (
+    <section
+      className="guide-study"
+      aria-label="Study notes and sources"
+      style={{
+        display: 'grid',
+        gap: '0.85rem',
+        padding: '1rem 1.1rem',
+        borderRadius: '0.8rem',
+        background: 'color-mix(in srgb, var(--primary) 5%, transparent)',
+        border: '1px solid color-mix(in srgb, var(--primary) 22%, transparent)',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+        <GraduationCap size={17} aria-hidden="true" style={{ color: 'var(--primary)' }} /> Study notes
+      </div>
+      {study.notes.map((n, i) => <p key={i} style={text}>{n}</p>)}
+
+      {study.keyTerms.length > 0 && (
+        <div>
+          <div style={label}>Key words</div>
+          <dl style={{ margin: '0.4rem 0 0', display: 'grid', gap: '0.35rem' }}>
+            {study.keyTerms.map((k) => (
+              <div key={k.term} style={{ ...text, display: 'grid', gridTemplateColumns: 'minmax(7rem, 11rem) 1fr', gap: '0.75rem' }}>
+                <dt style={{ ...strong, fontWeight: 700 }}>{k.term}</dt>
+                <dd style={{ margin: 0 }}>{k.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
+      {study.walkthrough && study.walkthrough.length > 0 && (
+        <div>
+          <div style={label}>Walking through the example</div>
+          <ol style={{ ...list, marginTop: '0.4rem' }}>
+            {study.walkthrough.map((w) => <li key={w}>{w}</li>)}
+          </ol>
+        </div>
+      )}
+
+      {study.misconceptions.length > 0 && (
+        <div>
+          <div style={label}>Misunderstandings to listen for</div>
+          <ul style={{ ...list, marginTop: '0.4rem' }}>
+            {study.misconceptions.map((m) => (
+              <li key={m.idea}>
+                <strong style={strong}>“{m.idea}”</strong> {m.correction}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {study.questions && study.questions.length > 0 && (
+        <div>
+          <div style={label}>Questions to ask</div>
+          <ul style={{ ...list, marginTop: '0.4rem' }}>
+            {study.questions.map((q) => <li key={q}>{q}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {study.sources.length > 0 && (
+        <div>
+          <div style={label}>Sources to look up</div>
+          <ul style={{ ...list, marginTop: '0.4rem' }}>
+            {study.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', fontWeight: 600 }}>
+                  {s.label}
+                  <ExternalLink size={12} aria-hidden="true" style={{ marginLeft: '0.25rem', verticalAlign: '-1px' }} />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                : {s.note}
+                <span className="print-url"> {s.url}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function Lesson({ lesson }: { lesson: GuideLesson }) {
   return (
     <details className="guide-lesson" style={{ ...card, padding: '0.9rem 1.25rem' }}>
       <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--text-primary)' }}>
         Lesson {lesson.number}: {lesson.title}
+        {lesson.study && (
+          <span style={{ marginLeft: '0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary)', whiteSpace: 'nowrap' }}>
+            · study notes
+          </span>
+        )}
       </summary>
       <div style={{ display: 'grid', gap: '0.85rem', marginTop: '0.85rem' }}>
         <p style={text}>
@@ -95,6 +189,7 @@ function Lesson({ lesson }: { lesson: GuideLesson }) {
         <p style={text}>
           <strong style={{ color: 'var(--text-primary)' }}>Homework:</strong> {lesson.homework}
         </p>
+        {lesson.study && <StudyNotes study={lesson.study} />}
       </div>
     </details>
   );
@@ -176,7 +271,9 @@ function GuideView({ guide, track }: { guide: TutoringGuide; track?: AcademyTrac
       <section aria-labelledby="g-lessons">
         <h2 id="g-lessons" style={h2}>Lesson plans</h2>
         <p style={{ ...text, marginBottom: '0.5rem' }} className="no-print">
-          Open a lesson to see its plan. Printing includes every lesson.
+          Open a lesson to see its plan
+          {guide.modules.some((m) => m.lessons.some((l) => l.study)) ? ', study notes and sources to look up' : ''}. Printing includes
+          every lesson.
         </p>
         {guide.modules.map((m, i) => (
           <div key={m.title} style={{ marginBottom: '1.5rem' }}>
@@ -348,8 +445,11 @@ function GuidesPage() {
   return (
     <div className="container guide-page" style={{ padding: '3rem 1.25rem 5rem', maxWidth: '980px' }}>
       <style>{`
+        .print-url { display: none; }
         @media print {
           @page { margin: 14mm; }
+          .print-url { display: inline; font-size: 0.8em; color: #475569; word-break: break-all; }
+          .guide-study { background: #ffffff !important; }
           body > *:not(main) { display: none !important; }
           html, body { background: #ffffff !important; }
           .no-print { display: none !important; }
@@ -361,7 +461,8 @@ function GuidesPage() {
             --bg-surface: #ffffff;
             padding: 0 !important;
           }
-          .guide-lesson, .guide-block { break-inside: avoid; }
+          .guide-block { break-inside: avoid; }
+          .guide-lesson:not(:has(.guide-study)) { break-inside: avoid; }
           pre { white-space: pre-wrap !important; }
         }
       `}</style>
@@ -414,7 +515,8 @@ function GuidesPage() {
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{t.sub}</span>
                     {g ? (
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600 }}>
-                        <BookOpenCheck size={14} aria-hidden="true" /> {g.lessons} lesson plans · updated {formatDate(g.updated)}
+                        <BookOpenCheck size={14} aria-hidden="true" /> {g.lessons} lesson plans
+                        {g.studyLessons > 0 ? ` with study notes` : ''} · updated {formatDate(g.updated)}
                       </span>
                     ) : (
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>

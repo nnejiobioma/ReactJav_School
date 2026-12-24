@@ -10,6 +10,28 @@ export interface GuideLessonStep {
   activity: string;
 }
 
+/** A page an instructor can open to read more, or to share with the learner */
+export interface GuideSource {
+  label: string;
+  url: string;
+  /** What the page is and when to use it */
+  note: string;
+}
+
+/** Study material for one lesson: background reading for the tutor, and where to read more */
+export interface GuideLessonStudy {
+  /** The lesson's ideas explained in plain words, one paragraph per item */
+  notes: string[];
+  keyTerms: { term: string; meaning: string }[];
+  /** What to say, step by step, while building the lesson's example */
+  walkthrough?: string[];
+  /** Misunderstandings to listen for, and how to correct them */
+  misconceptions: { idea: string; correction: string }[];
+  /** Questions to ask during the lesson to check understanding */
+  questions?: string[];
+  sources: GuideSource[];
+}
+
 export interface GuideLesson {
   number: number;
   title: string;
@@ -21,6 +43,8 @@ export interface GuideLesson {
   /** A question or task that shows whether the goal was reached */
   check: string;
   homework: string;
+  /** Study notes and sources, for tracks that have them */
+  study?: GuideLessonStudy;
 }
 
 export interface GuideModule {
@@ -72,4 +96,6 @@ export interface TutoringGuideListItem {
   trackId: string;
   updated: string;
   lessons: number;
+  /** How many lessons have study notes and sources */
+  studyLessons: number;
 }

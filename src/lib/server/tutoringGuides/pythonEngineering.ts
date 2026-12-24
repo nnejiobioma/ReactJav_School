@@ -3,7 +3,7 @@ import type { TutoringGuide } from '@/types/tutoringGuide';
 /** Instructor guide: Python Programming (track id python-engineering). Staff only. */
 export const PYTHON_ENGINEERING_GUIDE: TutoringGuide = {
   trackId: 'python-engineering',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Python Programming takes a learner from their first typed line of code to small, useful programs, and ends with a tool that uses an AI model. Learners are 10 or older, so you will teach children moving on from Scratch as well as teenagers and adults starting from zero. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. Learners build three portfolio projects and earn the certificate when they meet the requirements at the end of this guide.',
   atAGlance: [
