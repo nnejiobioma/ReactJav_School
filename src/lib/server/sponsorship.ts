@@ -13,7 +13,7 @@ export { isEmailConfigured } from '@/lib/server/mailer';
  * "sponsorshipApplications") as a backup, then emailed to the team.
  *
  * Email goes out through Gmail (see mailer.ts for GMAIL_APP_PASSWORD and
- * GMAIL_USER). Applications go to SPONSORSHIP_EMAIL_TO (default reactjav@gmail.com).
+ * GMAIL_USER). Applications go to SPONSORSHIP_EMAIL_TO (default info@reactjav.com).
  */
 const KEY = 'sponsorshipApplications';
 const KEEP = 2000;

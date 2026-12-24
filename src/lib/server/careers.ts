@@ -8,7 +8,7 @@ import { DEFAULT_TEAM_ADDRESS, escapeHtml, oneLine, sendTeamEmail } from '@/lib/
  * (site_data key "careerApplications") as a backup, then emailed to the team.
  *
  * Email goes out through Gmail (see mailer.ts). Applications go to
- * CAREERS_EMAIL_TO (default reactjav@gmail.com).
+ * CAREERS_EMAIL_TO (default info@reactjav.com).
  */
 const KEY = 'careerApplications';
 const KEEP = 2000;

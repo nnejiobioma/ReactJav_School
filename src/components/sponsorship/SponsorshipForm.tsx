@@ -101,7 +101,7 @@ export default function SponsorshipForm({ courseTitles }: { courseTitles: string
           </p>
           <p className={styles.muted}>
             We read every application and will reply to <strong>{form.email}</strong>. If you have a question in the
-            meantime, email <a href="mailto:reactjav@gmail.com">reactjav@gmail.com</a> and mention your reference.
+            meantime, email <a href="mailto:info@reactjav.com">info@reactjav.com</a> and mention your reference.
           </p>
           <div className={styles.doneActions}>
             <Link href="/courses" className="btn btn-primary">Browse courses <ArrowRight size={16} aria-hidden="true" /></Link>

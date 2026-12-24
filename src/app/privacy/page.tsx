@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { PRIVACY_POLICY_LAST_UPDATED } from '@/lib/privacyPolicy';
 
 const LAST_UPDATED = PRIVACY_POLICY_LAST_UPDATED;
-const EMAIL = 'reactjav@gmail.com';
+const EMAIL = 'info@reactjav.com';
 
 const contents = [
   ['summary', 'The short version'],

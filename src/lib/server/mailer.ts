@@ -2,12 +2,17 @@ import 'server-only';
 import nodemailer from 'nodemailer';
 
 /**
- * Sends emails to the ReactJav team through Gmail. Set these on the server
+ * Sends emails through the ReactJav Gmail account. Set these on the server
  * (Vercel > Settings > Environment Variables), never in the code:
  *   GMAIL_APP_PASSWORD  an App password for the sending Gmail account (required to email)
  *   GMAIL_USER          the sending Gmail address (default reactjav@gmail.com)
+ * Team notifications go to, and replies come back to, DEFAULT_TEAM_ADDRESS
+ * (the main public address) unless a *_EMAIL_TO variable overrides it.
  */
-export const DEFAULT_TEAM_ADDRESS = 'reactjav@gmail.com';
+export const DEFAULT_TEAM_ADDRESS = 'info@reactjav.com';
+
+/** The Gmail account that logs in and sends. Stays on Gmail because the App password belongs to it. */
+export const DEFAULT_SENDER_ADDRESS = 'reactjav@gmail.com';
 
 export const isEmailConfigured = () => !!process.env.GMAIL_APP_PASSWORD;
 
@@ -36,7 +41,7 @@ export interface TeamEmail {
 export async function sendTeamEmail(email: TeamEmail): Promise<boolean> {
   const pass = process.env.GMAIL_APP_PASSWORD;
   if (!pass) return false;
-  const user = process.env.GMAIL_USER || DEFAULT_TEAM_ADDRESS;
+  const user = process.env.GMAIL_USER || DEFAULT_SENDER_ADDRESS;
   try {
     const transport = nodemailer.createTransport({ service: 'gmail', auth: { user, pass: pass.replace(/\s+/g, '') } });
     const message = {
