@@ -137,15 +137,16 @@ export const CAREER_PATHS: CareerPath[] = [
   {
     slug: 'data-analyst',
     title: 'Data Analyst',
-    tagline: 'Turn data into clear answers with spreadsheets, Python and AI.',
+    tagline: 'Turn data into clear answers with spreadsheets, SQL, Python and AI.',
     level: 'Beginner to intermediate',
     coding: 'Some coding',
     whoFor: 'People who enjoy puzzles and numbers and want an in-demand, entry-level tech role.',
     about:
-      'Data analysts answer questions with data: what is selling, what is changing and why. This path starts with spreadsheets and AI, then adds Python for bigger data and a first look at machine learning.',
+      'Data analysts answer questions with data: what is selling, what is changing and why. This path starts with spreadsheets and AI, adds SQL for getting answers straight from databases, then Python for bigger data and a first look at machine learning.',
     skills: [
       'Cleaning and organising messy data',
       'Spreadsheet formulas, pivot tables and charts',
+      'SQL queries: filtering, grouping and joining tables',
       'Python for working with data',
       'Explaining findings clearly to non-experts',
       'Understanding how machine learning finds patterns',
@@ -153,6 +154,7 @@ export const CAREER_PATHS: CareerPath[] = [
     jobTitles: ['Junior data analyst', 'Reporting analyst', 'Business intelligence assistant', 'Operations analyst'],
     steps: [
       { course: 'data-analysis-with-ai', why: 'The analysis process from start to finish, beginning with spreadsheets and AI.' },
+      { course: 'sql-for-beginners', why: 'Ask questions of databases directly, the skill most analyst job adverts list first.' },
       { course: 'python-1-beginner', why: 'Learn Python from zero, the main language of data analysis.' },
       { course: 'python-2-intermediate', why: 'Work with files, data structures and libraries used by analysts.' },
       { course: 'machine-learning-essentials', why: 'Understand prediction and pattern-finding, the next step after analysis.' },
@@ -160,7 +162,6 @@ export const CAREER_PATHS: CareerPath[] = [
     ],
     finalProject:
       'Analyse a real public dataset, then present three clear findings with charts and a short written report.',
-    comingLater: ['SQL for Beginners'],
     tutoringTrack: { id: 'data-analysis', name: 'Data & Analysis' },
     accent: '#d97706',
     emoji: '📊',
