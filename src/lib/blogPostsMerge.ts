@@ -16,3 +16,11 @@ export function withLaterBuiltInPosts(posts: BlogPost[]): BlogPost[] {
 export const isLaterBuiltInPost = (id: string) => BLOG_POSTS_ADDED_LATER.includes(id);
 
 export const visibleBlogPosts = (posts: BlogPost[]) => posts.filter((p) => !p.is_hidden);
+
+const publishedTime = (p: BlogPost) => {
+  const t = Date.parse(p.published_at);
+  return Number.isNaN(t) ? 0 : t;
+};
+
+/** The posts sorted newest first by publish date; posts with the same date keep their order. */
+export const newestFirst = (posts: BlogPost[]) => [...posts].sort((a, b) => publishedTime(b) - publishedTime(a));
