@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: Digital Design (track id digital-design). Staff only. */
 export const DIGITAL_DESIGN_GUIDE: TutoringGuide = {
   trackId: 'digital-design',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Digital Design teaches learners aged 12 and up to design clear, attractive apps and websites in Figma. Learners start with the people who will use a design, practise text, colour and layout, build with components and auto layout, make clickable prototypes and finish with accessibility and a design system. The track is 24 one-hour lessons, usually 2 a week for 12 weeks, with three portfolio projects.',
   atAGlance: [

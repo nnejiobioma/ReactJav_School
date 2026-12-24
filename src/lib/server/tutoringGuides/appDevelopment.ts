@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: App Development (track id app-development). Staff only. */
 export const APP_DEVELOPMENT_GUIDE: TutoringGuide = {
   trackId: 'app-development',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'App Development teaches learners aged 14 and up to design and build mobile apps with React Native and Expo: planning for touch screens, building screens and navigation, using the camera, location and notifications, saving data online and preparing an app for release. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. JavaScript basics help a lot; if the learner has none, plan extra time early or suggest Web Development first.',
   atAGlance: [

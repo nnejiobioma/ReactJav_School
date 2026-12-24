@@ -15,6 +15,18 @@ import { ROBOTICS_ELECTRONICS_GUIDE } from './roboticsElectronics';
 import { WEB_ARCHITECTURE_GUIDE } from './webArchitecture';
 import { PYTHON_ENGINEERING_STUDY } from './study/pythonEngineering';
 import { JUNIOR_DEV_STUDY } from './study/juniorDev';
+import { COMPUTATIONAL_LOGIC_STUDY } from './study/computationalLogic';
+import { AI_YOUNG_CREATORS_STUDY } from './study/aiYoungCreators';
+import { GAME_DEVELOPMENT_STUDY } from './study/gameDevelopment';
+import { ROBOTICS_ELECTRONICS_STUDY } from './study/roboticsElectronics';
+import { BUILD_YOUR_OWN_STUDY } from './study/buildYourOwn';
+import { WEB_ARCHITECTURE_STUDY } from './study/webArchitecture';
+import { APPLIED_AI_ENGINEERING_STUDY } from './study/appliedAiEngineering';
+import { AI_FOR_YOUR_JOB_STUDY } from './study/aiForYourJob';
+import { DATA_ANALYSIS_STUDY } from './study/dataAnalysis';
+import { APP_DEVELOPMENT_STUDY } from './study/appDevelopment';
+import { DIGITAL_PROFESSIONAL_STUDY } from './study/digitalProfessional';
+import { DIGITAL_DESIGN_STUDY } from './study/digitalDesign';
 
 /**
  * Instructor guides for the 1-on-1 tutoring tracks. Server only: import this
@@ -43,6 +55,18 @@ const GUIDES: TutoringGuide[] = [
 const STUDY: Record<string, Record<number, GuideLessonStudy>> = {
   'python-engineering': PYTHON_ENGINEERING_STUDY,
   'junior-dev-track': JUNIOR_DEV_STUDY,
+  'computational-logic': COMPUTATIONAL_LOGIC_STUDY,
+  'ai-young-creators': AI_YOUNG_CREATORS_STUDY,
+  'game-development': GAME_DEVELOPMENT_STUDY,
+  'robotics-electronics': ROBOTICS_ELECTRONICS_STUDY,
+  'build-your-own-track': BUILD_YOUR_OWN_STUDY,
+  'web-architecture': WEB_ARCHITECTURE_STUDY,
+  'applied-ai-engineering': APPLIED_AI_ENGINEERING_STUDY,
+  'ai-for-your-job': AI_FOR_YOUR_JOB_STUDY,
+  'data-analysis': DATA_ANALYSIS_STUDY,
+  'app-development': APP_DEVELOPMENT_STUDY,
+  'digital-professional': DIGITAL_PROFESSIONAL_STUDY,
+  'digital-design': DIGITAL_DESIGN_STUDY,
 };
 
 /** A guide with each lesson's study notes attached */

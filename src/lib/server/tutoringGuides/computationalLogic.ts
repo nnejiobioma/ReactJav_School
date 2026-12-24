@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: Logic & Problem Solving (track id computational-logic). Staff only. */
 export const COMPUTATIONAL_LOGIC_GUIDE: TutoringGuide = {
   trackId: 'computational-logic',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Logic & Problem Solving teaches learners aged 8 to 13 the thinking behind all coding: putting steps in order, making decisions, repeating, breaking problems down and finding faster ways. Lessons mix unplugged puzzles (paper, cards and everyday objects) with block coding in Blockly Games, Code.org and Scratch. The track is 24 one-hour lessons, usually 2 a week for 12 weeks, and prepares learners for typed code in Python Programming.',
   atAGlance: [

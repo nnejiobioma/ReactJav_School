@@ -4,7 +4,7 @@ import { ADULT_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: Working as a Developer (track id digital-professional). Staff only. */
 export const DIGITAL_PROFESSIONAL_GUIDE: TutoringGuide = {
   trackId: 'digital-professional',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Working as a Developer bridges the gap between learning to code and working in a software team. Learners aged 16 and up practise Git and GitHub, the terminal, testing and automatic checks, clear documentation and developer job interviews. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. Learners need some coding experience in any language; examples use Python or JavaScript, whichever the learner knows.',
   atAGlance: [

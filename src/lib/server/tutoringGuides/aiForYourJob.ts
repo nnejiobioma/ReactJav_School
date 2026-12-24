@@ -4,7 +4,7 @@ import { ADULT_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: AI for Your Job (track id ai-for-your-job). Staff only. */
 export const AI_FOR_YOUR_JOB_GUIDE: TutoringGuide = {
   trackId: 'ai-for-your-job',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'AI for Your Job is for working adults who do not code. Every lesson starts from the learner’s real work (emails, reports, spreadsheets, customer messages) and ends with something they can use the next day. Learners get good results from AI chat tools, write and research faster with checking built in, use AI with spreadsheets, automate repetitive tasks with no-code tools and learn what AI should not be trusted with. The track is 16 one-hour lessons, at 1 or 2 a week.',
   atAGlance: [

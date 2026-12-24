@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: Data & Analysis (track id data-analysis). Staff only. */
 export const DATA_ANALYSIS_GUIDE: TutoringGuide = {
   trackId: 'data-analysis',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Data & Analysis teaches learners aged 15 and up to turn data into answers: cleaning and exploring data in spreadsheets, asking questions with SQL, analysing with Python and pandas, making clear charts and telling the story in a short report. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. Learners work with real data, ideally from their own school, job or interests.',
   atAGlance: [

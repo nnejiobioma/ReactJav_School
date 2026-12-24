@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, lesson, progressReport } fro
 /** Instructor guide: Build Your Own Track (track id build-your-own-track). Staff only. */
 export const BUILD_YOUR_OWN_GUIDE: TutoringGuide = {
   trackId: 'build-your-own-track',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Build Your Own Track is a plan made for one learner: school work, an exam, a competition or a project of their own, at any age. There is no fixed syllabus, so this guide gives you a method instead: a goal-setting first lesson, a written plan with milestones, and eight lesson types you repeat and combine as the plan needs. Use the other track guides for content: most custom plans borrow lessons from one or two of them.',
   atAGlance: [
