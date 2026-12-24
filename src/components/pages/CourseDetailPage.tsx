@@ -28,6 +28,8 @@ import AdminEditableSection from '@/components/admin/AdminEditableSection';
 import { PASS_PLANS } from '@/lib/passes';
 import { FreePassCallout } from '@/components/freePass/FreePassBanner';
 import RichContentRenderer from '@/components/common/RichContentRenderer';
+import { careerPathsForCourse } from '@/data/careerPaths';
+import careerPathStyles from '@/components/careerPaths/CareerPaths.module.css';
 
 // Only instructors open the editor: its code, and the course's full content, load when they do
 const AdminCourseOutlineModal = dynamic(() => import('@/components/course/AdminCourseOutlineModal'), { ssr: false });
@@ -271,6 +273,17 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
 
                 <span className="badge badge-primary">{course.level}</span>
               </div>
+
+              {careerPathsForCourse(course.slug).length > 0 && (
+                <p className={careerPathStyles.coursePaths} style={{ margin: '1rem 0 0' }}>
+                  <span>Part of the career {careerPathsForCourse(course.slug).length === 1 ? 'path' : 'paths'}:</span>
+                  {careerPathsForCourse(course.slug).map((p) => (
+                    <Link key={p.slug} href={`/career-paths/${p.slug}`}>
+                      <span aria-hidden="true">{p.emoji}</span> {p.title}
+                    </Link>
+                  ))}
+                </p>
+              )}
             </div>
           </div>
         </section>

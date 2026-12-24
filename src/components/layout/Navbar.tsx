@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   BookOpen,
+  Route,
   GraduationCap,
   LayoutDashboard,
   Sparkles,
@@ -1013,6 +1014,9 @@ export default function Navbar() {
             </span>
             <Link href="/courses" className="mobile-nav-link touch-target" aria-current={pathname.startsWith('/courses') ? 'page' : undefined}>
               <BookOpen size={17} /> Programmes
+            </Link>
+            <Link href="/career-paths" className="mobile-nav-link touch-target" aria-current={pathname.startsWith('/career-paths') ? 'page' : undefined}>
+              <Route size={17} /> Career Paths
             </Link>
             <Link href="/academy" className="mobile-nav-link touch-target" aria-current={pathname.startsWith('/academy') ? 'page' : undefined} style={{ color: 'var(--accent-emerald)' }}>
               <GraduationCap size={17} /> Direct Tutoring (1-on-1)

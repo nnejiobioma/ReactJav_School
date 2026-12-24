@@ -86,6 +86,13 @@ export default function CoursesCatalogPage({ initialCourses }: { initialCourses:
         <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', margin: '0.5rem 0 1.5rem', maxWidth: '640px', lineHeight: 1.55 }}>
           Practical AI programmes in prompting, data annotation, AI foundations, large language models and automation.
         </p>
+        <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', margin: '-0.75rem 0 1.5rem' }}>
+          Working toward a job?{' '}
+          <Link href="/career-paths" style={{ color: 'var(--primary)', fontWeight: 700 }}>
+            Follow a career path
+          </Link>{' '}
+          and take the right courses in the right order.
+        </p>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
           <label htmlFor="course-search" className="sr-only">Search courses</label>
