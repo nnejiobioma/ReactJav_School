@@ -5,6 +5,7 @@ import Link from 'next/link';
 import LandingHero from '@/components/home/LandingHero';
 import WhyChooseReactJav from '@/components/home/WhyChooseReactJav';
 import FeaturedProgrammesSection from '@/components/home/FeaturedProgrammesSection';
+import CareerPathsShowcase from '@/components/home/CareerPathsShowcase';
 import AIBlogPreviewSection from '@/components/home/AIBlogPreviewSection';
 import REACTJavLearningModel from '@/components/home/REACTJavLearningModel';
 import REACTJavTestimonials from '@/components/home/REACTJavTestimonials';
@@ -73,6 +74,9 @@ export default function HomePage({
 
       {/* 2. Programmes: what people come for */}
       <FeaturedProgrammesSection courses={courses} userId={currentUser?.id} />
+
+      {/* Career paths: courses grouped toward a job */}
+      <CareerPathsShowcase />
 
       {/* 3. How it works */}
       <AdminEditableSection

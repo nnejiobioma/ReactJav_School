@@ -27,6 +27,7 @@ export default function CareerPathDetail({ path, catalog }: { path: CareerPath; 
         <ArrowLeft size={15} aria-hidden="true" /> All career paths
       </Link>
 
+      <div className={styles.detailHead}>
       <header className={pageStyles.header}>
         <p className={pageStyles.eyebrow}>Career path · {path.level}</p>
         <h1 className={pageStyles.title}>
@@ -41,6 +42,8 @@ export default function CareerPathDetail({ path, catalog }: { path: CareerPath; 
         </ul>
         <p className={styles.muted}><strong>Who it’s for:</strong> {path.whoFor}</p>
       </header>
+      <img src={`/career-paths/${path.slug}.svg`} alt="" className={styles.detailArt} width={640} height={300} />
+      </div>
 
       <div className={styles.detailLayout}>
         <div>
