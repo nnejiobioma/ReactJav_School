@@ -14,6 +14,7 @@ import { PYTHON_ENGINEERING_GUIDE } from './pythonEngineering';
 import { ROBOTICS_ELECTRONICS_GUIDE } from './roboticsElectronics';
 import { WEB_ARCHITECTURE_GUIDE } from './webArchitecture';
 import { PYTHON_ENGINEERING_STUDY } from './study/pythonEngineering';
+import { JUNIOR_DEV_STUDY } from './study/juniorDev';
 
 /**
  * Instructor guides for the 1-on-1 tutoring tracks. Server only: import this
@@ -41,6 +42,7 @@ const GUIDES: TutoringGuide[] = [
 /** Study notes and sources for each lesson, by track id and lesson number (kept in ./study) */
 const STUDY: Record<string, Record<number, GuideLessonStudy>> = {
   'python-engineering': PYTHON_ENGINEERING_STUDY,
+  'junior-dev-track': JUNIOR_DEV_STUDY,
 };
 
 /** A guide with each lesson's study notes attached */
