@@ -82,6 +82,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Sponsorship applications:</strong> if you apply for a sponsorship, your name, email, phone number, country and city, age group, study level, school, field of study or work, the course you want, your time and internet access, the support you ask for, and what you write about your background, your situation and your goals. For applicants under 18, also a parent or guardian’s name and contact details.</li>
             <li><strong>Messages:</strong> what you send us by email or WhatsApp, and what you post in live rooms or lesson Q&amp;A.</li>
             <li><strong>Newsletter:</strong> if you sign up for our newsletter, your email address, when you signed up and which form you used. Our newsletter service also records whether our emails are opened and which links are clicked.</li>
+            <li><strong>Help assistant:</strong> if you use the &quot;Need help?&quot; chat, the questions you type and the answers. We do not save these conversations on our servers; they stay in your browser tab until you close it. We only keep a count of how many questions are asked each day.</li>
           </ul>
         </Section>
 
@@ -93,6 +94,7 @@ export default function PrivacyPolicyPage() {
             <li>To review sponsorship applications and reply to applicants.</li>
             <li>To answer your questions and tell you about important changes to your account or courses.</li>
             <li>To send our newsletter, only if you signed up for it. Every newsletter has a link to unsubscribe at any time.</li>
+            <li>To answer questions you ask the help assistant.</li>
             <li>To keep the site secure and working properly.</li>
           </ul>
           <p style={{ margin: '0.75rem 0 0' }}>
@@ -108,6 +110,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Supabase</strong>: the database where accounts and progress are stored.</li>
             <li><strong>Google (Gmail)</strong>: sponsorship applications are sent to our team’s email inbox.</li>
             <li><strong>Sender (sender.net)</strong>: storing newsletter subscribers and sending the newsletter.</li>
+            <li><strong>Anthropic (Claude)</strong>: writing the help assistant&apos;s answers. Your questions are sent to Anthropic for this and are not used to train its AI models.</li>
             <li><strong>Vercel</strong>: hosting the website, and measuring how fast pages load (without identifying you).</li>
             <li><strong>DiceBear</strong>: drawing default profile pictures. The picture is made from your name or email, which is sent to them for this.</li>
             <li><strong>Google or GitHub</strong>, if you choose to sign in with them.</li>

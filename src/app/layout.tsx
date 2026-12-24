@@ -15,6 +15,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Suspense } from 'react';
 import FeedbackButton from '@/components/feedback/FeedbackButton';
 import CardHoverSound from '@/components/common/CardHoverSound';
+import SupportAssistant from '@/components/common/SupportAssistant';
 
 // Self-hosted by Next.js: served from this site, preloaded, and with fallback
 // metrics matched so text does not shift when the font loads. Both are
@@ -105,6 +106,7 @@ export default async function RootLayout({
           <AdminEditModeBar />
           <ServerSyncProvider />
           <CardHoverSound />
+          <SupportAssistant />
           <CookieConsentBanner />
           <PrivacyPolicyPopup />
           </SiteDataProvider>
