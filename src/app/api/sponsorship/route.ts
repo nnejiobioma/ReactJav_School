@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
   if (emailed && saved && supabase) await markEmailed(supabase, app.id);
 
   if (!saved && !emailed) {
-    return fail('Your application could not be sent just now. Please try again, or email it to reactjav@gmail.com.', 503);
+    return fail('Your application could not be sent just now. Please try again, or email it to info@reactjav.com.', 503);
   }
   return NextResponse.json({ ok: true, reference });
 }

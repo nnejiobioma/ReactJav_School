@@ -81,7 +81,7 @@ export function buildSupportFacts(input: { courses: Course[]; tracks: AcademyTra
 ReactJav AI Academy teaches practical AI and software skills online: self-paced courses with quizzes, final tests and certificates, plus live 1-on-1 tutoring.
 - [Contact page](/contact): send the team a message.
 - [WhatsApp](/whatsapp): chat with the team on WhatsApp.
-- Email: reactjav@gmail.com
+- Email: info@reactjav.com
 - [Blog](/blog): AI news, jobs and skills explained simply; visitors can join the weekly newsletter there (one email a week, unsubscribe any time).
 - [About page](/about), [Terms of Service](/terms), [Privacy Policy](/privacy).
 - [Career paths](/career-paths): step-by-step sets of ReactJav courses for one kind of job: AI Data Annotator & Evaluator, Prompt Engineer & AI Workflow Specialist, AI Digital Marketer & Content Creator, Data Analyst, Web Developer (AI-Assisted), AI Engineer, and AI Safety & Governance Specialist. Each path page lists its courses in order, the skills and job titles, a final project, and (for signed-in learners) their progress. A course pass unlocks every course on a path; each finished course earns its own certificate.

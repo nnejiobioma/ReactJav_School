@@ -117,7 +117,7 @@ export default function CareersPage({ trackNames }: { trackNames: string[] }) {
           <p className={formStyles.muted}>
             We read every application and will reply to <strong>{form.email}</strong>. If it looks like a good fit, we’ll
             invite you to a short video call. Questions in the meantime? Email{' '}
-            <a href="mailto:reactjav@gmail.com">reactjav@gmail.com</a> and mention your reference.
+            <a href="mailto:info@reactjav.com">info@reactjav.com</a> and mention your reference.
           </p>
           <div className={formStyles.doneActions}>
             <Link href="/academy" className="btn btn-primary">See our tutoring tracks <ArrowRight size={16} aria-hidden="true" /></Link>

@@ -7,7 +7,7 @@ import { Check, Copy, ExternalLink, Mail, Send } from 'lucide-react';
 import { getTutoringWhatsAppUrl, getWhatsAppUrl } from '@/data/academyTracks';
 import WhatsAppIcon from '@/components/common/WhatsAppIcon';
 
-const EMAIL = 'reactjav@gmail.com';
+const EMAIL = 'info@reactjav.com';
 
 const TOPICS = [
   { value: 'general', label: 'General question' },

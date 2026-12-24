@@ -4,7 +4,7 @@ import { DEFAULT_TEAM_ADDRESS, escapeHtml, sendTeamEmail } from '@/lib/server/ma
 /**
  * Emails the team when a student submits a bank transfer for approval, or a
  * family sends a tutoring request, so nobody has to keep checking the
- * Registrar desk. Goes to PAYMENTS_EMAIL_TO (default reactjav@gmail.com).
+ * Registrar desk. Goes to PAYMENTS_EMAIL_TO (default info@reactjav.com).
  *
  * The email holds only what is needed to match the transfer; tutoring details
  * (which can be about children) stay in the Registrar desk.
