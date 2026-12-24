@@ -80,6 +80,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Payments:</strong> the pass you choose and the reference and date of your bank transfer, so we can confirm it. We don’t collect card details.</li>
             <li><strong>Tutoring requests:</strong> the learner’s name and age, the track, their goal, how many lessons a week and which times suit you, any notes you add, a phone number or email address to reach you, and later their attendance. For learners under 18, also a parent or guardian’s name, email, phone number and relationship, and their consent.</li>
             <li><strong>Sponsorship applications:</strong> if you apply for a sponsorship, your name, email, phone number, country and city, age group, study level, school, field of study or work, the course you want, your time and internet access, the support you ask for, and what you write about your background, your situation and your goals. For applicants under 18, also a parent or guardian’s name and contact details.</li>
+            <li><strong>Job applications:</strong> if you apply to work with us, your name, email, phone number, country and city, the role and what you could teach, your experience, availability and any profile link you give, and what you write in your application.</li>
             <li><strong>Messages:</strong> what you send us by email or WhatsApp, and what you post in live rooms or lesson Q&amp;A.</li>
             <li><strong>Newsletter:</strong> if you sign up for our newsletter, your email address, when you signed up and which form you used. Our newsletter service also records whether our emails are opened and which links are clicked.</li>
             <li><strong>Help assistant:</strong> if you use the &quot;Need help?&quot; chat, the questions you type and the answers. We do not save these conversations on our servers; they stay in your browser tab until you close it. We only keep a count of how many questions are asked each day.</li>
@@ -92,6 +93,7 @@ export default function PrivacyPolicyPage() {
             <li>To save your progress, grade quizzes and tests, and issue certificates.</li>
             <li>To confirm payments and arrange tutoring.</li>
             <li>To review sponsorship applications and reply to applicants.</li>
+            <li>To review job applications and reply to applicants.</li>
             <li>To answer your questions and tell you about important changes to your account or courses.</li>
             <li>To send our newsletter, only if you signed up for it. Every newsletter has a link to unsubscribe at any time.</li>
             <li>To answer questions you ask the help assistant.</li>
@@ -108,7 +110,7 @@ export default function PrivacyPolicyPage() {
           <ul style={list}>
             <li><strong>Google Firebase</strong>: sign-in and account security.</li>
             <li><strong>Supabase</strong>: the database where accounts and progress are stored.</li>
-            <li><strong>Google (Gmail)</strong>: sponsorship applications are sent to our team’s email inbox.</li>
+            <li><strong>Google (Gmail)</strong>: sponsorship and job applications are sent to our team’s email inbox.</li>
             <li><strong>Sender (sender.net)</strong>: storing newsletter subscribers and sending the newsletter.</li>
             <li><strong>Anthropic (Claude)</strong>: writing the help assistant&apos;s answers. Your questions are sent to Anthropic for this and are not used to train its AI models.</li>
             <li><strong>Vercel</strong>: hosting the website, and measuring how fast pages load (without identifying you).</li>

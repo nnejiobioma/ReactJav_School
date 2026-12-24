@@ -109,6 +109,7 @@ export default function Footer() {
                 <ul className={styles.links}>
                   <li><Link href="/about" className="footer-link">About us</Link></li>
                   <li><Link href="/blog" className="footer-link">Blog</Link></li>
+                  <li><Link href="/careers" className="footer-link">Careers</Link></li>
                   <li><Link href="/contact" className="footer-link">Contact us</Link></li>
                   <li><Link href="/feedback" className="footer-link">Send feedback</Link></li>
                 </ul>

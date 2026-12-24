@@ -84,6 +84,7 @@ ReactJav AI Academy teaches practical AI and software skills online: self-paced 
 - Email: reactjav@gmail.com
 - [Blog](/blog): AI news, jobs and skills explained simply; visitors can join the weekly newsletter there (one email a week, unsubscribe any time).
 - [About page](/about), [Terms of Service](/terms), [Privacy Policy](/privacy).
+- Jobs: ReactJav is hiring part-time, remote 1-on-1 tutors and course instructors. Details and the application form are on the [Careers page](/careers).
 
 ## Passes and prices (US dollars)
 Every course needs access: a pass or a single-course purchase. A pass opens every course, lesson, quiz, final test and certificate, plus the Campus Intranet, for its whole term.
