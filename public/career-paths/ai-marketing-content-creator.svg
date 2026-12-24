@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="A megaphone, a social media post with likes floating up, and a growing chart"><style>
+.fl{animation:fl 5s ease-in-out infinite}.fl2{animation:fl 6s ease-in-out infinite;animation-delay:-2s}
+.pu{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.gr{animation:gr 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.dash{stroke-dasharray:8 10;animation:dash 1.6s linear infinite}
+.blink{animation:bl 1.1s steps(1) infinite}
+.spin{animation:sp 9s linear infinite;transform-box:fill-box;transform-origin:center}
+.rise{animation:rise 3.5s ease-in infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pu{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
+@keyframes tw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes gr{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes dash{to{stroke-dashoffset:-36}}
+@keyframes bl{50%{opacity:0}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs><rect width="640" height="300" fill="url(#g)"/><circle cx="560" cy="40" r="90" fill="#fff" opacity=".12"/><circle cx="70" cy="280" r="110" fill="#fff" opacity=".1"/>
+<g class="fl"><path d="M80 130 L180 90 L180 210 L80 170 Z" fill="#ffffff"/><rect x="60" y="128" width="26" height="44" rx="8" fill="#fed7aa"/>
+<rect x="95" y="170" width="24" height="46" rx="8" fill="#fed7aa"/>
+<path d="M200 115 q22 35 0 70" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" class="pu"/><path d="M222 100 q36 50 0 100" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7" class="pu" style="animation-delay:.4s"/></g>
+<g class="fl2"><rect x="270" y="50" width="180" height="210" rx="18" fill="#ffffff"/>
+<circle cx="296" cy="76" r="12" fill="#fdba74"/><rect x="316" y="70" width="80" height="10" rx="5" fill="#94a3b8"/>
+<rect x="286" y="98" width="148" height="100" rx="10" fill="#ffedd5"/><circle cx="330" cy="135" r="18" fill="#fb923c"/><path d="M286 198 L340 160 L380 185 L434 150 L434 198 Z" fill="#fdba74"/>
+<path d="M298 222 c-6 -8 -18 -2 -12 8 l12 10 l12 -10 c6 -10 -6 -16 -12 -8z" fill="#ef4444"/><rect x="320" y="222" width="60" height="10" rx="5" fill="#cbd5e1"/></g>
+<g fill="#ef4444"><path class="rise" d="M300 200 c-5 -7 -15 -2 -10 7 l10 8 l10 -8 c5 -9 -5 -14 -10 -7z"/><path class="rise" style="animation-delay:1.2s" d="M330 210 c-5 -7 -15 -2 -10 7 l10 8 l10 -8 c5 -9 -5 -14 -10 -7z"/><path class="rise" style="animation-delay:2.3s" d="M312 205 c-5 -7 -15 -2 -10 7 l10 8 l10 -8 c5 -9 -5 -14 -10 -7z"/></g>
+<g transform="translate(480 240)"><rect x="0" y="-60" width="24" height="60" rx="5" fill="#ffffff" class="gr"/><rect x="34" y="-95" width="24" height="95" rx="5" fill="#ffffff" class="gr" style="animation-delay:.3s"/><rect x="68" y="-130" width="24" height="130" rx="5" fill="#ffffff" class="gr" style="animation-delay:.6s"/><rect x="102" y="-160" width="24" height="160" rx="5" fill="#fef3c7" class="gr" style="animation-delay:.9s"/></g><path class="tw" style="animation-delay:0s" d="M48 46 Q48 55.0 57.0 55.0 Q48 55.0 48 64 Q48 55.0 39.0 55.0 Q48 55.0 48 46 Z" fill="#fff"/><path class="tw" style="animation-delay:1.2s" d="M600 250 Q600 257.0 607.0 257.0 Q600 257.0 600 264 Q600 257.0 593.0 257.0 Q600 257.0 600 250 Z" fill="#fff"/><path class="tw" style="animation-delay:2.1s" d="M330 30 Q330 36.0 336.0 36.0 Q330 36.0 330 42 Q330 36.0 324.0 36.0 Q330 36.0 330 30 Z" fill="#fff"/></svg>
