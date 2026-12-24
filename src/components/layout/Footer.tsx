@@ -95,6 +95,7 @@ export default function Footer() {
               <nav aria-label="Learning">
                 <h2 className={styles.heading}>Learning</h2>
                 <ul className={styles.links}>
+                  <li><Link href="/career-paths" className="footer-link">Career paths</Link></li>
                   <li><Link href="/subscribe" className="footer-link">Course passes</Link></li>
                   <li><Link href="/free-pass" className="footer-link">Free 1-month pass</Link></li>
                   <li><Link href="/academy" className="footer-link">1-on-1 tutoring</Link></li>

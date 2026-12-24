@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getBlogPosts, getCourseCatalog } from '@/lib/server/publicData';
 import { SITE_URL } from '@/lib/siteUrl';
+import { CAREER_PATHS } from '@/data/careerPaths';
 
 /** sitemap.xml: the public pages, every published course and every blog post. */
 export const revalidate = 3600;
@@ -9,6 +10,8 @@ const PUBLIC_PAGES: { path: string; priority: number; changeFrequency: MetadataR
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/courses', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/academy', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/career-paths', priority: 0.8, changeFrequency: 'monthly' },
+  ...CAREER_PATHS.map((p) => ({ path: `/career-paths/${p.slug}`, priority: 0.7, changeFrequency: 'monthly' as const })),
   { path: '/tutoring', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/subscribe', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/free-pass', priority: 0.8, changeFrequency: 'weekly' },

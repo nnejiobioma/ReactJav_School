@@ -1,0 +1,437 @@
+.muted {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 0.75rem;
+}
+
+.muted a,
+.helpCard a,
+.sideCard a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card is clickable through its title link */
+.pathCard .cardLink::after,
+.stepCard .cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.pathCard:focus-within,
+.stepCard:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Index ---------- */
+
+.pathGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.pathCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-top: 4px solid var(--path-accent, var(--primary));
+}
+
+.pathEmoji {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 0.85rem;
+  display: inline-block;
+}
+
+.pathTitle {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.pathTagline {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.level {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--path-accent, var(--primary));
+}
+
+.cardMore {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+.helpCard {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+}
+
+.helpTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* ---------- Detail ---------- */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--primary);
+}
+
+.detailLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .detailLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Progress first on phones, so learners see where they are */
+  .sidebar {
+    order: -1;
+  }
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.stepList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.stepCard {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.15rem 1.25rem;
+}
+
+.stepNo {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--path-accent, var(--primary));
+}
+
+.stepBody {
+  min-width: 0;
+}
+
+.stepTitle {
+  margin: 0.15rem 0 0.3rem;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepWhy {
+  margin: 0 0 0.6rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.stepFacts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stepFacts li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.optionalTag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border-subtle);
+}
+
+.comingLater {
+  margin: 1.5rem 0 2.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px dashed var(--border-subtle);
+}
+
+.subHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bodyText {
+  color: var(--text-primary);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sideCard,
+.progressCard {
+  padding: 1.25rem;
+}
+
+.progressTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.progressList {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.progressRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.15rem 0.5rem;
+  align-items: start;
+  font-size: 0.9rem;
+}
+
+.progressCourse {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.progressCourse:hover {
+  color: var(--primary);
+}
+
+.progressStatus {
+  grid-column: 2;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.iconDone {
+  color: var(--accent-emerald, var(--success));
+  margin-top: 0.1rem;
+}
+
+.iconStarted {
+  color: var(--primary);
+  margin-top: 0.1rem;
+}
+
+.iconTodo {
+  color: var(--text-muted, var(--text-secondary));
+  margin-top: 0.1rem;
+}
+
+.completeNote {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  color: var(--accent-emerald, var(--success));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.checkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.checkList li {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+}
+
+.checkList svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--accent-emerald, var(--success));
+}
+
+.tagList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tagList li {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--path-accent, var(--primary)) 12%, transparent);
+}
+
+.smallNote {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- "Part of a career path" on course pages ---------- */
+
+.coursePaths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.coursePaths a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.coursePaths a:hover {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}

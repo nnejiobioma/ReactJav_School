@@ -1,0 +1,268 @@
+/**
+ * Career paths: ordered sets of existing courses that build toward one job.
+ * A path only links courses by slug; titles, prices and lessons come from the
+ * live course catalog, so editing a course updates every path it belongs to.
+ * Unpublished or missing courses are left out of a path when it is shown.
+ */
+
+export type CareerPathStep = {
+  /** Slug of an existing course */
+  course: string;
+  /** Why this course is in the path, in one sentence */
+  why: string;
+  /** Optional steps are recommended but not needed to complete the path */
+  optional?: boolean;
+};
+
+export type CareerPath = {
+  slug: string;
+  title: string;
+  /** One-line promise shown on cards */
+  tagline: string;
+  level: 'Beginner' | 'Beginner to intermediate' | 'Intermediate' | 'Intermediate to advanced';
+  /** Whether learners write code on this path */
+  coding: 'No coding' | 'Some coding' | 'Coding';
+  /** Who the path is for, one sentence */
+  whoFor: string;
+  /** Plain-English description of the job */
+  about: string;
+  skills: string[];
+  jobTitles: string[];
+  steps: CareerPathStep[];
+  /** The project that pulls the path together */
+  finalProject: string;
+  /** Courses planned for this path that are not written yet */
+  comingLater?: string[];
+  /** Matching 1-on-1 tutoring track id, for learners who want a tutor */
+  tutoringTrack?: { id: string; name: string };
+  /** Accent colour for the path's card */
+  accent: string;
+  emoji: string;
+};
+
+export const CAREER_PATHS: CareerPath[] = [
+  {
+    slug: 'ai-data-annotator',
+    title: 'AI Data Annotator & Evaluator',
+    tagline: 'Help train and check AI systems. A fast, no-coding way into AI work.',
+    level: 'Beginner',
+    coding: 'No coding',
+    whoFor: 'Anyone who writes carefully and pays attention to detail, including students and career changers.',
+    about:
+      'AI companies need people to label data, write example answers and judge the quality of AI responses. This work shapes how AI assistants behave, and much of it can be done remotely.',
+    skills: [
+      'How AI models learn from examples',
+      'Labelling data clearly and consistently',
+      'Rating and testing AI answers with clear criteria',
+      'Spotting bias, errors and unsafe content',
+      'Finding and winning remote AI work safely',
+    ],
+    jobTitles: ['AI data annotator', 'AI trainer', 'AI response evaluator', 'Data labelling specialist'],
+    steps: [
+      { course: 'ai-basics-getting-started-with-ai', why: 'Start with what AI is and how it works, in plain words.' },
+      { course: 'ai-prompting-and-data-annotation', why: 'The core skills of the job: prompting, labelling and quality checks.' },
+      { course: 'ai-ethics-safety-and-responsible-use', why: 'Learn to recognise bias and unsafe answers, which evaluators are asked to flag.' },
+      { course: 'evaluating-ai-systems-llm-evals', why: 'Judge AI answers like a professional, with test sets, rubrics and scores.' },
+      { course: 'freelancing-and-earning-with-ai-skills', why: 'Package your skills, find real clients and platforms, and avoid scams.' },
+      { course: 'ai-for-job-seekers-and-career-growth', why: 'Polish your CV and interview answers for AI roles.', optional: true },
+    ],
+    finalProject:
+      'Build an annotation and evaluation portfolio from the course projects: labelled examples, rated AI answers with written reasons, and a small test set you designed.',
+    tutoringTrack: { id: 'ai-for-your-job', name: 'AI for Your Job' },
+    accent: '#0d9488',
+    emoji: '🏷️',
+  },
+  {
+    slug: 'prompt-engineer-ai-workflows',
+    title: 'Prompt Engineer & AI Workflow Specialist',
+    tagline: 'Use AI to get real work done faster, then automate it for a team.',
+    level: 'Beginner to intermediate',
+    coding: 'No coding',
+    whoFor: 'Office workers, freelancers and small business owners who want to work smarter with AI.',
+    about:
+      'Organisations want people who can make AI useful every day: writing reliable prompts, building repeatable workflows, and setting up automations and AI agents that save hours each week.',
+    skills: [
+      'Writing clear, reliable prompts',
+      'Using AI assistants as dependable work tools',
+      'Designing step-by-step AI workflows',
+      'Building no-code automations',
+      'Building and testing a simple AI agent',
+    ],
+    jobTitles: ['Prompt engineer', 'AI workflow specialist', 'Automation specialist', 'AI operations assistant'],
+    steps: [
+      { course: 'ai-basics-getting-started-with-ai', why: 'A quick foundation in what today’s AI can and cannot do.' },
+      { course: 'generative-ai-and-prompt-engineering', why: 'Learn the prompting techniques the rest of the path builds on.' },
+      { course: 'claude-2-claude-for-work-and-power-users', why: 'Turn an AI assistant into a dependable work tool with reusable prompts and connected apps.' },
+      { course: 'ai-for-productivity-and-workflow-automation', why: 'Turn prompts into everyday workflows that save real time.' },
+      { course: 'no-code-ai-automation', why: 'Hand repetitive work to reliable automations, without writing code.' },
+      { course: 'build-your-own-ai-agent', why: 'Build an AI agent that completes multi-step tasks for you.' },
+    ],
+    finalProject:
+      'Automate one real workflow for a business or your own work, and write a short before-and-after report showing the time saved.',
+    tutoringTrack: { id: 'ai-for-your-job', name: 'AI for Your Job' },
+    accent: '#7c3aed',
+    emoji: '✍️',
+  },
+  {
+    slug: 'ai-marketing-content-creator',
+    title: 'AI Digital Marketer & Content Creator',
+    tagline: 'Plan, create and grow content and campaigns with AI tools.',
+    level: 'Beginner',
+    coding: 'No coding',
+    whoFor: 'Creators, marketers and small business owners who want to reach more people with less effort.',
+    about:
+      'Businesses of every size need help with social media, search, video and design. AI tools make one person able to do far more, but brands still need people with good judgement, taste and honesty.',
+    skills: [
+      'Writing marketing copy and social posts with AI',
+      'Search (SEO) and social media strategy',
+      'Making short videos and content with AI tools',
+      'Designing graphics and simple brand identities',
+      'Selling your services to clients',
+    ],
+    jobTitles: ['Digital marketing assistant', 'Social media manager', 'Content creator', 'Freelance marketer'],
+    steps: [
+      { course: 'ai-basics-getting-started-with-ai', why: 'Understand what AI can do for creative and marketing work.' },
+      { course: 'generative-ai-and-prompt-engineering', why: 'Prompting skills that make every creative tool work better.' },
+      { course: 'ai-for-marketing-seo-and-social-media', why: 'Plan campaigns, write copy and grow an audience with AI.' },
+      { course: 'ai-video-and-content-creation', why: 'Script, make and edit short videos and other content.' },
+      { course: 'ai-assisted-graphic-design-and-branding', why: 'Design graphics and brand identities that look professional.' },
+      { course: 'freelancing-and-earning-with-ai-skills', why: 'Turn your skills into paid client work.', optional: true },
+    ],
+    finalProject:
+      'Run a one-month content plan for a real or practice brand: posts, a short video, graphics and a simple report on what worked.',
+    tutoringTrack: { id: 'digital-design', name: 'Digital Design' },
+    accent: '#ea580c',
+    emoji: '📣',
+  },
+  {
+    slug: 'data-analyst',
+    title: 'Data Analyst',
+    tagline: 'Turn data into clear answers with spreadsheets, Python and AI.',
+    level: 'Beginner to intermediate',
+    coding: 'Some coding',
+    whoFor: 'People who enjoy puzzles and numbers and want an in-demand, entry-level tech role.',
+    about:
+      'Data analysts answer questions with data: what is selling, what is changing and why. This path starts with spreadsheets and AI, then adds Python for bigger data and a first look at machine learning.',
+    skills: [
+      'Cleaning and organising messy data',
+      'Spreadsheet formulas, pivot tables and charts',
+      'Python for working with data',
+      'Explaining findings clearly to non-experts',
+      'Understanding how machine learning finds patterns',
+    ],
+    jobTitles: ['Junior data analyst', 'Reporting analyst', 'Business intelligence assistant', 'Operations analyst'],
+    steps: [
+      { course: 'data-analysis-with-ai', why: 'The analysis process from start to finish, beginning with spreadsheets and AI.' },
+      { course: 'python-1-beginner', why: 'Learn Python from zero, the main language of data analysis.' },
+      { course: 'python-2-intermediate', why: 'Work with files, data structures and libraries used by analysts.' },
+      { course: 'machine-learning-essentials', why: 'Understand prediction and pattern-finding, the next step after analysis.' },
+      { course: 'ai-for-productivity-and-workflow-automation', why: 'Automate the reports and summaries you make every week.', optional: true },
+    ],
+    finalProject:
+      'Analyse a real public dataset, then present three clear findings with charts and a short written report.',
+    comingLater: ['SQL for Beginners'],
+    tutoringTrack: { id: 'data-analysis', name: 'Data & Analysis' },
+    accent: '#d97706',
+    emoji: '📊',
+  },
+  {
+    slug: 'web-developer-ai',
+    title: 'Web Developer (AI-Assisted)',
+    tagline: 'Design, build and launch websites, using AI as your coding partner.',
+    level: 'Beginner to intermediate',
+    coding: 'Coding',
+    whoFor: 'Beginners who like building things they can see, and want a portfolio of real websites.',
+    about:
+      'Web developers build the websites and web apps people use every day. AI tools now help with much of the typing, but employers still need people who understand the code and can make good decisions.',
+    skills: [
+      'Planning and designing a website',
+      'Building pages that work on phones',
+      'Writing and reviewing code with AI help',
+      'Adding AI features such as chat and search',
+      'Putting a site online',
+    ],
+    jobTitles: ['Junior web developer', 'Front-end developer', 'Freelance website builder', 'Full-stack developer (junior)'],
+    steps: [
+      { course: 'web-design-with-ai', why: 'Learn layout, colour and design so your sites look professional.' },
+      { course: 'website-development-with-ai', why: 'Build and publish real websites step by step.' },
+      { course: 'coding-with-ai', why: 'Get faster and more confident writing, testing and fixing code with AI.' },
+      { course: 'integrating-ai-into-your-website', why: 'Add AI features that make your sites stand out.' },
+      { course: 'advanced-production-ai-web-apps-with-typescript', why: 'Build production-quality web apps in TypeScript.', optional: true },
+      { course: 'deploying-ai-apps-to-the-cloud-mlops-basics', why: 'Put apps online reliably and keep them running.', optional: true },
+    ],
+    finalProject:
+      'Launch a live portfolio website plus one AI-powered web feature, such as a chat assistant or smart search, and share the link with employers or clients.',
+    tutoringTrack: { id: 'web-architecture', name: 'Web Development' },
+    accent: '#2563eb',
+    emoji: '🌐',
+  },
+  {
+    slug: 'ai-engineer',
+    title: 'AI Engineer',
+    tagline: 'Go from your first line of Python to building and shipping AI applications.',
+    level: 'Intermediate to advanced',
+    coding: 'Coding',
+    whoFor: 'Committed learners ready for a longer path toward one of the most sought-after roles in tech.',
+    about:
+      'AI engineers build software that uses AI models: assistants, document search, agents that complete tasks, and the testing and deployment that keep them safe and reliable.',
+    skills: [
+      'Professional Python programming',
+      'How large language models work',
+      'Building AI applications, document search (RAG) and agents',
+      'Testing AI systems with evaluations',
+      'Deploying AI apps to the cloud',
+    ],
+    jobTitles: ['AI engineer', 'AI application developer', 'LLM developer', 'Machine learning engineer (junior)'],
+    steps: [
+      { course: 'python-1-beginner', why: 'The programming foundation everything else builds on.' },
+      { course: 'python-2-intermediate', why: 'Write cleaner, larger programs and use libraries confidently.' },
+      { course: 'python-3-advanced', why: 'Advanced Python for production-quality code.', optional: true },
+      { course: 'intro-to-large-language-models-llm', why: 'Understand how today’s AI models work inside.' },
+      { course: 'building-ai-powered-applications', why: 'Connect AI models to real applications.' },
+      { course: 'rag-chat-with-your-documents', why: 'Build assistants that answer from your own documents.' },
+      { course: 'build-your-own-ai-agent', why: 'Build agents that plan and complete multi-step tasks.' },
+      { course: 'connecting-ai-to-your-apps-with-mcp', why: 'Connect AI to other apps and data with MCP.', optional: true },
+      { course: 'evaluating-ai-systems-llm-evals', why: 'Prove your AI works with test sets and measurable scores.' },
+      { course: 'deploying-ai-apps-to-the-cloud-mlops-basics', why: 'Ship AI apps to the cloud and keep them running.' },
+      { course: 'ai-capstone-solve-a-real-problem', why: 'Pull it all together in a real-world project for your portfolio.' },
+    ],
+    finalProject: 'The AI Capstone course: plan, build, test and present an AI solution to a real problem.',
+    tutoringTrack: { id: 'applied-ai-engineering', name: 'Applied AI Engineering' },
+    accent: '#db2777',
+    emoji: '🤖',
+  },
+  {
+    slug: 'ai-safety-governance',
+    title: 'AI Safety & Governance Specialist',
+    tagline: 'Help organisations use AI safely, fairly and within the law.',
+    level: 'Intermediate',
+    coding: 'No coding',
+    whoFor: 'People with a background in compliance, law, IT, quality or risk, and anyone who cares about using AI responsibly.',
+    about:
+      'As more organisations use AI, they need people who can spot risks, write sensible rules, protect personal data and test AI systems for weaknesses before attackers or the public find them.',
+    skills: [
+      'Recognising AI risks, bias and harms',
+      'AI governance policies and data protection',
+      'Testing AI systems with evaluations',
+      'Prompt injection, red teaming and AI security basics',
+    ],
+    jobTitles: ['AI governance analyst', 'Responsible AI specialist', 'AI risk and compliance officer', 'AI red-team tester (junior)'],
+    steps: [
+      { course: 'ai-ethics-safety-and-responsible-use', why: 'The foundations: bias, harms and responsible use.' },
+      { course: 'intro-to-large-language-models-llm', why: 'Understand how the AI you will govern actually works.' },
+      { course: 'ai-governance-risk-and-data-protection', why: 'Policies, risk assessments and data protection for AI.' },
+      { course: 'evaluating-ai-systems-llm-evals', why: 'Check AI systems with evidence, not guesses.' },
+      { course: 'ai-security-prompt-injection-and-red-teaming', why: 'Find weaknesses the way attackers would, so they can be fixed.' },
+    ],
+    finalProject:
+      'Write an AI risk assessment and usage policy for a real or practice organisation, backed by a small evaluation and red-team test of one AI tool.',
+    accent: '#475569',
+    emoji: '🛡️',
+  },
+];
+
+export const findCareerPath = (slug: string) => CAREER_PATHS.find((p) => p.slug === slug);
+
+/** The career paths that include a course, for "part of this path" links. */
+export const careerPathsForCourse = (courseSlug: string) =>
+  CAREER_PATHS.filter((p) => p.steps.some((s) => s.course === courseSlug));
