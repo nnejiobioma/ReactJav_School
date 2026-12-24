@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: Game Development (track id game-development). Staff only. */
 export const GAME_DEVELOPMENT_GUIDE: TutoringGuide = {
   trackId: 'game-development',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Game Development takes learners aged 11 and up from game ideas to published games. They start with simple 2D games in Python with Pygame, move on to the Godot game engine, and finish by designing, testing and publishing an original game online. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. Expect big ideas: help the learner keep their games small enough to finish.',
   atAGlance: [

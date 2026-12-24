@@ -4,7 +4,7 @@ import { ADULT_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: Applied AI Engineering (track id applied-ai-engineering). Staff only. */
 export const APPLIED_AI_ENGINEERING_GUIDE: TutoringGuide = {
   trackId: 'applied-ai-engineering',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Applied AI Engineering teaches learners aged 16 and up to build real applications with AI models: calling models from code, answering questions from their own documents (RAG), building agents that use tools, testing answers and keeping costs and risks low, and putting an app online. Learners need basic Python or JavaScript. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. Examples use Python and the Anthropic SDK, but the ideas carry over to any provider.',
   atAGlance: [

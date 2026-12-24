@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: Web Development (track id web-architecture). Staff only. */
 export const WEB_ARCHITECTURE_GUIDE: TutoringGuide = {
   trackId: 'web-architecture',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Web Development takes learners aged 14 and up from their first HTML page to full web apps with React, a database and sign-in, put online for anyone to visit. The track is 24 one-hour lessons, usually 2 a week for 12 weeks, with three portfolio projects: a personal website, a full web app with user accounts and a web app that uses AI.',
   atAGlance: [

@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: Robotics & Electronics (track id robotics-electronics). Staff only. */
 export const ROBOTICS_ELECTRONICS_GUIDE: TutoringGuide = {
   trackId: 'robotics-electronics',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'Robotics & Electronics teaches learners aged 10 and up to build circuits and code things that move, light up and sense the world. They start with simple circuits and the micro:bit (block coding), move to Arduino and text-based code, and finish by building a small robot. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. Teaching hands-on work over video needs careful set-up: ask for a second camera angle or a phone pointed at the desk if possible.',
   atAGlance: [

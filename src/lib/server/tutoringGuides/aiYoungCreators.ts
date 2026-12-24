@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, STANDARD_LESSON_SHAPE, lesso
 /** Instructor guide: AI for Young Creators (track id ai-young-creators). Staff only. */
 export const AI_YOUNG_CREATORS_GUIDE: TutoringGuide = {
   trackId: 'ai-young-creators',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'AI for Young Creators is a safe, hands-on first look at AI for learners aged 10 to 15. Learners train their own image and sound models, practise asking AI clear questions and checking the answers, make stories and games with AI help, and learn to use AI honestly and fairly. No coding is needed. The track is 24 one-hour lessons, usually 2 a week for 12 weeks. Age rules for AI tools matter a lot here: read the safeguarding section before the first lesson.',
   atAGlance: [
