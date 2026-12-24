@@ -1,5 +1,5 @@
 import { ACADEMY_AUTHOR, isSampleAuthor } from '@/lib/academyByline';
-import { visibleBlogPosts, withLaterBuiltInPosts } from '@/lib/blogPostsMerge';
+import { newestFirst, visibleBlogPosts, withLaterBuiltInPosts } from '@/lib/blogPostsMerge';
 import fs from 'fs';
 import path from 'path';
 import { unstable_cache } from 'next/cache';
@@ -197,7 +197,7 @@ function buildPublicSiteData(stored: StoredSiteData, keys: SiteDataKey[]): Publi
   if (keys.includes('courses')) courses = withBuiltInLessonText(withQuizAnswers(withNewerBuiltInCourses(courses)));
 
   if (keys.includes('siteContent')) siteContent = withStatementOnlyTestimonials(siteContent);
-  if (keys.includes('blogPosts')) blogPosts = visibleBlogPosts(withAcademyByline(withLaterBuiltInPosts(blogPosts)));
+  if (keys.includes('blogPosts')) blogPosts = newestFirst(visibleBlogPosts(withAcademyByline(withLaterBuiltInPosts(blogPosts))));
   if (keys.includes('courses')) courses = withAcademyInstructor(courses);
 
   return { siteContent, tracks, courses, blogPosts };

@@ -30,6 +30,7 @@ import {
 import { ACADEMY_AUTHOR, isSampleAuthor } from '@/lib/academyByline';
 import { BlogPost, BlogCategory, Profile } from '@/types';
 import { BLOG_CATEGORIES } from '@/data/blogPosts';
+import { newestFirst } from '@/lib/blogPostsMerge';
 import { LocalDataService, isAdmin } from '@/lib/supabase/client';
 
 /** How long each featured article shows before the next one slides in */
@@ -282,7 +283,8 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
     setPosts(result.posts);
   };
 
-  const filteredPosts = posts.filter((post) => {
+  // Newest first, so a just-published article always leads the list
+  const filteredPosts = newestFirst(posts).filter((post) => {
     const matchesCategory =
       selectedCategory === 'All articles' || post.category === selectedCategory;
     const q = searchQuery.trim().toLowerCase();
