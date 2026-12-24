@@ -4,7 +4,7 @@ import { CHILD_SAFEGUARDING, GENERAL_TEACHING_TIPS, lesson, progressReport } fro
 /** Instructor guide: Junior Dev Track (track id junior-dev-track). Staff only. */
 export const JUNIOR_DEV_GUIDE: TutoringGuide = {
   trackId: 'junior-dev-track',
-  updated: '2026-12-20',
+  updated: '2026-12-24',
   summary:
     'The Junior Dev Track is a playful first taste of coding for children aged 5 to 10. Learners snap together blocks in Scratch (or ScratchJr on a tablet for the youngest) to make animations, stories and games, and learn to find and fix mistakes and stay safe online. The track is 24 lessons, usually 2 a week for 12 weeks. Expect short attention spans: keep each activity brief, celebrate often and let the child’s imagination lead.',
   atAGlance: [
