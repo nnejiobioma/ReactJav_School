@@ -294,6 +294,7 @@ export const CAREER_PATHS: CareerPath[] = [
     steps: [
       { course: 'web-design-with-ai', why: 'Learn layout, colour and design so your sites look professional.' },
       { course: 'javascript-fundamentals', why: 'Learn JavaScript, the language that makes web pages respond to users.' },
+      { course: 'javascript-level-2', why: 'Modules, tools, async patterns, testing and security: JavaScript the way teams write it.', optional: true },
       { course: 'react-for-beginners', why: 'Build interactive web apps from components with React, the most popular front-end library.' },
       { course: 'git-github-and-teamwork', why: 'Save every version of your code and work with a team on GitHub, as every developer job expects.' },
       { course: 'backend-basics-nodejs', why: 'Add a server and database behind your pages, so orders and sign-ups are saved.', optional: true },
@@ -329,6 +330,7 @@ export const CAREER_PATHS: CareerPath[] = [
     jobTitles: ['Junior full-stack developer', 'Junior back-end developer', 'Web developer', 'Freelance web app builder'],
     steps: [
       { course: 'javascript-fundamentals', why: 'The language used on both sides of a modern web app.' },
+      { course: 'javascript-level-2', why: 'Organised, tested, async JavaScript: the foundation for React and Node.js projects.' },
       { course: 'react-for-beginners', why: 'Build the front end: interactive pages made of components.' },
       { course: 'git-github-and-teamwork', why: 'Save every version of your code and work with a team on GitHub.' },
       { course: 'backend-basics-nodejs', why: 'Build the back end: an API with Node.js and Express, connected to a database.' },
