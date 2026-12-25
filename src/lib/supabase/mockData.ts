@@ -29,6 +29,7 @@ import { REACT_LEVEL2_CBT_EXAMS } from './courses/reactLevel2Exams';
 import { CYBER_LEVEL2_CBT_EXAMS } from './courses/cyberLevel2Exams';
 import { FREELANCING_LEVEL2_CBT_EXAMS } from './courses/freelancingLevel2Exams';
 import { VA_LEVEL2_CBT_EXAMS } from './courses/vaLevel2Exams';
+import { NOCODE_LEVEL2_CBT_EXAMS } from './courses/nocodeLevel2Exams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9651,6 +9652,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...CYBER_LEVEL2_CBT_EXAMS,
   ...FREELANCING_LEVEL2_CBT_EXAMS,
   ...VA_LEVEL2_CBT_EXAMS,
+  ...NOCODE_LEVEL2_CBT_EXAMS,
 ];
 
 // ==========================================

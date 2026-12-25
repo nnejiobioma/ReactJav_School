@@ -55,6 +55,7 @@ import { REACT_LEVEL2_COURSE } from './courses/reactLevel2';
 import { CYBER_LEVEL2_COURSE } from './courses/cyberLevel2';
 import { FREELANCING_LEVEL2_COURSE } from './courses/freelancingLevel2';
 import { VA_LEVEL2_COURSE } from './courses/vaLevel2';
+import { NOCODE_LEVEL2_COURSE } from './courses/nocodeLevel2';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87334,4 +87335,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   CYBER_LEVEL2_COURSE,
   FREELANCING_LEVEL2_COURSE,
   VA_LEVEL2_COURSE,
+  NOCODE_LEVEL2_COURSE,
 ];
