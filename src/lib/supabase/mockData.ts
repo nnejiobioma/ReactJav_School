@@ -19,6 +19,7 @@ import { PYTHON_DATA_ANALYSIS_CBT_EXAMS } from './courses/pythonDataAnalysisExam
 import { DASHBOARDS_CBT_EXAMS } from './courses/dashboardsExams';
 import { DIGITAL_MARKETING_CBT_EXAMS } from './courses/digitalMarketingExams';
 import { UX_DESIGN_CBT_EXAMS } from './courses/uxDesignExams';
+import { PROJECT_MANAGEMENT_CBT_EXAMS } from './courses/projectManagementExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9631,6 +9632,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...DASHBOARDS_CBT_EXAMS,
   ...DIGITAL_MARKETING_CBT_EXAMS,
   ...UX_DESIGN_CBT_EXAMS,
+  ...PROJECT_MANAGEMENT_CBT_EXAMS,
 ];
 
 // ==========================================

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="A requirements checklist being ticked, linked to a bar chart dashboard and a small task board"><style>
+.fl{animation:fl 5s ease-in-out infinite}.fl2{animation:fl 6s ease-in-out infinite;animation-delay:-2s}
+.pu{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.gr{animation:gr 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.dash{stroke-dasharray:8 10;animation:dash 1.6s linear infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pu{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
+@keyframes tw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes gr{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes dash{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#075985"/></linearGradient></defs><rect width="640" height="300" fill="url(#g)"/>
+<circle cx="580" cy="40" r="80" fill="#ffffff" opacity=".1"/><circle cx="60" cy="270" r="90" fill="#ffffff" opacity=".08"/>
+<g class="fl"><rect x="50" y="60" width="200" height="180" rx="18" fill="#ffffff"/><rect x="72" y="80" width="110" height="12" rx="4" fill="#075985"/>
+<g class="pu"><rect x="72" y="110" width="20" height="20" rx="6" fill="#0284c7"/><path d="M77 120 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><rect x="102" y="115" width="120" height="9" rx="4" fill="#cbd5e1"/>
+<g class="pu" style="animation-delay:.6s"><rect x="72" y="144" width="20" height="20" rx="6" fill="#0284c7"/><path d="M77 154 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><rect x="102" y="149" width="100" height="9" rx="4" fill="#cbd5e1"/>
+<rect x="72" y="178" width="20" height="20" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><rect x="102" y="183" width="110" height="9" rx="4" fill="#cbd5e1"/>
+<rect x="72" y="212" width="20" height="20" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><rect x="102" y="217" width="80" height="9" rx="4" fill="#cbd5e1"/></g>
+<path d="M262 150 C290 150 296 110 324 110" stroke="#ffffff" stroke-width="4" fill="none" class="dash"/>
+<g class="fl2"><rect x="330" y="50" width="250" height="130" rx="16" fill="#ffffff"/><rect x="350" y="68" width="90" height="10" rx="4" fill="#075985"/>
+<line x1="350" y1="162" x2="560" y2="162" stroke="#cbd5e1" stroke-width="2"/>
+<rect class="gr" x="362" y="112" width="28" height="50" rx="4" fill="#38bdf8"/><rect class="gr" style="animation-delay:.4s" x="404" y="96" width="28" height="66" rx="4" fill="#0284c7"/><rect class="gr" style="animation-delay:.8s" x="446" y="122" width="28" height="40" rx="4" fill="#38bdf8"/><rect class="gr" style="animation-delay:1.2s" x="488" y="88" width="28" height="74" rx="4" fill="#0369a1"/><rect class="gr" style="animation-delay:1.6s" x="530" y="104" width="28" height="58" rx="4" fill="#38bdf8"/></g>
+<g class="fl"><rect x="330" y="196" width="250" height="74" rx="14" fill="#ffffff"/>
+<rect x="346" y="210" width="66" height="44" rx="6" fill="#fde68a"/><rect x="422" y="210" width="66" height="44" rx="6" fill="#bfdbfe"/><rect x="498" y="210" width="66" height="44" rx="6" fill="#bbf7d0"/>
+<g fill="#334155" opacity=".5"><rect x="354" y="222" width="44" height="6" rx="3"/><rect x="430" y="222" width="44" height="6" rx="3"/><rect x="506" y="222" width="44" height="6" rx="3"/></g></g>
+<path class="tw" d="M610 150 q0 10 10 10 q-10 0 -10 10 q0 -10 -10 -10 q10 0 10 -10z" fill="#fde68a"/><path class="tw" style="animation-delay:1.2s" d="M290 40 q0 8 8 8 q-8 0 -8 8 q0 -8 -8 -8 q8 0 8 -8z" fill="#ffffff"/>
+</svg>
