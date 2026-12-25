@@ -20,6 +20,7 @@ import { REACT_BEGINNERS_CBT_ANSWER_KEY, REACT_BEGINNERS_QUIZ_ANSWER_KEY } from 
 import { CYBER_FUNDAMENTALS_CBT_ANSWER_KEY, CYBER_FUNDAMENTALS_QUIZ_ANSWER_KEY } from './cyberFundamentalsAnswerKeys';
 import { GIT_GITHUB_CBT_ANSWER_KEY, GIT_GITHUB_QUIZ_ANSWER_KEY } from './gitGithubAnswerKeys';
 import { BACKEND_BASICS_CBT_ANSWER_KEY, BACKEND_BASICS_QUIZ_ANSWER_KEY } from './backendBasicsAnswerKeys';
+import { PYTHON_DATA_ANALYSIS_CBT_ANSWER_KEY, PYTHON_DATA_ANALYSIS_QUIZ_ANSWER_KEY } from './pythonDataAnalysisAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4270,6 +4271,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...CYBER_FUNDAMENTALS_QUIZ_ANSWER_KEY,
   ...GIT_GITHUB_QUIZ_ANSWER_KEY,
   ...BACKEND_BASICS_QUIZ_ANSWER_KEY,
+  ...PYTHON_DATA_ANALYSIS_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7160,4 +7162,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...CYBER_FUNDAMENTALS_CBT_ANSWER_KEY,
   ...GIT_GITHUB_CBT_ANSWER_KEY,
   ...BACKEND_BASICS_CBT_ANSWER_KEY,
+  ...PYTHON_DATA_ANALYSIS_CBT_ANSWER_KEY,
 };

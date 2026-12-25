@@ -15,6 +15,7 @@ import { REACT_BEGINNERS_CBT_EXAMS } from './courses/reactBeginnersExams';
 import { CYBER_FUNDAMENTALS_CBT_EXAMS } from './courses/cyberFundamentalsExams';
 import { GIT_GITHUB_CBT_EXAMS } from './courses/gitGithubExams';
 import { BACKEND_BASICS_CBT_EXAMS } from './courses/backendBasicsExams';
+import { PYTHON_DATA_ANALYSIS_CBT_EXAMS } from './courses/pythonDataAnalysisExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9623,6 +9624,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...CYBER_FUNDAMENTALS_CBT_EXAMS,
   ...GIT_GITHUB_CBT_EXAMS,
   ...BACKEND_BASICS_CBT_EXAMS,
+  ...PYTHON_DATA_ANALYSIS_CBT_EXAMS,
 ];
 
 // ==========================================

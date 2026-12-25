@@ -189,6 +189,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'sql-for-beginners', why: 'Ask questions of databases directly, the skill most analyst job adverts list first.' },
       { course: 'python-1-beginner', why: 'Learn Python from zero, the main language of data analysis.' },
       { course: 'python-2-intermediate', why: 'Work with files, data structures and libraries used by analysts.' },
+      { course: 'python-for-data-analysis', why: 'Clean, summarise and chart real sales data with pandas and matplotlib, then write up your findings.' },
       { course: 'machine-learning-essentials', why: 'Understand prediction and pattern-finding, the next step after analysis.' },
       { course: 'ai-for-productivity-and-workflow-automation', why: 'Automate the reports and summaries you make every week.', optional: true },
     ],
