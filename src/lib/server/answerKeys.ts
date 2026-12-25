@@ -22,6 +22,7 @@ import { GIT_GITHUB_CBT_ANSWER_KEY, GIT_GITHUB_QUIZ_ANSWER_KEY } from './gitGith
 import { BACKEND_BASICS_CBT_ANSWER_KEY, BACKEND_BASICS_QUIZ_ANSWER_KEY } from './backendBasicsAnswerKeys';
 import { PYTHON_DATA_ANALYSIS_CBT_ANSWER_KEY, PYTHON_DATA_ANALYSIS_QUIZ_ANSWER_KEY } from './pythonDataAnalysisAnswerKeys';
 import { DASHBOARDS_CBT_ANSWER_KEY, DASHBOARDS_QUIZ_ANSWER_KEY } from './dashboardsAnswerKeys';
+import { DIGITAL_MARKETING_CBT_ANSWER_KEY, DIGITAL_MARKETING_QUIZ_ANSWER_KEY } from './digitalMarketingAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4274,6 +4275,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...BACKEND_BASICS_QUIZ_ANSWER_KEY,
   ...PYTHON_DATA_ANALYSIS_QUIZ_ANSWER_KEY,
   ...DASHBOARDS_QUIZ_ANSWER_KEY,
+  ...DIGITAL_MARKETING_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7166,4 +7168,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...BACKEND_BASICS_CBT_ANSWER_KEY,
   ...PYTHON_DATA_ANALYSIS_CBT_ANSWER_KEY,
   ...DASHBOARDS_CBT_ANSWER_KEY,
+  ...DIGITAL_MARKETING_CBT_ANSWER_KEY,
 };
