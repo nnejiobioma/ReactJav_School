@@ -122,6 +122,7 @@ export const CAREER_PATHS: CareerPath[] = [
     jobTitles: ['Virtual assistant', 'Remote administrative assistant', 'Executive assistant (remote)', 'Online business manager'],
     steps: [
       { course: 'virtual-assistant-and-remote-work-skills', why: 'Learn the core VA skills: communication, inbox, calendar, documents, tasks and data protection.' },
+      { course: 'virtual-assistant-level-2', why: 'Step up to executive and specialist support: inbox and calendar at scale, travel, events, help desks and bookkeeping admin.' },
       { course: 'excel-and-google-sheets', why: 'Build the spreadsheet skills almost every VA client asks for.' },
       { course: 'ai-for-business-and-small-business-owners', why: 'See how small businesses use AI, so you can help clients do the same.' },
       { course: 'no-code-ai-automation', why: 'Automate repetitive admin so you can serve more clients well.' },
