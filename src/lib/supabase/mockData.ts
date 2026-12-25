@@ -23,6 +23,7 @@ import { PROJECT_MANAGEMENT_CBT_EXAMS } from './courses/projectManagementExams';
 import { BUSINESS_COMMUNICATION_CBT_EXAMS } from './courses/businessCommunicationExams';
 import { MOBILE_APPS_CBT_EXAMS } from './courses/mobileAppsExams';
 import { EXCEL_LEVEL2_CBT_EXAMS } from './courses/excelLevel2Exams';
+import { SQL_LEVEL2_CBT_EXAMS } from './courses/sqlLevel2Exams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9639,6 +9640,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...BUSINESS_COMMUNICATION_CBT_EXAMS,
   ...MOBILE_APPS_CBT_EXAMS,
   ...EXCEL_LEVEL2_CBT_EXAMS,
+  ...SQL_LEVEL2_CBT_EXAMS,
 ];
 
 // ==========================================
