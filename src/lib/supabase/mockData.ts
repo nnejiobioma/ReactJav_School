@@ -10,6 +10,7 @@ import { AI_SECTOR_CBT_EXAMS } from './courses/aiSectorExams';
 import { SQL_BEGINNERS_CBT_EXAMS } from './courses/sqlBeginnersExams';
 import { EXCEL_SHEETS_CBT_EXAMS } from './courses/excelSheetsExams';
 import { JS_FUNDAMENTALS_CBT_EXAMS } from './courses/jsFundamentalsExams';
+import { VA_SKILLS_CBT_EXAMS } from './courses/vaSkillsExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9613,6 +9614,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...SQL_BEGINNERS_CBT_EXAMS,
   ...EXCEL_SHEETS_CBT_EXAMS,
   ...JS_FUNDAMENTALS_CBT_EXAMS,
+  ...VA_SKILLS_CBT_EXAMS,
 ];
 
 // ==========================================
