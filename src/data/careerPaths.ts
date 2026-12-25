@@ -144,6 +144,7 @@ export const CAREER_PATHS: CareerPath[] = [
     about:
       'Businesses of every size need help with social media, search, video and design. AI tools make one person able to do far more, but brands still need people with good judgement, taste and honesty.',
     skills: [
+      'Planning campaigns and measuring results with CTR, cost per order and ROAS',
       'Writing marketing copy and social posts with AI',
       'Search (SEO) and social media strategy',
       'Making short videos and content with AI tools',
@@ -152,12 +153,14 @@ export const CAREER_PATHS: CareerPath[] = [
     ],
     jobTitles: ['Digital marketing assistant', 'Social media manager', 'Content creator', 'Freelance marketer'],
     steps: [
+      { course: 'digital-marketing-fundamentals', why: 'The foundations: the customer journey, SEO, social media, email, ads and measuring results.' },
       { course: 'ai-basics-getting-started-with-ai', why: 'Understand what AI can do for creative and marketing work.' },
       { course: 'generative-ai-and-prompt-engineering', why: 'Prompting skills that make every creative tool work better.' },
       { course: 'ai-for-marketing-seo-and-social-media', why: 'Plan campaigns, write copy and grow an audience with AI.' },
       { course: 'ai-video-and-content-creation', why: 'Script, make and edit short videos and other content.' },
       { course: 'ai-assisted-graphic-design-and-branding', why: 'Design graphics and brand identities that look professional.' },
       { course: 'freelancing-and-earning-with-ai-skills', why: 'Turn your skills into paid client work.', optional: true },
+      { course: 'dashboards-power-bi-data-studio', why: 'Report campaign results in a clear dashboard.', optional: true },
     ],
     finalProject:
       'Run a one-month content plan for a real or practice brand: posts, a short video, graphics and a simple report on what worked.',

@@ -43,6 +43,7 @@ import { GIT_GITHUB_COURSE } from './courses/gitGithub';
 import { BACKEND_BASICS_COURSE } from './courses/backendBasics';
 import { PYTHON_DATA_ANALYSIS_COURSE } from './courses/pythonDataAnalysis';
 import { DASHBOARDS_COURSE } from './courses/dashboards';
+import { DIGITAL_MARKETING_COURSE } from './courses/digitalMarketing';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87310,4 +87311,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   BACKEND_BASICS_COURSE,
   PYTHON_DATA_ANALYSIS_COURSE,
   DASHBOARDS_COURSE,
+  DIGITAL_MARKETING_COURSE,
 ];
