@@ -104,6 +104,37 @@ export const CAREER_PATHS: CareerPath[] = [
     emoji: '✍️',
   },
   {
+    slug: 'virtual-assistant',
+    title: 'Virtual Assistant & Remote Admin',
+    tagline: 'Support busy clients from anywhere: inbox, calendar, documents and more.',
+    level: 'Beginner',
+    coding: 'No coding',
+    whoFor: 'Organised people who want reliable remote work, including career changers, graduates and parents working from home.',
+    about:
+      'Business owners, coaches and small teams around the world hire virtual assistants to run their inbox, calendar, documents, spreadsheets and routine admin. Good VAs are trusted, well organised and use AI and simple automations to get more done.',
+    skills: [
+      'Managing a client’s inbox and calendar across time zones',
+      'Clear, professional emails, calls and updates',
+      'Keeping documents, trackers and spreadsheets in order',
+      'Using AI tools and no-code automations safely',
+      'Finding clients, pricing your work and invoicing',
+    ],
+    jobTitles: ['Virtual assistant', 'Remote administrative assistant', 'Executive assistant (remote)', 'Online business manager'],
+    steps: [
+      { course: 'virtual-assistant-and-remote-work-skills', why: 'Learn the core VA skills: communication, inbox, calendar, documents, tasks and data protection.' },
+      { course: 'excel-and-google-sheets', why: 'Build the spreadsheet skills almost every VA client asks for.' },
+      { course: 'ai-for-business-and-small-business-owners', why: 'See how small businesses use AI, so you can help clients do the same.' },
+      { course: 'no-code-ai-automation', why: 'Automate repetitive admin so you can serve more clients well.' },
+      { course: 'freelancing-and-earning-with-ai-skills', why: 'Find clients, set your prices and grow a steady freelance business.' },
+      { course: 'ai-for-productivity-and-workflow-automation', why: 'Go further with AI-powered workflows for everyday work.', optional: true },
+    ],
+    finalProject:
+      'Run a one-week trial for a real or practice client: manage their inbox and calendar, keep a task tracker, and send a short end-of-week report with an invoice.',
+    tutoringTrack: { id: 'ai-for-your-job', name: 'AI for Your Job' },
+    accent: '#0891b2',
+    emoji: '💼',
+  },
+  {
     slug: 'ai-marketing-content-creator',
     title: 'AI Digital Marketer & Content Creator',
     tagline: 'Plan, create and grow content and campaigns with AI tools.',
