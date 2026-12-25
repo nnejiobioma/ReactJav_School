@@ -45,6 +45,7 @@ import { PYTHON_DATA_ANALYSIS_COURSE } from './courses/pythonDataAnalysis';
 import { DASHBOARDS_COURSE } from './courses/dashboards';
 import { DIGITAL_MARKETING_COURSE } from './courses/digitalMarketing';
 import { UX_DESIGN_COURSE } from './courses/uxDesign';
+import { PROJECT_MANAGEMENT_COURSE } from './courses/projectManagement';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87314,4 +87315,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   DASHBOARDS_COURSE,
   DIGITAL_MARKETING_COURSE,
   UX_DESIGN_COURSE,
+  PROJECT_MANAGEMENT_COURSE,
 ];

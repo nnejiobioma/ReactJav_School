@@ -235,6 +235,38 @@ export const CAREER_PATHS: CareerPath[] = [
     emoji: '📊',
   },
   {
+    slug: 'ai-business-analyst',
+    title: 'AI-Powered Business Analyst',
+    tagline: 'Turn business problems into clear requirements, data insights and well-run projects.',
+    level: 'Beginner to intermediate',
+    coding: 'Some coding',
+    whoFor: 'Organised problem-solvers who like working with people and numbers, including administrators, finance and operations staff, and graduates.',
+    about:
+      'Business analysts sit between business teams and technology. They find out what people really need, write clear requirements and user stories, analyse data to support decisions, and help projects deliver the right thing. AI tools now speed up much of the drafting and analysis, but judgement and communication remain the core of the job.',
+    skills: [
+      'Gathering requirements and writing user stories',
+      'Mapping stakeholders and managing scope',
+      'Analysing data in spreadsheets and SQL',
+      'Building dashboards that answer business questions',
+      'Working in agile teams with Scrum and Kanban',
+      'Using AI tools responsibly for analysis and documents',
+    ],
+    jobTitles: ['Junior business analyst', 'Business systems analyst', 'Product analyst', 'Operations analyst', 'Project coordinator'],
+    steps: [
+      { course: 'project-management-basics', why: 'Requirements, stakeholders, scope, user stories and agile ways of working.' },
+      { course: 'excel-and-google-sheets', why: 'The spreadsheet skills every analyst uses daily.' },
+      { course: 'sql-for-beginners', why: 'Pull the data you need from databases yourself.' },
+      { course: 'dashboards-power-bi-data-studio', why: 'Present findings in clear, interactive dashboards.' },
+      { course: 'ai-for-business-and-small-business-owners', why: 'See where AI creates value in a business, and where it doesn’t.' },
+      { course: 'ai-for-product-managers', why: 'Go further into product thinking with AI.', optional: true },
+    ],
+    finalProject:
+      'Pick a real process at work or in a local business, interview the people involved, write requirements and user stories for an improvement, analyse the data behind it, and present a dashboard and a short recommendation.',
+    tutoringTrack: { id: 'data-analysis', name: 'Data & Analysis' },
+    accent: '#0369a1',
+    emoji: '📋',
+  },
+  {
     slug: 'web-developer-ai',
     title: 'Web Developer (AI-Assisted)',
     tagline: 'Design, build and launch websites, using AI as your coding partner.',
