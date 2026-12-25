@@ -221,6 +221,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'web-design-with-ai', why: 'Learn layout, colour and design so your sites look professional.' },
       { course: 'javascript-fundamentals', why: 'Learn JavaScript, the language that makes web pages respond to users.' },
       { course: 'react-for-beginners', why: 'Build interactive web apps from components with React, the most popular front-end library.' },
+      { course: 'git-github-and-teamwork', why: 'Save every version of your code and work with a team on GitHub, as every developer job expects.' },
       { course: 'website-development-with-ai', why: 'Build and publish real websites step by step.' },
       { course: 'coding-with-ai', why: 'Get faster and more confident writing, testing and fixing code with AI.' },
       { course: 'integrating-ai-into-your-website', why: 'Add AI features that make your sites stand out.' },
