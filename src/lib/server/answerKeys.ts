@@ -27,6 +27,7 @@ import { UX_DESIGN_CBT_ANSWER_KEY, UX_DESIGN_QUIZ_ANSWER_KEY } from './uxDesignA
 import { PROJECT_MANAGEMENT_CBT_ANSWER_KEY, PROJECT_MANAGEMENT_QUIZ_ANSWER_KEY } from './projectManagementAnswerKeys';
 import { BUSINESS_COMMUNICATION_CBT_ANSWER_KEY, BUSINESS_COMMUNICATION_QUIZ_ANSWER_KEY } from './businessCommunicationAnswerKeys';
 import { MOBILE_APPS_CBT_ANSWER_KEY, MOBILE_APPS_QUIZ_ANSWER_KEY } from './mobileAppsAnswerKeys';
+import { EXCEL_LEVEL2_CBT_ANSWER_KEY, EXCEL_LEVEL2_QUIZ_ANSWER_KEY } from './excelLevel2AnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4284,6 +4285,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...PROJECT_MANAGEMENT_QUIZ_ANSWER_KEY,
   ...BUSINESS_COMMUNICATION_QUIZ_ANSWER_KEY,
   ...MOBILE_APPS_QUIZ_ANSWER_KEY,
+  ...EXCEL_LEVEL2_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7181,4 +7183,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...PROJECT_MANAGEMENT_CBT_ANSWER_KEY,
   ...BUSINESS_COMMUNICATION_CBT_ANSWER_KEY,
   ...MOBILE_APPS_CBT_ANSWER_KEY,
+  ...EXCEL_LEVEL2_CBT_ANSWER_KEY,
 };

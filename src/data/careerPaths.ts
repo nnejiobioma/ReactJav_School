@@ -220,6 +220,7 @@ export const CAREER_PATHS: CareerPath[] = [
     jobTitles: ['Junior data analyst', 'Reporting analyst', 'Business intelligence assistant', 'Operations analyst'],
     steps: [
       { course: 'excel-and-google-sheets', why: 'Formulas, lookups, pivot tables and charts: the spreadsheet skills every analyst uses daily.' },
+      { course: 'excel-and-google-sheets-level-2', why: 'Dynamic arrays, two-way lookups, advanced pivots, Power Query and what-if analysis for faster, more reliable reports.' },
       { course: 'data-analysis-with-ai', why: 'The analysis process from start to finish, using AI to go further with your data.' },
       { course: 'sql-for-beginners', why: 'Ask questions of databases directly, the skill most analyst job adverts list first.' },
       { course: 'dashboards-power-bi-data-studio', why: 'Turn your analysis into interactive dashboards in Power BI and Data Studio that managers check every week.' },
@@ -256,6 +257,7 @@ export const CAREER_PATHS: CareerPath[] = [
     steps: [
       { course: 'project-management-basics', why: 'Requirements, stakeholders, scope, user stories and agile ways of working.' },
       { course: 'excel-and-google-sheets', why: 'The spreadsheet skills every analyst uses daily.' },
+      { course: 'excel-and-google-sheets-level-2', why: 'Lookups, pivots, Power Query and what-if models for business analysis.', optional: true },
       { course: 'sql-for-beginners', why: 'Pull the data you need from databases yourself.' },
       { course: 'dashboards-power-bi-data-studio', why: 'Present findings in clear, interactive dashboards.' },
       { course: 'ai-for-business-and-small-business-owners', why: 'See where AI creates value in a business, and where it doesn’t.' },
