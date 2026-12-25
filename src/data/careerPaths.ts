@@ -127,6 +127,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'no-code-ai-automation', why: 'Automate repetitive admin so you can serve more clients well.' },
       { course: 'freelancing-and-earning-with-ai-skills', why: 'Find clients, set your prices and grow a steady freelance business.' },
       { course: 'ai-for-productivity-and-workflow-automation', why: 'Go further with AI-powered workflows for everyday work.', optional: true },
+      { course: 'business-communication-and-presentations', why: 'Write and present with confidence for your clients.', optional: true },
     ],
     finalProject:
       'Run a one-week trial for a real or practice client: manage their inbox and calendar, keep a task tracker, and send a short end-of-week report with an invoice.',
@@ -259,6 +260,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'dashboards-power-bi-data-studio', why: 'Present findings in clear, interactive dashboards.' },
       { course: 'ai-for-business-and-small-business-owners', why: 'See where AI creates value in a business, and where it doesn’t.' },
       { course: 'ai-for-product-managers', why: 'Go further into product thinking with AI.', optional: true },
+      { course: 'business-communication-and-presentations', why: 'Present findings and recommendations clearly to decision-makers.', optional: true },
     ],
     finalProject:
       'Pick a real process at work or in a local business, interview the people involved, write requirements and user stories for an improvement, analyse the data behind it, and present a dashboard and a short recommendation.',
