@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Two teammates with a branch diagram: a feature branch splits from the main line and merges back, beside a terminal showing git commit and git push</title>
+  <style>
+    .tw { animation: tw 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .fl { animation: fl 5s ease-in-out infinite; }
+    .fl2 { animation: fl 6s ease-in-out infinite; animation-delay: -2s; }
+    @keyframes tw { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+    @keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .tw, .fl, .fl2 { animation: none; } }
+  </style>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0fdf4"/><stop offset="1" stop-color="#eef2ff"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="410" cy="240" rx="320" ry="190" fill="#d1fae5"/>
+  <!-- Branch graph -->
+  <g class="fl"><rect x="60" y="70" width="400" height="230" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+  <text x="84" y="104" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">main</text>
+  <text x="300" y="134" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#c2410c">menu-filter</text>
+  <path d="M100 230 H420" stroke="#2952cc" stroke-width="7" stroke-linecap="round"/>
+  <path d="M170 230 C200 230 200 160 240 160 H320 C360 160 360 230 390 230" fill="none" stroke="#ea580c" stroke-width="6" stroke-dasharray="12 9">
+    <animate attributeName="stroke-dashoffset" values="84;0" dur="2s" repeatCount="indefinite"/></path>
+  <circle cx="110" cy="230" r="13" fill="#ffffff" stroke="#2952cc" stroke-width="6"><animate attributeName="r" values="13;13;16;13;13" keyTimes="0;0.0;0.06;0.12;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="170" cy="230" r="13" fill="#ffffff" stroke="#2952cc" stroke-width="6"><animate attributeName="r" values="13;13;16;13;13" keyTimes="0;0.15;0.21;0.27;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="260" cy="160" r="13" fill="#ffffff" stroke="#ea580c" stroke-width="6"><animate attributeName="r" values="13;13;16;13;13" keyTimes="0;0.3;0.36;0.42;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="320" cy="160" r="13" fill="#ffffff" stroke="#ea580c" stroke-width="6"><animate attributeName="r" values="13;13;16;13;13" keyTimes="0;0.45;0.51;0.57;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle cx="395" cy="230" r="18" fill="#16a34a" stroke="#ffffff" stroke-width="4"/>
+  <path d="M386 230 L393 237 L405 223" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="395" y="276" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#15803d" font-weight="700">Merged</text></g>
+  <!-- Terminal -->
+  <g class="fl2"><rect x="490" y="62" width="260" height="170" rx="14" fill="#1e293b"/>
+  <circle cx="512" cy="84" r="6" fill="#ef4444"/><circle cx="530" cy="84" r="6" fill="#f59e0b"/><circle cx="548" cy="84" r="6" fill="#22c55e"/>
+  <text x="508" y="122" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#e2e8f0">$ git add .</text>
+  <text x="508" y="150" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#e2e8f0">$ git commit -m</text>
+  <text x="508" y="172" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#86efac">  "Add menu filter"</text>
+  <text x="508" y="202" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#e2e8f0">$ git push<tspan fill="#86efac">▌<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text></g>
+  <!-- Teammates -->
+  <g class="fl"><circle cx="560" cy="290" r="22" fill="#8d5524"/><path d="M526 360 Q526 318 560 318 Q594 318 594 360 Z" fill="#2952cc"/><circle cx="680" cy="290" r="22" fill="#c68642"/><path d="M646 360 Q646 318 680 318 Q714 318 714 360 Z" fill="#7c3aed"/>
+  <rect x="572" y="252" width="96" height="34" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="620" y="274" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#15803d">Approved ✓</text></g>
+  <!-- Desk -->
+  <rect x="500" y="360" width="250" height="14" rx="7" fill="#94a3b8"/>
+  <path class="tw" style="animation-delay:0s" d="M70 360 Q70 372.0 82.0 372.0 Q70 372.0 70 384 Q70 372.0 58.0 372.0 Q70 372.0 70 360 Z" fill="#2952cc"/>
+  <path class="tw" style="animation-delay:1.1s" d="M470 400 Q470 409.0 479.0 409.0 Q470 409.0 470 418 Q470 409.0 461.0 409.0 Q470 409.0 470 400 Z" fill="#16a34a"/>
+  <path class="tw" style="animation-delay:2.0s" d="M760 40 Q760 50.0 770.0 50.0 Q760 50.0 760 60 Q760 50.0 750.0 50.0 Q760 50.0 760 40 Z" fill="#ea580c"/>
+</svg>
