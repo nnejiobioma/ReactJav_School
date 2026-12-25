@@ -65,6 +65,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'evaluating-ai-systems-llm-evals', why: 'Judge AI answers like a professional, with test sets, rubrics and scores.' },
       { course: 'freelancing-and-earning-with-ai-skills', why: 'Package your skills, find real clients and platforms, and avoid scams.' },
       { course: 'ai-for-job-seekers-and-career-growth', why: 'Polish your CV and interview answers for AI roles.', optional: true },
+      { course: 'advanced-ai-for-job-seekers-and-career-growth', why: 'Run a focused job search, prove your skills with a portfolio and negotiate your offer.', optional: true },
     ],
     finalProject:
       'Build an annotation and evaluation portfolio from the course projects: labelled examples, rated AI answers with written reasons, and a small test set you designed.',
@@ -237,6 +238,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'python-for-data-analysis', why: 'Clean, summarise and chart real sales data with pandas and matplotlib, then write up your findings.' },
       { course: 'machine-learning-essentials', why: 'Understand prediction and pattern-finding, the next step after analysis.' },
       { course: 'ai-for-productivity-and-workflow-automation', why: 'Automate the reports and summaries you make every week.', optional: true },
+      { course: 'advanced-ai-for-job-seekers-and-career-growth', why: 'Move into an analyst role: role research, a portfolio, referrals and negotiating your offer.', optional: true },
     ],
     finalProject:
       'Analyse a real public dataset, then present three clear findings with charts and a short written report.',
