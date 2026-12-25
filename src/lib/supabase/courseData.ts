@@ -57,6 +57,7 @@ import { FREELANCING_LEVEL2_COURSE } from './courses/freelancingLevel2';
 import { VA_LEVEL2_COURSE } from './courses/vaLevel2';
 import { NOCODE_LEVEL2_COURSE } from './courses/nocodeLevel2';
 import { AI_BUSINESS_ADVANCED_COURSE } from './courses/aiBusinessAdvanced';
+import { AI_CS_ADVANCED_COURSE } from './courses/aiCustomerServiceAdvanced';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87338,4 +87339,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   VA_LEVEL2_COURSE,
   NOCODE_LEVEL2_COURSE,
   AI_BUSINESS_ADVANCED_COURSE,
+  AI_CS_ADVANCED_COURSE,
 ];
