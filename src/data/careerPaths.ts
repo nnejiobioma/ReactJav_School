@@ -179,6 +179,7 @@ export const CAREER_PATHS: CareerPath[] = [
     skills: [
       'Planning and designing a website',
       'Building pages that work on phones',
+      'Writing JavaScript that makes pages interactive',
       'Writing and reviewing code with AI help',
       'Adding AI features such as chat and search',
       'Putting a site online',
@@ -186,6 +187,7 @@ export const CAREER_PATHS: CareerPath[] = [
     jobTitles: ['Junior web developer', 'Front-end developer', 'Freelance website builder', 'Full-stack developer (junior)'],
     steps: [
       { course: 'web-design-with-ai', why: 'Learn layout, colour and design so your sites look professional.' },
+      { course: 'javascript-fundamentals', why: 'Learn JavaScript, the language that makes web pages respond to users.' },
       { course: 'website-development-with-ai', why: 'Build and publish real websites step by step.' },
       { course: 'coding-with-ai', why: 'Get faster and more confident writing, testing and fixing code with AI.' },
       { course: 'integrating-ai-into-your-website', why: 'Add AI features that make your sites stand out.' },
