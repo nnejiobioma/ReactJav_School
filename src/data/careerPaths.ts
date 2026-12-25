@@ -444,6 +444,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'ai-governance-risk-and-data-protection', why: 'Policies, risk assessments and data protection for AI.' },
       { course: 'evaluating-ai-systems-llm-evals', why: 'Check AI systems with evidence, not guesses.' },
       { course: 'ai-security-prompt-injection-and-red-teaming', why: 'Find weaknesses the way attackers would, so they can be fixed.' },
+      { course: 'advanced-ai-for-teachers-and-schools', why: 'Govern AI in schools: children’s data, impact assessments, fair assessment and safe tool buying.', optional: true },
     ],
     finalProject:
       'Write an AI risk assessment and usage policy for a real or practice organisation, backed by a small evaluation and red-team test of one AI tool.',
