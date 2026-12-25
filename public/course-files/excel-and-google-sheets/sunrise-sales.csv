@@ -1,0 +1,13 @@
+Date,Order,Branch,Product,Qty,Unit price,Total
+2026-11-02,S-1001,Ikeja,Phone case,4,3500,14000
+2026-11-03,S-1002,Lekki,Power bank,1,15000,15000
+2026-11-05,S-1003,Yaba,Earbuds,2,12000,24000
+2026-11-07,S-1004,Ikeja,Fast charger,3,8000,24000
+2026-11-10,S-1005,Lekki,Screen protector,6,2500,15000
+2026-11-12,S-1006,Yaba,Phone case,5,3500,17500
+2026-11-15,S-1007,Ikeja,Power bank,2,15000,30000
+2026-11-18,S-1008,Lekki,Earbuds,1,12000,12000
+2026-11-21,S-1009,Yaba,Screen protector,4,2500,10000
+2026-11-24,S-1010,Ikeja,Earbuds,3,12000,36000
+2026-11-27,S-1011,Lekki,Fast charger,2,8000,16000
+2026-11-29,S-1012,Yaba,Power bank,1,15000,15000

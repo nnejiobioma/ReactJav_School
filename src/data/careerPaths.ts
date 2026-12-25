@@ -142,7 +142,7 @@ export const CAREER_PATHS: CareerPath[] = [
     coding: 'Some coding',
     whoFor: 'People who enjoy puzzles and numbers and want an in-demand, entry-level tech role.',
     about:
-      'Data analysts answer questions with data: what is selling, what is changing and why. This path starts with spreadsheets and AI, adds SQL for getting answers straight from databases, then Python for bigger data and a first look at machine learning.',
+      'Data analysts answer questions with data: what is selling, what is changing and why. This path starts with Excel and Google Sheets, then analysis with AI, adds SQL for getting answers straight from databases, then Python for bigger data and a first look at machine learning.',
     skills: [
       'Cleaning and organising messy data',
       'Spreadsheet formulas, pivot tables and charts',
@@ -153,7 +153,8 @@ export const CAREER_PATHS: CareerPath[] = [
     ],
     jobTitles: ['Junior data analyst', 'Reporting analyst', 'Business intelligence assistant', 'Operations analyst'],
     steps: [
-      { course: 'data-analysis-with-ai', why: 'The analysis process from start to finish, beginning with spreadsheets and AI.' },
+      { course: 'excel-and-google-sheets', why: 'Formulas, lookups, pivot tables and charts: the spreadsheet skills every analyst uses daily.' },
+      { course: 'data-analysis-with-ai', why: 'The analysis process from start to finish, using AI to go further with your data.' },
       { course: 'sql-for-beginners', why: 'Ask questions of databases directly, the skill most analyst job adverts list first.' },
       { course: 'python-1-beginner', why: 'Learn Python from zero, the main language of data analysis.' },
       { course: 'python-2-intermediate', why: 'Work with files, data structures and libraries used by analysts.' },
