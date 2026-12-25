@@ -40,6 +40,7 @@ import { VA_SKILLS_COURSE } from './courses/vaSkills';
 import { REACT_BEGINNERS_COURSE } from './courses/reactBeginners';
 import { CYBER_FUNDAMENTALS_COURSE } from './courses/cyberFundamentals';
 import { GIT_GITHUB_COURSE } from './courses/gitGithub';
+import { BACKEND_BASICS_COURSE } from './courses/backendBasics';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87304,4 +87305,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   REACT_BEGINNERS_COURSE,
   CYBER_FUNDAMENTALS_COURSE,
   GIT_GITHUB_COURSE,
+  BACKEND_BASICS_COURSE,
 ];
