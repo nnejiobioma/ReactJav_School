@@ -187,6 +187,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'excel-and-google-sheets', why: 'Formulas, lookups, pivot tables and charts: the spreadsheet skills every analyst uses daily.' },
       { course: 'data-analysis-with-ai', why: 'The analysis process from start to finish, using AI to go further with your data.' },
       { course: 'sql-for-beginners', why: 'Ask questions of databases directly, the skill most analyst job adverts list first.' },
+      { course: 'dashboards-power-bi-data-studio', why: 'Turn your analysis into interactive dashboards in Power BI and Data Studio that managers check every week.' },
       { course: 'python-1-beginner', why: 'Learn Python from zero, the main language of data analysis.' },
       { course: 'python-2-intermediate', why: 'Work with files, data structures and libraries used by analysts.' },
       { course: 'python-for-data-analysis', why: 'Clean, summarise and chart real sales data with pandas and matplotlib, then write up your findings.' },
