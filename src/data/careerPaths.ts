@@ -95,6 +95,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'claude-2-claude-for-work-and-power-users', why: 'Turn an AI assistant into a dependable work tool with reusable prompts and connected apps.' },
       { course: 'ai-for-productivity-and-workflow-automation', why: 'Turn prompts into everyday workflows that save real time.' },
       { course: 'no-code-ai-automation', why: 'Hand repetitive work to reliable automations, without writing code.' },
+      { course: 'no-code-automation-level-2', why: 'Go further: connect any app through its API, handle JSON and lists, and build automations that retry, alert and stay within budget.', optional: true },
       { course: 'build-your-own-ai-agent', why: 'Build an AI agent that completes multi-step tasks for you.' },
     ],
     finalProject:
@@ -126,6 +127,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'excel-and-google-sheets', why: 'Build the spreadsheet skills almost every VA client asks for.' },
       { course: 'ai-for-business-and-small-business-owners', why: 'See how small businesses use AI, so you can help clients do the same.' },
       { course: 'no-code-ai-automation', why: 'Automate repetitive admin so you can serve more clients well.' },
+      { course: 'no-code-automation-level-2', why: 'Go further: connect any app through its API, handle JSON and lists, and build automations that retry, alert and stay within budget.', optional: true },
       { course: 'freelancing-and-earning-with-ai-skills', why: 'Find clients, set your prices and grow a steady freelance business.' },
       { course: 'freelancing-level-2', why: 'Grow into a real business: better clients, value pricing, retainers and recurring income.', optional: true },
       { course: 'ai-for-productivity-and-workflow-automation', why: 'Go further with AI-powered workflows for everyday work.', optional: true },
