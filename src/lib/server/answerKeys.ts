@@ -40,6 +40,7 @@ import { AI_CS_ADVANCED_CBT_ANSWER_KEY, AI_CS_ADVANCED_QUIZ_ANSWER_KEY } from '.
 import { AI_ECOMMERCE_ADVANCED_CBT_ANSWER_KEY, AI_ECOMMERCE_ADVANCED_QUIZ_ANSWER_KEY } from './aiEcommerceAdvancedAnswerKeys';
 import { AI_TEACHERS_ADVANCED_CBT_ANSWER_KEY, AI_TEACHERS_ADVANCED_QUIZ_ANSWER_KEY } from './aiTeachersAdvancedAnswerKeys';
 import { AI_HR_ADVANCED_CBT_ANSWER_KEY, AI_HR_ADVANCED_QUIZ_ANSWER_KEY } from './aiHrAdvancedAnswerKeys';
+import { AI_JOB_SEEKERS_ADVANCED_CBT_ANSWER_KEY, AI_JOB_SEEKERS_ADVANCED_QUIZ_ANSWER_KEY } from './aiJobSeekersAdvancedAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4310,6 +4311,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...AI_ECOMMERCE_ADVANCED_QUIZ_ANSWER_KEY,
   ...AI_TEACHERS_ADVANCED_QUIZ_ANSWER_KEY,
   ...AI_HR_ADVANCED_QUIZ_ANSWER_KEY,
+  ...AI_JOB_SEEKERS_ADVANCED_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7220,4 +7222,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...AI_ECOMMERCE_ADVANCED_CBT_ANSWER_KEY,
   ...AI_TEACHERS_ADVANCED_CBT_ANSWER_KEY,
   ...AI_HR_ADVANCED_CBT_ANSWER_KEY,
+  ...AI_JOB_SEEKERS_ADVANCED_CBT_ANSWER_KEY,
 };
