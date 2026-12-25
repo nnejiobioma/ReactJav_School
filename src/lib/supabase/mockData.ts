@@ -24,6 +24,7 @@ import { BUSINESS_COMMUNICATION_CBT_EXAMS } from './courses/businessCommunicatio
 import { MOBILE_APPS_CBT_EXAMS } from './courses/mobileAppsExams';
 import { EXCEL_LEVEL2_CBT_EXAMS } from './courses/excelLevel2Exams';
 import { SQL_LEVEL2_CBT_EXAMS } from './courses/sqlLevel2Exams';
+import { JS_LEVEL2_CBT_EXAMS } from './courses/jsLevel2Exams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9641,6 +9642,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...MOBILE_APPS_CBT_EXAMS,
   ...EXCEL_LEVEL2_CBT_EXAMS,
   ...SQL_LEVEL2_CBT_EXAMS,
+  ...JS_LEVEL2_CBT_EXAMS,
 ];
 
 // ==========================================

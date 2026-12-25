@@ -29,6 +29,7 @@ import { BUSINESS_COMMUNICATION_CBT_ANSWER_KEY, BUSINESS_COMMUNICATION_QUIZ_ANSW
 import { MOBILE_APPS_CBT_ANSWER_KEY, MOBILE_APPS_QUIZ_ANSWER_KEY } from './mobileAppsAnswerKeys';
 import { EXCEL_LEVEL2_CBT_ANSWER_KEY, EXCEL_LEVEL2_QUIZ_ANSWER_KEY } from './excelLevel2AnswerKeys';
 import { SQL_LEVEL2_CBT_ANSWER_KEY, SQL_LEVEL2_QUIZ_ANSWER_KEY } from './sqlLevel2AnswerKeys';
+import { JS_LEVEL2_CBT_ANSWER_KEY, JS_LEVEL2_QUIZ_ANSWER_KEY } from './jsLevel2AnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4288,6 +4289,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...MOBILE_APPS_QUIZ_ANSWER_KEY,
   ...EXCEL_LEVEL2_QUIZ_ANSWER_KEY,
   ...SQL_LEVEL2_QUIZ_ANSWER_KEY,
+  ...JS_LEVEL2_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7187,4 +7189,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...MOBILE_APPS_CBT_ANSWER_KEY,
   ...EXCEL_LEVEL2_CBT_ANSWER_KEY,
   ...SQL_LEVEL2_CBT_ANSWER_KEY,
+  ...JS_LEVEL2_CBT_ANSWER_KEY,
 };
