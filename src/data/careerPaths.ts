@@ -269,6 +269,37 @@ export const CAREER_PATHS: CareerPath[] = [
     emoji: '🤖',
   },
   {
+    slug: 'cybersecurity-starter',
+    title: 'Cybersecurity Starter',
+    tagline: 'Protect people, businesses and AI systems from online attacks.',
+    level: 'Beginner to intermediate',
+    coding: 'Some coding',
+    whoFor: 'Careful, curious people who want an entry-level security role, including IT support staff, career changers and graduates.',
+    about:
+      'Every organisation needs people who can spot phishing, lock down accounts and devices, respond calmly when something goes wrong and keep personal data safe. Many security careers start in IT support, security operations or governance and compliance, and AI is creating new security work too.',
+    skills: [
+      'Protecting accounts with password managers, MFA and passkeys',
+      'Spotting phishing, scams and business email compromise',
+      'Updates, backups and recovering from ransomware',
+      'Incident response and data protection laws',
+      'Basic scripting and securing AI systems',
+    ],
+    jobTitles: ['Security operations (SOC) analyst, junior', 'IT support technician', 'Security awareness officer', 'GRC analyst, junior'],
+    steps: [
+      { course: 'cybersecurity-fundamentals', why: 'The core habits and ideas: accounts, phishing, devices, networks, data and incident response.' },
+      { course: 'python-1-beginner', why: 'Learn basic scripting, a skill security analysts use to automate checks and read logs.' },
+      { course: 'ai-governance-risk-and-data-protection', why: 'Risk assessments, policies and data protection for organisations.' },
+      { course: 'ai-security-prompt-injection-and-red-teaming', why: 'Find and fix weaknesses in AI systems before attackers do.' },
+      { course: 'deploying-ai-apps-to-the-cloud-mlops-basics', why: 'See how apps run in the cloud, where much security work now happens.', optional: true },
+    ],
+    finalProject:
+      'Write and present a security plan for a real or practice small business (with the owner’s permission): ranked risks, account and payment rules, backups, network fixes and a one-page incident card.',
+    comingLater: ['Networking basics for security', 'Cloud security fundamentals'],
+    tutoringTrack: { id: 'digital-professional', name: 'Working as a Developer' },
+    accent: '#0f766e',
+    emoji: '🔐',
+  },
+  {
     slug: 'ai-safety-governance',
     title: 'AI Safety & Governance Specialist',
     tagline: 'Help organisations use AI safely, fairly and within the law.',
