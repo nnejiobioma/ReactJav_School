@@ -25,6 +25,7 @@ import { DASHBOARDS_CBT_ANSWER_KEY, DASHBOARDS_QUIZ_ANSWER_KEY } from './dashboa
 import { DIGITAL_MARKETING_CBT_ANSWER_KEY, DIGITAL_MARKETING_QUIZ_ANSWER_KEY } from './digitalMarketingAnswerKeys';
 import { UX_DESIGN_CBT_ANSWER_KEY, UX_DESIGN_QUIZ_ANSWER_KEY } from './uxDesignAnswerKeys';
 import { PROJECT_MANAGEMENT_CBT_ANSWER_KEY, PROJECT_MANAGEMENT_QUIZ_ANSWER_KEY } from './projectManagementAnswerKeys';
+import { BUSINESS_COMMUNICATION_CBT_ANSWER_KEY, BUSINESS_COMMUNICATION_QUIZ_ANSWER_KEY } from './businessCommunicationAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4280,6 +4281,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...DIGITAL_MARKETING_QUIZ_ANSWER_KEY,
   ...UX_DESIGN_QUIZ_ANSWER_KEY,
   ...PROJECT_MANAGEMENT_QUIZ_ANSWER_KEY,
+  ...BUSINESS_COMMUNICATION_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7175,4 +7177,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...DIGITAL_MARKETING_CBT_ANSWER_KEY,
   ...UX_DESIGN_CBT_ANSWER_KEY,
   ...PROJECT_MANAGEMENT_CBT_ANSWER_KEY,
+  ...BUSINESS_COMMUNICATION_CBT_ANSWER_KEY,
 };
