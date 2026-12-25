@@ -268,6 +268,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'sql-level-2', why: 'Rankings, trends and customer analysis in SQL for deeper business questions.', optional: true },
       { course: 'dashboards-power-bi-data-studio', why: 'Present findings in clear, interactive dashboards.' },
       { course: 'ai-for-business-and-small-business-owners', why: 'See where AI creates value in a business, and where it doesn’t.' },
+      { course: 'advanced-ai-for-business', why: 'Build costed AI business cases, scorecards and a 12-month roadmap with clear governance.', optional: true },
       { course: 'ai-for-product-managers', why: 'Go further into product thinking with AI.', optional: true },
       { course: 'business-communication-and-presentations', why: 'Present findings and recommendations clearly to decision-makers.', optional: true },
     ],
