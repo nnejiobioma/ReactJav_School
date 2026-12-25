@@ -401,6 +401,7 @@ export const CAREER_PATHS: CareerPath[] = [
     jobTitles: ['Security operations (SOC) analyst, junior', 'IT support technician', 'Security awareness officer', 'GRC analyst, junior'],
     steps: [
       { course: 'cybersecurity-fundamentals', why: 'The core habits and ideas: accounts, phishing, devices, networks, data and incident response.' },
+      { course: 'cybersecurity-level-2', why: 'Frameworks, identity, email security, vulnerabilities, logs and incident response for a real organisation.' },
       { course: 'python-1-beginner', why: 'Learn basic scripting, a skill security analysts use to automate checks and read logs.' },
       { course: 'ai-governance-risk-and-data-protection', why: 'Risk assessments, policies and data protection for organisations.' },
       { course: 'ai-security-prompt-injection-and-red-teaming', why: 'Find and fix weaknesses in AI systems before attackers do.' },
