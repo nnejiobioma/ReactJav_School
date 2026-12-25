@@ -23,6 +23,7 @@ import { BACKEND_BASICS_CBT_ANSWER_KEY, BACKEND_BASICS_QUIZ_ANSWER_KEY } from '.
 import { PYTHON_DATA_ANALYSIS_CBT_ANSWER_KEY, PYTHON_DATA_ANALYSIS_QUIZ_ANSWER_KEY } from './pythonDataAnalysisAnswerKeys';
 import { DASHBOARDS_CBT_ANSWER_KEY, DASHBOARDS_QUIZ_ANSWER_KEY } from './dashboardsAnswerKeys';
 import { DIGITAL_MARKETING_CBT_ANSWER_KEY, DIGITAL_MARKETING_QUIZ_ANSWER_KEY } from './digitalMarketingAnswerKeys';
+import { UX_DESIGN_CBT_ANSWER_KEY, UX_DESIGN_QUIZ_ANSWER_KEY } from './uxDesignAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4276,6 +4277,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...PYTHON_DATA_ANALYSIS_QUIZ_ANSWER_KEY,
   ...DASHBOARDS_QUIZ_ANSWER_KEY,
   ...DIGITAL_MARKETING_QUIZ_ANSWER_KEY,
+  ...UX_DESIGN_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7169,4 +7171,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...PYTHON_DATA_ANALYSIS_CBT_ANSWER_KEY,
   ...DASHBOARDS_CBT_ANSWER_KEY,
   ...DIGITAL_MARKETING_CBT_ANSWER_KEY,
+  ...UX_DESIGN_CBT_ANSWER_KEY,
 };

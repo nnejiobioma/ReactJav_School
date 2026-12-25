@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Sticky notes from user research, a wireframe turning into a finished phone screen, and a cursor tapping a button"><style>
+.fl{animation:fl 5s ease-in-out infinite}.fl2{animation:fl 6s ease-in-out infinite;animation-delay:-2s}
+.pu{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.dash{stroke-dasharray:8 10;animation:dash 1.6s linear infinite}
+.tap{animation:tap 2.4s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pu{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+@keyframes tw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes dash{to{stroke-dashoffset:-36}}
+@keyframes tap{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset="1" stop-color="#86198f"/></linearGradient></defs><rect width="640" height="300" fill="url(#g)"/>
+<circle cx="560" cy="50" r="70" fill="#ffffff" opacity=".1"/><circle cx="70" cy="260" r="90" fill="#ffffff" opacity=".08"/>
+<g class="fl"><rect x="48" y="70" width="78" height="62" rx="6" fill="#fde68a" transform="rotate(-5 87 101)"/><rect x="136" y="76" width="78" height="62" rx="6" fill="#bbf7d0" transform="rotate(4 175 107)"/><rect x="62" y="150" width="78" height="62" rx="6" fill="#bfdbfe" transform="rotate(3 101 181)"/><rect x="150" y="156" width="78" height="62" rx="6" fill="#fbcfe8" transform="rotate(-3 189 187)"/>
+<g fill="#334155" opacity=".55"><rect x="60" y="92" width="50" height="6" rx="3"/><rect x="60" y="104" width="36" height="6" rx="3"/><rect x="148" y="98" width="50" height="6" rx="3"/><rect x="148" y="110" width="30" height="6" rx="3"/><rect x="74" y="172" width="50" height="6" rx="3"/><rect x="74" y="184" width="40" height="6" rx="3"/><rect x="162" y="178" width="50" height="6" rx="3"/><rect x="162" y="190" width="34" height="6" rx="3"/></g></g>
+<path d="M240 150 C262 150 268 150 290 150" stroke="#ffffff" stroke-width="4" fill="none" class="dash"/>
+<g class="fl2"><rect x="300" y="50" width="110" height="200" rx="16" fill="#f8fafc" stroke="#ffffff" stroke-width="3"/><rect x="314" y="70" width="82" height="12" rx="4" fill="#cbd5e1"/><rect x="314" y="94" width="82" height="34" rx="6" fill="#e2e8f0"/><rect x="314" y="136" width="82" height="34" rx="6" fill="#e2e8f0"/><rect x="314" y="182" width="60" height="8" rx="3" fill="#cbd5e1"/><rect x="314" y="214" width="82" height="22" rx="7" fill="#94a3b8"/></g>
+<path d="M420 150 H446" stroke="#ffffff" stroke-width="4" fill="none" class="dash"/>
+<g class="fl"><rect x="456" y="40" width="130" height="220" rx="18" fill="#ffffff"/><rect x="472" y="62" width="70" height="12" rx="4" fill="#701a75"/><rect x="472" y="86" width="98" height="40" rx="8" fill="#fae8ff"/><circle cx="490" cy="106" r="10" fill="#d946ef"/><rect x="506" y="98" width="52" height="7" rx="3" fill="#a21caf"/><rect x="506" y="110" width="36" height="6" rx="3" fill="#e879f9"/><rect x="472" y="136" width="98" height="40" rx="8" fill="#fae8ff"/><circle cx="490" cy="156" r="10" fill="#f59e0b"/><rect x="506" y="148" width="52" height="7" rx="3" fill="#a21caf"/><rect x="506" y="160" width="30" height="6" rx="3" fill="#e879f9"/><rect x="472" y="190" width="60" height="9" rx="3" fill="#64748b"/>
+<g class="pu"><rect x="472" y="216" width="98" height="28" rx="10" fill="#16a34a"/></g><rect x="500" y="226" width="42" height="8" rx="4" fill="#ffffff"/></g>
+<g class="tap"><path d="M556 232 l0 26 l7 -7 l6 13 l6 -3 l-6 -12 l10 0 z" fill="#0f172a" stroke="#ffffff" stroke-width="2"/></g>
+<path class="tw" d="M610 120 q0 10 10 10 q-10 0 -10 10 q0 -10 -10 -10 q10 0 10 -10z" fill="#fde68a"/><path class="tw" style="animation-delay:1.2s" d="M270 60 q0 8 8 8 q-8 0 -8 8 q0 -8 -8 -8 q8 0 8 -8z" fill="#ffffff"/>
+</svg>

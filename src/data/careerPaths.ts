@@ -169,6 +169,37 @@ export const CAREER_PATHS: CareerPath[] = [
     emoji: '📣',
   },
   {
+    slug: 'ux-ui-designer',
+    title: 'UX/UI Designer',
+    tagline: 'Research what people need, then design apps and websites that are easy to use.',
+    level: 'Beginner',
+    coding: 'No coding',
+    whoFor: 'Curious, people-focused learners who like solving problems visually, including graphic designers, marketers and career changers.',
+    about:
+      'Every app and website needs people who understand its users and design screens that work for them. UX/UI designers interview users, map their journeys, design and prototype in Figma, and test with real people before anything is built.',
+    skills: [
+      'Interviewing users and turning findings into clear problem statements',
+      'Mapping user flows, sketching and wireframing',
+      'Designing screens in Figma with components and auto layout',
+      'Prototyping and running usability tests',
+      'Designing accessible products that meet WCAG',
+      'Presenting your work as portfolio case studies',
+    ],
+    jobTitles: ['Junior UX designer', 'UI designer', 'Product designer', 'UX researcher (entry level)', 'Freelance web and app designer'],
+    steps: [
+      { course: 'ux-research-and-design-in-figma', why: 'The core skills: research, flows, wireframes, Figma, prototyping, testing and accessibility.' },
+      { course: 'ai-assisted-graphic-design-and-branding', why: 'Strengthen your visual design: colour, type, layout and branding.' },
+      { course: 'website-development-with-ai', why: 'Understand how websites are built, so your designs work in practice.' },
+      { course: 'react-for-beginners', why: 'Learn how developers turn designs into apps, and talk to them with confidence.', optional: true },
+      { course: 'freelancing-and-earning-with-ai-skills', why: 'Find clients and price freelance design work.', optional: true },
+    ],
+    finalProject:
+      'Redesign one screen flow for a real small business or app: interview five users, create a prototype in Figma, test it with five people, and present the results as a portfolio case study.',
+    tutoringTrack: { id: 'digital-design', name: 'Digital Design' },
+    accent: '#c026d3',
+    emoji: '🎨',
+  },
+  {
     slug: 'data-analyst',
     title: 'Data Analyst',
     tagline: 'Turn data into clear answers with spreadsheets, SQL, Python and AI.',
