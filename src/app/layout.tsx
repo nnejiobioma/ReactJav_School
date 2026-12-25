@@ -16,6 +16,7 @@ import { Suspense } from 'react';
 import FeedbackButton from '@/components/feedback/FeedbackButton';
 import CardHoverSound from '@/components/common/CardHoverSound';
 import SupportAssistant from '@/components/common/SupportAssistant';
+import SiteAnalytics from '@/components/common/SiteAnalytics';
 
 // Self-hosted by Next.js: served from this site, preloaded, and with fallback
 // metrics matched so text does not shift when the font loads. Both are
@@ -109,6 +110,7 @@ export default async function RootLayout({
           <SupportAssistant />
           <CookieConsentBanner />
           <PrivacyPolicyPopup />
+          <SiteAnalytics />
           </SiteDataProvider>
       </body>
     </html>

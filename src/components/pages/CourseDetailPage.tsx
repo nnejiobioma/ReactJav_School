@@ -553,7 +553,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                   <ArrowRight size={18} />
                 </Link>
               ) : (
-                <button onClick={handleEnroll} className="btn btn-primary btn-lg" style={{ width: '100%' }}>
+                <button onClick={handleEnroll} data-track="enrol_click" data-track-label={course.slug} data-track-place="course_page" className="btn btn-primary btn-lg" style={{ width: '100%' }}>
                   <span>Enrol now</span>
                   <ArrowRight size={18} />
                 </button>

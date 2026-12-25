@@ -21,6 +21,7 @@ import {
 } from '@/lib/careers';
 import formStyles from '@/components/sponsorship/SponsorshipForm.module.css';
 import styles from './Careers.module.css';
+import { trackEvent } from '@/lib/analytics';
 
 type Field = keyof CareerApplicationInput;
 
@@ -98,6 +99,7 @@ export default function CareersPage({ trackNames }: { trackNames: string[] }) {
       }
       setReference(data.reference || '');
       setStatus('sent');
+      trackEvent('job_application_sent');
     } catch {
       setStatus('idle');
       setMessage('You seem to be offline. Check your connection and try again; your answers are still here.');

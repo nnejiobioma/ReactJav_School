@@ -11,6 +11,7 @@ import {
   type SupportMessage,
 } from '@/lib/supportChat';
 import styles from './SupportAssistant.module.css';
+import { trackEvent } from '@/lib/analytics';
 
 /**
  * The "Need help?" button and chat window. It only appears once the assistant
@@ -165,7 +166,10 @@ export default function SupportAssistant() {
         ref={launcherRef}
         type="button"
         className={styles.launcher}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          trackEvent('help_assistant_open');
+        }}
         aria-haspopup="dialog"
         data-support-launcher
       >
@@ -264,7 +268,7 @@ export default function SupportAssistant() {
       </form>
       <p className={styles.footer}>
         Please don&apos;t share passwords or bank details. Need a person? Use the <Link href="/contact">Contact page</Link> or{' '}
-        <a href="/whatsapp">WhatsApp</a>. Your questions are sent to our AI provider to answer them; see our{' '}
+        <a href="/whatsapp" data-track="whatsapp_click" data-track-place="help_assistant">WhatsApp</a>. Your questions are sent to our AI provider to answer them; see our{' '}
         <Link href="/privacy">Privacy Policy</Link>.
       </p>
     </section>

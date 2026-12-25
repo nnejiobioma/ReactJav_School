@@ -77,7 +77,7 @@ export function FreePassBanner() {
           ))}
         </ul>
         <div className={styles.actions}>
-          <Link href={FREE_PASS_PATH} className="btn btn-primary btn-lg">
+          <Link href={FREE_PASS_PATH} data-track="free_pass_click" data-track-place="home_banner" className="btn btn-primary btn-lg">
             Claim your free month <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
@@ -109,7 +109,7 @@ export function FreePassCallout({ context }: { context: 'checkout' | 'course' })
           {status?.left != null ? ` ${status.left} left.` : ''}
         </p>
       </div>
-      <Link href={FREE_PASS_PATH} className="btn btn-primary btn-sm">
+      <Link href={FREE_PASS_PATH} data-track="free_pass_click" data-track-place={`${context}_callout`} className="btn btn-primary btn-sm">
         Claim free pass <ArrowRight size={15} aria-hidden="true" />
       </Link>
     </div>

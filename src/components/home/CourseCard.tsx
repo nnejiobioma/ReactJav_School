@@ -371,6 +371,9 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
         }}>
           <Link
             href={`/courses/${course.slug}`}
+            data-track="course_details_click"
+            data-track-label={course.slug}
+            data-track-place="course_card"
             className="btn btn-secondary btn-sm"
             style={{
               flex: 1,
@@ -387,6 +390,9 @@ export default function CourseCard({ course, userId, onEnrollSuccess }: CourseCa
             <Link
               href={enrolAction.href}
               onClick={handleEnrolClick}
+              data-track="enrol_click"
+              data-track-label={course.slug}
+              data-track-place="course_card"
               className="btn btn-primary btn-sm"
               style={{
                 flex: 1,
