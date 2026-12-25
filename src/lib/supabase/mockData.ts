@@ -33,6 +33,7 @@ import { NOCODE_LEVEL2_CBT_EXAMS } from './courses/nocodeLevel2Exams';
 import { AI_BUSINESS_ADVANCED_CBT_EXAMS } from './courses/aiBusinessAdvancedExams';
 import { AI_CS_ADVANCED_CBT_EXAMS } from './courses/aiCustomerServiceAdvancedExams';
 import { AI_ECOMMERCE_ADVANCED_CBT_EXAMS } from './courses/aiEcommerceAdvancedExams';
+import { AI_TEACHERS_ADVANCED_CBT_EXAMS } from './courses/aiTeachersAdvancedExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9659,6 +9660,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...AI_BUSINESS_ADVANCED_CBT_EXAMS,
   ...AI_CS_ADVANCED_CBT_EXAMS,
   ...AI_ECOMMERCE_ADVANCED_CBT_EXAMS,
+  ...AI_TEACHERS_ADVANCED_CBT_EXAMS,
 ];
 
 // ==========================================

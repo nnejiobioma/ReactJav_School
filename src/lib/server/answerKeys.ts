@@ -38,6 +38,7 @@ import { NOCODE_LEVEL2_CBT_ANSWER_KEY, NOCODE_LEVEL2_QUIZ_ANSWER_KEY } from './n
 import { AI_BUSINESS_ADVANCED_CBT_ANSWER_KEY, AI_BUSINESS_ADVANCED_QUIZ_ANSWER_KEY } from './aiBusinessAdvancedAnswerKeys';
 import { AI_CS_ADVANCED_CBT_ANSWER_KEY, AI_CS_ADVANCED_QUIZ_ANSWER_KEY } from './aiCustomerServiceAdvancedAnswerKeys';
 import { AI_ECOMMERCE_ADVANCED_CBT_ANSWER_KEY, AI_ECOMMERCE_ADVANCED_QUIZ_ANSWER_KEY } from './aiEcommerceAdvancedAnswerKeys';
+import { AI_TEACHERS_ADVANCED_CBT_ANSWER_KEY, AI_TEACHERS_ADVANCED_QUIZ_ANSWER_KEY } from './aiTeachersAdvancedAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4306,6 +4307,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...AI_BUSINESS_ADVANCED_QUIZ_ANSWER_KEY,
   ...AI_CS_ADVANCED_QUIZ_ANSWER_KEY,
   ...AI_ECOMMERCE_ADVANCED_QUIZ_ANSWER_KEY,
+  ...AI_TEACHERS_ADVANCED_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7214,4 +7216,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...AI_BUSINESS_ADVANCED_CBT_ANSWER_KEY,
   ...AI_CS_ADVANCED_CBT_ANSWER_KEY,
   ...AI_ECOMMERCE_ADVANCED_CBT_ANSWER_KEY,
+  ...AI_TEACHERS_ADVANCED_CBT_ANSWER_KEY,
 };
