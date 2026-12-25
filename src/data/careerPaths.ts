@@ -331,6 +331,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'sql-for-beginners', why: 'Write the SQL queries that read and summarise your app’s data.' },
       { course: 'advanced-production-ai-web-apps-with-typescript', why: 'Bring it together in production-quality apps written in TypeScript.' },
       { course: 'deploying-ai-apps-to-the-cloud-mlops-basics', why: 'Put apps online reliably and keep them running.', optional: true },
+      { course: 'mobile-apps-with-ai-react-native', why: 'Take your React skills to phones with React Native and Expo.', optional: true },
     ],
     finalProject:
       'Build and publish a complete web app with a React front end, a Node.js API and a database, such as an ordering, booking or tracking app, with the code on GitHub and a live link to share with employers.',
