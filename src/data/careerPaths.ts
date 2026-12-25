@@ -126,6 +126,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'ai-for-business-and-small-business-owners', why: 'See how small businesses use AI, so you can help clients do the same.' },
       { course: 'no-code-ai-automation', why: 'Automate repetitive admin so you can serve more clients well.' },
       { course: 'freelancing-and-earning-with-ai-skills', why: 'Find clients, set your prices and grow a steady freelance business.' },
+      { course: 'freelancing-level-2', why: 'Grow into a real business: better clients, value pricing, retainers and recurring income.', optional: true },
       { course: 'ai-for-productivity-and-workflow-automation', why: 'Go further with AI-powered workflows for everyday work.', optional: true },
       { course: 'business-communication-and-presentations', why: 'Write and present with confidence for your clients.', optional: true },
     ],
@@ -161,6 +162,7 @@ export const CAREER_PATHS: CareerPath[] = [
       { course: 'ai-video-and-content-creation', why: 'Script, make and edit short videos and other content.' },
       { course: 'ai-assisted-graphic-design-and-branding', why: 'Design graphics and brand identities that look professional.' },
       { course: 'freelancing-and-earning-with-ai-skills', why: 'Turn your skills into paid client work.', optional: true },
+      { course: 'freelancing-level-2', why: 'Grow freelance work into a steady business with retainers and packages.', optional: true },
       { course: 'dashboards-power-bi-data-studio', why: 'Report campaign results in a clear dashboard.', optional: true },
     ],
     finalProject:
