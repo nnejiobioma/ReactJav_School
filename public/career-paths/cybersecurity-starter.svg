@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="A padlock inside a scanning ring beside a security alerts panel showing a blocked phishing email, a new sign-in, a finished backup and installed updates"><style>
+.fl{animation:fl 5s ease-in-out infinite}.fl2{animation:fl 6s ease-in-out infinite;animation-delay:-2s}
+.pu{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.gr{animation:gr 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.dash{stroke-dasharray:8 10;animation:dash 1.6s linear infinite}
+.blink{animation:bl 1.1s steps(1) infinite}
+.spin{animation:sp 9s linear infinite;transform-box:fill-box;transform-origin:center}
+.rise{animation:rise 3.5s ease-in infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pu{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
+@keyframes tw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes gr{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes dash{to{stroke-dashoffset:-36}}
+@keyframes bl{50%{opacity:0}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#134e4a"/></linearGradient></defs><rect width="640" height="300" fill="url(#g)"/><circle cx="560" cy="40" r="90" fill="#fff" opacity=".12"/><circle cx="70" cy="280" r="110" fill="#fff" opacity=".1"/>
+<g class="fl"><circle cx="190" cy="150" r="92" fill="none" stroke="#ffffff" stroke-width="3" opacity=".5" class="dash"/>
+<circle cx="190" cy="150" r="70" fill="#ffffff"/>
+<rect x="162" y="140" width="56" height="44" rx="8" fill="#0f766e"/><path d="M172 140 V126 a18 18 0 0 1 36 0 V140" fill="none" stroke="#0f766e" stroke-width="8"/>
+<circle cx="190" cy="160" r="6" fill="#ffffff"/><rect x="187" y="162" width="6" height="12" rx="3" fill="#ffffff"/></g>
+<g><circle cx="190" cy="58" r="7" fill="#fde68a"/><animateTransform attributeName="transform" type="rotate" from="0 190 150" to="360 190 150" dur="9s" repeatCount="indefinite"/></g>
+<g class="fl2"><rect x="362" y="58" width="230" height="180" rx="18" fill="#ffffff"/>
+<text x="382" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">SECURITY ALERTS</text><circle cx="388" cy="98" r="7" fill="#ef4444" class="pu"/><text x="404" y="103" font-family="system-ui, sans-serif" font-size="14" fill="#1e293b">Phishing blocked</text><circle cx="388" cy="132" r="7" fill="#f59e0b" class="pu"/><text x="404" y="137" font-family="system-ui, sans-serif" font-size="14" fill="#1e293b">New sign-in: Lagos</text><circle cx="388" cy="166" r="7" fill="#22c55e"/><text x="404" y="171" font-family="system-ui, sans-serif" font-size="14" fill="#1e293b">Backup complete</text><circle cx="388" cy="200" r="7" fill="#22c55e"/><text x="404" y="205" font-family="system-ui, sans-serif" font-size="14" fill="#1e293b">Updates installed</text></g>
+<path class="tw" style="animation-delay:0s" d="M48 46 Q48 55.0 57.0 55.0 Q48 55.0 48 64 Q48 55.0 39.0 55.0 Q48 55.0 48 46 Z" fill="#fff"/><path class="tw" style="animation-delay:1.2s" d="M600 250 Q600 257.0 607.0 257.0 Q600 257.0 600 264 Q600 257.0 593.0 257.0 Q600 257.0 600 250 Z" fill="#fff"/><path class="tw" style="animation-delay:2.1s" d="M320 30 Q320 36.0 326.0 36.0 Q320 36.0 320 42 Q320 36.0 314.0 36.0 Q320 36.0 320 30 Z" fill="#fff"/></svg>

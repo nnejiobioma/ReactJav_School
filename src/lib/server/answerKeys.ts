@@ -17,6 +17,7 @@ import { EXCEL_SHEETS_CBT_ANSWER_KEY, EXCEL_SHEETS_QUIZ_ANSWER_KEY } from './exc
 import { JS_FUNDAMENTALS_CBT_ANSWER_KEY, JS_FUNDAMENTALS_QUIZ_ANSWER_KEY } from './jsFundamentalsAnswerKeys';
 import { VA_SKILLS_CBT_ANSWER_KEY, VA_SKILLS_QUIZ_ANSWER_KEY } from './vaSkillsAnswerKeys';
 import { REACT_BEGINNERS_CBT_ANSWER_KEY, REACT_BEGINNERS_QUIZ_ANSWER_KEY } from './reactBeginnersAnswerKeys';
+import { CYBER_FUNDAMENTALS_CBT_ANSWER_KEY, CYBER_FUNDAMENTALS_QUIZ_ANSWER_KEY } from './cyberFundamentalsAnswerKeys';
 
 export interface AnswerKeyEntry {
   correct_option_index: number;
@@ -4264,6 +4265,7 @@ export const QUIZ_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...JS_FUNDAMENTALS_QUIZ_ANSWER_KEY,
   ...VA_SKILLS_QUIZ_ANSWER_KEY,
   ...REACT_BEGINNERS_QUIZ_ANSWER_KEY,
+  ...CYBER_FUNDAMENTALS_QUIZ_ANSWER_KEY,
 };
 
 export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
@@ -7151,4 +7153,5 @@ export const CBT_ANSWER_KEY: Record<string, AnswerKeyEntry> = {
   ...JS_FUNDAMENTALS_CBT_ANSWER_KEY,
   ...VA_SKILLS_CBT_ANSWER_KEY,
   ...REACT_BEGINNERS_CBT_ANSWER_KEY,
+  ...CYBER_FUNDAMENTALS_CBT_ANSWER_KEY,
 };

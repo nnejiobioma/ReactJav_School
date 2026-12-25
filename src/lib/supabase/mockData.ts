@@ -12,6 +12,7 @@ import { EXCEL_SHEETS_CBT_EXAMS } from './courses/excelSheetsExams';
 import { JS_FUNDAMENTALS_CBT_EXAMS } from './courses/jsFundamentalsExams';
 import { VA_SKILLS_CBT_EXAMS } from './courses/vaSkillsExams';
 import { REACT_BEGINNERS_CBT_EXAMS } from './courses/reactBeginnersExams';
+import { CYBER_FUNDAMENTALS_CBT_EXAMS } from './courses/cyberFundamentalsExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9617,6 +9618,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...JS_FUNDAMENTALS_CBT_EXAMS,
   ...VA_SKILLS_CBT_EXAMS,
   ...REACT_BEGINNERS_CBT_EXAMS,
+  ...CYBER_FUNDAMENTALS_CBT_EXAMS,
 ];
 
 // ==========================================
