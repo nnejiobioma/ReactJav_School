@@ -51,6 +51,7 @@ import { MOBILE_APPS_COURSE } from './courses/mobileApps';
 import { EXCEL_LEVEL2_COURSE } from './courses/excelLevel2';
 import { SQL_LEVEL2_COURSE } from './courses/sqlLevel2';
 import { JS_LEVEL2_COURSE } from './courses/jsLevel2';
+import { REACT_LEVEL2_COURSE } from './courses/reactLevel2';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87326,4 +87327,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   EXCEL_LEVEL2_COURSE,
   SQL_LEVEL2_COURSE,
   JS_LEVEL2_COURSE,
+  REACT_LEVEL2_COURSE,
 ];
