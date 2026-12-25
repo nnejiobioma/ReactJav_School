@@ -47,6 +47,7 @@ import { DIGITAL_MARKETING_COURSE } from './courses/digitalMarketing';
 import { UX_DESIGN_COURSE } from './courses/uxDesign';
 import { PROJECT_MANAGEMENT_COURSE } from './courses/projectManagement';
 import { BUSINESS_COMMUNICATION_COURSE } from './courses/businessCommunication';
+import { MOBILE_APPS_COURSE } from './courses/mobileApps';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87318,4 +87319,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   UX_DESIGN_COURSE,
   PROJECT_MANAGEMENT_COURSE,
   BUSINESS_COMMUNICATION_COURSE,
+  MOBILE_APPS_COURSE,
 ];
