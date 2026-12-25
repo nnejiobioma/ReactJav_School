@@ -35,6 +35,7 @@ import { CODING_AGENTS_TEAMS_COURSE } from './courses/codingAgentsTeams';
 import { AI_WEB_APPS_TS_COURSE } from './courses/aiWebAppsTs';
 import { SQL_BEGINNERS_COURSE } from './courses/sqlBeginners';
 import { EXCEL_SHEETS_COURSE } from './courses/excelSheets';
+import { JS_FUNDAMENTALS_COURSE } from './courses/jsFundamentals';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87294,4 +87295,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   AI_WEB_APPS_TS_COURSE,
   SQL_BEGINNERS_COURSE,
   EXCEL_SHEETS_COURSE,
+  JS_FUNDAMENTALS_COURSE,
 ];
