@@ -1,0 +1,61 @@
+Date,Order,Branch,Product,Qty,Payment
+2026-10-01,Q-2001,Ikeja,Fast charger,1,Transfer
+2026-10-04,Q-2002,Ikeja,Phone case,2,Card
+2026-10-07,Q-2003,Ikeja,Screen protector,3,Transfer
+2026-10-09,Q-2004,Ikeja,Fast charger,1,Cash
+2026-10-10,Q-2005,Yaba,Screen protector,2,Transfer
+2026-10-11,Q-2006,Ikeja,Screen protector,2,Transfer
+2026-10-12,Q-2007,Yaba,Earbuds,1,Transfer
+2026-10-13,Q-2008,Lekki,Power bank,2,Cash
+2026-10-15,Q-2009,Abuja,Screen protector,2,Card
+2026-10-16,Q-2010,Lekki,Screen protector,2,Transfer
+2026-10-17,Q-2011,Lekki,Power bank,2,Card
+2026-10-19,Q-2012,Yaba,Phone case,1,Cash
+2026-10-20,Q-2013,Lekki,Fast charger,3,Card
+2026-10-22,Q-2014,Abuja,Fast charger,2,Card
+2026-10-23,Q-2015,Yaba,Earbuds,1,Transfer
+2026-10-24,Q-2016,Abuja,Screen protector,2,Transfer
+2026-10-27,Q-2017,Lekki,Smart watch,2,Card
+2026-10-30,Q-2018,Ikeja,Screen protector,1,Transfer
+2026-11-02,Q-2019,Lekki,Fast charger,2,Transfer
+2026-11-04,Q-2020,Abuja,Phone case,4,Transfer
+2026-11-06,Q-2021,Ikeja,Screen protector,1,Card
+2026-11-08,Q-2022,Yaba,Screen protector,2,Cash
+2026-11-09,Q-2023,Lekki,Phone case,4,Card
+2026-11-10,Q-2024,Ikeja,Phone case,1,Transfer
+2026-11-11,Q-2025,Lekki,Smart watch,2,Transfer
+2026-11-12,Q-2026,Lekki,Screen protector,1,Card
+2026-11-14,Q-2027,Lekki,Fast charger,4,Cash
+2026-11-15,Q-2028,Ikeja,Earbuds,2,Transfer
+2026-11-16,Q-2029,Yaba,Phone case,1,Transfer
+2026-11-17,Q-2030,Ikeja,Phone case,2,Cash
+2026-11-18,Q-2031,Abuja,Fast charger,1,Transfer
+2026-11-21,Q-2032,Ikeja,Phone case,1,Transfer
+2026-11-22,Q-2033,Ikeja,Earbuds,1,Transfer
+2026-11-23,Q-2034,Yaba,Screen protector,1,Transfer
+2026-11-26,Q-2035,Yaba,Phone case,1,Cash
+2026-11-29,Q-2036,Abuja,Screen protector,1,Card
+2026-11-30,Q-2037,Abuja,Screen protector,1,Cash
+2026-12-01,Q-2038,Abuja,Fast charger,1,Transfer
+2026-12-02,Q-2039,Ikeja,Smart watch,1,Card
+2026-12-03,Q-2040,Lekki,Screen protector,2,Card
+2026-12-04,Q-2041,Ikeja,Screen protector,2,Transfer
+2026-12-06,Q-2042,Yaba,Smart watch,2,Card
+2026-12-07,Q-2043,Ikeja,Fast charger,3,Transfer
+2026-12-08,Q-2044,Ikeja,Power bank,1,Card
+2026-12-11,Q-2045,Lekki,Smart watch,1,Transfer
+2026-12-13,Q-2046,Ikeja,Power bank,3,Card
+2026-12-14,Q-2047,Abuja,Earbuds,1,Transfer
+2026-12-15,Q-2048,Yaba,Fast charger,1,Card
+2026-12-18,Q-2049,Lekki,Power bank,3,Card
+2026-12-19,Q-2050,Lekki,Screen protector,3,Transfer
+2026-12-20,Q-2051,Ikeja,Phone case,3,Transfer
+2026-12-21,Q-2052,Abuja,Power bank,2,Transfer
+2026-12-22,Q-2053,Abuja,Phone case,2,Cash
+2026-12-23,Q-2054,Yaba,Screen protector,2,Card
+2026-12-24,Q-2055,Lekki,Phone case,4,Transfer
+2026-12-25,Q-2056,Lekki,Screen protector,2,Card
+2026-12-26,Q-2057,Yaba,Screen protector,1,Transfer
+2026-12-27,Q-2058,Yaba,Earbuds,2,Transfer
+2026-12-29,Q-2059,Abuja,Fast charger,3,Cash
+2026-12-31,Q-2060,Ikeja,Screen protector,1,Transfer
