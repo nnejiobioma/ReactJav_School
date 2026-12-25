@@ -29,7 +29,7 @@ export default function CareerPathsShowcase() {
           <li><ArrowRight size={17} aria-hidden="true" /> Track your progress along the way</li>
         </ul>
         <div className={styles.actions}>
-          <Link href="/career-paths" className={styles.ctaPrimary}>
+          <Link href="/career-paths" data-track="career_paths_click" data-track-place="home_banner" className={styles.ctaPrimary}>
             Explore career paths <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
@@ -45,7 +45,7 @@ export default function CareerPathsShowcase() {
               <span className={`hover-card-icon ${styles.tileEmoji}`} aria-hidden="true">{p.emoji}</span>
               <div>
                 <h3 className={styles.tileTitle}>
-                  <Link href={`/career-paths/${p.slug}`} className={styles.tileLink}>{p.title}</Link>
+                  <Link href={`/career-paths/${p.slug}`} data-track="career_path_open" data-track-label={p.slug} data-track-place="home_banner" className={styles.tileLink}>{p.title}</Link>
                 </h3>
                 <p className={styles.tileMeta}>{p.steps.filter((s) => !s.optional).length} courses · {p.coding}</p>
               </div>

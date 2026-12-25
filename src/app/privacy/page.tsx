@@ -113,7 +113,8 @@ export default function PrivacyPolicyPage() {
             <li><strong>Google (Gmail)</strong>: sponsorship and job applications are sent to our team’s email inbox.</li>
             <li><strong>Sender (sender.net)</strong>: storing newsletter subscribers and sending the newsletter.</li>
             <li><strong>Anthropic (Claude)</strong>: writing the help assistant&apos;s answers. Your questions are sent to Anthropic for this and are not used to train its AI models.</li>
-            <li><strong>Vercel</strong>: hosting the website, and measuring how fast pages load (without identifying you).</li>
+            <li><strong>Vercel</strong>: hosting the website, measuring how fast pages load, and counting visits (which pages are viewed, the country, the type of device and which buttons are clicked). Vercel Web Analytics uses no cookies and does not identify you.</li>
+            <li><strong>Google Analytics</strong>: only if you choose &quot;Accept Cookies&quot;. It helps us understand how visitors use the site, such as which pages and courses are most popular. It sets cookies and records your approximate location, device and the pages you visit. We never send it your name or email. If you choose &quot;Essential Only&quot;, it is not loaded.</li>
             <li><strong>DiceBear</strong>: drawing default profile pictures. The picture is made from your name or email, which is sent to them for this.</li>
             <li><strong>Google or GitHub</strong>, if you choose to sign in with them.</li>
             <li><strong>WhatsApp, Zoom or similar tools</strong>, if you contact us or take tutoring sessions through them.</li>
@@ -127,7 +128,8 @@ export default function PrivacyPolicyPage() {
           <p style={{ margin: 0 }}>
             To keep the site fast, it keeps a copy of your account details, progress and settings in your browser’s storage
             on your device. Clearing your browser’s data for this site removes that copy. We also use a few
-            cookies; the <Link href="/cookies" style={link}>Cookie Policy</Link> explains them.
+            cookies; the <Link href="/cookies" style={link}>Cookie Policy</Link> explains them. Google Analytics cookies are set only if you
+            choose &quot;Accept Cookies&quot;.
           </p>
         </Section>
 

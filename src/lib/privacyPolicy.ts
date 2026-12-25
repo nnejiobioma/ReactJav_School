@@ -8,9 +8,10 @@ export const PRIVACY_POLICY_DATE = '2026-12-18';
 /**
  * The date shown on /privacy. It can be later than PRIVACY_POLICY_DATE for small
  * additions, such as the sponsorship form (19 December 2026) and the newsletter
- * (23 December 2026), whose users agree on the form.
+ * (23 December 2026), whose users agree on the form, and Google Analytics
+ * (25 December 2026), which runs only after a visitor accepts cookies.
  */
-export const PRIVACY_POLICY_LAST_UPDATED = '24 December 2026';
+export const PRIVACY_POLICY_LAST_UPDATED = '25 December 2026';
 
 /**
  * True when a signed-in user still needs to accept the current policy:

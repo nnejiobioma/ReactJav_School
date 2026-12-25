@@ -214,6 +214,8 @@ export default function HomePage({
 
               <a
                 href={getTutoringWhatsAppUrl()}
+                data-track="whatsapp_click"
+                data-track-place="home_tutoring"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-secondary"

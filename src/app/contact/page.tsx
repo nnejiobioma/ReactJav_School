@@ -124,7 +124,7 @@ export default function ContactPage() {
           <WhatsAppIcon size={22} color="#25D366" />
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.75rem 0 0.25rem' }}>WhatsApp</h2>
           <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '0 0 1rem' }}>Quick questions, and help choosing a course or tutoring track.</p>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{ gap: '0.4rem' }}>
+          <a href={whatsappUrl} data-track="whatsapp_click" data-track-place="contact" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{ gap: '0.4rem' }}>
             <WhatsAppIcon size={16} /> Chat on WhatsApp <ExternalLink size={14} aria-hidden="true" />
           </a>
         </div>

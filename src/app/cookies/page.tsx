@@ -51,7 +51,7 @@ export default function CookiePolicyPage() {
     setTimeout(() => setSavedNotification(false), 3000);
   };
 
-  const lastUpdatedDate = 'October 16, 2026';
+  const lastUpdatedDate = 'December 25, 2026';
 
   const cookieCategories = [
     {
@@ -94,9 +94,20 @@ export default function CookiePolicyPage() {
       badge: 'Optional',
       badgeColor: 'var(--warning)',
       badgeBg: 'color-mix(in srgb, var(--warning) 12%, transparent)',
-      description: 'Aggregates anonymous website speed metrics, Core Web Vitals (LCP, FID), and system crash reports via Vercel Speed Insights to ensure fast video streaming and responsive web IDE execution.',
+      description: 'Aggregates anonymous website speed metrics, Core Web Vitals (LCP, FID), and system crash reports via Vercel Speed Insights to ensure fast video streaming and responsive web IDE execution. Vercel Web Analytics also counts page views, countries, devices and button clicks without setting cookies or identifying you.',
       examples: [
         { name: '_va_speed_insights', purpose: 'Anonymous performance metrics and latency telemetry', duration: 'Session' },
+      ],
+    },
+    {
+      name: 'Analytics Cookies (Google Analytics)',
+      badge: 'Optional',
+      badgeColor: 'var(--warning)',
+      badgeBg: 'color-mix(in srgb, var(--warning) 12%, transparent)',
+      description: 'Set only if you choose "Accept Cookies". Google Analytics helps us see which pages and courses are most popular, where visitors come from and how they move around the site. We never send it your name or email. Choosing "Essential Only" keeps it switched off.',
+      examples: [
+        { name: '_ga', purpose: 'Tells visits apart so Google Analytics can count unique visitors', duration: '2 Years' },
+        { name: '_ga_<ID>', purpose: 'Keeps track of the current visit for Google Analytics', duration: '2 Years' },
       ],
     },
   ];

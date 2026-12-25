@@ -32,6 +32,7 @@ import { BlogPost, BlogCategory, Profile } from '@/types';
 import { BLOG_CATEGORIES } from '@/data/blogPosts';
 import { newestFirst } from '@/lib/blogPostsMerge';
 import { LocalDataService, isAdmin } from '@/lib/supabase/client';
+import { trackEvent } from '@/lib/analytics';
 
 /** How long each featured article shows before the next one slides in */
 const FEATURE_INTERVAL_MS = 8000;
@@ -84,6 +85,7 @@ export default function BlogListPage({ initialPosts }: { initialPosts: BlogPost[
       if (res.ok && data.ok) {
         setNewsletterAlready(!!data.already);
         setNewsletterSubscribed(true);
+        if (!data.already) trackEvent('newsletter_signup', { place: 'blog' });
       } else {
         setNewsletterError(data.error || 'We could not sign you up just now. Please try again in a few minutes.');
       }

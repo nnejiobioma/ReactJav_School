@@ -14,7 +14,7 @@ const isDev = process.env.NODE_ENV !== 'production';
 // lesson videos); scripts, connections and frames may not.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://apis.google.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://apis.google.com https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
@@ -26,6 +26,10 @@ const contentSecurityPolicy = [
     'https://*.googleapis.com',
     'https://apis.google.com',
     'https://cdn.jsdelivr.net',
+    // Google Analytics, loaded only after cookie consent.
+    'https://www.googletagmanager.com',
+    'https://*.google-analytics.com',
+    'https://*.analytics.google.com',
     ...(isDev ? ['ws:'] : []),
   ].join(' '),
   `frame-src 'self' https://${FIREBASE_AUTH_DOMAIN} https://apis.google.com`,

@@ -56,7 +56,7 @@ export default function CareerPathsIndex({ catalog }: { catalog: Course[] }) {
               </div>
               <div className={styles.cardBody}>
                 <h2 className={styles.pathTitle}>
-                  <Link href={`/career-paths/${path.slug}`} className={styles.cardLink}>{path.title}</Link>
+                  <Link href={`/career-paths/${path.slug}`} data-track="career_path_open" data-track-label={path.slug} data-track-place="career_paths_page" className={styles.cardLink}>{path.title}</Link>
                 </h2>
                 <p className={styles.pathTagline}>{path.tagline}</p>
 

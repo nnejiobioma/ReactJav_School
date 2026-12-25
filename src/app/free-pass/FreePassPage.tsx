@@ -21,6 +21,7 @@ import { feedbackHref } from '@/lib/feedback';
 import { FreePassArtLink } from '@/components/freePass/FreePassIllustration';
 import { useFreePass } from '@/components/freePass/useFreePass';
 import styles from '@/components/freePass/freePass.module.css';
+import { trackEvent } from '@/lib/analytics';
 
 const STEPS = [
   { icon: UserPlus, title: 'Create a free account', text: 'Sign up and confirm your email address with the link we send you.' },
@@ -61,6 +62,7 @@ export default function FreePassPage() {
       return;
     }
     setJustClaimed(true);
+    trackEvent('free_pass_claimed');
     fp.refresh();
   };
 

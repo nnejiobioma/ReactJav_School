@@ -44,7 +44,7 @@ export default function FreePassStrip() {
         {offer.strip_text}
         {status?.left != null && status.left <= 50 ? ` Only ${status.left} left.` : ''}
       </span>
-      <Link href={FREE_PASS_PATH} className={styles.stripLink}>
+      <Link href={FREE_PASS_PATH} data-track="free_pass_click" data-track-place="top_strip" className={styles.stripLink}>
         Claim it now <ArrowRight size={14} aria-hidden="true" />
       </Link>
       <button type="button" className={styles.stripClose} onClick={close} aria-label="Close the free pass message">
