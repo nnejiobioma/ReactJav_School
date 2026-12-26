@@ -65,6 +65,7 @@ import { AI_JOB_SEEKERS_ADVANCED_COURSE } from './courses/aiJobSeekersAdvanced';
 import { AI_MARKETING_ADVANCED_COURSE } from './courses/aiMarketingAdvanced';
 import { AI_PM_ADVANCED_COURSE } from './courses/aiPmAdvanced';
 import { AI_SALES_ADVANCED_COURSE } from './courses/aiSalesAdvanced';
+import { AI_STUDENTS_ADVANCED_COURSE } from './courses/aiStudentsAdvanced';
 
 /**
  * Full built-in course content: every section, lesson and quiz question.
@@ -87354,4 +87355,5 @@ The key is given when the container **starts**, not when the image is built: \`d
   AI_MARKETING_ADVANCED_COURSE,
   AI_PM_ADVANCED_COURSE,
   AI_SALES_ADVANCED_COURSE,
+  AI_STUDENTS_ADVANCED_COURSE,
 ];
