@@ -38,6 +38,7 @@ import { AI_HR_ADVANCED_CBT_EXAMS } from './courses/aiHrAdvancedExams';
 import { AI_JOB_SEEKERS_ADVANCED_CBT_EXAMS } from './courses/aiJobSeekersAdvancedExams';
 import { AI_MARKETING_ADVANCED_CBT_EXAMS } from './courses/aiMarketingAdvancedExams';
 import { AI_PM_ADVANCED_CBT_EXAMS } from './courses/aiPmAdvancedExams';
+import { AI_SALES_ADVANCED_CBT_EXAMS } from './courses/aiSalesAdvancedExams';
 
 export const DEFAULT_INSTRUCTOR_PROFILE: Profile = {
   id: 'faculty_author_001',
@@ -9669,6 +9670,7 @@ export const SAMPLE_CBT_EXAMS: CBTExam[] = [
   ...AI_JOB_SEEKERS_ADVANCED_CBT_EXAMS,
   ...AI_MARKETING_ADVANCED_CBT_EXAMS,
   ...AI_PM_ADVANCED_CBT_EXAMS,
+  ...AI_SALES_ADVANCED_CBT_EXAMS,
 ];
 
 // ==========================================
